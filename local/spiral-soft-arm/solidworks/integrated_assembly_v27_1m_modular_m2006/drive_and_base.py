@@ -738,6 +738,15 @@ def build_fixed_base(
     seal_inner_radius = bearing_inner_radius
     spool_core_radius = float(contract.drive.spool_core_radius_mm)
     spool_flange_radius = float(contract.integration["spool_flange_radius_mm"])
+    # THE SPOOL'S GROOVE. The V27's spool is a bare cylinder: its
+    # contract has no groove depth, and the cable falls into a second
+    # layer. The V29's arm is a straight cone whose cable path changes
+    # by 757.9 mm, so the spool has to hold that travel in ONE layer,
+    # and a groove one cable wide is what does it -- with a level-wind
+    # laying the cable down one diameter apart.
+    spool_groove_depth = float(
+        contract.integration.get("spool_groove_depth_mm", 0.0)
+    )
     spool_bore_radius = float(contract.integration["wet_spool_bore_diameter_mm"]) / 2.0
     spool_drive_pin_radius = float(
         contract.integration["wet_spool_drive_pin_diameter_mm"]
@@ -1268,6 +1277,30 @@ def build_fixed_base(
             spool_center, tangent, spool_flange_radius, spool_ranges[2][0], spool_ranges[2][1]
         )
         spool = spool_core.fuse(spool_flange_a, spool_flange_b).clean()
+        # THE GROOVE. The cable is 0.5 mm in diameter, so the groove's
+        # floor is one cable's radius below the effective radius, and
+        # the groove's width is the core band's width. The cable then
+        # sits on the floor with its own radius above it, and the
+        # effective radius -- the radius at which the cable leaves the
+        # spool -- is exactly the contract's.
+        if spool_groove_depth > 0.0:
+            groove_floor_radius = (
+                float(contract.drive.spool_effective_radius_mm)
+                - spool_groove_depth
+            )
+            # cut the core band back to the floor: the groove's floor
+            # is at the effective radius minus one cable's radius, and
+            # the flange's rim is left standing
+            spool = spool.cut(
+                _axis_ring(
+                    spool_center,
+                    tangent,
+                    spool_core_radius + 1.0,
+                    groove_floor_radius,
+                    spool_ranges[1][0],
+                    spool_ranges[1][1],
+                )
+            ).clean()
         spool = spool.cut(
             _axis_cylinder(
                 spool_center,
