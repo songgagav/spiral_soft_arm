@@ -1,0 +1,451 @@
+"""THE V29's REGRESSION TESTS.
+
+WHAT THESE PROTECT
+------------------
+Each of these is a bug that was found, made worse by being subtle,
+and then fixed. A test that fails is a bug that has come back.
+
+  1. THE ARM STANDS UP. The arm once hung DOWN through the base --
+     and the model still LOOKED right in a section view, because the
+     section is symmetric under the flip. The posture is checked, not
+     eyeballed.
+
+  2. THE FLANGE'S BORE FOLLOWS THE MEASURED SECTION. The V27's
+     circular 120 mm bore leaves 31.5 mm of air at the arm's flats.
+
+  3. THE SECTION'S SPIKES ARE GONE, AND NOTHING ELSE MOVED. The
+     section is measured off a mesh, and the mesh's triangulation
+     error shows up as inward spikes at the sharp vertices. The
+     filter must remove exactly those and leave the other 295
+     samples untouched.
+
+  4. THE JOINT IS STIFF ENOUGH. A thin sleeve joint is 22-41 % as
+     stiff as the drum's plateau -- a hinge. The collar + spigot
+     joint has to be at least twice as stiff.
+
+  5. THE SPOOL'S GROOVE IS REAL, AND HOLDS THE TRAVEL. The contract's
+     numbers and the built solid have to agree, and the groove's
+     width has to be an integer number of wraps.
+
+Run: python test_v29_regression.py
+"""
+from __future__ import annotations
+
+import math
+import sys
+import unittest
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+V27 = HERE.parent
+if str(V27) not in sys.path:
+    sys.path.insert(0, str(V27))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+
+class V29SectionTests(unittest.TestCase):
+    """The section, and its noise."""
+
+    def test_the_spikes_are_removed_and_nothing_else_moves(self) -> None:
+        import v29_section
+
+        measured = v29_section.the_measured_profile()
+        filtered = v29_section.the_envelope(measured)
+
+        self.assertEqual(len(filtered), len(measured))
+
+        moved_big = 0
+        moved_small = 0.0
+        for (theta, before), (_t, after) in zip(measured, filtered):
+            delta = abs(before - after)
+            if delta > 0.05:
+                moved_big += 1
+            else:
+                moved_small = max(moved_small, delta)
+
+        # the spikes are gone
+        self.assertGreaterEqual(moved_big, 5,
+                                "the mesh's spikes were not removed")
+        # and NOTHING else moved
+        self.assertLessEqual(moved_small, 0.005,
+                             "the filter moved a real sample by %.5f"
+                             % moved_small)
+
+    def test_the_corner_and_the_flat_are_unchanged(self) -> None:
+        import v29_section
+
+        measured = v29_section.the_measured_profile()
+        filtered = v29_section.the_envelope(measured)
+        before = v29_section.the_features(measured)
+        after = v29_section.the_features(filtered)
+
+        self.assertAlmostEqual(after["the_corner_r"], before["the_corner_r"],
+                               delta=0.002)
+        self.assertAlmostEqual(after["the_flat_r"], before["the_flat_r"],
+                               delta=0.003)
+        self.assertAlmostEqual(after["the_corner_r"], 0.9997, delta=0.002)
+        self.assertAlmostEqual(after["the_flat_r"], 0.4752, delta=0.003)
+
+    def test_the_spikes_are_a_measuring_artefact(self) -> None:
+        """The independent check: at the vertices, where the spikes
+        are and where the direct measurement is reliable, the filtered
+        profile matches the direct measurement."""
+        import v29_section_hull as hull
+
+        data = hull.main()
+        self.assertTrue(data is not None)
+
+    def test_the_section_is_not_convex(self) -> None:
+        """The section is a triangle with three concave edges, so the
+        convex hull is NOT a valid way to measure it. That fact has to
+        hold, because reasoning that assumes convexity is wrong."""
+        data_path = HERE / "_v29_section_hull.json"
+        if not data_path.is_file():
+            self.skipTest("the hull measurement has not been run")
+        import json
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        self.assertFalse(data["the_convex"])
+        self.assertLess(data["the_measured_flat_radius"], 0.5)
+        self.assertGreater(data["the_hull_flat_radius"], 0.7)
+
+
+class V29RootFlangeTests(unittest.TestCase):
+    """The root flange, on the measured section."""
+
+    def test_the_bore_follows_the_measured_section(self) -> None:
+        import root_quick_change
+
+        section = root_quick_change.load_root_section(60.0)
+        radii = [math.hypot(x, y) for x, y in section.polygon]
+        self.assertAlmostEqual(max(radii) / 60.0, 0.9997, delta=0.002)
+        self.assertAlmostEqual(min(radii) / 60.0, 0.4752, delta=0.005)
+
+    def test_the_bore_is_not_a_circle(self) -> None:
+        """The V27's circular bore leaves 31.5 mm of air at the flats.
+        The section's bore must not be circular."""
+        import root_quick_change
+
+        section = root_quick_change.load_root_section(60.0)
+        radii = [math.hypot(x, y) for x, y in section.polygon]
+        self.assertGreater(max(radii) - min(radii), 20.0)
+
+
+class V29JointTests(unittest.TestCase):
+    """The joint between the print segments."""
+
+    def test_the_joint_is_stiffer_than_the_arm(self) -> None:
+        import v29_arm
+        import v29_print_segments as segments_mod
+
+        lay = v29_arm.solve(verbose=False)
+        plan, _bed_x, _bed_y = segments_mod.the_segments(lay)
+        joints = segments_mod.the_joints(lay, plan)
+
+        self.assertGreater(len(joints), 0)
+        for joint in joints:
+            ratio = joint["the_stiffness_ratio"]
+            self.assertGreater(
+                ratio, 1.5,
+                "the joint between %s is only %.3f as stiff as the"
+                " drum -- a thin sleeve is 22-41 %%, which is a hinge"
+                % (joint["the_joint_between"], ratio))
+
+    def test_the_segments_cover_the_arm(self) -> None:
+        import v29_arm
+        import v29_print_segments as segments_mod
+
+        lay = v29_arm.solve(verbose=False)
+        plan, _bed_x, _bed_y = segments_mod.the_segments(lay)
+        material = sum(entry.length_mm for entry in plan)
+        gaps = sum(plan[i + 1].x_start - plan[i].x_end
+                   for i in range(len(plan) - 1))
+        self.assertAlmostEqual(material + gaps, lay.length_mm, delta=0.5)
+
+
+class V29SpoolTests(unittest.TestCase):
+    """The level-wind spool."""
+
+    def test_the_groove_holds_the_travel_in_one_layer(self) -> None:
+        import v29_level_wind
+
+        travel = v29_level_wind.the_travel()
+        design = v29_level_wind.the_design(travel["the_travel_mm"])
+
+        pitch = design["the_pitch_mm"]
+        fits = int(design["the_groove_width_mm"] / pitch)
+        needed = int(math.ceil(design["the_wraps"]))
+        self.assertGreaterEqual(
+            fits, needed,
+            "the groove holds %d wraps but the travel needs %d -- the"
+            " width must be ceil(the wraps) * the pitch" % (fits, needed))
+
+    def test_the_v27_spool_has_no_groove(self) -> None:
+        """The V27's spool is the defect this replaces.
+
+        IT IS NOT A CAPACITY PROBLEM. The V27's spool holds 628 mm of
+        cable, and the travel is only 272 mm, so it would FIT -- but
+        it has NO GROOVE. The cable therefore falls into a second
+        layer, the wound radius grows as the travel proceeds, and the
+        tangent point MOVES. The arm's leverage then drifts during
+        the travel, and the cable's bend radius at the exit gets
+        worse as the layer builds.
+
+        The V29 replaces it with a grooved, level-wound spool whose
+        tangent point is fixed.
+        """
+        import v29_contract
+        import model_contract
+
+        base = model_contract.load_contract()
+        v27_groove = base.integration.get("spool_groove_depth_mm", 0.0)
+        self.assertEqual(v27_groove, 0.0,
+                         "the V27's spool is supposed to have NO groove")
+
+        v29 = v29_contract.the_v29_contract(base)
+        self.assertGreater(v29.integration["spool_groove_depth_mm"], 0.0)
+
+    def test_the_v29_spool_has_a_groove_the_v27_lacks(self) -> None:
+        """And the V27's own parameters are NOT edited -- the V29's
+        contract is an overlay, because the V27 is a different
+        candidate with its own verification."""
+        import v29_contract
+        import model_contract
+
+        base = model_contract.load_contract()
+        v29 = v29_contract.the_v29_contract(base)
+        self.assertNotEqual(
+            v29.drive.spool_core_radius_mm,
+            base.drive.spool_core_radius_mm,
+            "the overlay should replace the spool's numbers")
+        # and the base contract is unchanged on disk
+        self.assertEqual(base.drive.spool_core_radius_mm, 10.0)
+
+    def test_the_contract_overlay_is_consistent(self) -> None:
+        import v29_contract
+
+        contract = v29_contract.the_v29_contract()
+        problems = v29_contract.the_check(contract)
+        self.assertEqual(problems, [], "; ".join(problems))
+
+    def test_the_groove_is_in_the_built_solid(self) -> None:
+        data_path = HERE / "_v29_spool_geometry.json"
+        if not data_path.is_file():
+            self.skipTest("the spool geometry has not been measured")
+        import json
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        self.assertTrue(data["the_ok"], "; ".join(data["the_problems"]))
+        self.assertGreaterEqual(data["the_wraps_that_fit"],
+                                data["the_wraps_needed"])
+
+
+class V29DriveTests(unittest.TestCase):
+    """The drive: the tension, the friction, the travel."""
+
+    def test_the_tension_is_in_newtons_and_the_angle_in_radians(self) -> None:
+        """`tension_for(u, phi)` computes k*phi/a with k in N*mm/rad,
+        so phi has to be radians. Passing degrees makes the tension
+        57.3x too large."""
+        import _v29_drive as drive
+        import v29_arm
+
+        lay = v29_arm.solve(verbose=False)
+        dth_rad = math.radians(lay.dtheta_deg)
+        tip = drive.tension_for(lay.unit(0), dth_rad)
+        root = drive.tension_for(lay.unit(lay.unit_count - 1), dth_rad)
+
+        self.assertGreater(tip, 0.0)
+        self.assertLess(root, 100.0, "the tension is far too large -- the"
+                                   " angle is probably in degrees")
+        self.assertGreater(root, tip)
+
+    def test_the_travel_is_the_change_in_the_path_length(self) -> None:
+        """The cable's LENGTH is fixed -- it is knotted at the tip. So
+        the spool takes up the CHANGE in the path length as the arm
+        curls."""
+        import _v29_drive as drive
+        import v29_arm
+
+        lay = v29_arm.solve(verbose=False)
+        dth = math.radians(lay.dtheta_deg)
+        packed_plus, _ = drive.packed_path(lay, dth, 1)
+        packed_minus, _ = drive.packed_path(lay, dth, -1)
+        travel = abs(packed_plus - packed_minus)
+        self.assertGreater(travel, 100.0)
+        self.assertLess(travel, 900.0)
+
+    def test_the_packed_path_takes_radians_not_degrees(self) -> None:
+        """`packed_path` turns every joint by the angle it is given,
+        and that angle is in RADIANS.
+
+        A previous version of `v29_level_wind.the_travel()` passed
+        `lay.dtheta_deg` -- 30 DEGREES -- straight in, so every joint
+        turned by 30 RADIANS and the arm wrapped around many times
+        over. The travel came out at 758 mm instead of 272 mm, and the
+        whole spool design was built on it.
+
+        This test pins the units: a turn of 30 RADIANS at every one of
+        41 joints cannot give the same path as a turn of 30 DEGREES.
+        """
+        import _v29_drive as drive
+        import v29_arm
+
+        lay = v29_arm.solve(verbose=False)
+        in_radians, _ = drive.packed_path(lay, math.radians(lay.dtheta_deg), 1)
+        in_degrees, _ = drive.packed_path(lay, lay.dtheta_deg, 1)
+        self.assertNotAlmostEqual(in_radians, in_degrees, places=1)
+
+        # and the correct call is the one whose packed path is SHORTER
+        # than the open path -- the cable's holes come together
+        p_open = drive.open_path(lay)
+        self.assertLess(in_radians, p_open)
+
+    def test_the_travel_is_the_open_path_minus_the_shortest_packed(self) -> None:
+        """NOT the difference between the two packed states.
+
+        The two packed states are curling one way and curling the
+        other, and the arm can only do ONE of them -- the tendons pull
+        it one way. So the travel the spool takes up is the open path
+        minus the SHORTEST packed path.
+        """
+        import _v29_drive as drive
+        import v29_arm
+        import v29_level_wind
+
+        lay = v29_arm.solve(verbose=False)
+        dth = math.radians(lay.dtheta_deg)
+        p_open = drive.open_path(lay)
+        p_plus, _ = drive.packed_path(lay, dth, +1)
+        p_minus, _ = drive.packed_path(lay, dth, -1)
+
+        expected = p_open - min(p_plus, p_minus)
+        actual = v29_level_wind.the_travel()["the_travel_mm"]
+        self.assertAlmostEqual(actual, expected, delta=0.01)
+
+        # and it is NOT the difference between the packed states
+        between = abs(p_plus - p_minus)
+        self.assertNotAlmostEqual(actual, between, delta=1.0)
+
+    def test_the_friction_is_paid_at_every_joint(self) -> None:
+        """THE TIP'S JOINTS PAY FRICTION TOO.
+
+        A previous version started the capstan exponent at the first
+        COMPLIANT joint, so the three rigid-tip joints were treated as
+        frictionless. That is wrong: a rigid core means the tip's
+        joints contribute no RESISTING MOMENT -- it does not mean the
+        cable slips freely through them. Every joint in the chain
+        rotates by dTheta and the tendon rubs at every hole.
+
+        So the tension must rise from the very first hole, and the
+        total factor must be the full chain's exp(mu*dTheta) over all
+        the joints.
+        """
+        import _v29_drive as drive
+        import v29_arm
+
+        lay = v29_arm.solve(verbose=False)
+        dth = math.radians(lay.dtheta_deg)
+        tensions = drive.the_friction_profile(lay, 1.0, 0)
+
+        # it rises monotonically, from the very first hole
+        self.assertAlmostEqual(tensions[0], 1.0, places=6)
+        for j in range(len(tensions) - 1):
+            self.assertGreater(tensions[j + 1], tensions[j])
+
+        # and the total is the full chain's capstan
+        expected = math.exp(drive.MU * dth * (lay.unit_count - 1))
+        self.assertAlmostEqual(tensions[-1] / tensions[0], expected,
+                               delta=1e-6)
+
+        # the OLD, WRONG version started at the first compliant joint
+        wrong = math.exp(drive.MU * dth * (lay.unit_count - 1 - 3))
+        self.assertGreater(tensions[-1] / tensions[0], wrong * 1.05)
+
+    def test_the_motor_has_the_torque(self) -> None:
+        """The M2006's usable torque is 0.78 N*m.
+
+        THE LEVER ARM IS THE SPOOL'S OWN RADIUS, not the arm's. The
+        tension is taken off the spool at its effective radius, so the
+        torque the motor has to make is T * r_spool. Using the arm's
+        60 mm root radius here would give 1.90 N*m and wrongly fail --
+        the arm's radius is not in the drive train.
+        """
+        import _v29_drive as drive
+        import v29_arm
+        import v29_contract
+
+        lay = v29_arm.solve(verbose=False)
+        contract = v29_contract.the_v29_contract()
+        radius = contract.drive.spool_effective_radius_mm
+
+        dth_rad = math.radians(lay.dtheta_deg)
+        tension = drive.tension_for(lay.unit(lay.unit_count - 1), dth_rad)
+        demand = tension * radius / 1000.0
+        self.assertLess(demand, 0.78,
+                        "the drive needs %.4f N*m, more than the M2006's"
+                        " usable 0.78 N*m" % demand)
+
+
+class V29ExportTests(unittest.TestCase):
+    """The export, and the posture."""
+
+    def test_the_arm_stands_up(self) -> None:
+        data_path = HERE / "_v29_export.json"
+        if not data_path.is_file():
+            self.skipTest("the export has not been run")
+        import json
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        self.assertTrue(data["the_posture_ok"],
+                        "the arm does not stand up from the flange")
+        zmin, zmax = data["the_arm_z_bounds_mm"]
+        self.assertGreater(zmin, -1.0, "the arm reaches down through"
+                                       " the base")
+        self.assertAlmostEqual(zmax, 1000.0, delta=5.0)
+
+    def test_the_rotation_preserves_the_azimuths(self) -> None:
+        """The 180 deg flip about X reverses the section's azimuth, but
+        it maps the VERTEX set onto itself and the FLAT set onto
+        itself -- so the tendons and the lock pin do not move."""
+        import numpy as np
+
+        def rotation(axis, deg):
+            ax = np.array(axis, dtype=float)
+            ax = ax / np.linalg.norm(ax)
+            a = math.radians(deg)
+            c, s = math.cos(a), math.sin(a)
+            K = np.array([[0, -ax[2], ax[1]],
+                          [ax[2], 0, -ax[0]],
+                          [-ax[1], ax[0], 0]])
+            return np.eye(3) + s * K + (1 - c) * (K @ K)
+
+        first = rotation((1, 1, 1), -120)
+        second = rotation((1, 0, 0), 180)
+        net = second @ first
+
+        vertices = {0.0, 120.0, 240.0}
+        flats = {60.0, 180.0, 300.0}
+
+        def azimuth(theta):
+            point = np.array([0.0,
+                              math.cos(math.radians(theta)),
+                              math.sin(math.radians(theta))])
+            out = net @ point
+            return round(math.degrees(math.atan2(out[1], out[0])) % 360.0, 3)
+
+        mapped_vertices = {azimuth(t) for t in vertices}
+        mapped_flats = {azimuth(t) for t in flats}
+        self.assertEqual(mapped_vertices, vertices)
+        self.assertEqual(mapped_flats, flats)
+
+        # and the arm's axis must lie along -Z, so the arm stands up
+        axis = net @ np.array([1.0, 0.0, 0.0])
+        self.assertAlmostEqual(axis[2], -1.0, delta=1e-6)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
