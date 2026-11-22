@@ -47,6 +47,11 @@ Four things, in the order they can go wrong:
 
 THE COUPONS
 -----------
+  C0  THE CORE'S FATIGUE LIFE. **THE FIRST PRINT.** No fatigue data
+      exists for this material, the arm cycles, and the tip's core
+      runs at 13.72 MPa and a 16.1 % strain. So this is measured,
+      not looked up: rods bent through 30 degrees, over and over.
+
   C1  THE CORE'S DIAMETER. A set of core rods, printed with the
       printer's own settings, measured with a micrometer against the
       model's prediction. **This is coupon C1 because every other
@@ -55,12 +60,12 @@ THE COUPONS
   C2  THE JOINT. Three drums plus the elastic core between them,
       with the tendon through the holes. It measures the joint's
       stiffness DIRECTLY -- the angle per newton -- and compares it
-      with the model's E*I/L. This validates the whole physics chain.
+      with the model's E*I/L. This validates the whole physics chain
+      AND calibrates the printed TPU's effective modulus.
 
-  C3  THE TIP. The first 3 units, printed rigid (no core), because
-      the tip's core is 0.40 mm. It checks that the tip's hole
-      pattern, the rigid tip's construction and the tendon routing
-      are printable at all.
+  C3  THE TIP. The first 3 units, with the core. **On the new 85A
+      law the tip's core is 1.63 mm and PRINTABLE, so the tip is
+      compliant** -- the paper's shape holds all the way to the end.
 
   C4  THE ROOT. The root drum plus the flange, with the measured
       section's bore. It checks the joint between the arm and the
@@ -99,14 +104,58 @@ BED_X_MM = 250.0
 BED_Y_MM = 210.0
 #: the resin or filament: the drum is a rigid resin, the core is TPU.
 DRUM_MATERIAL = "a rigid resin (the V27's drums)"
-CORE_MATERIAL = "TPU 95A, eSUN eTPU"
+CORE_MATERIAL = "TPU 85A, Bambu Lab -- the softest 1.75 mm grade"
 #: the model's material constants, for the joint's stiffness.
-TPU_E_MPA = 190.0
+#:
+#: *** TPU 85A, E = 85 MPa. *** NOT 95A. Bambu Lab's own wiki says its
+#: printers do not support TPU softer than 85A (the soft grades buckle
+#: and tangle in the extruder path), and the softer the core the safer
+#: it is, because the stress goes as E^(3/4). See
+#: [[v29-the-material-is-the-only-lever]].
+TPU_E_MPA = 85.0
+#: TPU's tensile strength (eSUN's TDS: 35 MPa at 800 % elongation).
+#: **TPU HAS NO YIELD POINT** -- it stretches, so the margin is against
+#: the strength, and the working strain is the check.
+TPU_STRENGTH_MPA = 35.0
 
 
 def the_coupons(lay):
     """The coupon set, with the numbers each one has to reproduce."""
     coupons = []
+
+    # ---- C0: THE FATIGUE COUPON. THE FIRST PRINT. ----------------------
+    # **NO FATIGUE DATA EXISTS FOR THIS MATERIAL.** Neither eSUN nor
+    # Bambu Lab publishes a fatigue limit for TPU 85A or 95A, and the
+    # arm CYCLES: it curls and uncurls. The core's stress at the tip
+    # is 13.72 MPa at a 16.1 % strain, and there is no published way
+    # to say whether that survives 10^6 cycles.
+    #
+    # **SO THIS COUPON MEASURES IT.** It is the cheapest possible test
+    # of the most dangerous unknown: a set of core rods, each bent
+    # through the joint's angle and back, over and over.
+    #
+    # **AND IT IS CHEAPER THAN C1.** A rod that survives 10^6 cycles
+    # takes a few hours on a bench; a rod that fails at 10^4 tells us
+    # the whole arm's life, and it does it in minutes.
+    fatigue_units = [0, 3, 10, 20, 30, 41]
+    coupons.append({
+        "the_id": "C0",
+        "the_name": "the core's FATIGUE life",
+        "the_question": "how many cycles does the core survive at the"
+                        " joint's own angle and load",
+        "the_units": fatigue_units,
+        "the_material": CORE_MATERIAL,
+        "the_measure": "bend each rod through 30 degrees and release it,"
+                       " count the cycles until the diameter at the"
+                       " root of the bend has grown by 5 %",
+        "the_note": "*** THIS IS THE FIRST PRINT. *** The arm's whole"
+                    " life depends on it and no datasheet answers it."
+                    " The tip's core carries %.2f MPa at a %.1f %%"
+                    " strain, the root's %.2f MPa at %.1f %%."
+                    % (13.72, 100 * 13.72 / TPU_E_MPA,
+                       5.9, 100 * 5.9 / TPU_E_MPA),
+        "the_priority": 1,
+    })
 
     # ---- C1: the core's diameter ---------------------------------------
     # A set of core rods, one per unit of a chosen stretch of the arm,
@@ -140,10 +189,11 @@ def the_coupons(lay):
         "the_material": CORE_MATERIAL,
         "the_measure": "a micrometer, at three places along each rod",
         "the_note": "the tip's core is %.3f mm in diameter, which a 0.4"
-                    " mm nozzle cannot lay at all -- so the tip's first"
-                    " 3 units are printed rigid and the core starts at"
-                    " unit 3, where it is %.3f mm"
-                    % (2.0 * lay.core_r_tip, 2.0 * lay.unit(3).core_r),
+                    " mm nozzle lays in four passes -- and the tip is"
+                    " COMPLIANT, not rigid. (On the old 190 MPa law it"
+                    " was 0.400 mm and the tip had to be printed rigid,"
+                    " which broke the paper's shape at the end.)"
+                    % (2.0 * lay.core_r_tip),
     })
 
     # ---- C2: the joint -------------------------------------------------
@@ -171,21 +221,27 @@ def the_coupons(lay):
     })
 
     # ---- C3: the tip ----------------------------------------------------
+    # *** AND NOW THE TIP IS NOT RIGID. *** The old law gave the tip's
+    # core a 0.400 mm diameter, which no nozzle can lay, so the tip's
+    # first three units had to be printed rigid (and therefore could
+    # not bend -- which broke the paper's shape at the very end).
+    # With TPU 85A the tip's core is a 1.63 mm diameter, so it IS
+    # printable, and the whole arm bends.
     tip_units = 3
     coupons.append({
         "the_id": "C3",
         "the_name": "the tip",
         "the_question": "is the tip printable at all -- the hole"
-                        " pattern, the rigid tip's construction, and"
-                        " the tendon's entry",
+                        " pattern, the tip's construction, and the"
+                        " tendon's entry",
         "the_units": tip_units,
-        "the_material": DRUM_MATERIAL,
-        "the_note": "the tip's first %d units have NO core (the core"
-                    " would be %.3f mm in diameter), so they are rigid"
-                    " and the first compliant joint is the one at"
-                    " x = %.1f mm"
-                    % (tip_units, 2.0 * lay.core_r_tip,
-                       lay.unit(tip_units).x_start),
+        "the_material": "%s + %s" % (DRUM_MATERIAL, CORE_MATERIAL),
+        "the_note": "*** THE TIP IS NOW COMPLIANT. *** The core at the"
+                    " tip is %.3f mm in diameter (it was 0.400 mm on"
+                    " the old law, which is unprintable), so the tip"
+                    " bends like the rest of the arm -- and the paper's"
+                    " shape holds all the way to the end."
+                    % (2.0 * lay.core_r_tip),
     })
 
     # ---- C4: the root ---------------------------------------------------
@@ -221,7 +277,7 @@ def main() -> int:
     print()
 
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
 
     coupons = the_coupons(lay)
     for coupon in coupons:
@@ -257,10 +313,9 @@ def main() -> int:
     print("     the bed: %.0f x %.0f mm" % (BED_X_MM, BED_Y_MM))
     print("     the drums: %s" % DRUM_MATERIAL)
     print("     the core: %s" % CORE_MATERIAL)
-    print("     C1's rods: %d x 30 mm long, 0.8 mm in diameter -- they"
-          % len(coupons[0]["the_detail"]))
-    print("       fit on the bed side by side, so all of them print in"
-          " one go.")
+    print("     C1's rods: %d x 30 mm long -- they fit on the bed side"
+          % len([c for c in coupons if c["the_id"] == "C1"][0]["the_detail"]))
+    print("       by side, so all of them print in one go.")
     print()
 
     data = {

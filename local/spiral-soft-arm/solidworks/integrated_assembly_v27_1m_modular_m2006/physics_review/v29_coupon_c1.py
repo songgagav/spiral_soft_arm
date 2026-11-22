@@ -135,7 +135,7 @@ def main() -> int:
     print()
 
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
 
     rods = the_rods(lay)
     printable = [r for r in rods if r["the_printable"]]

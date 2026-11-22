@@ -27,7 +27,7 @@ MEASUREMENT.** This coupon is what turns it into a measurement:
   * compare k with the model's E*I/L.
 
 The RATIO is the calibration: the printed TPU's effective modulus,
-divided by the 190 MPa the model assumes. That one number then
+divided by the 85 MPa the model assumes. That one number then
 corrects every joint in the arm, and it is worth measuring.
 
 WHY THREE DRUMS
@@ -76,7 +76,7 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_coupon_c2.json"
 
-TPU_E_MPA = 190.0
+TPU_E_MPA = 85.0
 #: the unit the coupon is taken from. It is in the middle of the arm,
 #: so the core is thick enough to print and thin enough that the
 #: stiffness is measurable.
@@ -193,7 +193,7 @@ def main() -> int:
     print()
 
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     coupon = the_coupon(lay)
 
     print("  THE COUPON")
@@ -224,7 +224,7 @@ def main() -> int:
                  entry["the_angle_deg"]))
     print()
     print("     THE RATIO IS THE CALIBRATION: the printed TPU's")
-    print("     effective modulus over the 190 MPa the model assumes.")
+    print("     effective modulus over the 85 MPa the model assumes.")
     print("     One number, and it corrects every joint in the arm.")
     print()
 

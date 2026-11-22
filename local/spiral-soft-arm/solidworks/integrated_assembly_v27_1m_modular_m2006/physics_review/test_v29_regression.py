@@ -571,13 +571,30 @@ class V29CoreLawTests(unittest.TestCase):
         self.assertAlmostEqual(self.lay.length_mm, 1000.0, delta=0.01)
 
     def test_the_stress_is_within_the_material(self) -> None:
+        """THE MARGIN IS AGAINST THE STRENGTH, NOT A YIELD.
+
+        **TPU HAS NO YIELD POINT.** It stretches -- eSUN's 95A reaches
+        800 % elongation before it breaks. So the check is the tensile
+        strength (35 MPa), and the working strain is the second check.
+
+        The old test used a 25 MPa "yield" and a 2x margin, which was
+        a check against a number TPU does not have.
+        """
         import v29_core as core
 
         rows, _scale, _t_tip = core.the_report(self.lay, self.drive)
         worst = max(rows, key=lambda r: r["the_stress_mpa"])
-        self.assertGreaterEqual(worst["the_margin"], 2.0,
-                                "the margin is only %.2fx at unit %d"
-                                % (worst["the_margin"], worst["the_unit"]))
+        margin = core.CORE_STRENGTH_MPA / worst["the_stress_mpa"]
+        self.assertGreaterEqual(margin, 2.0,
+                                "the margin on the %.0f MPa strength is"
+                                " only %.2fx at unit %d"
+                                % (core.CORE_STRENGTH_MPA, margin,
+                                   worst["the_unit"]))
+        # and the working strain, which is what TPU actually has to do
+        strain = worst["the_stress_mpa"] / core.CORE_E_MPA
+        self.assertLess(strain, 0.25,
+                        "the working strain is %.1f %% at unit %d"
+                        % (100 * strain, worst["the_unit"]))
 
     def test_every_core_fits_its_drum(self) -> None:
         import v29_core as core

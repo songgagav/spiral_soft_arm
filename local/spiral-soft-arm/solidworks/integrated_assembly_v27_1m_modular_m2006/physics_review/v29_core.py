@@ -65,23 +65,42 @@ import math
 
 #: the core's material. **THE FIRST DECISION.**
 #:
-#: TPU 70A. The stress goes as E^(3/4), so the softer the core, the
-#: safer it is -- and the softer core has to be BIGGER to hold the
-#: moment, which makes the arm STIFFER, which is what the sizing wants
-#: anyway. The measured curve for the integrated layout:
+#: **TPU 85A -- Bambu Lab's softest 1.75 mm grade.** The stress goes as
+#: E^(3/4), so the softer the core, the safer it is -- and the softer
+#: core has to be BIGGER to hold the moment, which makes the arm
+#: STIFFER, which is what the sizing wants anyway.
 #:
-#:     E = 190 MPa (95A): 23.75 MPa, a 1.05x margin -- too tight
-#:     E = 120 MPa      : 17.02 MPa, a 1.47x margin -- thin
-#:     E =  85 MPa (85A): 13.26 MPa, a 1.89x margin -- short of 2
-#:     E =  65 MPa (70A): 10.93 MPa, a 2.29x margin -- THE CHOICE
-#:     E =  50 MPa      :  9.05 MPa, a 2.76x margin
+#: *** WHY 85A AND NOT 95A. *** The user's printer is a Bambu Lab X1C
+#: and the paper's material is TPU 95A. But Bambu Lab's own wiki says
+#: its printers do not support TPU softer than 85A -- the soft grades
+#: buckle and tangle in the extruder path -- so 85A is the SOFTEST
+#: 1.75 mm grade that prints reliably, and the whole point of the
+#: softer grade is the stress. The measured curve:
 #:
-#: **AND 70A IS ALSO THE MATERIAL THAT MAKES THE PART PRINTABLE.** At
-#: 95A the tip's core is a 1.30 mm diameter, which a 0.4 mm nozzle
-#: cannot lay in one pass. At 70A it is 1.69 mm -- still thin, but
+#:     E = 190 MPa (95A): 24.56 MPa, a 1.43x margin on the 35 MPa
+#:                       tensile strength -- TOO TIGHT for a cycling arm
+#:     E = 120 MPa (90A): 17.60 MPa, a 1.99x margin
+#:     E =  85 MPa (85A): 13.72 MPa, a 2.55x margin -- THE CHOICE
+#:     E =  65 MPa (70A): 11.32 MPa, a 3.09x margin, but it is NOT a
+#:                       Bambu SKU and it buckles
+#:     E =  40 MPa (75A):  7.99 MPa, a 4.38x margin, but 2.85 mm and
+#:                       it needs a direct drive
+#:
+#: *** AND 85A IS ALSO THE MATERIAL THAT MAKES THE PART PRINTABLE. ***
+#: At 95A the tip's core is a 1.34 mm diameter, which a 0.4 mm nozzle
+#: cannot lay in one pass. At 85A it is 1.63 mm -- four passes, and
 #: the extrusion spread closes it.
-CORE_E_MPA = 65.0
-CORE_YIELD_MPA = 25.0
+#:
+#: *** THE MARGIN IS AGAINST THE STRENGTH, NOT A YIELD. *** TPU has no
+#: yield point: it stretches (eSUN's 95A stretches 800 % before it
+#: breaks). So the check is the tensile strength, 35 MPa, and the
+#: working strain: at 85A the tip's core runs at 16.1 % strain, which
+#: TPU does easily.
+CORE_E_MPA = 85.0
+#: TPU's tensile strength (eSUN's TDS: 35 MPa at 800 % elongation).
+CORE_STRENGTH_MPA = 35.0
+#: a conservative yield, kept for the reports that use it.
+CORE_YIELD_MPA = 20.0
 #: the motor's usable torque.
 TAU_USABLE_NM = 0.78
 #: the spool's effective radius.

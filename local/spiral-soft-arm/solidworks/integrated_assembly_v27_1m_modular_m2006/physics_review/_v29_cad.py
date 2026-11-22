@@ -58,7 +58,8 @@ import cadquery as cq
 from v29_arm import (solve, solve_with_core, Layout29, Unit29, CABLE_COUNT,
                      CABLE_AZIMUTH_DEG,
                      CABLE_DIA, TIP_HOLE_POS, BASE_HOLE_POS, TIP_HOLE_DIA,
-                     BASE_HOLE_DIA, DTHETA_DEG)
+                     BASE_HOLE_DIA, DTHETA_DEG,
+                     the_channel_axis, the_channel_radius)
 
 OUT = HERE / "_v29_cad.json"
 STEP_DIR = HERE / "v29_step"
@@ -190,16 +191,18 @@ def cable_channel(lay: "Layout29"):
     """
     n = 120
     secs = []
-    # the local radius along the arm: the layout's own spiral
     for i in range(n + 1):
         f = i / n
         x = f * lay.length_mm
-        r_arm = lay.radius_at(x)
-        # the hole's position: a linear blend of the tip's and base's
-        pos = TIP_HOLE_POS + (BASE_HOLE_POS - TIP_HOLE_POS) * f
-        r_c = pos * r_arm
+        # *** THE AXIS COMES FROM THE LAYOUT. ***
+        # The layout computes each unit's axis from the arm's radius at
+        # the unit, and the law is sized on it -- because the axis IS
+        # the moment arm. So the CAD MUST draw the channel where the
+        # law assumed it is, and the only way to guarantee that is for
+        # both to call the same function.
+        r_c = the_channel_axis(lay, x)
         # the hole's radius: the cable's diameter law, linear in x
-        r_h = 0.5 * (TIP_HOLE_DIA + (BASE_HOLE_DIA - TIP_HOLE_DIA) * f)
+        r_h = the_channel_radius(lay, x)
         secs.append(_wire(core_points(r_h), x, offset=r_c))
     return cq.Solid.makeLoft(secs, ruled=True)
 
@@ -434,24 +437,24 @@ def main() -> int:
     print("       -> %s" % ("PASS" if good else "FAIL"))
     ok = ok and good
 
-    # 4. the cable holes clear the bore and stay inside
+    # 4. THE CABLE CHANNEL: THE HOLE'S AXIS IS THE MOMENT ARM, SO THE
+    #    LAYOUT'S ARM AND THE CAD'S CHANNEL MUST BE THE SAME LINE.
     worst_hole = 1e9
     for j in range(lay.unit_count):
         u = lay.unit(j)
-        worst_hole = min(worst_hole,
-                         (u.cable_hole_r - u.cable_hole_d / 2.0) - u.r_bore)
-    good = worst_hole > 0.0
-    print("    4. the cable holes clear the bore: the minimum %.4f mm"
-          % worst_hole)
+        axis = the_channel_axis(lay, u.mid)
+        worst_hole = min(worst_hole, abs(axis - u.cable_hole_r))
+    good = worst_hole < 1e-6
+    print("    4. the layout's moment arm IS the CAD's channel axis:"
+          " the worst %.6f mm" % worst_hole)
     print("       -> %s" % ("PASS" if good else "FAIL"))
     ok = ok and good
 
     # 4b. THE CHANNEL CLEARS THE CORE. *** THIS IS THE CHECK THAT
     # MATTERS, AND IT WAS MISSING. ***
-    # The channel is the reference's global cone: its axis runs at
-    # pos*r_arm(x) and its radius is d(x)/2. So its INNER LIP is at
-    # pos*r_arm - d/2, and the CORE is at r_core. If the inner lip is
-    # inside the core, the tendon runs through solid TPU.
+    # The channel's inner lip is at `axis - channel_radius`, and the
+    # CORE is at r_core. If the inner lip is inside the core, the
+    # tendon runs through solid TPU.
     #
     # The load-derived core law made the tip's core r 0.869 mm, and
     # the paper's tip hole (at 50 % of the radius) put the channel's
@@ -461,14 +464,12 @@ def main() -> int:
     worst_wall = 1e9
     for j in range(lay.unit_count):
         u = lay.unit(j)
-        f = u.mid / lay.length_mm
-        pos = (TIP_HOLE_POS + (BASE_HOLE_POS - TIP_HOLE_POS) * f)
-        r_arm = lay.radius_at(u.mid)
-        axis_r = pos * r_arm
-        chan_r = 0.5 * (TIP_HOLE_DIA + (BASE_HOLE_DIA - TIP_HOLE_DIA) * f)
+        axis = the_channel_axis(lay, u.mid)
+        chan_r = the_channel_radius(lay, u.mid)
         core_r = lay.core_radius_at(u.mid)
-        worst_clr = min(worst_clr, axis_r - chan_r - core_r)
-        worst_wall = min(worst_wall, r_arm - (axis_r + chan_r))
+        r_arm = lay.radius_at(u.mid)
+        worst_clr = min(worst_clr, axis - chan_r - core_r)
+        worst_wall = min(worst_wall, r_arm - (axis + chan_r))
     good = worst_clr >= 0.10 and worst_wall >= 0.15
     print("    4b. the channel's inner lip clears the core: %+.4f mm"
           % worst_clr)

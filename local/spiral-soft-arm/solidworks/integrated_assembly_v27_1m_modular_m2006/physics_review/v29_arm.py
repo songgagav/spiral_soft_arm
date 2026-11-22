@@ -88,23 +88,28 @@ DTHETA_DEG = 30.0
 ELASTIC_PERCENT = 10.0
 
 # ---- the reference's cable-hole parameters ------------------------------
-# *** THE TIP'S POSITION IS DEVIATED FROM THE PAPER. ***
-# The paper's TIP_HOLE_POS is 0.50, and the V29 used it. **BUT THE
-# PAPER'S ARM HAS NO CORE** -- its tip section is 98.4 % solid -- so
-# it never had to leave room for one.
+# *** THE TIP'S HOLE IS DEVIATED FROM THE PAPER, IN BOTH PARAMETERS. ***
+# The paper's TIP_HOLE_POS is 0.50 and TIP_HOLE_DIA is 1.40, and the V29
+# used them. **BUT THE PAPER'S ARM HAS NO CORE** -- its tip section is
+# 98.4 % solid -- so it never had to leave room for one.
 #
-# The load-derived core law makes the tip's core r 0.8690 mm, and the
-# cable channel's INNER LIP would then be 0.2511 mm INSIDE the core:
-# the tendon would run through solid TPU for the first five units.
+# The load-derived core law makes the tip's core r 0.8694 mm, and the
+# cable channel's INNER LIP would then be 0.282 mm INSIDE the core: the
+# tendon would run through solid TPU for the first five units.
 #
-# Moving the tip's hole from 0.50 to 0.65 of the local radius clears
-# it by 0.1108 mm, and the hole's DIAMETER stays the paper's 1.40 mm.
-# The cost: the tip's tendon sits at 65 % of the radius instead of
-# 50 %, so the tip's grasp is 30 % wider.
+# The fix moves the tip's hole to 0.60 of the local radius and its
+# diameter to 1.00 mm. **THE TENDON IS 0.50 mm, SO A 1.00 mm HOLE IS
+# STILL TWICE THE CABLE.** And the paper's 1.40 mm is a generic value
+# for a whole arm; the tip has no reason to be that wide.
+#
+# The measured result: the channel's inner lip clears the core by
+# 0.1302 mm, the outer wall has 0.5823 mm, the margin is 2.21x, and the
+# total curl is still the paper's 1230.00 deg.
+#
 # See v29_tip_conflict.py for the sweep.
-TIP_HOLE_POS = 0.65
+TIP_HOLE_POS = 0.60
 BASE_HOLE_POS = 0.90
-TIP_HOLE_DIA = 1.40
+TIP_HOLE_DIA = 1.00
 BASE_HOLE_DIA = 3.00
 CABLE_COUNT = 3
 CABLE_AZIMUTH_DEG = 120.0
@@ -403,10 +408,33 @@ class Layout29:
 # ==========================================================================
 # The build
 # ==========================================================================
-def _hole_at(x_frac: float):
-    r = (TIP_HOLE_POS * TIP_DIA_MM / 2.0
-         + (BASE_HOLE_POS * BASE_DIA_MM / 2.0
-            - TIP_HOLE_POS * TIP_DIA_MM / 2.0) * x_frac)
+def _hole_at(x_frac: float, r_arm: float = None):
+    """The cable hole's axis radius and diameter, at the fraction f.
+
+    *** THE AXIS MUST MATCH THE CAD'S CHANNEL. ***
+    The CAD cuts the channel with its axis at `pos * r_arm(x)` -- the
+    position fraction times the ARM'S OWN RADIUS at x. The layout used
+    to compute the axis as the position fraction times the DIAMETER's
+    linear interpolation, which differs by **13.5 %** at the worst
+    place.
+
+    **AND THAT MATTERS, BECAUSE THE AXIS IS THE MOMENT ARM.** Every
+    stress and every core radius is sized from `T * a`, so a 13 % error
+    in `a` is a 13 % error in the moment -- and the core's radius goes
+    as the FOURTH ROOT of the moment, so it is a 3 % error in the core.
+    Small, but it is a real inconsistency, and it is free to fix.
+
+    The diameter is the paper's own law: a linear blend of the tip's
+    and the base's.
+    """
+    if r_arm is None:
+        # the fallback: the linear interpolation of the diameters
+        r = (TIP_HOLE_POS * TIP_DIA_MM / 2.0
+             + (BASE_HOLE_POS * BASE_DIA_MM / 2.0
+                - TIP_HOLE_POS * TIP_DIA_MM / 2.0) * x_frac)
+    else:
+        pos = TIP_HOLE_POS + (BASE_HOLE_POS - TIP_HOLE_POS) * x_frac
+        r = pos * r_arm
     d = TIP_HOLE_DIA + (BASE_HOLE_DIA - TIP_HOLE_DIA) * x_frac
     return r, d
 
@@ -545,18 +573,96 @@ def _build(b: float, p: float, a: float, core=None):
     return rows, span, l_vtip, taper, m_core, cf
 
 
+def the_channel_axis(lay, x: float) -> float:
+    """THE CABLE CHANNEL'S AXIS RADIUS AT x. THE SINGLE TRUTH.
+
+    **THE CAD AND THE LAYOUT MUST AGREE ON THIS NUMBER.** The axis is
+    the tendon's path, and it is ALSO the moment arm that every core
+    radius and every stress is sized from. So there has to be ONE
+    formula, and both have to call it.
+
+    **AND THE UNIT'S OWN HOLE IS THE ANCHOR.** The layout cuts each
+    drum's hole at `cable_hole_r` -- which it may have pulled IN from
+    the nominal `pos * r_arm` to leave a 0.30 mm wall. So the channel
+    has to pass through those holes, and the interpolation between
+    them is what carries it across the gaps.
+
+    The old CAD drew the channel at `pos * lay.radius_at(x)`, and the
+    layout used the DIAMETER's linear interpolation. **The two
+    differed by up to 13.5 %** -- and the axis is the moment arm, so
+    every core radius and every stress was sized on a lever the
+    printed part did not have.
+    """
+    units = lay.units
+    n = len(units)
+    if n == 0:
+        return 0.0
+    mids = [u.mid for u in units]
+    if x <= mids[0]:
+        if n == 1:
+            return units[0].cable_hole_r
+        t = (x - mids[0]) / max(1e-9, mids[1] - mids[0])
+        return units[0].cable_hole_r + t * (units[1].cable_hole_r
+                                            - units[0].cable_hole_r)
+    if x >= mids[-1]:
+        if n == 1:
+            return units[0].cable_hole_r
+        t = (x - mids[-1]) / max(1e-9, mids[-1] - mids[-2])
+        return units[-1].cable_hole_r + t * (units[-1].cable_hole_r
+                                             - units[-2].cable_hole_r)
+    for j in range(1, n):
+        if x <= mids[j]:
+            t = (x - mids[j - 1]) / max(1e-9, mids[j] - mids[j - 1])
+            return (units[j - 1].cable_hole_r
+                    + t * (units[j].cable_hole_r
+                           - units[j - 1].cable_hole_r))
+    return units[-1].cable_hole_r
+
+
+def the_channel_radius(lay, x: float) -> float:
+    """The cable channel's RADIUS at x: the paper's diameter law."""
+    f = x / lay.length_mm
+    return 0.5 * (TIP_HOLE_DIA + (BASE_HOLE_DIA - TIP_HOLE_DIA) * f)
+
+
 def _units_from_rows(rows, shapes, a):
     """The units, from the build's rows.
 
     **THE HOLE'S RADIUS COMES FROM THE UNIT'S POSITION**, not from the
     layout's a, so the law's moments are right.
+
+    *** AND THE HOLE'S AXIS MUST MATCH THE CAD'S CHANNEL. ***
+    The channel's axis is at `pos * r_arm(x)`, and `r_arm` is the arm's
+    outer radius at x -- which is the SPIRAL's radius, not the
+    diameter's linear interpolation. **The layout's old law used the
+    diameter's interpolation, and the two differ by 13.5 % at the
+    worst place.** And the axis IS the moment arm, so every core
+    radius and every stress was sized on a lever that was 13 % off.
+
+    The arm's radius at the unit's midpoint is interpolated between
+    the units' plateau radii -- the same law `Layout29.radius_at`
+    uses, and the same one the CAD's channel uses.
     """
+    # *** THE ARM'S RADIUS AT EACH UNIT'S MIDPOINT IS THE UNIT'S OWN
+    # PLATEAU RADIUS, h_j. ***
+    # The drum's plateau IS the arm's outer radius over that unit, and
+    # the unit's midpoint is inside the plateau. So the channel's axis
+    # -- which the CAD draws at `pos * r_arm` -- is at `pos * h_j` at
+    # the unit, and the CAD interpolates between the units' axes the
+    # same way it interpolates the radius.
+    #
+    # The old law used the DIAMETER's linear interpolation instead,
+    # which differs by up to 13.5 %. And the axis IS the moment arm
+    # that every core radius and every stress is sized from.
+    mids = [0.5 * (r["x_start"] + r["x_end"]) for r in rows]
+    n = len(rows)
+    r_arm = [rows[j]["h_j"] for j in range(n)]
     units = []
-    for j in range(len(rows)):
+    for j in range(n):
         r = rows[j]
         gap_before = (rows[j]["x_start"] - rows[j - 1]["x_end"]
                       if j > 0 else 0.0)
-        a_hole, d_hole = _hole_at(r["f"])
+        a_hole, d_hole = _hole_at(r["f"], r_arm[j])
         h_j = r["h_j"]
         r_hole = min(a_hole, h_j - d_hole / 2.0 - HOLE_WALL_MIN_MM)
         hole_wall = h_j - r_hole - d_hole / 2.0

@@ -1,0 +1,74 @@
+{
+  "the_sweep": {
+    "TPU 95A (the paper's, eSUN)": {
+      "the_e": 190.0,
+      "the_yield": 25.0,
+      "the_scale": 1.0,
+      "the_curl": 1229.9999999999998,
+      "the_tip_r": 0.6715308015036915,
+      "the_root_r": 7.136735537241461,
+      "the_worst_stress": 24.55614129885159,
+      "the_margin": 1.0180752625482397,
+      "the_fits": true,
+      "the_tip_bore": 1.383061603007383,
+      "the_span": 999.9999999994723,
+      "the_gap_min": 0.3822810606163949
+    },
+    "TPU 90A": {
+      "the_e": 120.0,
+      "the_yield": 20.0,
+      "the_scale": 1.0,
+      "the_curl": 1229.9999999999998,
+      "the_tip_r": 0.7503544632356488,
+      "the_root_r": 7.993921415493827,
+      "the_worst_stress": 17.601754114297595,
+      "the_margin": 1.1362503913035777,
+      "the_fits": true,
+      "the_tip_bore": 1.5407089264712976,
+      "the_span": 1000.0000000005153,
+      "the_gap_min": 0.4260174989876875
+    },
+    "TPU 85A": {
+      "the_e": 85.0,
+      "the_yield": 15.0,
+      "the_scale": 1.0,
+      "the_curl": 1230.0,
+      "the_tip_r": 0.8152555375356211,
+      "the_root_r": 8.703096134170503,
+      "the_worst_stress": 13.723723807193497,
+      "the_margin": 1.0929978051684137,
+      "the_fits": true,
+      "the_tip_bore": 1.6705110750712422,
+      "the_span": 999.9999999997574,
+      "the_gap_min": 0.4620486842865832
+    },
+    "TPU 70A (the layout's)": {
+      "the_e": 65.0,
+      "the_yield": 25.0,
+      "the_scale": 1.0,
+      "the_curl": 1230.0,
+      "the_tip_r": 0.8694143620156549,
+      "the_root_r": 9.297296564256635,
+      "the_worst_stress": 11.315429529056553,
+      "the_margin": 2.209372603647369,
+      "the_fits": true,
+      "the_tip_bore": 1.7788287240313099,
+      "the_span": 1000.0000000000584,
+      "the_gap_min": 0.4921299420103997
+    },
+    "TPU 60A": {
+      "the_e": 40.0,
+      "the_yield": 12.0,
+      "the_scale": 1.0,
+      "the_curl": 1230.0,
+      "the_tip_r": 0.9762214894222595,
+      "the_root_r": 10.475734337696315,
+      "the_worst_stress": 7.992872835432363,
+      "the_margin": 1.5013375349604043,
+      "the_fits": true,
+      "the_tip_bore": 1.992442978844519,
+      "the_span": 1000.000000000063,
+      "the_gap_min": 0.5514907517242689
+    }
+  }
+}
