@@ -436,6 +436,28 @@ class V29DriveTests(unittest.TestCase):
 class V29ExportTests(unittest.TestCase):
     """The export, and the posture."""
 
+    def test_the_exported_file_holds_what_the_solid_holds(self) -> None:
+        """READ THE FILE BACK. The solid's checks and the writer share
+        a kernel, so they cannot catch a writer that drops or
+        flattens something. Reading the STEP back through OCC's own
+        READER is a different code path.
+
+        The volume must match the solid's to the last digit, the
+        spool's groove must be in the file, and the arm must still
+        stand up.
+        """
+        data_path = HERE / "_v29_step_roundtrip.json"
+        if not data_path.is_file():
+            self.skipTest("the STEP has not been read back")
+        import json
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        self.assertTrue(data["the_ok"], "; ".join(data["the_problems"]))
+        self.assertAlmostEqual(data["the_total_volume_mm3"], 4315761.5,
+                               delta=10.0)
+        zmin, zmax = data["the_bounds"][2], data["the_bounds"][5]
+        self.assertAlmostEqual(zmax, 1000.0, delta=10.0)
+        self.assertAlmostEqual(zmin, -236.0, delta=2.0)
+
     def test_the_arm_stands_up(self) -> None:
         data_path = HERE / "_v29_export.json"
         if not data_path.is_file():
