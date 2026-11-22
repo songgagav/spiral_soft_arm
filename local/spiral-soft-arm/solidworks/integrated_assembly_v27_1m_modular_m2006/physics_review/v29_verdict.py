@@ -23,9 +23,9 @@ WHAT IS NOW ESTABLISHED (all measured, all in this repo)
    mm^3 of interference at the full 30 degrees, the layout's moment
    arm IS the CAD's channel axis to 0.000000 mm.
 
-5. **THE AUTHOR'S ARM IS 25x LIGHTER**: 100.6 g against the V29's
-   2525 g, because his drums are hollow shells. And the V29's arm
-   FLOATS (1408 g of buoyancy), so underwater the weight is
+5. **THE AUTHOR'S ARM IS 11.9x LIGHTER**: 100.6 g against the V29's
+   1198 g, because his drums are hollow shells. And the V29's arm
+   FLOATS (2736 g of buoyancy), so underwater the weight is
    largely cancelled.
 
 6. **TPU 95A'S REAL NUMBERS** (eSUN's TDS): tensile strength 35 MPa,

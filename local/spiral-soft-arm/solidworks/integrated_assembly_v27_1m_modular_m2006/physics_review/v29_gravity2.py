@@ -63,7 +63,12 @@ import v29_arm
 import v29_core as core
 import _v29_drive as drive
 
-DRUM_RHO = 1400.0
+#: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
+#: RESIN, AND THEY ARE HOLLOW** (a ~3 mm shell), so the old 1400
+#: kg/m^3 ("rigid resin") was both the wrong material and the wrong
+#: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3; the hollow shell is
+#: already in the CAD's measured drum volumes.
+DRUM_RHO = 1210.0
 CORE_RHO = 1200.0
 YIELD = 25.0
 SAFETY = 2.0

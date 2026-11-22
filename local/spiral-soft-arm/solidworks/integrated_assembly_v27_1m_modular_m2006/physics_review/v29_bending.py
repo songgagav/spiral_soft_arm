@@ -63,6 +63,27 @@ E_95A = 190.0
 YIELD_95A = 25.0
 SAFETY = 2.0
 
+#: THE ARM'S ENVELOPE VOLUME, in mm^3: the cone the arm sweeps out,
+#: pi*L/3*(r_tip^2 + r_tip*r_base + r_base^2) for r_tip 2.5, r_base
+#: 60.0 and L 1000. **THIS IS THE ENVELOPE, NOT THE MATERIAL** -- it
+#: is what displaces the water, and the hollowing does not change it
+#: (the hollow drums occupy the same envelope). The CAD reports the
+#: same number as "the envelope cone's volume".
+THE_ENVELOPE_VOLUME_MM3 = 3933535.8
+
+
+def the_cad_material_volume():
+    """The arm's MATERIAL volume, from the CAD's own JSON.
+
+    **THE CAD IS THE SINGLE SOURCE OF TRUTH FOR THE MATERIAL.** The
+    old hard-coded 2 086 862.8 mm^3 was the OLD SOLID arm; the drums
+    are now hollow (~3 mm shell) and the CAD reports 989 929.59 mm^3.
+    """
+    data = json.loads(
+        (Path(__file__).resolve().parent / "_v29_cad.json")
+        .read_text(encoding="utf-8"))
+    return data["material_volume_mm3"]
+
 
 def the_root_check(lay, drive, e, rho_drum, rho_core, label,
                    buoyancy=0.0):
@@ -176,12 +197,19 @@ def main():
         if buoy is None:
             # the buoyancy from the as-built arm
             b = the_root_check(lay, drive, e, 1400.0, 1200.0, "")
-            vol = 2086862.8
-            disp = 3933535.8
-            buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (disp * 1.2e-3)
-            buoy = 1.0 - (b["the_mass_kg"] * 1e3) / (disp * 1.0e-3 * 1.0e-3)
-            # careful: disp is the volume; the water's mass = disp*1.0e-3 g
-            buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (3933535.8 * 1.0e-3)
+            # THE MATERIAL'S VOLUME comes from the CAD's own JSON (the
+            # hollow TPU 85A arm: 989 929.59 mm^3). It is NOT the
+            # envelope: the envelope is the cone the arm sweeps out, and
+            # it is what displaces the water.
+            vol = the_cad_material_volume()
+            # THE ENVELOPE'S VOLUME: the cone from the tip's radius to
+            # the base's radius over the arm's length -- 3 933 535.8
+            # mm^3. This is UNCHANGED by the hollowing (the envelope is
+            # the arm's swept volume, not its material), and it is
+            # still what the CAD reports as "the envelope cone's
+            # volume", so it stays a constant here.
+            disp = THE_ENVELOPE_VOLUME_MM3
+            buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (disp * 1.0e-3)
         r = the_root_check(lay, drive, e, rd, rc, tag, buoy)
         print("     %-34s %7.0f g %6.2f N %7.1f %8.1f %9.1f %7.3f"
               " %8.2f MPa %7.2fx"
@@ -196,7 +224,7 @@ def main():
     for e, tag, rd, rc, buoy in cases:
         if buoy is None:
             b = the_root_check(lay, drive, e, 1400.0, 1200.0, "")
-            buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (3933535.8 * 1.0e-3)
+            buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (THE_ENVELOPE_VOLUME_MM3 * 1.0e-3)
         # the core sized for the angle, at every joint
         theta = math.radians(lay.dtheta_deg)
         tensions2, _tt, _g = core.the_tension_profile(lay, drive.MU)

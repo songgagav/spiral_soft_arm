@@ -76,6 +76,13 @@ import v29_arm
 SECTION_CORNERS = [1.0, 1.0, 1.0]
 SECTION_INDENT = 0.80
 
+#: THE MATERIAL'S DENSITY. **THE DRUMS ARE TPU 85A AT 1.21 g/cm^3 =
+#: 1.21e-3 g/mm^3, AND THEY ARE HOLLOW** (a ~3 mm shell). The old
+#: 1.4e-3 g/mm^3 was "rigid resin" and the old 1.2e-3 g/mm^3 for the
+#: core was the wrong label too -- the core is the SAME TPU 85A, so
+#: it is the same 1.21e-3 g/mm^3.
+TPU_DENSITY_G_MM3 = 1.21e-3
+
 
 def the_section_polygon(r_out, indent=SECTION_INDENT):
     """The section's polygon, as (x, y) points.
@@ -182,7 +189,7 @@ def main():
     print("  WHERE THE MASS IS")
     tot = sum(d["volume_mm3"] for d in drums)
     print("     the drums' total %.0f mm^3 -> %.0f g in TPU"
-          % (tot, tot * 1.4e-3))
+          % (tot, tot * TPU_DENSITY_G_MM3))
     for k in (1, 5, 10):
         v = sum(d["volume_mm3"] for d in drums[-k:])
         print("     the root's %2d drums: %6.1f %% of the mass"
@@ -224,7 +231,7 @@ def main():
                         / the_polygon_area(
                             the_section_polygon(u.r_out_max)))
                 v += solid_area * frac * u.length
-        mass = v * 1.4e-3
+        mass = v * TPU_DENSITY_G_MM3
         hrs = v / 50.0 / 3600.0
         print("     %5.1f mm   %14.0f mm^3   %6.0f g   %8.1f %%   %6.2f h"
               % (wall, v, mass, 100 * (1 - v / tot), hrs))
@@ -280,12 +287,12 @@ def main():
         mx = 0.0
         for u in lay.units:
             r = lay.core_radius_at(u.mid)
-            m_kg = math.pi * r ** 2 * u.length * 1.2e-3 / 1000.0
+            m_kg = math.pi * r ** 2 * u.length * TPU_DENSITY_G_MM3 / 1000.0
             core_kg += m_kg
             mx += m_kg * u.mid
         for d in drums:
             u = lay.unit(d["j"])
-            m_kg = d["volume_mm3"] * frac * 1.4e-3 / 1000.0
+            m_kg = d["volume_mm3"] * frac * TPU_DENSITY_G_MM3 / 1000.0
             mx += m_kg * u.mid
         m_kg = drums_kg + core_kg
         com = mx / m_kg

@@ -16,10 +16,10 @@ IS the whole arm, and its volume IS the arm's volume.
 
 THE DECISIVE NUMBERS
 --------------------
-    the author's arm: 83 821 mm^3 -> 100.6 g in TPU 95A, 1 m long
-    the V29's arm:    2 086 863 mm^3 -> 2525 g in TPU 95A, 1 m long
+    the author's arm: 83 821 mm^3 -> 100.6 g in TPU 85A, 1 m long
+    the V29's arm:    989 930 mm^3 -> 1198 g in TPU 85A, 1 m long
 
-    *** 25x HEAVIER. ***
+    *** 11.9x HEAVIER. ***
 
 **AND THAT IS WHY THE V29'S CORE FAILS AND THE AUTHOR'S DOES NOT.**
 
@@ -151,12 +151,16 @@ def main():
     print()
 
     # ---- the comparison ---------------------------------------------------
+    # the V29's arm: HOLLOW drums in TPU 85A. The material's volume is
+    # the CAD's own 989 929.59 mm^3 and the mass is that at 1.21 g/cm^3.
+    v29_vol = 989929.59
+    v29_mass = v29_vol * 1.21e-3
     print("  AND THE V29")
-    print("     the V29's arm: 2 086 863 mm^3 -> 2525 g")
+    print("     the V29's arm: %.0f mm^3 -> %.0f g" % (v29_vol, v29_mass))
     print("     the author's:   %.0f mm^3 -> %.1f g"
           % (total, total * 1.2e-3))
     print("     *** THE V29 IS %.1fx HEAVIER. ***"
-          % (2086862.8 / total))
+          % (v29_mass / (total * 1.2e-3)))
     print()
 
     # ---- the section's area, at the arm's root --------------------------
@@ -170,7 +174,8 @@ def main():
              comps[0][3][1] - comps[0][3][0]))
     print()
     print("  *** SO THE AUTHOR'S 1 m ARM IS 100.6 g AND THE V29'S IS")
-    print("  *** 2525 g. THE V29'S DRUMS ARE THE PROBLEM, AND THE")
+    print("  *** %.0f g. THE V29'S DRUMS ARE THE PROBLEM, AND THE"
+          % v29_mass)
     print("  *** AUTHOR'S SOLUTION IS THE PROOF: HIS UNITS ARE HOLLOW")
     print("  *** SHELLS, AND THE MASS IS IN A SEPARATE AXIS PART. ***")
 

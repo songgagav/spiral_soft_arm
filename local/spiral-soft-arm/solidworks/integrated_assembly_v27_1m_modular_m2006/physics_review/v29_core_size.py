@@ -114,8 +114,12 @@ OUT = HERE / "_v29_core_size.json"
 
 TPU_YIELD_MPA = 25.0
 TPU_E_MPA = 190.0
-#: the drums' material density. They are rigid resin.
-DRUM_RHO = 1400.0
+#: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
+#: RESIN, AND THEY ARE HOLLOW.** The old 1400 kg/m^3 ("rigid resin")
+#: was the solid drum in the wrong material; the drums are printed in
+#: TPU 85A at 1.21 g/cm^3 = 1210 kg/m^3, and the ~3 mm shell is
+#: already accounted for in the CAD's measured volumes.
+DRUM_RHO = 1210.0
 G = 9.81
 #: the safety factor the design holds to.
 SAFETY = 2.0

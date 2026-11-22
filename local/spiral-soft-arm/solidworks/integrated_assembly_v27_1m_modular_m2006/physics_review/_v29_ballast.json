@@ -1,0 +1,30 @@
+{
+  "arm_material_volume_mm3": 989929.5910424289,
+  "arm_mass_g": 1197.8148051613389,
+  "arm_displaced_volume_mm3": 2601874.570353723,
+  "arm_buoyancy_g": 2601.8745703537234,
+  "section_area_factor": 0.6395403084010909,
+  "machine_dry_g_without_arm_g": 5295.5,
+  "total_dry_g": 7343.314805161339,
+  "case_A_flooded_bay": {
+    "displaced_l": 6.7969797703537225,
+    "buoyancy_g": 6966.904264612565,
+    "net_g": 376.4105405487735,
+    "label": "the electronics bay FLOODED (the as-built CAD)"
+  },
+  "case_B_sealed_bay": {
+    "displaced_l": 7.318479770353723,
+    "buoyancy_g": 7501.441764612565,
+    "net_g": -158.12695945122596,
+    "label": "the electronics bay SEALED and dry"
+  },
+  "the_as_built_case": "A (the bay is not sealed as built; seven leaks were measured on 2026-11-21. Case B is the state after the seven-closure sealing kit is fitted and pressure-tested)",
+  "pod_capacity_kg": 1.164,
+  "pod_tare_kg": 0.085,
+  "pods": 10,
+  "total_capacity_kg": 12.489999999999998,
+  "net_downforce_per_kg_of_shot": 0.8694267515923567,
+  "trim_resolution_kg": 0.217,
+  "adjustment_range_needed_g": 139.58007233698248,
+  "serves_both_cases": true
+}

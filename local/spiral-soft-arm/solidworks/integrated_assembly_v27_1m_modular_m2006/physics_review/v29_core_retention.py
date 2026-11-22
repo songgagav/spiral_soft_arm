@@ -183,10 +183,13 @@ OUT = HERE / "_v29_core_retention.json"
 #: TPU 95A's yield strength in tension. This is the number that
 #: decides whether the collar crushes.
 TPU_YIELD_MPA = 25.0
-#: TPU 95A's density, for the mass.
-TPU_DENSITY_KG_M3 = 1200.0
-#: the arm's mass, from the ballast regression (the M-01 numbers).
-ARM_MASS_KG = 5.1228
+#: TPU 85A's density, for the mass. **THE CHOSEN MATERIAL IS TPU
+#: 85A, NOT 95A** -- the same 1.21 g/cm^3, so 1210 kg/m^3.
+TPU_DENSITY_KG_M3 = 1210.0
+#: the arm's mass. **THE DRUMS ARE HOLLOW (~3 mm shell) AND PRINTED IN
+#: TPU 85A**, so the arm is 989 930 mm^3 of TPU at 1.21 g/cm^3 =
+#: 1197.8 g. The old 5.1228 kg was the OLD SOLID ARM.
+ARM_MASS_KG = 1.1978
 #: g.
 G = 9.81
 

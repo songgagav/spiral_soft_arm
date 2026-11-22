@@ -56,7 +56,6 @@ sys.path.insert(0, str(HERE))
 import cadquery as cq
 
 from v29_arm import (solve, solve_with_core, Layout29, Unit29, CABLE_COUNT,
-                     CABLE_AZIMUTH_DEG,
                      CABLE_DIA, TIP_HOLE_POS, BASE_HOLE_POS, TIP_HOLE_DIA,
                      BASE_HOLE_DIA, DTHETA_DEG,
                      the_channel_axis, the_channel_radius)

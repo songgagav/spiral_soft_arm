@@ -41,7 +41,12 @@ import v29_arm
 import v29_core as core
 import _v29_drive as drive
 
-DRUM_RHO = 1400.0
+#: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
+#: RESIN, AND THEY ARE HOLLOW** (a ~3 mm shell), so the old 1400
+#: kg/m^3 ("rigid resin") was both the wrong material and the wrong
+#: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3; the hollow shell is
+#: already in the CAD's measured drum volumes.
+DRUM_RHO = 1210.0
 CORE_RHO = 1200.0
 WATER_RHO = 1.0e-3      # g/mm^3
 YIELD = 25.0             # TPU 95A's yield, MPa
@@ -223,7 +228,9 @@ def main():
     print("     the drum's rho   the mass   the curl     the root's r"
           "   the worst stress   the margin")
     sweep = {}
-    for rho in (1400.0, 900.0, 600.0, 400.0, 300.0, 200.0):
+    # the sweep starts at the as-built density (TPU 85A, 1210 kg/m^3)
+    # and goes down to a very light drum.
+    for rho in (1210.0, 900.0, 600.0, 400.0, 300.0, 200.0):
         l3 = solve_the_weight(lay, drive, 190.0, rho, CORE_RHO)
         r3, m3 = the_rows(l3, drive, 190.0, cad, rho, CORE_RHO)
         t3 = sum(r["the_angle"] for r in r3[:-1])

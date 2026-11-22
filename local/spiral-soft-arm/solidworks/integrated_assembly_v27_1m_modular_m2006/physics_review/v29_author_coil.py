@@ -5,14 +5,14 @@ WHY THIS MEASUREMENT IS THE PIVOT
 The comparison is now clear:
 
     the author's whole 1 m arm:  83 821 mm^3 -> 100.6 g
-    the V29's whole 1 m arm:    2 086 863 mm^3 -> 2525 g
+    the V29's whole 1 m arm:    989 930 mm^3 -> 1198 g
 
-**25x. AND THE V29'S ROOT IS Ø120 mm WHILE THE AUTHOR'S COILED ARM
+**11.9x. AND THE V29'S ROOT IS Ø120 mm WHILE THE AUTHOR'S COILED ARM
 IS ONLY 84 mm ACROSS.** So the V29's arm is not just heavier per unit
 length -- it is geometrically a much fatter arm.
 
 And the fatness is what kills the core: the weight's moment at the
-root (12035 N*mm) dwarfs the tendon's (2728 N*mm), so the core has to
+root dwarfs the tendon's, so the core has to
 be sized for the weight instead of for the angle, and the arm's
 shape falls short of the paper's.
 

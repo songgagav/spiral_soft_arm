@@ -13,14 +13,14 @@
   "the_bearing": {
     "the_tip_tension_n": 3.9,
     "the_root_tension_n": 51.26880764201661,
-    "the_root_moment_arm_mm": 52.03317626897987,
-    "the_tendon_moment_nmm": 2667.6789051374726,
-    "the_weight_moment_nmm": 16751.556000005952,
-    "the_total_moment_nmm": 19419.234905143425,
+    "the_root_moment_arm_mm": 53.3288563571876,
+    "the_tendon_moment_nmm": 2734.1068783453857,
+    "the_weight_moment_nmm": 3916.8060000013916,
+    "the_total_moment_nmm": 6650.912878346777,
     "the_bearing_area_mm2": 52.17777924569131,
-    "the_bearing_stress_mpa": 372.1744234016439,
+    "the_bearing_stress_mpa": 127.46638462762843,
     "the_yield_mpa": 25.0,
-    "the_margin": 0.06717280508290183
+    "the_margin": 0.19613014108020158
   },
   "the_stiffness_effect": {
     "the_root_stiffness_before_nm_per_rad": 3147.70953857339,

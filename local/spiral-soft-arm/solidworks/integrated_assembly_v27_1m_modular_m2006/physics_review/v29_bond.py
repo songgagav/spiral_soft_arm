@@ -196,7 +196,10 @@ TPU_E_MPA = 190.0
 #: ring ovalises.
 RESIN_E_MPA = 2500.0
 RESIN_YIELD_MPA = 50.0
-ARM_MASS_KG = 5.1228
+#: the arm's mass. **THE DRUMS ARE HOLLOW (~3 mm shell) AND PRINTED IN
+#: TPU 85A**, so the arm is 989 930 mm^3 of TPU at 1.21 g/cm^3 =
+#: 1197.8 g. The old 5.1228 kg was the OLD SOLID ARM.
+ARM_MASS_KG = 1.1978
 G = 9.81
 
 

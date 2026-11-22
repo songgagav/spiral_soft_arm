@@ -112,7 +112,16 @@ BASE_HOLE_POS = 0.90
 TIP_HOLE_DIA = 1.00
 BASE_HOLE_DIA = 3.00
 CABLE_COUNT = 3
-CABLE_AZIMUTH_DEG = 120.0
+#: *** THE SPACING BETWEEN THE CABLES, NOT AN AZIMUTH LIST. ***
+#: The three cables sit at the azimuths (0, 120, 240) deg -- evenly
+#: spaced across the section, the paper's "three cables spaced evenly
+#: across the circle engulfing the cross-section". So the spacing is
+#: 120 deg and the first cable is at 0 deg.
+#:
+#: (The old name, `CABLE_AZIMUTH_DEG`, read as "the azimuth", which is
+#: a trap for the next editor: there is no single azimuth. `_v29_cad.py`
+#: carries the real list, `CABLE_AZIMUTHS_DEG = (0.0, 120.0, 240.0)`.)
+CABLE_AZIMUTH_SPACING_DEG = 120.0
 CABLE_DIA = 0.5
 
 # ---- the fabrication ----------------------------------------------------
