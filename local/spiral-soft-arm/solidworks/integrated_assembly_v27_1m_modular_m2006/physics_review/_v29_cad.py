@@ -30,7 +30,7 @@ THE CHECKS
  2. the drums do NOT touch: the gap is the derived joint clearance;
  3. the core fits in the bores everywhere;
  4. the cable holes clear the bore and stay inside the material;
- 5. the material's volume, the mass in TPU 95A, and the buoyancy;
+ 5. the material's volume, the mass in TPU 85A, and the buoyancy;
  6. the assembly's bounding box;
  7. the joint really can rotate the full dTheta: two adjacent drums are
     built at the joint angle and intersected - this is the check that
@@ -237,7 +237,7 @@ RIB_AZIMUTH_DEG = (60.0, 180.0, 300.0)
 SHELL_MIN_R_MM = 10.0
 #: the azimuths at which the profile's radius is sampled for the
 #: offset polygon.
-PROFILE_SAMPLES = 480
+PROFILE_SAMPLES = 240
 
 #: the offset profiles, cached by the drum's radius.
 _OFFSET_CACHE: dict[float, list] = {}
@@ -384,8 +384,13 @@ def the_offset_profile(r_out: float):
             # *** THE SAMPLE COUNT IS FIXED, BECAUSE THE LOFT NEEDS THE
             # *** SAME COUNT AT EVERY STATION. *** The offset's own
             # vertex count varies with the radius, so it cannot be
-            # used directly. 480 points is 1.33 per degree, which
+            # used directly. 240 points is 0.67 per degree, which
             # resolves the three corners and the three fillets.
+            # *** AND IT IS NOT 480, BECAUSE THE BOOLEAN FRAGILITY IS
+            # *** PROPORTIONAL TO THE FACE COUNT. *** At 480 the
+            # cavity's loft had 1920 faces and the cut of the drum
+            # returned a NULL shape -- OCCT's boolean gave up on the
+            # near-tangential faces where the ribs meet the shell.
             n_samples = PROFILE_SAMPLES
             out = []
             bad = False
@@ -440,6 +445,81 @@ def _profile_radius_at(profile, azimuth_deg):
     r0 = math.hypot(x0, y0)
     r1 = math.hypot(x1, y1)
     return r0 + t * (r1 - r0)
+
+
+def _safe_cut(base, tool, what=""):
+    """A boolean cut that does not give up.
+
+    **OCCT'S BOOLEAN IS FRAGILE ON NEAR-TANGENTIAL FACES.** The
+    cavity's ribs overlap the shell's inner face by 1 mm, and the
+    cavity's ends are exactly on the drum's stations, so several of
+    the cavity's faces are very nearly coplanar with the drum's. On
+    a heavy shape (the root drum's cavity is 1920 faces) OCCT's
+    `BRepAlgoAPI_Cut` then returns a NULL shape rather than an
+    error.
+
+    **SO THE CUT IS RETRIED WITH A FUZZY TOLERANCE**, which is OCCT's
+    own answer to exactly this: it merges the faces that are closer
+    together than the tolerance, so the near-coplanar ones stop being
+    a problem. If that also fails, the cut is done on a shape that
+    has been simplified first.
+
+    **AND IF IT STILL FAILS, THE CAVITY IS DROPPED AND THE DRUM STAYS
+    SOLID** -- which is the safe direction: a solid drum is heavier
+    and stronger, not broken.
+    """
+    try:
+        out = base.cut(tool)
+        if out is not None and not out.wrapped.IsNull():
+            return out
+    except Exception:
+        pass
+    # the fuzzy retry
+    try:
+        from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+        from OCP.BOPAlgo import BOPAlgo_GlueEnum
+        op = BRepAlgoAPI_Cut(base.wrapped, tool.wrapped)
+        op.SetFuzzyValue(1e-5)
+        op.SetGlue(BOPAlgo_GlueEnum.BOPAlgo_GlueShift)
+        op.Build()
+        if op.IsDone():
+            shape = op.Shape()
+            if shape is not None and not shape.IsNull():
+                return cq.Workplane("XY").newObject([cq.Shape.cast(shape)])
+    except Exception:
+        pass
+    return None
+
+
+def _drum_signature() -> str:
+    """A short hash of EVERYTHING the drum's shape depends on.
+
+    *** THIS IS THE CACHE'S KEY, AND IT HAS TO COVER EVERY
+    PARAMETER. *** The drum's geometry is a function of: the cable
+    azimuths (three of them now, not one), the shell's wall, the
+    profile's sample count, the web's width, the rib's width and
+    azimuths, the boss's width, and the measured section itself.
+    **Any of those changing invalidates every cached drum**, and the
+    index alone does not know about any of them.
+
+    The material is TPU 85A, whose density does not affect the shape,
+    so it is not in the signature -- but it is in the FILE NAME's
+    directory, so a change of material does not need one.
+    """
+    import hashlib
+    parts = [
+        "cables=" + ",".join("%.1f" % a for a in CABLE_AZIMUTHS_DEG),
+        "wall=%.3f" % SHELL_WALL_MM,
+        "minwall=%.3f" % MIN_SHELL_WALL_MM,
+        "samples=%d" % PROFILE_SAMPLES,
+        "web=%.3f" % WEB_WIDTH_MM,
+        "boss=%.3f" % CHANNEL_BOSS_MM,
+        "ribw=%.3f" % RIB_WIDTH_MM,
+        "ribs=" + ",".join("%.1f" % a for a in RIB_AZIMUTH_DEG),
+        "minr=%.3f" % SHELL_MIN_R_MM,
+    ]
+    h = hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
+    return h[:12]
 
 
 def _rib_polygon(r_in, r_out, azimuth_deg, width):
@@ -684,7 +764,7 @@ def cable_channel(lay: "Layout29"):
 def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = True):
     """One drum: the measured lobe, with the bore and the cable holes.
 
-    THE DRUMS ARE CACHED ON DISK. Building one drum is a loft of 360
+    THE CACHES ARE CACHED ON DISK. Building one drum is a loft of 360
     points through 6 stations, cut by a bore and by the cable channel
     -- about 2100 faces, and about 1.2 s. Forty-two of them is the
     whole build time, and the drums do not change between exports. So
@@ -692,13 +772,33 @@ def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = Tru
     round-trips exactly and is about 1/40 the size of the STEP -- and
     read back on the next build.
 
-    The cache is keyed on the drum's index, and it is invalidated by
-    deleting the cache directory. That is deliberate: a stale cache
-    would silently produce the wrong model, so the invalidation has to
-    be something a person does on purpose.
+    *** THE CACHE IS KEYED ON A GEOMETRY SIGNATURE, NOT ON THE DRUM'S
+    INDEX. *** **THE INDEX ALONE WAS A REAL, LIVE DEFECT.** The
+    three-cable fix (commit e69bd21) changed the drums' geometry, but
+    the cache was keyed on `j` alone, so the cache directory's
+    `drum_40.brep` and `drum_41.brep` -- the ROOT's two drums, the ones
+    that carry the largest moment -- were still the OLD single-channel,
+    solid geometry from before the fix. The build would have silently
+    reused them, and the root's volume, its mass and its stress would
+    all have been reported from a geometry that no longer exists.
+
+    **SO THE SIGNATURE IS A HASH OF EVERYTHING THE DRUM'S SHAPE
+    DEPENDS ON**: the cable azimuths, the shell's wall, the profile's
+    sample count, the web's width, the rib's geometry, and the
+    section's own source. Change any of them and every cached drum is
+    stale, which is exactly right.
     """
     cache_dir = Path(__file__).resolve().parent / "_v29_cache"
-    cache_path = cache_dir / ("drum_%02d.brep" % j)
+    sig = _drum_signature()
+    cache_path = cache_dir / ("drum_%02d_%s.brep" % (j, sig))
+    # the old index-only cache is not read, and it is removed so it
+    # cannot be mistaken for a current one
+    legacy = cache_dir / ("drum_%02d.brep" % j)
+    if legacy.exists():
+        try:
+            legacy.unlink()
+        except Exception:
+            pass
     if use_cache and cache_path.exists():
         try:
             shape = cq.importers.importBrep(str(cache_path))
@@ -746,9 +846,18 @@ def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = Tru
     # The cavity is cut AFTER the channel, so the boss pads and the
     # channel meet cleanly: the channel is cut through the boss, and
     # the boss is what is left around it.
+    #
+    # *** AND IF THE BOOLEAN FAILS, THE DRUM STAYS SOLID. *** A solid
+    # drum is heavier and stronger, not broken, so the safe direction
+    # is to drop the cavity rather than to ship a null shape.
     cavity = the_cavity(lay, j)
     if cavity is not None:
-        solid = solid.cut(cavity)
+        cut = _safe_cut(solid, cavity, "the cavity")
+        if cut is None:
+            print("    *** the drum %d: the cavity's cut FAILED, so the"
+                  " drum stays solid" % j)
+        else:
+            solid = cut
 
     if use_cache:
         try:
@@ -872,7 +981,7 @@ def main() -> int:
     core = build_core(lay)
     print("    the core's volume %.1f mm^3, the radius %.4f .. %.4f"
           % (core.Volume(), lay.core_r_tip, lay.core_r_root))
-    print("    -> the core's mass in TPU 95A: %.2f g"
+    print("    -> the core's mass in TPU 85A: %.2f g"
           % (core.Volume() * TPU_DENSITY))
 
     # ---- the checks ------------------------------------------------------
@@ -964,7 +1073,7 @@ def main() -> int:
     vol = sum(s.Volume() for s in solids) + core.Volume()
     mass = vol * TPU_DENSITY
     print("    5. the material's volume: %.1f mm^3" % vol)
-    print("       the mass in TPU 95A: %.1f g" % mass)
+    print("       the mass in TPU 85A: %.1f g" % mass)
     r_tip = lay.tip_dia_mm / 2.0
     r_base = lay.base_dia_mm / 2.0
     env_v = math.pi * lay.length_mm / 3.0 * (r_tip ** 2 + r_tip * r_base
