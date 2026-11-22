@@ -106,8 +106,12 @@ TAU_USABLE_NM = 0.78
 SPOOL_R_MM = 15.25
 #: the paper's joint angle.
 TARGET_THETA_DEG = 30.0
-#: the friction coefficient.
-MU = 0.15
+#: the friction coefficient. **THIS MUST BE THE DRIVE MODULE'S OWN
+#: VALUE** -- the first version of this module hard-coded 0.15 while
+#: `_v29_drive` uses 0.12, and the two disagreed about the friction's
+#: growth, which made the derived core inconsistent with the tension
+#: profile the drive computes.
+MU = None
 #: the drums' material.
 DRUM_RHO = 1400.0
 
@@ -121,7 +125,7 @@ def the_motor_limit(lay, drive):
     friction's growth factor.
     """
     dth = math.radians(lay.dtheta_deg)
-    growth = math.exp(MU * dth * (lay.unit_count - 1))
+    growth = math.exp(drive.MU * dth * (lay.unit_count - 1))
     t_tip_max = TAU_USABLE_NM / (SPOOL_R_MM / 1000.0) / growth
     return {
         "the_tip_tension_max_n": t_tip_max,
@@ -133,6 +137,9 @@ def the_motor_limit(lay, drive):
 
 
 def the_core_law(lay, drive, t_tip):
+    global MU
+    if MU is None:
+        MU = drive.MU
     """The core's radius at every joint, sized so each reaches 30 deg.
 
     **AND THE STRESS THAT FOLLOWS.**
@@ -272,6 +279,8 @@ def main() -> int:
     import _v29_drive as drive
 
     lay = v29_arm.solve(verbose=False)
+    global MU
+    MU = drive.MU
 
     motor = the_motor_limit(lay, drive)
     print("  THE MOTOR")

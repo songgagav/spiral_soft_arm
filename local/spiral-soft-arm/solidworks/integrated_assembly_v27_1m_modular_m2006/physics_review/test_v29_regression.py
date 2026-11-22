@@ -511,5 +511,107 @@ class V29ExportTests(unittest.TestCase):
         self.assertAlmostEqual(axis[2], -1.0, delta=1e-6)
 
 
+class V29CoreLawTests(unittest.TestCase):
+    """THE CORE'S LAW, AND THE TWO BUGS THAT HID IT.
+
+    1. **THE DEGREES TWICE BUG.** The law's rows hold the joint's angle
+       in DEGREES, and the total was computed as
+       `math.degrees(sum(...))` -- so 1260 deg became 72192 deg, and
+       the total looked catastrophically wrong while every row was
+       exactly right. The total must come from the rows, unconverted.
+
+    2. **THE OFF-BY-ONE.** There are n UNITS and (n-1) JOINTS. Counting
+       n joints makes the core 0.6 % too small and the curl 2.4 % too
+       small.
+
+    3. **THE PURE CONE.** The layout's own law is a pure cone, and it
+       cannot deliver the paper's shape: 142.78 deg at the tip's joint
+       and 1.67 at the root's.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        import v29_arm
+        import _v29_drive as drive
+        cls.lay = v29_arm.solve_with_core(verbose=False, drive=drive)
+        cls.drive = drive
+
+    def test_every_joint_reaches_the_papers_angle(self) -> None:
+        import v29_core as core
+
+        rows, _scale, _t_tip = core.the_report(self.lay, self.drive)
+        angles = [r["the_angle_deg"] for r in rows]
+        self.assertLessEqual(max(angles) - min(angles), 0.01,
+                             "the joint angles are not uniform: %.4f to %.4f"
+                             % (min(angles), max(angles)))
+        for r in rows:
+            self.assertAlmostEqual(r["the_angle_deg"], 30.0, delta=0.01)
+
+    def test_the_total_curl_is_the_papers(self) -> None:
+        import v29_core as core
+
+        rows, _scale, _t_tip = core.the_report(self.lay, self.drive)
+        # *** THE DEGREES TWICE BUG GUARD. *** The rows are already in
+        # degrees; the total is the sum, unconverted.
+        total = sum(r["the_angle_deg"] for r in rows[:-1])
+        target = math.radians(self.lay.dtheta_deg) * (self.lay.unit_count - 1)
+        self.assertAlmostEqual(total, math.degrees(target), delta=0.01,
+                               msg="the total curl is %.4f, not %.4f"
+                                   % (total, math.degrees(target)))
+        # and the sanity guard: the total must be in the right ORDER
+        # of magnitude, not 57x too big
+        self.assertLess(total, 2000.0)
+
+    def test_the_span_is_the_papers(self) -> None:
+        """THE COUPLING HAS TO RE-SOLVE `p` INSIDE THE LOOP.
+
+        The first version solved `p` once with the bare layout and then
+        plugged the law in, and the span came out 998.31 mm.
+        """
+        self.assertAlmostEqual(self.lay.length_mm, 1000.0, delta=0.01)
+
+    def test_the_stress_is_within_the_material(self) -> None:
+        import v29_core as core
+
+        rows, _scale, _t_tip = core.the_report(self.lay, self.drive)
+        worst = max(rows, key=lambda r: r["the_stress_mpa"])
+        self.assertGreaterEqual(worst["the_margin"], 2.0,
+                                "the margin is only %.2fx at unit %d"
+                                % (worst["the_margin"], worst["the_unit"]))
+
+    def test_every_core_fits_its_drum(self) -> None:
+        import v29_core as core
+
+        rows, _scale, _t_tip = core.the_report(self.lay, self.drive)
+        for r in rows:
+            self.assertTrue(r["the_fits"],
+                            "the core at unit %d is %.4f mm and does not "
+                            "fit a drum of r_out %.4f"
+                            % (r["the_unit"], r["the_core_r_mm"],
+                               self.lay.unit(r["the_unit"]).r_out_max))
+
+    def test_the_tip_core_is_printable(self) -> None:
+        """THE TIP'S CORE WAS 0.400 mm BEFORE. A 0.4 mm NOZZLE CANNOT
+        LAY THAT."""
+        dia = 2.0 * self.lay.core_r_tip
+        self.assertGreater(dia, 1.2,
+                           "the tip's core is a %.3f mm diameter, which "
+                           "no nozzle can lay" % dia)
+
+    def test_the_pure_cone_is_not_the_mechanism(self) -> None:
+        """THE LAYOUT'S OWN LAW CANNOT DELIVER THE PAPER'S SHAPE."""
+        import v29_arm
+
+        bare = v29_arm.solve(verbose=False)
+        # the pure cone's tip is far thinner, and its root is thinner
+        self.assertLess(bare.core_r_tip, self.lay.core_r_tip * 0.5)
+        self.assertLess(bare.core_r_root, self.lay.core_r_root)
+        # and the law is NOT a cone: the ratio of the root's radius to
+        # the tip's differs between the two laws
+        bare_ratio = bare.core_r_root / bare.core_r_tip
+        new_ratio = self.lay.core_r_root / self.lay.core_r_tip
+        self.assertNotAlmostEqual(bare_ratio, new_ratio, delta=0.5)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

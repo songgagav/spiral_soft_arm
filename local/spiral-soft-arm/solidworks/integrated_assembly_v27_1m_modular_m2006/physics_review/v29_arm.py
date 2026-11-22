@@ -1,0 +1,878 @@
+"""V29: THE 1 m THREE-CABLE ARM - the final design.
+
+THE EVIDENCE
+============
+The paper (Wang et al., Device 3 (2025) 100646), "Three-cable SpiRobs":
+    "a 1-m-long robot (42 units with a tip/base diameter of 5 mm/12 cm;
+    ... actuated by three cables spaced evenly across the circle
+    engulfing the cross-section. We first obtain a series of parts by
+    discretizing the spiral (as in Figure 1) and then generate a 3D
+    entity by rotation in place of the mirroring used for 2-cable robots.
+    An elastic axis (10% thickness) connects the discrete units. We
+    further cut to reshape the cross-section ..."
+
+The reference's own construction (design-tool/DesignTool.py):
+    `_build_unfold_polygons` - the units are laid end to end along +X,
+    each scaled by gamma^k, where gamma = e^(b*dTheta);
+    the unit's polygon is (p0, p1, q1, q0): a cone up to the plateau, the
+    plateau, then a cone down to the AXIS.
+
+The author's own model, MEASURED (三缆软体臂_拓展模型.STL):
+  * the unit is the reference's polygon, REVOLVED, with the axis-pinch
+    cut away by the bore. That is the barrel the measurement shows: the
+    outer radius is nearly constant along the plateau and then drops to
+    the bore over the last stretch;
+  * the cross-section is a hexagon flattened on 3 sides: the vertices at
+    0/120/240 deg and the long flats at 60/180/300 deg, with the flat's
+    radius at 0.4749 of the max radius - the paper's "cut to reshape
+    the cross-section ... to reduce the overall inertia";
+  * the gap between the units = **0.536 * the bore's radius**, which is
+    the JOINT'S CLEARANCE derived independently:
+        g = 2*r_bore*tan(dTheta/2) = 0.53590*r_bore
+    (the author's model measures 0.537..0.563 across the arm - a 0.3 %
+    ..5 % agreement between a derivation and a measurement).
+
+THE SOLVE
+=========
+The paper's four numbers are the targets, and dTheta = 30 deg is the
+paper's stated default ("The rays starting from the origin and at fixed
+angle intervals dq = 30 deg are chosen by default for our robots unless
+explicitly stated otherwise").
+
+    b <- the base/tip radius ratio:  gamma^(N-1) = 120/5 = 24
+    p <- the length, including the gaps: 1000 mm
+    a <- the tip's diameter: 5 mm
+
+which gives b = 0.148039896, gamma = 1.080596829, p = 0.479139008 (the
+reference's default is 0.5), a = 3.423221.
+
+The result meets ALL FOUR of the paper's numbers exactly:
+42 units, the tip's dia 5.0000 mm, the base's dia 120.0000 mm, the
+length 1000.0000 mm.
+
+THE FABRICATION
+===============
+  * the ELASTIC CORE: the reference's cone law at the paper's 10 %,
+        r_c(x) = m*(x + l_vtip),  m = tan(0.10*taper/2)
+  * the BORE: the core + the printable clearance;
+  * the GAP: the derived joint clearance;
+  * the CABLE HOLES: the reference's cone frustums, three at 0/120/240.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from v29_reference_geometry import _build_polar_units, _build_unfold_polygons
+
+OUT = HERE / "_v29_solved.json"
+SECTION_JSON = HERE / "_v29_section_profile.json"
+
+# ---- the paper's 1 m robot ---------------------------------------------
+N_UNITS = 42
+TIP_DIA_MM = 5.0
+BASE_DIA_MM = 120.0
+LENGTH_MM = 1000.0
+DTHETA_DEG = 30.0
+ELASTIC_PERCENT = 10.0
+
+# ---- the reference's cable-hole parameters ------------------------------
+# *** THE TIP'S POSITION IS DEVIATED FROM THE PAPER. ***
+# The paper's TIP_HOLE_POS is 0.50, and the V29 used it. **BUT THE
+# PAPER'S ARM HAS NO CORE** -- its tip section is 98.4 % solid -- so
+# it never had to leave room for one.
+#
+# The load-derived core law makes the tip's core r 0.8690 mm, and the
+# cable channel's INNER LIP would then be 0.2511 mm INSIDE the core:
+# the tendon would run through solid TPU for the first five units.
+#
+# Moving the tip's hole from 0.50 to 0.65 of the local radius clears
+# it by 0.1108 mm, and the hole's DIAMETER stays the paper's 1.40 mm.
+# The cost: the tip's tendon sits at 65 % of the radius instead of
+# 50 %, so the tip's grasp is 30 % wider.
+# See v29_tip_conflict.py for the sweep.
+TIP_HOLE_POS = 0.65
+BASE_HOLE_POS = 0.90
+TIP_HOLE_DIA = 1.40
+BASE_HOLE_DIA = 3.00
+CABLE_COUNT = 3
+CABLE_AZIMUTH_DEG = 120.0
+CABLE_DIA = 0.5
+
+# ---- the fabrication ----------------------------------------------------
+CORE_PRINTABLE_PAD = 0.02
+HOLE_WALL_MIN_MM = 0.30
+ELASTIC_MIN_HALF_THICK = 0.20
+END_WALL = 0.30           # the wall at the end faces, beyond the bore
+
+# ---- the measured constants -------------------------------------------
+MEAS_GAP_OVER_BORE = 0.536      # the author's model
+MEAS_HEX_FLAT_RATIO = 0.4749     # the flat's radius / the max radius
+
+
+# ==========================================================================
+# The layout
+# ==========================================================================
+def c_factor(b: float, p: float) -> float:
+    return (1.0 - p) + p * math.exp(2.0 * math.pi * b)
+
+
+def layout_fractional(a: float, b: float, p: float, dtheta_deg: float,
+                      n: int) -> list:
+    """The reference's layout, with a FRACTIONAL dTheta.
+
+    Reproduces `_build_unfold_polygons` exactly (verified to 8.5e-14 mm
+    at an integer step) except that dtheta is not truncated.
+    """
+    dtheta = math.radians(dtheta_deg)
+    gamma = math.exp(b * dtheta)
+    cf = c_factor(b, p)
+
+    def pol(th, r):
+        return (r * math.cos(th), r * math.sin(th))
+
+    p0 = pol(0.0, a)
+    p1 = pol(dtheta, a * gamma)
+    q0 = pol(0.0, cf * a)
+    q1 = pol(dtheta, cf * a * gamma)
+    dq = (q1[0] - q0[0], q1[1] - q0[1])
+    angle = -math.atan2(dq[1], dq[0])
+    ca, sa = math.cos(angle), math.sin(angle)
+
+    def rot(pt):
+        x, y = pt
+        return (x * ca - y * sa, x * sa + y * ca)
+
+    base = [rot(p0), rot(p1), rot(q1), rot(q0)]
+    prim = []
+    cur_x = 0.0
+    for k in range(n):
+        s = gamma ** k
+        sc = [(x * s, y * s) for x, y in base]
+        q0s, q1s = sc[3], sc[2]
+        dx = cur_x - q0s[0]
+        dy = -q0s[1]
+        prim.append([(x + dx, y + dy) for x, y in sc])
+        cur_x = dx + q1s[0]
+    return prim
+
+
+def check_against_the_reference(tol: float = 1e-12) -> float:
+    a, b, d, p = 4.95, 0.1764, 30, 0.5
+    turns = 1.0 + 24 * d / 360.0
+    _tv, _rv, _rcv, _up, _um, uc = _build_polar_units(a, b, d, turns, p)
+    ref, _m = _build_unfold_polygons(a, b, d, p, turns, uc)
+    mine = layout_fractional(a, b, p, d, 24)
+    worst = 0.0
+    for pr, pm in zip(ref, mine):
+        for (x0, y0), (x1, y1) in zip(pr, pm):
+            worst = max(worst, math.hypot(x0 - x1, y0 - y1))
+    assert worst < tol, "the fractional layout differs from the reference"
+    return worst
+
+
+def _layout_shapes(a: float, b: float, p: float, dtheta_deg: float,
+                   n: int) -> list:
+    """The layout's unit shapes, in the scaled frame."""
+    prim = layout_fractional(a, b, p, dtheta_deg, n)
+    shapes = []
+    for poly in prim:
+        p0, p1, q1, q0 = poly
+        x0 = q0[0]
+        shapes.append({
+            "a_j": p0[0] - x0,      # the plateau's start
+            "b_j": p1[0] - x0,      # the plateau's end
+            "c_j": q1[0] - x0,      # the cell's length
+            "h_j": p0[1] - q0[1],   # the plateau's radius
+        })
+    return shapes
+
+
+def gap_factor(dtheta_deg: float) -> float:
+    """g = k * r_bore, the joint's axial clearance.
+
+    Two flat faces perpendicular to their own axes, rotating about the
+    pivot between them by dTheta, open a wedge of width
+    2*r*tan(dTheta/2) at radius r. The gap must be at least that for the
+    joint to rotate the full dTheta before the units touch. This is the
+    paper's Note S3: "The rotational limits of the joints are set equal
+    to the step size of the discretization (this corresponds to two
+    adjacent units touching each other)."
+    """
+    return 2.0 * math.tan(math.radians(dtheta_deg) / 2.0)
+
+
+# ==========================================================================
+# The records
+# ==========================================================================
+@dataclass(frozen=True)
+class Unit29:
+    index: int
+    x_start: float          # the material's tip end, global
+    x_end: float            # the material's root end, global
+    cell_x: float           # the cell's start, global
+    length: float           # the material's length
+    gap_before: float       # the material's gap to the tip-ward neighbour
+    r_out_max: float
+    r_bore: float
+    core_r: float
+    face_area: float
+    cable_hole_r: float
+    cable_hole_d: float
+    hole_wall: float
+    cone_a: float           # the plateau's start, in the cell's frame
+    cone_b: float           # the plateau's end, in the cell's frame
+    cone_c: float           # the cell's length
+    trim_a: float           # the material's trim at the tip
+    trim_r: float           # the material's trim at the root
+
+    @property
+    def mid(self) -> float:
+        return 0.5 * (self.x_start + self.x_end)
+
+    def outer_radius(self, x_local: float) -> float:
+        """The drum's outer radius at the local axial position.
+
+        The reference's cell profile - a cone up to the plateau, the
+        plateau, then a cone down to the axis - with the axis-pinch
+        trimmed off at the bore. `x_local` runs from 0 at the material's
+        tip end; the cell's frame is `x_local + trim_a`.
+
+        There is deliberately NO clamp at the bore: the trims are
+        solved so that the profile is already at least
+        `bore_r(x) + END_WALL` everywhere on the material, so the
+        profile IS the outer surface. Clamping to a constant bore
+        radius would distort the tip end, because the bore is a cone.
+        """
+        xl = x_local + self.trim_a
+        if xl <= self.cone_a:
+            return self.r_out_max * xl / self.cone_a
+        if xl <= self.cone_b:
+            return self.r_out_max
+        return self.r_out_max * (self.cone_c - xl) / (self.cone_c
+                                                       - self.cone_b)
+
+    def stations(self, n_cone: int = 2, n_plateau: int = 1, n_root: int = 2):
+        """The loft's axial stations, in the MATERIAL's frame.
+
+        The material runs from the cell's coordinate `trim_a` (the tip
+        end) to `cone_c - trim_r` (the root end), so the material's
+        length is `cone_c - trim_a - trim_r`.
+
+        The stations are placed so that the ruled loft passes through
+        the profile's CORNERS exactly: the tip cone's stations lie on
+        the line through the tip end and the corner, the root cone's
+        on the line through the plateau's end and the root end. A
+        station at a fixed fraction would chord the corner inward and
+        shorten the drum.
+
+        THE COUNTS ARE MINIMAL, AND THE SHAPE IS THE SAME.
+        -----------------------------------------------
+        This used to ask for 10 cone stations, 6 plateau stations and
+        16 root stations -- 33 in all. But the profile is made of
+        STRAIGHT CONES and a CYLINDER: the tip cone is a straight
+        line, the plateau is a straight line, and the root cone is a
+        straight line. A ruled loft through collinear points IS that
+        straight line, exactly.
+
+        So the minimum is:
+          * 2 points on each cone (its two ends), which makes the
+            ruled surface exactly the cone;
+          * 1 point on the plateau, whose two ends are already the
+            cones' ends.
+
+        That gives 7 stations, and the measured difference from the
+        33-station version is 7e-15 mm -- floating-point noise. But
+        the face count drops from 3842 to 962 on a drum, because
+        OCCT subdivides a lofted surface once per station per
+        section point. Over the 42 drums and a 120-point section,
+        that is the difference between a 854 MB STEP file and a
+        manageable one.
+        """
+        ta = self.trim_a
+        tc = self.cone_c - self.trim_r
+        la = self.cone_a - ta          # the plateau's start, material frame
+        lb = self.cone_b - ta          # the plateau's end, material frame
+        L = tc - ta                   # the material's length
+        rb = self.r_bore
+        ro = self.r_out_max
+
+        c = [0.0]
+        # the tip cone: from (0, rb) up to (la, ro). The stations are
+        # placed on the LINE through those two points, so the ruled
+        # surface passes through both exactly.
+        for i in range(1, n_cone + 1):
+            f = i / n_cone
+            c.append(la * f)
+        # the plateau
+        for i in range(1, n_plateau + 1):
+            c.append(la + (lb - la) * i / n_plateau)
+        # the root cone: from (lb, ro) down to (L, rb). The root cone is
+        # STEEPER than the tip cone, so a station at a fixed fraction
+        # would chord the corner inward; instead each station is placed
+        # on the line through the corner (lb, ro) with the radius
+        # interpolated linearly in the radius.
+        for i in range(1, n_root + 1):
+            f = i / n_root
+            rr = ro + (rb - ro) * f
+            c.append(lb + (L - lb) * (ro - rr) / (ro - rb))
+        c.append(L)
+        c = [v for v in c if -1e-9 <= v <= L + 1e-9]
+        return sorted(set(round(v, 9) for v in c))
+
+
+@dataclass(frozen=True)
+class Layout29:
+    unit_count: int
+    dtheta_deg: float
+    b: float
+    p: float
+    a: float
+    gamma: float
+    c_factor: float
+    turns: float
+    length_mm: float
+    tip_dia_mm: float
+    base_dia_mm: float
+    taper_deg: float
+    l_vtip_mm: float
+    core_scale: float
+    core_r_tip: float
+    core_r_root: float
+    gap_factor: float
+    units: tuple
+    #: the core's law, as a function of x. **None MEANS THE LAYOUT'S
+    #: OWN PURE CONE** -- the law that `v29_core.py` shows cannot
+    #: deliver the paper's shape. When it is set, it is the law the
+    #: bore, the gap and the core all follow.
+    core_law: object = None
+
+    def unit(self, i: int) -> Unit29:
+        return self.units[i]
+
+    def core_radius_at(self, x: float) -> float:
+        """The core's radius at the axial position x.
+
+        **THE LAW IS THE PLUGIN'S, WHEN THERE IS ONE.** The law is
+        what the load demands; the layout's own pure cone is only the
+        fallback.
+        """
+        if self.core_law is not None:
+            return self.core_law(x)
+        return max(self.core_scale * (x + self.l_vtip_mm),
+                   ELASTIC_MIN_HALF_THICK)
+
+    def bore_radius_at(self, x: float) -> float:
+        return self.core_radius_at(x) + CORE_PRINTABLE_PAD
+
+    def radius_at(self, x: float) -> float:
+        """The arm's outer radius at the axial position x.
+
+        The units' outer radius follows the layout's own law: the
+        cell's plateau radius, scaled along the arm by gamma. The
+        layout stores it per unit, so this interpolates between the
+        units' plateau radii.
+        """
+        if x <= self.units[0].x_start:
+            return self.units[0].r_out_max
+        for j in range(1, len(self.units)):
+            u0 = self.units[j - 1]
+            u1 = self.units[j]
+            if x <= u1.x_start:
+                # the two units' plateau radii, blended across the gap
+                f = (x - u0.x_start) / max(1e-9, u1.x_start - u0.x_start)
+                return u0.r_out_max + (u1.r_out_max - u0.r_out_max) * f
+        return self.units[-1].r_out_max
+
+    def section_profile(self):
+        d = json.loads(SECTION_JSON.read_text(encoding="utf-8"))
+        return list(zip(d["theta_deg"], d["r_over_rmax"]))
+
+
+# ==========================================================================
+# The build
+# ==========================================================================
+def _hole_at(x_frac: float):
+    r = (TIP_HOLE_POS * TIP_DIA_MM / 2.0
+         + (BASE_HOLE_POS * BASE_DIA_MM / 2.0
+            - TIP_HOLE_POS * TIP_DIA_MM / 2.0) * x_frac)
+    d = TIP_HOLE_DIA + (BASE_HOLE_DIA - TIP_HOLE_DIA) * x_frac
+    return r, d
+
+
+def _cell_profile(sh, xl: float) -> float:
+    """The reference's cell profile at the cell's coordinate xl."""
+    if xl <= sh["a_j"]:
+        return sh["h_j"] * xl / sh["a_j"]
+    if xl <= sh["b_j"]:
+        return sh["h_j"]
+    return sh["h_j"] * (sh["c_j"] - xl) / (sh["c_j"] - sh["b_j"])
+
+
+def _build(b: float, p: float, a: float, core=None):
+    """Lay out the units, their trims, their gaps and the arm's span.
+
+    **THE CORE'S LAW IS A PLUGIN.** `core` is either None -- the
+    layout's own pure cone, which `v29_core.py` shows cannot deliver
+    the paper's shape -- or a pair (radii, mids), the per-unit core
+    radii and the axial positions they sit at.
+
+    **AND THE PLUGIN MAKES THE BUILD COUPLED.** The core's radius sets
+    the bore, the bore sets the trims, the trims set the gaps, the
+    gaps set the positions, and the positions set the lengths -- and
+    the lengths are what the core's law is sized from. So the plugin
+    is applied as a FIXED POINT: the build runs, the caller recomputes
+    the radii from the new lengths, and the build runs again.
+    """
+    dth = DTHETA_DEG
+    eb = math.exp(2.0 * math.pi * b)
+    taper = 2.0 * math.atan(b * (eb - 1.0)
+                             / (math.sqrt(1.0 + b * b) * (eb + 1.0)))
+    m_core = math.tan(ELASTIC_PERCENT / 100.0 * (taper / 2.0))
+    cf = c_factor(b, p)
+    gk = gap_factor(dth)
+
+    shapes = _layout_shapes(a, b, p, dth, N_UNITS)
+    l_vtip = cf * shapes[0]["h_j"] * math.sqrt(1.0 + b * b) / b
+
+    if core is None:
+        def core_r(x):
+            return max(m_core * (x + l_vtip), ELASTIC_MIN_HALF_THICK)
+    else:
+        radii, mids = core
+
+        def core_r(x):
+            """The plugin's law, interpolated between the units."""
+            if x <= mids[0]:
+                if len(radii) > 1:
+                    slope = ((radii[1] - radii[0])
+                             / max(1e-9, mids[1] - mids[0]))
+                else:
+                    slope = 0.0
+                return max(radii[0] + slope * (x - mids[0]),
+                           ELASTIC_MIN_HALF_THICK)
+            if x >= mids[-1]:
+                if len(radii) > 1:
+                    slope = ((radii[-1] - radii[-2])
+                             / max(1e-9, mids[-1] - mids[-2]))
+                else:
+                    slope = 0.0
+                return max(radii[-1] + slope * (x - mids[-1]),
+                           ELASTIC_MIN_HALF_THICK)
+            for i in range(1, len(radii)):
+                if x <= mids[i]:
+                    t = (x - mids[i - 1]) / max(1e-9, mids[i] - mids[i - 1])
+                    return radii[i - 1] + t * (radii[i] - radii[i - 1])
+            return radii[-1]
+
+    def bore_r(x):
+        return core_r(x) + CORE_PRINTABLE_PAD
+
+    # ---- the placement, iterated ---------------------------------------
+    sep = [0.0] * (N_UNITS - 1)
+    rows = []
+    for _ in range(60):
+        # the cells' positions
+        X = [0.0] * N_UNITS
+        for j in range(1, N_UNITS):
+            X[j] = X[j - 1] + shapes[j - 1]["c_j"] + sep[j - 1]
+        # the trims: where the cell's profile crosses the bore, plus a
+        # printable wall so that both end faces are real annuli rather
+        # than knife edges
+        trims = []
+        for j, sh in enumerate(shapes):
+            # the tip's trim: the profile rises from 0
+            lo, hi = 0.0, sh["a_j"]
+            for _ in range(60):
+                mid = 0.5 * (lo + hi)
+                if (_cell_profile(sh, mid)
+                        >= bore_r(X[j] + mid) + END_WALL):
+                    hi = mid
+                else:
+                    lo = mid
+            ta = 0.5 * (lo + hi)
+            # the root's trim: the profile falls to 0
+            lo, hi = 0.0, sh["c_j"] - sh["b_j"]
+            for _ in range(60):
+                mid = 0.5 * (lo + hi)
+                if (_cell_profile(sh, sh["c_j"] - mid)
+                        >= bore_r(X[j] + sh["c_j"] - mid) + END_WALL):
+                    hi = mid
+                else:
+                    lo = mid
+            tr = 0.5 * (lo + hi)
+            trims.append((ta, tr))
+        # the new separations: the material's gap must be the clearance
+        new_sep = []
+        for j in range(N_UNITS - 1):
+            x_joint = X[j] + shapes[j]["c_j"]
+            g = gk * bore_r(x_joint)
+            new_sep.append(g - trims[j][1] - trims[j + 1][0])
+        if max(abs(new_sep[i] - sep[i]) for i in range(len(sep))) < 1e-10:
+            sep = new_sep
+            break
+        sep = new_sep
+
+    # the final placement
+    X = [0.0] * N_UNITS
+    for j in range(1, N_UNITS):
+        X[j] = X[j - 1] + shapes[j - 1]["c_j"] + sep[j - 1]
+
+    rows = []
+    for j, sh in enumerate(shapes):
+        ta, tr = trims[j]
+        m_start = X[j] + ta
+        m_end = X[j] + sh["c_j"] - tr
+        rows.append({"X": X[j], "x_start": m_start, "x_end": m_end,
+                     "length": m_end - m_start, "cell_len": sh["c_j"],
+                     "h_j": sh["h_j"], "a_j": sh["a_j"], "b_j": sh["b_j"],
+                     "c_j": sh["c_j"], "trim_a": ta, "trim_r": tr,
+                     "rc": core_r(0.5 * (m_start + m_end)),
+                     "r_bore": bore_r(0.5 * (m_start + m_end)),
+                     "f": 0.5 * (m_start + m_end) / LENGTH_MM})
+    span = rows[-1]["x_end"] - rows[0]["x_start"]
+    return rows, span, l_vtip, taper, m_core, cf
+
+
+def _units_from_rows(rows, shapes, a):
+    """The units, from the build's rows.
+
+    **THE HOLE'S RADIUS COMES FROM THE UNIT'S POSITION**, not from the
+    layout's a, so the law's moments are right.
+    """
+    units = []
+    for j in range(len(rows)):
+        r = rows[j]
+        gap_before = (rows[j]["x_start"] - rows[j - 1]["x_end"]
+                      if j > 0 else 0.0)
+        a_hole, d_hole = _hole_at(r["f"])
+        h_j = r["h_j"]
+        r_hole = min(a_hole, h_j - d_hole / 2.0 - HOLE_WALL_MIN_MM)
+        hole_wall = h_j - r_hole - d_hole / 2.0
+        face = math.pi * (h_j ** 2 - r["r_bore"] ** 2)
+        units.append(Unit29(
+            index=j, x_start=r["x_start"], x_end=r["x_end"],
+            cell_x=r["X"], length=r["length"], gap_before=gap_before,
+            r_out_max=h_j, r_bore=r["r_bore"], core_r=r["rc"],
+            face_area=face, cable_hole_r=r_hole, cable_hole_d=d_hole,
+            hole_wall=hole_wall, cone_a=r["a_j"], cone_b=r["b_j"],
+            cone_c=r["c_j"], trim_a=r["trim_a"], trim_r=r["trim_r"]))
+    return units
+
+
+def solve_with_core(*, verbose: bool = True, e=None, drive=None):
+    """THE LAYOUT, WITH THE LOAD-DERIVED CORE LAW.
+
+    **THIS IS THE V29's REAL SOLVE.** The bare `solve()` uses the
+    layout's own pure cone for the core, and `v29_core.py` shows that
+    law cannot deliver the paper's shape: solved against the paper's
+    total curl, it puts 142.78 degrees in the tip's joint and 1.67 in
+    the root's, at 71.74 MPa against a 25 MPa yield.
+
+    The law here is sized from the motor's actual tension at each
+    joint, so every joint reaches the paper's 30 degrees -- and the
+    bore, the gaps and the arm's 1000 mm all follow from it.
+    """
+    if drive is None:
+        import _v29_drive as drive
+    if e is None:
+        import v29_core as vcore
+        e = vcore.CORE_E_MPA
+
+    lay = solve(verbose=False)
+    for _ in range(60):
+        law = _core_law_callable(lay, drive, e)
+        lay = solve(verbose=False, core_law=law)
+        law2 = _core_law_callable(lay, drive, e)
+        a = law([u.length for u in lay.units],
+                [u.cable_hole_r for u in lay.units])
+        b = law2([u.length for u in lay.units],
+                 [u.cable_hole_r for u in lay.units])
+        if max(abs(a[j] - b[j]) for j in range(len(a))) < 1e-9:
+            break
+    if verbose:
+        report(lay)
+    return lay
+
+
+def _core_law_callable(lay, drive, e):
+    """The law's callable, for the layout's fixed point.
+
+    It is a local copy of `v29_core.the_law_from_lengths`, so that
+    `v29_arm` does not have to import `v29_core` (which would be a
+    circular import: `v29_core` needs the layout's units).
+    """
+    n = lay.unit_count
+    dth = math.radians(lay.dtheta_deg)
+    theta = math.radians(lay.dtheta_deg)
+    mu = getattr(drive, "MU", 0.12)
+    growth = math.exp(mu * dth * (n - 1))
+    t_tip = 0.78 / (15.25 / 1000.0) / growth
+    tensions = [t_tip * math.exp(mu * dth * j) for j in range(n)]
+    total_target = theta * (n - 1)
+    scale = ((n - 1) * theta / total_target) ** 0.25
+
+    def law(lengths, hole_rs=None):
+        if hole_rs is None:
+            hole_rs = [lay.unit(j).cable_hole_r for j in range(n)]
+        shape = [(4.0 * tensions[j] * hole_rs[j] * lengths[j]
+                  / (math.pi * e * theta)) ** 0.25
+                 for j in range(n)]
+        return [shape[j] * scale for j in range(n)]
+
+    return law
+
+
+def solve(*, verbose: bool = True, core_law=None) -> Layout29:
+    """Solve the layout.
+
+    **THE CORE'S LAW IS OPTIONAL.** Without it, the layout uses its own
+    pure cone -- the law `v29_core.py` shows cannot deliver the
+    paper's shape (the tip's joint 142.78 degrees, the root's 1.67).
+    With it, the law is what the load demands.
+
+    **AND THE BUILD IS COUPLED TO THE LAW.** The core's radius sets the
+    bore, the bore sets the trims, the trims set the gaps, the gaps
+    set the positions, and the positions set the lengths -- and the
+    lengths are what the law is sized from. So when a law is given,
+    the build runs, the law is recomputed from the new lengths, and
+    the build runs again, until it stops moving.
+
+    THE FIXED POINT
+    ---------------
+    `core_law` is a callable that takes the list of units' lengths and
+    returns the per-unit core radii. It is called inside the loop, so
+    the law always sees the CURRENT lengths.
+    """
+    # ---- b: the base/tip radius ratio --------------------------------
+    target_rr = BASE_DIA_MM / TIP_DIA_MM
+    b = math.log(target_rr) / ((N_UNITS - 1) * math.radians(DTHETA_DEG))
+
+    def build(p, core=None):
+        sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
+        a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+        return _build(b, p, a, core)
+
+    # ---- p: the length, including the gaps ---------------------------
+    lo, hi = 0.02, 0.98
+    flo = build(lo)[1] - LENGTH_MM
+    fhi = build(hi)[1] - LENGTH_MM
+    assert flo * fhi < 0, "no solution for p"
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        fm = build(mid)[1] - LENGTH_MM
+        if flo * fm <= 0:
+            hi = mid
+        else:
+            lo, flo = mid, fm
+    p = 0.5 * (lo + hi)
+
+    # ---- the core's law, and the coupled build ------------------------
+    core = None
+    if core_law is not None:
+        # THE OUTER FIXED POINT. The core's radius sets the bore, the
+        # bore sets the trims, the trims set the gaps, the gaps set
+        # the span, and the span sets `p` -- and `p` sets the lengths,
+        # which the law is sized from. **SO `p` HAS TO BE RE-SOLVED
+        # INSIDE THE LOOP, NOT BEFORE IT.** The first version solved
+        # `p` once with the bare layout and then plugged the law in,
+        # and the span came out 998.31 mm instead of 1000.
+        for _ in range(60):
+            # ---- p, solved against the CURRENT core ----
+            def span_at(pp, cc):
+                sh = _layout_shapes(1.0, b, pp, DTHETA_DEG, N_UNITS)
+                aa = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+                return _build(b, pp, aa, cc)[1]
+
+            if core is None:
+                # the first pass: the bare layout, to get a starting p
+                lo_p, hi_p = 0.02, 0.98
+                flo = span_at(lo_p, None) - LENGTH_MM
+                fhi = span_at(hi_p, None) - LENGTH_MM
+            else:
+                lo_p, hi_p = 0.02, 0.98
+                flo = span_at(lo_p, core) - LENGTH_MM
+                fhi = span_at(hi_p, core) - LENGTH_MM
+            if flo * fhi > 0:
+                # the core is too big for the arm's length; fall back
+                # to the bracketing interval and let the loop settle
+                lo_p, hi_p = 0.02, 0.98
+            else:
+                for _ in range(40):
+                    mid = 0.5 * (lo_p + hi_p)
+                    fm = span_at(mid, core) - LENGTH_MM
+                    if flo * fm <= 0:
+                        hi_p = mid
+                    else:
+                        lo_p, flo = mid, fm
+            p = 0.5 * (lo_p + hi_p)
+
+            # ---- the build with the current p and core ----
+            sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
+            a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+            rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core)
+
+            if core is None:
+                # the law needs the units, so build them first
+                units_0 = _units_from_rows(rows, sh, a)
+                radii = core_law([u.length for u in units_0])
+                core = (radii, [u.mid for u in units_0])
+                continue
+
+            # ---- has it settled? ----
+            units_1 = _units_from_rows(rows, sh, a)
+            radii = core_law([u.length for u in units_1],
+                             [u.cable_hole_r for u in units_1])
+            mids = [u.mid for u in units_1]
+            delta = max(abs(radii[j] - core[0][j]) for j in range(N_UNITS))
+            delta_mid = max(abs(mids[j] - core[1][j]) for j in range(N_UNITS))
+            core = (radii, mids)
+            if delta < 1e-9 and delta_mid < 1e-9 and abs(span - LENGTH_MM) < 1e-6:
+                break
+        # the final build with the settled core
+        sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
+        a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+        rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core)
+    else:
+        rows, span, l_vtip, taper, m_core, cf = build(p)
+    sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
+    a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+
+    units = _units_from_rows(rows, None, None)
+
+    # the core's law, as a function of x, for the layout's use
+    if core is not None:
+        radii, mids = core
+
+        def the_core_law(x):
+            if x <= mids[0]:
+                slope = ((radii[1] - radii[0])
+                         / max(1e-9, mids[1] - mids[0])) if len(radii) > 1 else 0.0
+                return max(radii[0] + slope * (x - mids[0]),
+                           ELASTIC_MIN_HALF_THICK)
+            if x >= mids[-1]:
+                slope = ((radii[-1] - radii[-2])
+                         / max(1e-9, mids[-1] - mids[-2])) if len(radii) > 1 else 0.0
+                return max(radii[-1] + slope * (x - mids[-1]),
+                           ELASTIC_MIN_HALF_THICK)
+            for i in range(1, len(radii)):
+                if x <= mids[i]:
+                    t = (x - mids[i - 1]) / max(1e-9, mids[i] - mids[i - 1])
+                    return radii[i - 1] + t * (radii[i] - radii[i - 1])
+            return radii[-1]
+    else:
+        the_core_law = None
+
+    lay = Layout29(
+        unit_count=N_UNITS, dtheta_deg=DTHETA_DEG, b=b, p=p, a=a,
+        gamma=math.exp(b * math.radians(DTHETA_DEG)), c_factor=cf,
+        turns=1.0 + N_UNITS * DTHETA_DEG / 360.0,
+        length_mm=span, tip_dia_mm=2 * units[0].r_out_max,
+        base_dia_mm=2 * units[-1].r_out_max,
+        taper_deg=math.degrees(taper), l_vtip_mm=l_vtip,
+        core_scale=m_core, core_r_tip=units[0].core_r,
+        core_r_root=units[-1].core_r,
+        gap_factor=gap_factor(DTHETA_DEG), units=tuple(units),
+        core_law=the_core_law)
+
+    if verbose:
+        report(lay)
+    return lay
+
+
+def report(lay: Layout29) -> None:
+    print("=" * 78)
+    print("V29: THE 1 m THREE-CABLE ARM")
+    print("=" * 78)
+    print()
+    print("  THE PAPER'S FOUR NUMBERS, all met:")
+    print("     the units        %d        (the paper: 42)" % lay.unit_count)
+    print("     the tip's dia    %.4f mm  (the paper: 5 mm)"
+          % lay.tip_dia_mm)
+    print("     the base's dia   %.4f mm  (the paper: 12 cm)"
+          % lay.base_dia_mm)
+    print("     the length       %.4f mm  (the paper: 1 m)"
+          % lay.length_mm)
+    print()
+    print("  THE SOLVE")
+    print("     dTheta = %.4f deg (the paper's default)" % lay.dtheta_deg)
+    print("     b = %.9f   p = %.9f   a = %.6f mm"
+          % (lay.b, lay.p, lay.a))
+    print("     gamma = %.9f   c_factor = %.7f   the turns = %.6f"
+          % (lay.gamma, lay.c_factor, lay.turns))
+    print("     the taper = %.4f deg   l_vtip = %.4f mm"
+          % (lay.taper_deg, lay.l_vtip_mm))
+    print()
+    print("  THE JOINT'S CLEARANCE - DERIVED and MEASURED")
+    print("     derived:  g = 2*r_bore*tan(dTheta/2) = %.5f * r_bore"
+          % lay.gap_factor)
+    print("     measured: the author's model gives %.3f * r_bore"
+          % MEAS_GAP_OVER_BORE)
+    print()
+    print("  THE ELASTIC CORE (the reference's cone law, %.0f %%)"
+          % ELASTIC_PERCENT)
+    print("     m = %.7f   l_vtip = %.4f mm" % (lay.core_scale,
+                                                 lay.l_vtip_mm))
+    print("     the core's radius: %.4f mm (tip) .. %.4f mm (root)"
+          % (lay.core_r_tip, lay.core_r_root))
+    print("     the core's DIAMETER: %.4f mm (tip) .. %.4f mm (root)"
+          % (2 * lay.core_r_tip, 2 * lay.core_r_root))
+    print()
+    print("   j   x_start     x_end        L      the gap   r_out    r_bore"
+          "    the hole   the wall")
+    for j in (0, 1, 2, 5, 10, 20, 30, 39, 40, 41):
+        u = lay.unit(j)
+        print("  %3d %9.3f %9.3f %9.3f %9.3f %9.3f %9.3f %9.3f %9.3f"
+              % (j, u.x_start, u.x_end, u.length, u.gap_before, u.r_out_max,
+                 u.r_bore, u.cable_hole_r, u.hole_wall))
+    print()
+    print("  the total gap %.3f mm over %d joints"
+          % (sum(u.gap_before for u in lay.units), lay.unit_count))
+    print("  the smallest gap %.4f mm"
+          % min(u.gap_before for u in lay.units[1:]))
+    print("  the smallest hole wall %.4f mm"
+          % min(u.hole_wall for u in lay.units))
+    print("  the smallest bond area %.4f mm^2"
+          % min(u.face_area for u in lay.units))
+
+
+def main() -> int:
+    worst = check_against_the_reference()
+    print("  the fractional layout vs the reference's own code: %.3e mm"
+          % worst)
+    lay = solve()
+    OUT.write_text(json.dumps({
+        "dtheta_deg": lay.dtheta_deg, "b": lay.b, "p": lay.p, "a": lay.a,
+        "gamma": lay.gamma, "c_factor": lay.c_factor, "turns": lay.turns,
+        "length_mm": lay.length_mm, "tip_dia_mm": lay.tip_dia_mm,
+        "base_dia_mm": lay.base_dia_mm, "taper_deg": lay.taper_deg,
+        "l_vtip_mm": lay.l_vtip_mm, "core_scale": lay.core_scale,
+        "core_r_tip": lay.core_r_tip, "core_r_root": lay.core_r_root,
+        "gap_factor": lay.gap_factor,
+        "gap_measured_over_bore": MEAS_GAP_OVER_BORE,
+        "core_printable_pad_mm": CORE_PRINTABLE_PAD,
+        "hole_wall_min_mm": HOLE_WALL_MIN_MM,
+        "elastic_percent": ELASTIC_PERCENT,
+        "cable_count": CABLE_COUNT, "cable_dia_mm": CABLE_DIA,
+        "tip_hole_dia_mm": TIP_HOLE_DIA, "base_hole_dia_mm": BASE_HOLE_DIA,
+        "tip_hole_pos": TIP_HOLE_POS, "base_hole_pos": BASE_HOLE_POS,
+        "units": [u.__dict__ for u in lay.units],
+    }, indent=2, ensure_ascii=False, default=float), encoding="utf-8")
+    print()
+    print("written: %s" % OUT.name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

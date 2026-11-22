@@ -121,12 +121,31 @@ G = 9.81
 SAFETY = 2.0
 
 
+#: the drums' REAL volumes, measured on the built solids. The drums
+#: taper back to the bore at their ends, so a crude `r_out_max` ring
+#: OVERESTIMATES by 2.0x -- that first estimate (55.26 N) was wrong.
+DRUM_VOLUMES_MM3 = None
+
+
+def the_drum_volumes(lay):
+    """The drums' real volumes, built ONCE and cached."""
+    global DRUM_VOLUMES_MM3
+    if DRUM_VOLUMES_MM3 is None:
+        import _v29_cad as cad
+        DRUM_VOLUMES_MM3 = [cad.build_drum(lay, j).val().Volume()
+                            for j in range(lay.unit_count)]
+    return DRUM_VOLUMES_MM3
+
+
 def the_arm_weight(lay):
-    """The arm's weight, from the drums' own volumes."""
-    total = 0.0
-    for j in range(lay.unit_count):
-        u = lay.unit(j)
-        total += math.pi * (u.r_out_max ** 2 - u.r_bore ** 2) * u.length
+    """The arm's weight, from the drums' REAL volumes.
+
+    **THE DRUMS' REAL VOLUMES, MEASURED ON THE BUILT SOLIDS.** The
+    drums taper back to the bore at their ends, so a crude
+    `r_out_max` ring OVERESTIMATES by 2.0x. That first estimate
+    (55.26 N) was wrong; the real arm is 27.88 N in resin.
+    """
+    total = sum(the_drum_volumes(lay))
     return total / 1e9 * DRUM_RHO * G        # N
 
 
@@ -142,11 +161,10 @@ def the_demand(lay):
         u = lay.unit(j)
 
         # ---- the AXIAL demand: the weight hanging below this unit ----
-        beyond = 0.0
-        for k in range(j + 1, lay.unit_count):
-            uk = lay.unit(k)
-            beyond += (math.pi * (uk.r_out_max ** 2 - uk.r_bore ** 2)
-                       * uk.length)
+        # the weight is the drums' REAL volumes, measured on the built
+        # solids, not a crude ring estimate.
+        volumes = the_drum_volumes(lay)
+        beyond = sum(volumes[j + 1:])
         w_beyond = beyond / 1e9 * DRUM_RHO * G
         # the axial stress at the model's core radius
         a_model = math.pi * u.core_r ** 2
