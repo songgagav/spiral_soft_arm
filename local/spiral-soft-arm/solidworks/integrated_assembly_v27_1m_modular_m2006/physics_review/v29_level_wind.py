@@ -187,6 +187,37 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0):
     whole_wraps = int(math.ceil(wraps))
     groove_width = whole_wraps * LEVEL_WIND_PITCH_MM
     effective_radius = core_radius_mm + GROOVE_DEPTH_MM
+
+    # THE TANGENT POINT'S DRIFT. This is the number that decides
+    # whether the guide mechanism is needed at all.
+    #
+    # WITHOUT A GUIDE the cable lays down in LAYERS, each one on top
+    # of the last, so the wound radius grows by one cable's diameter
+    # per layer. The tangent point therefore moves from the first
+    # layer's radius to the last one's:
+    #
+    #     the drift = (the layers - 1) * the cable's diameter
+    #
+    # and the lever arm's error is that drift over the effective
+    # radius.
+    #
+    # WITH A GUIDE the cable is laid down side by side in one layer,
+    # the wound radius is constant, and the drift is zero.
+    #
+    # THE TRAVEL DECIDES IT. At the wrong travel of 758 mm there
+    # would be 9 layers and a 4.0 mm drift -- 26 % of the leverage --
+    # and the guide was clearly worth building. At the correct travel
+    # of 272.457 mm there are only 3 layers, the drift is 1.0 mm --
+    # 6.6 % -- AND THE 3 LAYERS FIT INSIDE THE GROOVE WITHOUT ANY
+    # GUIDE AT ALL (3 x 0.5 = 1.5 mm in a 1.575 mm groove).
+    #
+    # So the guide buys 6.6 % and costs five parts, three of which
+    # cannot be fitted in the drive pod at all.
+    layers = int(math.ceil(wraps))
+    drift = (layers - 1) * CABLE_DIA_MM
+    drift_fraction = drift / effective_radius
+    layers_width = layers * CABLE_DIA_MM
+
     return {
         "the_core_radius_mm": core_radius_mm,
         "the_groove_depth_mm": GROOVE_DEPTH_MM,
@@ -201,6 +232,12 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0):
         "the_cable_dia_mm": CABLE_DIA_MM,
         "the_pitch_mm": LEVEL_WIND_PITCH_MM,
         "the_guide_roller_min_radius_mm": CABLE_MIN_BEND_RADIUS_MM,
+        "the_layers_without_a_guide": layers,
+        "the_layers_width_mm": layers_width,
+        "the_layers_fit_in_the_groove": layers_width <= groove_width + 0.05,
+        "the_tangent_drift_mm": drift,
+        "the_tangent_drift_fraction": drift_fraction,
+        "the_guide_is_needed": not (layers_width <= groove_width + 0.05),
     }
 
 
@@ -211,9 +248,21 @@ def the_check(design: dict) -> list[str]:
         problems.append("the spool is %.2f mm long, too long for the"
                         " drive pod's mount"
                         % design["the_total_length_mm"])
-    # the guide's roller must clear the pod's wall
-    if design["the_guide_roller_min_radius_mm"] > 30.0:
-        problems.append("the guide roller cannot be fitted")
+    # THE GUIDE IS NOT NEEDED, AND IT COULD NOT BE FITTED. The
+    # groove's width is a whole number of wraps at the level-wind's
+    # pitch, but the cable LAYS DOWN IN LAYERS if there is no guide,
+    # and the layers have to fit in the groove.
+    #
+    # The check is that the layers fit -- that is the condition for
+    # dropping the guide.
+    if not design["the_layers_fit_in_the_groove"]:
+        problems.append("the %d layers need %.2f mm but the groove is"
+                        " only %.2f mm wide, so a guide is needed -- and"
+                        " no idler position that does the job is free"
+                        " in the drive pod"
+                        % (design["the_layers_without_a_guide"],
+                           design["the_layers_width_mm"],
+                           design["the_groove_width_mm"]))
     return problems
 
 
@@ -261,8 +310,34 @@ def main() -> int:
           % (design["the_flange_thickness_mm"], design["the_flange_radius_mm"]))
     print("     the total length        %.2f mm"
           % design["the_total_length_mm"])
-    print("     the guide roller        r >= %.1f mm (the cable's bend radius)"
-          % design["the_guide_roller_min_radius_mm"])
+    print()
+    print("  THE GUIDE IS NOT NEEDED")
+    print("     without a guide the cable lays down in LAYERS, each one")
+    print("     on top of the last, so the wound radius grows by one")
+    print("     cable's diameter per layer, and the exit tangent point")
+    print("     moves with it:")
+    print("       the layers             %d" % design["the_layers_without_a_guide"])
+    print("       the layers' width      %.3f mm" % design["the_layers_width_mm"])
+    print("       the groove's width     %.3f mm -> they %s"
+          % (design["the_groove_width_mm"],
+             "FIT" if design["the_layers_fit_in_the_groove"] else "DO NOT FIT"))
+    print("       the tangent drift      %.3f mm = %.1f %% of the leverage"
+          % (design["the_tangent_drift_mm"],
+             100.0 * design["the_tangent_drift_fraction"]))
+    print()
+    print("     THE GUIDE WAS SPECIFIED WHEN THE TRAVEL WAS WRONGLY")
+    print("     BELIEVED TO BE 758 mm. At that travel there would be 9")
+    print("     layers, a 4.0 mm drift and 26 %% of the leverage -- and a")
+    print("     guide would have been worth building. At the correct")
+    print("     travel of %.1f mm there are %d layers, the drift is %.1f %%,"
+          % (travel["the_travel_mm"], design["the_layers_without_a_guide"],
+             100.0 * design["the_tangent_drift_fraction"]))
+    print("     and the layers fit the groove unaided.")
+    print()
+    print("     AND IT COULD NOT BE FITTED: a boolean sweep of the idler")
+    print("     against the BUILT base found no free position that can")
+    print("     guide a cable running radially inward to the arm.")
+    print("     See v29_guide_sweep.py.")
     print()
 
     print("  THE POD'S CAVITY")
@@ -281,9 +356,10 @@ def main() -> int:
             print("     FAIL: %s" % problem)
         ok = False
     else:
-        print("     PASS: the spool holds the travel in ONE layer, the")
-        print("           effective radius stays constant, and the guide")
-        print("           roller clears the cable's bend radius.")
+        print("     PASS: the groove holds the travel, the layers fit it")
+        print("           without a guide, and the tangent drift is")
+        print("           %.1f %% of the leverage."
+              % (100.0 * design["the_tangent_drift_fraction"]))
     print()
 
     # ---- the contract's new values -------------------------------------

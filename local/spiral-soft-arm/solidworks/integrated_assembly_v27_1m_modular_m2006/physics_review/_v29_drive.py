@@ -378,19 +378,29 @@ def main() -> int:
     print("        the travel and the arm's leverage is constant.")
     print()
 
-    # ---- 7. the guide roller -------------------------------------------
-    print("  7. THE GUIDE ROLLER (the cable's exit)")
-    print("     the cable leaves the arm's base at the hole's radius")
-    print("     %.4f mm and must reach the spool's tangent point." % lay.unit(0).cable_hole_r)
-    print("     the base's hole's radius: %.4f mm" % lay.unit(n - 1).cable_hole_r)
-    print("     a single-layer spool keeps the tangent point FIXED, so the")
-    print("     guide roller only has to take the cable's direction change.")
-    print("     the roller's minimum radius: %.1f mm (the cable's bend"
-          % level["the_guide_roller_min_radius_mm"])
-    print("     radius at 5x the drum's diameter)")
-    print("     the roller must be on the ARM's side of the spool's flange,")
-    print("     or the cable leaves the flange and the tangent point is at")
-    print("     the flange's radius -- and then the leverage drifts.")
+    # ---- 7. the guide --------------------------------------------------
+    # THE GUIDE IS NOT BUILT. It was specified when the travel was
+    # wrongly believed to be 758 mm, where a bare spool would drift
+    # 26 % of the leverage. At the correct travel the spool builds 3
+    # layers, they fit the 1.575 mm groove unaided, and the drift is
+    # 6.6 %. And a boolean sweep against the built base found no
+    # free position for an idler that could guide the cable at all.
+    print("  7. THE GUIDE")
+    print("     NONE. The cable leaves the spool at its BOTTOM, at")
+    print("     (110, 0, 2.50), and runs radially INWARD to the arm's")
+    print("     inlet at (55, 0, 2.50) -- a straight 55 mm span that")
+    print("     never crosses either flange. So the cable leaves the")
+    print("     GROOVE's floor naturally, and the tangent point's")
+    print("     position is what has to be watched, not the cable's path.")
+    print("     the drift without a guide: %.3f mm = %.1f %% of the leverage"
+          % (level["the_tangent_drift_mm"],
+             100.0 * level["the_tangent_drift_fraction"]))
+    print("     the %d layers need %.3f mm and the groove is %.3f mm:"
+          % (level["the_layers_without_a_guide"],
+             level["the_layers_width_mm"], level["the_groove_width_mm"]))
+    print("       %s" % ("THEY FIT, so no guide is needed"
+                        if level["the_layers_fit_in_the_groove"]
+                        else "THEY DO NOT FIT, so a guide IS needed"))
     print()
 
     # ---- 8. the summary -------------------------------------------------

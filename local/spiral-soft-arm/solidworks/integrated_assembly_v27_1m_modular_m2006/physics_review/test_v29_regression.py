@@ -243,6 +243,48 @@ class V29SpoolTests(unittest.TestCase):
         self.assertGreaterEqual(data["the_wraps_that_fit"],
                                 data["the_wraps_needed"])
 
+    def test_the_layers_fit_the_groove_without_a_guide(self) -> None:
+        """THE GUIDE IS DROPPED, AND THIS IS WHY.
+
+        Without a guide the cable lays down in LAYERS, so the wound
+        radius grows and the exit tangent point drifts. The guide was
+        specified when the travel was wrongly believed to be 758 mm,
+        where the drift would have been 26 % of the leverage.
+
+        At the CORRECT travel the spool builds only 3 layers, they
+        fit the 1.575 mm groove unaided, and the drift is 6.6 %. So
+        the guide buys 6.6 % for five extra parts -- three of which
+        cannot be fitted in the drive pod at all.
+        """
+        import v29_level_wind
+
+        travel = v29_level_wind.the_travel()
+        design = v29_level_wind.the_design(travel["the_travel_mm"])
+
+        self.assertTrue(design["the_layers_fit_in_the_groove"],
+                        "the %d layers need %.3f mm but the groove is"
+                        " %.3f mm -- a guide would be needed, and none"
+                        " can be fitted"
+                        % (design["the_layers_without_a_guide"],
+                           design["the_layers_width_mm"],
+                           design["the_groove_width_mm"]))
+        self.assertLess(design["the_tangent_drift_fraction"], 0.15,
+                        "the tangent drift is %.1f %% of the leverage"
+                        % (100.0 * design["the_tangent_drift_fraction"]))
+
+    def test_the_contract_does_not_demand_a_guide(self) -> None:
+        """The contract must not carry a requirement that cannot be
+        met. It was silently demanding a 25 mm roller on the arm's
+        side of the flange, and no such roller fits."""
+        import v29_contract
+
+        contract = v29_contract.the_v29_contract()
+        self.assertIsNone(
+            contract.integration.get("level_wind_guide_roller_radius_mm"),
+            "the contract still specifies a guide roller")
+        self.assertIn("NONE", contract.integration["level_wind_guide_side"])
+        self.assertEqual(v29_contract.the_check(contract), [])
+
 
 class V29DriveTests(unittest.TestCase):
     """The drive: the tension, the friction, the travel."""
