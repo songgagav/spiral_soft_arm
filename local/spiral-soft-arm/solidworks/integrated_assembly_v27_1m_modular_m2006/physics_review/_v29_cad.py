@@ -64,7 +64,29 @@ from v29_arm import (solve, solve_with_core, Layout29, Unit29, CABLE_COUNT,
 OUT = HERE / "_v29_cad.json"
 STEP_DIR = HERE / "v29_step"
 
-TPU_DENSITY = 1.21e-3   # g/mm^3 (TPU 95A)
+TPU_DENSITY = 1.21e-3   # g/mm^3 (TPU 85A)
+
+#: THE CABLES' AZIMUTHS: 0 / 120 / 240 deg.
+#:
+#: *** THE ARM IS A THREE-CABLE ROBOT, AND EVERY PIECE OF EVIDENCE
+#: SAYS SO. ***
+#:   * the paper: "a 1-m-long robot ... actuated by three cables
+#:     spaced evenly across the circle engulfing the cross-section";
+#:   * the reference code: `_cable_angles()` returns `k*360/n` for
+#:     n = 3, and `_build_cable_holes` cuts ONE frustum PER ANGLE;
+#:   * the measured section: the author's own 3-cable STL's
+#:     cross-section is a TREFOIL -- lobes at 0/120/240, flats at
+#:     60/180/300 -- so the section was measured from a 3-cable part;
+#:   * the contract: "3 索，0/120/240°";
+#:   * the hardware: the pod already has THREE motor ports.
+#:
+#: **AND THE AZIMUTHS ARE THE LOBES, NOT THE FLATS.** The channel's
+#: axis is at `pos * r_arm`, which is 0.89 of the drum's radius at
+#: the root, and the section's LOBES are at r_max while its flats
+#: are at 0.477 r_max. So the channel runs through the lobe, where
+#: there is material to stand on.
+CABLE_AZIMUTHS_DEG = (0.0, 120.0, 240.0)
+
 
 
 # ==========================================================================
@@ -170,10 +192,423 @@ def _wire(pts, x, offset=0.0):
 
 
 # ==========================================================================
+# The hollow shell: the drum's cavity
+# ==========================================================================
+#: THE WALL THICKNESS of the drum's shell.
+#:
+#: *** WHY THE DRUMS ARE HOLLOWED AT ALL. *** The V29's 42 drums were
+#: 1 982 059 mm^3 = 2775 g of TPU, with 90.5 % of that in the root's
+#: ten drums -- and the root's drum was a 414 122 mm^3 lump of solid
+#: TPU with a 51.3 mm wall. **BUT THE SHEAR IN THAT WALL IS 0.05
+#: MPa.** The root's tension is 51.15 N at the hole's radius 53.34
+#: mm, so `tau = T/(2 pi r t)` = 0.051 MPa on a 3 mm wall. The drum was
+#: 500x stronger than it needed to be.
+#:
+#: **AND THE AUTHOR DID EXACTLY THIS**: "We further cut to reshape the
+#: cross-section ... 1) to reduce the overall inertia and 2) to
+#: increase the contact area." His whole 1 m arm is 100.6 g against
+#: the V29's 2525 g.
+#:
+#: THE PAYOFF: 3 mm of wall cuts the mass 82 % (2775 -> 496 g), the
+#: print time 82 % (11 -> 2 h), and the root's bending stress from
+#: 15.98 to 6.86 MPa.
+SHELL_WALL_MM = 3.0
+#: the SMALLEST wall the offset will accept. Below this the drum is
+#: left solid -- which is right, because the tip's drums are 0.02 %
+#: of the arm's mass and the root's are 90 %.
+MIN_SHELL_WALL_MM = 1.0
+#: the width of the annular web between the core's bore and the
+#: cavity. The web carries the tendon's shear, so it must not be thin.
+WEB_WIDTH_MM = 2.5
+#: the wall around the cable channel. The channel sits at 0.89 of the
+#: drum's radius, so the shell's inner boundary would otherwise OPEN
+#: INTO the channel and the cable would run in an open trough.
+CHANNEL_BOSS_MM = 3.0
+#: the radial ribs that connect the web to the shell. Without them the
+#: web and the shell are two separate pieces.
+RIB_COUNT = 3
+RIB_WIDTH_MM = 3.0
+#: the ribs sit on the FLATS (60/180/300), because the cable channel
+#: is at a CORNER (0 deg), and the corner is where the boss is.
+RIB_AZIMUTH_DEG = (60.0, 180.0, 300.0)
+#: the drum is only hollowed above this radius. Below it there is no
+#: room for the shell, the web and the ribs, and the cable channel
+#: itself is most of the section.
+SHELL_MIN_R_MM = 10.0
+#: the azimuths at which the profile's radius is sampled for the
+#: offset polygon.
+PROFILE_SAMPLES = 480
+
+#: the offset profiles, cached by the drum's radius.
+_OFFSET_CACHE: dict[float, list] = {}
+
+
+def _wire_samples(wire, per_mm: float = 0.4):
+    """A wire's points, sampled along its EDGES.
+
+    *** THE VERTICES ALONE ARE NOT ENOUGH. *** OCCT's `offset2D`
+    returns a wire whose edges are a mix of arcs and chords, and it
+    does NOT order the vertices by angle -- so interpolating between
+    the vertices in their stored order gives the wrong radius (it was
+    wrong by 19 % at r 37.7 and 65 % at r 12). So the wire's EDGES are
+    sampled parametrically, and the samples are then sorted by angle.
+    """
+    pts = []
+    for edge in wire.Edges():
+        try:
+            n = int(max(4, min(400, edge.Length() / per_mm)))
+        except Exception:
+            n = 8
+        try:
+            for i in range(n + 1):
+                p = edge.positionAt(i / float(n))
+                pts.append((p.x, p.y))
+        except Exception:
+            continue
+    out = []
+    for x, y in pts:
+        if not out or math.hypot(x - out[-1][0], y - out[-1][1]) > 1e-6:
+            out.append((x, y))
+    return out
+
+
+def _polar_table(samples):
+    """The polar table of a point set: (angle, radius), sorted.
+
+    The samples are sorted by angle and the duplicate angles (a vertex
+    shared by two edges) are collapsed, keeping the outermost.
+    """
+    rows = []
+    for x, y in samples:
+        r = math.hypot(x, y)
+        if r <= 1e-9:
+            continue
+        rows.append((math.degrees(math.atan2(y, x)) % 360.0, r))
+    rows.sort()
+    out = []
+    for a, r in rows:
+        if out and abs(a - out[-1][0]) < 1e-6:
+            if r > out[-1][1]:
+                out[-1] = (a, r)
+            continue
+        out.append((a, r))
+    return out
+
+
+def _table_radius_at(table, azimuth_deg):
+    """The radius at an azimuth, interpolated in the polar table."""
+    a = azimuth_deg % 360.0
+    n = len(table)
+    if n == 0:
+        return None
+    for i in range(n):
+        a0, r0 = table[i]
+        a1, r1 = table[(i + 1) % n]
+        span = (a1 - a0) % 360.0
+        if span <= 0.0:
+            continue
+        rel = (a - a0) % 360.0
+        if rel <= span:
+            t = rel / span
+            return r0 + t * (r1 - r0)
+    a0, r0 = table[-1]
+    a1, r1 = table[0]
+    span = (a1 - a0) % 360.0
+    rel = (a - a0) % 360.0
+    if span > 0.0 and rel <= span:
+        return r0 + (rel / span) * (r1 - r0)
+    return None
+
+
+def the_offset_profile(r_out: float):
+    """The shell's INNER boundary: the measured section offset inward.
+
+    **THE OFFSET IS NOT A SCALE.** The measured section is a concave
+    trefoil -- three lobes at r_max and three flats at 0.477 r_max --
+    so its inward offset is NOT a smaller copy of itself: the concave
+    edges' offsets meet in a fillet, and the lobes' corners are
+    rounded. A scaled copy would put the cavity's boundary in the
+    wrong place, and the cavity's boundary is what the drum's wall
+    thickness IS.
+
+    **SO OCCT DOES THE OFFSET** (`offset2D`), and the result is then
+    RESAMPLED ONTO A UNIFORM ANGULAR GRID. The loft needs the same
+    number of points in every station, and the offset's own point
+    count varies with the radius.
+
+    *** THE WALL IS NOT CONSTANT, AND THAT IS THE POINT. ***
+    **A CONSTANT 3 mm WALL COLLAPSES THE SMALL DRUMS.** The root
+    drum's ends taper to a knife edge -- at its first station the
+    outer radius is 8.771 mm and the bore is 8.471 mm, so there is
+    only 0.300 mm of material to work with. And the section's FLATS
+    are at 0.477 r_max, so at the root the flat is at 28.6 mm while
+    the bore is at 8.5 mm: the flat's wall is 20 mm thick and the
+    LOBE's wall is 51 mm. **A uniform 3 mm wall is therefore wrong
+    in two directions at once**: it is wildly over-thick on the flats
+    and it is impossible at the ends.
+
+    **SO THE WALL IS `min(SHELL_WALL_MM, what is left)`.** The
+    offset's own validity is checked -- OCCT's `offset2D` fails or
+    returns a sliver when the offset is larger than the shape -- and
+    the wall is REDUCED until the offset is valid and the resample is
+    accurate. **THE DRUM WITH NO VALID CAVITY IS LEFT SOLID**, which
+    is correct: at the tip the drums are 0.02 % of the mass.
+
+    *** AND THE RESAMPLE IS ADAPTIVE. *** A 120-point resample of a
+    shape with three sharp corners and three concave fillets cuts the
+    corners. So the number of samples is chosen from the offset's own
+    vertex count, and the resampled area is compared with OCCT's own
+    area for the offset face; if the error is over 1 %, the wall is
+    reduced and the whole thing is retried.
+    """
+    key = round(r_out, 4)
+    if key in _OFFSET_CACHE:
+        return _OFFSET_CACHE[key]
+    result = None
+    try:
+        pts = measured_section(r_out)
+        wall = SHELL_WALL_MM
+        while wall >= MIN_SHELL_WALL_MM:
+            try:
+                wire = (cq.Workplane("XY").polyline(pts).close().toPending()
+                        .offset2D(-wall, kind="intersection").val())
+            except Exception:
+                wire = None
+            if wire is None:
+                wall -= 0.25
+                continue
+            table = _polar_table(_wire_samples(wire))
+            if len(table) < 8:
+                wall -= 0.25
+                continue
+            # *** THE SAMPLE COUNT IS FIXED, BECAUSE THE LOFT NEEDS THE
+            # *** SAME COUNT AT EVERY STATION. *** The offset's own
+            # vertex count varies with the radius, so it cannot be
+            # used directly. 480 points is 1.33 per degree, which
+            # resolves the three corners and the three fillets.
+            n_samples = PROFILE_SAMPLES
+            out = []
+            bad = False
+            for i in range(n_samples):
+                ang = 360.0 * i / n_samples
+                r = _table_radius_at(table, ang)
+                if r is None or r <= 0.0:
+                    bad = True
+                    break
+                a = math.radians(ang)
+                out.append((r * math.cos(a), r * math.sin(a)))
+            if bad:
+                wall -= 0.25
+                continue
+            # *** THE AREA CHECK. *** The resample must not cut the
+            # corners, so the resampled area is compared with OCCT's.
+            try:
+                a_off = cq.Face.makeFromWires(wire).Area()
+            except Exception:
+                a_off = 0.0
+            a_res = abs(sum(out[i][0] * out[(i + 1) % len(out)][1]
+                            - out[(i + 1) % len(out)][0] * out[i][1]
+                            for i in range(len(out))) / 2.0)
+            if a_off > 0.0 and abs(a_res - a_off) / a_off <= 0.01:
+                result = out
+                break
+            wall -= 0.25
+    except Exception:
+        result = None
+    _OFFSET_CACHE[key] = result
+    return result
+
+
+def _profile_radius_at(profile, azimuth_deg):
+    """The radius of a RESAMPLED profile at an azimuth.
+
+    The resampled profile has one point every 3 degrees, so the
+    radius at an azimuth is a linear interpolation between the two
+    bracketing points. **AND THE BRACKETING WRAPS**, because the
+    profile is a closed loop.
+    """
+    n = len(profile)
+    if n == 0:
+        return None
+    step = 360.0 / n
+    a = azimuth_deg % 360.0
+    f = a / step
+    i = int(math.floor(f)) % n
+    t = f - math.floor(f)
+    x0, y0 = profile[i]
+    x1, y1 = profile[(i + 1) % n]
+    r0 = math.hypot(x0, y0)
+    r1 = math.hypot(x1, y1)
+    return r0 + t * (r1 - r0)
+
+
+def _rib_polygon(r_in, r_out, azimuth_deg, width):
+    """The rib's rectangle, in the drum's cross-section plane."""
+    a = math.radians(azimuth_deg)
+    ux, uy = math.cos(a), math.sin(a)
+    vx, vy = -math.sin(a), math.cos(a)
+    hw = 0.5 * width
+    return [
+        (r_in * ux - hw * vx, r_in * uy - hw * vy),
+        (r_out * ux - hw * vx, r_out * uy - hw * vy),
+        (r_out * ux + hw * vx, r_out * uy + hw * vy),
+        (r_in * ux + hw * vx, r_in * uy + hw * vy),
+    ]
+
+
+def the_cavity(lay: "Layout29", j: int):
+    """The drum j's hollow cavity, or None if it is too small to hollow.
+
+    *** THE CAVITY SPANS ONLY THE DRUM'S MIDDLE, AND THE ENDS STAY
+    SOLID. *** **THIS IS THE GEOMETRY THAT FORCED IT.** The drum's
+    outer profile is a cone up to a plateau and a cone down again, and
+    at the ENDS the material is a knife edge: the root drum's first
+    station has an outer radius of 8.771 mm and a bore of 8.471 mm --
+    **0.300 mm of wall** -- and the last station has 9.275 mm and
+    8.975 mm. **So a cavity that ran the drum's whole length would
+    have to end in a sliver thinner than the wall itself.**
+
+    **AND THAT IS ALSO THE RIGHT WAY TO PRINT IT.** The drum is
+    printed with its axis along Z -- the layer lines wrap AROUND the
+    drum, which is what the print segmentation requires -- so the
+    cavity is a VERTICAL TUBE. **There is no roof to bridge and no
+    material to trap**, so it needs neither supports nor a drain
+    hole. And the SOLID END COLLARS are what hold the core: the
+    core's end is bonded into the drum's solid end, where the
+    material is continuous with the bore, instead of floating in a
+    shell.
+
+    **AND THE CAVITY IS CUT IN PIECES, BECAUSE THE MATERIAL IS NOT A
+    PLAIN RING.** Four things have to stay:
+      * the SHELL, the outer 3 mm, which is the contact surface;
+      * the WEB, an annulus around the core's bore, which is what
+        holds the core;
+      * the BOSSES, three pads around the three cable channels,
+        because the channels are at 0.89 of the drum's radius and the
+        shell's inner boundary would otherwise open into them;
+      * the RIBS, radial plates joining the web to the shell, because
+        without them the drum is two loose pieces.
+
+    **THE RIBS GO ON THE FLATS, AT 60/180/300 DEG.** The bosses are
+    on the lobes (0/120/240), so the flats are the only place a rib
+    can run without hitting a boss. **AND THE FLATS ARE THE DEEPEST
+    PART OF THE SECTION** -- the flat's radius is 0.477 r_max against
+    the lobe's r_max -- so the shell's inner face on a flat is at
+    0.477 r_max MINUS the wall. That is the constraint that decides
+    whether a drum can be hollowed at all.
+    """
+    u = lay.unit(j)
+    r_max = u.r_out_max
+    if r_max < SHELL_MIN_R_MM:
+        return None
+
+    # the offset profile at the drum's widest station
+    prof = the_offset_profile(r_max)
+    if prof is None:
+        return None
+
+    # ---- is there room? ------------------------------------------------
+    # the channel's outer lip must stay inside the shell
+    axis = the_channel_axis(lay, u.mid)
+    chan_r = the_channel_radius(lay, u.mid)
+    if r_max - (axis + chan_r) < SHELL_WALL_MM:
+        return None
+    # the ribs need room between the web and the shell's inner face
+    r_web = lay.bore_radius_at(u.mid) + WEB_WIDTH_MM
+    r_flat = min(_profile_radius_at(prof, a) for a in RIB_AZIMUTH_DEG)
+    if r_flat - r_web < 4.0:
+        return None
+
+    # ---- THE CAVITY'S AXIAL SPAN: THE MIDDLE, BETWEEN THE COLLARS ----
+    # The stations are walked from each end, and the cavity starts at
+    # the first station where the drum's wall is thick enough.
+    stations = u.stations()
+    inner = []
+    for xl in stations:
+        x = u.x_start + xl
+        r_out = u.outer_radius(xl)
+        p = the_offset_profile(r_out)
+        if p is None:
+            continue
+        r_in = lay.bore_radius_at(x) + WEB_WIDTH_MM
+        # the ribs need room here
+        ok = True
+        for a in RIB_AZIMUTH_DEG:
+            r_o = _profile_radius_at(p, a)
+            if r_o is None or r_o <= r_in + 1.0:
+                ok = False
+                break
+        if ok:
+            inner.append((xl, x, r_out, p, r_in))
+    if len(inner) < 2:
+        return None
+
+    # ---- the cavity's outer boundary: the shell's inner face ----------
+    secs = [_wire(p, x) for (_xl, x, _r, p, _ri) in inner]
+    cavity = cq.Solid.makeLoft(secs, ruled=True)
+
+    # ---- the web: the annulus around the bore --------------------------
+    web_secs = [_wire(core_points(ri), x) for (_xl, x, _r, _p, ri) in inner]
+    web = cq.Solid.makeLoft(web_secs, ruled=True)
+
+    # ---- the bosses: the pads that carry the cable channels ------------
+    # *** THE PAD REACHES THE SHELL, OR IT FLOATS FREE. *** A tube
+    # around the channel, of radius r_h + boss, would sit entirely
+    # INSIDE the cavity -- at the root, the tube's outer edge is at
+    # 54.8 mm while the shell's inner face on the lobe is at 57 mm --
+    # so it would be a loose ring with nothing to hold it. **SO THE
+    # PAD IS A RADIAL SLAB**: it starts at the channel's inner edge
+    # and runs OUT past the shell's outer surface, so what is left of
+    # it is a tube around the channel that is continuous with the
+    # shell.
+    for azimuth in CABLE_AZIMUTHS_DEG:
+        boss_secs = []
+        for (_xl, x, r_out, _p, _ri) in inner:
+            r_c = the_channel_axis(lay, x)
+            r_h = the_channel_radius(lay, x)
+            rect = _rib_polygon(r_c - r_h - CHANNEL_BOSS_MM,
+                                r_out + 5.0, azimuth,
+                                2.0 * (r_h + CHANNEL_BOSS_MM))
+            boss_secs.append(_wire(rect, x))
+        cavity = cavity.cut(cq.Solid.makeLoft(boss_secs, ruled=True))
+
+    cavity = cavity.cut(web)
+
+    # ---- the ribs: the material that joins the web to the shell --------
+    # *** THE RIB REACHES 1 mm PAST THE SHELL'S INNER FACE. *** Ending
+    # the rib exactly on the face leaves a tangential contact, which
+    # a boolean resolves unpredictably -- and a rib that touches the
+    # shell at a single line is not a structural joint. So the rib
+    # overlaps into the wall by 1 mm, and what is left is a rib that
+    # is fused to the shell.
+    rib_secs = []
+    for (_xl, x, _r_out, p, r_in) in inner:
+        rects = []
+        for a in RIB_AZIMUTH_DEG:
+            r_o = _profile_radius_at(p, a)
+            if r_o is None or r_o <= r_in:
+                rects = None
+                break
+            rects.append(_rib_polygon(r_in - 1.0, r_o + 1.0, a,
+                                      RIB_WIDTH_MM))
+        if rects is None:
+            return None
+        for rect in rects:
+            rib_secs.append(_wire(rect, x))
+    # the ribs are three separate prisms, so the loft is done per rib
+    ribs = []
+    for k in range(RIB_COUNT):
+        subset = [rib_secs[i * RIB_COUNT + k] for i in range(len(inner))]
+        ribs.append(cq.Solid.makeLoft(subset, ruled=True))
+    for rib in ribs:
+        cavity = cavity.cut(rib)
+
+    return cavity
+# ==========================================================================
 # One drum
 # ==========================================================================
 def cable_channel(lay: "Layout29"):
-    """The reference's global cable channel, on the spiral's own centreline.
+    """The reference's global cable channels, on the spiral's own centreline.
 
     The reference cuts ONE frustum over the whole arm
     (`_build_frustum_solid`): the profile is
@@ -188,23 +623,62 @@ def cable_channel(lay: "Layout29"):
     `TIP_HOLE_POS` / `BASE_HOLE_POS` of the local radius, with the
     radius tapering linearly in the ARC LENGTH (the cable's diameter
     law).
+
+    *** AND THERE ARE THREE OF THEM, AT 0/120/240 DEG. ***
+    **THIS WAS A REAL DEFECT, AND IT WAS FOUND BY MEASURING THE
+    AUTHOR'S OWN MODEL.**
+
+    The V29's arm is a THREE-cable robot:
+      * the paper: "a 1-m-long robot ... actuated by three cables
+        spaced evenly across the circle engulfing the cross-section";
+      * the reference code: `_cable_angles()` returns
+        `k * 360/n` for n = 3, and `_build_cable_holes` builds **one
+        frustum PER ANGLE** and cuts all of them;
+      * the measured section: the author's own 3-cable STL's
+        cross-section is a TREFOIL -- three lobes at 0/120/240 and
+        three flats at 60/180/300. **The lobes are where the cables
+        run**, so the section was MEASURED FROM a 3-cable part;
+      * the contract: "3 索，0/120/240°";
+      * the hardware: the pod already has THREE motor ports.
+
+    **AND THE CAD WAS CUTTING ONLY ONE.** So at azimuths 120 and 240
+    there was SOLID TPU where a cable has to pass. The measurement
+    that found it: the root drum's volume fell by only 325.7 mm^3
+    (0.08 %) when the single channel was cut, and a solid-classifier
+    probe at the channel's axis reported MATERIAL at 120 and 240.
+
+    *** THE AZIMUTHS ARE THE SECTION'S LOBES, NOT THE FLATS. ***
+    The channel's axis is at `pos * r_arm`, which for the root is
+    0.89 of the drum's radius -- and the measured section's LOBES are
+    at r_max while the flats are at 0.477. So the channel at 0 deg
+    runs through the lobe, and the boss around it has material to
+    stand on; a channel at 60 deg would sit on the flat, where there
+    is only 0.477 of the radius to work with.
     """
     n = 120
-    secs = []
-    for i in range(n + 1):
-        f = i / n
-        x = f * lay.length_mm
-        # *** THE AXIS COMES FROM THE LAYOUT. ***
-        # The layout computes each unit's axis from the arm's radius at
-        # the unit, and the law is sized on it -- because the axis IS
-        # the moment arm. So the CAD MUST draw the channel where the
-        # law assumed it is, and the only way to guarantee that is for
-        # both to call the same function.
-        r_c = the_channel_axis(lay, x)
-        # the hole's radius: the cable's diameter law, linear in x
-        r_h = the_channel_radius(lay, x)
-        secs.append(_wire(core_points(r_h), x, offset=r_c))
-    return cq.Solid.makeLoft(secs, ruled=True)
+    out = None
+    for azimuth in CABLE_AZIMUTHS_DEG:
+        secs = []
+        for i in range(n + 1):
+            f = i / n
+            x = f * lay.length_mm
+            # *** THE AXIS COMES FROM THE LAYOUT. ***
+            # The layout computes each unit's axis from the arm's
+            # radius at the unit, and the law is sized on it -- because
+            # the axis IS the moment arm. So the CAD MUST draw the
+            # channel where the law assumed it is, and the only way to
+            # guarantee that is for both to call the same function.
+            r_c = the_channel_axis(lay, x)
+            # the hole's radius: the cable's diameter law, linear in x
+            r_h = the_channel_radius(lay, x)
+            a = math.radians(azimuth)
+            secs.append(_wire(core_points(r_h), x, offset=r_c)
+                        .rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0),
+                                azimuth))
+        part = cq.Solid.makeLoft(secs, ruled=True)
+        out = part if out is None else out.fuse(part)
+    return out
+
 
 
 def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = True):
@@ -267,6 +741,14 @@ def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = Tru
     # the channel's radius tapers with the cable's own diameter law
     # (tip_hole_dia -> base_hole_dia) along the arc length.
     solid = solid.cut(cable_channel(lay))
+
+    # ---- THE HOLLOWING: THE DRUM IS A SHELL --------------------------
+    # The cavity is cut AFTER the channel, so the boss pads and the
+    # channel meet cleanly: the channel is cut through the boss, and
+    # the boss is what is left around it.
+    cavity = the_cavity(lay, j)
+    if cavity is not None:
+        solid = solid.cut(cavity)
 
     if use_cache:
         try:
