@@ -1,0 +1,106 @@
+{
+  "the_coupons": [
+    {
+      "the_id": "C1",
+      "the_name": "the core's diameter",
+      "the_question": "what diameter does the printer actually produce, against the model's prediction",
+      "the_parts": 8,
+      "the_detail": [
+        {
+          "the_unit": 1,
+          "the_model_diameter_mm": 0.43410120922417705,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 3,
+          "the_model_diameter_mm": 0.5268006383925038,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 5,
+          "the_model_diameter_mm": 0.6357405279139081,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 10,
+          "the_model_diameter_mm": 0.9981560544280728,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 20,
+          "the_model_diameter_mm": 2.3359442321244086,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 30,
+          "the_model_diameter_mm": 5.2643912026904545,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 39,
+          "the_model_diameter_mm": 10.762688197549757,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        },
+        {
+          "the_unit": 41,
+          "the_model_diameter_mm": 12.60058581084913,
+          "the_measured_diameter_mm": null,
+          "the_length_mm": 30.0,
+          "the_stiffness_error": null
+        }
+      ],
+      "the_material": "TPU 95A, eSUN eTPU",
+      "the_measure": "a micrometer, at three places along each rod",
+      "the_note": "the tip's core is 0.400 mm in diameter, which a 0.4 mm nozzle cannot lay at all -- so the tip's first 3 units are printed rigid and the core starts at unit 3, where it is 0.527 mm"
+    },
+    {
+      "the_id": "C2",
+      "the_name": "the joint's stiffness",
+      "the_question": "does the joint bend as the model says it does",
+      "the_unit": 20,
+      "the_model_stiffness_nm_per_rad": 19.066744711213268,
+      "the_model_tension_for_30deg_n": 1.0619413832443874,
+      "the_measure": "hang a known mass from the tendon and measure the joint's angle with a protractor or a photo",
+      "the_note": "the model says 19.06674 N*m/rad, and 1.06194 N to reach the full 30 deg"
+    },
+    {
+      "the_id": "C3",
+      "the_name": "the tip",
+      "the_question": "is the tip printable at all -- the hole pattern, the rigid tip's construction, and the tendon's entry",
+      "the_units": 3,
+      "the_material": "a rigid resin (the V27's drums)",
+      "the_note": "the tip's first 3 units have NO core (the core would be 0.400 mm in diameter), so they are rigid and the first compliant joint is the one at x = 10.2 mm"
+    },
+    {
+      "the_id": "C4",
+      "the_name": "the root",
+      "the_question": "does the root drum join the flange properly -- the bore on the measured section, the lock pin, and the load path",
+      "the_bore_r_max_mm": 60.00000000000017,
+      "the_bore_r_min_mm": 28.512000000000082,
+      "the_material": "a rigid resin (the V27's drums)",
+      "the_note": "the flange's bore is the MEASURED section, not a circle: the bore's radius varies from 28.512 mm at the flats to 60.000 mm at the corners"
+    }
+  ],
+  "the_bed_mm": [
+    250.0,
+    210.0
+  ],
+  "the_materials": {
+    "the_drums": "a rigid resin (the V27's drums)",
+    "the_core": "TPU 95A, eSUN eTPU"
+  }
+}
