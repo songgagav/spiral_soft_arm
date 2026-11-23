@@ -112,16 +112,37 @@ surface's real tolerances, and the layer adhesion at the cones.
 **NOT checked either, AND IT SHOULD BE: THE JOINT'S OWN PASSAGES.**
 The spigot is a NEARLY SOLID conical stub and the channels run at
 0.64..0.82 of the arm's radius, which is INSIDE the spigot's solid
-body. So on the numbers in this file the three channels would have
-to pass THROUGH 4.8..9.6 mm of solid spigot material at each joint.
-That is a real geometric problem -- but it is a problem with the
-JOINT's DESIGN, not with the channel's geometry, and it is not
-created by the three-channel change: with ONE channel on the
-centreline the same thing happened. The joint's passages have to be
-drilled through the spigot, which is exactly what the CAD's own
-cable-channel cut does in the drums, and the CAD does not build the
-joint at all. So the joint's design is a separate piece of work and
-is left alone here.
+body. **So each of the three channels has to be drilled from r = 0
+out to the channel's INNER EDGE, through solid spigot material.**
+
+Measured on the load-derived layout (`solve_with_core`), at each of
+the four joints:
+
+    the joint   the channel's axis   the channel's radius
+                r                     the inner edge
+    0-1         10.2291               0.7147             9.5144
+    1-2         20.9336               0.9364            19.9972
+    2-3         33.7381               1.1641            32.5740
+    3-4         45.5486               1.3499            44.1987
+
+**SO THE PASSAGES ARE 9.51 / 20.00 / 32.57 / 44.20 mm LONG** --
+axial bores at 0/120/240 degrees, drilled from the spigot's axis
+outwards. That is a real geometric problem -- but it is a problem
+with the JOINT's DESIGN, not with the channel's geometry, and it is
+not created by the three-channel change: with ONE channel on the
+centreline the same thing happened.
+
+**THE PASSAGES MUST ALSO LINE UP ACROSS THE GAP.** The gap between
+two segments is 1.67 / 2.65 / 3.56 / 4.27 mm, and the channel's axis
+moves 0.089 / 0.105 / 0.121 / 0.134 mm across it as the arm tapers.
+So the two ends of one passage differ by up to 0.134 mm, and the
+passage has to be a very slightly conical bore, or the cable has to
+be able to shift sideways by that much inside it.
+
+The joint's passages have to be drilled through the spigot, which is
+exactly what the CAD's own cable-channel cut does in the drums, and
+the CAD does not build the joint at all. So the joint's design is a
+separate piece of work and is left alone here.
 """
 from __future__ import annotations
 
@@ -497,6 +518,17 @@ def the_joints(lay, segments):
         # of the three -- which, at 30 deg, is the channel at 0 deg
         # (or its twin at 240 deg); the one at 120 deg is 0.866 of the
         # axis away, i.e. further.
+        #
+        # *** AND THIS IS THE INFINITE-LINE DISTANCE, WHICH IS
+        # CONSERVATIVE. *** The pin is a finite rod that spans only the
+        # collar's wall, so the true 3D distance from the rod to the
+        # channel's axis is larger: at the root joint the line gives
+        # 1.00 mm and the rod gives 4.53 mm, because the rod's near
+        # end is at the socket's radius and the channel's axis is
+        # inboard of it. The line distance is kept because it is the
+        # one that does not depend on how the pin is actually
+        # supported in the collar, and because it is the number that
+        # a reader can check by hand.
         pin_r = 0.5 * LOCK_PIN_DIAMETER_MM
         pin_x = x - insertion
         axis_r = the_channel_axis(lay, pin_x)
