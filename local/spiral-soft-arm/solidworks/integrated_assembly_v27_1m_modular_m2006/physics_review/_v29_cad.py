@@ -800,8 +800,24 @@ def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = Tru
             pass
     if use_cache and cache_path.exists():
         try:
+            # *** `importBrep` RETURNS A WORKPLANE, NOT A SHAPE. ***
+            # The old check called `shape.isNull()` on it, which is a
+            # METHOD OF `Shape`, so it raised AttributeError -- and the
+            # bare `except` below swallowed it and REBUILT THE DRUM.
+            # **THE CACHE HAS NEVER BEEN USED.** Every run built all
+            # 42 drums from scratch, which is why a rebuild that
+            # should take seconds took twenty minutes and ran the
+            # machine out of memory.
+            #
+            # The Workplane's own null test is `shape.val().isNull()`,
+            # and it must also have at least one solid -- an empty
+            # Workplane imports without raising, and `add()`ing it
+            # would then return a Workplane with no solids, which
+            # fails much later and much less legibly.
             shape = cq.importers.importBrep(str(cache_path))
-            if shape is not None and not shape.isNull():
+            if (shape is not None and shape.val() is not None
+                    and not shape.val().isNull()
+                    and len(shape.solids().vals()) > 0):
                 return cq.Workplane("XY").add(shape)
         except Exception:
             # a stale or truncated cache is not fatal: rebuild it
