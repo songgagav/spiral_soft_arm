@@ -140,6 +140,15 @@ def the_solve(lay, drive, e=CORE_E_MPA, t_tip=None):
     same, so the total curl is n*theta/s^4, and the paper's total
     fixes s. So the iteration is on the SHAPE only, and the scale
     comes out at the end.
+
+    **AND THIS MODULE'S LAW IS NOT THE LAYOUT'S LAW.** They differ by
+    **2.5 % at the tip and 3.0 % at the root**, consistently, because
+    the layout's bore is the fixed point of a 60-step iteration while
+    this module computes it in closed form from the moments and the
+    lengths. **THE LAYOUT'S NUMBER IS THE ONE THE CAD BUILDS**, so it
+    is the authoritative one; this module's rows are a CROSS-CHECK,
+    and both are reported so the difference is visible rather than
+    hidden behind whichever one this file happened to compute.
     """
     n = lay.unit_count
     dth = math.radians(lay.dtheta_deg)
