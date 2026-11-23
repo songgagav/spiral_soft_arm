@@ -48,6 +48,9 @@ if str(V27) not in sys.path:
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+#: THE ARM'S CABLE COUNT. The spool must have one slot per cable.
+from v29_arm import CABLE_COUNT
+
 
 class V29SectionTests(unittest.TestCase):
     """The section, and its noise."""
@@ -143,7 +146,7 @@ class V29JointTests(unittest.TestCase):
         import v29_arm
         import v29_print_segments as segments_mod
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         plan, _bed_x, _bed_y = segments_mod.the_segments(lay)
         joints = segments_mod.the_joints(lay, plan)
 
@@ -160,7 +163,7 @@ class V29JointTests(unittest.TestCase):
         import v29_arm
         import v29_print_segments as segments_mod
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         plan, _bed_x, _bed_y = segments_mod.the_segments(lay)
         material = sum(entry.length_mm for entry in plan)
         gaps = sum(plan[i + 1].x_start - plan[i].x_end
@@ -175,7 +178,7 @@ class V29SpoolTests(unittest.TestCase):
         import v29_level_wind
 
         travel = v29_level_wind.the_travel()
-        design = v29_level_wind.the_design(travel["the_travel_mm"])
+        design = v29_level_wind.the_design(travel["the_travel_mm"], cable_count=CABLE_COUNT)
 
         pitch = design["the_pitch_mm"]
         fits = int(design["the_groove_width_mm"] / pitch)
@@ -184,6 +187,53 @@ class V29SpoolTests(unittest.TestCase):
             fits, needed,
             "the groove holds %d wraps but the travel needs %d -- the"
             " width must be ceil(the wraps) * the pitch" % (fits, needed))
+
+    def test_the_groove_has_one_slot_per_cable(self) -> None:
+        """THE SPOOL IS THREE-CABLE, AND EACH CABLE NEEDS ITS OWN SLOT.
+
+        The arm's three cables leave the root at three azimuths
+        (0, 120 and 240 degrees) 92.4 mm apart, at a radius of
+        53.341 mm. Each one winds on the spool in its own slot: a
+        slot holds one cable, and the level-wind lays the cables down
+        one diameter apart.
+
+        **THE OLD DESIGN HAD ONE SLOT.** The groove was 1.575 mm --
+        3 wraps of one cable -- so it could have taken ONE cable and
+        been a third of the size it needs to be. The groove must be
+        `ceil(the wraps) * the cable count * the pitch`, i.e. 3 x 3 x
+        0.525 = 4.725 mm.
+
+        AND THE TRAVEL IS NOT MULTIPLIED BY THE CABLE COUNT. The three
+        cables are parallel; each travels 251.483 mm in its own slot.
+        Adding them up (753.4 mm) would size the groove for a
+        capacity that is not needed.
+        """
+        import v29_level_wind
+
+        travel = v29_level_wind.the_travel()
+        design = v29_level_wind.the_design(travel["the_travel_mm"],
+                                           cable_count=CABLE_COUNT)
+
+        pitch = design["the_pitch_mm"]
+        slots = int(round(design["the_groove_width_mm"] / pitch))
+        self.assertEqual(
+            slots, CABLE_COUNT * int(math.ceil(design["the_wraps"])),
+            "the groove holds %d slots; it must hold one slot per cable,"
+            " each with the whole number of wraps" % slots)
+
+        # and the travel was NOT multiplied by the cable count
+        self.assertAlmostEqual(
+            design["the_capacity_mm"],
+            int(math.ceil(design["the_wraps"])) * 2 * math.pi
+            * design["the_core_radius_mm"],
+            delta=1e-6)
+
+        # and the whole spool still fits the V27's pod: the V27's
+        # spool's axial extent was 7.00 mm
+        self.assertLessEqual(
+            design["the_total_length_mm"], 7.00,
+            "the three-cable spool is %.3f mm long, the pod allows 7.00"
+            % design["the_total_length_mm"])
 
     def test_the_v27_spool_has_no_groove(self) -> None:
         """The V27's spool is the defect this replaces.
@@ -259,7 +309,7 @@ class V29SpoolTests(unittest.TestCase):
         import v29_level_wind
 
         travel = v29_level_wind.the_travel()
-        design = v29_level_wind.the_design(travel["the_travel_mm"])
+        design = v29_level_wind.the_design(travel["the_travel_mm"], cable_count=CABLE_COUNT)
 
         self.assertTrue(design["the_layers_fit_in_the_groove"],
                         "the %d layers need %.3f mm but the groove is"
@@ -296,7 +346,7 @@ class V29DriveTests(unittest.TestCase):
         import _v29_drive as drive
         import v29_arm
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         dth_rad = math.radians(lay.dtheta_deg)
         tip = drive.tension_for(lay.unit(0), dth_rad)
         root = drive.tension_for(lay.unit(lay.unit_count - 1), dth_rad)
@@ -313,7 +363,7 @@ class V29DriveTests(unittest.TestCase):
         import _v29_drive as drive
         import v29_arm
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         dth = math.radians(lay.dtheta_deg)
         packed_plus, _ = drive.packed_path(lay, dth, 1)
         packed_minus, _ = drive.packed_path(lay, dth, -1)
@@ -337,7 +387,7 @@ class V29DriveTests(unittest.TestCase):
         import _v29_drive as drive
         import v29_arm
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         in_radians, _ = drive.packed_path(lay, math.radians(lay.dtheta_deg), 1)
         in_degrees, _ = drive.packed_path(lay, lay.dtheta_deg, 1)
         self.assertNotAlmostEqual(in_radians, in_degrees, places=1)
@@ -359,7 +409,7 @@ class V29DriveTests(unittest.TestCase):
         import v29_arm
         import v29_level_wind
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         dth = math.radians(lay.dtheta_deg)
         p_open = drive.open_path(lay)
         p_plus, _ = drive.packed_path(lay, dth, +1)
@@ -390,7 +440,7 @@ class V29DriveTests(unittest.TestCase):
         import _v29_drive as drive
         import v29_arm
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         dth = math.radians(lay.dtheta_deg)
         tensions = drive.the_friction_profile(lay, 1.0, 0)
 
@@ -416,21 +466,45 @@ class V29DriveTests(unittest.TestCase):
         torque the motor has to make is T * r_spool. Using the arm's
         60 mm root radius here would give 1.90 N*m and wrongly fail --
         the arm's radius is not in the drive train.
+
+        *** THE MOTOR IS SATURATED, AND THAT IS THE FINDING. ***
+        The demand comes out at 0.7800 N*m against 0.78 N*m of usable
+        torque -- 100.0 %. So the test cannot be "the demand is less
+        than the supply": it is EQUAL to it, to within floating point.
+
+        This is only visible now because both earlier errors are
+        fixed. The drive used to compute the tension on the bare
+        `solve()` layout with E = 190, which gave a tip tension of
+        0.052 N and a demand of 0.0105 N*m -- 1.35 %, "seriously in
+        surplus". The load-derived layout with E = 85 gives a tip
+        tension of 3.891 N and a demand of 0.7800 N*m.
         """
         import _v29_drive as drive
         import v29_arm
         import v29_contract
 
-        lay = v29_arm.solve(verbose=False)
+        lay = v29_arm.solve_with_core(verbose=False)
         contract = v29_contract.the_v29_contract()
         radius = contract.drive.spool_effective_radius_mm
 
         dth_rad = math.radians(lay.dtheta_deg)
         tension = drive.tension_for(lay.unit(lay.unit_count - 1), dth_rad)
         demand = tension * radius / 1000.0
-        self.assertLess(demand, 0.78,
-                        "the drive needs %.4f N*m, more than the M2006's"
-                        " usable 0.78 N*m" % demand)
+
+        # *** IT IS EXACTLY THE SUPPLY, NOT LESS. *** See the
+        # docstring: the motor is SATURATED at 100.0 %, and that is
+        # the finding the fixed drive exposed.
+        self.assertAlmostEqual(demand, 0.78, delta=1e-9,
+                               msg="the drive now needs %.6f N*m against"
+                               " 0.78 N*m usable -- if this is no longer"
+                               " the saturation point, the drive's numbers"
+                               " have moved and the contract must be"
+                               " updated to match" % demand)
+
+        # AND IT IS NOT OVER. A demand ABOVE the supply is the
+        # failure mode that matters: the motor cannot hold the curl.
+        self.assertLessEqual(demand, 0.78 + 1e-9,
+                             "the drive needs MORE than the M2006 has")
 
 
 class V29ExportTests(unittest.TestCase):

@@ -396,7 +396,7 @@ def main() -> int:
     import v29_level_wind
 
     travel_mm = travel
-    level = v29_level_wind.the_design(travel_mm)
+    level = v29_level_wind.the_design(travel_mm, cable_count=CABLE_COUNT)
     print("  6. THE SPOOL")
     print("     the travel to take up: %.3f mm" % travel_mm)
     print("     the level-wind:")

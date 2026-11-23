@@ -103,7 +103,7 @@
   ],
   "spool_core_radius_mm": 15.0,
   "spool_effective_radius_mm": 15.25,
-  "spool_groove_width_mm": 1.5750000000000002,
+  "spool_groove_width_mm": 4.7250000000000005,
   "spool_whole_wraps": 3,
   "spool_capacity_mm": 282.74333882308133,
   "cable_safety_factor": 17.596153846443386,

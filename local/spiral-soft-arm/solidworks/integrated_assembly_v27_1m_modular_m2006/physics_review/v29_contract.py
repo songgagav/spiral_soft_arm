@@ -76,6 +76,11 @@ V27 = HERE.parent
 #: name, so the assembly directory has to be on the path
 if str(V27) not in sys.path:
     sys.path.insert(0, str(V27))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+#: THE ARM'S CABLE COUNT. The spool must have one slot per cable.
+from v29_arm import CABLE_COUNT
 
 
 def the_v29_contract(base: Any = None):
@@ -87,7 +92,7 @@ def the_v29_contract(base: Any = None):
     import v29_level_wind
 
     travel = v29_level_wind.the_travel()
-    design = v29_level_wind.the_design(travel["the_travel_mm"])
+    design = v29_level_wind.the_design(travel["the_travel_mm"], cable_count=CABLE_COUNT)
 
     flange = design["the_flange_thickness_mm"]
     half = design["the_groove_width_mm"] / 2.0

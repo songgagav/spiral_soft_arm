@@ -87,6 +87,14 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "_v29_level_wind.json"
 
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+#: THE ARM'S CABLE COUNT. The spool must have one slot per cable:
+#: the three cables leave the root at three azimuths 92.4 mm apart
+#: and each winds in its own slot, side by side across the groove.
+from v29_arm import CABLE_COUNT
+
 #: the cable
 CABLE_DIA_MM = 0.50
 #: the level-wind's pitch: the cable is laid one diameter apart, with
@@ -138,7 +146,17 @@ def the_travel():
     """
     import _v29_drive as drive
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    # *** THE CAD'S LAYOUT. *** This used to be the bare `solve()`,
+    # which is not the geometry the CAD builds. The load-derived law
+    # (`solve_with_core`) has different gaps -- 72.6 mm in total
+    # against 40.9 mm -- so the arm packs tighter and the travel is
+    # different: 251.483 mm against 247.442 mm.
+    #
+    # **AND THE TWO MUST AGREE.** The drive computes the travel from
+    # the same paths, so if they use different layouts the groove
+    # gets sized for one arm and the cable gets wound on another.
+    # `solve_with_core` is the single source of truth.
+    lay = v29_arm.solve_with_core(verbose=False)
     dth_rad = math.radians(lay.dtheta_deg)
     open_len = drive.open_path(lay)
     packed_plus, _ = drive.packed_path(lay, dth_rad, 1)
@@ -153,7 +171,8 @@ def the_travel():
     }
 
 
-def the_design(travel_mm: float, core_radius_mm: float = 15.0):
+def the_design(travel_mm: float, core_radius_mm: float = 15.0,
+               cable_count: int = 1):
     """The level-wind's numbers, from the travel.
 
     THE GROOVE'S WIDTH IS AN INTEGER NUMBER OF WRAPS. The wraps of
@@ -176,16 +195,34 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0):
     the degrees/radians bug in `the_travel()`, and it was ALSO the
     wrong quantity: the spool takes up the cable as the arm curls, so
     the travel is the open path minus the SHORTEST packed path. The
-    correct travel is 272.5 mm -- and at r = 15 that is 2.9 wraps, so
+    correct travel is 251.5 mm -- and at r = 15 that is 2.6 wraps, so
     3 whole wraps and a 1.575 mm groove.
 
     The groove's width SHRANK, which is good news: the spool is
     shorter, so it fits the drive pod's mount more easily.
+
+    *** THE CABLE COUNT. *** The arm is THREE-CABLE: the channels are
+    at 0, 120 and 240 degrees, and the three cables leave the root at
+    three azimuths 92.4 mm apart. Each one winds on the spool in its
+    OWN SLOT, side by side across the groove's width -- they cannot
+    share a slot, because a slot holds one cable and the level-wind
+    lays them down one diameter apart.
+
+    So the groove must be `cable_count` times wider: 3 slots x 3
+    wraps x 0.525 = 4.725 mm. **The earlier single-cable groove of
+    1.575 mm could not have taken the three cables** -- it would have
+    held one cable and been 1/3 the size it needs to be.
+
+    The three cables do NOT share one slot and they do NOT need three
+    times the TRAVEL: they are parallel, each travelling 251.483 mm
+    in its own groove, and the spool's capacity per cable is
+    unchanged. **The travel is NOT multiplied by the cable count.**
     """
     circumference = 2 * math.pi * core_radius_mm
     wraps = travel_mm / circumference
     whole_wraps = int(math.ceil(wraps))
-    groove_width = whole_wraps * LEVEL_WIND_PITCH_MM
+    # ONE SLOT PER CABLE, EACH HOLDING `whole_wraps` WRAPS.
+    groove_width = whole_wraps * cable_count * LEVEL_WIND_PITCH_MM
     effective_radius = core_radius_mm + GROOVE_DEPTH_MM
 
     # THE TANGENT POINT'S DRIFT. This is the number that decides
@@ -207,16 +244,24 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0):
     # THE TRAVEL DECIDES IT. At the wrong travel of 758 mm there
     # would be 9 layers and a 4.0 mm drift -- 26 % of the leverage --
     # and the guide was clearly worth building. At the correct travel
-    # of 272.457 mm there are only 3 layers, the drift is 1.0 mm --
-    # 6.6 % -- AND THE 3 LAYERS FIT INSIDE THE GROOVE WITHOUT ANY
-    # GUIDE AT ALL (3 x 0.5 = 1.5 mm in a 1.575 mm groove).
+    # of 251.483 mm there are only 3 layers, the drift is 1.0 mm --
+    # 6.6 % -- AND THE 3 LAYERS FIT INSIDE ONE SLOT WITHOUT ANY
+    # GUIDE AT ALL (3 x 0.5 = 1.5 mm in a 1.575 mm slot).
     #
     # So the guide buys 6.6 % and costs five parts, three of which
     # cannot be fitted in the drive pod at all.
+    #
+    # *** THE LAYERS FIT IN ONE SLOT, NOT ACROSS THE GROOVE. *** With
+    # three cables there are three slots, and each slot holds one
+    # cable's 3 layers. The check is against the SLOT's width
+    # (3 x 0.525 = 1.575 mm), not the groove's whole width -- otherwise
+    # three cables' layers would be stacked side by side in one slot
+    # and the check would pass for the wrong reason.
     layers = int(math.ceil(wraps))
     drift = (layers - 1) * CABLE_DIA_MM
     drift_fraction = drift / effective_radius
     layers_width = layers * CABLE_DIA_MM
+    slot_width = whole_wraps * LEVEL_WIND_PITCH_MM
 
     return {
         "the_core_radius_mm": core_radius_mm,
@@ -224,6 +269,8 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0):
         "the_effective_radius_mm": effective_radius,
         "the_wraps": wraps,
         "the_whole_wraps": whole_wraps,
+        "the_cable_count": cable_count,
+        "the_slot_width_mm": slot_width,
         "the_groove_width_mm": groove_width,
         "the_capacity_mm": whole_wraps * circumference,
         "the_flange_thickness_mm": FLANGE_THICKNESS_MM,
@@ -234,7 +281,7 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0):
         "the_guide_roller_min_radius_mm": CABLE_MIN_BEND_RADIUS_MM,
         "the_layers_without_a_guide": layers,
         "the_layers_width_mm": layers_width,
-        "the_layers_fit_in_the_groove": layers_width <= groove_width + 0.05,
+        "the_layers_fit_in_the_groove": layers_width <= slot_width + 0.05,
         "the_tangent_drift_mm": drift,
         "the_tangent_drift_fraction": drift_fraction,
         "the_guide_is_needed": not (layers_width <= groove_width + 0.05),
@@ -296,7 +343,7 @@ def main() -> int:
     print("        the tangent point moves during the travel.")
     print()
 
-    design = the_design(travel["the_travel_mm"])
+    design = the_design(travel["the_travel_mm"], cable_count=CABLE_COUNT)
     print("  THE LEVEL-WIND")
     print("     the core radius        %.2f mm" % design["the_core_radius_mm"])
     print("     the groove's depth      %.2f mm (one cable's radius)"
