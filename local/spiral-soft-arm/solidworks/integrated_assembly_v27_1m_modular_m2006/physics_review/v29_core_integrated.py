@@ -152,8 +152,24 @@ def main():
     print("     the bare core's root r %.4f -> the new %.4f  (%.2fx)"
           % (bare.core_r_root, lay.core_r_root,
              lay.core_r_root / bare.core_r_root))
-    print("     the arm is %.2fx stiffer in bending."
-          % (bare.core_r_tip ** 4 / lay.core_r_tip ** 4))
+    # *** THE RATIO WAS INVERTED, AND IT WAS THE TIP'S ALONE. ***
+    # `bare / lay` says how much stiffer the OLD layout was, which is
+    # the wrong way round, and it compared the TIP's core only --
+    # a number that printed "0.00x" because the two tips are close.
+    # The arm's bending stiffness goes as the core's FOURTH POWER, so
+    # the meaningful comparison is the WHOLE ARM's compliance.
+    def the_compliance(l):
+        tot = 0.0
+        for j in range(l.unit_count):
+            u = l.unit(j)
+            I = math.pi * u.core_r ** 4 / 4.0
+            tot += u.length / (core.CORE_E_MPA * I)
+        return tot
+    c_bare = the_compliance(bare)
+    c_new = the_compliance(lay)
+    print("     the arm's total compliance: %.6f -> %.6f" % (c_bare, c_new))
+    print("     so the new arm is %.2fx STIFFER in bending."
+          % (c_bare / c_new))
     print()
 
     data = {

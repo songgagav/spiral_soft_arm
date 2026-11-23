@@ -262,7 +262,19 @@ def the_report(lay, drive=None, e=CORE_E_MPA, mu=None):
             "the_bore_r_mm": r + CORE_PAD,
             "the_angle_deg": math.degrees(m / k),
             "the_stress_mpa": sigma,
-            "the_margin": CORE_YIELD_MPA / sigma if sigma > 0 else 0.0,
+            # *** THE MARGIN IS AGAINST THE STRENGTH, NOT THE YIELD. ***
+            # This module's own comment says so -- "TPU has no yield
+            # point, so the check is the tensile strength, 35 MPa" --
+            # and the check was against the YIELD anyway. The result:
+            # the margin read 1.46x where it should read 2.55x, and
+            # `v29_core_integrated.py` reported "the margin is only
+            # 1.46x" as a PROBLEM with the design that the design does
+            # not have. **The comment was right and the code was
+            # wrong.** The yield is reported alongside, as the
+            # conservative second number.
+            "the_margin": CORE_STRENGTH_MPA / sigma if sigma > 0 else 0.0,
+            "the_margin_on_the_yield": (CORE_YIELD_MPA / sigma
+                                        if sigma > 0 else 0.0),
             "the_wall_mm": u.r_out_max - (r + CORE_PAD),
             "the_fits": (r + CORE_PAD) < u.r_out_max,
         })
