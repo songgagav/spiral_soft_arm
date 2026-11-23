@@ -210,17 +210,37 @@ class Joint:
         self.depth = min(cyl_len, 20.0)
 
         # ---- the socket is a CONE at the arm's rate --------------------
+        # *** AND THE SOCKET'S BORE IS THE SPIGOT'S RADIUS PLUS TWICE
+        # THE CLEARANCE. *** The spigot is a cone at the arm's rate,
+        # so the socket must be a cone at the SAME rate, or the
+        # clearance would vary along the engagement and the joint
+        # would bind at one end.
+        #
+        # The socket's radius at its BOTTOM end is set by the
+        # channels and the wall (r_socket); its radius at the MOUTH
+        # follows the cone.
         rate = joint["the_taper_rate_mm_per_mm"]
-        self.r_socket_mouth = self.r_socket
-        self.r_socket_far = self.r_socket - rate * self.depth
+        self.r_socket_far = self.r_socket
+        self.r_socket_mouth = self.r_socket + rate * self.depth
 
         # ---- the collar -------------------------------------------------
         self.collar_r = u.r_out_max + ps.SHOULDER_HEIGHT_MM
 
         # ---- the spigot -------------------------------------------------
-        # a tube around the core, on the tip-ward drum, reaching back
-        self.spigot_r = lay.core_radius_at(x) + 1.0
+        # *** A SOLID CONE AT THE ARM'S RATE, BORED FOR THE CORE. ***
+        # The design says the spigot "fills the core's bore" -- and
+        # since the core is a continuous rod, "filling the core's
+        # bore" means being a plug AROUND it: the spigot's material is
+        # the ring between the core's passage and the socket's bore.
+        #
+        # *** AND THAT RING IS WHERE THE LOCK PIN LANDS. *** A 6 mm
+        # pin cannot be landed in a 1 mm wall, so the spigot's radius
+        # is the SOCKET's radius less the clearance -- and the
+        # socket's radius is the collar's wall's inner face. So the
+        # pin lands in the ring between the core's passage and the
+        # collar's inner face, which is the spigot's own body.
         self.core_r = lay.core_radius_at(x)
+        self.spigot_r = self.r_socket_far - SPIGOT_CLEARANCE_MM
         self.spigot_len = joint["the_gap_mm"] + self.depth
         self.spigot_x0 = seg2.x_start
         self.spigot_x1 = x - self.depth
@@ -239,15 +259,31 @@ class Joint:
                         self.joint["the_x_mm"] - self.depth,
                         self.r_socket_far)
 
+    def the_socket_radius_at(self, x):
+        """The socket's radius at the station x."""
+        frac = (self.joint["the_x_mm"] - x) / max(self.depth, 1e-9)
+        return (self.r_socket_mouth
+                + frac * (self.r_socket_far - self.r_socket_mouth))
+
     def the_spigot(self):
-        """The spigot: a tube around the core, on the tip-ward drum."""
-        body = the_cone(self.spigot_x0, self.spigot_r,
+        """The spigot: a solid cone at the arm's rate, bored for the
+        core, on the tip-ward drum."""
+        # the cone, at the ARM'S rate, so that the fit with the
+        # socket is a pure cone-on-cone
+        rate = self.joint["the_taper_rate_mm_per_mm"]
+        # the spigot's radius at the socket's bottom end is
+        # `spigot_r`; at its own face it is that plus the rate times
+        # the length
+        body = the_cone(self.spigot_x0,
+                        self.spigot_r + rate * self.spigot_len,
                         self.spigot_x1, self.spigot_r)
         # the core's passage
         core = cq.Solid.makeCylinder(
             self.core_r, 400.0,
             cq.Vector(self.spigot_x1 - 200.0, 0, 0), cq.Vector(1, 0, 0))
-        return body.cut(core)
+        spigot = body.cut(core)
+        # the pin's hole, blind, in the spigot's ring
+        return spigot.cut(self.the_pin_hole())
 
     def the_pin(self):
         """The lock pin: through the collar's wall, into the spigot."""
@@ -256,8 +292,10 @@ class Joint:
         # the collar's outer radius at the pin's station
         r_out = self.collar_r - self.joint["the_taper_rate_mm_per_mm"] \
             * (self.joint["the_x_mm"] - self.pin_x)
-        # the pin's inner end is INSIDE the spigot, biting
-        r_in = self.spigot_r - self.pin_bite
+        # the pin's inner end is INSIDE the spigot, biting -- and the
+        # spigot's ring starts at the core's passage, so the pin
+        # must stop OUTSIDE the core
+        r_in = max(self.core_r + 1.0, self.spigot_r - self.pin_bite)
         length = r_out + 1.0 - r_in
         start = cq.Vector(self.pin_x, r_in * math.cos(az),
                           r_in * math.sin(az))
@@ -274,6 +312,11 @@ class Joint:
         rate = self.joint["the_taper_rate_mm_per_mm"]
         far_r = self.collar_r - rate * self.depth
         outer = the_cone(x, self.collar_r, x - self.depth, far_r)
+        # *** AND THE COLLAR'S BORE IS THE SOCKET, WHICH IS A HOLE
+        # THROUGH TO THE CORE'S PASSAGE. *** The socket's bore must
+        # be cut all the way through the collar, or the collar would
+        # be a plug with a blind hole in it and the spigot could
+        # never reach the bottom.
         # the socket's bore, and the core's passage
         collar = outer.cut(self.the_socket())
         core = cq.Solid.makeCylinder(
@@ -290,7 +333,7 @@ class Joint:
         direction = cq.Vector(0.0, math.cos(az), math.sin(az))
         r_out = self.collar_r - self.joint["the_taper_rate_mm_per_mm"] \
             * (self.joint["the_x_mm"] - self.pin_x)
-        r_in = self.spigot_r - self.pin_bite
+        r_in = max(self.core_r + 1.0, self.spigot_r - self.pin_bite)
         return cq.Solid.makeCylinder(
             self.pin_dia / 2.0 + PIN_HOLE_CLEARANCE_MM,
             r_out + 2.0 - r_in,
