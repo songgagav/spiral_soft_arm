@@ -160,6 +160,40 @@ def build(contract: Any = None) -> V29Assembly:
     plan, bed_x, bed_y = segments_mod.the_segments(layout)
     joints = segments_mod.the_joints(layout, plan)
 
+    # *** THE JOINTS ARE BUILT, NOT JUST COMPUTED. ***
+    # Until 2026-11-24 the four joints between the five print segments
+    # existed only as NUMBERS -- the stiffness ratio, the insertion
+    # depth, the lock pin's clearance -- written into the audit by
+    # `audit()` below. There was no geometry for a socket, a spigot, a
+    # collar or a pin, and none of the exported STEP files contained
+    # one. **A joint that is a gap and a spreadsheet is not a joint.**
+    #
+    # `v29_joint_design_a_final.py` builds them: the boundary drum
+    # with its socket bored into it, the spigot on the tip-ward drum,
+    # and the lock pin through the collar's wall. The boundary drum
+    # is built with its root-ward end as a CYLINDER at the full
+    # radius -- the drums are barrels whose skin cones back to the
+    # bore, so a segment's end face would otherwise be a thin ring
+    # with nothing to bore a socket into.
+    import v29_joint_design_a_final as joints_mod
+
+    # *** WHICH DRUMS ARE THE BOUNDARY ONES. *** Each joint owns the
+    # root-ward segment's LAST drum -- that is the drum the socket is
+    # bored into -- and the spigot belongs to the tip-ward segment's
+    # FIRST drum, so the spigot is added to that segment.
+    the_boundary_units = {}
+    the_tip_units = {}
+    the_joint_by_unit = {}
+    the_pins = []
+    for jt in joints:
+        seg = [e for e in plan if abs(e.x_end - jt["the_x_mm"]) < 1e-6][0]
+        the_boundary_units[seg.unit_last] = jt
+        the_joint_by_unit[seg.unit_last] = jt
+        # the tip-ward segment's first drum carries the spigot
+        nxt = [e for e in plan if e.index == seg.index + 1][0]
+        the_tip_units[nxt.unit_first] = jt
+        the_joint_by_unit[nxt.unit_first] = jt
+
     # ---- the arm's segments --------------------------------------------
     # The V27's arm module builds the spiral's arms; the V29's are
     # built here, from the V29's own drum builder, cut at the plan's
@@ -169,7 +203,28 @@ def build(contract: Any = None) -> V29Assembly:
         name = "arm_segment_%02d" % (entry.index + 1)
         solids = []
         for j in range(entry.unit_first, entry.unit_last + 1):
-            solids.append(v29_cad.build_drum(layout, j).val())
+            # *** THE BOUNDARY DRUM IS BUILT WITH ITS CYLINDRICAL
+            # END AND ITS SOCKET. *** The socket is cut from the drum
+            # that owns it, so the drum and its socket are one solid
+            # and the socket is never a separate, floating part.
+            if j in the_boundary_units:
+                jt = the_joint_by_unit[j]
+                joint = joints_mod.Joint(layout, jt, plan)
+                drum, spigot, pin = joint.the_solids()
+                solids.append(drum)
+                # *** THE LOCK PIN IS ITS OWN PART. *** It is put in
+                # AFTER the spigot is home, so it cannot be fused to
+                # either drum -- it is a separate, printed pin that
+                # is driven through the collar's wall. It is put in
+                # the assembly as its own component.
+                the_pins.append(pin)
+            elif j in the_tip_units:
+                # *** THE TIP-WARD DRUM CARRIES THE SPIgot, FUSED. ***
+                jt = the_joint_by_unit[j]
+                joint = joints_mod.Joint(layout, jt, plan)
+                solids.append(joint.the_tip_drum())
+            else:
+                solids.append(v29_cad.build_drum(layout, j).val())
         segments[name] = cq.Compound.makeCompound(solids)
     # ---- the elastic core ----------------------------------------------
     core = v29_cad.build_core(layout)
@@ -202,6 +257,12 @@ def build(contract: Any = None) -> V29Assembly:
     for name, shape in segments.items():
         components[name] = shape
     components["arm_elastic_core"] = core
+    # *** THE FOUR LOCK PINS ARE THEIR OWN COMPONENTS. *** They are
+    # driven in after the segments are assembled, so they cannot be
+    # part of a segment's solid -- and a pin that is fused to one drum
+    # could never be fitted.
+    for index, pin in enumerate(the_pins, start=1):
+        components["arm_joint_lock_pin_%02d" % index] = pin
     components["arm_root_flange"] = root.arm_side_flange
     components["arm_root_backing"] = root.metal_backing_proxy
     components["arm_register"] = root.register_proxy

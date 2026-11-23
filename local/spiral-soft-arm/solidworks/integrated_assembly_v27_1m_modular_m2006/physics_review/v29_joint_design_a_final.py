@@ -107,7 +107,32 @@ def the_cone(x0, r0, x1, r1):
 # THE BOUNDARY DRUM
 # ---------------------------------------------------------------------------
 
-def the_boundary_drum(lay, j):
+def the_cylindrical_drum(lay, j, at_root_end=True):
+    """The drum j, with one end made a CYLINDER at the full radius.
+
+    *** AND BOTH ENDS OF A JOINT NEED IT. ***
+
+    The root-ward segment's LAST drum carries the SOCKET, so ITS
+    root-ward end must be at the full radius -- otherwise the socket
+    is bored into a knife edge.
+
+    The tip-ward segment's FIRST drum carries the SPIgot, and the
+    spigot is a BOSS on that drum's tip-ward face. A boss on a
+    tapered face would overhang it by five millimetres and be a
+    cantilever in TPU, so THAT end must be at the full radius too.
+
+    Both are SHAPE changes, not length changes: the drum's length is
+    the layout's and is untouched, so the segments' lengths, the
+    core's law, the mass and the stresses are all unchanged. Only the
+    two boundary drums per joint differ.
+
+    The cavity, the web, the bosses and the ribs are cut the same
+    way, so the boundary drums keep the core's retention.
+    """
+    return _the_cylindrical_drum(lay, j, at_root_end)
+
+
+def _the_cylindrical_drum(lay, j, at_root_end=True):
     """The drum j, with its root-ward end made a CYLINDER at the full
     radius.
 
@@ -136,10 +161,16 @@ def the_boundary_drum(lay, j):
     # the outer lobe, with the root-ward end's cone replaced by a
     # cylinder
     plateau_b = u.trim_a + u.cone_b
+    plateau_a = u.trim_a + u.cone_a
     sections = []
     for xl in u.stations():
         x = u.x_start + xl
-        r_out = r_max if xl >= plateau_b else u.outer_radius(xl)
+        if at_root_end:
+            # the root-ward end is the cylinder
+            r_out = r_max if xl >= plateau_b else u.outer_radius(xl)
+        else:
+            # the tip-ward end is the cylinder
+            r_out = r_max if xl <= plateau_a else u.outer_radius(xl)
         sections.append(cad._wire(cad.measured_section(r_out), x))
     solid = cq.Solid.makeLoft(sections, ruled=True)
 
@@ -282,6 +313,18 @@ class Joint:
             self.core_r, 400.0,
             cq.Vector(self.spigot_x1 - 200.0, 0, 0), cq.Vector(1, 0, 0))
         spigot = body.cut(core)
+        # *** THE CABLE CHANNELS MUST BE CUT FROM THE SPIgot TOO. ***
+        # The channel is ONE GLOBAL SLOT cut over the whole arm, and it
+        # is cut from the drums -- but the spigot is a BOSS FUSED ON
+        # TOP of the tip-ward drum, so it is added AFTER the channel
+        # was cut, and it would COVER the channel: the spigot's radius
+        # is 8.2-42.9 mm and the channels' axes are at 9.5-44.2 mm.
+        # So the cable could not pass through the joint.
+        #
+        # So the channel is cut from the spigot as well. It is the
+        # same tool the drums use, so the joint's channel is exactly
+        # the same channel.
+        spigot = spigot.cut(cad.cable_channel(self.lay))
         # the pin's hole, blind, in the spigot's ring
         return spigot.cut(self.the_pin_hole())
 
@@ -343,9 +386,24 @@ class Joint:
 
     def the_solids(self):
         """(the boundary drum with its socket, the spigot, the pin)."""
-        drum = the_boundary_drum(self.lay, self.seg.unit_last)
+        drum = the_cylindrical_drum(self.lay, self.seg.unit_last,
+                                     at_root_end=True)
         drum = drum.cut(self.the_socket())
         return drum, self.the_spigot(), self.the_pin()
+
+    def the_tip_drum(self):
+        """The tip-ward segment's FIRST drum, with its cylindrical
+        end, and the SPIgot fused onto it.
+
+        *** THE SPIgot IS FUSED, NOT A SEPARATE PART. *** It is a boss
+        on the drum's tip-ward face, and a boss that is merely
+        touching a face is two parts, not one -- the segment would
+        have to be printed with the boss as a separate piece and
+        glued on.
+        """
+        drum = the_cylindrical_drum(self.lay, self.seg2.unit_first,
+                                     at_root_end=False)
+        return drum.fuse(self.the_spigot())
 
 
 # ---------------------------------------------------------------------------
