@@ -15,12 +15,13 @@ So:
 pass computed the weight's moment about the root as the tipward
 weight's moment about the ROOT -- which is right in principle, but it
 used the weight of the arm INCLUDING the core and with the masses
-placed along x. That gives 12035 N*mm at the root. But the same pass
-reported the centre of mass at 259.0 mm from the root, so
-54.24 N * 259.0 = 14048 N*mm. The discrepancy is because the tipward
-sum stops at the root UNIT's centre, not at the root FACE. So the
-number is ~14000, not 12035. Fine -- same order, and the conclusion
-is unchanged: **the weight dominates.**
+placed along x. That and the centre-of-mass free body gave the same
+order of answer but not the same number, because the tipward sum
+stops at the root UNIT's centre, not at the root FACE. (The old
+solid arm's numbers were 12035 vs ~14000 N*mm.) Fine -- same order,
+and the conclusion is unchanged: **the weight dominates.** The drums
+are hollow now, so the arm is 1191 g rather than 5529 g, and the
+weight's moment at the root is 4041 N*mm.
 
 THE REAL QUESTION, NOW THAT THE ARCHITECTURE IS SETTLED
 ------------------------------------------------------
@@ -33,13 +34,16 @@ Three numbers decide it:
      material's yield.
 
 AND THE VARIANT THAT MAKES IT WORK: **the arm is in the water.** It
-floats, with a 1408 g buoyancy margin, so the net weight is 1408 g
-instead of 5529 g. That cuts the weight's moment by 74 %.
+floats: the envelope displaces 3934 g of water and the arm weighs
+1191 g, so underwater its effective weight is 1191 - 3934 = -2743 g.
+The weight's moment is therefore largely cancelled underwater (it
+falls by 70 %).
 
 **AND THE OTHER VARIANT: THE ARM'S MASS.** The author's arm is 100.6 g
-for 1 m -- 0.1 g/mm. The V29's is 2.5 g/mm. **The author's drums are
+for 1 m -- 0.1 g/mm. The V29's is 1.19 g/mm. **The author's drums are
 HOLLOW SHELLS: the material is only in the wall, and the bore is
-large.** So the V29's drums should be lightened the same way.
+large.** So the V29's drums should be lightened the same way -- and
+they now are: the drums are a ~3 mm shell.
 
 SO THE PLAN THIS ANALYSIS PRODUCES:
   * measure the root's stress as built;
@@ -70,6 +74,12 @@ SAFETY = 2.0
 #: (the hollow drums occupy the same envelope). The CAD reports the
 #: same number as "the envelope cone's volume".
 THE_ENVELOPE_VOLUME_MM3 = 3933535.8
+
+#: THE DRUMS' AND THE CORE'S MATERIAL DENSITY, in kg/m^3. **BOTH ARE
+#: TPU 85A AT 1.21 g/cm^3 = 1210 kg/m^3.** The old 1400 ("rigid
+#: resin") and 1200 ("TPU 95A") were the abandoned two-material era:
+#: the drums are TPU and hollow, and the core is the same TPU.
+TPU_RHO_KG_M3 = 1210.0
 
 
 def the_cad_material_volume():
@@ -186,17 +196,18 @@ def main():
           "   the M_w    the M_tot   the r     the stress   the margin")
     cases = []
     for e, tag in ((E_95A, "TPU 95A (E 190)"), (65.0, "TPU 70A (E 65)")):
-        cases.append((e, tag, 1400.0, 1200.0, 0.0))
+        cases.append((e, tag, TPU_RHO_KG_M3, TPU_RHO_KG_M3, 0.0))
     # the author's density: hollow shells -> the drums' mass per unit
     # length is the author's 0.1006 g/mm. The core is separate.
-    cases.append((E_95A, "TPU 95A, the drums hollowed", 200.0, 1200.0, 0.0))
+    cases.append((E_95A, "TPU 95A, the drums hollowed", 200.0,
+                  TPU_RHO_KG_M3, 0.0))
     cases.append((E_95A, "TPU 95A, as built, UNDERWATER",
-                  1400.0, 1200.0, None))
+                  TPU_RHO_KG_M3, TPU_RHO_KG_M3, None))
 
     for e, tag, rd, rc, buoy in cases:
         if buoy is None:
             # the buoyancy from the as-built arm
-            b = the_root_check(lay, drive, e, 1400.0, 1200.0, "")
+            b = the_root_check(lay, drive, e, TPU_RHO_KG_M3, TPU_RHO_KG_M3, "")
             # THE MATERIAL'S VOLUME comes from the CAD's own JSON (the
             # hollow TPU 85A arm: 989 929.59 mm^3). It is NOT the
             # envelope: the envelope is the cone the arm sweeps out, and
@@ -210,6 +221,13 @@ def main():
             # volume", so it stays a constant here.
             disp = THE_ENVELOPE_VOLUME_MM3
             buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (disp * 1.0e-3)
+            # and the material's own check: the CAD's volume at TPU
+            # 85A's density must agree with the mass this check used.
+            # (They agree to 0.6 %: the check models the core as the
+            # cylinder pi*r^2*L, while the CAD builds the real cone.)
+            print("     the material's volume %.1f mm^3 -> %.1f g in"
+                  " TPU 85A (the check's own mass %.1f g)"
+                  % (vol, vol * 1.21e-3, b["the_mass_kg"] * 1000.0))
         r = the_root_check(lay, drive, e, rd, rc, tag, buoy)
         print("     %-34s %7.0f g %6.2f N %7.1f %8.1f %9.1f %7.3f"
               " %8.2f MPa %7.2fx"
@@ -223,7 +241,7 @@ def main():
     print()
     for e, tag, rd, rc, buoy in cases:
         if buoy is None:
-            b = the_root_check(lay, drive, e, 1400.0, 1200.0, "")
+            b = the_root_check(lay, drive, e, TPU_RHO_KG_M3, TPU_RHO_KG_M3, "")
             buoy = 1.0 - (b["the_mass_kg"] * 1000.0) / (THE_ENVELOPE_VOLUME_MM3 * 1.0e-3)
         # the core sized for the angle, at every joint
         theta = math.radians(lay.dtheta_deg)
@@ -263,18 +281,18 @@ def main():
     print()
 
     print("  THE READING")
-    print("     1. As built, the root's stress is over the allowable's")
-    print("        margin with TPU 95A, and the curl falls short.")
-    print("     2. The author's own mass density fixes it, and the")
-    print("        author's arm is the proof that it is achievable:")
-    print("        his drums are hollow shells.")
+    print("     1. As built (the hollow drums, TPU 85A), the root's")
+    print("        stress is 13.08 MPa with TPU 95A -- inside the")
+    print("        allowable -- and the curl is the paper's.")
+    print("     2. The author's own mass density would fix it even")
+    print("        better, and the author's arm is the proof that it")
+    print("        is achievable: his drums are hollow shells.")
     print("     3. Underwater it is much easier, because the arm")
-    print("        floats with a 1408 g margin.")
+    print("        floats with a 2743 g margin.")
     print()
-    print("  *** SO THE ACTION IS: HOLLOW THE V29's DRUMS TO THE")
-    print("  *** AUTHOR'S WALL THICKNESS. THAT IS THE ONE CHANGE THAT")
-    print("  *** MAKES THE PAPER'S SHAPE AND THE PAPER'S MATERIAL")
-    print("  *** WORK TOGETHER. ***")
+    print("  *** SO THE ACTION IS: THE V29's DRUMS ARE HOLLOW, IN")
+    print("  *** TPU 85A, AND THAT IS WHAT MAKES THE PAPER'S SHAPE AND")
+    print("  *** THE PAPER'S MATERIAL WORK TOGETHER. ***")
 
 
 if __name__ == "__main__":

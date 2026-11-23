@@ -47,7 +47,10 @@ import _v29_drive as drive
 #: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3; the hollow shell is
 #: already in the CAD's measured drum volumes.
 DRUM_RHO = 1210.0
-CORE_RHO = 1200.0
+#: the core's material density. **THE CORE IS THE SAME TPU 85A**, so
+#: it is the same 1.21 g/cm^3 = 1210 kg/m^3. The old 1200 was the
+#: "TPU 95A" value from the abandoned two-material era.
+CORE_RHO = 1210.0
 WATER_RHO = 1.0e-3      # g/mm^3
 YIELD = 25.0             # TPU 95A's yield, MPa
 THETA = math.radians(30.0)

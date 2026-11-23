@@ -132,12 +132,26 @@ DRUM_VOLUMES_MM3 = None
 
 
 def the_drum_volumes(lay):
-    """The drums' real volumes, built ONCE and cached."""
+    """The drums' real volumes, built ONCE and cached.
+
+    **THE CAD's OWN JSON FIRST.** The CAD has already built and
+    measured every drum, and `_v29_cad.json` records their exact
+    volumes. Rebuilding all 42 drums here costs ~20 minutes and, in
+    this OCC build, the channel's fuse fails partway through the loop
+    (a NULL TopoDS_Shape) -- so the rebuild both wastes the time AND
+    fails where the JSON does not. So: read the JSON when it is there,
+    and only fall back to building the drums when it is not.
+    """
     global DRUM_VOLUMES_MM3
     if DRUM_VOLUMES_MM3 is None:
-        import _v29_cad as cad
-        DRUM_VOLUMES_MM3 = [cad.build_drum(lay, j).val().Volume()
-                            for j in range(lay.unit_count)]
+        path = HERE / "_v29_cad.json"
+        if path.is_file():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            DRUM_VOLUMES_MM3 = [d["volume_mm3"] for d in data["drums"]]
+        else:
+            import _v29_cad as cad
+            DRUM_VOLUMES_MM3 = [cad.build_drum(lay, j).val().Volume()
+                                for j in range(lay.unit_count)]
     return DRUM_VOLUMES_MM3
 
 
@@ -147,7 +161,8 @@ def the_arm_weight(lay):
     **THE DRUMS' REAL VOLUMES, MEASURED ON THE BUILT SOLIDS.** The
     drums taper back to the bore at their ends, so a crude
     `r_out_max` ring OVERESTIMATES by 2.0x. That first estimate
-    (55.26 N) was wrong; the real arm is 27.88 N in resin.
+    (55.26 N) was wrong; the real arm is 887 201 mm^3 of TPU 85A
+    (the hollow drums), so 10.53 N.
     """
     total = sum(the_drum_volumes(lay))
     return total / 1e9 * DRUM_RHO * G        # N

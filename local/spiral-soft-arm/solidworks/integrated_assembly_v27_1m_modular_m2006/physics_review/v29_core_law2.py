@@ -98,9 +98,13 @@ OUT = HERE / "_v29_core_law2.json"
 #: sizing either way.
 CORE_E_MPA = 85.0          # TPU 85A
 CORE_YIELD_MPA = 25.0
-#: the drums' material (rigid resin).
+#: the drums' material (TPU 85A, like the core).
 DRUM_E_MPA = 2500.0
-DRUM_RHO = 1400.0
+#: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
+#: RESIN, AND THEY ARE HOLLOW** (a ~3 mm shell), so the old 1400
+#: kg/m^3 ("rigid resin") was both the wrong material and the wrong
+#: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3.
+DRUM_RHO = 1210.0
 #: the motor.
 TAU_USABLE_NM = 0.78
 SPOOL_R_MM = 15.25

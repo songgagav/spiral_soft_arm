@@ -15,9 +15,10 @@ load and the core's size are on the SAME side, and the design has
 room.
 
 **AND THE DESIGN POINT IS THE ROOT.** There the tendon gives 2728
-N*mm and the weight gives 12035 N*mm. So the root's core has to be
-sized for 14764 N*mm, and the joint there will bend LESS than 30
-degrees -- the arm's total curl falls short of the paper's 1230.
+N*mm and the weight gives 3568 N*mm (the hollow arm, 1191 g). So the
+root's core has to be sized for 6297 N*mm, and the joint there will
+bend LESS than 30 degrees -- the arm's total curl falls short of the
+paper's 1230.
 
 **SO THE LAW HAS TWO CONSTRAINTS:**
   1. every joint reaches 30 degrees (the paper's shape), and
@@ -30,11 +31,10 @@ And they conflict at the root. So there are two ways to resolve it:
      paper's. The arm is a little stiffer than the paper's.
 
   B. **SHRINK THE ARM'S WEIGHT.** The weight's moment at the root is
-     W * L_com. The arm is 5.5 kg, and it FLOATS (3934 g of water
-     displaced vs 5529 g of material -- so it is NEGATIVE in
-     buoyancy... wait, it floats, so the net is +1408 g). So
-     underwater the weight is largely cancelled and only the air case
-     matters.
+     W * L_com. The arm is 1.19 kg, and it FLOATS (3934 g of water
+     displaced vs 1191 g of material -- so the net buoyancy is
+     +2743 g). So underwater the weight is largely cancelled and only
+     the air case matters.
 
 **AND THERE IS A THIRD, BETTER WAY: THE PAPER'S OWN ARCHITECTURE.**
 The paper's elastic axis is 10% of the unit's WIDTH, and it is the
@@ -69,7 +69,10 @@ import _v29_drive as drive
 #: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3; the hollow shell is
 #: already in the CAD's measured drum volumes.
 DRUM_RHO = 1210.0
-CORE_RHO = 1200.0
+#: the core's material density. **THE CORE IS THE SAME TPU 85A**, so
+#: it is the same 1.21 g/cm^3 = 1210 kg/m^3. The old 1200 was the
+#: "TPU 95A" value from the abandoned two-material era.
+CORE_RHO = 1210.0
 YIELD = 25.0
 SAFETY = 2.0
 ALLOW = YIELD / SAFETY
@@ -175,8 +178,8 @@ def main():
 
     # ---- the design, both constraints ---------------------------------
     print("  THE ROOT, THE DESIGN POINT")
-    print("     the tendon gives 2728 N*mm and the weight 12035 N*mm,")
-    print("     so the root's core is sized for 14764 N*mm.")
+    print("     the tendon gives 2728 N*mm and the weight 3568 N*mm,")
+    print("     so the root's core is sized for 6297 N*mm.")
     print()
     print("     the core's E   the angle's r   the strength's r"
           "   the chosen r   the root's angle   the total curl")

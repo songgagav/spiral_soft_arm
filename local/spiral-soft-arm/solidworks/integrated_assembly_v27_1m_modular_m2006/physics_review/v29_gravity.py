@@ -43,7 +43,8 @@ bends LESS than 30 degrees, and the arm's total curl falls short of
 the paper's. That is the real trade, and this module measures it.
 
 **AND THE ARM FLOATS.** It displaces 3934 g of water and weighs
-2525 g, so underwater the weight's moment is largely cancelled. The
+1198 g (the hollow drums, in TPU 85A), so underwater the weight's
+moment is largely cancelled. The
 air case is the design case.
 """
 import sys
@@ -63,7 +64,10 @@ import _v29_drive as drive
 #: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3; the hollow shell is
 #: already in the CAD's measured drum volumes.
 DRUM_RHO = 1210.0
-CORE_RHO = 1200.0
+#: the core's material density. **THE CORE IS THE SAME TPU 85A**, so
+#: it is the same 1.21 g/cm^3 = 1210 kg/m^3. The old 1200 was the
+#: "TPU 95A" value from the abandoned two-material era.
+CORE_RHO = 1210.0
 YIELD = 25.0
 SAFETY = 2.0
 ALLOW = YIELD / SAFETY

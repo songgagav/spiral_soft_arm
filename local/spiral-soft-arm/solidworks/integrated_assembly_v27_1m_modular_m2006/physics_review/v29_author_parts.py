@@ -16,7 +16,7 @@ IS the whole arm, and its volume IS the arm's volume.
 
 THE DECISIVE NUMBERS
 --------------------
-    the author's arm: 83 821 mm^3 -> 100.6 g in TPU 85A, 1 m long
+    the author's arm: 83 821 mm^3 -> 100.6 g in TPU 95A, 1 m long
     the V29's arm:    989 930 mm^3 -> 1198 g in TPU 85A, 1 m long
 
     *** 11.9x HEAVIER. ***

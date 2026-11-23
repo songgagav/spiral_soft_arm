@@ -112,8 +112,11 @@ TARGET_THETA_DEG = 30.0
 #: growth, which made the derived core inconsistent with the tension
 #: profile the drive computes.
 MU = None
-#: the drums' material.
-DRUM_RHO = 1400.0
+#: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
+#: RESIN, AND THEY ARE HOLLOW** (a ~3 mm shell), so the old 1400
+#: kg/m^3 ("rigid resin") was both the wrong material and the wrong
+#: geometry. TPU 85A is 1.21 g/cm^3 = 1210 kg/m^3.
+DRUM_RHO = 1210.0
 
 
 def the_motor_limit(lay, drive):

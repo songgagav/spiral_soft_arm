@@ -2,8 +2,8 @@
 
 WHAT IS AT STAKE
 ----------------
-The V29's arm weighs 2525 g in TPU 95A. The author's model weighs
-100.6 g. **If the author's model is the WHOLE arm, the V29 is 3x
+The V29's arm weighs 1198 g in TPU 85A. The author's model weighs
+100.6 g. **If the author's model is the WHOLE arm, the V29 is 11.9x
 heavier, and that extra weight is what forces the core to grow and
 the curl to fall short.**
 
@@ -164,11 +164,11 @@ def main():
     import _v29_drive as drive
     lay = v29_arm.solve_with_core(verbose=False, drive=drive)
     print("  AND THE V29, FOR THE COMPARISON")
-    print("     the arm's mass 2525 g, the axis 1000 mm")
+    print("     the arm's mass 1198 g, the axis 1000 mm")
     print("     the mass per unit length: the author's %.4f g/mm,"
           " the V29's %.4f g/mm"
-          % (arm_mass / axis_len, 2525.0 / 1000.0))
-    print("     the ratio: %.2fx" % ((2525.0 / 1000.0)
+          % (arm_mass / axis_len, 1198.0 / 1000.0))
+    print("     the ratio: %.2fx" % ((1198.0 / 1000.0)
                                     / (arm_mass / axis_len)))
     print()
 
@@ -178,8 +178,8 @@ def main():
     print("  SO: SCALED TO 1 m, THE AUTHOR'S ARM WOULD WEIGH")
     print("     %.0f g (the volume scales as the cube of the length)."
           % mass_1m)
-    print("     And the V29's is 2525 g -- %.2fx HEAVIER."
-          % (2525.0 / mass_1m))
+    print("     And the V29's is 1198 g -- %.2fx HEAVIER."
+          % (1198.0 / mass_1m))
     print()
     print("     *** THAT IS THE WHOLE DIFFERENCE. ***")
     print()

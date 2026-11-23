@@ -2,16 +2,16 @@
 
 THE MEASUREMENT THAT PROMPTS THIS
 ----------------------------------
-The V29's 42 drums are 1 982 059 mm^3 -- 2775 g of TPU -- and the
+The V29's 42 drums are 887 201 mm^3 -- 1074 g of TPU -- and the
 mass is ENORMOUSLY concentrated at the root:
 
-    the root's 5 drums   69.1 % of the mass
-    the root's 10 drums  90.5 % of the mass
+    the root's 5 drums   51.7 % of the mass
+    the root's 10 drums  78.8 % of the mass
     the tip's 1 drum      0.0 %
 
 **AND THE ROOT'S DRUMS ARE ESSENTIALLY SOLID.** The root drum is
 r_out 60 mm with a bore of 8.72 mm, so its wall is 51.3 mm of solid
-TPU -- a 414 122 mm^3 lump of material that does nothing.
+TPU -- a 105 939 mm^3 lump of material that does nothing.
 
 WHAT THE DRUM ACTUALLY HAS TO DO
 --------------------------------
@@ -36,10 +36,10 @@ says so explicitly.**
 
 THE TWO PAYOFFS
 ----------------
-* **MASS.** 2775 g -> much less. The arm's weight is what bends it:
-  the root's weight's moment is 7358 N*mm against the tendon's 2728.
-* **PRINT TIME.** 1.98 litres of TPU at a realistic 50 mm^3/s for
-  TPU on an X1C is about **11 hours**. A shell is a fraction of that.
+* **MASS.** 1074 g -> much less. The arm's weight is what bends it:
+  the root's weight's moment dwarfs the tendon's.
+* **PRINT TIME.** 0.89 litres of TPU at a realistic 50 mm^3/s for
+  TPU on an X1C is about **5 hours**. A shell is a fraction of that.
   **THIS IS NOT A NICETY -- IT IS THE DIFFERENCE BETWEEN A PRINT YOU
   CAN ITERATE ON AND ONE YOU CANNOT.**
 
