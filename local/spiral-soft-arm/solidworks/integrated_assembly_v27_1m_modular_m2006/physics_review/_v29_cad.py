@@ -490,7 +490,7 @@ def _safe_cut(base, tool, what=""):
     return None
 
 
-def _drum_signature() -> str:
+def _drum_signature(lay=None) -> str:
     """A short hash of EVERYTHING the drum's shape depends on.
 
     *** THIS IS THE CACHE'S KEY, AND IT HAS TO COVER EVERY
@@ -500,6 +500,20 @@ def _drum_signature() -> str:
     azimuths, the boss's width, and the measured section itself.
     **Any of those changing invalidates every cached drum**, and the
     index alone does not know about any of them.
+
+    *** AND THE LAYOUT ITSELF, WHICH WAS MISSING. *** The signature
+    covered the drum's SHAPE CONSTANTS but not the LAYOUT it is
+    placed in -- and the drum's length, bore and outer radius all
+    come from the layout. So when the layout changed (and it did: the
+    core law's material constants were corrected, which moved the
+    unit lengths by 1.6 %), **the cached drums were STALE** and the
+    CAD's own length check failed with 15 mismatches, the worst
+    1.1123 mm -- while a FRESH build of the same drum matched the
+    layout exactly.
+
+    The layout is now in the signature: each unit's length, its bore
+    and its outer radius, which are exactly the three numbers the
+    drum's solid is lofted between.
 
     The material is TPU 85A, whose density does not affect the shape,
     so it is not in the signature -- but it is in the FILE NAME's
@@ -517,6 +531,15 @@ def _drum_signature() -> str:
         "ribs=" + ",".join("%.1f" % a for a in RIB_AZIMUTH_DEG),
         "minr=%.3f" % SHELL_MIN_R_MM,
     ]
+    if lay is not None:
+        # THE LAYOUT. Three numbers per unit: the length the drum is
+        # lofted over, the bore it is cut to, and the outer radius it
+        # is lofted at. If ANY of them changes, the cached drum is
+        # the wrong solid.
+        for j in range(lay.unit_count):
+            u = lay.unit(j)
+            parts.append("u%d=%.4f/%.4f/%.4f"
+                         % (j, u.length, u.r_bore, u.r_out_max))
     h = hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
     return h[:12]
 
@@ -788,7 +811,7 @@ def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = Tru
     stale, which is exactly right.
     """
     cache_dir = Path(__file__).resolve().parent / "_v29_cache"
-    sig = _drum_signature()
+    sig = _drum_signature(lay)
     cache_path = cache_dir / ("drum_%02d_%s.brep" % (j, sig))
     # the old index-only cache is not read, and it is removed so it
     # cannot be mistaken for a current one
@@ -818,7 +841,22 @@ def build_drum(lay: Layout29, j: int, n_stations: int = 9, use_cache: bool = Tru
             if (shape is not None and shape.val() is not None
                     and not shape.val().isNull()
                     and len(shape.solids().vals()) > 0):
-                return cq.Workplane("XY").add(shape)
+                # *** AND THE CACHED DRUM IS CHECKED AGAINST THE
+                # LAYOUT BEFORE IT IS USED. *** The signature now
+                # covers the layout, so a stale file should be
+                # impossible -- but "should be" is not "is", and the
+                # whole cost of this defect was that a stale solid
+                # looked exactly like a good one. **The check is
+                # cheap** (a bounding box) and it is the difference
+                # between a stale drum and a wrong answer.
+                bb = shape.val().BoundingBox()
+                u = lay.unit(j)
+                if (abs((bb.xmax - bb.xmin) - u.length) > 0.05
+                        or abs(bb.xmax - (u.x_start + u.length)) > 0.05):
+                    # STALE. Fall through and rebuild it.
+                    pass
+                else:
+                    return cq.Workplane("XY").add(shape)
         except Exception:
             # a stale or truncated cache is not fatal: rebuild it
             pass

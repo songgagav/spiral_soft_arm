@@ -130,12 +130,22 @@ def the_cached_drum(v29_cad, layout, j: int):
     signature decides it. One cache, one key, one truth.
     """
     CACHE_DIR.mkdir(exist_ok=True)
-    path = CACHE_DIR / ("drum_%02d_%s.brep" % (j, v29_cad._drum_signature()))
+    # *** THE LAYOUT GOES INTO THE SIGNATURE. *** The CAD's key now
+    # covers each unit's length, bore and outer radius as well as the
+    # shape constants, because the drum is lofted BETWEEN the layout's
+    # numbers. Calling `_drum_signature()` with no layout -- as this
+    # did -- would ask for the OLD, layout-free key and find the
+    # stale files, or none.
+    path = CACHE_DIR / ("drum_%02d_%s.brep"
+                        % (j, v29_cad._drum_signature(layout)))
     if path.exists():
         try:
             import cadquery as cq
+            # `importBrep` RETURNS A WORKPLANE, not a Shape.
             shape = cq.importers.importBrep(str(path))
-            if shape is not None:
+            if (shape is not None and shape.val() is not None
+                    and not shape.val().isNull()
+                    and len(shape.solids().vals()) > 0):
                 return shape.val()
         except Exception:
             pass
