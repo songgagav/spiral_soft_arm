@@ -97,7 +97,17 @@ OUT = HERE / "_v29_core_law.json"
 
 #: TPU 85A.
 TPU_E_MPA = 85.0
-TPU_YIELD_MPA = 15.0
+#: *** THE MATERIAL'S NUMBERS COME FROM `v29_core.py` -- THE ONE
+#: PLACE THEY LIVE. *** They used to be copied into this file, and
+#: they had drifted: this file said the yield was 25 MPa (TPU 95A's),
+#: while `v29_core.py` said 20, and the CAD's own check is against
+#: the STRENGTH. *** TPU HAS NO YIELD POINT *** -- it stretches
+#: hundreds of percent before it breaks -- so the working check is
+#: the tensile strength, and the conservative yield is reported
+#: alongside it.
+from v29_core import (CORE_E_MPA as TPU_E_MPA,
+                      CORE_STRENGTH_MPA as TPU_STRENGTH_MPA,
+                      CORE_YIELD_MPA as TPU_YIELD_MPA)
 #: the safety factor the design holds to.
 SAFETY = 2.0
 #: the motor's usable torque, from the drive recomputation.
@@ -262,7 +272,7 @@ def the_core_law(lay, drive, t_tip):
             "the_factor": r_needed / u.core_r if u.core_r > 0 else 0.0,
             "the_angle_deg": math.degrees(angle),
             "the_stress_mpa": sigma,
-            "the_margin": TPU_YIELD_MPA / sigma if sigma > 0 else 0.0,
+            "the_margin": TPU_STRENGTH_MPA / sigma if sigma > 0 else 0.0,
             "the_model_stress_mpa": sigma_model,
             "the_bore_r_mm": r_needed + 0.02,
             "the_drum_r_out_mm": u.r_out_max,
@@ -344,9 +354,11 @@ def main() -> int:
           % (worst["the_unit"], worst["the_stress_mpa"], worst["the_margin"]))
     print()
 
-    over = [r for r in rows if r["the_stress_mpa"] > TPU_YIELD_MPA / SAFETY]
+    # THE CHECK IS AGAINST THE STRENGTH, as in `v29_core.py`: TPU has
+    # no yield point, so the working limit is its tensile strength.
+    over = [r for r in rows if r["the_stress_mpa"] > TPU_STRENGTH_MPA / SAFETY]
     print("     %d of %d joints are over the SAFE limit (%.1f MPa)"
-          % (len(over), lay.unit_count, TPU_YIELD_MPA / SAFETY))
+          % (len(over), lay.unit_count, TPU_STRENGTH_MPA / SAFETY))
     if over:
         print("     the first at unit %d, the last at unit %d"
               % (over[0]["the_unit"], over[-1]["the_unit"]))
@@ -418,6 +430,7 @@ def main() -> int:
         "the_compliance_before": before,
         "the_compliance_after": after,
         "the_tpu_yield_mpa": TPU_YIELD_MPA,
+        "the_tpu_strength_mpa": TPU_STRENGTH_MPA,
         "the_safety": SAFETY,
     }
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=float),

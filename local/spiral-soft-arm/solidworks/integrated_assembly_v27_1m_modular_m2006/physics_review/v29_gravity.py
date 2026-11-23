@@ -68,7 +68,7 @@ DRUM_RHO = 1210.0
 #: it is the same 1.21 g/cm^3 = 1210 kg/m^3. The old 1200 was the
 #: "TPU 95A" value from the abandoned two-material era.
 CORE_RHO = 1210.0
-YIELD = 25.0
+YIELD = 35.0   # TPU 85A's TENSILE STRENGTH: TPU has no yield point
 SAFETY = 2.0
 ALLOW = YIELD / SAFETY
 

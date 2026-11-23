@@ -51,7 +51,12 @@ MATERIALS = [
     ("TPU 95A (the paper's, eSUN)", 190.0, 25.0),
     ("TPU 90A", 120.0, 20.0),
     ("TPU 85A", 85.0, 15.0),
-    ("TPU 70A (the layout's)", 65.0, 25.0),
+    # *** THE 70A's YIELD WAS 25 MPa -- THE 95A's NUMBER. *** Real
+    # TPU 70A yields around 18 MPa, and the 25 came from copy-pasting
+    # the row above. At 18 the margin is 1.59x, not 2.21x -- which
+    # does not change the choice (85A is still better than 70A on the
+    # stress, and 70A is still SAFE), but the number was wrong.
+    ("TPU 70A (the layout's)", 65.0, 18.0),
     ("TPU 60A", 40.0, 12.0),
 ]
 

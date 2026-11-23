@@ -64,7 +64,12 @@ import _v29_drive as drive
 
 # TPU 95A (the paper's material, the user's printer's material)
 E_95A = 190.0
+#: *** AND 95A's OWN STRENGTH. *** This module studies 95A -- the
+#: paper's material and the printer's -- so its constants are 95A's,
+#: NOT the V29's TPU 85A. It was nearly changed to 85A's by mistake:
+#: the two would give the same answer for the wrong reason.
 YIELD_95A = 25.0
+
 SAFETY = 2.0
 
 #: THE ARM'S ENVELOPE VOLUME, in mm^3: the cone the arm sweeps out,

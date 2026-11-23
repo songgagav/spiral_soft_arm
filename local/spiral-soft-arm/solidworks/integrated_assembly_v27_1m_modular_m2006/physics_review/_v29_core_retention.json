@@ -19,8 +19,8 @@
     "the_total_moment_nmm": 6651.527196837655,
     "the_bearing_area_mm2": 70.29448877717195,
     "the_bearing_stress_mpa": 94.62373669040367,
-    "the_yield_mpa": 15.0,
-    "the_margin": 0.15852259194833968
+    "the_yield_mpa": 20.0,
+    "the_margin": 0.3698860478794593
   },
   "the_stiffness_effect": {
     "the_root_stiffness_before_nm_per_rad": 11647.176362054754,

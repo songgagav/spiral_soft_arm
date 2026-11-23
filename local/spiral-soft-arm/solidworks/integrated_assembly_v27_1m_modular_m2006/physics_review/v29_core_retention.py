@@ -182,7 +182,17 @@ OUT = HERE / "_v29_core_retention.json"
 
 #: TPU 85A's yield strength in tension. This is the number that
 #: decides whether the collar crushes.
-TPU_YIELD_MPA = 15.0
+#: *** THE MATERIAL'S NUMBERS COME FROM `v29_core.py` -- THE ONE
+#: PLACE THEY LIVE. *** They used to be copied into this file, and
+#: they had drifted: this file said the yield was 25 MPa (TPU 95A's),
+#: while `v29_core.py` said 20, and the CAD's own check is against
+#: the STRENGTH. *** TPU HAS NO YIELD POINT *** -- it stretches
+#: hundreds of percent before it breaks -- so the working check is
+#: the tensile strength, and the conservative yield is reported
+#: alongside it.
+from v29_core import (CORE_E_MPA as TPU_E_MPA,
+                      CORE_STRENGTH_MPA as TPU_STRENGTH_MPA,
+                      CORE_YIELD_MPA as TPU_YIELD_MPA)
 #: TPU 85A's density, for the mass. **THE CHOSEN MATERIAL IS TPU
 #: 85A, NOT 95A** -- the same 1.21 g/cm^3, so 1210 kg/m^3.
 TPU_DENSITY_KG_M3 = 1210.0
@@ -278,7 +288,7 @@ def the_bearing(collar, lay):
         "the_bearing_area_mm2": area,
         "the_bearing_stress_mpa": stress,
         "the_yield_mpa": TPU_YIELD_MPA,
-        "the_margin": TPU_YIELD_MPA / stress if stress > 0 else None,
+        "the_margin": TPU_STRENGTH_MPA / stress if stress > 0 else None,
     }
 
 
@@ -381,7 +391,8 @@ def main() -> int:
     print("     the bearing area             %.2f mm^2"
           % bearing["the_bearing_area_mm2"])
     print("     THE BEARING STRESS           %.3f MPa" % bearing["the_bearing_stress_mpa"])
-    print("     TPU 85A's yield              %.1f MPa" % TPU_YIELD_MPA)
+    print("     TPU 85A's strength           %.1f MPa" % TPU_STRENGTH_MPA)
+    print("     (the conservative yield      %.1f MPa)" % TPU_YIELD_MPA)
     print("     THE MARGIN                   %.1fx" % bearing["the_margin"])
     print()
 

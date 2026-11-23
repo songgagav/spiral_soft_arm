@@ -10,9 +10,9 @@
       "the_axial_stress_mpa": 5.043474630190402,
       "the_bending_moment_nmm": 5.8542542635181105,
       "the_bending_stress_mpa": 13.756261639975268,
-      "the_required_r_axial_mm": 0.6685409989705196,
-      "the_required_r_bending_mm": 0.9979454721726602,
-      "the_required_r_mm": 0.9979454721726602
+      "the_required_r_axial_mm": 0.4376628189948286,
+      "the_required_r_bending_mm": 0.7523984351310022,
+      "the_required_r_mm": 0.7523984351310022
     },
     {
       "the_unit": 1,
@@ -23,9 +23,9 @@
       "the_axial_stress_mpa": 4.500224513733759,
       "the_bending_moment_nmm": 6.747174166617092,
       "the_bending_stress_mpa": 13.363678845303355,
-      "the_required_r_axial_mm": 0.6685313768635033,
-      "the_required_r_bending_mm": 1.046301686553394,
-      "the_required_r_mm": 1.046301686553394
+      "the_required_r_axial_mm": 0.4376565198471504,
+      "the_required_r_bending_mm": 0.7888564792260494,
+      "the_required_r_mm": 0.7888564792260494
     },
     {
       "the_unit": 2,
@@ -36,9 +36,9 @@
       "the_axial_stress_mpa": 4.016210374110074,
       "the_bending_moment_nmm": 7.777325260465686,
       "the_bending_stress_mpa": 12.987707449731765,
-      "the_required_r_axial_mm": 0.6685186942368645,
-      "the_required_r_bending_mm": 1.0970498755338565,
-      "the_required_r_mm": 1.0970498755338565
+      "the_required_r_axial_mm": 0.43764821711906715,
+      "the_required_r_bending_mm": 0.8271179464498077,
+      "the_required_r_mm": 0.8271179464498077
     },
     {
       "the_unit": 3,
@@ -49,9 +49,9 @@
       "the_axial_stress_mpa": 3.584762321427695,
       "the_bending_moment_nmm": 8.966047887127251,
       "the_bending_stress_mpa": 12.627039294807272,
-      "the_required_r_axial_mm": 0.6685020832110184,
-      "the_required_r_bending_mm": 1.150314611838614,
-      "the_required_r_mm": 1.150314611838614
+      "the_required_r_axial_mm": 0.4376373426500228,
+      "the_required_r_bending_mm": 0.8672767580891988,
+      "the_required_r_mm": 0.8672767580891988
     },
     {
       "the_unit": 4,
@@ -62,9 +62,9 @@
       "the_axial_stress_mpa": 3.2000362945563516,
       "the_bending_moment_nmm": 10.338060633787325,
       "the_bending_stress_mpa": 12.280711911221704,
-      "the_required_r_axial_mm": 0.6684804393280617,
-      "the_required_r_bending_mm": 1.2062277350856885,
-      "the_required_r_mm": 1.2062277350856885
+      "the_required_r_axial_mm": 0.4376231734025968,
+      "the_required_r_bending_mm": 0.9094323142868697,
+      "the_required_r_mm": 0.9094323142868697
     },
     {
       "the_unit": 5,
@@ -75,9 +75,9 @@
       "the_axial_stress_mpa": 2.8568610010621183,
       "the_bending_moment_nmm": 11.922009036513545,
       "the_bending_stress_mpa": 11.947855415289986,
-      "the_required_r_axial_mm": 0.6684523573539243,
-      "the_required_r_bending_mm": 1.2649288579606712,
-      "the_required_r_mm": 1.2649288579606712
+      "the_required_r_axial_mm": 0.43760478943514697,
+      "the_required_r_bending_mm": 0.953689875669871,
+      "the_required_r_mm": 0.953689875669871
     },
     {
       "the_unit": 6,
@@ -88,9 +88,9 @@
       "the_axial_stress_mpa": 2.5506562076255377,
       "the_bending_moment_nmm": 13.751106784276972,
       "the_bending_stress_mpa": 11.627682301063286,
-      "the_required_r_axial_mm": 0.6684160504071931,
-      "the_required_r_bending_mm": 1.3265659221511636,
-      "the_required_r_mm": 1.3265659221511636
+      "the_required_r_axial_mm": 0.4375810209591972,
+      "the_required_r_bending_mm": 1.000160982495006,
+      "the_required_r_mm": 1.000160982495006
     },
     {
       "the_unit": 7,
@@ -101,9 +101,9 @@
       "the_axial_stress_mpa": 2.277361555840599,
       "the_bending_moment_nmm": 15.863885622259685,
       "the_bending_stress_mpa": 11.319477839944074,
-      "the_required_r_axial_mm": 0.6683692473635764,
-      "the_required_r_bending_mm": 1.3912958031173182,
-      "the_required_r_mm": 1.3912958031173182
+      "the_required_r_axial_mm": 0.4375503811748933,
+      "the_required_r_bending_mm": 1.048963910614033,
+      "the_required_r_mm": 1.048963910614033
     },
     {
       "the_unit": 8,
@@ -114,9 +114,9 @@
       "the_axial_stress_mpa": 2.033374565858214,
       "the_bending_moment_nmm": 18.305073280711277,
       "the_bending_stress_mpa": 11.022591789135102,
-      "the_required_r_axial_mm": 0.6683090628731311,
-      "the_required_r_bending_mm": 1.4592849685744858,
-      "the_required_r_mm": 1.4592849685744858
+      "the_required_r_axial_mm": 0.4375109811773035,
+      "the_required_r_bending_mm": 1.1002241679349711,
+      "the_required_r_mm": 1.1002241679349711
     },
     {
       "the_unit": 9,
@@ -127,9 +127,9 @@
       "the_axial_stress_mpa": 1.8154965262952905,
       "the_bending_moment_nmm": 21.126622385361422,
       "the_bending_stress_mpa": 10.736431203756425,
-      "the_required_r_axial_mm": 0.6682318327584362,
-      "the_required_r_bending_mm": 1.5307101960179958,
-      "the_required_r_mm": 1.5307101960179958
+      "the_required_r_axial_mm": 0.43746042219922937,
+      "the_required_r_bending_mm": 1.1540750353980735,
+      "the_required_r_mm": 1.1540750353980735
     },
     {
       "the_unit": 10,
@@ -140,9 +140,9 @@
       "the_axial_stress_mpa": 1.6208851716030281,
       "the_bending_moment_nmm": 24.388917657585527,
       "the_bending_stress_mpa": 10.46045418565929,
-      "the_required_r_axial_mm": 0.6681329051477198,
-      "the_required_r_bending_mm": 1.605759355138172,
-      "the_required_r_mm": 1.605759355138172
+      "the_required_r_axial_mm": 0.43739565887573945,
+      "the_required_r_bending_mm": 1.210658156875625,
+      "the_required_r_mm": 1.210658156875625
     },
     {
       "the_unit": 11,
@@ -153,9 +153,9 @@
       "the_axial_stress_mpa": 1.447013220783614,
       "the_bending_moment_nmm": 28.162193938070505,
       "the_bending_stress_mpa": 10.194164429954295,
-      "the_required_r_axial_mm": 0.6680063757254252,
-      "the_required_r_bending_mm": 1.6846322615323692,
-      "the_required_r_mm": 1.6846322615323692
+      "the_required_r_axial_mm": 0.4373128259249817,
+      "the_required_r_bending_mm": 1.2701241828259493,
+      "the_required_r_mm": 1.2701241828259493
     },
     {
       "the_unit": 12,
@@ -166,9 +166,9 @@
       "the_axial_stress_mpa": 1.291631988879832,
       "the_bending_moment_nmm": 32.52820385122471,
       "the_bending_stress_mpa": 9.937106453063281,
-      "the_required_r_axial_mm": 0.667844751976253,
-      "the_required_r_bending_mm": 1.7675416087211662,
-      "the_required_r_mm": 1.7675416087211662
+      "the_required_r_axial_mm": 0.43720701834431264,
+      "the_required_r_bending_mm": 1.3326334729846312,
+      "the_required_r_mm": 1.3326334729846312
     },
     {
       "the_unit": 13,
@@ -179,9 +179,9 @@
       "the_axial_stress_mpa": 1.1527393991186565,
       "the_bending_moment_nmm": 37.58218149431989,
       "the_bending_stress_mpa": 9.688861404744058,
-      "the_required_r_axial_mm": 0.6676385271102447,
-      "the_required_r_bending_mm": 1.8547139861183564,
-      "the_required_r_mm": 1.8547139861183564
+      "the_required_r_axial_mm": 0.437072012478789,
+      "the_required_r_bending_mm": 1.3983568638603876,
+      "the_required_r_mm": 1.3983568638603876
     },
     {
       "the_unit": 14,
@@ -192,9 +192,9 @@
       "the_axial_stress_mpa": 1.028551821417129,
       "the_bending_moment_nmm": 43.43515766063421,
       "the_bending_stress_mpa": 9.449043381849059,
-      "the_required_r_axial_mm": 0.6673756391046712,
-      "the_required_r_bending_mm": 1.9463909912889692,
-      "the_required_r_mm": 1.9463909912889692
+      "the_required_r_axial_mm": 0.4368999118809552,
+      "the_required_r_bending_mm": 1.4674765073191554,
+      "the_required_r_mm": 1.4674765073191554
     },
     {
       "the_unit": 15,
@@ -205,9 +205,9 @@
       "the_axial_stress_mpa": 0.9174792439073534,
       "the_bending_moment_nmm": 50.21669312640325,
       "the_bending_stress_mpa": 9.21729617421318,
-      "the_required_r_axial_mm": 0.6670407831560479,
-      "the_required_r_bending_mm": 2.042830445555407,
-      "the_required_r_mm": 2.042830445555407
+      "the_required_r_axial_mm": 0.4366806972050306,
+      "the_required_r_bending_mm": 1.5401867870872283,
+      "the_required_r_mm": 1.5401867870872283
     },
     {
       "the_unit": 16,
@@ -218,9 +218,9 @@
       "the_axial_stress_mpa": 0.8181033533331418,
       "the_bending_moment_nmm": 58.07810985944201,
       "the_bending_stress_mpa": 8.993290383532788,
-      "the_required_r_axial_mm": 0.6666145367826197,
-      "the_required_r_bending_mm": 2.1443077227773117,
-      "the_required_r_mm": 2.1443077227773117
+      "the_required_r_axial_mm": 0.4364016534520399,
+      "the_required_r_bending_mm": 1.616695320581437,
+      "the_required_r_mm": 1.616695320581437
     },
     {
       "the_unit": 17,
@@ -231,9 +231,9 @@
       "the_axial_stress_mpa": 0.7291581605224767,
       "the_bending_moment_nmm": 67.19631614810038,
       "the_bending_stress_mpa": 8.776720864809093,
-      "the_required_r_axial_mm": 0.6660722458097847,
-      "the_required_r_bending_mm": 2.2511172019334635,
-      "the_required_r_mm": 2.2511172019334635
+      "the_required_r_axial_mm": 0.4360466406760816,
+      "the_required_r_bending_mm": 1.6972240540795556,
+      "the_required_r_mm": 1.6972240540795556
     },
     {
       "the_unit": 18,
@@ -244,9 +244,9 @@
       "the_axial_stress_mpa": 0.6495128489584382,
       "the_bending_moment_nmm": 77.77834122246117,
       "the_bending_stress_mpa": 8.56730444720541,
-      "the_required_r_axial_mm": 0.6653826006243974,
-      "the_required_r_bending_mm": 2.3635738549703293,
-      "the_required_r_mm": 2.3635738549703293
+      "the_required_r_axial_mm": 0.43559516192398173,
+      "the_required_r_bending_mm": 1.7820104598746496,
+      "the_required_r_mm": 1.7820104598746496
     },
     {
       "the_unit": 19,
@@ -257,9 +257,9 @@
       "the_axial_stress_mpa": 0.5781565799439538,
       "the_bending_moment_nmm": 90.06671870615551,
       "the_bending_stress_mpa": 8.364777897275014,
-      "the_required_r_axial_mm": 0.6645058161228672,
-      "the_required_r_bending_mm": 2.4820149822471818,
-      "the_required_r_mm": 2.4820149822471818
+      "the_required_r_axial_mm": 0.4350211717316351,
+      "the_required_r_bending_mm": 1.8713088447094848,
+      "the_required_r_mm": 1.8713088447094848
     },
     {
       "the_unit": 20,
@@ -270,9 +270,9 @@
       "the_axial_stress_mpa": 0.5141850077576431,
       "the_bending_moment_nmm": 104.34588713155738,
       "the_bending_stress_mpa": 8.168896092662937,
-      "the_required_r_axial_mm": 0.6633912932310163,
-      "the_required_r_bending_mm": 2.6068021087963027,
-      "the_required_r_mm": 2.6068021087963027
+      "the_required_r_axial_mm": 0.43429154522939684,
+      "the_required_r_bending_mm": 1.9653917794570543,
+      "the_required_r_mm": 1.9653917794570543
     },
     {
       "the_unit": 21,
@@ -283,9 +283,9 @@
       "the_axial_stress_mpa": 0.45678830315427604,
       "the_bending_moment_nmm": 120.94981092270497,
       "the_bending_stress_mpa": 7.979430378743308,
-      "the_required_r_axial_mm": 0.6619746059554082,
-      "the_required_r_bending_mm": 2.7383230555217812,
-      "the_required_r_mm": 2.7383230555217812
+      "the_required_r_axial_mm": 0.4333641057041747,
+      "the_required_r_bending_mm": 2.064551660695613,
+      "the_required_r_mm": 2.064551660695613
     },
     {
       "the_unit": 22,
@@ -296,9 +296,9 @@
       "the_axial_stress_mpa": 0.40524050051393845,
       "the_bending_moment_nmm": 140.27106811322264,
       "the_bending_stress_mpa": 7.79616708436447,
-      "the_required_r_axial_mm": 0.6601735972651176,
-      "the_required_r_bending_mm": 2.8769942003739986,
-      "the_required_r_mm": 2.8769942003739986
+      "the_required_r_axial_mm": 0.432185068754099,
+      "the_required_r_bending_mm": 2.169102415515392,
+      "the_required_r_mm": 2.169102415515392
     },
     {
       "the_unit": 23,
@@ -309,9 +309,9 @@
       "the_axial_stress_mpa": 0.35889001128702364,
       "the_bending_moment_nmm": 162.7717033619976,
       "the_bending_stress_mpa": 7.618906176049529,
-      "the_required_r_axial_mm": 0.6578832880938184,
-      "the_required_r_bending_mm": 3.023262945450262,
-      "the_required_r_mm": 3.023262945450262
+      "the_required_r_axial_mm": 0.4306857094480518,
+      "the_required_r_bending_mm": 2.279381361582814,
+      "the_required_r_mm": 2.279381361582814
     },
     {
       "the_unit": 24,
@@ -322,9 +322,9 @@
       "the_axial_stress_mpa": 0.3171511646795164,
       "the_bending_moment_nmm": 188.99620870275842,
       "the_bending_stress_mpa": 7.447460032737011,
-      "the_required_r_axial_mm": 0.6549691835551635,
-      "the_required_r_bending_mm": 3.177610406876035,
-      "the_required_r_mm": 3.177610406876035
+      "the_required_r_axial_mm": 0.42877798021499464,
+      "the_required_r_bending_mm": 2.395751235169556,
+      "the_required_r_mm": 2.395751235169556
     },
     {
       "the_unit": 25,
@@ -335,9 +335,9 @@
       "the_axial_stress_mpa": 0.27949665415477515,
       "the_bending_moment_nmm": 219.58707255987292,
       "the_bending_stress_mpa": 7.281652325520987,
-      "the_required_r_axial_mm": 0.6512583798632318,
-      "the_required_r_bending_mm": 3.3405543452061615,
-      "the_required_r_mm": 3.3405543452061615
+      "the_required_r_axial_mm": 0.42634868895679484,
+      "the_required_r_bending_mm": 2.518602400521061,
+      "the_required_r_mm": 2.518602400521061
     },
     {
       "the_unit": 26,
@@ -348,9 +348,9 @@
       "the_axial_stress_mpa": 0.24545078170082876,
       "the_bending_moment_nmm": 255.30343314421052,
       "the_bending_stress_mpa": 7.12131698892762,
-      "the_required_r_axial_mm": 0.6465275908738418,
-      "the_required_r_bending_mm": 3.512652354942415,
-      "the_required_r_mm": 3.512652354942415
+      "the_required_r_axial_mm": 0.42325166057954583,
+      "the_required_r_bending_mm": 2.6483552545851303,
+      "the_required_r_mm": 2.6483552545851303
     },
     {
       "the_unit": 27,
@@ -361,9 +361,9 @@
       "the_axial_stress_mpa": 0.21458340710219148,
       "the_bending_moment_nmm": 297.0434894365169,
       "the_bending_stress_mpa": 6.966297272099865,
-      "the_required_r_axial_mm": 0.6404867569367144,
-      "the_required_r_bending_mm": 3.69450533258446,
-      "the_required_r_mm": 3.69450533258446
+      "the_required_r_axial_mm": 0.41929700646846807,
+      "the_required_r_bending_mm": 2.785462841740067,
+      "the_required_r_mm": 2.785462841740067
     },
     {
       "the_unit": 28,
@@ -374,9 +374,9 @@
       "the_axial_stress_mpa": 0.18650451816146849,
       "the_bending_moment_nmm": 345.8714665437426,
       "the_bending_stress_mpa": 6.816444859895187,
-      "the_required_r_axial_mm": 0.6327561228566674,
-      "the_required_r_bending_mm": 3.886761243409633,
-      "the_required_r_mm": 3.886761243409633
+      "the_required_r_axial_mm": 0.41423611849106506,
+      "the_required_r_bending_mm": 2.9304136937486605,
+      "the_required_r_mm": 2.9304136937486605
     },
     {
       "the_unit": 29,
@@ -387,9 +387,9 @@
       "the_axial_stress_mpa": 0.16085934909375885,
       "the_bending_moment_nmm": 403.05010841908177,
       "the_bending_stress_mpa": 6.671619055373181,
-      "the_required_r_axial_mm": 0.6228333063552677,
-      "the_required_r_bending_mm": 4.0901192079096,
-      "the_required_r_mm": 4.0901192079096
+      "the_required_r_axial_mm": 0.407740110244662,
+      "the_required_r_bending_mm": 3.0837349107166445,
+      "the_required_r_mm": 3.0837349107166445
     },
     {
       "the_unit": 30,
@@ -400,9 +400,9 @@
       "the_axial_stress_mpa": 0.13732398231633908,
       "the_bending_moment_nmm": 470.0798873615779,
       "the_bending_stress_mpa": 6.531686016484977,
-      "the_required_r_axial_mm": 0.6100443266518804,
-      "the_required_r_bending_mm": 4.305333929499368,
-      "the_required_r_mm": 4.305333929499368
+      "the_required_r_axial_mm": 0.3993677577372297,
+      "the_required_r_bending_mm": 3.2459954993525737,
+      "the_required_r_mm": 3.2459954993525737
     },
     {
       "the_unit": 31,
@@ -413,9 +413,9 @@
       "the_axial_stress_mpa": 0.11560137638841318,
       "the_bending_moment_nmm": 548.7463857440194,
       "the_bending_stress_mpa": 6.396518041000358,
-      "the_required_r_axial_mm": 0.5934674783864721,
-      "the_required_r_bending_mm": 4.533220485762156,
-      "the_required_r_mm": 4.533220485762156
+      "the_required_r_axial_mm": 0.38851566317151104,
+      "the_required_r_bending_mm": 3.417809985314637,
+      "the_required_r_mm": 3.417809985314637
     },
     {
       "the_unit": 32,
@@ -426,9 +426,9 @@
       "the_axial_stress_mpa": 0.0954177693853402,
       "the_bending_moment_nmm": 641.1776326711062,
       "the_bending_stress_mpa": 6.2659928948372166,
-      "the_required_r_axial_mm": 0.5718079548907025,
-      "the_required_r_bending_mm": 4.774659506114301,
-      "the_required_r_mm": 4.774659506114301
+      "the_required_r_axial_mm": 0.3743361766092198,
+      "the_required_r_bending_mm": 3.599842316897867,
+      "the_required_r_mm": 3.599842316897867
     },
     {
       "the_unit": 33,
@@ -439,9 +439,9 @@
       "the_axial_stress_mpa": 0.08015116387356752,
       "the_bending_moment_nmm": 749.9135811131861,
       "the_bending_stress_mpa": 6.139993180002792,
-      "the_required_r_axial_mm": 0.5559154802822439,
-      "the_required_r_bending_mm": 5.030602759387149,
-      "the_required_r_mm": 5.030602759387149
+      "the_required_r_axial_mm": 0.3639321097701591,
+      "the_required_r_bending_mm": 3.792810077777201,
+      "the_required_r_mm": 3.792810077777201
     },
     {
       "the_unit": 34,
@@ -452,9 +452,9 @@
       "the_axial_stress_mpa": 0.06625472972706717,
       "the_bending_moment_nmm": 877.9904072815951,
       "the_bending_stress_mpa": 6.018405739323473,
-      "the_required_r_axial_mm": 0.5362705575155935,
-      "the_required_r_bending_mm": 5.302079175455726,
-      "the_required_r_mm": 5.302079175455726
+      "the_required_r_axial_mm": 0.3510714889701967,
+      "the_required_r_bending_mm": 3.9974890269990184,
+      "the_required_r_mm": 3.9974890269990184
     },
     {
       "the_unit": 35,
@@ -465,9 +465,9 @@
       "the_axial_stress_mpa": 0.05356974347146643,
       "the_bending_moment_nmm": 1029.0429256346386,
       "the_bending_stress_mpa": 5.9011210960331395,
-      "the_required_r_axial_mm": 0.5117590278337963,
-      "the_required_r_bending_mm": 5.590201325733948,
-      "the_required_r_mm": 5.590201325733948
+      "the_required_r_axial_mm": 0.3350249260893406,
+      "the_required_r_bending_mm": 4.214717984933913,
+      "the_required_r_mm": 4.214717984933913
     },
     {
       "the_unit": 36,
@@ -478,9 +478,9 @@
       "the_axial_stress_mpa": 0.04194390451200849,
       "the_bending_moment_nmm": 1207.4291672085722,
       "the_bending_stress_mpa": 5.788032927104322,
-      "the_required_r_axial_mm": 0.4807109988290822,
-      "the_required_r_bending_mm": 5.89617238814947,
-      "the_required_r_mm": 5.89617238814947
+      "the_required_r_axial_mm": 0.31469921993315675,
+      "the_required_r_bending_mm": 4.445404084501665,
+      "the_required_r_mm": 4.445404084501665
     },
     {
       "the_unit": 37,
@@ -491,9 +491,9 @@
       "the_axial_stress_mpa": 0.031242810190226462,
       "the_bending_moment_nmm": 1418.3820997539133,
       "the_bending_stress_mpa": 5.67903756993961,
-      "the_required_r_axial_mm": 0.4405419667731275,
-      "the_required_r_bending_mm": 6.221293623163634,
-      "the_required_r_mm": 6.221293623163634
+      "the_required_r_axial_mm": 0.28840241564893965,
+      "the_required_r_bending_mm": 4.690528407697344,
+      "the_required_r_mm": 4.690528407697344
     },
     {
       "the_unit": 38,
@@ -504,9 +504,9 @@
       "the_axial_stress_mpa": 0.02135495038606284,
       "the_bending_moment_nmm": 1668.1946173091746,
       "the_bending_stress_mpa": 5.57403356266779,
-      "the_required_r_axial_mm": 0.38685457443346805,
-      "the_required_r_bending_mm": 6.566972388576905,
-      "the_required_r_mm": 6.566972388576905
+      "the_required_r_axial_mm": 0.2532557671830422,
+      "the_required_r_bending_mm": 4.9511520283333645,
+      "the_required_r_mm": 4.9511520283333645
     },
     {
       "the_unit": 39,
@@ -517,9 +517,9 @@
       "the_axial_stress_mpa": 0.012551850201838747,
       "the_bending_moment_nmm": 1964.4453462694391,
       "the_bending_stress_mpa": 5.472921220910693,
-      "the_required_r_axial_mm": 0.31511339606527955,
-      "the_required_r_bending_mm": 6.934730722314838,
-      "the_required_r_mm": 6.934730722314838
+      "the_required_r_axial_mm": 0.20629014142339192,
+      "the_required_r_bending_mm": 5.228422483009001,
+      "the_required_r_mm": 5.228422483009001
     },
     {
       "the_unit": 40,
@@ -530,9 +530,9 @@
       "the_axial_stress_mpa": 0.005972789821333708,
       "the_bending_moment_nmm": 2316.274571566734,
       "the_bending_stress_mpa": 5.375601888606355,
-      "the_required_r_axial_mm": 0.2310196941852986,
-      "the_required_r_bending_mm": 7.326214526836824,
-      "the_required_r_mm": 7.326214526836824
+      "the_required_r_axial_mm": 0.15123789080424008,
+      "the_required_r_bending_mm": 5.523580695671858,
+      "the_required_r_mm": 5.523580695671858
     },
     {
       "the_unit": 41,
@@ -544,15 +544,15 @@
       "the_bending_moment_nmm": 2734.721196838604,
       "the_bending_stress_mpa": 5.282041794152591,
       "the_required_r_axial_mm": 0.0,
-      "the_required_r_bending_mm": 7.7432028619679505,
-      "the_required_r_mm": 7.7432028619679505
+      "the_required_r_bending_mm": 5.837967983924676,
+      "the_required_r_mm": 5.837967983924676
     }
   ],
   "the_shape_change": {
     "the_compliance_before": 0.6698755608638274,
-    "the_compliance_after": 0.3852069176095592,
-    "the_shape_change": -0.42495749940060246,
-    "the_stiffness_factor": 1.7390018980469208
+    "the_compliance_after": 1.1921469482578975,
+    "the_shape_change": 0.7796543386663984,
+    "the_stiffness_factor": 0.561906870493379
   },
   "the_over_yield_axial": 0,
   "the_over_yield_bending": 0

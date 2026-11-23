@@ -190,7 +190,17 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_bond.json"
 
-TPU_YIELD_MPA = 15.0
+#: *** THE MATERIAL'S NUMBERS COME FROM `v29_core.py` -- THE ONE
+#: PLACE THEY LIVE. *** They used to be copied into this file, and
+#: they had drifted: this file said the yield was 25 MPa (TPU 95A's),
+#: while `v29_core.py` said 20, and the CAD's own check is against
+#: the STRENGTH. *** TPU HAS NO YIELD POINT *** -- it stretches
+#: hundreds of percent before it breaks -- so the working check is
+#: the tensile strength, and the conservative yield is reported
+#: alongside it.
+from v29_core import (CORE_E_MPA as TPU_E_MPA,
+                      CORE_STRENGTH_MPA as TPU_STRENGTH_MPA,
+                      CORE_YIELD_MPA as TPU_YIELD_MPA)
 TPU_E_MPA = 85.0
 #: the drum's material: a rigid resin. Its modulus decides whether the
 #: ring ovalises.
@@ -240,7 +250,7 @@ def the_profile(lay):
             "the_core_r_mm": u.core_r,
             "the_z_mm3": z,
             "the_core_stress_mpa": stress,
-            "the_margin": TPU_YIELD_MPA / stress if stress > 0 else 0.0,
+            "the_margin": TPU_STRENGTH_MPA / stress if stress > 0 else 0.0,
         })
     return rows
 
@@ -330,7 +340,7 @@ def main() -> int:
         print("     also changes the arm's shape.")
         print()
     else:
-        print("     NO JOINT IS OVER YIELD. The core's section is enough")
+        print("     NO JOINT IS OVER THE STRENGTH. The core's section is enough")
         print("     for the moment, with a margin of %.2fx at the worst"
               % worst["the_margin"])
         print("     joint.")

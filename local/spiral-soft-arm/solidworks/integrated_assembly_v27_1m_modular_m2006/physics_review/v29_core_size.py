@@ -112,7 +112,17 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_core_size.json"
 
-TPU_YIELD_MPA = 15.0
+#: *** THE MATERIAL'S NUMBERS COME FROM `v29_core.py` -- THE ONE
+#: PLACE THEY LIVE. *** They used to be copied into this file, and
+#: they had drifted: this file said the yield was 25 MPa (TPU 95A's),
+#: while `v29_core.py` said 20, and the CAD's own check is against
+#: the STRENGTH. *** TPU HAS NO YIELD POINT *** -- it stretches
+#: hundreds of percent before it breaks -- so the working check is
+#: the tensile strength, and the conservative yield is reported
+#: alongside it.
+from v29_core import (CORE_E_MPA as TPU_E_MPA,
+                      CORE_STRENGTH_MPA as TPU_STRENGTH_MPA,
+                      CORE_YIELD_MPA as TPU_YIELD_MPA)
 TPU_E_MPA = 85.0
 #: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
 #: RESIN, AND THEY ARE HOLLOW.** The old 1400 kg/m^3 ("rigid resin")
@@ -189,7 +199,7 @@ def the_demand(lay):
         a_model = math.pi * u.core_r ** 2
         sigma_axial = w_beyond / a_model if a_model > 0 else float("inf")
         # the radius that would satisfy the axial demand
-        r_axial = (math.sqrt(w_beyond / (TPU_YIELD_MPA / SAFETY))
+        r_axial = (math.sqrt(w_beyond / (TPU_STRENGTH_MPA / SAFETY))
                    / math.pi ** 0.5) if w_beyond > 0 else 0.0
 
         # ---- the BENDING demand: the joint's moment ----
@@ -197,7 +207,7 @@ def the_demand(lay):
         z_model = math.pi * u.core_r ** 3 / 4.0
         sigma_bend = m / z_model if z_model > 0 else float("inf")
         # the radius that would satisfy the bending demand
-        r_bend = (4.0 * m / (math.pi * TPU_YIELD_MPA / SAFETY)) ** (1.0 / 3.0) \
+        r_bend = (4.0 * m / (math.pi * TPU_STRENGTH_MPA / SAFETY)) ** (1.0 / 3.0) \
             if m > 0 else 0.0
 
         rows.append({
@@ -267,11 +277,11 @@ def main() -> int:
                  row["the_axial_stress_mpa"], row["the_bending_stress_mpa"],
                  row["the_model_core_r_mm"]))
     print()
-    over_ax = sum(1 for r in rows if r["the_axial_stress_mpa"] > TPU_YIELD_MPA)
-    over_bd = sum(1 for r in rows if r["the_bending_stress_mpa"] > TPU_YIELD_MPA)
-    print("     %d of %d joints are OVER YIELD in AXIAL tension"
+    over_ax = sum(1 for r in rows if r["the_axial_stress_mpa"] > TPU_STRENGTH_MPA)
+    over_bd = sum(1 for r in rows if r["the_bending_stress_mpa"] > TPU_STRENGTH_MPA)
+    print("     %d of %d joints are OVER the STRENGTH in AXIAL tension"
           % (over_ax, lay.unit_count))
-    print("     %d of %d joints are OVER YIELD in BENDING"
+    print("     %d of %d joints are OVER the STRENGTH in BENDING"
           % (over_bd, lay.unit_count))
     print()
 

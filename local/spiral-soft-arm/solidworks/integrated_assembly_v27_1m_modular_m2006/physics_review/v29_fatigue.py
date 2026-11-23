@@ -49,6 +49,10 @@ import _v29_drive as drive
 
 # eSUN TPU 95A's numbers
 E_95A = 190.0
+#: *** AND 95A's OWN TENSILE STRENGTH, NOT 85A's. *** This module
+#: studies 95A -- the paper's material and the printer's -- so its
+#: constants are 95A's. It was nearly changed to 85A's by mistake:
+#: the two would give the same answer for the wrong reason.
 YIELD = 25.0
 STRENGTH = 45.0
 FATIGUE_LIMIT = 12.0      # MPa, at 10^6 cycles, a polyether TPU 95A
@@ -127,8 +131,20 @@ def main():
     print()
     print("     the tip's dia   the tip's r   the tip's hole r"
           "   the tip's core r   the stress   the fatigue margin")
-    for d in (5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0):
-        c = the_case(tip_dia_mm=d)
+    for d in (5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 10.5, 11.0, 12.0):
+        # *** THE TIP'S DIAMETER IS NOT UNBOUNDED. *** Past about
+        # 10.0 mm the layout has NO SOLUTION AT ALL: the tip's drum
+        # grows, the gaps shrink, and the root-finding on `p` finds no
+        # sign change. The earlier version of this sweep ran straight
+        # into that and CRASHED, which is why this table stopped at
+        # 10.0 and the reader was left to assume the trend continued.
+        # It does not -- it ENDS.
+        try:
+            c = the_case(tip_dia_mm=d)
+        except AssertionError:
+            print("     %10.1f   %s" % (d, "*** NO SOLUTION -- the arm "
+                  "cannot be proportioned at this tip ***"))
+            continue
         print("     %10.1f   %9.3f   %12.4f   %13.4f   %8.2f   %12.2fx%s"
               % (d, c["the_tip_r"], c["the_tip_hole_r"], c["the_tip_core_r"],
                  c["the_worst_stress"], FATIGUE_LIMIT / c["the_worst_stress"],
