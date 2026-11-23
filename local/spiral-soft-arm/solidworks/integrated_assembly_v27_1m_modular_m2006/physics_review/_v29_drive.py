@@ -64,18 +64,43 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from v29_arm import solve, Layout29, Unit29, CABLE_COUNT, CABLE_DIA
+from v29_arm import (solve, solve_with_core, Layout29, Unit29, CABLE_COUNT,
+                     CABLE_DIA)
 
 OUT = HERE / "_v29_drive.json"
 
-TPU_E_MPA = 190.0          # eSUN eTPU 95A, the tensile modulus
+#: THE ARM'S ELASTIC MODULUS.
+#:
+#: *** IT IS 85 MPa, NOT 190. *** The bare `solve()` layout uses the
+#: layout's own pure-cone core law, and its tip core is 0.400 mm
+#: across -- unprintable. `v29_core.py` shows that law cannot deliver
+#: the paper's shape: solved against the paper's total curl it puts
+#: 142.78 degrees in the tip's joint and 1.67 in the root's, at
+#: 71.74 MPa against a 25 MPa yield.
+#:
+#: The load-derived law (`solve_with_core`) sizes the core from the
+#: motor's tension so that EVERY joint reaches exactly 30 degrees --
+#: and it makes the tip's core 1.631 mm across, which prints. **And
+#: the material follows from the law**: the sweep in `v29_material.py`
+#: shows TPU 95A (E = 190) fails at 1.43x the allowable stress, and
+#: **TPU 85A (E = 85) is the choice**, with a 1.09x margin.
+#:
+#: So the E here and the E in `v29_core.CORE_E_MPA` must be the SAME
+#: number, or the tension profile and the core's law disagree.
+TPU_E_MPA = 85.0           # TPU 85A, the material the arm is printed in
 MU = 0.12                  # UHMWPE on TPU
 M2006_CONT_NM = 1.00
 M2006_STALL_NM = 1.94
 DRIVE_EFF = 0.86
 SEAL_DRAG_NM = 0.08
 CABLE_BS = 900.0           # the UHMWPE's breaking strength, N
-RIGID_TIP_UNITS = 3        # the tip's first units are printed rigid
+#: *** AND THE TIP'S UNITS ARE NOT RIGID. *** The rigid tip was there
+#: because the bare solve's tip core was 0.400 mm -- unprintable. On
+#: the load-derived law the tip's core is 1.631 mm, it prints, and
+#: **the arm curls from its very first joint** -- which is what the
+#: paper describes ("the robot starts to curl from the tip"). So this
+#: is now 0, and the first compliant joint is the joint 0.
+RIGID_TIP_UNITS = 0        # the tip's core prints; no rigid units
 
 
 def joint_stiffness(u: Unit29) -> float:
@@ -178,7 +203,21 @@ def packed_path(lay: Layout29, dth: float, sign: int):
 
 
 def main() -> int:
-    lay = solve(verbose=False)
+    # *** THE CAD'S LAYOUT. *** This used to be the bare `solve()`,
+    # which lays the arm out with the layout's own pure-cone core law.
+    # The CAD (`_v29_cad.py`) has always used `solve_with_core()`, the
+    # load-derived law, and the two are NOT the same geometry: the
+    # core's radii differ by a factor of four at the tip
+    # (0.200 mm vs 0.815 mm), the bores with them, the gaps
+    # (40.9 mm total vs 72.6 mm), and every joint's stiffness and
+    # tension with them.
+    #
+    # **SO THE TENSION PROFILE, THE FRICTION CHAIN, THE PATH LENGTHS
+    # AND THE SPOOL WERE ALL COMPUTED ON A LAYOUT THE CAD NEVER
+    # BUILT.** The travel came out as 272.457 mm; on the real layout
+    # it is a different number, and the spool's groove has to be sized
+    # for the real one.
+    lay = solve_with_core(verbose=False)
     n = lay.unit_count
     dth = math.radians(lay.dtheta_deg)
 
