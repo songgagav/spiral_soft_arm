@@ -1,0 +1,93 @@
+{
+  "the_travel": {
+    "the_open_path_mm": 962.4992951332314,
+    "the_packed_plus_mm": 1927.132467833234,
+    "the_packed_minus_mm": 1169.2220701126867,
+    "the_travel_mm": 757.9103977205473
+  },
+  "the_contract_spool": {
+    "the_core_radius_mm": 10.0,
+    "the_effective_radius_mm": 10.25,
+    "the_flange_radius_mm": 12.0,
+    "the_length_mm": 7.0,
+    "the_wraps_needed": 12.062518621796947,
+    "the_width_needed_mm": 6.031259310898474,
+    "the_fits": false
+  },
+  "the_options": [
+    {
+      "the_option": "the contract's spool, unchanged",
+      "the_core_radius_mm": 10.0,
+      "the_wraps": 12.062518621796947,
+      "the_width_needed_mm": 6.031259310898474,
+      "the_spool_length_mm": 7.0,
+      "the_fits": false,
+      "the_note": "the cable falls into a second layer and the tangent point moves"
+    },
+    {
+      "the_option": "a deep-groove drum, 12 layers, r 10",
+      "the_core_radius_mm": 10.0,
+      "the_wraps": 12.062518621796947,
+      "the_width_needed_mm": 6.0,
+      "the_spool_length_mm": 8.0,
+      "the_fits": true,
+      "the_note": "multi-layer: the effective radius grows as the cable is wound, so the tangent point MOVES during the travel -- this is the defect"
+    },
+    {
+      "the_option": "a deep-groove drum, 12 layers, r 12",
+      "the_core_radius_mm": 12.0,
+      "the_wraps": 10.052098851497455,
+      "the_width_needed_mm": 6.0,
+      "the_spool_length_mm": 8.0,
+      "the_fits": true,
+      "the_note": "multi-layer: the effective radius grows as the cable is wound, so the tangent point MOVES during the travel -- this is the defect"
+    },
+    {
+      "the_option": "a deep-groove drum, 12 layers, r 15",
+      "the_core_radius_mm": 15.0,
+      "the_wraps": 8.041679081197966,
+      "the_width_needed_mm": 6.0,
+      "the_spool_length_mm": 8.0,
+      "the_fits": true,
+      "the_note": "multi-layer: the effective radius grows as the cable is wound, so the tangent point MOVES during the travel -- this is the defect"
+    },
+    {
+      "the_option": "a level-wind, one layer, r 10",
+      "the_core_radius_mm": 10.0,
+      "the_wraps": 12.062518621796947,
+      "the_width_needed_mm": 6.332822276443397,
+      "the_spool_length_mm": 8.332822276443398,
+      "the_fits": true,
+      "the_note": "the cable is laid one diameter apart by a traversing guide, so the effective radius STAYS CONSTANT and the tangent point does not move"
+    },
+    {
+      "the_option": "a level-wind, one layer, r 12",
+      "the_core_radius_mm": 12.0,
+      "the_wraps": 10.052098851497455,
+      "the_width_needed_mm": 5.277351897036164,
+      "the_spool_length_mm": 7.277351897036164,
+      "the_fits": true,
+      "the_note": "the cable is laid one diameter apart by a traversing guide, so the effective radius STAYS CONSTANT and the tangent point does not move"
+    },
+    {
+      "the_option": "a level-wind, one layer, r 15",
+      "the_core_radius_mm": 15.0,
+      "the_wraps": 8.041679081197966,
+      "the_width_needed_mm": 4.221881517628932,
+      "the_spool_length_mm": 6.221881517628932,
+      "the_fits": true,
+      "the_note": "the cable is laid one diameter apart by a traversing guide, so the effective radius STAYS CONSTANT and the tangent point does not move"
+    }
+  ],
+  "the_recommended": {
+    "the_option": "a level-wind, one layer, r 15",
+    "the_core_radius_mm": 15.0,
+    "the_wraps": 8.041679081197966,
+    "the_width_needed_mm": 4.221881517628932,
+    "the_spool_length_mm": 6.221881517628932,
+    "the_fits": true,
+    "the_note": "the cable is laid one diameter apart by a traversing guide, so the effective radius STAYS CONSTANT and the tangent point does not move"
+  },
+  "the_cable_dia_mm": 0.5,
+  "the_cable_min_bend_radius_mm": 25.0
+}

@@ -1,33 +1,33 @@
 {
   "the_collar": {
-    "the_bore_radius_mm": 6.320292905424565,
-    "the_core_radius_mm": 6.300292905424565,
+    "the_bore_radius_mm": 8.723096134170568,
+    "the_core_radius_mm": 8.703096134170568,
     "the_clearance_mm": 0.019999999999999574,
-    "the_collar_radius_mm": 7.520292905424565,
-    "the_collar_diameter_mm": 15.04058581084913,
+    "the_collar_radius_mm": 9.923096134170567,
+    "the_collar_diameter_mm": 19.846192268341134,
     "the_collar_length_mm": 3.0,
     "the_lip_mm": 1.2,
-    "the_core_half_angle_deg": 0.363082573044879,
+    "the_core_half_angle_deg": 0.46757115453938103,
     "the_taper_can_retain": false
   },
   "the_bearing": {
     "the_tip_tension_n": 3.9,
     "the_root_tension_n": 51.26880764201661,
-    "the_root_moment_arm_mm": 53.3288563571876,
-    "the_tendon_moment_nmm": 2734.1068783453857,
-    "the_weight_moment_nmm": 3916.8060000013916,
-    "the_total_moment_nmm": 6650.912878346777,
-    "the_bearing_area_mm2": 52.17777924569131,
-    "the_bearing_stress_mpa": 127.46638462762843,
-    "the_yield_mpa": 25.0,
-    "the_margin": 0.19613014108020158
+    "the_root_moment_arm_mm": 53.34083866224739,
+    "the_tendon_moment_nmm": 2734.721196838604,
+    "the_weight_moment_nmm": 3916.80599999905,
+    "the_total_moment_nmm": 6651.527196837655,
+    "the_bearing_area_mm2": 70.29448877717195,
+    "the_bearing_stress_mpa": 94.62373669040367,
+    "the_yield_mpa": 15.0,
+    "the_margin": 0.15852259194833968
   },
   "the_stiffness_effect": {
-    "the_root_stiffness_before_nm_per_rad": 3147.70953857339,
-    "the_root_stiffness_after_nm_per_rad": 159096.72948915028,
-    "the_arm_compliance_before": 50.65380570269639,
-    "the_arm_compliance_after": 50.653494296860174,
-    "the_shape_change": -6.147728327504239e-06,
-    "the_shape_change_percent": -0.0006147728327504239
+    "the_root_stiffness_before_nm_per_rad": 11647.176362054754,
+    "the_root_stiffness_after_nm_per_rad": 482293.071214441,
+    "the_arm_compliance_before": 0.29968117196539645,
+    "the_arm_compliance_after": 0.29959738767407446,
+    "the_shape_change": -0.00027957809552237104,
+    "the_shape_change_percent": -0.027957809552237103
   }
 }

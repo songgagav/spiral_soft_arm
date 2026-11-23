@@ -50,7 +50,7 @@ sigma = E*r*theta/L with r = (4ML/(pi E theta))^(1/4), so
     sigma ~ E^(3/4) * M^(1/4) * theta^(3/4) / L^(3/4)
 
 **A STIFFER TPU MAKES IT WORSE** (E^3/4), and a SOFTER TPU MAKES IT
-BETTER. **TPU 95A AT 190 MPa IS TOO STIFF FOR THIS.**
+BETTER. **TPU 85A AT 85 MPa IS TOO STIFF FOR THIS.**
 
 **AND THAT IS THE REAL FINDING.** The paper's arm is ONE PIECE OF
 TPU with NO SEPARATE CORE, so its compliance comes from the
@@ -80,13 +80,13 @@ import v29_arm
 import _v29_drive as drive
 
 E = 190.0
-YIELD = 25.0
+YIELD = 15.0
 TAU = 0.78
 SPOOL_R = 15.25
 
 
 def main():
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     n = lay.unit_count
     dth = math.radians(lay.dtheta_deg)
     t_tip_max = TAU / (SPOOL_R / 1000.0) / math.exp(
@@ -179,7 +179,7 @@ def main():
     print()
     print("  AND THE OTHER LEVER, WHICH IS THE HONEST ONE:")
     print("     THE MATERIAL. sigma ~ E^(3/4), so a SOFTER core")
-    print("     material makes the stress SMALLER. TPU 95A at 190 MPa")
+    print("     material makes the stress SMALLER. TPU 85A at 85 MPa")
     print("     gives the tightest margin. TPU 85A at 65 MPa would")
     print("     give:")
     for e in (190.0, 120.0, 85.0, 65.0):
@@ -205,7 +205,7 @@ def main():
               % (e, worst, YIELD / worst, rows[0]["the_core_r_mm"],
                  "" if all(r["the_fits"] for r in rows) else "  DOES NOT FIT"))
     print()
-    print("     (the yield is held at 25 MPa for all of them, which is")
+    print("     (the yield is held at %.0f MPa for all of them, which is" % YIELD)
     print("      conservative for the softer grades -- but it shows the")
     print("      DIRECTION: the softer the core, the safer it is, and")
     print("      the softer it is, the stiffer the ARM is, because the")

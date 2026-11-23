@@ -95,9 +95,9 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_core_law.json"
 
-#: TPU 95A.
-TPU_E_MPA = 190.0
-TPU_YIELD_MPA = 25.0
+#: TPU 85A.
+TPU_E_MPA = 85.0
+TPU_YIELD_MPA = 15.0
 #: the safety factor the design holds to.
 SAFETY = 2.0
 #: the motor's usable torque, from the drive recomputation.

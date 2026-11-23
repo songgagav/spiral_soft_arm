@@ -190,8 +190,8 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_bond.json"
 
-TPU_YIELD_MPA = 25.0
-TPU_E_MPA = 190.0
+TPU_YIELD_MPA = 15.0
+TPU_E_MPA = 85.0
 #: the drum's material: a rigid resin. Its modulus decides whether the
 #: ring ovalises.
 RESIN_E_MPA = 2500.0
@@ -287,7 +287,7 @@ def main() -> int:
     print()
 
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
 
     profile = the_profile(lay)
     rows = the_ring(lay)
@@ -319,7 +319,7 @@ def main() -> int:
 
     over = [r for r in profile if r["the_core_stress_mpa"] > TPU_YIELD_MPA]
     if over:
-        print("     *** %d JOINTS ARE OVER TPU 95A's YIELD ***"
+        print("     *** %d JOINTS ARE OVER TPU 85A's YIELD ***"
               % len(over))
         print("     the first at unit %d (%.1f MPa)"
               % (over[0]["the_unit"], over[0]["the_core_stress_mpa"]))

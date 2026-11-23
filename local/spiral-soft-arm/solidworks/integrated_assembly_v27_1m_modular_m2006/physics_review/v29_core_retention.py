@@ -180,9 +180,9 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_core_retention.json"
 
-#: TPU 95A's yield strength in tension. This is the number that
+#: TPU 85A's yield strength in tension. This is the number that
 #: decides whether the collar crushes.
-TPU_YIELD_MPA = 25.0
+TPU_YIELD_MPA = 15.0
 #: TPU 85A's density, for the mass. **THE CHOSEN MATERIAL IS TPU
 #: 85A, NOT 95A** -- the same 1.21 g/cm^3, so 1210 kg/m^3.
 TPU_DENSITY_KG_M3 = 1210.0
@@ -337,7 +337,7 @@ def main() -> int:
     print()
 
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
 
     collar = the_collar(lay)
     print("  THE GAP")
@@ -381,7 +381,7 @@ def main() -> int:
     print("     the bearing area             %.2f mm^2"
           % bearing["the_bearing_area_mm2"])
     print("     THE BEARING STRESS           %.3f MPa" % bearing["the_bearing_stress_mpa"])
-    print("     TPU 95A's yield              %.1f MPa" % TPU_YIELD_MPA)
+    print("     TPU 85A's yield              %.1f MPa" % TPU_YIELD_MPA)
     print("     THE MARGIN                   %.1fx" % bearing["the_margin"])
     print()
 

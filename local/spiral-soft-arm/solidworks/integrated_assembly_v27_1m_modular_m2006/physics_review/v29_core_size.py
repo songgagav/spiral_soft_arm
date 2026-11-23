@@ -31,7 +31,7 @@ r 0.200 mm:
     unit 18 (x=132.6): the load 55.00 N, A 3.0740 mm^2,  17.9 MPa
     unit 41 (x=1000.1): the load  0.00 N, A 124.70 mm^2,   0.0 MPa
 
-**THE FIRST 15 JOINTS ARE OVER TPU 95A's 25 MPa YIELD**, and the tip
+**THE FIRST 15 JOINTS ARE OVER TPU 85A's 15 MPa YIELD**, and the tip
 is 17.6 TIMES over.
 
 **AND THE CORE IS ALSO OVERSTRESSED IN BENDING** at every joint, from
@@ -112,8 +112,8 @@ if str(HERE) not in sys.path:
 
 OUT = HERE / "_v29_core_size.json"
 
-TPU_YIELD_MPA = 25.0
-TPU_E_MPA = 190.0
+TPU_YIELD_MPA = 15.0
+TPU_E_MPA = 85.0
 #: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
 #: RESIN, AND THEY ARE HOLLOW.** The old 1400 kg/m^3 ("rigid resin")
 #: was the solid drum in the wrong material; the drums are printed in
@@ -251,7 +251,7 @@ def main() -> int:
     print()
 
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
 
     rows, w_total = the_demand(lay)
     print("  THE ARM'S WEIGHT: %.2f N (%.3f kg of resin drums)"
