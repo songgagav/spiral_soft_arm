@@ -96,8 +96,12 @@ OUT = HERE / "_v29_core_law2.json"
 #: the core's material. **THE CHOICE IS THE FIRST DECISION**, because
 #: the stress goes as E^(3/4) and the arm's curl is enforced by the
 #: sizing either way.
-CORE_E_MPA = 85.0          # TPU 85A
-CORE_YIELD_MPA = 25.0
+#: *** FROM `v29_core.py` -- THE ONE PLACE THE MATERIAL'S NUMBERS
+#: LIVE. *** This file carried its own copy, and the copy said the
+#: yield was 25 MPa, which is TPU 95A's number. And the CHECK is
+#: against the STRENGTH, not the yield: TPU has no yield point.
+from v29_core import (CORE_E_MPA, CORE_STRENGTH_MPA,
+                      CORE_YIELD_MPA)
 #: the drums' material (TPU 85A, like the core).
 DRUM_E_MPA = 2500.0
 #: the drums' material density. **THE DRUMS ARE TPU 85A, NOT RIGID
@@ -203,12 +207,22 @@ def the_solve(lay, drive, e=CORE_E_MPA, t_tip=None):
             "the_x_mm": u.x_start,
             "the_length_mm": u.length,
             "the_model_core_r_mm": u.core_r,
+            # THE LAYOUT'S OWN LAW, read back from the layout itself
+            # rather than re-derived here. **THE TWO ARE NOT THE SAME
+            # NUMBER** -- this module re-derives the law from the
+            # moments and the lengths, and the layout derives it from
+            # the moments and the lengths TOO, but through the fixed
+            # point's converged bore, so they differ by the
+            # accumulation over 42 units. Reporting both makes the
+            # difference visible instead of hiding it behind whichever
+            # one this file happened to compute.
+            "the_layout_core_r_mm": lay.core_radius_at(u.x_start),
             "the_new_core_r_mm": r,
             "the_new_bore_r_mm": r + CORE_PAD,
             "the_factor": r / u.core_r if u.core_r > 0 else 0.0,
             "the_angle_deg": math.degrees(angle),
             "the_stress_mpa": sigma,
-            "the_margin": CORE_YIELD_MPA / sigma if sigma > 0 else 0.0,
+            "the_margin": CORE_STRENGTH_MPA / sigma if sigma > 0 else 0.0,
             "the_wall_mm": u.r_out_max - (r + CORE_PAD),
             "the_fits": (r + CORE_PAD) < u.r_out_max,
         })
@@ -244,7 +258,7 @@ def main() -> int:
 
     print("  THE CORE'S MATERIAL")
     print("     E = %.0f MPa (%s), the yield %.0f MPa"
-          % (CORE_E_MPA, "TPU 85A", CORE_YIELD_MPA))
+          % (CORE_E_MPA, "TPU 85A", CORE_STRENGTH_MPA))
     print("     the stress goes as E^(3/4), so a SOFTER core is SAFER,")
     print("     and the softer core has to be BIGGER to hold the")
     print("     moment -- which makes the arm STIFFER, which is what")
@@ -295,8 +309,8 @@ def main() -> int:
     print()
 
     # ---- the material's sweep -----------------------------------------
-    print("  THE MATERIAL'S SWEEP (the yield held at %.0f MPa)"
-          % CORE_YIELD_MPA)
+    print("  THE MATERIAL'S SWEEP (the STRENGTH held at %.0f MPa)"
+          % CORE_STRENGTH_MPA)
     print("     the core's E   the tip's core   the worst stress"
           "   the margin")
     for e in (190.0, 120.0, 85.0, 65.0):
@@ -304,7 +318,7 @@ def main() -> int:
         w = max(r["the_stress_mpa"] for r in r2)
         fits = all(r["the_fits"] for r in r2)
         print("     %8.0f MPa   %10.4f mm   %10.2f MPa   %8.2fx%s"
-              % (e, r2[0]["the_new_core_r_mm"], w, CORE_YIELD_MPA / w,
+              % (e, r2[0]["the_new_core_r_mm"], w, CORE_STRENGTH_MPA / w,
                  "" if fits else "   DOES NOT FIT"))
     print()
 
