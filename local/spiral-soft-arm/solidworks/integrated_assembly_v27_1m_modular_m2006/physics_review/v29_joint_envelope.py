@@ -45,8 +45,8 @@ def the_envelope(lay, joint, plan):
     u = lay.unit(seg.unit_last)
 
     # the plateau, in the material's frame
-    plateau_a = u.trim_a + u.cone_a
-    plateau_b = u.trim_a + u.cone_b
+    plateau_a = u.cone_a - u.trim_a
+    plateau_b = u.cone_b - u.trim_a
     # the plateau's length
     plateau_len = plateau_b - plateau_a
 

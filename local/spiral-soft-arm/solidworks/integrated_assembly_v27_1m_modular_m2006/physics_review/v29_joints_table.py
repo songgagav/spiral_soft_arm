@@ -144,8 +144,8 @@ def the_joints(lay, plan):
         # the material at the drum's far end is at the bore's radius;
         # the plateau runs from `cone_a` to `cone_b` in the material's
         # frame. The engagement's far end must be inside the plateau.
-        plateau_start = u.trim_a + u.cone_a
-        plateau_end = u.trim_a + u.cone_b
+        plateau_start = u.cone_a - u.trim_a
+        plateau_end = u.cone_b - u.trim_a
         # the engagement's far end, at the plateau's start
         far = u.x_start + plateau_start
         # the mouth is where the socket's face is: as far back from

@@ -169,8 +169,13 @@ def build(contract: Any = None) -> V29Assembly:
     # one. **A joint that is a gap and a spreadsheet is not a joint.**
     #
     # `v29_joint_design_a_final.py` builds them: the boundary drum
-    # with its socket bored into it, the spigot on the tip-ward drum,
-    # and the lock pin through the collar's wall. The boundary drum
+    # with its socket bored into it, and the spigot with its FLANGE
+    # on the tip-ward drum. *** AND THERE IS NO LOCK PIN ANYMORE. ***
+    # (2026-11-24) A radial pin's contact forces are all radial and
+    # the load is axial pull-out, so it could never lock the joint;
+    # the lock is the socket's mouth catching the flange, and the
+    # flange is fused to the spigot, which is fused to the drum. The
+    # boundary drum
     # is built with its root-ward end as a CYLINDER at the full
     # radius -- the drums are barrels whose skin cones back to the
     # bore, so a segment's end face would otherwise be a thin ring
@@ -184,7 +189,6 @@ def build(contract: Any = None) -> V29Assembly:
     the_boundary_units = {}
     the_tip_units = {}
     the_joint_by_unit = {}
-    the_pins = []
     for jt in joints:
         seg = [e for e in plan if abs(e.x_end - jt["the_x_mm"]) < 1e-6][0]
         the_boundary_units[seg.unit_last] = jt
@@ -210,14 +214,21 @@ def build(contract: Any = None) -> V29Assembly:
             if j in the_boundary_units:
                 jt = the_joint_by_unit[j]
                 joint = joints_mod.Joint(layout, jt, plan)
-                drum, spigot, pin = joint.the_solids()
+                drum, spigot = joint.the_solids()
                 solids.append(drum)
-                # *** THE LOCK PIN IS ITS OWN PART. *** It is put in
-                # AFTER the spigot is home, so it cannot be fused to
-                # either drum -- it is a separate, printed pin that
-                # is driven through the collar's wall. It is put in
-                # the assembly as its own component.
-                the_pins.append(pin)
+                # *** AND THERE IS NO LOCK PIN ANYMORE. *** (2026-11-24)
+                # The lock is the SOCKET's MOUTH catching the
+                # SPIgot's FLANGE, and the flange is fused to the
+                # spigot, and the spigot is fused to the tip-ward
+                # drum. So the lock is part of the segment's own
+                # solid: nothing has to be driven in after printing.
+                #
+                # A radial pin could never have done the job anyway:
+                # its contact forces are all radial, and the load is
+                # axial pull-out.
+                #
+                # The spigot itself is NOT added here: it is fused to
+                # the tip-ward drum by `the_tip_drum`.
             elif j in the_tip_units:
                 # *** THE TIP-WARD DRUM CARRIES THE SPIgot, FUSED. ***
                 jt = the_joint_by_unit[j]
@@ -257,12 +268,6 @@ def build(contract: Any = None) -> V29Assembly:
     for name, shape in segments.items():
         components[name] = shape
     components["arm_elastic_core"] = core
-    # *** THE FOUR LOCK PINS ARE THEIR OWN COMPONENTS. *** They are
-    # driven in after the segments are assembled, so they cannot be
-    # part of a segment's solid -- and a pin that is fused to one drum
-    # could never be fitted.
-    for index, pin in enumerate(the_pins, start=1):
-        components["arm_joint_lock_pin_%02d" % index] = pin
     components["arm_root_flange"] = root.arm_side_flange
     components["arm_root_backing"] = root.metal_backing_proxy
     components["arm_register"] = root.register_proxy
@@ -390,9 +395,17 @@ def audit(result: V29Assembly, joints, plan) -> dict[str, Any]:
                             % (row["the_joint_between"],
                                100 * row["the_stiffness_ratio"]))
         if row["the_cable_clearance_mm"] < 1.0:
-            failures.append("the lock pin at %s leaves %.2f mm to a cable"
+            failures.append("the flange's bay at %s leaves %.2f mm to a cable"
                             % (row["the_joint_between"],
                                row["the_cable_clearance_mm"]))
+        # *** AND THE LOCK MUST CARRY THE CABLES' PULL-OUT. *** (2026-11-24)
+        # The lock is the socket's mouth catching the spigot's flange,
+        # so the flange's seat has to carry the cable's tension at this
+        # joint. The margin is 114x .. 212x.
+        if row["the_lock_margin"] < 1.5:
+            failures.append("the lock at %s has a margin of only %.2f"
+                            % (row["the_joint_between"],
+                               row["the_lock_margin"]))
 
     # 6. the tendons reach their terminals
     if len(result.root.tendon_terminals) != 3:

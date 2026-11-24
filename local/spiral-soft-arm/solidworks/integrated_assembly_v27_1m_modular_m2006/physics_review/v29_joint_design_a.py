@@ -78,7 +78,7 @@ def the_boundary_drum_profile(u, at_root_end: bool):
 
     Returns a function of the local axial position.
     """
-    plateau_b = u.trim_a + u.cone_b
+    plateau_b = u.cone_b - u.trim_a
     length = u.length
 
     def radius(xl):
@@ -90,7 +90,7 @@ def the_boundary_drum_profile(u, at_root_end: bool):
             return u.outer_radius(xl)
         else:
             # the tip-ward end is the cylinder
-            if xl <= u.trim_a + u.cone_a:
+            if xl <= u.cone_a - u.trim_a:
                 return u.r_out_max
             return u.outer_radius(xl)
 
@@ -115,7 +115,7 @@ def main() -> int:
         x = jt["the_x_mm"]
         seg = [s for s in plan if abs(s.x_end - x) < 1e-6][0]
         u = lay.unit(seg.unit_last)
-        plateau_b = u.trim_a + u.cone_b
+        plateau_b = u.cone_b - u.trim_a
         cyl = u.length - plateau_b
         print("  %-8s %10.2f %10.2f %10.2f %10.4f"
               % ("%d-%d" % tuple(jt["the_joint_between"]),
@@ -144,7 +144,7 @@ def main() -> int:
         # full radius, so the socket can be bored anywhere in it --
         # but it must not run into the drum's own cavity or the core's
         # web, so the depth is bounded by the cavity's own extent.
-        cyl_len = u.length - (u.trim_a + u.cone_b)
+        cyl_len = u.length - (u.cone_b - u.trim_a)
         depth = min(cyl_len, 20.0)
 
         # the spigot: on the tip-ward drum, reaching across the gap

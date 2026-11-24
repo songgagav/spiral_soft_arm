@@ -119,10 +119,10 @@ def the_boundary_drum(lay, j, at_root_end=True):
     for xl in u.stations():
         x = u.x_start + xl
         if at_root_end:
-            plateau_b = u.trim_a + u.cone_b
+            plateau_b = u.cone_b - u.trim_a
             r_out = r_max if xl >= plateau_b else u.outer_radius(xl)
         else:
-            plateau_a = u.trim_a + u.cone_a
+            plateau_a = u.cone_a - u.trim_a
             r_out = r_max if xl <= plateau_a else u.outer_radius(xl)
         sections.append(cad._wire(cad.measured_section(r_out), x))
     solid = cq.Solid.makeLoft(sections, ruled=True)
@@ -158,7 +158,7 @@ def the_socket_bore(lay, joint, plan):
     r_socket = min(u.r_out_max - MIN_WALL_MM,
                    chan_in - MIN_CHANNEL_CLEAR_MM)
     # the depth: the boundary end is a cylinder at the full radius
-    cyl_len = u.length - (u.trim_a + u.cone_b)
+    cyl_len = u.length - (u.cone_b - u.trim_a)
     depth = cyl_len
     rate = joint["the_taper_rate_mm_per_mm"]
     # the socket is a CONE at the arm's rate, so the clearance is one

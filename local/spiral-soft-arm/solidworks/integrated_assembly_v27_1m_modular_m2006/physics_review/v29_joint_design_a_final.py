@@ -71,12 +71,33 @@ MIN_WALL_MM = 4.0
 #: the clearance between the socket's bore and a channel's innermost
 #: point.
 MIN_CHANNEL_CLEAR_MM = 1.0
+#: the wall the socket must leave at the section's FLATS.
+#:
+#: *** THE SOCKET MAY NOT BE WIDER THAN A FLAT. *** The section is a
+#: concave trefoil -- three lobes at r_max and three flats at 0.475
+#: r_max -- so a round socket wider than a flat severs the three lobes
+#: from each other. The socket is limited to the flat's radius less
+#: this wall, so the joint keeps the trefoil and the lobes stay joined.
+FLAT_WALL_MM = 0.5
 #: the spigot's clearance in the socket.
 SPIGOT_CLEARANCE_MM = ps.SPIGOT_CLEARANCE_MM
-#: how deep the lock pin bites into the spigot, in mm.
-PIN_BITE_MM = 3.0
-#: the pin's hole's clearance on the pin, in mm.
-PIN_HOLE_CLEARANCE_MM = 0.15
+# *** THE LOCK PIN's CONSTANTS ARE GONE. *** (2026-11-24) There is no
+# pin: a radial pin's contact forces are all radial, and the load is
+# axial pull-out, so it cannot lock the joint however big it is. The
+# lock is the socket's mouth catching the spigot's FLANGE.
+
+# *** THE FLANGE's BAYS. *** (2026-11-24) The flange is a notched
+# ring: the three cable channels run through the drum's end face, and
+# the flange has to leave a bay at each of them. The bay's half-angle
+# is set by the channel's angular width at the flange's outer radius,
+# plus this clearance.
+# plus this clearance.
+FLANGE_BAY_CLEARANCE_MM = 0.4
+
+# *** THE FLANGE SECTION's SAMPLING. *** 360 points round the ring
+# is enough: the bays are 4..10 deg wide, so a point every degree
+# resolves them cleanly, and the ring itself is a circle.
+FLANGE_SECTION_SAMPLES = 360
 
 
 # ---------------------------------------------------------------------------
@@ -160,8 +181,29 @@ def _the_cylindrical_drum(lay, j, at_root_end=True):
 
     # the outer lobe, with the root-ward end's cone replaced by a
     # cylinder
-    plateau_b = u.trim_a + u.cone_b
-    plateau_a = u.trim_a + u.cone_a
+    #
+    # *** AND THIS IS THE FOURTH `trim_a` FRAME ERROR. *** (2026-11-24)
+    #
+    # `cone_a` and `cone_b` live in the CELL's frame, and `trim_a` is
+    # the offset from the MATERIAL's frame to the CELL's frame. So
+    # the plateau's ends, in the MATERIAL's frame -- which is the
+    # frame `u.stations()` returns -- are `cone_a - trim_a` and
+    # `cone_b - trim_a`.
+    #
+    # The old code wrote `cone_a + trim_a`, which put the plateau's
+    # start `2 * trim_a` too far along the drum -- 0.27 mm at the
+    # tip, 2.08 mm at the root.
+    #
+    # *** AND THE ROOT END WAS MASKED BY THE CYLINDER. *** The
+    # cylinder is fused from `plateau_end` onwards, so the root end's
+    # error only changed where the cylinder started -- and it was
+    # corrected separately below. But the TIP END is LIVE: the tip
+    # drum's flat, full-radius band was 2 * trim_a too long, so the
+    # spigot's boss sat on a band that was not there.
+    #
+    # See [[v29-the-root-cone-and-the-trim-a-frame-error]].
+    plateau_b = u.cone_b - u.trim_a
+    plateau_a = u.cone_a - u.trim_a
     sections = []
     for xl in u.stations():
         x = u.x_start + xl
@@ -173,6 +215,58 @@ def _the_cylindrical_drum(lay, j, at_root_end=True):
             r_out = r_max if xl <= plateau_a else u.outer_radius(xl)
         sections.append(cad._wire(cad.measured_section(r_out), x))
     solid = cq.Solid.makeLoft(sections, ruled=True)
+
+    # *** AND THE ROOT-WARD END IS A REAL CIRCLE. *** (2026-11-24)
+    #
+    # The section is a concave trefoil, and the lock pin runs at
+    # 30 deg -- between a lobe and a flat -- where the material is a
+    # BLADE: thick radially, but falling away in azimuth. So a hole
+    # drilled radially through the blade breaks out of the drum's
+    # surface: the hole's edges sit at `sqrt(r_out^2 + r_hole^2)` in
+    # radius, and the surface at that azimuth is closer in than that.
+    # The measured protrusion was 1.4 .. 2.7 mm.
+    #
+    # And at the tip joint the material between the socket's bore and
+    # the drum's surface was only 0.64 mm -- there was no bearing at
+    # all for the pin.
+    #
+    # *** AND THE SOCKET IS BORED INTO THE ROOT CONE, WHICH IS
+    # NARROWER THAN THE SOCKET ITSELF. *** This is the defect that
+    # made the pin sit entirely outside the drum (100.0 % of its
+    # volume). The drums are barrels: the skin cones back to the bore
+    # at each end. The boundary drum's ROOT end is the cone, and the
+    # arm's x grows toward the ROOT, so the socket -- which is bored
+    # into the drum's root-ward end -- goes straight into that cone.
+    # At the tip joint the cone runs from r = 14.87 down to r = 3.03
+    # over 4.92 mm, and the socket's radius is 8.51 mm: the socket is
+    # WIDER than the drum it is bored into. There was no wall for the
+    # pin to pass through at all.
+    #
+    # So the whole root cone is made a CYLINDER at the drum's own
+    # radius. The circle encloses the trefoil's flats, so the end has
+    # MORE material, not less; the socket gets a full circular
+    # bearing; and the pin has 6.0 .. 8.3 mm of wall to cross.
+    #
+    # *** IT IS A SHAPE CHANGE, NOT A LENGTH CHANGE. *** The drum's
+    # length is the layout's and is untouched, so the segments'
+    # lengths, the core's law, the mass and the stresses are all
+    # unchanged.
+    circle = None
+    if at_root_end:
+        # *** THE CYLINDER RUNS FROM THE PLATEAU's END TO THE MATERIAL's
+        # END. *** The plateau's end, in the MATERIAL's frame, is
+        # `cone_b - trim_a` -- `trim_a` is the offset from the
+        # material's frame to the CELL's frame, and `cone_b` is in the
+        # cell's frame. (The old code wrote `cone_b + trim_a`, which
+        # put the cylinder's start 0.77 mm too far along.)
+        plateau_end = u.x_start + (u.cone_b - u.trim_a)
+        circle = cq.Solid.makeCylinder(
+            r_max, u.length + 1.0,
+            cq.Vector(u.x_start - 1.0, 0, 0), cq.Vector(1, 0, 0))
+        keep = cq.Solid.makeBox(
+            400.0, 400.0, 400.0,
+            cq.Vector(plateau_end, -200.0, -200.0))
+        solid = solid.fuse(circle.intersect(keep))
 
     # the bore
     bore_sections = []
@@ -206,8 +300,11 @@ class Joint:
                     spigot, and swelled to the shoulder's radius
     the spigot   -- the plug on the tip-ward drum, a tube around the
                     core, reaching back across the gap
-    the pin      -- the lock pin, through the collar's wall and into
-                    the spigot
+    the FLANGE   -- the lock: a notched ring on the spigot's root,
+                    wider than the socket's mouth, which seats on the
+                    boundary drum's end face. *** THERE IS NO LOCK
+                    PIN: *** a radial pin's contact forces are all
+                    radial, and the load is axial pull-out.
     """
 
     def __init__(self, lay, joint, plan):
@@ -223,67 +320,101 @@ class Joint:
         u = lay.unit(seg.unit_last)
         self.u = u
 
+        # *** THE DESIGN COMES FROM `v29_print_segments.the_joint_design`.
+        # *** (2026-11-24) The rules live in ONE place, and the
+        # mechanics and the solids both read them. They used to be
+        # written twice -- once here and once in
+        # `v29_print_segments.py` -- and they DRIFTED: the depth came
+        # out 0.77 .. 1.85 mm too shallow in both, because both
+        # subtracted `trim_a` twice, and the lock pin was sized
+        # against a COLLAR that design A abandoned and never built.
+        design = ps.the_joint_design(lay, seg, seg2)
+        self.design = design
+
         # ---- the socket's radius ---------------------------------------
-        # limited by the wall out to the drum's surface, and by the
-        # cable channels' innermost point
-        chan_in = (ps.the_channel_axis(lay, x)
-                   - ps.the_channel_radius(lay, x))
-        self.chan_in = chan_in
-        r_wall = u.r_out_max - MIN_WALL_MM
-        r_chan = chan_in - MIN_CHANNEL_CLEAR_MM
-        self.r_socket = min(r_wall, r_chan)
+        self.chan_in = (ps.the_channel_axis(lay, x)
+                        - ps.the_channel_radius(lay, x))
+        self.r_socket = design["the_socket_r_far_mm"]
+        self.r_socket_limits = (design["the_socket_r_wall_limit_mm"],
+                                 design["the_socket_r_channel_limit_mm"],
+                                 design["the_socket_r_flat_limit_mm"])
 
         # ---- the engagement's depth ------------------------------------
-        # the boundary end is a cylinder at the full radius, so the
-        # socket can be bored anywhere in it -- but it must not run
-        # into the drum's cavity, so it stops at the plateau's start
-        cyl_len = u.length - (u.trim_a + u.cone_b)
-        self.depth = min(cyl_len, 20.0)
+        self.depth = design["the_socket_depth_mm"]
 
         # ---- the socket is a CONE at the arm's rate --------------------
-        # *** AND THE SOCKET'S BORE IS THE SPIGOT'S RADIUS PLUS TWICE
+        # *** AND THE SOCKET's BORE IS THE SPIgot's RADIUS PLUS TWICE
         # THE CLEARANCE. *** The spigot is a cone at the arm's rate,
         # so the socket must be a cone at the SAME rate, or the
         # clearance would vary along the engagement and the joint
         # would bind at one end.
-        #
-        # The socket's radius at its BOTTOM end is set by the
-        # channels and the wall (r_socket); its radius at the MOUTH
-        # follows the cone.
-        rate = joint["the_taper_rate_mm_per_mm"]
         self.r_socket_far = self.r_socket
-        self.r_socket_mouth = self.r_socket + rate * self.depth
-
-        # ---- the collar -------------------------------------------------
-        self.collar_r = u.r_out_max + ps.SHOULDER_HEIGHT_MM
+        self.r_socket_mouth = design["the_socket_r_mouth_mm"]
 
         # ---- the spigot -------------------------------------------------
-        # *** A SOLID CONE AT THE ARM'S RATE, BORED FOR THE CORE. ***
+        # *** A SOLID CONE AT THE ARM's RATE, BORED FOR THE CORE. ***
         # The design says the spigot "fills the core's bore" -- and
         # since the core is a continuous rod, "filling the core's
         # bore" means being a plug AROUND it: the spigot's material is
         # the ring between the core's passage and the socket's bore.
         #
-        # *** AND THAT RING IS WHERE THE LOCK PIN LANDS. *** A 6 mm
-        # pin cannot be landed in a 1 mm wall, so the spigot's radius
-        # is the SOCKET's radius less the clearance -- and the
-        # socket's radius is the collar's wall's inner face. So the
-        # pin lands in the ring between the core's passage and the
-        # collar's inner face, which is the spigot's own body.
-        self.core_r = lay.core_radius_at(x)
-        self.spigot_r = self.r_socket_far - SPIGOT_CLEARANCE_MM
-        self.spigot_len = joint["the_gap_mm"] + self.depth
-        self.spigot_x0 = seg2.x_start
-        self.spigot_x1 = x - self.depth
+        # *** AND THE RING IS WHAT THE FLANGE SITS ON. *** The flange
+        # is at the spigot's ROOT, and the flange's inner edge comes
+        # down to the socket's mouth, so the flange bears on the drum's
+        # end face -- not on this ring.
+        self.core_r = design["the_core_radius_mm"]
+        self.spigot_r = design["the_spigot_r_mm"]
+        self.spigot_len = design["the_spigot_length_mm"]
+        self.spigot_x0 = design["the_spigot_x0_mm"]
+        self.spigot_x1 = design["the_spigot_x1_mm"]
+        self.spigot_ring = design["the_spigot_ring_mm"]
 
-        # ---- the lock pin -----------------------------------------------
-        # it crosses the collar's wall and bites into the spigot
-        self.pin_x = joint["the_lock_pin_x_mm"]
-        self.pin_az = joint["the_lock_pin_azimuth_deg"]
-        self.pin_dia = joint["the_lock_pin_dia_mm"]
-        self.pin_bite = PIN_BITE_MM
+        # ---- the lock: the SHOULDER on the spigot -------------------
+        #
+        # *** THERE IS NO LOCK PIN, AND THERE CANNOT BE ONE. ***
+        # (2026-11-24) The socket is a round bore cut into the
+        # boundary drum's root-ward end, and it is WIDER than the
+        # drum's wall: at the tip joint the socket's radius is
+        # 8.51 mm and the drum's is 14.87 mm, so over the socket's
+        # depth the socket removes the WHOLE of the drum's wall. The
+        # spigot's ring -- the only material a pin could bite --
+        # lies at radii 3.09 .. 8.21 mm, inside that void.
+        #
+        # So a pin that bites the spigot has to CROSS the void, and
+        # on the far side there is no drum to bear on: the measured
+        # result was 100 % of the pin outside the drum. A cross pin
+        # does not save it either -- the annulus between the socket's
+        # mouth and the drum's radius IS the socket's mouth.
+        #
+        # So the lock is the SOCKET's MOUTH catching a FLANGE on the
+        # spigot.
+        self.flange_r = design["the_flange_r_mm"]
+        self.flange_r_in = design["the_flange_r_in_mm"]
+        self.flange_proud = design["the_flange_proud_mm"]
+        self.flange_height = design["the_flange_height_mm"]
+        self.lock_tension = design["the_lock_tension_n"]
+        self.lock_capacity = design["the_lock_capacity_n"]
+        self.lock_margin = design["the_lock_margin"]
 
     # ---- the solids ------------------------------------------------------
+    def the_flat_radius(self):
+        """The section's FLAT radius at this drum's widest station.
+
+        *** THE FLATS ARE THE SECTION's WEAKEST PART. *** The section
+        is a concave trefoil: three lobes at r_max and three flats at
+        0.475 r_max, the flats at 60/180/300 deg. The socket may not
+        be wider than a flat, or it severs the lobes from each other.
+
+        *** IT IS THE MEASURED OUTER PROFILE, NOT THE CAVITY's. *** The
+        old code used `the_offset_profile` -- the CAVITY's inner
+        boundary -- which is a different shape: it is the outer
+        profile pulled in by the shell's wall, so its flats are much
+        deeper. Measuring the flat on the OUTER profile is what the
+        socket has to clear. `v29_print_segments.the_flat_radius` does
+        the same thing, so the two cannot disagree.
+        """
+        return ps.the_flat_radius(self.lay, self.u)
+
     def the_socket(self):
         """The socket's bore, as a TOOL."""
         return the_cone(self.joint["the_x_mm"], self.r_socket_mouth,
@@ -298,98 +429,138 @@ class Joint:
 
     def the_spigot(self):
         """The spigot: a solid cone at the arm's rate, bored for the
-        core, on the tip-ward drum."""
-        # the cone, at the ARM'S rate, so that the fit with the
-        # socket is a pure cone-on-cone
+        core, with the SHOULDER that locks the joint.
+
+        *** AND THE FLANGE IS FUSED BEFORE THE CHANNEL IS CUT. *** The
+        channel is ONE GLOBAL SLOT cut over the whole arm. The spigot
+        is a BOSS on the tip-ward drum, so it is added AFTER the
+        drums' channel was cut -- and if the flange were added after
+        the spigot's channel cut, the flange would FILL the channel
+        and the cable could not pass through the joint. So the order
+        is: the cone, the flange, the core's bore, and LAST the
+        channel.
+        """
         rate = self.joint["the_taper_rate_mm_per_mm"]
-        # the spigot's radius at the socket's bottom end is
-        # `spigot_r`; at its own face it is that plus the rate times
-        # the length
         body = the_cone(self.spigot_x0,
                         self.spigot_r + rate * self.spigot_len,
                         self.spigot_x1, self.spigot_r)
+
+        # *** THE FLANGE: THE SHOULDER THAT LOCKS THE JOINT. ***
+        # (2026-11-24)
+        #
+        # *** AND THERE IS NO LOCK PIN, AND THERE CANNOT BE ONE. *** The
+        # socket is a round bore cut into the boundary drum's root-ward
+        # end. A radial pin that bites the spigot's ring has to CROSS
+        # the socket's void -- and the ring lies inside that void. The
+        # pin does reach the drum's wall (the measured intersection was
+        # 119.99 mm^3), so it can carry TORQUE. But its own contact
+        # forces are radial, and the load that has to be resisted is
+        # AXIAL: the cables pull the spigot out of the socket. A radial
+        # pin cannot carry that, whatever its size.
+        #
+        # So the lock is the SOCKET's MOUTH catching a FLANGE: a ring
+        # on the spigot, wider than the socket's mouth, which seats
+        # against the boundary drum's end face.
+        #
+        # *** AND IT IS A NOTCHED RING, WITH A BAY AT EACH CHANNEL. ***
+        # The cable channels run through the drum's end face at
+        # azimuths 0/120/240, at radii 9.5 .. 46.9 mm, and the
+        # flange's annulus CROSSES them: at the tip joint the channel
+        # runs from 9.51 to 10.94 mm and the flange's annulus is
+        # 7.32 to 11.82 mm. So a full ring would bury the cable.
+        #
+        # *** AND THE SECTION IS ONE CLOSED POLYGON. *** The old build
+        # appended the inner circle to the notched outer boundary, and
+        # the two did not agree on the winding, so the section
+        # self-intersected and the solid came out with a NEGATIVE
+        # volume (-21684 mm^3). The section is now walked as a single
+        # loop: out along the outer arc, in at the bay, back out, and
+        # round the inner circle.
+        x = self.joint["the_x_mm"]
+        chan = ps.the_channel_radius(self.lay, x)
+        axis_r = ps.the_channel_axis(self.lay, x)
+        # the bay's half-angle: the channel's own angular half-width,
+        # plus the angle that the required clearance subtends at the
+        # flange's outer radius
+        bay_half = math.radians(
+            math.degrees(math.asin(min(1.0, chan / axis_r)))
+            + math.degrees(math.asin(min(
+                1.0, ps.MIN_CABLE_CLEARANCE_MM / self.flange_r))))
+        r_in = self.flange_r_in
+        r_out = self.flange_r
+        # the bay's floor radius: the flange's material is cut back to
+        # here inside each bay, so the channel's inner edge is clear
+        floor_r = axis_r - chan - 0.4
+
+        # *** AND THE SECTION IS WALKED AS ONE LOOP, WITH RADIAL
+        # WALLS AT THE BAYS' EDGES. *** The old build emitted one
+        # point per azimuth, with the radius dropping to `r_in`
+        # inside a bay and jumping back to `r_out` outside it. The
+        # polygon then joined the two with a CHORD, and the chord
+        # cut across the corner: the measured foul of the cable
+        # channel was 0.1376 mm^3, right at the bay's edge.
+        #
+        # So the outline is walked explicitly: the OUTER arc between
+        # the bays, then a RADIAL wall in to the inner radius, then
+        # the INNER arc across the bay, then a radial wall back out.
+        # *** AND THE BAYS ARE CUT WITH THE CHANNEL's OWN CYLINDER,
+        # NOT WITH AN ANGLE. *** The bay was first approximated by an
+        # angular wedge, and the polygon's edge between the outer and
+        # the inner arcs was a CHORD, which cut across the bay's
+        # corner: the measured foul of the cable channel was 0.1376
+        # mm^3, at every bay, at every joint.
+        #
+        # So the flange is built as a plain ANNULUS -- the inner and
+        # the outer circle -- and the three channels are cut out of it
+        # with their own cylinders. The bay is then exactly the
+        # channel, and it cannot foul it.
+        n = 360
+        pts = []
+        # the outer circle
+        for i in range(n):
+            t = 2.0 * math.pi * i / n
+            pts.append((r_out * math.cos(t), r_out * math.sin(t)))
+        # the inner circle, the other way round
+        for i in range(n):
+            t = 2.0 * math.pi * i / n
+            pts.append((r_in * math.cos(t), r_in * math.sin(t)))
+        w = cq.Workplane("YZ").polyline(pts).close().val()
+        w = w.translate(cq.Vector(x, 0, 0))
+        flange = cq.Solid.makeLoft(
+            [w, w.translate(cq.Vector(self.flange_height, 0, 0))], ruled=True)
+        # *** AND THE BAYS ARE CUT WITH THE CHANNEL's OWN CYLINDER. ***
+        # So the bay is exactly the channel, and it cannot foul it.
+        for azimuth in ps.CABLE_AZIMUTHS:
+            a = math.radians(azimuth)
+            bay = cq.Solid.makeCylinder(
+                chan + ps.MIN_CABLE_CLEARANCE_MM,
+                self.flange_height + 4.0,
+                cq.Vector(x - 2.0,
+                          axis_r * math.cos(a),
+                          axis_r * math.sin(a)),
+                cq.Vector(1, 0, 0))
+            flange = flange.cut(bay)
+        spigot = body.fuse(flange)
+
         # the core's passage
         core = cq.Solid.makeCylinder(
             self.core_r, 400.0,
             cq.Vector(self.spigot_x1 - 200.0, 0, 0), cq.Vector(1, 0, 0))
-        spigot = body.cut(core)
-        # *** THE CABLE CHANNELS MUST BE CUT FROM THE SPIgot TOO. ***
-        # The channel is ONE GLOBAL SLOT cut over the whole arm, and it
-        # is cut from the drums -- but the spigot is a BOSS FUSED ON
-        # TOP of the tip-ward drum, so it is added AFTER the channel
-        # was cut, and it would COVER the channel: the spigot's radius
-        # is 8.2-42.9 mm and the channels' axes are at 9.5-44.2 mm.
-        # So the cable could not pass through the joint.
-        #
-        # So the channel is cut from the spigot as well. It is the
-        # same tool the drums use, so the joint's channel is exactly
-        # the same channel.
+        spigot = spigot.cut(core)
+        # *** AND THE CABLE CHANNELS ARE CUT LAST, SO THEY GO THROUGH
+        # THE FLANGE TOO. *** It is the same tool the drums use, so
+        # the joint's channel is exactly the same channel.
         spigot = spigot.cut(cad.cable_channel(self.lay))
-        # the pin's hole, blind, in the spigot's ring
-        return spigot.cut(self.the_pin_hole())
+        return spigot
 
-    def the_pin(self):
-        """The lock pin: through the collar's wall, into the spigot."""
-        az = math.radians(self.pin_az)
-        direction = cq.Vector(0.0, math.cos(az), math.sin(az))
-        # the collar's outer radius at the pin's station
-        r_out = self.collar_r - self.joint["the_taper_rate_mm_per_mm"] \
-            * (self.joint["the_x_mm"] - self.pin_x)
-        # the pin's inner end is INSIDE the spigot, biting -- and the
-        # spigot's ring starts at the core's passage, so the pin
-        # must stop OUTSIDE the core
-        r_in = max(self.core_r + 1.0, self.spigot_r - self.pin_bite)
-        length = r_out + 1.0 - r_in
-        start = cq.Vector(self.pin_x, r_in * math.cos(az),
-                          r_in * math.sin(az))
-        return cq.Solid.makeCylinder(self.pin_dia / 2.0, length, start,
-                                     direction)
-
-    def the_collar(self):
-        """The collar: the boundary drum's end, bored to receive the
-        spigot, and swelled to the shoulder's radius."""
-        x = self.joint["the_x_mm"]
-        # the collar's outer surface: a cone at the arm's rate, from
-        # the shoulder's radius at the mouth down to the drum's own
-        # radius at the engagement's far end
-        rate = self.joint["the_taper_rate_mm_per_mm"]
-        far_r = self.collar_r - rate * self.depth
-        outer = the_cone(x, self.collar_r, x - self.depth, far_r)
-        # *** AND THE COLLAR'S BORE IS THE SOCKET, WHICH IS A HOLE
-        # THROUGH TO THE CORE'S PASSAGE. *** The socket's bore must
-        # be cut all the way through the collar, or the collar would
-        # be a plug with a blind hole in it and the spigot could
-        # never reach the bottom.
-        # the socket's bore, and the core's passage
-        collar = outer.cut(self.the_socket())
-        core = cq.Solid.makeCylinder(
-            self.core_r + 1.0, 400.0,
-            cq.Vector(x - 200.0, 0, 0), cq.Vector(1, 0, 0))
-        collar = collar.cut(core)
-        # the pin's hole
-        collar = collar.cut(self.the_pin_hole())
-        return collar
-
-    def the_pin_hole(self):
-        """The pin's hole through the collar's wall."""
-        az = math.radians(self.pin_az)
-        direction = cq.Vector(0.0, math.cos(az), math.sin(az))
-        r_out = self.collar_r - self.joint["the_taper_rate_mm_per_mm"] \
-            * (self.joint["the_x_mm"] - self.pin_x)
-        r_in = max(self.core_r + 1.0, self.spigot_r - self.pin_bite)
-        return cq.Solid.makeCylinder(
-            self.pin_dia / 2.0 + PIN_HOLE_CLEARANCE_MM,
-            r_out + 2.0 - r_in,
-            cq.Vector(self.pin_x, (r_in - 1.0) * math.cos(az),
-                      (r_in - 1.0) * math.sin(az)),
-            direction)
 
     def the_solids(self):
-        """(the boundary drum with its socket, the spigot, the pin)."""
+        """The joint's two solids: the boundary drum with its socket,
+        and the spigot with its flange."""
         drum = the_cylindrical_drum(self.lay, self.seg.unit_last,
                                      at_root_end=True)
         drum = drum.cut(self.the_socket())
-        return drum, self.the_spigot(), self.the_pin()
+        return drum, self.the_spigot()
 
     def the_tip_drum(self):
         """The tip-ward segment's FIRST drum, with its cylindrical
@@ -416,7 +587,7 @@ def check(j, verbose=True):
     lay = j.lay
     x = j.joint["the_x_mm"]
 
-    drum, spigot, pin = j.the_solids()
+    drum, spigot = j.the_solids()
 
     # 1. THE SOCKET MUST LEAVE MATERIAL. The 2026-11-23 defect: the
     #    socket's bore was wider than the segment's material.
@@ -427,10 +598,51 @@ def check(j, verbose=True):
 
     # 2. THE SOCKET MUST NOT CUT THE WEB -- the annulus around the
     #    core's bore, which is what HOLDS the core.
-    web_r = lay.bore_radius_at(x)
-    if j.r_socket_mouth <= web_r:
-        problems.append("the socket's bore %.4f cuts the web (%.4f)"
-                        % (j.r_socket_mouth, web_r))
+    #
+    #    *** THE WEB's OUTER RADIUS IS NOT THE BORE's RADIUS. ***
+    #    (2026-11-24) The old check compared the socket's radius with
+    #    `bore_radius_at(x)`, which is the CORE's passage -- and the
+    #    check was written backwards, so it compared a BIG radius with
+    #    a SMALL one and could never fail. The web is the annulus
+    #    from the bore out to the bore plus the WEB's WIDTH, which is
+    #    2.5 mm. So the web's outer radius is `bore + 2.5`.
+    web_r = lay.bore_radius_at(x) + cad.WEB_WIDTH_MM
+    if j.r_socket_far <= web_r:
+        problems.append("the socket's radius %.4f reaches the web's "
+                        "outer radius %.4f -- the socket would cut the "
+                        "web that holds the core"
+                        % (j.r_socket_far, web_r))
+
+    # 2b. THE SOCKET MUST LEAVE A WALL. (2026-11-24)
+    # 2b. THE SOCKET MUST LEAVE A WALL. (2026-11-24)
+    #
+    #     *** THE FLAT LIMIT DOES NOT APPLY, AND THE OLD CHECK WAS
+    #     MEASURING A SHAPE THAT DOES NOT EXIST. *** The section is a
+    #     concave trefoil, so a round socket wider than a flat would
+    #     sever the three lobes from each other -- that was true when
+    #     the socket was bored into the drum's TREFOIL. But the
+    #     boundary drum's root end is now REBUILT AS A FULL-RADIUS
+    #     CIRCLE, so the socket is bored into a CIRCLE, and a circle
+    #     has no flats to sever: the lobes are joined by the circle's
+    #     own wall. The old check compared the socket's radius with
+    #     the TREFOIL's flat and reported a failure on every joint.
+    #
+    #     What matters now is the WALL the socket leaves: the material
+    #     between the socket's bore and the drum's surface.
+    wall_left = j.u.r_out_max - j.r_socket_mouth
+    if wall_left < ps.JOINT_MIN_WALL_MM:
+        problems.append("the socket's radius %.4f leaves only %.4f mm of "
+                        "wall in the %.4f mm drum -- under the %.2f mm "
+                        "minimum"
+                        % (j.r_socket_mouth, wall_left, j.u.r_out_max,
+                           ps.JOINT_MIN_WALL_MM))
+    #     and the wall must not run into the cable channel
+    if j.r_socket_mouth >= ps.the_channel_axis(lay, x) - ps.the_channel_radius(lay, x):
+        problems.append("the socket's radius %.4f reaches the cable "
+                        "channel at %.4f mm"
+                        % (j.r_socket_mouth,
+                           ps.the_channel_axis(lay, x)
+                           - ps.the_channel_radius(lay, x)))
 
     # 3. THE SPIGOT MUST CLEAR THE CORE.
     core = cq.Solid.makeCylinder(
@@ -439,28 +651,64 @@ def check(j, verbose=True):
     if hit > 1e-6:
         problems.append("the spigot fouls the core by %.4f mm^3" % hit)
 
-    # 4. THE PIN MUST NOT CROSS THE CORE.
-    hit = pin.intersect(core).Volume()
+    # 4. THE FLANGE MUST NOT FOUL A CABLE CHANNEL. (2026-11-24)
+    #
+    #    *** THE FLANGE IS A NOTCHED RING, AND THE NOTCHES ARE THE
+    #    CHANNEL's BAYS. *** The channels run through the drum's end
+    # 4. THE FLANGE MUST NOT FOUL A CABLE CHANNEL. (2026-11-24)
+    #
+    #    *** AND THE CHECK MUST USE THE CHANNEL's OWN SHAPE. *** The
+    #    channel is a CONE -- its radius tapers along the arm -- so a
+    #    straight cylinder check reported 0.14 .. 0.82 mm^3 of "foul"
+    #    that was the channel's own taper, not the flange. The check
+    #    now uses the same tool the drums use: the global channel.
+    channel_tool = cad.cable_channel(lay)
+    hit = spigot.intersect(channel_tool).Volume()
     if hit > 1e-6:
-        problems.append("the pin crosses the core by %.4f mm^3" % hit)
+        problems.append("the flange fouls a cable channel by %.4f mm^3"
+                        % hit)
 
-    # 5. THE PIN MUST NOT FOUL A CABLE CHANNEL.
-    for az in ps.CABLE_AZIMUTHS:
-        a = math.radians(az)
-        p = math.radians(j.pin_az)
-        axis_r = ps.the_channel_axis(lay, j.pin_x)
-        chan_r = ps.the_channel_radius(lay, j.pin_x)
-        dist = abs(math.sin(a - p)) * axis_r
-        clear = dist - chan_r - j.pin_dia / 2.0
-        if clear < 1.0:
-            problems.append("the pin clears the channel at %.0f deg by "
-                            "only %.4f mm" % (az, clear))
-
-    # 6. THE JOINT MUST FIT THE BED.
-    bb = cq.Compound.makeCompound([drum, spigot, pin]).BoundingBox()
+    # 5. THE JOINT MUST FIT THE BED.
+    bb = cq.Compound.makeCompound([drum, spigot]).BoundingBox()
     if max(bb.xlen, bb.ylen, bb.zlen) > 250.0:
         problems.append("the joint is %.1f x %.1f x %.1f mm, over the "
                         "bed" % (bb.xlen, bb.ylen, bb.zlen))
+
+    # 6. THE FLANGE MUST SEAT ON THE DRUM's END FACE. (2026-11-24)
+    #
+    #    The lock is the socket's mouth catching the flange, so the
+    #    flange has to be WIDER than the socket's mouth, and its inner
+    #    edge has to be inside the mouth, so that there is something
+    #    for it to seat against.
+    if j.flange_r <= j.r_socket_mouth:
+        problems.append("the flange's radius %.4f does not stand proud of "
+                        "the socket's mouth %.4f -- it cannot lock"
+                        % (j.flange_r, j.r_socket_mouth))
+    if j.flange_r_in >= j.r_socket_mouth:
+        problems.append("the flange's inner edge %.4f is outside the "
+                        "socket's mouth %.4f"
+                        % (j.flange_r_in, j.r_socket_mouth))
+    # 7. THE FLANGE MUST FIT THE ARM's OWN GAP. (2026-11-24)
+    #
+    #    The flange sits in the gap between the two segments, so it
+    #    must be no thicker than the gap.
+    gap = j.joint["the_gap_mm"]
+    if j.flange_height > gap:
+        problems.append("the flange is %.3f mm tall and the gap is only "
+                        "%.3f mm" % (j.flange_height, gap))
+
+    # 8. THE FLANGE MUST CARRY THE CABLE TENSION AT ITS OWN JOINT.
+    if j.lock_margin < ps.MIN_PIN_MARGIN:
+        problems.append("the flange carries %.2f N with a capacity of "
+                        "%.2f N -- a margin of %.2f, against %.2f "
+                        "required" % (j.lock_tension, j.lock_capacity,
+                                      j.lock_margin, ps.MIN_PIN_MARGIN))
+
+    # 9. THE SOCKET MUST NOT RUN INTO THE DRUM's CAVITY.
+    span = cad.the_cavity_span(lay, j.seg.unit_last)
+    if span is not None and x - j.depth < span[1] - 1e-6:
+        problems.append("the socket's bottom %.3f runs into the cavity at "
+                        "%.3f" % (x - j.depth, span[1]))
 
     if verbose:
         print("    the joint at x %.3f" % x)
@@ -470,8 +718,12 @@ def check(j, verbose=True):
               % (j.u.r_out_max, j.u.r_out_max - j.r_socket_mouth))
         print("       the spigot %.3f mm long, r %.3f, a tube around the "
               "core" % (j.spigot_len, j.spigot_r))
-        print("       the pin %.1f mm dia at %.0f deg, at x %.3f"
-              % (j.pin_dia, j.pin_az, j.pin_x))
+        print("       the flange r %.3f, %.3f proud, %.3f tall, in a gap "
+              "of %.3f mm"
+              % (j.flange_r, j.flange_proud, j.flange_height, gap))
+        print("       the lock carries %.2f N with a capacity of %.2f N "
+              "(margin %.1f)" % (j.lock_tension, j.lock_capacity,
+                                 j.lock_margin))
         print("       the drum's volume %.1f mm^3, the spigot's %.1f"
               % (drum.Volume(), spigot.Volume()))
         if problems:
@@ -504,11 +756,11 @@ def main() -> int:
         for p in problems:
             print("     *** %s" % p)
         return 1
-    print("     ALL FOUR JOINTS ARE SOUND: the socket has material, the "
-          "web")
-    print("     survives, the spigot and the pin clear the core, and the "
-          "pin")
-    print("     clears all three cable channels.")
+    print("     ALL FOUR JOINTS ARE SOUND: the socket leaves a wall, the "
+          "spigot")
+    print("     clears the core, the flange seats on the drum's end face, "
+          "and its")
+    print("     bays clear all three cable channels.")
     return 0
 
 

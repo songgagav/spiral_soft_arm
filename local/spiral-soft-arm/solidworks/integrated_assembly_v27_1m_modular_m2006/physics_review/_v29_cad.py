@@ -180,6 +180,29 @@ def core_points(r_core: float, n: int = 48):
              r_core * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
+def circle_points(r: float, n: int = 120):
+    """A CIRCULAR section of radius r, with n points.
+
+    *** THE SECTION IS A CONCAVE TREFOIL, AND THAT IS A PROBLEM FOR
+    THE JOINTS' LOCK PINS. *** The measured section has three lobes at
+    r_max and three flats at 0.475 r_max. The lock pin runs at 30 deg
+    -- between a lobe and a flat -- and there the material is a
+    BLADE: thick radially, but falling away in azimuth.
+
+    So a hole drilled radially through the blade breaks out of the
+    drum's surface: the hole's edges sit at `sqrt(r_out^2 + r_hole^2)`
+    in radius, and the surface at that azimuth is closer in than that.
+    The measured protrusion was 1.4 .. 2.7 mm.
+
+    *** SO THE BOUNDARY DRUM's ROOT END IS MADE A REAL CIRCLE. *** The
+    section there is a circle of the drum's own radius, so the hole
+    cannot break out, and the material is FULL -- more than the
+    trefoil's, because the circle encloses the flats.
+    """
+    return [(r * math.cos(2 * math.pi * i / n),
+             r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
 def _wire(pts, x, offset=0.0):
     # drop a duplicated closing point, which OCCT rejects
     if math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < 1e-9:
@@ -558,6 +581,56 @@ def _rib_polygon(r_in, r_out, azimuth_deg, width):
     ]
 
 
+def the_cavity_span(lay: "Layout29", j: int):
+    """The cavity j's axial span, as (x_start, x_end), or None.
+
+    *** THE SAME STATION SELECTION AS `the_cavity`, WITHOUT THE
+    BOOLEAN. *** The cavity is cut only where the drum's wall is thick
+    enough for the ribs to fit, and that is decided by walking the
+    drum's stations and keeping the ones where the section's flat
+    leaves room between the web and the shell.
+
+    The joint's socket has to stop SHORT of the cavity, so the
+    socket's depth is bounded by where the cavity begins. This
+    function answers that question without building the cavity.
+    """
+    u = lay.unit(j)
+    r_max = u.r_out_max
+    if r_max < SHELL_MIN_R_MM:
+        return None
+    prof = the_offset_profile(r_max)
+    if prof is None:
+        return None
+    axis = the_channel_axis(lay, u.mid)
+    chan_r = the_channel_radius(lay, u.mid)
+    if r_max - (axis + chan_r) < SHELL_WALL_MM:
+        return None
+    r_web = lay.bore_radius_at(u.mid) + WEB_WIDTH_MM
+    r_flat = min(_profile_radius_at(prof, a) for a in RIB_AZIMUTH_DEG)
+    if r_flat - r_web < 4.0:
+        return None
+
+    inner = []
+    for xl in u.stations():
+        x = u.x_start + xl
+        r_out = u.outer_radius(xl)
+        p = the_offset_profile(r_out)
+        if p is None:
+            continue
+        r_in = lay.bore_radius_at(x) + WEB_WIDTH_MM
+        ok = True
+        for a in RIB_AZIMUTH_DEG:
+            r_o = _profile_radius_at(p, a)
+            if r_o is None or r_o <= r_in + 1.0:
+                ok = False
+                break
+        if ok:
+            inner.append(x)
+    if len(inner) < 2:
+        return None
+    return (inner[0], inner[-1])
+
+
 def the_cavity(lay: "Layout29", j: int):
     """The drum j's hollow cavity, or None if it is too small to hollow.
 
@@ -709,6 +782,10 @@ def the_cavity(lay: "Layout29", j: int):
 # ==========================================================================
 # One drum
 # ==========================================================================
+#: the cable channel tool, cached on the layout's signature.
+_CHANNEL_CACHE: dict = {}
+
+
 def cable_channel(lay: "Layout29"):
     """The reference's global cable channels, on the spiral's own centreline.
 
@@ -757,6 +834,23 @@ def cable_channel(lay: "Layout29"):
     stand on; a channel at 60 deg would sit on the flat, where there
     is only 0.477 of the radius to work with.
     """
+    # *** THE CHANNEL IS CACHED IN MEMORY. *** (2026-11-24)
+    #
+    # The channel is ONE loft of the whole 1000 mm arm: 121 sections
+    # at each of three azimuths, and then a fuse. It is a pure
+    # function of the layout, but it was rebuilt on EVERY call -- and
+    # the joints call it four times each (the boundary drum, the
+    # spigot, and the fouling check), and the drums call it once
+    # each. So the assembly was lofting the same 1000 mm spiral
+    # dozens of times over.
+    #
+    # The cache is keyed on the layout's LENGTH and its signature, so
+    # a different layout gets a different channel.
+    key = ("channel", _drum_signature(lay))
+    hit = _CHANNEL_CACHE.get(key)
+    if hit is not None:
+        return hit
+
     n = 120
     out = None
     for azimuth in CABLE_AZIMUTHS_DEG:
@@ -779,6 +873,7 @@ def cable_channel(lay: "Layout29"):
                                 azimuth))
         part = cq.Solid.makeLoft(secs, ruled=True)
         out = part if out is None else out.fuse(part)
+    _CHANNEL_CACHE[key] = out
     return out
 
 
