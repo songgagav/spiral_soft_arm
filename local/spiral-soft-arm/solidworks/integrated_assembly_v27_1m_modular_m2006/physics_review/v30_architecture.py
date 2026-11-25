@@ -6,7 +6,7 @@ The flexure topology is settled (see `v29_flexure_topology.py`):
 
   (A) THE FLEXURE IS IN THE GAP. -> sigma_joint = theta*E/kappa, and
       the core's radius cancels. 185.6 MPa in TPU 95A. IMPOSSIBLE.
-  (B) THE FLEXURE IS OVER THE UNIT -> the V29's law. 1260.00 deg at
+  (B) THE FLEXURE IS OVER THE UNIT -> the V29's law. 1230.00 deg at
       13.72 MPa in TPU 85A. WORKS.
 
 *** SO V30 USES TOPOLOGY (B): A CONTINUOUS CORE ROD, MERGED INTO EACH
@@ -102,7 +102,7 @@ def main() -> int:
           % (TH * 190.0 / (2 * math.tan(TH / 2.0)),
              TH * E / (2 * math.tan(TH / 2.0))))
     print("     topology (B), the flexure over the unit: THE V29's LAW")
-    print("        -> 1260.00 deg at 13.72 MPa. WORKS.")
+    print("        -> 1230.00 deg at 13.72 MPa. WORKS.")
     print()
     print("     *** V30 = TOPOLOGY (B): ONE CONTINUOUS ROD, MERGED INTO")
     print("     *** EACH DRUM AT ONE END FACE ONLY, THE BORE CLEARED")
@@ -177,7 +177,10 @@ def main() -> int:
     total = 0.0
     worst = 0.0
     out_rows = []
-    for j in range(N):
+    # *** ONLY THE JOINTS COUNT: 42 drums but 41 joints (the tip drum
+    # has no gap before it), so the curl is summed over 41. *** The
+    # earlier 1260.00 deg was 42 joints -- one too many.
+    for j in range(N - 1):
         d = g[j]
         m = tensions[j] * d["the_a_mm"]
         l_eff = d["the_length_mm"] + d["the_gap_mm"]

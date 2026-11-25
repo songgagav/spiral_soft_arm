@@ -1,10 +1,10 @@
 {
   "the_topology": "B",
-  "the_total_curl_deg": 1260.0,
+  "the_total_curl_deg": 1230.0,
   "the_worst_stress_mpa": 11.924752413056707,
   "the_margin": 2.935071420156081,
   "the_tip_core_r_mm": 0.9695079792969379,
-  "the_root_core_r_mm": 8.834381954706242,
+  "the_root_core_r_mm": 8.3120326713432,
   "the_root_tension_n": 51.14760292241152,
   "the_root_motor_torque_nm": 0.7800009445667757,
   "the_rows": [
@@ -294,13 +294,6 @@
       "r_v29": 8.186363411682205,
       "the_angle": 30.0,
       "the_stress": 5.123308421523739
-    },
-    {
-      "the_unit": 41,
-      "r": 8.834381954706242,
-      "r_v29": 8.703096134170568,
-      "the_angle": 30.0,
-      "the_stress": 5.038099346001321
     }
   ]
 }

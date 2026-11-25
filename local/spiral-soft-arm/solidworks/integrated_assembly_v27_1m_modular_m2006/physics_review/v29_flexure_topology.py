@@ -301,7 +301,7 @@ def main() -> int:
     print("  THE VERDICT")
     print("     (A) IS RULED OUT: in TPU 85A it caps the arm at %.1f deg."
           % math.degrees((N - 1) * kappa * (STRENGTH / SAFETY) / E))
-    print("     (B) IS THE V29's LAW, AND IT WORKS: 1260.00 deg at")
+    print("     (B) IS THE V29's LAW, AND IT WORKS: 1230.00 deg at")
     print("         13.72 MPa, every joint at exactly 30 deg.")
     print()
     print("     *** BUT (B) NEEDS THE CORE TO BE BONDED TO THE DRUM's END")

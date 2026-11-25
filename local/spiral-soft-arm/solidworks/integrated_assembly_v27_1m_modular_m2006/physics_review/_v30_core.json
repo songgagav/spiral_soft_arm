@@ -1,0 +1,13 @@
+{
+  "the_total_curl_deg": 1260.0,
+  "the_worst_stress_mpa": 15.66640696045167,
+  "the_margin": 2.2340795875119364,
+  "the_tip_r_mm": 0.7800598871322251,
+  "the_root_r_mm": 8.808003834138084,
+  "the_worst_shear_margin": 2.9999999999999996,
+  "the_worst_compliance_loss": 0.16593708183605674,
+  "the_rod_volume_mm3": 104229.09819820222,
+  "the_rod_mass_g": 126.11720881982468,
+  "the_root_tension_n": 51.14754098360656,
+  "the_root_motor_torque_nm": 0.78
+}
