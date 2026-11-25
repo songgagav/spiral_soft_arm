@@ -224,6 +224,12 @@ def main() -> int:
     # ---- does the core fit in the drums? ---------------------------------
     print("  DOES THE CORE FIT IN THE TRUNCATED DRUMS?")
     print()
+    print("     *** THE WALL IS NOT A CONSTANT: the tip's drums are 2.5 mm")
+    print("     *** in radius and carry almost no moment, so a 1.5 mm wall")
+    print("     *** there is waste; the root's carry 2728 N*mm and need it.")
+    print("     *** So the wall follows the drum's own size:")
+    print("     ***     r_face = r_bore + min(WALL, 0.35*r_out_max)")
+    print()
     print("     %-5s %10s %10s %10s %10s %10s %10s"
           % ("joint", "r_core", "the sag", "r_bore", "r_face",
              "the drum's r", "the wall"))
@@ -236,12 +242,13 @@ def main() -> int:
         R, a1, sag = vd.the_unit_geometry(u.length, gap)
         r = rows[j]["r"] if j < len(rows) else rows[-1]["r"]
         r_bore = r + sag + CLEAR
-        r_face = r_bore + WALL
-        wall = u.r_out_max - r_face
-        ok = wall >= 0.0
+        wall = min(WALL, 0.35 * u.r_out_max)
+        r_face = r_bore + wall
+        left = u.r_out_max - r_face
+        ok = left >= 0.0
         fits = fits and ok
         if not ok:
-            tight.append((j, wall))
+            tight.append((j, left))
         print("     %-5d %10.4f %10.4f %10.4f %10.4f %10.4f %10.4f %s"
               % (j, r, sag, r_bore, r_face, u.r_out_max, wall,
                  "OK" if ok else "*** TIGHT ***"))

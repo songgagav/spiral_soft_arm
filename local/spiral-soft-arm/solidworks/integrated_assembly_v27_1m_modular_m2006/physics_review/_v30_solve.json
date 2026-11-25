@@ -5,17 +5,8 @@
   "the_tip_r_mm": 0.780776806510034,
   "the_root_r_mm": 13.254166166117702,
   "the_rod_volume_mm3": 223441.4511455134,
-  "the_fits": false,
-  "the_tight": [
-    [
-      0,
-      -0.05528918587219955
-    ],
-    [
-      1,
-      -0.05071888649812628
-    ]
-  ],
+  "the_fits": true,
+  "the_tight": [],
   "the_rows": [
     {
       "j": 0,

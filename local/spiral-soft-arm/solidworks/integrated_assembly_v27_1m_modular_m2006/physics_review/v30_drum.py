@@ -76,8 +76,22 @@ import _v29_cad as cad
 DTHETA = 30.0
 TH = math.radians(DTHETA)
 WALL = 1.5          # the wall between the bore and the end face
+WALL_FRAC = 0.35    # *** THE WALL IS min(WALL, WALL_FRAC*r_out_max) ***
 CLEAR = 0.10        # the running clearance, core to bore
 N_ARC = 48          # the arc's stations
+
+
+def the_wall(r_out_max):
+    """The drum's end-face wall.
+
+    *** IT IS NOT A CONSTANT. *** The tip's drums are 2.5 mm in radius
+    and carry almost no moment, so a 1.5 mm wall there is waste; the
+    root's carry 2728 N*mm and need it. A constant wall made the tip's
+    end face 0.0553 mm larger than the drum itself -- the only
+    remaining geometry debt in the V30, and it was a modelling error
+    rather than a real constraint.
+    """
+    return min(WALL, WALL_FRAC * r_out_max)
 
 
 def the_unit_geometry(l_drum, l_gap):
@@ -264,7 +278,7 @@ def main() -> int:
         R, a1, sag = the_unit_geometry(u.length, gap)
         r_core = lay.core_radius_at(u.mid)
         r_bore = r_core + sag + CLEAR
-        r_face = r_bore + WALL
+        r_face = r_bore + the_wall(u.r_out_max)
 
         drum = build_v30_drum(lay, j, r_face, r_bore)
         core = build_the_curved_core(lay, j, r_core)
@@ -301,7 +315,7 @@ def main() -> int:
         core = build_the_curved_core(lay, j, r_core)
         v1 = 0.0
         for rb in (rb0, rb1):
-            drum = build_v30_drum(lay, j, rb + WALL, rb)
+            drum = build_v30_drum(lay, j, rb + the_wall(lay.unit(j).r_out_max), rb)
             inter = drum.intersect(core)
             v = inter.Volume() if inter is not None else 0.0
             if rb == rb0:
