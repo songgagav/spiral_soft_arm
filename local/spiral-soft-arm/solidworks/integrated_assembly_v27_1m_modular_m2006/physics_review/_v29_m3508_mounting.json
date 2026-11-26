@@ -1,0 +1,128 @@
+{
+ "the_control_m2006_clear": true,
+ "the_control_m2006_hit_mm3": 0.0,
+ "the_control_on_plate_caught": true,
+ "the_on_plate_hit_mm3": 17951.8177407934,
+ "the_hangdown_back_z": -135.60000000000002,
+ "the_hangdown_best_rotation_deg": 105,
+ "the_hangdown_best_hit_mm3": 9448.380347237204,
+ "the_hangdown_best_hits": [
+  {
+   "the_motor_solid": 0,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 1.135
+  },
+  {
+   "the_motor_solid": 3,
+   "the_obstacle_solid": 23,
+   "the_volume_mm3": 123.162
+  },
+  {
+   "the_motor_solid": 4,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 24.818
+  },
+  {
+   "the_motor_solid": 4,
+   "the_obstacle_solid": 114,
+   "the_volume_mm3": 11.792
+  },
+  {
+   "the_motor_solid": 5,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 25.62
+  },
+  {
+   "the_motor_solid": 5,
+   "the_obstacle_solid": 114,
+   "the_volume_mm3": 11.792
+  },
+  {
+   "the_motor_solid": 6,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 26.518
+  },
+  {
+   "the_motor_solid": 6,
+   "the_obstacle_solid": 124,
+   "the_volume_mm3": 19.833
+  },
+  {
+   "the_motor_solid": 7,
+   "the_obstacle_solid": 23,
+   "the_volume_mm3": 3668.035
+  },
+  {
+   "the_motor_solid": 7,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 937.12
+  },
+  {
+   "the_motor_solid": 8,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 68.861
+  },
+  {
+   "the_motor_solid": 10,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 234.673
+  },
+  {
+   "the_motor_solid": 11,
+   "the_obstacle_solid": 68,
+   "the_volume_mm3": 540.965
+  },
+  {
+   "the_motor_solid": 12,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 949.133
+  },
+  {
+   "the_motor_solid": 17,
+   "the_obstacle_solid": 43,
+   "the_volume_mm3": 2776.726
+  },
+  {
+   "the_motor_solid": 18,
+   "the_obstacle_solid": 23,
+   "the_volume_mm3": 14.108
+  },
+  {
+   "the_motor_solid": 22,
+   "the_obstacle_solid": 23,
+   "the_volume_mm3": 14.091
+  }
+ ],
+ "the_radial": [
+  {
+   "the_inner_r": 128.0,
+   "the_best_rotation_deg": 30,
+   "the_hit_mm3": 4810.639112175712
+  },
+  {
+   "the_inner_r": 134.76,
+   "the_best_rotation_deg": 180,
+   "the_hit_mm3": 0.0
+  },
+  {
+   "the_inner_r": 136.76,
+   "the_best_rotation_deg": 180,
+   "the_hit_mm3": 0.0
+  },
+  {
+   "the_inner_r": 138.0,
+   "the_best_rotation_deg": 180,
+   "the_hit_mm3": 0.0
+  },
+  {
+   "the_inner_r": 140.0,
+   "the_best_rotation_deg": 165,
+   "the_hit_mm3": 0.0
+  },
+  {
+   "the_inner_r": 145.0,
+   "the_best_rotation_deg": 165,
+   "the_hit_mm3": 0.0
+  }
+ ]
+}
