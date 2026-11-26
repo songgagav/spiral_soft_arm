@@ -1,0 +1,147 @@
+{
+  "the_bay": {
+    "the_inner_radius_mm": 63.0,
+    "the_block_centre_x_mm": -20.0,
+    "the_block_centre_y_mm": 0.0,
+    "the_v24_cell_centres_xy": [
+      [
+        -32.5,
+        -12.5
+      ],
+      [
+        -7.5,
+        -12.5
+      ],
+      [
+        -32.5,
+        12.5
+      ],
+      [
+        -7.5,
+        12.5
+      ]
+    ],
+    "the_v24_block_footprint_mm": [
+      46.5,
+      46.5
+    ]
+  },
+  "the_cell_layouts": {
+    "2x2": {
+      "the_cells": 4,
+      "the_footprint_mm": [
+        46.1,
+        46.1
+      ],
+      "the_fits_a_square_bay": true
+    },
+    "2x4": {
+      "the_cells": 8,
+      "the_footprint_mm": [
+        95.2,
+        46.1
+      ],
+      "the_fits_a_square_bay": true
+    },
+    "4x2": {
+      "the_cells": 8,
+      "the_footprint_mm": [
+        46.1,
+        95.2
+      ],
+      "the_fits_a_square_bay": true
+    }
+  },
+  "the_packs": {
+    "4": {
+      "the_pack": {
+        "the_cells": 4,
+        "the_series": 4,
+        "the_groups": 1,
+        "the_nominal_v": 14.8,
+        "the_full_v": 16.8,
+        "the_cell_ah": 5.0,
+        "the_energy_nominal_wh": 74.0,
+        "the_energy_full_wh": 84.0,
+        "the_mass_g": 280.0,
+        "the_volume_cm3": 102.43382609289621,
+        "the_buoyancy_g_seawater": 104.99467174521861,
+        "the_net_weight_g": 175.00532825478138,
+        "the_cell_density_g_cm3": 2.7334720441475144,
+        "the_density_note": "a 21700 cell's density is 2.73 g/cm^3 against seawater's 1.025 g/cm^3, so the cells SINK by 44 g each -- they are NEARLY neutral, not neutral. The first version of this script printed 'the NET weight 175 g -- the cells are NEUTRAL' in one breath; the two claims contradict. The direction (sinking) and the size (+175 g for 8 cells, against the arm's own +/-140 g spread) are what matter."
+      },
+      "the_regime_holding": {
+        "the_torque_per_motor_nm": 1.6579,
+        "the_current_per_motor_a": 0.290859649122807,
+        "the_current_total_a": 0.8725789473684209,
+        "the_power_w": 18.84770526315789,
+        "the_electronics_w": 3.5,
+        "the_motor_idle_w": 19.439999999999998,
+        "the_total_w": 47.486028708133965,
+        "the_pack_current_a": 3.2085154532522946,
+        "the_runtime_h": 1.2466824792585685,
+        "the_runtime_min": 74.80094875551411
+      },
+      "the_regime_working": {
+        "the_instantaneous_power_w": 18.84770526315789,
+        "the_note": "the motor's electrical power is set by the TORQUE, not the speed -- so curling at a slower rate draws the SAME current, and the runtime is unchanged. The arm's working point is 1.6579 N*m, which is 66.3 %% of the M3508's usable torque -- NOT the motor's 3 N*m rated point."
+      },
+      "the_rated_point_for_reference": {
+        "the_three_motors_at_rated_w": 720.0,
+        "the_runtime_h_if_someone_tried": 0.08222222222222222,
+        "the_note": "the motors' RATED point is 720 W and the battery cannot sustain it. **Nobody needs it to**: the arm's working point is 1/3 of the rated torque. But if a 'full power' mode is offered, it must be shore-power only, or it must be advertised with the runtime on it."
+      }
+    },
+    "8": {
+      "the_pack": {
+        "the_cells": 8,
+        "the_series": 4,
+        "the_groups": 2,
+        "the_nominal_v": 14.8,
+        "the_full_v": 16.8,
+        "the_cell_ah": 5.0,
+        "the_energy_nominal_wh": 148.0,
+        "the_energy_full_wh": 168.0,
+        "the_mass_g": 560.0,
+        "the_volume_cm3": 204.86765218579242,
+        "the_buoyancy_g_seawater": 209.98934349043722,
+        "the_net_weight_g": 350.01065650956275,
+        "the_cell_density_g_cm3": 2.7334720441475144,
+        "the_density_note": "a 21700 cell's density is 2.73 g/cm^3 against seawater's 1.025 g/cm^3, so the cells SINK by 44 g each -- they are NEARLY neutral, not neutral. The first version of this script printed 'the NET weight 175 g -- the cells are NEUTRAL' in one breath; the two claims contradict. The direction (sinking) and the size (+350 g for 8 cells, against the arm's own +/-140 g spread) are what matter."
+      },
+      "the_regime_holding": {
+        "the_torque_per_motor_nm": 1.6579,
+        "the_current_per_motor_a": 0.290859649122807,
+        "the_current_total_a": 0.8725789473684209,
+        "the_power_w": 18.84770526315789,
+        "the_electronics_w": 3.5,
+        "the_motor_idle_w": 19.439999999999998,
+        "the_total_w": 47.486028708133965,
+        "the_pack_current_a": 3.2085154532522946,
+        "the_runtime_h": 2.493364958517137,
+        "the_runtime_min": 149.60189751102823
+      },
+      "the_regime_working": {
+        "the_instantaneous_power_w": 18.84770526315789,
+        "the_note": "the motor's electrical power is set by the TORQUE, not the speed -- so curling at a slower rate draws the SAME current, and the runtime is unchanged. The arm's working point is 1.6579 N*m, which is 66.3 %% of the M3508's usable torque -- NOT the motor's 3 N*m rated point."
+      },
+      "the_rated_point_for_reference": {
+        "the_three_motors_at_rated_w": 720.0,
+        "the_runtime_h_if_someone_tried": 0.16444444444444445,
+        "the_note": "the motors' RATED point is 720 W and the battery cannot sustain it. **Nobody needs it to**: the arm's working point is 1/3 of the rated torque. But if a 'full power' mode is offered, it must be shore-power only, or it must be advertised with the runtime on it."
+      }
+    }
+  },
+  "the_constants": {
+    "cell_dia_mm": 21.55,
+    "cell_len_mm": 70.21,
+    "cell_ah": 5.0,
+    "cell_nominal_v": 3.7,
+    "cell_full_v": 4.2,
+    "m3508_kt_nm_per_a": 0.3,
+    "c620_max_a": 20.0,
+    "arm_design_tau_nm": 1.6579,
+    "motor_count": 3,
+    "logic_w": 3.5
+  }
+}

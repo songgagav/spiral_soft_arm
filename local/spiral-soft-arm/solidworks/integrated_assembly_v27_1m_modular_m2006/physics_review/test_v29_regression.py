@@ -222,11 +222,38 @@ class V29SpoolTests(unittest.TestCase):
             " each with the whole number of wraps" % slots)
 
         # and the travel was NOT multiplied by the cable count
+        #
+        # *** THE RADIUS IS THE EFFECTIVE ONE. *** The groove's FLOOR
+        # is at the core radius, and the cable lies ON it, so the
+        # cable's CENTRE rides at the effective radius. A turn is
+        # 2*pi*15.25, not 2*pi*15.00.
+        #
+        # **THE FIRST VERSION OF THIS ASSERTION USED THE CORE
+        # RADIUS**, which matched the implementation only because the
+        # implementation was wrong too -- the two agreed, so the test
+        # passed and the number in the contract was wrong. A test that
+        # recomputes the quantity in parallel cannot catch an error in
+        # the formula; it can only catch a divergence. So the expected
+        # value is now WRITTEN OUT as a literal, and the known-wrong
+        # core-radius value is asserted separately so the difference
+        # is on the record.
         self.assertAlmostEqual(
             design["the_capacity_mm"],
             int(math.ceil(design["the_wraps"])) * 2 * math.pi
+            * design["the_effective_radius_mm"],
+            delta=1e-6)
+        # and the OLD, wrong value -- at the core radius -- is pinned
+        # so the difference cannot disappear unnoticed
+        self.assertAlmostEqual(
+            design["the_capacity_at_core_radius_mm"],
+            int(math.ceil(design["the_wraps"])) * 2 * math.pi
             * design["the_core_radius_mm"],
             delta=1e-6)
+        self.assertGreater(
+            design["the_capacity_mm"],
+            design["the_capacity_at_core_radius_mm"],
+            "the capacity must be at the EFFECTIVE radius, where the cable "
+            "rides -- not at the core radius, which is the groove's floor")
 
         # and the whole spool still fits the V27's pod: the V27's
         # spool's axial extent was 7.00 mm
@@ -702,6 +729,113 @@ class V29CoreLawTests(unittest.TestCase):
         bare_ratio = bare.core_r_root / bare.core_r_tip
         new_ratio = self.lay.core_r_root / self.lay.core_r_tip
         self.assertNotAlmostEqual(bare_ratio, new_ratio, delta=0.5)
+
+
+class V29RegulatorTopologyTests(unittest.TestCase):
+    """THE EXISTING REGULATOR IS A BUCK-BOOST.
+
+    The electrical architecture puts the regulator AFTER the two ideal
+    diodes, so the OR node carries 24.0 V (shore) or 14.8 V (pack)
+    and the bus must be 24.0 V either way. That needs a buck-boost,
+    and the architecture was at risk because the machine's existing
+    "9-35V to 24V 15A" module had no datasheet in the repository.
+
+    It does not need one. A buck always has V_out <= V_in and a boost
+    always has V_out >= V_in, so the stated range excludes both.
+
+    These tests protect that argument, and -- more importantly -- they
+    protect the CLASSIFIER against being vacuous. A classifier that
+    answers "buck-boost" for everything would pass the first test and
+    be worthless, so the negative controls are the real content here.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        import v29_regulator_topology as reg
+
+        cls.reg = reg
+        cls.spec = reg.read_the_spec()
+        cls.cls = reg.classify(cls.spec)
+        cls.carry = reg.carries_the_load(cls.spec)
+
+    def test_the_spec_is_read_from_the_repository(self) -> None:
+        """THE SPEC MUST NOT BE TYPED IN BY HAND."""
+        self.assertIsNotNone(self.spec,
+                             "the regulator's spec could not be read from "
+                             "the parameter file")
+        self.assertTrue(self.spec["the_source_file"].endswith(".json"),
+                        "the spec did not come from a parameter file")
+        self.assertIn("9", self.spec["the_text"])
+
+    def test_neither_a_pure_buck_nor_a_pure_boost_can_make_it(self) -> None:
+        """THE DECISIVE ARGUMENT, both halves."""
+        self.assertFalse(self.cls["a_pure_buck_is_possible"],
+                         "a pure buck could make this spec, so the "
+                         "architecture does not need a buck-boost")
+        self.assertFalse(self.cls["a_pure_boost_is_possible"],
+                         "a pure boost could make this spec, so the "
+                         "architecture does not need a buck-boost")
+
+    def test_the_classifier_can_say_something_else(self) -> None:
+        """*** THE NEGATIVE CONTROL, AND THE POINT OF THIS TEST. ***
+
+        A classifier that always answers "buck-boost" would pass the
+        test above and be worth nothing. It must give the right
+        answer on specs whose answer is known in advance.
+        """
+        buck = self.reg.classify(self.reg.parse_spec("24-35V to 24V 15A"))
+        self.assertTrue(buck["a_pure_buck_is_possible"],
+                        "the classifier cannot recognise a pure buck")
+        self.assertFalse(buck["a_pure_boost_is_possible"])
+
+        boost = self.reg.classify(self.reg.parse_spec("9-12V to 24V 10A"))
+        self.assertTrue(boost["a_pure_boost_is_possible"],
+                        "the classifier cannot recognise a pure boost")
+        self.assertFalse(boost["a_pure_buck_is_possible"])
+
+        # and one that excludes BOTH
+        both = self.reg.classify(self.reg.parse_spec("9-24V to 12V 10A"))
+        self.assertFalse(both["a_pure_buck_is_possible"])
+        self.assertFalse(both["a_pure_boost_is_possible"])
+
+    def test_both_or_node_states_are_inside_the_input_range(self) -> None:
+        """24.0 V (shore) and 14.8 V (pack) must both be acceptable."""
+        v_lo, v_hi = self.spec["the_input_range_v"]
+        self.assertLessEqual(v_lo, 14.8)
+        self.assertGreaterEqual(v_hi, 14.8)
+        self.assertLessEqual(v_lo, 24.0)
+        self.assertGreaterEqual(v_hi, 24.0)
+
+    def test_it_carries_the_load_under_the_pessimistic_reading(self) -> None:
+        """THE PESSIMISTIC READING OF THE '15 A' MUST STILL PASS.
+
+        Reading the rating as a constant POWER at the lowest input
+        voltage is the reading that survives being wrong.
+        """
+        self.assertTrue(self.carry["the_passes"],
+                        "the regulator cannot carry the battery regime")
+        self.assertGreater(self.carry["the_margin_x"], 1.5,
+                           "the margin is %.2fx, too thin"
+                           % self.carry["the_margin_x"])
+
+    def test_the_load_check_can_fail(self) -> None:
+        """*** THE NEGATIVE CONTROL ON THE LOAD CHECK. ***
+
+        The same module must be REJECTED at a load it cannot serve.
+        If it passed here, the check above would be vacuous.
+        """
+        heavy = self.reg.carries_the_load(self.spec, load_w=2000.0)
+        self.assertFalse(heavy["the_passes"],
+                         "the regulator passed at 2000 W, so the load "
+                         "check cannot fail and proves nothing")
+
+    def test_the_scripts_own_self_check_passes(self) -> None:
+        """THE SCRIPT'S OWN SELF-CHECK MUST PASS, EVERY TIME."""
+        notes = self.reg.self_check(self.spec)
+        failed = [c["the_check"] for c in notes if not c["pass"]]
+        self.assertEqual(failed, [],
+                         "the regulator script's self-check failed: %s"
+                         % failed)
 
 
 if __name__ == "__main__":

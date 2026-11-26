@@ -218,12 +218,24 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0,
     in its own groove, and the spool's capacity per cable is
     unchanged. **The travel is NOT multiplied by the cable count.**
     """
-    circumference = 2 * math.pi * core_radius_mm
+    # *** THE CIRCUMFERENCE IS AT THE EFFECTIVE RADIUS, NOT THE CORE. ***
+    # The groove's FLOOR is at the core radius, and the cable lies ON
+    # that floor, so the cable's CENTRE rides one cable's radius
+    # higher -- at the EFFECTIVE radius. So a turn of cable is
+    # 2*pi*15.25 = 95.8186 mm, not 2*pi*15.00 = 94.2478 mm.
+    #
+    # The first version used the core radius, which understated the
+    # capacity by 4.712 mm (282.743 instead of 287.456) and the
+    # margin by 0.02 (1.12x instead of 1.14x). **The whole-wrap
+    # count is the same either way (3), so the GROOVE'S WIDTH -- the
+    # thing that is actually machined -- did not change.** Only the
+    # reported capacity and margin were wrong.
+    effective_radius = core_radius_mm + GROOVE_DEPTH_MM
+    circumference = 2 * math.pi * effective_radius
     wraps = travel_mm / circumference
     whole_wraps = int(math.ceil(wraps))
     # ONE SLOT PER CABLE, EACH HOLDING `whole_wraps` WRAPS.
     groove_width = whole_wraps * cable_count * LEVEL_WIND_PITCH_MM
-    effective_radius = core_radius_mm + GROOVE_DEPTH_MM
 
     # THE TANGENT POINT'S DRIFT. This is the number that decides
     # whether the guide mechanism is needed at all.
@@ -272,7 +284,10 @@ def the_design(travel_mm: float, core_radius_mm: float = 15.0,
         "the_cable_count": cable_count,
         "the_slot_width_mm": slot_width,
         "the_groove_width_mm": groove_width,
+        # the capacity, at the radius the cable actually rides at
         "the_capacity_mm": whole_wraps * circumference,
+        "the_capacity_at_core_radius_mm": (
+            whole_wraps * 2 * math.pi * core_radius_mm),
         "the_flange_thickness_mm": FLANGE_THICKNESS_MM,
         "the_flange_radius_mm": core_radius_mm + 2.0,
         "the_total_length_mm": groove_width + 2 * FLANGE_THICKNESS_MM,
