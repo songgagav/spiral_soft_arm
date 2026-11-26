@@ -9,6 +9,32 @@ for a while". So the battery's job is NOT to replace the shore supply
 at full motor power -- it is to keep the machine **alive** when the
 shore supply is cut, and to give the operator time to bring it back.
 
+*** AND THEN: "the battery count is 4-12 cells, YOU decide the
+number." *** (2026-11-26)
+
+*** THE DECISION IS 4 CELLS, 4S1P, AND IT IS NOT A MATTER OF TASTE.
+*** Three independent things say so, and they are checked in
+`v29_bay_interference.py`:
+
+  1. **THE TOPOLOGY FORCES IT.** 8S1P is 29.6 V nominal and
+     **33.6 V at full charge -- above the C620's 30 V limit and the
+     M3508's 30 V limit.** So 8 cells must be 4S2P (14.8 V, a boost
+     to the bus), which is safe on voltage.
+  2. **THE GEOMETRY FORCES IT.** 4S2P needs a 2 x 4 block of
+     **95.2 x 46.1 mm**; the v24's cell shelf is a **59 x 58 mm**
+     tray, and the v25 moved the whole upper stack UP by 7 mm to
+     clear the M28 socket's tail, so there is no vertical room for
+     a second layer either.
+  3. **THE REPO ALREADY DID IT.** The v24/v25 electronics bay --
+     the same machine's descendant, already carrying three M3508s --
+     is built with **4 x 21700, 4S1P**, and its own audit records
+     **ZERO hardware-to-hardware volume overlaps across 157 physical
+     components and 230 solids.**
+
+**SO: 4 CELLS, 4S1P, 14.8 V nominal / 16.8 V full.**
+This script computes the runtime for it, and keeps the 8-cell figure
+as the counterfactual.
+
 **AND THAT CHANGES THE SIZING, BECAUSE THE LOAD IS NOT CONSTANT.**
 
 *** THE MOTOR'S RATED POINT IS NOT THE ARM'S WORKING POINT. ***
@@ -565,12 +591,23 @@ def main() -> int:
     print("    already moved the cell stack up by 7 mm to clear the M28")
     print("    socket, so the vertical room is gone too.**")
     print()
+    print("    *** AND 8S1P IS NOT AVAILABLE AT ALL: its full-charge")
+    print("    voltage is 33.6 V, above the C620's and the M3508's 30 V")
+    print("    limit. So the only 8-cell option is 4S2P -- and that does")
+    print("    not fit. ***")
+    print()
+    print("    *** THE DECISION: 4 CELLS, 4S1P. It is the only cell count")
+    print("    that is both SAFE on the voltage and VERIFIED in the")
+    print("    repo's own 157-component zero-overlap audit. ***")
+    print()
 
     for n in (4, 8):
         b = the_power_budget(n)
         pk = b["the_pack"]
         rg = b["the_regime_holding"]
-        print("  THE %d-CELL PACK" % n)
+        tag = ("<< THE DECISION" if n == 4
+               else "(the counterfactual, which does not fit)")
+        print("  THE %d-CELL PACK  %s" % (n, tag))
         print("    %dS%dP   %.1f V nominal   %.1f V full"
               % (pk["the_series"], pk["the_groups"], pk["the_nominal_v"],
                  pk["the_full_v"]))

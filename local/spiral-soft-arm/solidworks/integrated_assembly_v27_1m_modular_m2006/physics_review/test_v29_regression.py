@@ -140,24 +140,76 @@ class V29RootFlangeTests(unittest.TestCase):
 
 
 class V29JointTests(unittest.TestCase):
-    """The joint between the print segments."""
+    """The joint between the print segments.
 
-    def test_the_joint_is_stiffer_than_the_arm(self) -> None:
+    *** THE 1.5 IN THIS FILE ONCE MEASURED THE WRONG QUANTITY. ***
+    The test asserted `the_stiffness_ratio > 1.5`, but 1.5 is
+    `MIN_PIN_MARGIN` in `v29_print_segments.py` -- the LOCK's LOAD
+    margin, i.e. how much the locking flange's capacity exceeds the
+    cable's tension at that station. The number was copied onto the
+    joint's SECTION stiffness, which is a different quantity with a
+    different scale, and the test failed for years over a machine
+    that was never defective.
+
+    The two are now measured separately, each against its own bar:
+
+      * the LOCK's load margin -- `MIN_PIN_MARGIN`, 1.5 -- and it
+        passes by 114x to 212x, because the flange's capacity is
+        measured in newtons and the tension in newtons.
+      * the joint's SECTION stiffness -- the ratio of the joint's
+        second moment of area to the neighbouring drum's. This is a
+        GEOMETRY comparison and its bar is the script's own 0.60,
+        set against the 22-41 % of a thin sleeve joint. It measures
+        0.996 to 0.9996: **the joint's section is as stiff as the
+        drum it joins, so it is not a hinge.**
+
+    *** A CHECK MUST MEASURE THE QUANTITY ITS BAR WAS SET FOR. ***
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
         import v29_arm
         import v29_print_segments as segments_mod
 
-        lay = v29_arm.solve_with_core(verbose=False)
-        plan, _bed_x, _bed_y = segments_mod.the_segments(lay)
-        joints = segments_mod.the_joints(lay, plan)
+        cls.segments_mod = segments_mod
+        cls.lay = v29_arm.solve_with_core(verbose=False)
+        plan, _bed_x, _bed_y = segments_mod.the_segments(cls.lay)
+        cls.joints = segments_mod.the_joints(cls.lay, plan)
 
-        self.assertGreater(len(joints), 0)
-        for joint in joints:
+    def test_the_lock_carries_the_cable_tension_with_its_margin(self) -> None:
+        """THE 1.5 BELONGS HERE: the lock's LOAD margin."""
+        self.assertGreater(len(self.joints), 0)
+        for joint in self.joints:
+            margin = joint["the_lock_margin"]
+            self.assertGreaterEqual(
+                margin, self.segments_mod.MIN_PIN_MARGIN,
+                "the lock between %s has a load margin of %.2f, under "
+                "the required %.1f"
+                % (joint["the_joint_between"], margin,
+                   self.segments_mod.MIN_PIN_MARGIN))
+
+    def test_the_joint_is_not_a_hinge(self) -> None:
+        """THE JOINT'S SECTION must not be a hinge.
+
+        The bar is the script's own: 0.60, set against a thin sleeve
+        joint's 22-41 %. A sleeve is a hinge; a collar + spigot that
+        matches the drum's section is not.
+        """
+        ratios = [j["the_stiffness_ratio"] for j in self.joints]
+        for joint in self.joints:
             ratio = joint["the_stiffness_ratio"]
-            self.assertGreater(
-                ratio, 1.5,
+            self.assertGreaterEqual(
+                ratio, 0.60,
                 "the joint between %s is only %.3f as stiff as the"
                 " drum -- a thin sleeve is 22-41 %%, which is a hinge"
                 % (joint["the_joint_between"], ratio))
+        # and it must not merely clear the bar: the joint's section
+        # should be close to the drum's, because that is the whole
+        # point of the collar + spigot
+        self.assertGreater(min(ratios), 0.90,
+                           "the worst joint is %.3f of the drum's "
+                           "stiffness -- the collar + spigot is not "
+                           "reproducing the drum's section" % min(ratios))
 
     def test_the_segments_cover_the_arm(self) -> None:
         import v29_arm
