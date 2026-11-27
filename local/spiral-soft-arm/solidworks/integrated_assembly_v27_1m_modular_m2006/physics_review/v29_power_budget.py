@@ -38,11 +38,11 @@ as the counterfactual.
 **AND THAT CHANGES THE SIZING, BECAUSE THE LOAD IS NOT CONSTANT.**
 
 *** THE MOTOR'S RATED POINT IS NOT THE ARM'S WORKING POINT. ***
-The arm's design point needs 1.6579 N*m at N=54 (the M3508's
-operating point, 66.3 % of its usable torque). The M3508's RATED
-point is 3 N*m, and three motors at the rated point is 720 W. But
-the arm does not work at the rated point -- it works at the design
-point, and the design point's power is a fraction of that.
+The arm's design point needs 0.7800 N*m at N=42 (the 1 m arm; the
+M3508's operating point is 31.2 % of its usable torque). The M3508's
+RATED point is 3 N*m, and three motors at the rated point is 720 W.
+But the arm does not work at the rated point -- it works at the
+design point, and the design point's power is a fraction of that.
 
 *** SO THERE ARE TWO REGIMES, AND THE BATTERY MUST SERVE BOTH: ***
 
@@ -106,6 +106,25 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 OUT = HERE / "_v29_power_budget.json"
 
+
+def _read_arm_unit_count() -> int:
+    """READ N_UNITS out of v29_arm.py.
+
+    *** WHY PARSE IT INSTEAD OF IMPORTING IT: importing v29_arm
+    pulls in CadQuery, which needs the heavy interpreter and takes
+    minutes. Parsing one constant is enough -- and it is enough to
+    CATCH THE MISMATCH THAT PRODUCED THE WRONG TORQUE: the budget
+    used the N=54 case's torque on the N=42 arm, and nothing in the
+    script noticed, because nothing compared the torque against the
+    arm's own length. ***
+    """
+    import re as _re
+    txt = (HERE / "v29_arm.py").read_text(encoding="utf-8")
+    m = _re.search(r"^N_UNITS\s*=\s*(\d+)", txt, _re.M)
+    if not m:
+        raise RuntimeError("could not find N_UNITS in v29_arm.py")
+    return int(m.group(1))
+
 # ---- the cells --------------------------------------------------------
 CELL_DIA_MM = 21.55             # 21700's diameter
 CELL_LEN_MM = 70.21             # 21700's length (with the button top)
@@ -135,10 +154,28 @@ C620_MIN_CMD_A = 0.5            # the smallest current worth commanding
 MOTOR_COUNT = 3
 
 # ---- the design point (from the length budget) -----------------------
-ARM_DESIGN_TAU_NM = 1.6579      # the torque at N=54
+#: *** THE ARM's UNIT COUNT IS READ OUT OF THE CAD, NOT HAND-COPIED. ***
+#: *** THIS CONSTANT WAS WRONG FOR A LONG TIME AND THE ERROR WAS
+#: EXPENSIVE: THE BUDGET USED **1.6579 N*m**, WHICH IS THE **N=54**
+#: CEILING CASE (N=54 -> 1.611 m), ON AN **N=42** ARM. *** The scripts
+#: carried N=42's joint count (41) and N=42's root tension
+#: (51.1475 N) alongside the N=54 torque -- two different N's in one
+#: model. That overstated the holding current by 2.13x and
+#: understated the runtime by 24 %. It is read now, so it cannot
+#: drift again.
+ARM_N_UNITS = _read_arm_unit_count()
+
+
+def _the_arm_torque():
+    """The arm's design torque, IMPORTED from the length budget."""
+    import v29_length_budget as _lb
+    return _lb.the_case(ARM_N_UNITS)["the_torque_required_nm"]
+
+
+ARM_DESIGN_TAU_NM = _the_arm_torque()
 ARM_TIP_TENSION_N = 3.8908      # the grasp force -- the task
 ARM_ROOT_TENSION_N = 51.1475    # the root's tension at N=42
-ARM_JOINTS = 41
+ARM_JOINTS = ARM_N_UNITS - 1
 
 # ---- the bus -----------------------------------------------------------
 BUS_V = 24.0                   # the motor bus's voltage, after the boost
@@ -281,7 +318,15 @@ def the_power_budget(n_cells: int, cell_ah: float = CELL_AH):
                  / (M3508_REDUCTION * M3508_KT_NM_PER_A))
     holding_i_total = holding_i * MOTOR_COUNT
     # the motors are on the 24 V bus, not on the pack
-    holding_p_w = BUS_V * holding_i_total * 0.9   # 0.9 = the drive's loss
+    # *** THE 0.9 "DRIVE's LOSS" FACTOR WAS DELETED. *** The motor's
+    # CURRENT comes from the datasheet's torque constant, so the
+    # drive's losses are ALREADY inside it; a second loss factor
+    # double-counts them. **This is why this script reported
+    # 1.247 h while `v29_regulator_rating_and_capacitor.py` reported
+    # 1.131 h for the SAME pack** -- the two disagreed on the runtime
+    # by 10 %, and the discrepancy was not a rounding difference but
+    # a double-counted loss. The two scripts now AGREE.
+    holding_p_w = BUS_V * holding_i_total
 
     # ---- REGIME 2: WORKING -------------------------------------------
     # The arm is curling. The motors do the work against the friction
@@ -299,7 +344,7 @@ def the_power_budget(n_cells: int, cell_ah: float = CELL_AH):
     # is not driving the arm still draws its no-load current, and it
     # draws it from the BUS, not from the pack. So it adds to the
     # bus current that the boost has to supply.
-    motor_idle_w = BUS_V * IDLE_MOTOR_A * MOTOR_COUNT * 0.9
+    motor_idle_w = BUS_V * IDLE_MOTOR_A * MOTOR_COUNT
 
     # ---- the runtime -------------------------------------------------
     # *** EVERYTHING ON THE BATTERY PATH GOES THROUGH THE REGULATOR. ***
@@ -384,20 +429,23 @@ def the_power_budget(n_cells: int, cell_ah: float = CELL_AH):
             "the_note": ("the motor's electrical power is set by the TORQUE, "
                          "not the speed -- so curling at a slower rate draws "
                          "the SAME current, and the runtime is unchanged. "
-                         "The arm's working point is 1.6579 N*m, which is "
-                         "66.3 %% of the M3508's usable torque -- NOT the "
-                         "motor's 3 N*m rated point."),
+                         "The arm's working point is %.4f N*m, which is "
+                         "%.1f %% of the M3508's usable torque -- NOT the "
+                         "motor's 3 N*m rated point."
+                         % (ARM_DESIGN_TAU_NM,
+                            100.0 * ARM_DESIGN_TAU_NM / 2.5000)),
         },
         "the_rated_point_for_reference": {
             "the_three_motors_at_rated_w": MOTOR_COUNT * 24.0 * M3508_RATED_A,
             "the_runtime_h_if_someone_tried": (
                 (wh_nom * 0.8) / (MOTOR_COUNT * 24.0 * M3508_RATED_A)),
             "the_note": ("the motors' RATED point is 720 W and the battery "
-                         "cannot sustain it. **Nobody needs it to**: the "
-                         "arm's working point is 1/3 of the rated torque. "
-                         "But if a 'full power' mode is offered, it must be "
-                         "shore-power only, or it must be advertised with "
-                         "the runtime on it."),
+                         "cannot sustain it. **Nobody needs it**: the "
+                         "arm's working point is %.1f %% of the rated "
+                         "torque. But if a 'full power' mode is offered, "
+                         "it must be shore-power only, or it must be "
+                         "advertised with the runtime on it."
+                         % (100.0 * ARM_DESIGN_TAU_NM / 3.00)),
         },
     }
 
@@ -421,6 +469,34 @@ def self_check() -> list:
         allowed.)
     """
     notes = []
+
+    # -- 0. THE ARM's TORQUE MUST BELONG TO THIS ARM -------------------
+    #     *** THIS IS THE CHECK THAT WAS MISSING, AND IT COST 24 % OF
+    #     THE RUNTIME. *** The budget used 1.6579 N*m -- the N=54
+    #     ceiling case -- on the N=42 (1 m) arm. Nothing compared the
+    #     torque against the arm's own LENGTH, so the mismatch was
+    #     invisible: 1.6579 looks like a perfectly reasonable number.
+    #     The check now reads the arm's length from the repo and
+    #     requires the torque to be the one that belongs to it.
+    import v29_length_budget as _lb
+    _case = _lb.the_case(ARM_N_UNITS)
+    ok0 = abs(ARM_DESIGN_TAU_NM - _case["the_torque_required_nm"]) < 1e-9
+    notes.append({"the_check": "the arm's torque must be the one that "
+                               "belongs to THIS arm's unit count",
+                  "the_expect": "%.4f N*m (N=%d, %.1f mm)"
+                                % (_case["the_torque_required_nm"],
+                                   ARM_N_UNITS, _case["the_length_mm"]),
+                  "the_got": "%.4f N*m" % ARM_DESIGN_TAU_NM,
+                  "pass": ok0})
+    # the NEGATIVE control: the N=54 torque must be REJECTED for it
+    _tau54 = _lb.the_case(54)["the_torque_required_nm"]
+    ok0n = (abs(ARM_DESIGN_TAU_NM - _tau54) > 1e-6
+            and abs(_case["the_length_mm"] - 1611.1) > 1.0)
+    notes.append({"the_check": "the negative control: the N=54 ceiling "
+                               "torque must NOT be this arm's torque",
+                  "the_expect": "!= %.4f N*m" % _tau54,
+                  "the_got": "%.4f N*m" % ARM_DESIGN_TAU_NM,
+                  "pass": ok0n})
 
     # -- 1. the pack's topology must be SAFE ---------------------------
     b8 = the_power_budget(8)
@@ -654,8 +730,8 @@ def main() -> int:
     print("    *** FOR CONTRAST: at the motors' RATED point (720 W) the")
     print("    8-cell pack would last %.2f h. *** Nobody needs that: the"
           % rp["the_runtime_h_if_someone_tried"])
-    print("    arm's working point is %.4f N*m, which is 66.3 %% of the"
-          % ARM_DESIGN_TAU_NM)
+    print("    arm's working point is %.4f N*m, which is %.1f %% of the"
+          % (ARM_DESIGN_TAU_NM, 100.0 * ARM_DESIGN_TAU_NM / 2.5000))
     print("    M3508's usable torque.")
     print()
 

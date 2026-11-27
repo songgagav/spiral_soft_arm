@@ -56,6 +56,18 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "_v29_regulator_rating_and_capacitor.json"
 
+
+def _read_arm_unit_count() -> int:
+    """READ N_UNITS out of v29_arm.py -- so the torque cannot drift
+    from the CAD again (see the note at ARM_N_UNITS below)."""
+    import re as _re
+    txt = (HERE / "v29_arm.py").read_text(encoding="utf-8")
+    m = _re.search(r"^N_UNITS\s*=\s*(\d+)", txt, _re.M)
+    if not m:
+        raise RuntimeError("could not find N_UNITS in v29_arm.py")
+    return int(m.group(1))
+
+
 # ---- the regulator (from the repo's parameters.json) ------------------
 REG_IN_MIN_V = 9.0
 REG_IN_MAX_V = 35.0
@@ -70,7 +82,21 @@ C620_MAX_A = 20.0           # the ESC's current limit
 MOTOR_COUNT = 3
 
 # ---- the arm's actual working point (from the length budget) --------
-ARM_TAU_NM = 1.6579         # the design torque per motor
+#: *** THE ARM's TORQUE IS READ FROM THE REPO, NOT HAND-COPIED. ***
+#: *** IT WAS WRONG: 1.6579 N*m IS THE **N=54** CEILING CASE, AND THE
+#: V29's ARM IS **N=42** (`v29_arm.py`: `N_UNITS = 42`), WHOSE DESIGN
+#: TORQUE IS **0.7800 N*m**. *** The error overstated the holding
+#: current by 2.13x and understated the runtime by 24 %.
+ARM_N_UNITS = _read_arm_unit_count()
+
+
+def _the_arm_torque():
+    """The arm's design torque, IMPORTED from the length budget."""
+    import v29_length_budget as _lb
+    return _lb.the_case(ARM_N_UNITS)["the_torque_required_nm"]
+
+
+ARM_TAU_NM = _the_arm_torque()
 HOLD_I_PER_MOTOR = ARM_TAU_NM / (M3508_REDUCTION * M3508_KT)
 IDLE_I_PER_MOTOR = 0.30     # the no-load current
 
@@ -255,9 +281,18 @@ def main() -> int:
     c = the_switch_capacitor(BAT_NOMINAL_V)
     print()
     print("    *** THE RECOMMENDED VALUE: 2200 uF / 35 V low-ESR ***")
+    # *** THE TRANSITION TIME MUST BE COMPUTED, NOT READ BACK. *** The
+    # first version printed `the_transition_5ms["the_transition_ms"]`,
+    # which is the INPUT (5.0 ms), not the result -- so it printed
+    # "2200 uF gives a 5.0 ms transition" no matter what the
+    # capacitance was. *** That is the same class of bug as the
+    # hard-coded torque: a number that looks right because it was
+    # never checked against the physics. ***
+    _c_uf = 2200.0
+    _t_ms = _c_uf * 1e-6 * c["the_v0_sq_minus_v1_sq"] \
+        / (2.0 * c["the_regulator_input_power_w"]) * 1000.0
     print("        It gives a %.1f ms transition at the battery's"
-          % c["the_sizing_by_battery_v"]["the_transition_5ms"]
-          ["the_transition_ms"])
+          % _t_ms)
     print("        nominal voltage -- far longer than the buck-boost's")
     print("        loop needs, and it also absorbs the reverse step")
     print("        when the shore comes back.")
@@ -323,6 +358,28 @@ def main() -> int:
                                "recomputed from E = 0.5 C V^2",
                   "the_expect": "%.4f J" % e_direct,
                   "the_got": "%.4f J" % row["the_energy_j"], "pass": ok5})
+
+    # 5b. *** THE RECOMMENDED CAPACITOR's TRANSITION TIME, COMPUTED
+    #      FROM THE CAPACITANCE -- NOT READ BACK FROM THE INPUT. ***
+    #      The first version printed "2200 uF gives a 5.0 ms
+    #      transition" by printing the INPUT parameter, so the number
+    #      was 5.0 for any capacitance whatsoever. This check computes
+    #      it from the capacitance, and the negative control below
+    #      proves the computation actually depends on C.
+    t_direct = (2200.0 * 1e-6 * c["the_v0_sq_minus_v1_sq"]
+                / (2.0 * c["the_regulator_input_power_w"]) * 1000.0)
+    t_small = (100.0 * 1e-6 * c["the_v0_sq_minus_v1_sq"]
+               / (2.0 * c["the_regulator_input_power_w"]) * 1000.0)
+    ok5b = (t_direct > 1.0 and t_direct < 100.0 and t_small < t_direct)
+    notes.append({"the_check": "the recommended capacitor's transition "
+                               "time, COMPUTED from its capacitance "
+                               "(not read back from the input), and it "
+                               "must depend on C",
+                  "the_expect": "1 .. 100 ms, and a 100 uF must be "
+                                "shorter",
+                  "the_got": "2200 uF -> %.2f ms ; 100 uF -> %.2f ms"
+                            % (t_direct, t_small),
+                  "pass": ok5b})
 
     # 6. the negative control: a 16 V capacitor must be REJECTED
     ok6 = 16.0 < SHORE_V
