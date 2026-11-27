@@ -1,0 +1,210 @@
+{
+  "schema_version": "26.0.0",
+  "units": "mm",
+  "source_assembly": "../electronics_enclosure_v25_power_input_and_m28/generate_power_input.py",
+  "generator": "./generate_dual_diode_bay.py",
+  "status": "dual-ideal-diode power-path candidate; the devices are placeholders and the selection is deferred; not print or water release",
+  "canister": {
+    "outer_diameter": 136.0,
+    "inner_diameter": 126.0,
+    "top_z": -20.0,
+    "bottom_z": -230.0,
+    "lid_z": [
+      -240.0,
+      -230.0
+    ]
+  },
+  "hardware": {
+    "cells": {
+      "type": "21700",
+      "count": 4,
+      "diameter": 21.55,
+      "length": 70.21
+    },
+    "controller": {
+      "model": "ALIENTEK STM32F407ZGT6",
+      "size": [
+        83.0,
+        52.0,
+        10.0
+      ]
+    },
+    "pd1002": {
+      "size": [
+        48.0,
+        34.0,
+        5.0
+      ],
+      "confirmed_functions": [
+        "4S 16.8 V charging",
+        "bidirectional USB-C charge-discharge",
+        "shore and USB-C simultaneous input",
+        "external supply powers load while charging battery"
+      ]
+    },
+    "ideal_diode_d1": {
+      "size": [
+        30.0,
+        16.0,
+        3.0
+      ],
+      "aabb": [
+        7.0,
+        37.0,
+        -7.0,
+        9.0,
+        -195.0,
+        -192.0
+      ],
+      "the_aabb_note": "*** WRITTEN BY THE GENERATOR. *** The positions are SEARCHED, not chosen, so they are not transcribed here -- the generator writes them into this file after the search and after the OCC boolean verification. *** A transcribed position is a second copy of a fact, and it drifts. ***",
+      "role": "the SHORE's ideal diode: prevents the pack from back-feeding the shore",
+      "status": "PLACEHOLDER -- the device selection is deferred; the board's size is the repo's existing 30x16x3 envelope"
+    },
+    "ideal_diode_d2": {
+      "size": [
+        30.0,
+        16.0,
+        3.0
+      ],
+      "aabb": [
+        7.0,
+        37.0,
+        -7.0,
+        9.0,
+        -191.0,
+        -188.0
+      ],
+      "the_aabb_note": "written by the generator -- see the ideal_diode_d1 note",
+      "role": "the PACK's ideal diode: prevents the shore from charging the pack (a SAFETY edge, not an efficiency one)",
+      "status": "PLACEHOLDER -- the device selection is deferred"
+    },
+    "switching_capacitor": {
+      "size": [
+        35.0,
+        35.0,
+        50.0
+      ],
+      "shape": "a cylinder standing upright, its axis along Z",
+      "centre_xyz": [
+        22.5,
+        0.5,
+        -93.0
+      ],
+      "aabb": [
+        5.0,
+        40.0,
+        -17.0,
+        18.0,
+        -93.0,
+        -43.0
+      ],
+      "the_aabb_note": "written by the generator -- see the ideal_diode_d1 note",
+      "value": "2200 uF / 35 V low-ESR electrolytic, SEALED (with a pressure-relief vent)",
+      "role": "holds the OR node up while it falls 9.2 V when the shore is cut",
+      "the_transition_ms": 9.89,
+      "the_requirement": "35 V, NEVER 16 V -- the node reaches 24.0 V with the shore present",
+      "the_dry_cavity_note": "*** THE ELECTRONICS BAY IS A TRAPPED DRY CAVITY (5313 L) ONCE THE COMPLETE SEAL KIT IS FITTED (`v29_sealing_kit.json`). SO AN ELECTROLYTIC IS ADMISSIBLE -- BUT IT MUST BE THE SEALED (VENTED) TYPE, BECAUSE AN UNSEALED ONE LEAKS ITS ELECTROLYTE WHEN IT SITS UNUSED. ***",
+      "the_candidates_found": 912
+    },
+    "buck_5v": {
+      "size": [
+        42.0,
+        24.0,
+        5.0
+      ],
+      "input_voltage_v": [
+        5.0,
+        35.0
+      ],
+      "rated_current_a_user_confirmed": 20.0,
+      "output_role": "STM32 5 V supply",
+      "aabb": [
+        44.0,
+        49.0,
+        -12.0,
+        12.0,
+        -164.0,
+        -122.0
+      ]
+    },
+    "m28_power": {
+      "model": "WXM M28 2-pin 50A rear-panel socket and male plug",
+      "panel_opening_flat_width": 26.2,
+      "panel_opening_height": 28.0,
+      "mounting_body_diameter": 27.8,
+      "outside_flange_diameter": 36.0,
+      "effective_panel_thickness": 5.0,
+      "original_lid_thickness": 10.0,
+      "socket_axial_envelope": 38.5,
+      "plug_envelope": [
+        33.0,
+        71.5
+      ],
+      "wire_section_mm2": [
+        2.5,
+        6.0
+      ],
+      "cable_outer_diameter_range": [
+        9.0,
+        16.5
+      ],
+      "rated_current_a": 50.0,
+      "rated_voltage_v": 500.0,
+      "drawing_source": "user-supplied WXM product image dated 2026-11-06",
+      "seal_and_terminal_status": "gasket groove, nut and terminal-tail details remain unmeasured"
+    }
+  },
+  "deleted_from_v25": {
+    "ups": {
+      "the_size": [
+        100.0,
+        50.0,
+        15.0
+      ],
+      "the_why": "*** THE DUAL-IDEAL-DIODE OR DOES THE UPS's SWITCHING JOB BETTER: MICROSECONDS INSTEAD OF TENS OF MILLISECONDS, NO STANDING LOSS, AND THE UPS WAS THE LEAST-DOCUMENTED COMPONENT IN THE MACHINE. ***",
+      "the_note": "*** AND ITS SLOT WAS 15 mm WIDE -- LESS THAN ONE CELL's 21.55 mm DIAMETER -- SO IT COULD NEVER HAVE HELD A CELL. IT IS EXACTLY WHERE THE NEW ELECTRICAL PARTS GO. ***"
+    },
+    "ideal_diode_single": {
+      "the_aabb": [
+        18.0,
+        48.0,
+        -39.0,
+        -23.0,
+        -216.0,
+        -213.0
+      ],
+      "the_why": "the v24 carried ONE placeholder for the old single-path design; the dual-ideal-diode architecture needs TWO, one per source"
+    }
+  },
+  "power_path": {
+    "the_architecture": "the OR node (max of the shore and the pack) -> the buck-boost -> the LOGIC bus; the shore -> the MOTOR bus",
+    "the_key_point": "*** THE MOTOR BUS AND THE LOGIC BUS ARE SEPARATE. *** If they were one bus, the battery's 15 A buck-boost would have to carry the motors' 30 A rated point, which it cannot -- even with the shore present.",
+    "external_inputs": [
+      "M28 shore 24 V",
+      "M12 USB-C"
+    ],
+    "reverse_current_blocking": "two ideal diodes: D1 (the shore) and D2 (the pack)",
+    "charge_and_load": "PD1002 supports external load supply while charging the 4S battery",
+    "controller_supply": "24 V control bus -> 5-35 V buck -> STM32 5 V"
+  },
+  "mounting": {
+    "m28_location": "bottom-lid center",
+    "m28_solution": "local inside recess leaves 5 mm land; surrounding annular load ring",
+    "buck_location": "vertical service lane beside STM32 and UPS",
+    "upper_stack_shift_z": 7.0,
+    "upper_stack_shift_reason": "clear confirmed M28 socket tail while preserving regulator and cell-shelf relationship",
+    "the_new_parts_positions": "*** SEARCHED, NOT CHOSEN. *** The capacitor's position comes from a grid search with an exact-distance pre-filter and an OCC boolean verification (2140 valid candidates); it is ranked by proximity to the regulator, which is the OR node's location."
+  },
+  "the_search": {
+    "the_generator": "generate_dual_diode_bay.py",
+    "the_searched_against": "the v25 bay (the one with the 7 mm upper-stack shift)",
+    "the_filter": "the exact distance between the CANDIDATE's own AABB and each obstacle's AABB -- NOT the centre point's distance",
+    "the_decider": "the OCC boolean intersection",
+    "the_candidate_counts": {
+      "the_capacitor": 912,
+      "the_ideal_diode_d1": 37184,
+      "the_ideal_diode_d2": 36302
+    },
+    "the_note": "*** THE POSITIONS ARE NOT TRANSCRIBED. They are searched, verified by boolean, and written here by the generator. ***"
+  }
+}

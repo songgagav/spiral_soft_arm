@@ -77,10 +77,13 @@
         "the_power_w": 9.85269415642674,
         "the_electronics_w": 3.5,
         "the_motor_idle_w": 21.599999999999998,
+        "the_bus_power_w": 34.95269415642674,
+        "the_bus_current_a": 1.4563622565177807,
         "the_total_w": 39.71897063230311,
         "the_pack_current_a": 2.683714231912372,
         "the_runtime_h": 1.4904716576882566,
-        "the_runtime_min": 89.4282994612954
+        "the_runtime_min": 89.4282994612954,
+        "the_bus_vs_pack_note": "*** THE BUS'S DEMAND AND THE PACK'S DRAW ARE TWO DIFFERENT QUANTITIES. *** the bus power is what the buck-boost's OUTPUT has to supply (34.95 W = 1.46 A at 24.0 V); the pack's draw is that same bus power after the boost's 88% efficiency (39.72 W). *** USING THE PACK'S POWER AS THE BUS'S DEMAND OVERSTATES THE BUCK-BOOST'S OUTPUT CURRENT BY THE EFFICIENCY FACTOR -- 1.66 A instead of 1.46 A. *** That is a category error, and the check that caught it is check 8b of `v29_bay_electrical_architecture.py`."
       },
       "the_regime_working": {
         "the_instantaneous_power_w": 9.85269415642674,
@@ -116,10 +119,13 @@
         "the_power_w": 9.85269415642674,
         "the_electronics_w": 3.5,
         "the_motor_idle_w": 21.599999999999998,
+        "the_bus_power_w": 34.95269415642674,
+        "the_bus_current_a": 1.4563622565177807,
         "the_total_w": 39.71897063230311,
         "the_pack_current_a": 2.683714231912372,
         "the_runtime_h": 2.9809433153765132,
-        "the_runtime_min": 178.8565989225908
+        "the_runtime_min": 178.8565989225908,
+        "the_bus_vs_pack_note": "*** THE BUS'S DEMAND AND THE PACK'S DRAW ARE TWO DIFFERENT QUANTITIES. *** the bus power is what the buck-boost's OUTPUT has to supply (34.95 W = 1.46 A at 24.0 V); the pack's draw is that same bus power after the boost's 88% efficiency (39.72 W). *** USING THE PACK'S POWER AS THE BUS'S DEMAND OVERSTATES THE BUCK-BOOST'S OUTPUT CURRENT BY THE EFFICIENCY FACTOR -- 1.66 A instead of 1.46 A. *** That is a category error, and the check that caught it is check 8b of `v29_bay_electrical_architecture.py`."
       },
       "the_regime_working": {
         "the_instantaneous_power_w": 9.85269415642674,

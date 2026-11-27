@@ -419,10 +419,24 @@ def the_power_budget(n_cells: int, cell_ah: float = CELL_AH):
             "the_power_w": holding_p_w,
             "the_electronics_w": logic_p_w,
             "the_motor_idle_w": motor_idle_w,
+            "the_bus_power_w": bus_p_w,
+            "the_bus_current_a": bus_i,
             "the_total_w": pack_p_w,
             "the_pack_current_a": pack_i_a,
             "the_runtime_h": runtime_h,
             "the_runtime_min": runtime_h * 60.0,
+            "the_bus_vs_pack_note": (
+                "*** THE BUS'S DEMAND AND THE PACK'S DRAW ARE TWO "
+                "DIFFERENT QUANTITIES. *** the bus power is what the "
+                "buck-boost's OUTPUT has to supply (%.2f W = %.2f A at "
+                "%.1f V); the pack's draw is that same bus power after "
+                "the boost's %.0f%% efficiency (%.2f W). *** USING THE "
+                "PACK'S POWER AS THE BUS'S DEMAND OVERSTATES THE "
+                "BUCK-BOOST'S OUTPUT CURRENT BY THE EFFICIENCY FACTOR "
+                "-- 1.66 A instead of 1.46 A. *** That is a category "
+                "error, and the check that caught it is check 8b of "
+                "`v29_bay_electrical_architecture.py`."
+                % (bus_p_w, bus_i, BUS_V, BOOST_EFF * 100.0, pack_p_w)),
         },
         "the_regime_working": {
             "the_instantaneous_power_w": working_p_w,

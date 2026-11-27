@@ -1,0 +1,150 @@
+{
+  "hardware_to_hardware_volume_overlaps": [],
+  "internal_to_shell_volume_overlaps": {},
+  "the_capacitor": {
+    "the_centre_xyz": [
+      22.5,
+      0.5,
+      -93.0
+    ],
+    "the_candidates_found": 912,
+    "the_axis_clearance_mm": 22.994,
+    "the_value": "2200 uF / 35 V low-ESR electrolytic",
+    "the_note": "*** IT STANDS UPRIGHT. ***"
+  },
+  "the_deleted": [
+    "the UPS (100 x 50 x 15 mm)"
+  ],
+  "the_added": [
+    "the ideal diode D1 board",
+    "the ideal diode D2 board",
+    "the switching capacitor"
+  ],
+  "unverified": [
+    "the ideal diode devices themselves (the selection is deferred; the 30x16x3 boards are placeholders)",
+    "the capacitor's ripple current and temperature rise",
+    "the regulator's start-up time and efficiency curve",
+    "the C620's bus-side undervoltage cutoff (assumed 15-19 V)"
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the NEGATIVE CONTROL: the boolean test must find a planted overlap and not report the separated pair",
+      "the_expect": "[('a','b')]",
+      "the_got": "[('a', 'b')]",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the v26 bay must have NO hardware-to-hardware volume overlap",
+      "the_expect": "[]",
+      "the_got": "[]",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "no part may overlap the shell",
+      "the_expect": "{}",
+      "the_got": "{}",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the UPS must NOT be in the v26 bay",
+      "the_expect": "[]",
+      "the_got": "[]",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the v24's single-channel ideal diode must be replaced by the two new boards, not joined by them",
+      "the_expect": "[]",
+      "the_got": "[]",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "there must be exactly TWO ideal diode boards (the architecture needs one per source)",
+      "the_expect": "2",
+      "the_got": "2",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the capacitor's position must come from a search that found MANY candidates (a search that finds almost nothing is a filter artefact, not a geometric fact)",
+      "the_expect": "> 100 candidates",
+      "the_got": "912 candidates",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the capacitor's axis clearance must be positive (it must not be inside the cavity's wall)",
+      "the_expect": "> 0 mm",
+      "the_got": "22.994 mm",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a capacitor too big for the cavity must find NO place",
+      "the_expect": "0 places",
+      "the_got": "0 places",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the cell count must be unchanged at 4",
+      "the_expect": "4",
+      "the_got": "4",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the three new parts must all be present",
+      "the_expect": "3",
+      "the_got": "3",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the diode boards must CLEAR the UPS's backing plate as a solid (the backing is a `part`, so the main overlap audit cannot see this)",
+      "the_expect": "{}",
+      "the_got": "{}",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the two diode boards must not occupy the same z band (they stack on the backing wall instead)",
+      "the_expect": "different z",
+      "the_got": "D1 z -195.0..-192.0, D2 z -191.0..-188.0",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the diode boards' positions must also come from searches that found MANY candidates",
+      "the_expect": "> 100 each",
+      "the_got": "37184 and 36302",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the pre-filter must REJECT a candidate that straddles the backing plate (the first filter measured the CENTRE, not the candidate, and let it through)",
+      "the_expect": "distance < 1.0 mm (rejected)",
+      "the_got": "distance 0.0 mm",
+      "the_pass": true,
+      "the_kind": "neg"
+    }
+  ],
+  "the_step_export": {
+    "the_step_file": "B32_v26_双路理想二极管电子仓.step",
+    "the_step_valid": true,
+    "the_step_solids": 37,
+    "the_component_count": 37
+  },
+  "the_parameters_writeback": {
+    "the_file": "v26_parameters.json",
+    "the_written_parts": [
+      "ideal_diode_d1",
+      "ideal_diode_d2",
+      "switching_capacitor"
+    ]
+  }
+}
