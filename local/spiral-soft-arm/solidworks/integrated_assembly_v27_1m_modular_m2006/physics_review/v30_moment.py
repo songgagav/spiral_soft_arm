@@ -215,16 +215,12 @@ def main() -> int:
     # *** so the arc does NOT cover the bond. *** The core's true
     # *** length per unit is `L_bond + R*theta`.
     # *** See [[v30-the-rod-volume-omitted-the-straight-bond]].
-    bonds_ = vl.the_core_radii(lay, [u.length for u in lay.units],
-                                [vl.the_span_gap(lay, j) for j in range(n)],
+    lengths_ = [u.length for u in lay.units]
+    gaps_ = [vl.the_span_gap(lay, j) for j in range(n)]
+    bonds_ = vl.the_core_radii(lay, lengths_, gaps_,
                                 vl.the_accumulated_moments(lay))[1]
     for tag, rr in (("the local", r_loc), ("the accumulated", r_acc)):
-        v = 0.0
-        for j in range(n - 1):
-            u = lay.unit(j)
-            gap = vl.the_span_gap(lay, j)
-            R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds_[j])
-            v += math.pi * rr[j] ** 2 * (R * TH + bonds_[j])
+        v, _v_bond = vd.the_core_volume(rr, lengths_, gaps_, bonds_)
         print("     %-18s %10.1f mm^3  %8.2f g"
               % (tag, v, v * 1.21e-3))
     print()

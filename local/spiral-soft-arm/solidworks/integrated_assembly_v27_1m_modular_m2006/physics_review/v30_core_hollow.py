@@ -143,6 +143,7 @@ def main() -> int:
 
     import v30_core as vc
     import v30_layout as vl
+    import v30_drum as vd
     lay, g = vc.the_geometry()
     core_json = json.loads((HERE / "_v30_core.json").read_text(
         encoding="utf-8"))
@@ -205,7 +206,15 @@ def main() -> int:
         for d in g:
             j = d["the_unit"]
             r = d["the_r_core"]
-            L = d["the_l_free"]
+            # *** THE ROD IS NOT ONLY THE ARC. *** The core is
+            # *** CONTINUOUS: the straight bond of length `L_bond` is
+            # *** real core material, and the arc's axial reach does
+            # *** NOT cover it. *** Omitting it under-counts the core
+            # *** by 89.9 mm (19.8 g) and makes the hollowing look
+            # *** better than it is. *** See
+            # *** [[v30-the-rod-volume-omitted-the-straight-bond]].
+            L = vd.the_core_length(d["the_length"], d["the_gap"],
+                                    d["the_l_bond"])
             core_vol_solid += math.pi * r ** 2 * L
             w = min(wall, 0.8 * r)
             t = the_tube_for_the_same_I(r, w)

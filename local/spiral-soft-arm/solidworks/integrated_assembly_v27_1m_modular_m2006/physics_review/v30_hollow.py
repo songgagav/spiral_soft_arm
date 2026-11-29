@@ -243,6 +243,7 @@ def main() -> int:
 
     import v30_layout as vl
     import v30_core as vc
+    import v30_drum as vd
     lay = vl.the_layout()
     _, g = vc.the_geometry()
     cad30 = json.loads((HERE / "_v30_cad.json").read_text(encoding="utf-8"))
@@ -412,7 +413,13 @@ def main() -> int:
     for j in range(lay.unit_count):
         d = g[j]
         r_s = d["the_r_core"]
-        L = d["the_l_free"]
+        # *** THE ROD IS NOT ONLY THE ARC. *** The straight bond of
+        # *** length `L_bond` is real core material that the arc does
+        # *** NOT cover. *** Omitting it under-counts the core by
+        # *** 89.9 mm (19.8 g) and flatters the hollowing. *** See
+        # *** [[v30-the-rod-volume-omitted-the-straight-bond]].
+        L = vd.the_core_length(d["the_length"], d["the_gap"],
+                                d["the_l_bond"])
         r_bore = rows[j]["r_bore"]
         w = 0.8
         i_t = math.pi * r_s ** 4 / 4.0

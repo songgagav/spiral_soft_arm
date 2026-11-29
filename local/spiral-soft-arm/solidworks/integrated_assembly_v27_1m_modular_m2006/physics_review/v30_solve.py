@@ -254,12 +254,8 @@ def main() -> int:
     # *** bond. *** The rod's length per unit is `L_bond + L_free`.
     # *** Omitting the bond under-counts 89.9 mm of core (19.8 g).
     # *** See [[v30-the-rod-volume-omitted-the-straight-bond]].
-    v = 0.0
-    v_bond = 0.0
-    for j in range(n - 1):
-        R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], bonds[j])
-        v += math.pi * rows[j]["r"] ** 2 * (R * TH + bonds[j])
-        v_bond += math.pi * rows[j]["r"] ** 2 * bonds[j]
+    v, v_bond = vd.the_core_volume([r["r"] for r in rows], lengths,
+                                    gaps, bonds)
     print("     the rod's volume %10.1f mm^3  (%.2f g in TPU 85A)"
           % (v, v * 1.21e-3))
     print("     the bond's share %10.1f mm^3  (%.2f g) -- it is the"

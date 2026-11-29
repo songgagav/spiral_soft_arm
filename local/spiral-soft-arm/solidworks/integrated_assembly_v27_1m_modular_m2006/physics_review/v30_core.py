@@ -336,7 +336,8 @@ def main() -> int:
         # [[v30-the-rod-volume-omitted-the-straight-bond]], and the
         # mirror-image error in
         # [[v30-the-bond-was-counted-twice-in-the-free-span]].
-        L = d["the_l_free"] + d["the_l_bond"]
+        L = vd.the_core_length(d["the_length"], d["the_gap"],
+                                d["the_l_bond"])
         L_bond = d["the_l_bond"]
         v30_vol += math.pi * d["the_r_core"] ** 2 * L
         v29_vol += math.pi * d["the_r_v29"] ** 2 * L

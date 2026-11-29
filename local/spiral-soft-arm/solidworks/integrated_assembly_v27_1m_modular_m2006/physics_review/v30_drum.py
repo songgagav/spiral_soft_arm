@@ -224,6 +224,64 @@ def the_sag(l_drum, l_gap, l_bond=0.0):
     return the_unit_geometry(l_drum, l_gap, l_bond)[2]
 
 
+def the_core_length(l_drum, l_gap, l_bond=0.0):
+    """THE CORE's ACTUAL LENGTH OVER ONE UNIT -- arc PLUS straight bond.
+
+    *** THE CORE IS CONTINUOUS, AND THIS IS THE ONE FUNCTION THAT
+    SAYS HOW LONG IT REALLY IS. ***
+
+    The core in topology (B) runs the whole length of the arm. It
+    bends over the arc and it runs STRAIGHT through the bond:
+
+        the arc's axial reach = (L_drum - L_bond) + L_gap
+
+    because `R*sin(a1) = L_drum - L_bond` (the drum, less the bond)
+    and `R*sin(a2) = L_gap`. **So the arc does NOT cover the bond.**
+    The core's length over the unit is `L_bond + R*theta`.
+
+    *** THE ROOT DRUM IS THE EXCEPTION. *** It is the rigid root
+    assembly: it has NO arc and NO span, and its core is a straight
+    rod of length `L_drum`. `the_unit_geometry` is meaningless for
+    it, so this function detects it (no gap, no bond) and returns the
+    straight length. *** GETTING THIS WRONG OVERSTATES THE ROOT's
+    CORE BY 3.36 mm of a 13.9 mm-radius rod -- 2 041 mm3, 2.5 g --
+    and it happened while this function was being factored out. ***
+
+    *** THIS FUNCTION EXISTS BECAUSE THE FORMULA WAS HAND-WRITTEN IN
+    THREE MODULES AND ALL THREE GOT IT WRONG. *** `v30_core` and
+    `v30_solve` integrated the arc only; `v30_moment` integrated the
+    chord. All three missed the same 89.9 mm of straight bond --
+    19.8 g of core, and the segment that carries the shear.
+
+    See [[v30-the-rod-volume-omitted-the-straight-bond]].
+    """
+    if l_gap <= 0.0 and l_bond <= 0.0:
+        # *** THE ROOT DRUM: a straight rod, no arc. ***
+        return l_drum
+    R, a1, sag = the_unit_geometry(l_drum, l_gap, l_bond)
+    return l_bond + R * TH
+
+
+def the_core_volume(radii, lengths, gaps, bonds):
+    """The core rod's volume, from the layout's own numbers.
+
+    *** THE AUTHORITY FOR THE ROD's MASS. *** Every module that
+    reports the rod's mass must call THIS, so that the rod has one
+    definition and not four.
+
+    `radii` is the core's radius at each unit, `lengths` the drum
+    lengths, `gaps` the span gaps and `bonds` the bond lengths --
+    all as `v30_layout` publishes them.
+    """
+    v = 0.0
+    v_bond = 0.0
+    for j in range(len(lengths) - 1):
+        L = the_core_length(lengths[j], gaps[j], bonds[j])
+        v += math.pi * radii[j] ** 2 * L
+        v_bond += math.pi * radii[j] ** 2 * bonds[j]
+    return v, v_bond
+
+
 # ==========================================================================
 # THE JOINT's CLEARANCE LAW (2026-11-30)
 # ==========================================================================
