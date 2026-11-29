@@ -3,8 +3,10 @@
   "the_worst_stress_mpa": 18.47506105190911,
   "the_margin": 1.8944457017847471,
   "the_tip_r_mm": 0.8244665225217529,
-  "the_root_r_mm": 13.27526523379853,
-  "the_rod_volume_mm3": 215461.1596127731,
+  "the_root_joint_r_mm": 13.27526523379853,
+  "the_rod_volume_mm3": 231789.19294600928,
+  "the_bond_volume_mm3": 16328.033333236132,
+  "the_bond_share_pct": 7.044346255193798,
   "the_fits": true,
   "the_tight": [],
   "the_rows": [

@@ -247,12 +247,24 @@ def main() -> int:
     # *** THE ROD's LENGTH IS THE ARC's LENGTH, NOT THE CHORD. *** The
     # *** old code used `u.length + gap` -- the chord -- which under-
     # *** counts the core's length and understates its mass.
+    # *** AND THE ROD IS NOT ONLY THE ARC. *** The core is CONTINUOUS:
+    # *** where the arc meets the drum it has a STRAIGHT run of length
+    # *** `L_bond`, and the arc's axial reach is only
+    # *** `(L_drum - L_bond) + L_gap`, so the arc does NOT cover the
+    # *** bond. *** The rod's length per unit is `L_bond + L_free`.
+    # *** Omitting the bond under-counts 89.9 mm of core (19.8 g).
+    # *** See [[v30-the-rod-volume-omitted-the-straight-bond]].
     v = 0.0
+    v_bond = 0.0
     for j in range(n - 1):
         R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], bonds[j])
-        v += math.pi * rows[j]["r"] ** 2 * (R * TH)
+        v += math.pi * rows[j]["r"] ** 2 * (R * TH + bonds[j])
+        v_bond += math.pi * rows[j]["r"] ** 2 * bonds[j]
     print("     the rod's volume %10.1f mm^3  (%.2f g in TPU 85A)"
           % (v, v * 1.21e-3))
+    print("     the bond's share %10.1f mm^3  (%.2f g) -- it is the"
+          % (v_bond, v_bond * 1.21e-3))
+    print("     segment that carries the shear")
     print("     the V29's core  %10.1f mm^3  (%.2f g)"
           % (84864.7, 84864.7 * 1.21e-3))
     print()
@@ -265,6 +277,11 @@ def main() -> int:
            # *** "the_root_drum_r_mm". The two used to share the key
            # *** "the_root_r_mm" with different meanings.
            "the_root_joint_r_mm": rows[-1]["r"], "the_rod_volume_mm3": v,
+           # *** THE BOND's SHARE, KEPT SEPARATELY. *** The bond is the
+           # *** segment that carries the shear, and it is the piece
+           # *** that kept getting left out of the rod's volume.
+           "the_bond_volume_mm3": v_bond,
+           "the_bond_share_pct": 100.0 * v_bond / v if v > 0.0 else 0.0,
            "the_fits": fits, "the_tight": tight, "the_rows": rows}
     (HERE / "_v30_solve.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
