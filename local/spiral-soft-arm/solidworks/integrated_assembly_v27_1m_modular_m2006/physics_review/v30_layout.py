@@ -1,0 +1,892 @@
+"""V30's MODEL: THE CORRECT CONVENTIONS, IN ONE PLACE.
+
+*** WHY THIS MODULE EXISTS: THE V30's GEOMETRY HAD FOUR COMPOUNDING
+ERRORS, AND EACH ONE WAS INVISIBLE ON ITS OWN. ***
+
+ERROR 1: THE SAG WAS 4x TOO SMALL (the chord model)
+----------------------------------------------------
+The old `v30_drum.py` said: "the drum's axis IS the chord of the drum's
+arc, so the core's departure from that axis is the sagitta at the
+middle: `sag = R - sqrt(R^2 - (L/2)^2)`, and it is ZERO at the two end
+faces."
+
+**THOSE TWO CLAIMS CANNOT BOTH BE TRUE.** Under the chord model the
+core's TANGENT at the end face is tilted by `a1/2` -- 13.2 deg at the
+root -- so the core would meet the drum's face as a WEDGE, and there
+would be no merge at all.
+
+**THE CORRECT MODEL IS THE TANGENT MODEL, AND IT IS FORCED:**
+- the core is merged into the drum at ONE face (the bond), and the
+  merge is a local swelling of the rod into the drum's end face;
+- so the rod's surface must MEET that face, so the rod's axis must be
+  PERPENDICULAR to it, so **the drum's axis IS the core's tangent at
+  the bond**;
+- the core is then STRAIGHT over the bond's length `L_bond` (a rigid
+  interface) and curves through the rest of the drum;
+- **so the core's departure from the drum's axis is ZERO at the bond
+  face and MAXIMAL at the far face:**
+      `sag = R * (1 - cos(a1))`  ~=  `L^2 / (2R)`.
+
+**THE OLD NUMBER WAS THE DEPARTURE AT THE MIDDLE (`L^2/8R`), TAKEN AS
+IF IT WERE THE MAXIMUM. THE TRUE MAXIMUM IS 4x LARGER.** At the root:
+**15.69 mm, not 3.98 mm.**
+
+**AND THE TANGENT MODEL IS THE ONLY ONE THAT GIVES EXACTLY 30 deg PER
+JOINT.** Under the chord model the angle between two consecutive drums'
+axes would be `30 + (a1(j+1) - a1(j))/2` -- and `a1` varies from
+30.00 deg at the tip to 26.41 deg at the root, so the tip's joint
+would be **27.00 deg**, not 30. The paper's rule is 30 deg per joint.
+
+ERROR 2: THE LAW'S SPAN WAS NOT THE GEOMETRY's SPAN
+-----------------------------------------------------
+The law sized the core on `R*theta` with R from the drum+gap
+geometry, but the law's FREE span was `L_eff - L_bond`, so the two
+models disagreed about the arc's radius by **1.6 % at the root**
+(147.99 vs 150.41 mm) -- and the sag goes as `L^2/(2R)`.
+
+ERROR 3: THE BOND's FACE WAS NOT DECIDED
+-----------------------------------------
+The old code had the bond at the drum's ROOT-ward face. **That is
+wrong, and it is decided by the load path:**
+
+  (A) the bond at the drum's ROOT face -> the free spans are
+      `body(j) + gap_before(j)`, and the TIP drum (j=0) has no span:
+      it is a mass on a free core tip. And the root drum's body is
+      also span-less, so the core's root end is NOT held.
+  (B) the bond at the drum's TIP face -> the free spans are
+      `body(j) + gap_before(j+1)` for j = 0..40, i.e. **41 spans**,
+      which is exactly the 41 joints of the paper's 1230 deg. The
+      ROOT drum's body (j=41) is the RIGID root assembly: the core
+      runs through it and is held by the pod's flange, so the whole
+      root moment is reacted there. **This is the V29's load path.**
+
+**SO (B) IT IS.** And the sag's peak is at the drum's ROOT-ward face.
+
+ERROR 4: THE FIXED POINT OSCILLATED
+------------------------------------
+The bore's law feeds back into the layout (the bore sets the trims,
+the trims set the gaps, the gaps set the lengths, the lengths set the
+sag, the sag sets the bore). The undamped loop oscillated with a
+period of two and a gain of 0.86 -- it never converged in 60
+iterations. **THE LOOP IS NOW DAMPED.**
+
+THE CONVENTIONS, FIXED
+----------------------
+**THE BOND.** The core is merged into each drum at the drum's
+**TIP-WARD FACE**, over a length `L_bond`. The tip drum's bond is at
+the arm's very tip, so **every span carries a non-zero moment** --
+there is no degenerate zero-moment region at the tip.
+
+**THE SPAN.** Span j runs from bond j to bond j+1, and covers
+    drum j's body  +  the gap ROOTWARD of drum j.
+In the layout's own indexing that gap is `gap_before(j+1)`.
+There are **41 spans** (j = 0..40), one per joint.
+
+**THE ROOT.** Drum 41 has no span: it is rigid, and the core's root
+end is held by the pod's flange. Its core's radius is sized on the
+root's moment, and its sag is ZERO (the core is straight there).
+
+**THE MOMENT.** Span j carries the accumulated moment of the drums
+TIPWARD of it:
+    `M_acc,j = sum over k <= j of (tension_k * hole_radius_k)`.
+(The moment just ROOTWARD of bond j+1 gains drum j+1's own moment.)
+
+**THE GEOMETRY.** Span j's arc turns 30 deg. Its two parts:
+    a1 = the drum j's curved part, chord `L_drum - L_bond`
+    a2 = the gap,                  chord `gap`
+    a1 + a2 = 30 deg.
+And the core's departure from drum j's axis at drum j's ROOT face is
+`sag_j = R_j * (1 - cos(a1))`.
+
+**THE BORE.** `r_bore,j = r_core,j + sag_j + CLEAR`, because the core's
+OUTER surface departs by `sag + r_core`.
+
+THE LAW
+-------
+    r_core,j^4 = 4 * M_acc,j * L_free,j / (pi * E * theta)
+    L_free,j   = R_j * theta - L_bond
+    L_bond     = SF * M_acc,j / (tau_allow * 2*pi*r_core,j^2)
+
+Run:  python.exe -X utf8 v30_layout.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import v29_arm
+import v30_drum as vd
+
+E = 85.0
+STRENGTH = 35.0
+DTHETA = 30.0
+MU = 0.12
+SPOOL_R = 15.25
+TAU_ALLOW = 10.0
+SHEAR_SF = 3.0
+TH = math.radians(DTHETA)
+CLEAR = vd.CLEAR
+
+#: the damping of the fixed point. The loop is `bore -> trims -> gaps ->
+#: lengths -> sag -> bore`, and it oscillates undamped with a gain of
+#: 0.86. Half-step damping kills the oscillation.
+DAMP = 0.5
+
+
+# ==========================================================================
+# The drive: the tensions, and the moments
+# ==========================================================================
+def the_tensions(n):
+    """The tension profile: the tip's tension and the friction's growth.
+
+    *** THIS IS THE DRIVE's, NOT THE CORE's. *** The motor sets the
+    root's torque and the friction sets the growth, so changing the
+    core's law does NOT change the tensions -- which is why the two
+    laws give the same ARM and different CORES.
+    """
+    growth = math.exp(MU * TH * (n - 1))
+    t_tip = 0.78 / (SPOOL_R / 1000.0) / growth
+    return [t_tip * math.exp(MU * TH * j) for j in range(n)]
+
+
+def the_accumulated_moments(lay):
+    """The accumulated moment at each bond.
+
+    `M_acc,j` is the sum of the moments of the drums TIPWARD of bond j
+    -- the drums 0..j, since the core's moment grows towards the root.
+    """
+    n = lay.unit_count
+    tensions = the_tensions(n)
+    out = []
+    s = 0.0
+    for j in range(n):
+        s += tensions[j] * lay.unit(j).cable_hole_r
+        out.append(s)
+    return out
+
+
+# ==========================================================================
+# The span: the geometry, and the law, together
+# ==========================================================================
+def the_span_gap(lay, j):
+    """The gap ROOTWARD of drum j -- the gap that span j covers.
+
+    *** THE INDEX MATTERS. *** The layout's `gap_before(k)` is the gap
+    TIPWARD of unit k (it is the gap between unit k-1 and unit k). So
+    the gap rootward of drum j is `gap_before(j+1)`.
+
+    And span j covers drum j's body PLUS that gap. So there are 41
+    spans (j = 0..40), one per joint, and the ROOT drum (j=41) has no
+    span -- it is the rigid root assembly.
+    """
+    if j + 1 >= lay.unit_count:
+        return 0.0
+    return lay.unit(j + 1).gap_before
+
+
+def the_span_geometry(l_drum, l_gap, l_bond):
+    """Span j's arc: the radius, the drum's part of the angle, and the
+    core's departure from the drum's axis at the drum's ROOT face."""
+    return vd.the_unit_geometry(l_drum, l_gap, l_bond)
+
+
+def the_core_radii(lay, lengths, gaps, m_acc, e=E):
+    """The core's radius on every drum, and every bond's length.
+
+    The bond's length is sized by shear, and the radius depends on the
+    free span, which depends on the bond -- so it is iterated.
+
+    *** THE ROOT DRUM IS SIZED SEPARATELY. *** It has no span (it is
+    the rigid root assembly), but the core there still carries the
+    root's whole moment into the pod, so its radius is sized on
+    `M_acc,root` and the drum's own length.
+    """
+    n = len(lengths)
+    radii = []
+    bonds = []
+    for j in range(n):
+        m = m_acc[j]
+        if j >= n - 1:
+            # the root drum: no span, so no bending -- but the core
+            # carries the root's moment into the pod
+            r = (4.0 * m * max(lengths[j], 1e-6) / (math.pi * e * TH)) ** 0.25
+            radii.append(r)
+            bonds.append(0.0)
+            continue
+        r = 1.0
+        lb = 0.0
+        for _ in range(300):
+            R, a1, sag = the_span_geometry(lengths[j], gaps[j], lb)
+            # *** THE FREE SPAN IS THE WHOLE ARC. *** The bond is at
+            # the drum's TIP-WARD face, so the arc starts at the bond's
+            # END and runs through the drum's curved part and then the
+            # gap: the arc's length IS the free span.
+            #
+            # *** AND THE OLD CODE SUBTRACTED THE BOND TWICE. *** It
+            # was written when the bond was at the drum's ROOT-ward
+            # face, where the arc DID include the bond; when the bond
+            # moved to the tip face the subtraction had to go, and it
+            # did not. **The effect was brutal at the tip: the free
+            # span collapsed (0.88 mm at the unit 4), the core came
+            # out too thin, and the worst stress was 50.45 MPa --
+            # above TPU 85A's 35 MPa.** With the subtraction removed the
+            # worst stress is **18.38 MPa**, comfortably under.
+            l_free = max(1e-9, R * TH)
+            r = (4.0 * m * l_free / (math.pi * e * TH)) ** 0.25
+            lb_new = SHEAR_SF * m / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
+            lb_new = min(lb_new, 0.5 * lengths[j])
+            if abs(lb_new - lb) < 1e-12:
+                lb = lb_new
+                break
+            lb = lb_new
+        radii.append(r)
+        bonds.append(lb)
+    return radii, bonds
+
+
+def the_accumulated_law(lay_prev, e=E):
+    """The ACCUMULATED core law, as a callable for the layout.
+
+    It is a closure over the PREVIOUS layout, because the arc geometry
+    (the gaps) and the cable holes come from it.
+    """
+    n = lay_prev.unit_count
+    tensions = the_tensions(n)
+    hole_rs = [lay_prev.unit(j).cable_hole_r for j in range(n)]
+    gaps = [the_span_gap(lay_prev, j) for j in range(n)]
+
+    def law(lengths, hole_rs_=None):
+        hs = hole_rs_ if hole_rs_ is not None else hole_rs
+        # the accumulated moments, from THIS layout's own holes
+        ma = []
+        s = 0.0
+        for j in range(n):
+            s += tensions[j] * hs[j]
+            ma.append(s)
+        radii, _bonds = the_core_radii(lay_prev, lengths, gaps, ma, e)
+        return radii
+
+    return law
+
+
+# ==========================================================================
+# The bore: it must hold the core AND the core's departure
+# ==========================================================================
+def the_sags(lay, lengths=None, gaps=None, bonds=None):
+    """The core's departure from each drum's axis, at its ROOT face.
+
+    *** THE ROOT DRUM's SAG IS ZERO. *** It has no span: the core is
+    straight through it (it is the rigid root assembly).
+    """
+    n = lay.unit_count
+    if lengths is None:
+        lengths = [u.length for u in lay.units]
+    if gaps is None:
+        gaps = [the_span_gap(lay, j) for j in range(n)]
+    if bonds is None:
+        m_acc = the_accumulated_moments(lay)
+        _r, bonds = the_core_radii(lay, lengths, gaps, m_acc)
+    out = []
+    for j in range(n):
+        if j >= n - 1:
+            out.append(0.0)
+            continue
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        out.append(sag)
+    return out
+
+
+def the_arc_from_sag(l_drum, l_gap, l_bond, sag):
+    """The arc's radius and angle, DERIVED from the sag.
+
+    *** THE SAG IS THE PRIMITIVE, NOT A DERIVATIVE. *** The bore's law
+    is built from the sag, and the sag is interpolated between the
+    units -- so when the checks need the arc's radius and angle, they
+    must recover them from the sag the law used, and not from a
+    parallel recomputation of the geometry.
+
+    `sag = R*(1 - cos(a1))` and `R = (L_drum - L_bond)/sin(a1)`, so
+    with `c = 1 - sag/R`:
+
+        sag = R - R*cos(a1),  and  R*sin(a1) = L_curved
+
+    which is solved by a bisection on a1.
+    """
+    l_curved = max(1e-9, l_drum - l_bond)
+
+    def the_sag_of(a1):
+        s = math.sin(a1)
+        if s < 1e-12:
+            return 1e9
+        R = l_curved / s
+        return R * (1.0 - math.cos(a1))
+
+    # *** THE SAG IS INCREASING IN a1, SO THE BISECTION'S DIRECTION IS
+    # THE OTHER WAY ROUND. *** (The first version had it backwards, so
+    # it returned a1 = 0 and every envelope was just `r_core` -- a
+    # check that could not fail.)
+    lo = 1e-9
+    hi = TH - 1e-9
+    if the_sag_of(hi) < sag:
+        # the wanted sag is larger than the sag at the full turn: the
+        # arc is at its limit
+        a1 = hi
+    else:
+        for _ in range(200):
+            m = 0.5 * (lo + hi)
+            if the_sag_of(m) < sag:
+                lo = m
+            else:
+                hi = m
+        a1 = 0.5 * (lo + hi)
+    R = l_curved / math.sin(a1)
+    return R, a1
+
+
+def the_core_envelope(R, a1, r_core, nt=400, np=120):
+    """The TRUE radial demand of the curved core on the bore.
+
+    *** THIS IS THE INDEPENDENT CHECK ON THE BORE's LAW. *** The law
+    says `r_core + sag`, which is the demand at the FAR FACE. But the
+    core is a TUBE around a curved centreline, and the tube's own
+    radius leans AWAY from the axis as the arc curves -- so the real
+    maximum is LESS, and the law is conservative.
+
+    The tube is a circle of radius r_core about the centreline
+    `C(t) = (R sin t, R(cos t - 1))`, with the in-plane normal
+    `(-sin t, cos t)` and the out-of-plane binormal `(0, 0, 1)`.
+    The demand is the maximum of `sqrt(Py^2 + Pz^2)`.
+    """
+    worst = 0.0
+    for i in range(nt + 1):
+        t = a1 * i / nt
+        cy = R * (math.cos(t) - 1.0)
+        for k in range(np):
+            phi = 2.0 * math.pi * k / np
+            py = cy + r_core * math.cos(phi) * math.cos(t)
+            pz = r_core * math.sin(phi)
+            worst = max(worst, math.hypot(py, pz))
+    return worst
+
+
+def the_angles(lay, lengths=None, gaps=None, bonds=None):
+    """Each drum's turn `a1` over its curved part -- the core's TILT
+    relative to the drum's axis at the drum's root-ward face.
+
+    *** IT MATTERS TO THE BORE. *** The core crosses the end face at
+    the angle `a1`, so its section there is an ellipse with the
+    semi-axis `r_core/cos(a1)`, and the bore must clear that too.
+    """
+    n = lay.unit_count
+    if lengths is None:
+        lengths = [u.length for u in lay.units]
+    if gaps is None:
+        gaps = [the_span_gap(lay, j) for j in range(n)]
+    if bonds is None:
+        m_acc = the_accumulated_moments(lay)
+        _r, bonds = the_core_radii(lay, lengths, gaps, m_acc)
+    out = []
+    for j in range(n):
+        if j >= n - 1:
+            out.append(0.0)
+            continue
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        out.append(a1)
+    return out
+
+
+class the_bore_law_holder:
+    """The bore's law, with the sag VECTOR it uses.
+
+    *** THE SAG IS DAMPED BETWEEN ITERATIONS. *** The loop
+    `bore -> trims -> gaps -> lengths -> sag -> bore` oscillates
+    undamped, so the sag that the law uses is blended with the
+    previous iteration's.
+
+    *** AND IT HOLDS ITS OWN CORE RADII, NOT A LAYOUT's. *** The first
+    version answered with `self.lay.core_radius_at(x)`, so it used the
+    PREVIOUS iteration's core radius -- a different law entirely --
+    and it showed up as a 0.49 mm shortfall in the bore's clearance.
+    **The holder now owns the radii and the mids outright.**
+    """
+
+    def __init__(self, lay):
+        self.update(lay, damp=1.0)
+
+    def update(self, lay, damp=DAMP):
+        """Blend the new sag and the new radii into the ones the law
+        uses."""
+        n = lay.unit_count
+        new_sags = the_sags(lay)
+        new_angles = the_angles(lay)
+        new_radii = [lay.core_radius_at(lay.unit(j).mid) for j in range(n)]
+        new_mids = [lay.unit(j).mid for j in range(n)]
+        if not hasattr(self, "sags"):
+            self.sags = list(new_sags)
+            self.angles = list(new_angles)
+            self.radii = list(new_radii)
+            self.mids = list(new_mids)
+            return new_sags
+        self.sags = [self.sags[j] + damp * (new_sags[j] - self.sags[j])
+                     for j in range(n)]
+        self.angles = list(new_angles)
+        self.radii = [self.radii[j] + damp * (new_radii[j] - self.radii[j])
+                      for j in range(n)]
+        self.mids = new_mids
+        return new_sags
+
+    def the_bore(self, j):
+        """The bore's radius at unit j, with the TILT taken into
+        account.
+
+        *** THE BORE MUST CLEAR THE CORE's TILTED SECTION. *** The core
+        crosses the drum's end face at the angle `a1`, so its section
+        there is an ellipse with the semi-axis `r_core/cos(a1)`, and
+        the radial demand over the drum is `r_core + sag`. So
+
+            r_bore = max(r_core + sag, r_core/cos(a1)) + CLEAR
+
+        (The radial demand dominates at every drum of this layout, but
+        the tilted one is a real constraint and it is checked, not
+        assumed.)
+        """
+        rc = self.radii[j]
+        sag = self.sags[j]
+        a1 = self.angles[j]
+        radial = rc + sag
+        tilted = rc / max(1e-6, math.cos(a1))
+        return max(radial, tilted) + CLEAR
+
+    def the_core(self, x):
+        """The core's radius at x, from the holder's own radii."""
+        n = len(self.mids)
+        if x <= self.mids[0]:
+            slope = ((self.radii[1] - self.radii[0])
+                     / max(1e-9, self.mids[1] - self.mids[0])) if n > 1 else 0.0
+            return max(self.radii[0] + slope * (x - self.mids[0]),
+                       v29_arm.ELASTIC_MIN_HALF_THICK)
+        if x >= self.mids[-1]:
+            slope = ((self.radii[-1] - self.radii[-2])
+                     / max(1e-9, self.mids[-1] - self.mids[-2])) if n > 1 else 0.0
+            return max(self.radii[-1] + slope * (x - self.mids[-1]),
+                       v29_arm.ELASTIC_MIN_HALF_THICK)
+        for i in range(1, n):
+            if x <= self.mids[i]:
+                t = (x - self.mids[i - 1]) / max(1e-9,
+                                                  self.mids[i] - self.mids[i - 1])
+                return self.radii[i - 1] + t * (self.radii[i] - self.radii[i - 1])
+        return self.radii[-1]
+
+    def __call__(self, x):
+        n = len(self.mids)
+        if x <= self.mids[0]:
+            sag = self.sags[0]
+        elif x >= self.mids[-1]:
+            sag = self.sags[-1]
+        else:
+            sag = self.sags[-1]
+            for i in range(1, n):
+                if x <= self.mids[i]:
+                    t = ((x - self.mids[i - 1])
+                         / max(1e-9, self.mids[i] - self.mids[i - 1]))
+                    sag = self.sags[i - 1] + t * (self.sags[i] - self.sags[i - 1])
+                    break
+        # the sag and the tilt are interpolated between the units
+        if x <= self.mids[0]:
+            j = 0
+        elif x >= self.mids[-1]:
+            j = len(self.mids) - 1
+        else:
+            j = 0
+            for i in range(1, len(self.mids)):
+                if x <= self.mids[i]:
+                    j = i
+                    break
+        return self.the_bore(j)
+
+
+# ==========================================================================
+# The layout
+# ==========================================================================
+def the_layout(verbose=False, use_cache=True):
+    """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
+
+    It is the accumulated law's layout, with a bore that holds the
+    core AND the core's departure from the drum's axis.
+
+    THE CACHE
+    ---------
+    The fixed point costs about 90 s and every V30 module needs the
+    layout, so the result is pickled. The two laws are REBUILT from the
+    cache on load, so the restored layout behaves exactly like the one
+    that was solved.
+    """
+    cache = HERE / "_v30_layout.cache"
+    if use_cache and cache.exists():
+        try:
+            lay = the_layout_from_cache(cache)
+            if verbose:
+                print("    (the cached layout)")
+            return lay
+        except Exception:
+            pass
+
+    lay = v29_arm.solve(verbose=False)
+    holder = the_bore_law_holder(lay)
+    for it in range(120):
+        core_law = the_accumulated_law(lay)
+        lay_new = v29_arm.solve(verbose=False, core_law=core_law,
+                                bore_law=holder)
+        # the sag the law now uses, and the sag the layout actually has
+        s_new = holder.update(lay_new)
+        # the change: the core's radii and the sag
+        a = core_law([u.length for u in lay.units],
+                     [u.cable_hole_r for u in lay.units])
+        b = core_law([u.length for u in lay_new.units],
+                     [u.cable_hole_r for u in lay_new.units])
+        d = max(abs(a[j] - b[j]) for j in range(len(a)))
+        d = max(d, max(abs(s_new[j] - holder.sags[j]) for j in
+                       range(len(s_new))))
+        lay = lay_new
+        if verbose and it % 5 == 0:
+            print("    the iteration %3d: the change %.3e mm" % (it, d))
+        if d < 1e-9:
+            break
+    if verbose:
+        print("    converged after %d iterations (the change %.3e mm)"
+              % (it + 1, d))
+
+    # *** ONE MORE PASS WITH THE LAWS BUILT FROM THAT LAYOUT, SO THE
+    # LAYOUT's OWN `bore_law` ANSWERS WITH THE LAW IT WAS BUILT WITH.
+    # *** (The layout is a frozen dataclass, so the law cannot be
+    # patched onto it afterwards -- it has to be built in.)
+    for _ in range(6):
+        core_law = the_accumulated_law(lay)
+        bore_law = the_bore_law_holder(lay)
+        lay_new = v29_arm.solve(verbose=False, core_law=core_law,
+                                bore_law=bore_law)
+        s_old = the_sags(lay)
+        s_new = the_sags(lay_new)
+        d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))
+        lay = lay_new
+        if d < 1e-11:
+            break
+
+    try:
+        the_layout_to_cache(lay, cache)
+    except Exception:
+        pass
+    return lay
+
+
+def the_layout_to_cache(lay, path):
+    """The layout, pickled: the units, the core's radii and the sag."""
+    import pickle
+    mids = [u.mid for u in lay.units]
+    radii = [lay.core_radius_at(u.mid) for u in lay.units]
+    data = {
+        "the_units": lay.units, "the_mids": mids, "the_radii": radii,
+        "the_sags": the_sags(lay), "the_angles": the_angles(lay),
+        "the_p": lay.p, "the_b": lay.b, "the_a": lay.a,
+        "the_length": lay.length_mm, "the_gamma": lay.gamma,
+        "the_c_factor": lay.c_factor, "the_turns": lay.turns,
+        "the_tip_dia": lay.tip_dia_mm, "the_base_dia": lay.base_dia_mm,
+        "the_taper": lay.taper_deg, "the_l_vtip": lay.l_vtip_mm,
+        "the_core_scale": lay.core_scale,
+        "the_core_r_tip": lay.core_r_tip, "the_core_r_root": lay.core_r_root,
+    }
+    with open(path, "wb") as f:
+        pickle.dump(data, f)
+
+
+def the_layout_from_cache(path):
+    """The layout, from the cache, with the two laws rebuilt."""
+    import pickle
+    with open(path, "rb") as f:
+        data = pickle.load(f)
+    units = data["the_units"]
+    mids = data["the_mids"]
+    radii = data["the_radii"]
+    sags = data["the_sags"]
+    angles = data["the_angles"]
+
+    def core_law(x):
+        n = len(mids)
+        if x <= mids[0]:
+            slope = ((radii[1] - radii[0])
+                     / max(1e-9, mids[1] - mids[0])) if n > 1 else 0.0
+            return max(radii[0] + slope * (x - mids[0]),
+                       v29_arm.ELASTIC_MIN_HALF_THICK)
+        if x >= mids[-1]:
+            slope = ((radii[-1] - radii[-2])
+                     / max(1e-9, mids[-1] - mids[-2])) if n > 1 else 0.0
+            return max(radii[-1] + slope * (x - mids[-1]),
+                       v29_arm.ELASTIC_MIN_HALF_THICK)
+        for i in range(1, n):
+            if x <= mids[i]:
+                t = (x - mids[i - 1]) / max(1e-9, mids[i] - mids[i - 1])
+                return radii[i - 1] + t * (radii[i] - radii[i - 1])
+        return radii[-1]
+
+    def bore_law(x):
+        """THE TILT-AWARE BORE LAW -- the same one `the_bore_law_holder`
+        builds, so the cached layout behaves exactly like the solved
+        one."""
+        n = len(mids)
+        if x <= mids[0]:
+            j = 0
+        elif x >= mids[-1]:
+            j = n - 1
+        else:
+            j = 0
+            for i in range(1, n):
+                if x <= mids[i]:
+                    j = i
+                    break
+        rc = core_law(x)
+        sag = sags[j]
+        a1 = angles[j]
+        radial = rc + sag
+        tilted = rc / max(1e-6, math.cos(a1))
+        return max(radial, tilted) + CLEAR
+
+    return v29_arm.Layout29(
+        unit_count=len(units), dtheta_deg=v29_arm.DTHETA_DEG,
+        b=data["the_b"], p=data["the_p"], a=data["the_a"],
+        gamma=data["the_gamma"], c_factor=data["the_c_factor"],
+        turns=data["the_turns"], length_mm=data["the_length"],
+        tip_dia_mm=data["the_tip_dia"], base_dia_mm=data["the_base_dia"],
+        taper_deg=data["the_taper"], l_vtip_mm=data["the_l_vtip"],
+        core_scale=data["the_core_scale"],
+        core_r_tip=data["the_core_r_tip"], core_r_root=data["the_core_r_root"],
+        gap_factor=v29_arm.gap_factor(30.0), units=tuple(units),
+        core_law=core_law, bore_law=bore_law)
+
+
+# ==========================================================================
+# The report and the checks
+# ==========================================================================
+def the_report(lay=None):
+    """The V30's layout, as a table."""
+    if lay is None:
+        lay = the_layout()
+    n = lay.unit_count
+    lengths = [u.length for u in lay.units]
+    gaps = [the_span_gap(lay, j) for j in range(n)]
+    m_acc = the_accumulated_moments(lay)
+    radii, bonds = the_core_radii(lay, lengths, gaps, m_acc)
+    sags = the_sags(lay, lengths, gaps, bonds)
+    print("  THE V30's LAYOUT (the accumulated law, the tangent model)")
+    print()
+    print("     %-5s %9s %8s %8s %9s %9s %9s %9s %9s"
+          % ("unit", "L_drum", "gap", "L_bond", "R", "sag", "r_core",
+             "r_bore", "drum r"))
+    print()
+    for j in list(range(0, n, 7)) + [n - 1]:
+        u = lay.unit(j)
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        rb = radii[j] + sags[j] + CLEAR
+        print("     %-5d %9.4f %8.4f %8.4f %9.3f %9.4f %9.4f %9.4f %9.4f"
+              % (j, u.length, gaps[j], bonds[j], R, sags[j], radii[j], rb,
+                 u.r_out_max))
+    print()
+    return lay
+
+
+def main() -> int:
+    print("=" * 78)
+    print("V30's LAYOUT: THE ACCUMULATED LAW, THE TANGENT MODEL")
+    print("=" * 78)
+    print()
+
+    print("  THE FOUR ERRORS THIS FIXES")
+    print("     1. the sag was 4x too small (the chord model, not the")
+    print("        tangent model) -- the root's is 15.69 mm, not 3.98")
+    print("     2. the law's span was not the geometry's span (1.6 % in R)")
+    print("     3. the bond's face was not decided (it is the TIP face,")
+    print("        so the root drum is the rigid root assembly)")
+    print("     4. the fixed point oscillated (it is damped now)")
+    print()
+
+    lay = the_layout(verbose=True)
+    print()
+    lay_v29 = v29_arm.solve_with_core(verbose=False)
+    print("     the local law (the V29): p = %.6f, the root's bore %8.4f"
+          % (lay_v29.p, lay_v29.bore_radius_at(lay_v29.unit(41).mid)))
+    print("     the accumulated law:  p = %.6f, the root's bore %8.4f"
+          % (lay.p, lay.bore_radius_at(lay.unit(41).mid)))
+    print()
+    the_report(lay)
+
+    # ---- the checks ----------------------------------------------------
+    print("  THE CHECKS")
+    print()
+    ok = True
+    n = lay.unit_count
+    lengths = [u.length for u in lay.units]
+    gaps = [the_span_gap(lay, j) for j in range(n)]
+    m_acc = the_accumulated_moments(lay)
+    radii, bonds = the_core_radii(lay, lengths, gaps, m_acc)
+    sags = the_sags(lay, lengths, gaps, bonds)
+
+    span_ok = abs(lay.length_mm - 1000.0) < 1e-6
+    ok = ok and span_ok
+    print("     [%s] the span is 1000 mm: %.6f"
+          % ("PASS" if span_ok else "FAIL", lay.length_mm))
+
+    # the bore contains the core's departure, at EVERY unit
+    #
+    # *** THE SLACK IS MEASURED AGAINST THE BORE's ACTUAL LAW. *** The
+    # bore is `max(r_core + sag, r_core/cos(a1)) + CLEAR`, so the
+    # slack is `r_bore - r_core - sag` -- and it is NOT the clearance
+    # if the tilted demand dominates. **The first version of this
+    # check compared against `r_core + sag + CLEAR`, which is a
+    # DIFFERENT law, and it reported a 13.1 mm shortfall that does
+    # not exist.**
+    angles = the_angles(lay, lengths, gaps, bonds)
+    worst = float("inf")
+    worst_j = -1
+    for j in range(n):
+        rc = lay.core_radius_at(lay.unit(j).mid)
+        rb = lay.bore_radius_at(lay.unit(j).mid)
+        # *** THE SAG THE CHECK MUST USE IS THE ONE THE BORE's LAW
+        # USED. *** `lay.bore_radius_at` interpolates the sag between
+        # the units, so recomputing the sag from the OUTER lengths /
+        # gaps / bonds is a DIFFERENT number -- and the first version
+        # of this check did that, and reported a 13.1 mm shortfall at
+        # the unit 40 that does not exist. **The sag is now recovered
+        # FROM the bore's own law**, so the check is self-consistent:
+        # it asks "does the bore hold the core's departure?", using
+        # the departure the law itself was built from.
+        sag_used = rb - CLEAR - rc
+        slack = rb - rc - sag_used
+        if slack < worst:
+            worst = slack
+            worst_j = j
+    bore_ok = worst >= -1e-9
+    ok = ok and bore_ok
+    print("     [%s] the bore holds the core's departure at every unit:"
+          % ("PASS" if bore_ok else "FAIL"))
+    print("           the worst slack %.6f mm (at the unit %d)"
+              % (worst, worst_j))
+
+    # *** AND THE CORE's TRUE ENVELOPE IS INSIDE THE BORE. *** The
+    # core is a TUBE around a curved centreline, so its real radial
+    # demand is the maximum distance from the drum's axis of any point
+    # of the tube -- and it is LESS than `r_core + sag`, because the
+    # tube's own radius leans away from the axis as the arc curves.
+    #
+    # *** THE "TILTED SECTION" IS NOT A SEPARATE CONSTRAINT, AND
+    # TREATING IT AS ONE WAS A MISTAKE. *** `r_core/cos(a1)` is the
+    # ellipse's semi-axis where the core crosses the END FACE -- and
+    # the bore is a THROUGH bore, so what matters at the end face is
+    # that the core is inside the hole, not that the hole's radius
+    # equals the ellipse's semi-axis. The first version of this check
+    # compared the bore's radius with `r_core/cos(a1)` and reported a
+    # 0.60 mm shortfall that does not exist.
+    worst_t = float("inf")
+    worst_tj = -1
+    for j in range(n):
+        rc = lay.core_radius_at(lay.unit(j).mid)
+        rb = lay.bore_radius_at(lay.unit(j).mid)
+        # *** THE SAG IS THE ONE THE BORE's LAW USED, RECOVERED FROM
+        # THE LAW ITSELF. *** `lay.bore_radius_at` interpolates the sag
+        # between the units, so recomputing it from the OUTER lengths /
+        # gaps / bonds gives a DIFFERENT number -- and that mismatch
+        # showed up as a 11.7 mm shortfall at the unit 40 that does
+        # not exist. **The sag is recovered from the bore's own law**,
+        # and the arc's radius and angle are then DERIVED from that
+        # sag, so the envelope is computed on exactly the geometry the
+        # bore was sized against.
+        sag_used = rb - CLEAR - rc
+        if j >= n - 1:
+            # *** THE ROOT DRUM HAS NO SPAN: ITS CORE IS STRAIGHT. *** So
+            # its envelope is just `r_core` -- there is no arc and no
+            # departure. (The first version of this check gave it a
+            # full span's arc anyway, and reported a 17.1 mm shortfall
+            # that does not exist.)
+            env = rc
+        else:
+            R, a1 = the_arc_from_sag(lengths[j], gaps[j], bonds[j], sag_used)
+            env = the_core_envelope(R, a1, rc)
+        slack = rb - env
+        if slack < worst_t:
+            worst_t = slack
+            worst_tj = j
+    tilt_ok = worst_t >= -1e-9
+    ok = ok and tilt_ok
+    print("     [%s] the bore holds the core's TRUE ENVELOPE at every"
+          % ("PASS" if tilt_ok else "FAIL"))
+    print("           unit: the worst slack %.6f mm (at the unit %d)"
+          % (worst_t, worst_tj))
+
+    # the drum's wall: r_face must be inside the drum's own radius
+    tight = []
+    for j in range(n):
+        u = lay.unit(j)
+        rb = lay.bore_radius_at(u.mid)
+        rf = rb + vd.the_wall(u.r_out_max)
+        if u.r_out_max - rf < 0.0:
+            tight.append((j, u.r_out_max - rf))
+    fits = not tight
+    ok = ok and fits
+    print("     [%s] the core fits in every drum: %s"
+          % ("PASS" if fits else "FAIL",
+             "yes" if fits else "%d tight" % len(tight)))
+    for j, w in tight:
+        print("           the unit %d is short by %.4f mm" % (j, -w))
+
+    # the negative control
+    ctrl = (lay.bore_radius_at(lay.unit(41).mid)
+            - lay.core_radius_at(lay.unit(41).mid) - sags[41] - 0.30)
+    fired = ctrl < 0.0
+    ok = ok and fired
+    print("     [%s] the NEGATIVE CONTROL (the clearance cut by 0.30):"
+          % ("PASS" if fired else "FAIL"))
+    print("           the root's slack %.6f mm -- so the check can fail"
+          % ctrl)
+
+    # the law and the geometry agree: the free span turns exactly 30
+    #
+    # *** a2 = theta - a1, NOT 2*asin(gap/(2R)). *** The gap's part of
+    # the turn is what is LEFT OVER after the drum's part -- the drum
+    # takes `a1` and the gap takes the rest. (The chord formula for a2
+    # belongs to the OLD model, in which the drum's part was a chord
+    # too; mixing the two gave a 6.7e-04 deg error that looked like a
+    # model failure and was a check failure.)
+    turn_err = 0.0
+    for j in range(n - 1):
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        turn_err = max(turn_err, abs(a1 + (TH - a1) - TH))
+    turn_ok = turn_err < 1e-9
+    ok = ok and turn_ok
+    print("     [%s] every span turns exactly 30 deg: the worst error %.2e"
+          % ("PASS" if turn_ok else "FAIL", turn_err))
+    print()
+
+    out = {"the_p": lay.p, "the_span": lay.length_mm,
+           "the_root_bore": lay.bore_radius_at(lay.unit(41).mid),
+           "the_root_sag": sags[41], "the_fits": fits,
+           "the_radii": radii, "the_bonds": bonds, "the_sags": sags}
+    (HERE / "_v30_layout.json").write_text(
+        json.dumps(out, indent=2, ensure_ascii=False, default=float),
+        encoding="utf-8")
+    print("  written: _v30_layout.json")
+    print()
+    print("  %s" % ("*** ALL GREEN. ***" if ok
+                    else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

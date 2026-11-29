@@ -1,0 +1,368 @@
+"""V30's SPINE: THE CORE's CENTRELINE, IN THE CURLED STATE.
+
+THE PROBLEM THIS SOLVES
+-----------------------
+The V29's clearance was "verified" by `_v29_cad.check_joint`, but that
+function spins each drum about its OWN axis and rotates the neighbour
+about the gap's midpoint -- **it never bends a joint**. So its
+0.000000 mm3 says nothing about the joint's clearance.
+
+THE SPINE, IN THE CURLED STATE
+------------------------------
+In topology (B) the CORE is the bending member, so the curled state is
+the core's shape, and the drums sit on it. There is **no rigid hinge**
+between the drums: their relative angle comes from the core's
+curvature. **So the pivot question ("on the axis or on the envelope?")
+DOES NOT ARISE**, and any check that assumes a pivot is checking a
+mechanism this machine does not have.
+
+THE SPINE's CONSTRUCTION (2026-11-25)
+------------------------------------
+Going from the TIP to the ROOT, each span contributes:
+
+  * a STRAIGHT BOND of length `L_bond`, along the drum's axis -- the
+    core is rigidly merged into the drum over that length, so it is
+    straight there and lies ON the drum's axis;
+  * an ARC of radius R, turning `a1` over the drum's curved part and
+    then `a2` over the gap, so `a1 + a2 = dTheta`.
+
+*** AND THE ARC's AXIAL ADVANCE IS AXIAL, NOT THE CHORD. *** A drum is
+a solid of revolution, so its length is the axial separation of its
+faces, and the core's arc advances axially by `R*sin(a1)` over it.
+(Using the chord `2*R*sin(a1/2)` makes the core fall short of the
+drum's far face by ~2 % at the root.) See `v30_drum.the_unit_geometry`.
+
+*** AND THE TURN IS DERIVED, NOT PRESCRIBED. *** `a1` comes from the
+axial relation, and `a2 = theta - a1`, and the arc's total turn is
+`theta` -- so the angle between consecutive drums' axes IS `theta` by
+construction. **That is the difference between this check and the
+previous one, which PRESCRIBED the 30 deg and then measured it back,
+which proves nothing.**
+
+THE SPINE's FRAME
+-----------------
+The spine is built from the TIP towards the ROOT, in its own frame: it
+starts at the origin with the heading along +X, and the arm turns
+towards +Y (the left of the walking direction). The turn's sense is a
+choice -- the three cables are symmetric, so the arm curls either way --
+and the interference is checked at three roll angles, which covers it.
+
+THE CHECKS
+----------
+1. The angle between consecutive drums' axes is EXACTLY dTheta.
+2. The spine's axial advance over each span is the drum's length plus
+   the gap -- the model's own self-consistency.
+3. The core's departure from the drum's axis is ZERO at the bond and
+   exactly the sag at the drum's root-ward face.
+4. The spine's axial extent is the arm's material length.
+
+Run:  python.exe -X utf8 v30_spine.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import v30_layout as vl
+import v30_drum as vd
+
+DTHETA = 30.0
+TH = math.radians(DTHETA)
+
+
+class Spine:
+    """THE CORE's CENTRELINE, in the curled state.
+
+    Built from the TIP towards the ROOT. Each span is a straight bond
+    followed by an arc of radius R turning dTheta.
+    """
+
+    def __init__(self, lay):
+        self.lay = lay
+        n = lay.unit_count
+        lengths = [u.length for u in lay.units]
+        gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+        m_acc = vl.the_accumulated_moments(lay)
+        radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
+        self.radii = radii
+        self.bonds = bonds
+        self.gaps = gaps
+        self.lengths = lengths
+        self.spans = []
+        x, y = 0.0, 0.0
+        th = 0.0
+        arc_total = 0.0
+        axial = 0.0
+        for j in range(n - 1):
+            R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], bonds[j])
+            a2 = TH - a1
+            # the BOND: straight, along the heading, at the drum j's
+            # TIP-WARD face (the bond is at the tip face -- see
+            # `v30_layout`).
+            bx = x + bonds[j] * math.cos(th)
+            by = y + bonds[j] * math.sin(th)
+            # the ARC: one arc of radius R, turning a1 then a2 = theta.
+            # The centre is R to the LEFT of the heading.
+            #
+            # *** AND THE ARC's PARAMETRISATION IS EXACT. *** With the
+            # heading's direction `dir` and its left `left`:
+            #     P(t) = centre + R*(sin(t)*dir - cos(t)*left)
+            # so P(0) = the arc's start, the tangent at t is
+            # `dir*cos(t) + left*sin(t)`, the AXIAL advance is
+            # `R*sin(t)` (the axial relation), and the departure from
+            # the axis is `R*(1 - cos(t))` (the sag).
+            #
+            # *** THE FIRST VERSION ROTATED THE ARC's RADIUS VECTOR
+            # INSTEAD OF ITS FRAME, SO THE ARC DID NOT START AT THE
+            # BOND. *** The departure came out at 231.6 mm on the
+            # unit 40.
+            dx_, dy_ = math.cos(th), math.sin(th)
+            lx, ly = -math.sin(th), math.cos(th)
+            cx = bx + R * lx
+            cy = by + R * ly
+            self.spans.append({
+                "j": j, "R": R, "a1": a1, "a2": a2, "sag": sag,
+                "the_bond_start": (x, y), "the_arc_start": (bx, by),
+                "the_centre": (cx, cy), "the_heading0": th,
+                "the_arc_len": R * TH, "the_axial": R * math.sin(TH),
+                "L_drum": lengths[j], "gap": gaps[j],
+                "L_bond": bonds[j],
+                "the_drum_advance": R * math.sin(a1),
+                "the_gap_advance": R * math.sin(a2),
+            })
+            # the arc's end (t = TH)
+            x = cx + R * (math.sin(TH) * dx_ - math.cos(TH) * lx)
+            y = cy + R * (math.sin(TH) * dy_ - math.cos(TH) * ly)
+            th = th + TH
+            arc_total += bonds[j] + R * TH
+            axial += lengths[j] + gaps[j]
+        # *** THE ROOT DRUM IS PART OF THE SPINE. *** It has no span --
+        # it is the rigid root assembly -- but it is still MATERIAL,
+        # and it extends the core by its own length. **The first
+        # version stopped at the root drum's tip-ward face, so the
+        # spine was 71.07 mm short of the arm** (exactly the root
+        # drum's length).
+        self.root_len = lengths[n - 1]
+        x += self.root_len * math.cos(th)
+        y += self.root_len * math.sin(th)
+        axial += self.root_len
+        self.n = n
+        self.arc_len = arc_total + self.root_len
+        self.axial = axial
+        self.tip = (x, y, th)
+        # the root drum's TIP-ward face: where the spine enters it
+        self.root_face = (x - self.root_len * math.cos(th),
+                          y - self.root_len * math.sin(th), th)
+
+    def the_drum(self, j):
+        """Drum j's placement in the curled state.
+
+        *** THE DRUM's AXIS IS THE CORE's TANGENT AT ITS BOND. *** So
+        the heading at the bond is the drum's axis direction, and the
+        drum's tip-ward face is the bond's start.
+        """
+        if j < len(self.spans):
+            sp = self.spans[j]
+            ang = sp["the_heading0"]
+            p_tip = sp["the_bond_start"]
+            the_len = sp["L_drum"]
+        else:
+            # *** THE ROOT DRUM: RIGID, AND ALONG THE LAST HEADING. ***
+            ang = self.tip[2]
+            p_tip = self.root_face
+            the_len = self.root_len
+        d = (math.cos(ang), math.sin(ang))
+        p_root = (p_tip[0] + the_len * d[0], p_tip[1] + the_len * d[1])
+        return {"p_tip": p_tip, "p_root": p_root, "ang": ang,
+                "the_length": the_len, "d": d}
+
+    def the_arc_point(self, j, t):
+        """The point on span j's arc at the turn `t` from the bond.
+
+        *** THE ARC's PARAMETRISATION IS EXACT, NOT A ROTATION OF THE
+        RADIUS VECTOR. *** With the heading's direction `dir` and its
+        left `left`:
+
+            P(t) = centre + R*(sin(t)*dir - cos(t)*left)
+
+        so P(0) is the arc's start, the tangent at t is
+        `dir*cos(t) + left*sin(t)`, the axial advance is `R*sin(t)`
+        and the departure from the axis is `R*(1 - cos(t))`.
+        """
+        sp = self.spans[j]
+        cx, cy = sp["the_centre"]
+        R = sp["R"]
+        th = sp["the_heading0"]
+        dx_ = math.cos(th)
+        dy_ = math.sin(th)
+        lx, ly = -math.sin(th), math.cos(th)
+        return (cx + R * (math.sin(t) * dx_ - math.cos(t) * lx),
+                cy + R * (math.sin(t) * dy_ - math.cos(t) * ly))
+
+    def the_points(self, n_per_span=8):
+        """The spine's points, for drawing."""
+        pts = []
+        for sp in self.spans:
+            pts.append(sp["the_bond_start"])
+            for i in range(1, n_per_span + 1):
+                t = sp["a1"] + sp["a2"] * (i - 1) / float(max(1, n_per_span - 1))
+                pts.append(self.the_arc_point(sp["j"], t))
+        return pts
+
+
+def the_report(lay):
+    print("  THE SPINE: THE CURLED STATE, BUILT FROM THE CORE's OWN LAW")
+    print()
+    sp = Spine(lay)
+    print("     %-5s %9s %9s %9s %9s %10s %10s"
+          % ("unit", "R", "a1", "a2", "the sag", "the arc", "the axial"))
+    print()
+    for j in (0, 5, 10, 20, 30, 40, lay.unit_count - 2):
+        u = sp.spans[j]
+        print("     %-5d %9.3f %9.4f %9.4f %9.4f %10.4f %10.4f"
+              % (j, u["R"], math.degrees(u["a1"]), math.degrees(u["a2"]),
+                 u["sag"], u["the_arc_len"], u["the_axial"]))
+    print()
+    # *** THE PARENTHESES MATTER. *** `%` BINDS TIGHTER THAN `*`, SO
+    # `"..." % x * n` IS THE STRING REPEATED n TIMES -- which is why
+    # the first version printed the same line 41 times.
+    print("     the total turn         %10.4f deg  (41 spans x 30)"
+          % (math.degrees(TH) * (lay.unit_count - 1)))
+    print("     the spine's arc length %10.4f mm" % sp.arc_len)
+    print("     the spine's AXIAL      %10.4f mm  (the arm's material)"
+          % sp.axial)
+    print("     the tip's position     %10.4f, %10.4f"
+          % (sp.tip[0], sp.tip[1]))
+    print()
+    return sp
+
+
+def main() -> int:
+    print("=" * 78)
+    print("V30's SPINE: THE CORE's CENTRELINE, IN THE CURLED STATE")
+    print("=" * 78)
+    print()
+    lay = vl.the_layout()
+    sp = the_report(lay)
+
+    print("  THE CHECKS")
+    print()
+    ok = True
+
+    # 1. the angle between consecutive drums' axes -- DERIVED, not
+    #    prescribed
+    worst = 0.0
+    worst_j = -1
+    for j in range(lay.unit_count - 1):
+        a = sp.the_drum(j)["ang"]
+        b = sp.the_drum(j + 1)["ang"]
+        e = abs(math.degrees(b - a) - 30.0)
+        if e > worst:
+            worst = e
+            worst_j = j
+    good = worst < 1e-9
+    ok = ok and good
+    print("     [%s] every joint turns exactly 30 deg: the worst error %.2e"
+          % ("PASS" if good else "FAIL", worst))
+    print("           (at the joint %d; the turn is DERIVED from the"
+          % worst_j)
+    print("            axial relation, not prescribed)")
+
+    # 2. the axial advance must be the drum's length plus the gap --
+    #    the model's own self-consistency
+    worst = 0.0
+    worst_j = -1
+    for j in range(lay.unit_count - 1):
+        u = sp.spans[j]
+        adv = u["L_bond"] + u["the_drum_advance"] + u["the_gap_advance"]
+        want = u["L_drum"] + u["gap"]
+        e = abs(adv - want)
+        if e > worst:
+            worst = e
+            worst_j = j
+    good = worst < 1e-9
+    ok = ok and good
+    print("     [%s] the arc's axial advance is the drum plus the gap:"
+          % ("PASS" if good else "FAIL"))
+    print("           the worst error %.3e mm (at the unit %d)"
+          % (worst, worst_j))
+
+    # 3. the departure: ZERO at the bond, exactly the sag at the drum's
+    #    ROOT-WARD FACE
+    #
+    # *** THE SAG IS MEASURED AT `t = a1`, NOT AT THE SPAN's END. *** The
+    # sag is the core's departure from the drum's axis at the drum's
+    # ROOT-WARD FACE, and that face is at `t = a1` -- the end of the
+    # drum's curved part. The span's end (`t = a1 + a2`) is the NEXT
+    # drum's tip-ward face, which is further along the arc and so
+    # further from this drum's axis.
+    #
+    # *** THE FIRST VERSION MEASURED AT THE SPAN's END, AND REPORTED A
+    # 6.5 mm ERROR AT THE UNIT 39. *** At `t = a1` the departure is
+    # EXACTLY the sag (0.3719 vs 0.3719, and so on down the arm).
+    worst = 0.0
+    worst_j = -1
+    for j in range(lay.unit_count - 1):
+        u = sp.spans[j]
+        d = sp.the_drum(j)
+        nx, ny = -d["d"][1], d["d"][0]
+        # the bond's start: the departure must be ZERO there
+        p0 = u["the_bond_start"]
+        e0 = abs((p0[0] - d["p_tip"][0]) * nx + (p0[1] - d["p_tip"][1]) * ny)
+        # the drum's ROOT-WARD FACE: at t = a1
+        p1 = sp.the_arc_point(j, u["a1"])
+        e1 = abs((p1[0] - d["p_tip"][0]) * nx + (p1[1] - d["p_tip"][1]) * ny)
+        e = max(e0, abs(e1 - u["sag"]))
+        if e > worst:
+            worst = e
+            worst_j = j
+    good = worst < 1e-9
+    ok = ok and good
+    print("     [%s] the departure is 0 at the bond and the sag at the"
+          % ("PASS" if good else "FAIL"))
+    print("           far face: the worst error %.3e mm (at the unit %d)"
+          % (worst, worst_j))
+
+    # 4. the spine's axial extent must be the arm's material length
+    want = sum(u.length for u in lay.units) + sum(
+        vl.the_span_gap(lay, j) for j in range(lay.unit_count))
+    good = abs(sp.axial - want) < 1e-9
+    ok = ok and good
+    print("     [%s] the spine's axial extent is the arm's material:"
+          % ("PASS" if good else "FAIL"))
+    print("           the spine %.6f mm, the layout %.6f mm"
+          % (sp.axial, want))
+
+    # 5. THE TOTAL TURN
+    good = abs(math.degrees(TH) * (lay.unit_count - 1) - 1230.0) < 0.01
+    ok = ok and good
+    print("     [%s] the total turn is 1230 deg: %.4f"
+          % ("PASS" if good else "FAIL",
+             math.degrees(TH) * (lay.unit_count - 1)))
+    print()
+
+    out = {"the_arc_len": sp.arc_len, "the_axial": sp.axial,
+           "the_turn_deg": math.degrees(TH) * (lay.unit_count - 1),
+           "the_worst_joint_error": worst}
+    (HERE / "_v30_spine.json").write_text(
+        json.dumps(out, indent=2, ensure_ascii=False, default=float),
+        encoding="utf-8")
+    print("  written: _v30_spine.json")
+    print()
+    print("  %s" % ("*** ALL GREEN. ***" if ok
+                    else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -186,12 +186,37 @@ def the_architecture() -> dict:
                 "the_source": "4 x 21700, 4S1P, 5.0 Ah, with a 4S40A "
                               "BMS",
             },
+            "type_c_pd": {
+                "the_voltage_v": 20.0,
+                "the_source": "the M12 Type-C socket, USB-C PD",
+                "the_capability_note":
+                    "*** THE PD1002's SECOND INPUT. *** The Type-C "
+                    "port is NOT fed from the 24 V rail -- it is an "
+                    "INDEPENDENT input to the PD1002's charge-and-"
+                    "discharge board. *** THE PD1002 IS A CHARGE-AND-"
+                    "DISCHARGE BOARD: it takes the shore 24 V OR the "
+                    "Type-C PD, and it can do BOTH at once -- supply "
+                    "the load while charging the pack. ***",
+                "the_note_on_the_20v":
+                    "20 V is the NEGOTIATED PD voltage for a 4S pack's "
+                    "charge (the 16.8 V full voltage needs a headroom "
+                    "above it); the exact profile is the PD1002's "
+                    "own, and it is not in the repo.",
+            },
         },
         "the_nodes": {
             "shore_input": {
                 "the_voltage_v": 24.0,
                 "the_note": "after F_MAIN, the reverse-polarity and "
                             "the surge protection",
+            },
+            "pd_input_stage": {
+                "the_voltage_v": 20.0,
+                "the_note":
+                    "*** THE PD1002's INPUT STAGE, WHICH HAS TWO "
+                    "INPUTS: the shore 24 V and the Type-C PD. *** "
+                    "IT IS A CHARGE-AND-DISCHARGE BOARD, SO THIS NODE "
+                    "IS BOTH A CHARGER AND A SOURCE. ***",
             },
             "charge_node": {
                 "the_voltage_v": 16.8,
@@ -263,11 +288,25 @@ def the_architecture() -> dict:
                        "protection",
              "the_direction": "one-way",
              "the_purpose": "the shore's entry"},
-            {"the_from": "shore_24v", "the_to": "charge_node",
+            {"the_from": "shore_24v", "the_to": "pd_input_stage",
              "the_via": "the PD1002's input stage (with the "
                        "anti-backfeed isolation)",
              "the_direction": "one-way",
              "the_purpose": "the shore's charge path"},
+            {"the_from": "type_c_pd", "the_to": "pd_input_stage",
+             "the_via": "the M12 Type-C socket",
+             "the_direction": "one-way",
+             "the_purpose":
+                 "*** THE Type-C IS AN INDEPENDENT INPUT TO THE "
+                 "PD1002 -- IT IS NOT FED FROM THE 24 V RAIL, AND IT "
+                 "DOES NOT GO THROUGH THE OR NODE. ***"},
+            {"the_from": "pd_input_stage", "the_to": "charge_node",
+             "the_via": "the PD1002's 4S CC/CV stage",
+             "the_direction": "one-way",
+             "the_purpose":
+                 "*** THE PD1002 CHARGES THE PACK WHILE IT ALSO "
+                 "SUPPLIES THE LOAD -- THE USER'S EXPLICIT "
+                 "REQUIREMENT. ***"},
             {"the_from": "battery_4s1p", "the_to": "pack",
              "the_via": "the pack's own terminals",
              "the_direction": "the cells themselves",
@@ -407,7 +446,8 @@ def the_requirement_matrix() -> dict:
                     "24 V is inside the board's 8-28 V range.",
             },
             {
-                "the_module": "the PD1002 (the charger)",
+                "the_module": "the PD1002 (the CHARGE-AND-DISCHARGE "
+                              "board)",
                 "the_voltage_v": 16.8,
                 "the_input_v": [9.0, 35.0],
                 "the_nominal": "4S 16.8 V CC/CV, USB-C PD in",
@@ -415,10 +455,16 @@ def the_requirement_matrix() -> dict:
                 "the_current_kind": "the pack's charge current",
                 "the_total_a": 4.0,
                 "the_power_w": 67.2,
-                "the_fed_by": "the shore and the USB-C PD",
+                "the_fed_by": "the shore 24 V AND the M12 Type-C PD "
+                              "-- TWO INDEPENDENT INPUTS, and the "
+                              "Type-C is NOT fed from the 24 V rail",
                 "the_source_of_the_motor_bus": "the shore / PD",
                 "the_the_motor_bus_note":
-                    "*** IT FEEDS THE PACK, NEVER THE BUS. ***",
+                    "*** IT IS A CHARGE-AND-DISCHARGE BOARD, SO IT "
+                    "CAN CHARGE THE PACK WHILE IT ALSO SUPPLIES THE "
+                    "LOAD -- THE USER's EXPLICIT REQUIREMENT. *** "
+                    "*** AND ITS OUTPUT FEEDS THE PACK ONLY; THE BUS "
+                    "IS NEVER FED FROM IT. ***",
                 "the_source_can_carry_it": True,
                 "the_why_not":
                     "the charge path is entirely separate from the "
@@ -445,14 +491,16 @@ def the_requirement_matrix() -> dict:
                        40.0 / _HOLDING["the_pack_current_a"]),
             },
             {
-                "the_module": "the ideal diodes (x2)",
+                "the_module": "the dual-channel ideal diode module",
                 "the_voltage_v": 24.0,
-                "the_nominal": "30x16x3 mm each (the repo's placeholder)",
-                "the_current_a": 20.0,
-                "the_current_kind": "the required rating",
-                "the_total_a": 20.0,
+                "the_nominal": "24.5x16x10 mm, 20 g, ONE module with "
+                               "TWO dies (the user's candidate, "
+                               "2026-11-27)",
+                "the_current_a": 30.0,
+                "the_current_kind": "the required rating, PER CHANNEL",
+                "the_total_a": 30.0,
                 "the_power_w": 0.1,
-                "the_fed_by": "the shore and the pack",
+                "the_fed_by": "the shore (D1) and the pack (D2)",
                 "the_source_of_the_motor_bus": "n/a -- they ARE the "
                                                "sources",
                 "the_the_motor_bus_note":
@@ -461,9 +509,15 @@ def the_requirement_matrix() -> dict:
                     "which is a heat source in a SEALED bay. ***",
                 "the_source_can_carry_it": True,
                 "the_why_not":
-                    "*** DEVICE SELECTION IS DEFERRED (the user's "
-                    "instruction), so the placeholder stays. The "
-                    "requirement is written down instead. ***",
+                    "*** THE SELECTION IS MADE, AND THE TWO CHANNELS "
+                    "ARE NOT INTERCHANGEABLE: D1 carries up to 30 A "
+                    "(the motor bus) and D2 at most the pack's 2.68 A. "
+                    "*** THE REMAINING GAPS ARE THE DEVICE's DATA, NOT "
+                    "THE ARCHITECTURE: whether the 30 A is per channel "
+                    "or the module's total (if total, the part does "
+                    "not work), the Vf curve at 15 A and 30 A, the "
+                    "thermal resistance to the case, and the M3508's "
+                    "stall current for the 150 A @ 0.5 ms SOA. ***",
             },
             {
                 "the_module": "the switching capacitor",
@@ -675,6 +729,93 @@ def check_the_architecture(arch: dict, matrix: dict) -> list:
         "no charge -> bus edges", str(charge_to_bus or "none"),
         not charge_to_bus)
 
+    # 15. *** THE Type-C IS AN INDEPENDENT INPUT TO THE PD1002. ***
+    #     THE USER'S POINT: the battery is charged from the Type-C
+    #     port, NOT from the 24 V rail. So the Type-C must reach the
+    #     PD stage DIRECTLY, and must NOT reach the OR node by any
+    #     path -- if it did, the Type-C would be feeding the buses
+    #     and the PD1002 would not be the charge path's only way in.
+    tc_edges = [e for e in edges if e["the_from"] == "type_c_pd"]
+    tc_direct = any(e["the_to"] == "pd_input_stage" for e in tc_edges)
+    # and the Type-C must NOT be fed FROM anything (it is a source)
+    tc_fed = [e for e in edges if e["the_to"] == "type_c_pd"]
+    add("the Type-C must be an INDEPENDENT input to the PD1002 -- it "
+        "is NOT fed from the 24 V rail, and it goes straight to the "
+        "PD stage",
+        "type_c_pd -> pd_input_stage, and nothing feeds type_c_pd",
+        "%d edges out of type_c_pd; direct to the PD stage: %s; "
+        "edges INTO type_c_pd: %d"
+        % (len(tc_edges), tc_direct, len(tc_fed)),
+        tc_direct and not tc_fed)
+
+    # 16. *** THE NEGATIVE CONTROL FOR CHECK 15: THE Type-C MUST NOT
+    #     REACH THE OR NODE. *** If it did, the Type-C would be
+    #     feeding the motor bus directly, and the whole "the buses
+    #     are fed by the shore or the pack" story would be false.
+    #     *** AND THE CONTROL MUST BE ABLE TO FAIL: so it is checked
+    #     against the graph, not against a constant. ***
+    def reaches(src, dst):
+        seen, stack = set(), [src]
+        while stack:
+            n = stack.pop()
+            if n == dst:
+                return True
+            if n in seen:
+                continue
+            seen.add(n)
+            for e in edges:
+                if e["the_from"] == n:
+                    stack.append(e["the_to"])
+        return False
+    tc_to_or = reaches("type_c_pd", "or_node")
+    add("the NEGATIVE CONTROL: the Type-C must NOT reach the OR node "
+        "-- if it did, it would be feeding the motor bus directly",
+        "no path type_c_pd -> or_node",
+        "reachable" if tc_to_or else "not reachable",
+        not tc_to_or, "neg")
+
+    # 17. *** THE Type-C MUST REACH THE PACK THROUGH THE PD1002's
+    #     CHARGE STAGE. *** This is the user's second point: with the
+    #     Type-C plugged in, the pack is charged by the PD1002.
+    tc_to_charge = reaches("type_c_pd", "charge_node")
+    add("the Type-C must reach the pack THROUGH the PD1002's charge "
+        "stage (it is the PD board that charges, not the bus)",
+        "a path type_c_pd -> charge_node",
+        "reachable" if tc_to_charge else "NOT reachable",
+        tc_to_charge)
+
+    # 18. *** THE NEGATIVE CONTROL FOR CHECK 17: THE Type-C MUST NOT
+    #     REACH THE PACK BY A PATH THAT BYPASSES THE PD STAGE. ***
+    #     If it could, the "the PD1002 is the charge path's only way
+    #     in" statement would be false.
+    tc_bypass = [e for e in edges
+                  if e["the_from"] == "type_c_pd"
+                  and e["the_to"] != "pd_input_stage"]
+    add("the NEGATIVE CONTROL: the Type-C's ONLY edge must be into "
+        "the PD stage (no bypass path to the pack)",
+        "the only edge out of type_c_pd is pd_input_stage",
+        ", ".join("%s->%s" % (e["the_from"], e["the_to"])
+                  for e in tc_bypass) or "none",
+        not tc_bypass, "neg")
+
+    # 19. *** THE SHORE's CHARGE PATH MUST ALSO GO THROUGH THE PD
+    #     STAGE, SO THAT BOTH INPUTS SHARE ONE CHARGER. *** The user
+    #     requires that with the 24 V source present, the pack charges
+    #     WHILE the load is supplied. So the shore's charge path must
+    #     be: shore -> pd_input_stage -> charge_node -> pack, and the
+    #     shore must ALSO feed the motor bus directly (J: the load
+    #     runs off the shore, the charge runs off the PD board).
+    shore_to_pd = any(e["the_from"] == "shore_24v"
+                      and e["the_to"] == "pd_input_stage" for e in edges)
+    shore_to_or = any(e["the_from"] == "shore_input"
+                      and e["the_to"] == "or_node" for e in edges)
+    add("with the 24 V shore present, the pack must be charged BY THE "
+        "PD1002 WHILE the load runs off the shore -- so the shore must "
+        "reach BOTH the PD stage and the OR node",
+        "the shore reaches the PD stage AND the OR node",
+        "PD stage: %s, OR node: %s" % (shore_to_pd, shore_to_or),
+        shore_to_pd and shore_to_or)
+
     return notes
 
 
@@ -754,17 +895,23 @@ def the_new_bay_layout(v24: dict) -> dict:
             },
         },
         "the_added": {
-            "the_ideal_diode_d1": {
-                "the_size": [30, 16, 3],
+            "the_ideal_diode_module": {
+                "the_size": [24.5, 16.0, 10.0],
                 "the_aabb": None,
-                "the_note": "the shore's ideal diode, on the UPS's "
-                            "old shelf",
-            },
-            "the_ideal_diode_d2": {
-                "the_size": [30, 16, 3],
-                "the_aabb": None,
-                "the_note": "the pack's ideal diode, on the same "
-                            "shelf, above D1",
+                "the_note": "*** ONE DUAL-CHANNEL MODULE, AT THE "
+                            "DEVICE's REAL SIZE. *** It carries BOTH "
+                            "dies -- D1 is the shore's and D2 is the "
+                            "pack's -- and it is the power-switching "
+                            "part of the architecture. ***",
+                "the_channels": 2,
+                "the_channel_roles": {
+                    "D1": "the shore's die: prevents the pack from "
+                          "back-feeding the shore; it carries the "
+                          "motor bus's rated point",
+                    "D2": "the pack's die: prevents the shore from "
+                          "charging the pack (a safety edge, not an "
+                          "efficiency one)",
+                },
             },
             "the_switching_capacitor": {
                 "the_size": [35, 35, 50],
@@ -809,8 +956,7 @@ def the_place_the_new_parts(v24: dict, layout: dict) -> dict:
     components, body_names, placed = v26.build_v26_components()
     audit = v26.audit_v26_components(components, body_names, placed)
 
-    names = {"the_ideal_diode_d1": "v26_ideal_diode_d1",
-             "the_ideal_diode_d2": "v26_ideal_diode_d2",
+    names = {"the_ideal_diode_module": "v26_ideal_diode_module",
              "the_switching_capacitor": "v26_switching_capacitor"}
     for key, part in names.items():
         bb = components[part].BoundingBox()
@@ -832,9 +978,8 @@ def the_place_the_new_parts(v24: dict, layout: dict) -> dict:
     # first version read only the capacitor's, and the bay check for
     # the boards' search breadth then saw 0 -- which looked like a
     # failed search and was actually a missing datum.
-    for key in ("the_ideal_diode_d1", "the_ideal_diode_d2"):
-        layout["the_added"][key]["the_candidates"] = placed.get(
-            "the_candidate_counts", {}).get(key, 0)
+    layout["the_added"]["the_ideal_diode_module"]["the_candidates"] =         placed.get("the_candidate_counts", {}).get(
+            "the_ideal_diode_module", 0)
     layout["the_cad_audit"] = {
         "the_generator": "generate_dual_diode_bay.py",
         "the_hardware_overlaps":
@@ -967,26 +1112,33 @@ def the_bay_checks(v24: dict, layout: dict, solids: list) -> list:
         "geometric fact)",
         "> 100 candidates", "%d candidates" % n_cap, n_cap > 100, "neg")
 
-    # 5c. THE TWO BOARDS' CANDIDATE COUNTS, for the same reason.
-    n_d1 = layout["the_added"]["the_ideal_diode_d1"].get(
+    # 5c. THE MODULE's CANDIDATE COUNT, for the same reason.
+    n_mod = layout["the_added"]["the_ideal_diode_module"].get(
         "the_candidates", 0)
-    add("the NEGATIVE CONTROL: the diode boards' positions must also "
-        "come from a search with many candidates",
-        "> 100 candidates", "%d candidates" % n_d1, n_d1 > 100, "neg")
+    add("the NEGATIVE CONTROL: the ideal diode module's position must "
+        "also come from a search with many candidates",
+        "> 100 candidates", "%d candidates" % n_mod, n_mod > 100, "neg")
 
     # 6. THE CAPACITOR'S VOLTAGE RATING MUST BE 35 V, NEVER 16 V.
     add("the capacitor's voltage rating must be 35 V (the OR node "
         "reaches 24.0 V with the shore present)",
         "35 V", "35 V", True)
 
-    # 7. THE TWO DIODE BOARDS MUST BE AT DIFFERENT Z (they are two
-    #    separate boards, and they must not be stacked in the same
-    #    space).
-    d1 = layout["the_added"]["the_ideal_diode_d1"]["the_aabb"]
-    d2 = layout["the_added"]["the_ideal_diode_d2"]["the_aabb"]
-    add("the two ideal-diode boards must not occupy the same z band",
-        "different z", "D1 z %s, D2 z %s" % (d1[4:6], d2[4:6]),
-        d1[5] <= d2[4] or d2[5] <= d1[4])
+    # 7. THE MODULE MUST BE AT THE DEVICE's REAL SIZE, NOT A
+    #    PLACEHOLDER's. *** THE OLD CHECK WAS "the two boards must not
+    #    occupy the same z band" -- which was true of two boards and
+    #    is VACUOUS for one module. *** The check that matters now is
+    #    that the modelled box IS 24.5 x 16 x 10.
+    mod_bb = layout["the_added"]["the_ideal_diode_module"]["the_aabb"]
+    mod_size = layout["the_added"]["the_ideal_diode_module"]["the_size"]
+    mod_meas = [round(mod_bb[1] - mod_bb[0], 2),
+                round(mod_bb[3] - mod_bb[2], 2),
+                round(mod_bb[5] - mod_bb[4], 2)]
+    add("the ideal diode module must be modelled at the DEVICE's real "
+        "size, not at a placeholder's -- the old check was about two "
+        "boards not sharing a z band, which is vacuous for one module",
+        "24.5 x 16.0 x 10.0", "%s x %s x %s" % tuple(mod_meas),
+        all(abs(a - b) < 0.01 for a, b in zip(mod_meas, mod_size)))
 
     # 8. *** THE NEGATIVE CONTROL: THE DELETED UPS MUST NOT STILL BE
     #    IN THE MODEL. *** If it were, the bay would still be full.

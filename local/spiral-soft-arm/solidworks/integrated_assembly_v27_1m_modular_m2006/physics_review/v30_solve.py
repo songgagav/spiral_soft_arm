@@ -36,6 +36,19 @@ The core's radius sets the bore, the bore sets the trims, the trims
 set the gaps, and the gaps set the core's arc -- so the law and the
 layout must be solved together. This module runs that fixed point.
 
+*** THIS MODULE USED TO CARRY ITS OWN COPY OF THE FIXED POINT, AND IT
+HAD DRIFTED INTO A THIRD MODEL. *** (2026-11-25) It used the CHORD
+relation instead of the axial one, the gap's index was off by one
+(`u.gap_before` instead of `gap_before(j+1)`), the bond was subtracted
+from the free span TWICE, and the arc's radius was computed from the
+layout's straight lengths rather than from the layout's own law.
+
+**SO IT REPORTED NUMBERS THAT NO OTHER MODULE AGREED WITH.** The
+authority is now `v30_layout`, which runs the fixed point with the
+tangent model and the bore that holds the core's sag. This module
+READS that layout and reports on it, and keeps the one thing that is
+uniquely its own: **the proof that the local law is wrong.**
+
 Run:  python.exe -X utf8 v30_solve.py
 """
 from __future__ import annotations
@@ -56,6 +69,7 @@ sys.path.insert(0, str(HERE))
 import v29_arm
 import v29_core
 import v30_drum as vd
+import v30_layout as vl
 
 E = 85.0
 STRENGTH = 35.0
@@ -70,54 +84,19 @@ TH = math.radians(DTHETA)
 
 
 def the_tensions(n):
-    growth = math.exp(MU * TH * (n - 1))
-    t_tip = 0.78 / (SPOOL_R / 1000.0) / growth
-    return [t_tip * math.exp(MU * TH * j) for j in range(n)]
+    """*** THE TENSION PROFILE IS `v30_layout`'s. *** It is the DRIVE's,
+    not the core's, so it does not change with the law -- but it must
+    be ONE copy, so it is read from the authority."""
+    return vl.the_tensions(n)
 
 
-def the_accumulated_law(lay_prev):
-    """The law callable, built from the ACCUMULATED moments.
-
-    It is a closure over the PREVIOUS layout, because the arc geometry
-    (the gaps) and the cable holes come from it; the fixed point
-    iterates them to convergence.
-    """
-    n = lay_prev.unit_count
-    tensions = the_tensions(n)
-    hole_rs = [lay_prev.unit(j).cable_hole_r for j in range(n)]
-
-    # the accumulated moments, at each bond
-    m_acc = []
-    s = 0.0
-    for j in range(n):
-        s += tensions[j] * hole_rs[j]
-        m_acc.append(s)
-
-    def law(lengths, hole_rs_=None):
-        hs = hole_rs_ if hole_rs_ is not None else hole_rs
-        # the moments with the layout's OWN holes
-        ma = []
-        s = 0.0
-        for j in range(n):
-            s += tensions[j] * hs[j]
-            ma.append(s)
-        radii = []
-        for j in range(n):
-            u = lay_prev.unit(j)
-            gap = u.gap_before if j > 0 else 0.0
-            R, a1, sag = vd.the_unit_geometry(lengths[j], gap)
-            s_arc = R * TH
-            # the bond's length (shear-sized), and the free span
-            r = (4.0 * ma[j] * s_arc / (math.pi * E * TH)) ** 0.25
-            lb = SHEAR_SF * ma[j] / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
-            for _ in range(8):
-                l_free = s_arc - lb
-                r = (4.0 * ma[j] * l_free / (math.pi * E * TH)) ** 0.25
-                lb = SHEAR_SF * ma[j] / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
-            radii.append(r)
-        return radii
-
-    return law
+# *** THE ACCUMULATED LAW CALLABLE IS GONE FROM HERE. ***
+# *** It was a THIRD copy of the fixed point (the other two are
+# *** `v30_layout.the_accumulated_law` and `v29_core`'s local law),
+# *** and it had drifted into the chord model with the bond subtracted
+# *** from the free span TWICE. **DELETING IT IS THE FIX** -- a copy
+# *** that nothing calls cannot drift. *** The authority is
+# *** `v30_layout`, which owns the fixed point.
 
 
 def main() -> int:
@@ -150,29 +129,31 @@ def main() -> int:
     # ---- the fixed point -------------------------------------------------
     print("  THE FIXED POINT (the core's law and the layout together)")
     print()
-    lay = v29_arm.solve(verbose=False)
-    for it in range(80):
-        law = the_accumulated_law(lay)
-        lay_new = v29_arm.solve(verbose=False, core_law=law)
-        law_new = the_accumulated_law(lay_new)
-        a = law([u.length for u in lay.units],
-                [u.cable_hole_r for u in lay.units])
-        b = law_new([u.length for u in lay_new.units],
-                    [u.cable_hole_r for u in lay_new.units])
-        d = max(abs(a[j] - b[j]) for j in range(len(a)))
-        lay = lay_new
-        if it % 10 == 0:
-            print("    the iteration %2d: the law's change %.3e mm"
-                  % (it, d))
-        if d < 1e-10:
-            break
-    print("    converged after %d iterations (the change %.3e mm)" % (it + 1,
-                                                                     d))
+    print("    *** THE FIXED POINT IS RUN BY `v30_layout`, WHICH OWNS IT. ***")
+    print("    *** This module used to run a COPY of it, and the copy had")
+    print("    *** drifted into the chord model with the bond subtracted")
+    print("    *** twice -- so it reported numbers nothing else agreed with.")
+    print()
+    lay = vl.the_layout(verbose=False)
+    print("    the layout is the accumulated law's, with the bore that")
+    print("    holds the core's sag. (the cached layout is used if it is")
+    print("    there, so the fixed point is not re-run every time)")
     print()
 
     n = lay.unit_count
-    tensions = the_tensions(n)
+    tensions = vl.the_tensions(n)
     hole_rs = [lay.unit(j).cable_hole_r for j in range(n)]
+
+    # *** THE V29's LOCAL-LAW RADIUS ON THIS LAYOUT, FOR THE COMPARISON.
+    # *** The layout's own `core_radius_at` CANNOT be used: under the
+    # *** V30 it IS the accumulated law, so it compares the law against
+    # *** itself and always reports "the same".
+    _v29_local = []
+    for j in range(n):
+        u = lay.unit(j)
+        m_local = tensions[j] * u.cable_hole_r
+        _v29_local.append((4.0 * m_local * u.length
+                            / (math.pi * E * TH)) ** 0.25)
 
     # ---- the re-sized core and its stress --------------------------------
     print("  THE RE-SIZED CORE (the accumulated law)")
@@ -181,27 +162,22 @@ def main() -> int:
           % ("joint", "M_acc", "L_free", "r_core", "the V29's",
              "sigma", "the bond"))
     print()
-    m_acc = []
-    s = 0.0
-    for j in range(n):
-        s += tensions[j] * hole_rs[j]
-        m_acc.append(s)
+    lengths = [u.length for u in lay.units]
+    gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+    m_acc = vl.the_accumulated_moments(lay)
+    radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
 
     rows = []
     worst = 0.0
     total = 0.0
     for j in range(n - 1):
-        u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        s_arc = R * TH
-        r = (4.0 * m_acc[j] * s_arc / (math.pi * E * TH)) ** 0.25
-        lb = SHEAR_SF * m_acc[j] / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
-        for _ in range(8):
-            l_free = s_arc - lb
-            r = (4.0 * m_acc[j] * l_free / (math.pi * E * TH)) ** 0.25
-            lb = SHEAR_SF * m_acc[j] / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
-        l_free = s_arc - lb
+        r = radii[j]
+        lb = bonds[j]
+        R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], lb)
+        # *** THE FREE SPAN IS THE WHOLE ARC. *** The bond is at the
+        # drum's TIP-ward face, so the arc begins at the bond's END --
+        # subtracting the bond again is the bug that gave 50.45 MPa.
+        l_free = R * TH
         sig = 4.0 * m_acc[j] / (math.pi * r ** 3)
         worst = max(worst, sig)
         total += DTHETA
@@ -210,7 +186,7 @@ def main() -> int:
                      "the_sag": sag})
         if j % 7 == 0 or j == n - 2:
             print("     %-5d %10.2f %10.3f %10.4f %10.4f %10.2f %10.3f"
-                  % (j, m_acc[j], l_free, r, lay.core_radius_at(u.mid),
+                  % (j, m_acc[j], l_free, r, _v29_local[j],
                      sig, lb))
     print()
     print("     the total curl (over %d joints)  %10.2f deg" % (n - 1,
@@ -238,11 +214,15 @@ def main() -> int:
     tight = []
     for j in (0, 1, 2, 5, 10, 20, 30, 40, n - 2):
         u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
+        # *** THE GAP's INDEX AND THE BOND. *** The gap that span j
+        # covers is ROOTWARD of drum j -- `gap_before(j+1)` -- and the
+        # arc's radius depends on the bond's length, so both are read
+        # from the authority.
+        gap = gaps[j]
+        R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds[j])
         r = rows[j]["r"] if j < len(rows) else rows[-1]["r"]
         r_bore = r + sag + CLEAR
-        wall = min(WALL, 0.35 * u.r_out_max)
+        wall = vd.the_wall(u.r_out_max)
         r_face = r_bore + wall
         left = u.r_out_max - r_face
         ok = left >= 0.0
@@ -264,11 +244,13 @@ def main() -> int:
     # ---- the rod's mass --------------------------------------------------
     print("  THE ROD's MASS")
     print()
+    # *** THE ROD's LENGTH IS THE ARC's LENGTH, NOT THE CHORD. *** The
+    # *** old code used `u.length + gap` -- the chord -- which under-
+    # *** counts the core's length and understates its mass.
     v = 0.0
     for j in range(n - 1):
-        u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        v += math.pi * rows[j]["r"] ** 2 * (u.length + gap)
+        R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], bonds[j])
+        v += math.pi * rows[j]["r"] ** 2 * (R * TH)
     print("     the rod's volume %10.1f mm^3  (%.2f g in TPU 85A)"
           % (v, v * 1.21e-3))
     print("     the V29's core  %10.1f mm^3  (%.2f g)"
@@ -277,7 +259,12 @@ def main() -> int:
 
     out = {"the_total_curl_deg": total, "the_worst_stress_mpa": worst,
            "the_margin": STRENGTH / worst, "the_tip_r_mm": rows[0]["r"],
-           "the_root_r_mm": rows[-1]["r"], "the_rod_volume_mm3": v,
+           # *** THE ROOT JOINT (j = 40), NOT THE ROOT DRUM. *** The root
+           # *** drum (j = 41) is the rigid root assembly and has no
+           # *** span; its core is reported by `v30_core` as
+           # *** "the_root_drum_r_mm". The two used to share the key
+           # *** "the_root_r_mm" with different meanings.
+           "the_root_joint_r_mm": rows[-1]["r"], "the_rod_volume_mm3": v,
            "the_fits": fits, "the_tight": tight, "the_rows": rows}
     (HERE / "_v30_solve.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),

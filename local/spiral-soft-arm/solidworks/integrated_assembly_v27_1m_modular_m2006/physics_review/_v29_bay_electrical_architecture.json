@@ -13,12 +13,22 @@
     "the_cutoff_v": 12.0,
     "the_energy_wh": 74.0,
     "the_source": "4 x 21700, 4S1P, 5.0 Ah, with a 4S40A BMS"
+   },
+   "type_c_pd": {
+    "the_voltage_v": 20.0,
+    "the_source": "the M12 Type-C socket, USB-C PD",
+    "the_capability_note": "*** THE PD1002's SECOND INPUT. *** The Type-C port is NOT fed from the 24 V rail -- it is an INDEPENDENT input to the PD1002's charge-and-discharge board. *** THE PD1002 IS A CHARGE-AND-DISCHARGE BOARD: it takes the shore 24 V OR the Type-C PD, and it can do BOTH at once -- supply the load while charging the pack. ***",
+    "the_note_on_the_20v": "20 V is the NEGOTIATED PD voltage for a 4S pack's charge (the 16.8 V full voltage needs a headroom above it); the exact profile is the PD1002's own, and it is not in the repo."
    }
   },
   "the_nodes": {
    "shore_input": {
     "the_voltage_v": 24.0,
     "the_note": "after F_MAIN, the reverse-polarity and the surge protection"
+   },
+   "pd_input_stage": {
+    "the_voltage_v": 20.0,
+    "the_note": "*** THE PD1002's INPUT STAGE, WHICH HAS TWO INPUTS: the shore 24 V and the Type-C PD. *** IT IS A CHARGE-AND-DISCHARGE BOARD, SO THIS NODE IS BOTH A CHARGER AND A SOURCE. ***"
    },
    "charge_node": {
     "the_voltage_v": 16.8,
@@ -92,10 +102,24 @@
    },
    {
     "the_from": "shore_24v",
-    "the_to": "charge_node",
+    "the_to": "pd_input_stage",
     "the_via": "the PD1002's input stage (with the anti-backfeed isolation)",
     "the_direction": "one-way",
     "the_purpose": "the shore's charge path"
+   },
+   {
+    "the_from": "type_c_pd",
+    "the_to": "pd_input_stage",
+    "the_via": "the M12 Type-C socket",
+    "the_direction": "one-way",
+    "the_purpose": "*** THE Type-C IS AN INDEPENDENT INPUT TO THE PD1002 -- IT IS NOT FED FROM THE 24 V RAIL, AND IT DOES NOT GO THROUGH THE OR NODE. ***"
+   },
+   {
+    "the_from": "pd_input_stage",
+    "the_to": "charge_node",
+    "the_via": "the PD1002's 4S CC/CV stage",
+    "the_direction": "one-way",
+    "the_purpose": "*** THE PD1002 CHARGES THE PACK WHILE IT ALSO SUPPLIES THE LOAD -- THE USER'S EXPLICIT REQUIREMENT. ***"
    },
    {
     "the_from": "battery_4s1p",
@@ -200,7 +224,7 @@
     "the_why_not": "24 V is inside the board's 8-28 V range."
    },
    {
-    "the_module": "the PD1002 (the charger)",
+    "the_module": "the PD1002 (the CHARGE-AND-DISCHARGE board)",
     "the_voltage_v": 16.8,
     "the_input_v": [
      9.0,
@@ -211,9 +235,9 @@
     "the_current_kind": "the pack's charge current",
     "the_total_a": 4.0,
     "the_power_w": 67.2,
-    "the_fed_by": "the shore and the USB-C PD",
+    "the_fed_by": "the shore 24 V AND the M12 Type-C PD -- TWO INDEPENDENT INPUTS, and the Type-C is NOT fed from the 24 V rail",
     "the_source_of_the_motor_bus": "the shore / PD",
-    "the_the_motor_bus_note": "*** IT FEEDS THE PACK, NEVER THE BUS. ***",
+    "the_the_motor_bus_note": "*** IT IS A CHARGE-AND-DISCHARGE BOARD, SO IT CAN CHARGE THE PACK WHILE IT ALSO SUPPLIES THE LOAD -- THE USER's EXPLICIT REQUIREMENT. *** *** AND ITS OUTPUT FEEDS THE PACK ONLY; THE BUS IS NEVER FED FROM IT. ***",
     "the_source_can_carry_it": true,
     "the_why_not": "the charge path is entirely separate from the bus; there is no path from the bus back to the pack except through the BMS's charge port."
    },
@@ -232,18 +256,18 @@
     "the_why_not": "the pack's discharge is 2.68 A at the holding point; 40 A is a 14.9x margin."
    },
    {
-    "the_module": "the ideal diodes (x2)",
+    "the_module": "the dual-channel ideal diode module",
     "the_voltage_v": 24.0,
-    "the_nominal": "30x16x3 mm each (the repo's placeholder)",
-    "the_current_a": 20.0,
-    "the_current_kind": "the required rating",
-    "the_total_a": 20.0,
+    "the_nominal": "24.5x16x10 mm, 20 g, ONE module with TWO dies (the user's candidate, 2026-11-27)",
+    "the_current_a": 30.0,
+    "the_current_kind": "the required rating, PER CHANNEL",
+    "the_total_a": 30.0,
     "the_power_w": 0.1,
-    "the_fed_by": "the shore and the pack",
+    "the_fed_by": "the shore (D1) and the pack (D2)",
     "the_source_of_the_motor_bus": "n/a -- they ARE the sources",
     "the_the_motor_bus_note": "*** THE DROP IS THE WHOLE POINT: < 5 mV at 15 A. A Schottky at 15 A drops 0.5 V = 7.5 W, which is a heat source in a SEALED bay. ***",
     "the_source_can_carry_it": true,
-    "the_why_not": "*** DEVICE SELECTION IS DEFERRED (the user's instruction), so the placeholder stays. The requirement is written down instead. ***"
+    "the_why_not": "*** THE SELECTION IS MADE, AND THE TWO CHANNELS ARE NOT INTERCHANGEABLE: D1 carries up to 30 A (the motor bus) and D2 at most the pack's 2.68 A. *** THE REMAINING GAPS ARE THE DEVICE's DATA, NOT THE ARCHITECTURE: whether the 30 A is per channel or the module's total (if total, the part does not work), the Vf curve at 15 A and 30 A, the thermal resistance to the case, and the M3508's stall current for the 150 A @ 0.5 ms SOA. ***"
    },
    {
     "the_module": "the switching capacitor",
@@ -367,6 +391,41 @@
    "the_got": "none",
    "the_pass": true,
    "the_kind": "pos"
+  },
+  {
+   "the_check": "the Type-C must be an INDEPENDENT input to the PD1002 -- it is NOT fed from the 24 V rail, and it goes straight to the PD stage",
+   "the_expect": "type_c_pd -> pd_input_stage, and nothing feeds type_c_pd",
+   "the_got": "1 edges out of type_c_pd; direct to the PD stage: True; edges INTO type_c_pd: 0",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the Type-C must NOT reach the OR node -- if it did, it would be feeding the motor bus directly",
+   "the_expect": "no path type_c_pd -> or_node",
+   "the_got": "not reachable",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the Type-C must reach the pack THROUGH the PD1002's charge stage (it is the PD board that charges, not the bus)",
+   "the_expect": "a path type_c_pd -> charge_node",
+   "the_got": "reachable",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the Type-C's ONLY edge must be into the PD stage (no bypass path to the pack)",
+   "the_expect": "the only edge out of type_c_pd is pd_input_stage",
+   "the_got": "none",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "with the 24 V shore present, the pack must be charged BY THE PD1002 WHILE the load runs off the shore -- so the shore must reach BOTH the PD stage and the OR node",
+   "the_expect": "the shore reaches the PD stage AND the OR node",
+   "the_got": "PD stage: True, OR node: True",
+   "the_pass": true,
+   "the_kind": "pos"
   }
  ],
  "the_new_bay_layout": {
@@ -389,49 +448,32 @@
    }
   },
   "the_added": {
-   "the_ideal_diode_d1": {
+   "the_ideal_diode_module": {
     "the_size": [
-     30,
-     16,
-     3
+     24.5,
+     16.0,
+     10.0
     ],
     "the_aabb": [
+     -35.0,
+     -10.5,
+     -9.0,
      7.0,
-     37.0,
-     -7.0,
-     9.0,
-     -195.0,
-     -192.0
+     -215.0,
+     -205.0
     ],
-    "the_note": "the shore's ideal diode, on the UPS's old shelf",
+    "the_note": "*** ONE DUAL-CHANNEL MODULE, AT THE DEVICE's REAL SIZE. *** It carries BOTH dies -- D1 is the shore's and D2 is the pack's -- and it is the power-switching part of the architecture. ***",
+    "the_channels": 2,
+    "the_channel_roles": {
+     "D1": "the shore's die: prevents the pack from back-feeding the shore; it carries the motor bus's rated point",
+     "D2": "the pack's die: prevents the shore from charging the pack (a safety edge, not an efficiency one)"
+    },
     "the_centre": [
-     22.0,
-     1.0,
-     -193.5
+     -22.75,
+     -1.0,
+     -210.0
     ],
-    "the_candidates": 37184
-   },
-   "the_ideal_diode_d2": {
-    "the_size": [
-     30,
-     16,
-     3
-    ],
-    "the_aabb": [
-     7.0,
-     37.0,
-     -7.0,
-     9.0,
-     -191.0,
-     -188.0
-    ],
-    "the_note": "the pack's ideal diode, on the same shelf, above D1",
-    "the_centre": [
-     22.0,
-     1.0,
-     -189.5
-    ],
-    "the_candidates": 36302
+    "the_candidates": 32698
    },
    "the_switching_capacitor": {
     "the_size": [
@@ -474,7 +516,7 @@
    "the_generator": "generate_dual_diode_bay.py",
    "the_hardware_overlaps": [],
    "the_shell_overlaps": {},
-   "the_body_count": 15
+   "the_body_count": 14
   }
  },
  "the_bay_checks": [
@@ -521,9 +563,9 @@
    "the_kind": "neg"
   },
   {
-   "the_check": "the NEGATIVE CONTROL: the diode boards' positions must also come from a search with many candidates",
+   "the_check": "the NEGATIVE CONTROL: the ideal diode module's position must also come from a search with many candidates",
    "the_expect": "> 100 candidates",
-   "the_got": "37184 candidates",
+   "the_got": "32698 candidates",
    "the_pass": true,
    "the_kind": "neg"
   },
@@ -535,9 +577,9 @@
    "the_kind": "pos"
   },
   {
-   "the_check": "the two ideal-diode boards must not occupy the same z band",
-   "the_expect": "different z",
-   "the_got": "D1 z [-195.0, -192.0], D2 z [-191.0, -188.0]",
+   "the_check": "the ideal diode module must be modelled at the DEVICE's real size, not at a placeholder's -- the old check was about two boards not sharing a z band, which is vacuous for one module",
+   "the_expect": "24.5 x 16.0 x 10.0",
+   "the_got": "24.5 x 16.0 x 10.0",
    "the_pass": true,
    "the_kind": "pos"
   },
@@ -577,8 +619,7 @@
   "v24_C620_240_envelope",
   "v25_buck_5v_envelope",
   "v26_switching_capacitor",
-  "v26_ideal_diode_d1",
-  "v26_ideal_diode_d2"
+  "v26_ideal_diode_module"
  ],
  "the_constants": {
   "the_cavity_r": 63.0,

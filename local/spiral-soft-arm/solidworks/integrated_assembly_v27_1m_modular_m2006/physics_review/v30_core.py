@@ -14,11 +14,27 @@ than as a rigid barrel. One printed piece: no fusing, no adhesive.
 THE UNIT's GEOMETRY (from `v30_drum.py`, imported -- NOT duplicated)
 ------------------------------------------------------------------
 A unit = one drum + the gap after it. The core turns 30 deg over a
-unit with uniform curvature, so:
-    a1(R) + a2(R) = 30deg,  a = 2*asin(L/(2R))
-    sag = R - sqrt(R^2 - (L_drum/2)^2)
-and the core's centreline MEETS THE AXIS at the drum's two end faces.
-**So the merge goes at an end face, where the core is on the axis.**
+unit with uniform curvature, and the relation is AXIAL (a drum is a
+solid of revolution, so its length is the axial separation of its
+faces):
+    R*sin(a1) = L_drum - L_bond,   R*sin(a2) = L_gap,   a1+a2 = 30deg
+and the core's departure from the drum's axis at the drum's root face
+is `sag = R*(1 - cos(a1))`.
+**So the merge goes at the drum's TIP-WARD face, where the core is on
+the axis.**
+
+*** THIS MODULE USED TO CARRY ITS OWN COPY OF THE MODEL, AND IT HAD
+DRIFTED. *** (2026-11-25) It said the bond was at the drum's ROOT-ward
+face (it is at the TIP-ward face), it used the chord relation instead
+of the axial one, it used `u.gap_before` (the gap's index is off by
+one), it passed only two arguments to `the_unit_geometry` (so the
+bond's length was silently dropped), and it sized the core against
+the LOCAL moment instead of the ACCUMULATED one.
+
+**THE AUTHORITY IS `v30_layout`.** This module now READS the core's
+radii and the bonds from it, and it only reports on them. See
+[[v30-the-core-law-must-use-the-accumulated-moment]] and
+[[v30-the-cad-and-the-verify-checked-the-wrong-layout]].
 
 THE BOND: A CYLINDRICAL SHEAR BOND AT THE END FACE
 --------------------------------------------------
@@ -64,7 +80,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v29_arm
+import v30_layout as vl
 import v30_drum as vd
+
 
 E = 85.0
 STRENGTH = 35.0
@@ -78,55 +96,107 @@ LOSS_ALLOW = 0.02    # the bond's TARGET compliance cost
 TH = math.radians(DTHETA)
 
 
+def _the_v29_local_radii(lay):
+    """The V29's LOCAL-law core radius on this layout.
+
+    *** THE COMPARISON MUST BE LIKE-FOR-LIKE. *** The V29's law is
+    `r = (4*M_local*L_unit/(pi*E*theta))^(1/4)`, scaled so the arm's
+    total curl is the target. The V30's law is the same shape but with
+    the ACCUMULATED moment and the free span instead of `L_unit`.
+
+    So the honest comparison holds the layout (the lengths, the holes,
+    the tensions) FIXED and changes only the moment and the span -- and
+    this function does exactly that.
+
+    *** THE OLD COMPARISON READ `lay.core_radius_at`, WHICH UNDER THE
+    V30's LAYOUT IS THE ACCUMULATED LAW ITSELF. *** So it compared the
+    law against itself and reported "the V30's core is the same as the
+    V29's" for every unit -- which is a statement about the reader, not
+    about the design. See [[a-check-must-measure-against-the-law-it-
+    verifies]].
+    """
+    n = lay.unit_count
+    tensions = vl.the_tensions(n)
+    # the V29's own shape: the LOCAL moment over the unit's own length
+    shape = []
+    for j in range(n):
+        u = lay.unit(j)
+        m_local = tensions[j] * u.cable_hole_r
+        shape.append((4.0 * m_local * u.length
+                      / (math.pi * E * TH)) ** 0.25)
+    # *** AND THE V29's SCALE: THE TOTAL CURL FIXES IT. *** The law's
+    # shape makes every joint's angle the same, so the total curl is
+    # `(n-1)*theta/s^4` and the paper's total fixes `s`.
+    scale = ((n - 1) * TH / (TH * (n - 1))) ** 0.25
+    return [s * scale for s in shape]
+
+
 def the_geometry():
     """The layout, and the per-unit data.
 
-    *** THE BOND GOES AT THE DRUM's ROOT-WARD END FACE. ***
-    The core is on the axis at BOTH of a drum's end faces (the drum's
-    axis is the CHORD of the core's arc through it), and the arcs join
-    tangentially at the ROOT-ward faces. So the bond at the root-ward
-    face is at a point where the core is exactly on the axis, and the
-    arm's tip (the tip drum's tip-ward face) stays free.
+    *** THE BOND GOES AT THE DRUM's TIP-WARD END FACE. ***
+    The core is merged into the drum at ONE face, and that face is the
+    one where the core is ON the drum's axis -- the tip-ward face,
+    where the core's straight bond begins. The core then curves away
+    through the bore and leaves the drum at its root-ward face, at the
+    sag.
 
-    *** THE FREE SPAN IS THE ARC's LENGTH MINUS THE BOND. ***
-    The arc over a unit spans the gap plus the drum; its length is
-    `S_arc = R*theta`, and the bond occupies L_bond of it at the
-    root-ward end. So:
-        L_free = S_arc - L_bond
-    *** AND THE V29's LAW USED L_UNIT -- WHICH IS ALMOST EXACTLY THIS
-    (the arc is a hair longer than the chord). *** That is why the
-    V29's law was accurate: it WAS the free span, not a mistake.
+    *** THE FREE SPAN IS THE WHOLE ARC. ***
+    The bond is at the drum's TIP-ward face and the arc begins at the
+    bond's END, so the arc -- the drum's curved part plus the gap -- is
+    the free span:
+        L_free = S_arc = R*theta
+    *** THE OLD CODE SUBTRACTED THE BOND, AND THEN SUBTRACTED IT AGAIN
+    IN `v30_solve.py`. *** That was written when the bond was at the
+    root-ward face, where the arc did include the bond. **With the
+    subtraction removed the worst stress falls from 50.45 MPa to
+    18.38 MPa.** See `v30_layout.the_core_radii`.
+
+    *** AND EVERY NUMBER HERE COMES FROM `v30_layout`. *** The core's
+    radius and the bond's length are READ, not recomputed; this
+    module reports on them. The moment is the ACCUMULATED one, because
+    the core carries the whole tip-ward load.
     """
-    lay = v29_arm.solve_with_core(verbose=False)
+    lay = vl.the_layout()
+    n = lay.unit_count
+    lengths = [u.length for u in lay.units]
+    gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+    m_acc = vl.the_accumulated_moments(lay)
+    radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
+    tensions = vl.the_tensions(n)
+
     g = []
-    growth = math.exp(MU * TH * (lay.unit_count - 1))
-    t_tip = 0.78 / (SPOOL_R / 1000.0) / growth
-    for j in range(lay.unit_count):
+    # *** THE V29's LOCAL-LAW RADIUS, FOR AN HONEST COMPARISON. ***
+    # The layout's own `core_radius_at` CANNOT be used: under the V30
+    # the layout IS built with the accumulated law, so reading it back
+    # compares the law against itself and always gives "the same".
+    # So the V29's LOCAL law is evaluated on the SAME layout (the same
+    # lengths and the same holes), and only the MOMENT differs.
+    v29_local = _the_v29_local_radii(lay)
+    for j in range(n):
         u = lay.unit(j)
-        # the span: the gap BEFORE this drum plus the drum itself.
-        # (the bond is at the drum's root-ward face, and the arc over
-        # this drum runs from the previous drum's root face to this
-        # drum's root face)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        s_arc = R * TH
-        t = t_tip * math.exp(MU * TH * j)
-        m = t * u.cable_hole_r
-        # the bond's length: sized for the shear, with a safety factor.
-        # It depends on the radius, and the radius depends on it, so
-        # the two are iterated together.
-        r = (4.0 * m * s_arc / (math.pi * E * TH)) ** 0.25
-        l_shear = SHEAR_SF * m / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
-        for _ in range(8):
-            l_free = s_arc - l_shear
-            r = (4.0 * m * l_free / (math.pi * E * TH)) ** 0.25
-            l_shear = SHEAR_SF * m / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
-        l_free = s_arc - l_shear
+        gap = gaps[j]
+        l_bond = bonds[j]
+        # *** THE ROOT DRUM HAS NO SPAN. *** It is the rigid root
+        # assembly: a straight core on the axis, sized on the root's
+        # own moment and length.
+        if j >= n - 1:
+            R, a1, sag = 0.0, 0.0, 0.0
+            s_arc = 0.0
+            l_free = u.length
+        else:
+            R, a1, sag = vd.the_unit_geometry(u.length, gap, l_bond)
+            s_arc = R * TH
+            l_free = s_arc
+        t = tensions[j]
+        m = m_acc[j]
+        r = radii[j]
         g.append({"the_unit": j, "the_length": u.length, "the_gap": gap,
                   "the_s_arc": s_arc, "the_l_free": l_free,
                   "the_tension": t, "the_m": m,
-                  "the_r_core": r, "the_r_v29": lay.core_radius_at(u.mid),
-                  "the_l_bond": l_shear, "the_sag": sag,
+                  "the_m_local": tensions[j] * u.cable_hole_r,
+                  "the_r_core": r, "the_r_v29": v29_local[j],
+                  "the_l_bond": l_bond, "the_sag": sag,
                   "the_r_out_max": u.r_out_max})
     return lay, g
 
@@ -141,7 +211,8 @@ def main() -> int:
     n = len(g)
 
     # ---- 1. the re-sized core -------------------------------------------
-    print("  THE RE-SIZED CORE (against L_eff = L_UNIT + the gap)")
+    print("  THE RE-SIZED CORE (against the ACCUMULATED moment and the")
+    print("  tangent model's free span)")
     print()
     print("     %-5s %9s %10s %10s %10s %10s"
           % ("unit", "T (N)", "M (N*mm)", "L_free", "the V29's", "the V30's"))
@@ -150,6 +221,11 @@ def main() -> int:
     total = 0.0
     for j in range(n - 1):
         d = g[j]
+        # *** THE MOMENT IS THE ACCUMULATED ONE. *** The core carries
+        # the whole tip-ward load, so span j's moment is the sum of the
+        # moments of the drums 0..j. The V29's law used the LOCAL
+        # moment, which under-sizes the core towards the root. See
+        # [[v30-the-core-law-must-use-the-accumulated-moment]].
         sig = 4.0 * d["the_m"] / (math.pi * d["the_r_core"] ** 3)
         worst_sig = max(worst_sig, sig)
         # *** ONLY THE JOINTS COUNT: 42 drums but 41 joints (the tip
@@ -183,13 +259,21 @@ def main() -> int:
     worst_j = 0
     for j in range(n):
         d = g[j]
+        if d["the_l_bond"] <= 0.0:
+            # *** THE ROOT DRUM HAS NO BOND. *** It is the rigid root
+            # assembly: the core runs through it and is held by the
+            # pod's flange, so the root's whole moment is reacted
+            # THERE -- not by a shear bond. So there is no shear to
+            # check on it, and it must be skipped rather than
+            # divided by zero.
+            continue
         area = 2.0 * math.pi * d["the_r_core"] ** 2 * d["the_l_bond"]
         tau = d["the_m"] / area
         margin = TAU_ALLOW / tau
         if margin < worst:
             worst = margin
             worst_j = j
-        if j % 7 == 0 or j == n - 1:
+        if j % 7 == 0:
             print("     %-5d %10.2f %10.4f %10.3f %10.2f %10.3f %8.1fx"
                   % (j, d["the_m"], d["the_r_core"], d["the_l_bond"],
                      area, tau, margin))
@@ -197,6 +281,8 @@ def main() -> int:
     print("     *** THE WORST MARGIN IS %.1fx (the joint %d): THE BOND"
           % (worst, worst_j))
     print("     *** IS NOT THE PROBLEM. THE MISSING LOAD PATH WAS. ***")
+    print("     *** (the root drum has NO bond: the pod's flange holds")
+    print("     *** the core and reacts the root's whole moment.) ***")
     print()
 
     # ---- 3. the bond's compliance cost ----------------------------------
@@ -211,16 +297,18 @@ def main() -> int:
     over = 0
     for j in range(n):
         d = g[j]
+        if d["the_l_bond"] <= 0.0:
+            continue          # the root drum: no bond, no loss
         loss = 0.8024 * d["the_l_bond"] / d["the_l_free"]
         worst_loss = max(worst_loss, loss)
         if loss > LOSS_ALLOW:
             over += 1
     print("     the worst is %.2f %% (the tip, the shortest free span)"
           % (100 * worst_loss))
-    print("     the root's is %.2f %%."
-          % (100 * 0.8024 * g[-1]["the_l_bond"] / g[-1]["the_l_free"]))
+    print("     the root joint's is %.2f %%."
+          % (100 * 0.8024 * g[-2]["the_l_bond"] / g[-2]["the_l_free"]))
     print("     %d of %d joints exceed the %.0f %% target."
-          % (over, n, 100 * LOSS_ALLOW))
+          % (over, n - 1, 100 * LOSS_ALLOW))
     print()
 
     # ---- 4. the rod's volume and mass ------------------------------------
@@ -259,7 +347,15 @@ def main() -> int:
         "the_worst_stress_mpa": worst_sig,
         "the_margin": STRENGTH / worst_sig,
         "the_tip_r_mm": g[0]["the_r_core"],
-        "the_root_r_mm": g[-1]["the_r_core"],
+        # *** THE ROOT DRUM's CORE (j = 41), WHICH IS A DIFFERENT PART
+        # *** FROM THE LAST JOINT's CORE (j = 40). *** The root drum is
+        # *** the rigid root assembly: it carries the whole root
+        # *** moment into the pod, so its core is fatter. The two
+        # *** modules used to report these two under the SAME key
+        # *** ("the_root_r_mm"), with different meanings -- so a
+        # *** downstream reader could not tell them apart.
+        "the_root_drum_r_mm": g[-1]["the_r_core"],
+        "the_root_joint_r_mm": g[-2]["the_r_core"],
         "the_worst_shear_margin": worst,
         "the_worst_compliance_loss": worst_loss,
         "the_rod_volume_mm3": v30_vol,

@@ -371,6 +371,11 @@ class Layout29:
     #: deliver the paper's shape. When it is set, it is the law the
     #: bore, the gap and the core all follow.
     core_law: object = None
+    #: the bore's law, as a function of x. **None MEANS THE V29's
+    #: BORE**: `r_core + 0.02`. When it is set it is the law the build
+    #: used, and `bore_radius_at` follows it. (The V30's bore also
+    #: holds the core's SAG, so it is bigger than the V29's.)
+    bore_law: object = None
 
     def unit(self, i: int) -> Unit29:
         return self.units[i]
@@ -388,6 +393,14 @@ class Layout29:
                    ELASTIC_MIN_HALF_THICK)
 
     def bore_radius_at(self, x: float) -> float:
+        """The bore's radius at the axial position x.
+
+        **THE BORE'S LAW IS THE PLUGIN'S, WHEN THERE IS ONE.** The
+        V30's bore holds the core's SAG as well as the core, so it is
+        bigger than the V29's `r_core + 0.02`.
+        """
+        if self.bore_law is not None:
+            return self.bore_law(x)
         return self.core_radius_at(x) + CORE_PRINTABLE_PAD
 
     def radius_at(self, x: float) -> float:
@@ -457,7 +470,7 @@ def _cell_profile(sh, xl: float) -> float:
     return sh["h_j"] * (sh["c_j"] - xl) / (sh["c_j"] - sh["b_j"])
 
 
-def _build(b: float, p: float, a: float, core=None):
+def _build(b: float, p: float, a: float, core=None, bore_law=None):
     """Lay out the units, their trims, their gaps and the arm's span.
 
     **THE CORE'S LAW IS A PLUGIN.** `core` is either None -- the
@@ -471,6 +484,20 @@ def _build(b: float, p: float, a: float, core=None):
     the lengths are what the core's law is sized from. So the plugin
     is applied as a FIXED POINT: the build runs, the caller recomputes
     the radii from the new lengths, and the build runs again.
+
+    *** AND THE BORE'S LAW IS A SECOND PLUGIN (2026-11-25). ***
+    `bore_law` is a callable that takes an axial position and returns
+    the bore's radius there. **WHEN IT IS None THE BEHAVIOUR IS
+    EXACTLY THE V29's** -- `r_bore = r_core + CORE_PRINTABLE_PAD` --
+    so the V29's numbers do not move.
+
+    It exists for the V30, whose core is a CURVE and whose drums are
+    STRAIGHT: the core leaves the drum's axis by the sag as it travels
+    through the bore, so the bore must be `r_core + sag + clearance`,
+    not `r_core + 0.02`. The V29's bore cannot hold a curving core at
+    all (the sag is 225x its clearance at the root).
+
+    See `v30_layout.py`.
     """
     dth = DTHETA_DEG
     eb = math.exp(2.0 * math.pi * b)
@@ -514,6 +541,8 @@ def _build(b: float, p: float, a: float, core=None):
             return radii[-1]
 
     def bore_r(x):
+        if bore_law is not None:
+            return bore_law(x)
         return core_r(x) + CORE_PRINTABLE_PAD
 
     # ---- the placement, iterated ---------------------------------------
@@ -749,7 +778,7 @@ def _core_law_callable(lay, drive, e):
     return law
 
 
-def solve(*, verbose: bool = True, core_law=None) -> Layout29:
+def solve(*, verbose: bool = True, core_law=None, bore_law=None):
     """Solve the layout.
 
     **THE CORE'S LAW IS OPTIONAL.** Without it, the layout uses its own
@@ -764,6 +793,12 @@ def solve(*, verbose: bool = True, core_law=None) -> Layout29:
     the build runs, the law is recomputed from the new lengths, and
     the build runs again, until it stops moving.
 
+    *** AND THE BORE'S LAW IS A SECOND, OPTIONAL PLUGIN (2026-11-25).
+    *** `bore_law` is a callable that takes an axial position and
+    returns the bore's radius there. **Without it the bore is exactly
+    the V29's**, so the V29's numbers do not move. It exists for the
+    V30, whose bore must also hold the core's SAG.
+
     THE FIXED POINT
     ---------------
     `core_law` is a callable that takes the list of units' lengths and
@@ -777,7 +812,7 @@ def solve(*, verbose: bool = True, core_law=None) -> Layout29:
     def build(p, core=None):
         sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
         a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
-        return _build(b, p, a, core)
+        return _build(b, p, a, core, bore_law)
 
     # ---- p: the length, including the gaps ---------------------------
     lo, hi = 0.02, 0.98
@@ -808,7 +843,7 @@ def solve(*, verbose: bool = True, core_law=None) -> Layout29:
             def span_at(pp, cc):
                 sh = _layout_shapes(1.0, b, pp, DTHETA_DEG, N_UNITS)
                 aa = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
-                return _build(b, pp, aa, cc)[1]
+                return _build(b, pp, aa, cc, bore_law)[1]
 
             if core is None:
                 # the first pass: the bare layout, to get a starting p
@@ -836,7 +871,8 @@ def solve(*, verbose: bool = True, core_law=None) -> Layout29:
             # ---- the build with the current p and core ----
             sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
             a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
-            rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core)
+            rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core,
+                                                           bore_law)
 
             if core is None:
                 # the law needs the units, so build them first
@@ -858,7 +894,8 @@ def solve(*, verbose: bool = True, core_law=None) -> Layout29:
         # the final build with the settled core
         sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
         a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
-        rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core)
+        rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core,
+                                                       bore_law)
     else:
         rows, span, l_vtip, taper, m_core, cf = build(p)
     sh = _layout_shapes(1.0, b, p, DTHETA_DEG, N_UNITS)
@@ -899,7 +936,7 @@ def solve(*, verbose: bool = True, core_law=None) -> Layout29:
         core_scale=m_core, core_r_tip=units[0].core_r,
         core_r_root=units[-1].core_r,
         gap_factor=gap_factor(DTHETA_DEG), units=tuple(units),
-        core_law=the_core_law)
+        core_law=the_core_law, bore_law=bore_law)
 
     if verbose:
         report(lay)

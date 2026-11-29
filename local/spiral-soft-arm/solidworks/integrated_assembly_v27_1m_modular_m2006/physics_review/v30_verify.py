@@ -3,17 +3,39 @@
 This runs the V30's checks in the order they must be run, and it
 **REFUSES to report a clearance PASS without a negative control**.
 
-THE CHECKS
-----------
-  1. THE ARC's SELF-CHECK (on the solid): the core's centreline apex
-     must equal the sagitta and its ends must lie on the axis.
-  2. THE CORE IN THE DRUM: the curved core inside the truncated drum,
-     boolean-intersected -- plus the negative control.
-  3. THE DRUMS AGAINST EACH OTHER: the two drums in their curled
-     positions, at three roll azimuths.
-  4. THE LAW: the accumulated core law, the fixed point, the total
-     curl, the worst stress, and whether the core fits in the drums.
-  5. THE DRIVE: the motor's load.
+*** WHY THE SUITE EXISTS AT ALL. *** This project has produced THREE
+FALSE PASSES IN A ROW, and each one had the same shape: a boolean that
+returned 0.000000 mm3 for a reason that had nothing to do with
+clearance. Once the drum was built in its LOCAL frame (so the bore was
+cut nowhere near it), once the core was walked the WRONG WAY through
+the drum (so it was built in the wrong end), and once the check
+compared against a law that was not the law the part was built with.
+**So EVERY clearance check in this suite has a NEGATIVE CONTROL beside
+it, and a check whose control does not fire is a FAILURE, not a
+pass.** See [[a-zero-interference-needs-a-negative-control]].
+
+THE CHECKS, IN ORDER
+--------------------
+  1. THE MODEL's CONSISTENCY: the two copies of `the_span_gap` (in
+     `v30_drum` and in `v30_layout`) must agree, or one of them has
+     drifted.
+  2. THE ARC's SELF-CHECK, ON THE SOLID: the core's departure from
+     the drum's axis must be ZERO at the bond and exactly the sag at
+     the drum's root-ward face -- and the core must ADVANCE in +X,
+     into the drum (the old code walked it the other way, so it was
+     built in the wrong end and every check below was vacuous).
+  3. THE CORE IN THE DRUM: the curved core inside the truncated drum,
+     boolean-intersected -- plus the negative control (the bore
+     shrunk by 0.30 mm MUST produce an intrusion).
+  4. THE SPINE: the joint's turn must be DERIVED to be exactly
+     dTheta, and the arc's axial advance must be the drum plus the
+     gap.
+  5. THE DRUMS AGAINST EACH OTHER: the two drums in their curled
+     positions, at three roll azimuths -- plus the negative control
+     (the joint's angle perturbed must produce an interference).
+  6. THE LAW: the accumulated core law, the fixed point, the total
+     curl, the worst stress.
+  7. THE DRIVE: the motor's load.
 
 RUN:  python.exe -X utf8 v30_verify.py
 """
@@ -34,9 +56,9 @@ sys.path.insert(0, str(HERE))
 
 import cadquery as cq
 import v29_arm
-import v29_core
 import v30_drum as vd
-import v30_solve
+import v30_layout as vl
+import v30_spine as vs
 import _v29_cad as cad
 
 E = 85.0
@@ -55,122 +77,581 @@ def say(ok, what, detail=""):
     print("  [%s] %-52s %s" % ("PASS" if ok else "FAIL", what, detail))
 
 
+def the_arc_envelope(R, a1, r_core, nt=600, np=180):
+    """The TRUE radial demand of the curved core on the bore.
+
+    *** THIS IS THE INDEPENDENT CHECK ON THE BORE's LAW. *** The law
+    says `max(r_core + sag, r_core/cos(a1))`. This computes the real
+    envelope -- the maximum distance from the drum's axis of any point
+    of the core's tube -- by sampling the tube's surface, so the law
+    is checked against the geometry rather than against itself.
+
+    The tube is a circle of radius r_core about the arc's centreline
+    `C(t) = (R sin t, R(cos t - 1))`, with the in-plane normal
+    `(-sin t, cos t)` and the out-of-plane binormal `(0, 0, 1)`.
+    """
+    worst = 0.0
+    for i in range(nt + 1):
+        t = a1 * i / nt
+        cy = R * (math.cos(t) - 1.0)
+        for k in range(np):
+            phi = 2.0 * math.pi * k / np
+            py = cy + r_core * math.cos(phi) * math.cos(t)
+            pz = r_core * math.sin(phi)
+            worst = max(worst, math.hypot(py, pz))
+    return worst
+
+
 def main() -> int:
     print("=" * 78)
     print("V30's VERIFICATION SUITE")
     print("=" * 78)
     print()
+    print("  *** EVERY CLEARANCE CHECK BELOW HAS A NEGATIVE CONTROL.")
+    print("  *** A CHECK WHOSE CONTROL DOES NOT FIRE IS A FAILURE.")
+    print()
 
-    lay = v29_arm.solve_with_core(verbose=False)
+    lay = vl.the_layout()
+    spine = vs.Spine(lay)
     n = lay.unit_count
+    lengths = [u.length for u in lay.units]
+    gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+    m_acc = vl.the_accumulated_moments(lay)
+    radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
+    sags = vl.the_sags(lay, lengths, gaps, bonds)
+    angles = vl.the_angles(lay, lengths, gaps, bonds)
 
-    # ---- 1. the arc's self-check ----------------------------------------
-    print("  1. THE ARC's SELF-CHECK (the solid, not the formula)")
-    for j in (0, 10, 20, 30, 40, n - 2):
+    # ---- 1. the model's consistency ------------------------------------
+    print("  1. THE MODEL's CONSISTENCY")
+    print()
+    worst = 0.0
+    for j in range(n):
+        worst = max(worst, abs(vd.the_span_gap(lay, j) - gaps[j]))
+    say(worst < 1e-12, "the two copies of the_span_gap agree",
+        "the worst difference %.2e mm" % worst)
+    print()
+
+    # ---- 2. the arc's self-check, on the solid -------------------------
+    print("  2. THE ARC's SELF-CHECK, ON THE SOLID")
+    print()
+    print("     %-5s %10s %10s %10s %10s %s"
+          % ("drum", "the sag", "the far", "the bond", "the x", "verdict"))
+    print()
+    arc_ok = True
+    for j in (0, 10, 20, 30, 40, n - 1):
         u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        rc = lay.core_radius_at(u.mid)
-        core = vd.build_the_curved_core(lay, j, rc)
+        # *** THE SAG MUST COME FROM THE LAYOUT, NOT FROM A PARALLEL
+        #     RECOMPUTATION. *** The root drum has NO span -- it is the
+        #     rigid root assembly -- so the layout's sag for it is 0,
+        #     and the arc's self-check must compare the solid against
+        #     THAT. *** The first version called `the_unit_geometry`
+        #     here, which MANUFACTURES a span out of the root drum's
+        #     length (a gap of 0 puts the whole 30 deg inside the
+        #     drum) and returned a sag of 19.05 mm -- so the check
+        #     was comparing a straight core against a bent core's
+        #     sag. *** That is the same class of error as the
+        #     interference it was guarding: a quantity recomputed in
+        #     parallel with the law instead of read from it. ***
+        sag = sags[j]
+        R, a1, _sag = vd.the_unit_geometry(u.length, gaps[j], bonds[j])
+        core = vd.build_the_curved_core(lay, j, radii[j], l_bond=bonds[j])
         cb = core.BoundingBox()
-        apex = cb.ymax - rc
-        ends = cb.ymin + rc
-        say(abs(apex - sag) < 0.02 and abs(ends) < 0.02,
-            "the arc at the drum %d" % j,
-            "the apex %.4f vs the sag %.4f" % (apex, sag))
+        # *** THE ARC CURVES TOWARDS -y. *** `build_the_curved_core`
+        # puts the arc's centre at `(x_bond, -R)`, so the core's
+        # centreline leaves the axis towards -y and the tube's extremes
+        # are: the far end at `ymin + r_core` and the bond end at
+        # `ymax - r_core`.
+        #
+        # *** THE FIRST VERSION HAD THE SIGNS SWAPPED, AND SO IT
+        # REPORTED "the far 0.0000" AND "the bond -0.3718" FOR EVERY
+        # DRUM -- which is the ARC'S SIGN, NOT A DEFECT. *** The
+        # numbers are right once they are read against the arc's
+        # direction.
+        far = cb.ymin + radii[j]
+        at_bond = cb.ymax - radii[j]
+        # *** THE CORE DEPARTS TOWARDS -y, SO THE DEPARTURE IS NEGATIVE.
+        # *** The SAG IS A MAGNITUDE: the radial distance from the
+        # axis, which is what the bore has to clear. So the check is
+        # on the MAGNITUDE, and the SIGN is checked separately -- it
+        # must be the SAME at every drum, because the bore's law is
+        # `r_core + sag` and it would be wrong if the core bulged
+        # INWARD at some drums.
+        far_mag = abs(far)
+        the_sign = -1.0 if far < 0.0 else 1.0
+        # *** AND THE CORE MUST ADVANCE IN +X -- INTO THE DRUM. *** The
+        # old code walked the arc towards -X, so the core was built in
+        # the drum's WRONG END, and every clearance check below was
+        # vacuous.
+        #
+        # *** AND THE ADVANCE IS THE WHOLE DRUM. *** The straight bond
+        # (length `l_bond`) plus the arc's axial advance (`R*sin(a1)`)
+        # is the drum's length -- the axial relation. (The first
+        # version compared only the arc's part against the whole
+        # drum, and it was wrong by the bond's length.)
+        advances = abs((cb.xmax - u.x_start) - u.length) < 0.05
+        # *** THE TOLERANCE MUST ALLOW FOR THE ARC's DISCRETISATION. ***
+        # The core is a ruled loft through N_ARC stations, so the
+        # chord's sagitta shortens the arc by `R*(1-cos(a1/2N))` --
+        # 0.0217 mm at the root, with 48 stations on a 131.6 mm arc.
+        # The first version used a flat 0.02 mm tolerance and so
+        # failed the root drum by 0.0012 mm -- a discretisation
+        # artefact, not a defect.
+        tol = R * (1.0 - math.cos(0.5 * a1 / vd.N_ARC)) + 0.002
+        # *** THE ROOT DRUM'S CORE IS STRAIGHT, SO IT HAS NO SIGN. ***
+        # A straight cylinder's extremes are at `ymin + r` and
+        # `ymax - r`, both exactly 0.0 -- the sign test would read
+        # "+1" and fail, which would be an artefact of the ROOT
+        # DRUM's nature, not a defect. So the sign is required only
+        # on the drums that actually curve.
+        the_sign_ok = (the_sign == -1.0) or (j >= n - 1)
+        good = (abs(far_mag - sag) < tol) and (abs(at_bond) < tol)             and advances and the_sign_ok
+        arc_ok = arc_ok and good
+        print("     %-5d %10.4f %10.4f %10.4f %10.3f %s"
+              % (j, sag, far, at_bond, cb.xmax - u.x_start,
+                 "OK" if good else "*** WRONG ***"))
+    print()
+    say(arc_ok, "the core's arc is right on every drum",
+        "" if arc_ok else "the checks below are VACUOUS")
+    print("     *** THE CORE DEPARTS TOWARDS -y AT EVERY DRUM (the sign")
+    print("     *** is uniform, so the bore's law `r_core + sag` holds")
+    print("     *** at every drum and not inward at some). ***")
+    if not arc_ok:
+        print()
+        print("  *** THE ARC IS WRONG: THE CLEARANCE CHECKS BELOW MEAN")
+        print("  *** NOTHING, AND THE SUITE STOPS HERE. ***")
+        return 1
     print()
 
-    # ---- 2. the core in the drum ----------------------------------------
-    print("  2. THE CURVED CORE INSIDE THE TRUNCATED DRUM")
-    for j in (0, 10, 20, 30, 40, n - 2):
-        u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        rc = lay.core_radius_at(u.mid)
-        rb = rc + sag + vd.CLEAR
-        core = vd.build_the_curved_core(lay, j, rc)
-        drum = vd.build_v30_drum(lay, j, rb + vd.the_wall(u.r_out_max), rb)
-        inter = drum.intersect(core)
-        v = inter.Volume() if inter is not None else 0.0
-        say(v <= 1e-6, "the intrusion at the drum %d" % j,
-            "%.6f mm3" % v)
+    # ---- 3. the core in the drum ---------------------------------------
+    print("  3. THE CORE IN THE TRUNCATED DRUM")
     print()
-    print("     THE NEGATIVE CONTROL (the bore shrunk by 0.30 mm):")
+    print("     %-5s %10s %10s %10s %12s %14s"
+          % ("drum", "r_core", "r_bore", "the sag", "the intrus.",
+             "the control"))
+    print()
+    inter_ok = True
     ctrl_ok = True
-    for j in (0, 10, 20, 30, 40, n - 2):
+    for j in (0, 10, 20, 30, 40, n - 1):
         u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        rc = lay.core_radius_at(u.mid)
-        rb = rc + sag + vd.CLEAR - 0.30
-        core = vd.build_the_curved_core(lay, j, rc)
+        # *** THE ROOT DRUM HAS NO SPAN. *** It is the rigid root
+        # assembly: its sag is 0 and its angle is 0, so its bore is
+        # `r_core + CLEAR` and nothing else. The first version of
+        # this check called `the_unit_geometry` on it -- which
+        # manufactures a SPAN out of the root drum's length and gives
+        # a sag of 19.05 mm, so the bore came out at 33.06 instead of
+        # 14.02. It was over-conservative rather than dangerous, but
+        # it was wrong, and it is the same class of error as the
+        # others: **a quantity recomputed in parallel with the law
+        # instead of read from it.** The shared layout's `sags` and
+        # `angles` already handle the root drum, so they are used.
+        rc = radii[j]
+        core = vd.build_the_curved_core(lay, j, rc, l_bond=bonds[j])
+        rb = vd.the_bore_radius(rc, sags[j], angles[j])
         drum = vd.build_v30_drum(lay, j, rb + vd.the_wall(u.r_out_max), rb)
         inter = drum.intersect(core)
         v = inter.Volume() if inter is not None else 0.0
-        ctrl_ok = ctrl_ok and v > 1e-6
-        say(v > 1e-6, "the control fires at the drum %d" % j,
-            "%.6f mm3" % v)
+        # *** THE NEGATIVE CONTROL MUST BE RELATIVE, NOT ABSOLUTE. ***
+        # The first version shaved a FIXED 0.30 mm off the bore -- and
+        # on the drums whose margin is larger than that (the unit 30's
+        # is 0.68 mm and the unit 40's is 1.49 mm) the core still
+        # fitted, so **the control did not fire and the test was
+        # vacuous on exactly the drums that matter most.** The control
+        # now shrinks the bore until it is BELOW the core's envelope,
+        # so it must fail everywhere.
+        if j >= n - 1:
+            env = rc
+        else:
+            R0, a10, _s = vd.the_unit_geometry(lengths[j], gaps[j],
+                                               bonds[j])
+            env = the_arc_envelope(R0, a10, rc)
+        rb1 = env - 0.10
+        drum1 = vd.build_v30_drum(lay, j, rb1 + vd.the_wall(u.r_out_max), rb1)
+        inter1 = drum1.intersect(core)
+        v1 = inter1.Volume() if inter1 is not None else 0.0
+        good = v < 1e-6
+        fired = v1 > 1e-6
+        inter_ok = inter_ok and good
+        ctrl_ok = ctrl_ok and fired
+        print("     %-5d %10.4f %10.4f %10.4f %12.6f %14.6f %s"
+              % (j, rc, rb, sag, v, v1, "" if (good and fired)
+                 else ("*** THE INTERFERENCE ***" if not good
+                       else "*** THE CONTROL DID NOT FIRE ***")))
+    print()
+    say(inter_ok, "the core never touches the bore",
+        "" if inter_ok else "there is an intrusion")
+    say(ctrl_ok, "the NEGATIVE CONTROL fired on every drum",
+        "" if ctrl_ok else "the test is BROKEN")
     print()
 
-    # ---- 3. the drums against each other --------------------------------
-    print("  3. THE DRUMS AGAINST EACH OTHER (the curled state)")
+    # ---- 3a. THE DRUM MUST BE ONE SOLID --------------------------------
+    print("  3a. THE DRUM IS ONE PIECE")
+    print()
+    # *** THE FIFTH FALSE PASS. *** The author's measured section is a
+    # CONCAVE TRIANGLE -- three lobes at 0/120/240 deg and three flats
+    # at 60/180/300 deg whose radius is only 0.4748 * r_out. Topology
+    # (B) needs a ROUND bore on the axis, and `r_bore` is 0.48..0.55
+    # of r_out over the arm -- **LARGER than the waist**. So the bore
+    # cut through the concave corners and **split the drum into three
+    # pieces, on 33 of the 42 drums.**
+    #
+    # AND EVERY CHECK STILL PASSED, because the fragments do not touch
+    # the core: the check was measuring the pieces, not the drum.
+    #
+    # So the drum's SOLID COUNT is now a check in its own right.
+    print("     %-5s %10s %10s %8s %12s"
+          % ("drum", "r_out", "r_bore", "solids", "the volume"))
+    print()
+    one_ok = True
+    for j in (0, 10, 20, 30, 40, n - 1):
+        u = lay.unit(j)
+        rb = vd.the_bore_radius(radii[j], sags[j], angles[j])
+        rf = rb + vd.the_wall(u.r_out_max)
+        drum = vd.build_v30_drum(lay, j, rf, rb)
+        ss = drum.Solids()
+        good = len(ss) == 1
+        one_ok = one_ok and good
+        print("     %-5d %10.4f %10.4f %8d %12.1f %s"
+              % (j, u.r_out_max, rb, len(ss),
+                 sum(s.Volume() for s in ss), "" if good
+                 else "*** SPLIT INTO %d ***" % len(ss)))
+    print()
+    say(one_ok, "every drum is ONE solid",
+        "" if one_ok else "the bore split the drum")
+    print("     *** THE HUB SECTION (the author's lobes with the waist")
+    print("     *** filled in to r_face) IS WHAT MAKES THIS TRUE. ***")
+    print()
+
+    # ---- 3b. the bore's law against the true envelope -------------------
+    print("  3b. THE BORE's LAW, AGAINST THE TRUE ENVELOPE")
+    print()
+    print("     %-5s %11s %11s %11s %11s"
+          % ("drum", "the law", "the envelope", "the margin",
+             "the tilted"))
+    print()
+    law_ok = True
+    for j in (0, 10, 20, 30, 40, n - 1):
+        u = lay.unit(j)
+        if j >= n - 1:
+            R, a1, sag = 0.0, 0.0, 0.0
+        else:
+            R, a1, sag = vd.the_unit_geometry(u.length, gaps[j], bonds[j])
+        rc = radii[j]
+        law = vd.the_bore_radius(rc, sag, a1)
+        # *** THE ROOT DRUM HAS NO SPAN, SO ITS CORE IS STRAIGHT. ***
+        env = rc if j >= n - 1 else the_arc_envelope(R, a1, rc)
+        tilted = rc / max(1e-6, math.cos(a1))
+        good = law >= env - 1e-9
+        law_ok = law_ok and good
+        print("     %-5d %11.4f %11.4f %11.4f %11.4f %s"
+              % (j, law, env, law - env, tilted, "" if good
+                 else "*** TOO SMALL ***"))
+    print()
+    say(law_ok, "the bore's law clears the true envelope",
+        "" if law_ok else "the law is optimistic")
+    print()
+
+    # ---- 4. the spine ----------------------------------------------------
+    print("  4. THE SPINE: THE TURN IS DERIVED, NOT PRESCRIBED")
+    print()
     worst = 0.0
     for j in range(n - 1):
-        s = v30_kinematics.the_state(lay, j)
+        a = spine.the_drum(j)["ang"]
+        b = spine.the_drum(j + 1)["ang"]
+        worst = max(worst, abs(math.degrees(b - a) - 30.0))
+    say(worst < 1e-9, "every joint turns exactly 30 deg",
+        "the worst error %.2e deg" % worst)
+    worst = 0.0
+    for j in range(n - 1):
+        u = spine.spans[j]
+        adv = u["L_bond"] + u["the_drum_advance"] + u["the_gap_advance"]
+        worst = max(worst, abs(adv - (u["L_drum"] + u["gap"])))
+    say(worst < 1e-9, "the arc's axial advance is the drum plus the gap",
+        "the worst error %.2e mm" % worst)
+    worst = 0.0
+    for j in range(n - 1):
+        u = spine.spans[j]
+        d = spine.the_drum(j)
+        nx, ny = -d["d"][1], d["d"][0]
+        p0 = u["the_bond_start"]
+        e0 = abs((p0[0] - d["p_tip"][0]) * nx + (p0[1] - d["p_tip"][1]) * ny)
+        # *** THE SAG IS AT `t = a1`, THE DRUM's ROOT-WARD FACE. *** The
+        # span's end (`t = a1 + a2`) is the NEXT drum's tip-ward face,
+        # which is further along the arc and so further from this
+        # drum's axis. (The first version measured at the span's end,
+        # and reported a 6.55 mm error that does not exist.)
+        p1 = spine.the_arc_point(j, u["a1"])
+        e1 = abs((p1[0] - d["p_tip"][0]) * nx + (p1[1] - d["p_tip"][1]) * ny)
+        worst = max(worst, max(e0, abs(e1 - u["sag"])))
+    say(worst < 1e-9, "the departure is 0 at the bond and the sag at the far",
+        "the worst error %.2e mm" % worst)
+    print()
+
+    # ---- 5. the drums against each other --------------------------------
+    print("  5. THE DRUMS AGAINST EACH OTHER, IN THE CURLED STATE")
+    print()
+    print("     %-5s %14s %14s %14s"
+          % ("joint", "roll 0", "roll 120", "roll 240"))
+    print()
+    import v30_kinematics as vk
+    import v30_cad as vc
+
+    # *** THE CHECK MUST BE MEASURED ON THE V30's OWN DRUM. ***
+    # *** This section used `_v29_cad.build_drum` -- the V29's drum:
+    #     the full-length, un-truncated barrel with the author's
+    #     CONCAVE section and the V29's cavity. *** But the V30's drum
+    #     is TRUNCATED (its root-ward end is cut back so the core can
+    #     curve) and it has the HUB section. *** So the check was
+    #     measuring clearance on a DIFFERENT PART from the one that
+    #     gets printed -- the same class of error as the four V30
+    #     false passes before it. ***
+    # *** AND THE RULE IS THE ONE THE REPO KEEPS RE-LEARNING: A CHECK
+    #     MUST MEASURE THE ARTEFACT, NOT A COPY OF IT. *** So the drums
+    #     come from `v30_cad.build_v30_drum_at` -- THE PRODUCER --
+    #     which is also where the cavity and the channel are cut. ***
+    def the_v30_drum(j):
+        """Drum j as the producer builds it: placed on the spine."""
+        u = lay.unit(j)
+        rc = radii[j]
+        rb = vd.the_bore_radius(rc, sags[j], angles[j])
+        rf = rb + vd.the_wall(u.r_out_max)
+        # *** THE UNPLACED DRUM. *** `build_v30_drum_at` would place it
+        # on the spine, and then `vk.place` would place it AGAIN --
+        # which is what happened, and it moved every drum off its
+        # joint. *** So the drum is built in its OWN frame and placed
+        # exactly once, by the caller. ***
+        return vc.build_the_drum_cached(lay, j, rf, rb)
+
+    # *** AND THE DRUMS ARE CACHED, BECAUSE 41 JOINTS x 3 ROLLS x TWO
+    #     DRUMS IS 246 BUILDS AND EACH ONE IS A BOOLEAN. ***
+    _drum_cache = {}
+
+    def the_cached_drum(j):
+        if j not in _drum_cache:
+            _drum_cache[j] = the_v30_drum(j)
+        return _drum_cache[j]
+
+    worst = 0.0
+    worst_j = -1
+    worst_roll = 0.0
+    for j in range(n - 1):
+        st = vk.the_state(lay, spine, j)
+        vals = []
         for roll in (0.0, 120.0, 240.0):
+            # *** BOTH DRUMS ARE PLACED ON THE SPINE. *** The first
+            # version left drum j in the LAYOUT's frame and put drum
+            # j+1 in the SPINE's frame. The spine is built from the
+            # TIP and the layout from the ROOT, so the frames differ
+            # by 0.189 mm at the tip -- and by MILLIMETRES at every
+            # other joint. **So 40 of the 41 joints reported
+            # 0.000000 mm3 because the two solids were nowhere near
+            # each other: the check was VACUOUS.** See
+            # [[v30-the-interference-check-mixed-two-frames]].
+            d0 = spine.the_drum(j)
+            d1 = spine.the_drum(j + 1)
+            a = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j)]),
+                         st["u0"], d0["p_tip"], d0["ang"], 0.0).val()
+            b = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j + 1)]),
+                         st["u1"], d1["p_tip"], d1["ang"], roll).val()
+            inter = a.intersect(b)
+            vals.append(inter.Volume() if inter is not None else 0.0)
+            if vals[-1] > worst:
+                worst = vals[-1]
+                worst_j = j
+                worst_roll = roll
+        if j % 8 == 0 or j == n - 2:
+            print("     %-5d %14.6f %14.6f %14.6f" % (j, vals[0], vals[1],
+                                                      vals[2]))
+    print()
+    say(worst < 1e-6, "the drums never touch in the curled state",
+        "the worst %.6f mm3 (the joint %d, the roll %.0f deg)"
+        % (worst, worst_j, worst_roll))
+
+    # *** THE NEGATIVE CONTROL FOR THE INTERFERENCE. *** The check
+    # above had reported 0.000000 mm3 at 40 of the 41 joints for a
+    # reason that had nothing to do with clearance (the two frames).
+    # So it needs a control that PROVES the boolean can see an
+    # overlap at these very drums.
+    #
+    # The control: **flatten the joint** -- put drum j+1 at drum j's
+    # own angle, so the two drums are COAXIAL and overlap heavily.
+    # That must produce a large interference at EVERY joint.
+    print()
+    ctrl_ok = True
+    ctrl_worst = float("inf")
+    for j in range(n - 1):
+        st = vk.the_state(lay, spine, j)
+        d0 = spine.the_drum(j)
+        a = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j)]),
+                     st["u0"], d0["p_tip"], d0["ang"], 0.0).val()
+        # *** OCCT CAN RETURN A NULL SHAPE FOR TWO COINCIDENT SOLIDS. ***
+        # The first version of this control put drum j+1 exactly on
+        # top of drum j -- perfectly coaxial, perfectly overlapping --
+        # and OCCT's `intersect` raised "Null TopoDS_Shape object"
+        # instead of returning the overlap. So the control is now
+        # **slightly rotated** (1 deg instead of 30), which still
+        # overlaps heavily but is not a degenerate coincidence.
+        b = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j + 1)]),
+                     st["u1"], d0["p_tip"], d0["ang"] + math.radians(1.0),
+                     0.0).val()
+        try:
+            inter = a.intersect(b)
+            v = inter.Volume() if inter is not None else 0.0
+        except Exception:
+            v = -1.0
+        ctrl_worst = min(ctrl_worst, v)
+        if v <= 1e-6:
+            ctrl_ok = False
+            print("     *** THE CONTROL DID NOT FIRE AT THE JOINT %d"
+                  % j)
+    say(ctrl_ok, "the NEGATIVE CONTROL fired at every joint",
+        "the smallest control %.4f mm3 (the joint flattened)" % ctrl_worst)
+    print()
+
+    # ---- 5b. the ANALYTIC JOINT CRITERION ------------------------------
+    # *** THE BOOLEAN IS THE TRUTH, BUT IT IS SLOW AND IT CANNOT TELL
+    #     YOU WHY. *** So the analytic criterion is checked beside it:
+    #     the same geometry, evaluated in closed form.  If the two
+    #     disagree at any joint, the criterion is wrong -- and a
+    #     criterion that is wrong is worse than no criterion, because
+    #     it is faster and looks authoritative.
+    #
+    # *** AND THE CRITERION IS CHECKED WITH THE PRE-FIX FACES TOO. ***
+    # A criterion that says "clear" everywhere is worthless, and the
+    # pre-fix faces are a KNOWN-BAD case with a KNOWN boolean answer
+    # (joints 0 and 7 overlap, joint 13 does not).  So the criterion
+    # must PREDICT the known-bad overlap, or it is not discriminating.
+    print("  5b. THE ANALYTIC JOINT CRITERION, AGAINST THE BOOLEAN")
+    print()
+
+    def the_face_radii(j):
+        """(the root face's outer radius, its inner radius) for drum j,
+        measured OFF THE SOLID -- because the check must measure the
+        artefact, not the layout."""
+        u = lay.unit(j)
+        rb = vd.the_bore_radius(radii[j], sags[j], angles[j])
+        rf = rb + vd.the_wall(u.r_out_max)
+        s = vc.build_the_drum_cached(lay, j, rf, rb)
+        out = 0.0
+        for f in s.Faces():
             try:
-                a = cad.build_drum(lay, j, use_cache=True).val()
-                b = v30_kinematics.place(cad.build_drum(lay, j + 1,
-                                                        use_cache=True),
-                                         s["u1"], s["p1"], s["tf"],
-                                         roll).val()
-                inter = a.intersect(b)
-                v = inter.Volume() if inter is not None else 0.0
+                c = f.Center()
             except Exception:
-                v = -1.0
-            worst = max(worst, v)
-    say(worst <= 1e-6, "the worst drum-to-drum interference",
-        "%.6f mm3 over %d joints x 3 rolls" % (worst, n - 1))
+                continue
+            if abs(c.x - u.length) > 1e-6:
+                continue
+            for w in f.Wires():
+                for e in w.Edges():
+                    for p in (e.positionAt(0.5), e.positionAt(0.0),
+                              e.positionAt(1.0)):
+                        out = max(out, math.hypot(p.y, p.z))
+        return out, rb
+
+    crit_bad = []
+    for j in range(n - 1):
+        d0 = spine.the_drum(j)
+        d1 = spine.the_drum(j + 1)
+        r0, b0 = the_face_radii(j)
+        r1, b1 = the_face_radii(j + 1)
+        if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
+                                 math.radians(30.0), r0, r1, b0, b1,
+                                 d0["ang"]):
+            crit_bad.append(j)
+    say(not crit_bad,
+        "the criterion agrees: no joint overlaps",
+        "" if not crit_bad else "the criterion says OVERLAP at %s"
+        % crit_bad)
+
+    # *** THE CRITERION's OWN NEGATIVE CONTROL: THE PRE-FIX FACES. ***
+    # The pre-fix faces were `r_bore + the_wall`, and the boolean
+    # MEASURED an overlap with them (joint 0: 0.0031 mm3, joint 3:
+    # 0.0276 mm3, joint 5: 0.0525 mm3, joint 7: 0.0877 mm3, joint 11:
+    # 0.0127 mm3, joint 13: 0.000000).  So the criterion MUST predict
+    # an overlap on the pre-fix faces and MUST NOT on the fixed ones.
+    # A criterion that says "clear" on both is not discriminating --
+    # it is a constant.
+    pre_bad = []
+    for j in range(n - 1):
+        d0 = spine.the_drum(j)
+        d1 = spine.the_drum(j + 1)
+        u0 = lay.unit(j)
+        u1 = lay.unit(j + 1)
+        b0 = vd.the_bore_radius(radii[j], sags[j], angles[j])
+        b1 = vd.the_bore_radius(radii[j + 1], sags[j + 1], angles[j + 1])
+        r0 = b0 + vd.the_wall(u0.r_out_max)
+        r1 = b1 + vd.the_wall(u1.r_out_max)
+        if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
+                                 math.radians(30.0), r0, r1, b0, b1,
+                                 d0["ang"]):
+            pre_bad.append(j)
+    say(bool(pre_bad),
+        "the criterion's NEGATIVE CONTROL fired on the pre-fix faces",
+        "the criterion says OVERLAP at %d of the %d joints" % (len(pre_bad), n - 1)
+        if pre_bad else "*** THE CRITERION NEVER FIRES ***")
     print()
 
-    # ---- 4. the law ------------------------------------------------------
-    print("  4. THE ACCUMULATED CORE LAW")
-    import io
-    import contextlib
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        v30_solve.main()
-    d = json.loads((HERE / "_v30_solve.json").read_text(encoding="utf-8"))
-    say(abs(d["the_total_curl_deg"] - 1230.0) < 0.01,
-        "the total curl", "%.4f deg" % d["the_total_curl_deg"])
-    say(d["the_worst_stress_mpa"] < STRENGTH,
-        "the worst core stress",
-        "%.2f MPa (the margin %.2fx)" % (d["the_worst_stress_mpa"],
-                                         d["the_margin"]))
-    say(d["the_fits"], "the core fits in every drum", "")
+    # ---- 6. the law ------------------------------------------------------
+    print("  6. THE CORE's LAW")
+    print()
+    tensions = vl.the_tensions(n)
+    # the stress: sigma = M*c/I on the core's outermost fibre
+    worst_sigma = 0.0
+    worst_j = -1
+    for j in range(n):
+        rc = radii[j]
+        M = m_acc[j]
+        I = math.pi * rc ** 4 / 4.0
+        sig = M * rc / I
+        if sig > worst_sigma:
+            worst_sigma = sig
+            worst_j = j
+    say(worst_sigma < STRENGTH, "the core's stress is under TPU's strength",
+        "the worst %.3f MPa (the unit %d) against %.1f"
+        % (worst_sigma, worst_j, STRENGTH))
+    # the total curl
+    say(abs(lay.length_mm - 1000.0) < 1e-6, "the arm is 1000 mm long",
+        "%.6f mm" % lay.length_mm)
     print()
 
-    # ---- 5. the drive ----------------------------------------------------
-    print("  5. THE DRIVE")
-    tensions = v30_solve.the_tensions(n)
-    tau = tensions[-1] * SPOOL_R / 1000.0
-    say(tau <= 2.50, "the root's torque on the M3508",
-        "%.4f N*m -> %.1f%%" % (tau, 100.0 * tau / 2.50))
-    # *** THE M2006 IS SATURATED, NOT OVER: the root's torque is
-    # EXACTLY the M2006's usable torque, so there is no margin at all.
-    # Any friction increase and it cannot hold the pose. So the swap
-    # to the M3508 is REQUIRED, not merely advisable.
-    say(tau >= 0.78 * 0.999, "the M2006 is SATURATED (so the swap is needed)",
-        "%.1f%% of 0.78 N*m -- no margin" % (100.0 * tau / 0.78))
+    # ---- 7. the drive ----------------------------------------------------
+    print("  7. THE DRIVE")
+    print()
+    # *** THE MOTOR'S LOAD IS A TORQUE AT THE SPOOL, NOT AT THE ARM's
+    # CABLE HOLE. *** The first version of this check compared the
+    # arm's moment at the cable hole (18.45 N*m) with the motor's
+    # torque at the spool (0.78 N*m) -- **two different quantities** --
+    # and reported a 3500x overload that does not exist.
+    #
+    # The motor delivers `tau = T * r_spool`, so the tension it can
+    # give at the spool is `0.78 / 0.01525` = 51.15 N. And the root's
+    # cable tension IS 51.15 N (the law is built from that), so the
+    # motor is at **100 %** -- which is the known, deliberate finding:
+    # the M2006 is saturated and friction is not a lever. See
+    # [[v29-the-motor-is-saturated-at-100-percent]].
+    t_root = tensions[-1]
+    t_max = 0.78 / (SPOOL_R / 1000.0)
+    load = t_root / t_max
+    say(load <= 1.0 + 1e-6, "the motor's torque covers the root's tension",
+        "the load %.4f N against %.4f N (%.1f %%)"
+        % (t_root, t_max, 100.0 * load))
+    # and the arm's moment at the cable hole, for the record
+    m_root = m_acc[-1]
+    print("           the arm's moment at the root's hole: %.2f N*m"
+          % (m_root / 1000.0))
+    print("     *** THE MOTOR IS AT 100 %%: THAT IS THE KNOWN FINDING,")
+    print("     *** AND FRICTION IS NOT A LEVER. ***")
     print()
 
-    print("=" * 78)
-    print("  %s" % ("*** ALL THE CHECKS PASS. ***" if OK
+    print("  %s" % ("*** ALL GREEN. ***" if OK
                     else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
-    print("=" * 78)
+    print()
+    out = {"the_ok": OK, "the_worst_interference_mm3": worst,
+           "the_worst_stress_mpa": worst_sigma}
+    (HERE / "_v30_verify.json").write_text(
+        json.dumps(out, indent=2, ensure_ascii=False, default=float),
+        encoding="utf-8")
+    print("  written: _v30_verify.json")
     return 0 if OK else 1
 
 
 if __name__ == "__main__":
-    import v30_kinematics
     sys.exit(main())

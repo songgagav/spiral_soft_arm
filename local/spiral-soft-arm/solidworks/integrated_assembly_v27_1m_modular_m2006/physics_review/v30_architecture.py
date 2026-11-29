@@ -54,6 +54,8 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import v30_layout as vl
+
 E = 85.0
 STRENGTH = 35.0
 SAFETY = 2.0
@@ -67,24 +69,77 @@ LOSS_ALLOW = 0.02    # the boss may cost at most 2 % of the compliance
 
 
 def the_geometry():
-    import v29_arm
-    lay = v29_arm.solve_with_core(verbose=False)
+    """The layout, and the per-unit data.
+
+    *** EVERY NUMBER HERE IS READ FROM THE AUTHORITY. *** (2026-11-25)
+
+    This module used to REBUILD the core's radius from the LOCAL
+    moment over `L_eff = L_UNIT + gap`, and it read the gap with the
+    wrong index (`u.gap_before` instead of `gap_before(j+1)`), and it
+    hard-coded the tip's tension (3.89078) as a literal.
+
+    **So it reported a core that was not the one the layout was built
+    with, and a gap that was not the layout's gap.** The authority is
+    `v30_layout`: the radii, the bonds, the gaps and the tensions are
+    all read from it.
+
+    See [[v30-the-cad-and-the-verify-checked-the-wrong-layout]] and
+    [[a-check-must-measure-against-the-law-it-verifies]].
+    """
+    import v30_layout as vl
+    lay = vl.the_layout()
+    n = lay.unit_count
+    lengths = [u.length for u in lay.units]
+    gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+    m_acc = vl.the_accumulated_moments(lay)
+    radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
+    sags = vl.the_sags(lay, lengths, gaps, bonds)
     g = []
-    for j in range(lay.unit_count):
+    for j in range(n):
         u = lay.unit(j)
         g.append({
             "the_unit": j, "the_x_mm": u.x_start,
             "the_r_arm_mm": u.r_out_max, "the_a_mm": u.cable_hole_r,
-            "the_core_r_mm": lay.core_radius_at(u.mid),
-            "the_gap_mm": u.gap_before if j > 0 else u.length,
+            "the_core_r_mm": radii[j],
+            # *** THE GAP THAT SPAN j COVERS: THE ONE ROOTWARD OF DRUM
+            # *** j. *** The layout's `gap_before(k)` is the gap
+            # *** TIPWARD of unit k.
+            "the_gap_mm": gaps[j],
             "the_length_mm": u.length,
             "the_bore_r_mm": lay.bore_radius_at(u.mid),
+            "the_bond_mm": bonds[j],
+            "the_sag_mm": sags[j],
+            "the_m_acc": m_acc[j],
         })
     return lay, g
 
 
 def the_tensions(t_tip, n=N):
     return [t_tip * math.exp(MU * TH * j) for j in range(n)]
+
+
+def _the_v29_local_radii(lay):
+    """The V29's LOCAL-law core radius, on this layout.
+
+    *** THE COMPARISON MUST BE LIKE-FOR-LIKE. *** The layout's own
+    `core_radius_at` CANNOT be used as "the V29's": under the V30 the
+    layout IS built with the accumulated law, so reading it back
+    compares the law against itself.
+
+    So the V29's own law -- the LOCAL moment over the unit's own
+    length -- is evaluated on the SAME layout, holding the lengths, the
+    holes and the tensions fixed and changing only the moment.
+
+    See [[a-check-must-measure-against-the-law-it-verifies]].
+    """
+    n = lay.unit_count
+    tensions = vl.the_tensions(n)
+    out = []
+    for j in range(n):
+        u = lay.unit(j)
+        m_local = tensions[j] * u.cable_hole_r
+        out.append((4.0 * m_local * u.length / (math.pi * E * TH)) ** 0.25)
+    return out
 
 
 def main() -> int:
@@ -94,7 +149,10 @@ def main() -> int:
     print()
 
     lay, g = the_geometry()
-    tensions = the_tensions(3.89078)     # the V29's tip tension
+    # *** THE TENSION PROFILE IS THE AUTHORITY's. *** It used to be a
+    # *** hard-coded literal (3.89078), which silently decoupled this
+    # *** module from the layout.
+    tensions = vl.the_tensions(lay.unit_count)
 
     print("  THE DECISION")
     print("     topology (A), the flexure in the gap:  sigma = theta*E/kappa")
@@ -114,22 +172,31 @@ def main() -> int:
     print()
 
     # ---- 1. the free span ----------------------------------------------
-    print("  THE FREE SPAN: L_eff = L_UNIT + the gap - the boss's intrusion")
+    print("  THE FREE SPAN: the ARC's LENGTH (the tangent model)")
     print()
-    print("     %-5s %10s %10s %10s %10s"
-          % ("unit", "L_UNIT", "the gap", "L_eff", "the ratio"))
+    print("     *** THE FREE SPAN IS NOT `L_UNIT + the gap`: IT IS THE")
+    print("     *** ARC's LENGTH, AND THE ARC's RADIUS IS SET BY THE")
+    print("     *** AXIAL RELATION. *** The chord under-counts it by ~2 %")
+    print("     *** at the root, and the sag follows from it.")
     print()
+    print("     %-5s %10s %10s %10s %10s %10s"
+          % ("unit", "L_UNIT", "the gap", "L_free", "the ratio",
+             "the sag"))
+    print()
+    import v30_drum as vd
     for j in range(0, N, 7):
         d = g[j]
-        l_eff = d["the_length_mm"] + d["the_gap_mm"]
-        print("     %-5d %10.3f %10.3f %10.3f %10.4f"
-              % (j, d["the_length_mm"], d["the_gap_mm"], l_eff,
-                 l_eff / d["the_length_mm"]))
+        R, a1, sag = vd.the_unit_geometry(d["the_length_mm"],
+                                          d["the_gap_mm"], d["the_bond_mm"])
+        l_free = R * TH
+        print("     %-5d %10.3f %10.3f %10.3f %10.4f %10.4f"
+              % (j, d["the_length_mm"], d["the_gap_mm"], l_free,
+                 l_free / d["the_length_mm"], sag))
     print()
-    print("     *** THE FREE SPAN IS 1.63x LENGTHENED AT THE TIP AND")
-    print("     *** 1.06x AT THE ROOT. SO THE V29's CORE IS UNDER-SIZED")
-    print("     *** (it was sized against L_UNIT) AND THE ARM WOULD")
-    print("     *** OVER-CURL AT THE TIP. ***")
+    print("     *** THE FREE SPAN IS 1.4x LENGTHENED AT THE TIP AND")
+    print("     *** 1.1x AT THE ROOT, AND THE SAG GROWS WITH IT -- SO")
+    print("     *** THE BORE MUST GROW TOO, AND THE V29's BORE (WHICH")
+    print("     *** IS `r_core + 0.02`) CANNOT HOLD A CURVING CORE. ***")
     print()
 
     # ---- 2. the boss: the compliance cost ------------------------------
@@ -149,7 +216,10 @@ def main() -> int:
         d = g[j]
         rc = d["the_core_r_mm"]
         m = tensions[j] * d["the_a_mm"]
-        l_eff = d["the_length_mm"] + d["the_gap_mm"]
+        # *** THE FREE SPAN IS THE ARC's LENGTH, NOT THE CHORD. ***
+        R, a1, sag = vd.the_unit_geometry(d["the_length_mm"],
+                                          d["the_gap_mm"], d["the_bond_mm"])
+        l_eff = R * TH
         loss_per_mm = 0.8024 / l_eff
         l_b = LOSS_ALLOW / loss_per_mm
         # the capacity: the shear on the annular contact
@@ -168,7 +238,7 @@ def main() -> int:
     print()
 
     # ---- 3. the corrected core law -------------------------------------
-    print("  THE CORRECTED CORE LAW: the core sized against L_eff")
+    print("  THE CORRECTED CORE LAW: the accumulated law, on the free span")
     print()
     print("     %-5s %9s %9s %11s %10s %10s %10s"
           % ("unit", "T (N)", "M (N*mm)", "r_core", "the V29's",
@@ -182,14 +252,24 @@ def main() -> int:
     # earlier 1260.00 deg was 42 joints -- one too many.
     for j in range(N - 1):
         d = g[j]
-        m = tensions[j] * d["the_a_mm"]
-        l_eff = d["the_length_mm"] + d["the_gap_mm"]
-        # r^4 = 4*M*L_eff/(pi*E*theta)
-        r = (4.0 * m * l_eff / (math.pi * E * TH)) ** 0.25
-        r_v29 = d["the_core_r_mm"]
+        # *** THE ACCUMULATED MOMENT. *** The core is one continuous rod,
+        # so at bond j it carries the sum of every drum's moment
+        # tipward of it. The old code used the LOCAL moment, which is
+        # the V29's segmented-core law.
+        m = d["the_m_acc"]
+        R, a1, sag = vd.the_unit_geometry(d["the_length_mm"],
+                                          d["the_gap_mm"], d["the_bond_mm"])
+        l_eff = R * TH
+        # *** THE RADIUS IS THE AUTHORITY's, NOT A REBUILD. *** The old
+        # code computed `r = (4*M*L_eff/(pi*E*theta))^0.25` from the
+        # LOCAL moment -- so it reported a core the layout was never
+        # built with. Now it is READ, and the angle is checked against
+        # the law: `M/(E*I/L) = theta` must come out at 30 deg.
+        r = d["the_core_r_mm"]
+        r_v29 = _the_v29_local_radii(lay)[j]
         i_core = math.pi * r ** 4 / 4.0
         k = E * i_core / l_eff
-        ang = min(DTHETA, math.degrees(m / k))
+        ang = math.degrees(m / k)
         sig = 4.0 * m / (math.pi * r ** 3)
         total += ang
         worst = max(worst, sig)
@@ -222,19 +302,30 @@ def main() -> int:
     print()
 
     # ---- 5. the joint's clearance at 30 deg -----------------------------
-    # MEASURED IN 3D, not modelled: the drums taper down to the bore at
-    # their end faces, so the envelope at the joint is NOT the plateau's
-    # radius, and a 2D model of the rim approach gets it wrong.
-    # The 3D boolean (the real drums, rotated 30 deg about a pivot on
-    # the envelope) is the authority: 0.000000 mm3 over all 41 joints.
+    # *** THE OLD TEXT HERE REPORTED "0.000000 mm3 OVER ALL 41 JOINTS",
+    # *** MEASURED BY ROTATING EACH DRUM 30 deg ABOUT A PIVOT ON ITS
+    # *** ENVELOPE. *** THAT NUMBER WAS A FALSE PASS, AND IT WAS
+    # *** REMOVED FROM THE DESIGN'S RECORD: the on-envelope pivot
+    # *** FABRICATES a clearance that the real machine does not have,
+    # *** because the V30's drums do not pivot -- the CORE bends, and
+    # *** the drums sit on it. See [[v29-the-joint-pivot-is-on-the-
+    # *** envelope-not-the-axis]].
+    #
+    # *** THE REAL CHECK IS IN `v30_verify.py` (section 5), AND IT IS
+    # *** MEASURED IN 3D ON THE SPINE: the two drums at their REAL
+    # *** positions in the curled state, at three roll azimuths, with
+    # *** a negative control beside it. *** That is the authority, and
+    # *** this module does not re-measure it -- it says where it is.
     print("  THE JOINT's CLEARANCE AT 30 deg")
-    print("     MEASURED IN 3D: the real drums, rotated 30 deg about a")
-    print("     pivot on the drum's ENVELOPE, boolean-intersected.")
-    print("     (An ON-AXIS pivot gives a false interference -- the drums")
-    print("      are rigid links and the bend happens at the surface.)")
+    print("     MEASURED IN 3D ON THE SPINE, in `v30_verify.py` (section 5):")
+    print("     the two drums at their real positions in the curled state,")
+    print("     at three roll azimuths, boolean-intersected -- with a")
+    print("     negative control beside it.")
     print()
-    print("     the worst interference over all 41 joints: 0.000000 mm3")
-    print("     -> the V29's gaps are ENOUGH. No change needed.")
+    print("     *** THE OLD NUMBER HERE (0.000000 mm3, from an on-envelope")
+    print("     *** pivot) WAS A FALSE PASS AND HAS BEEN DELETED. THE")
+    print("     *** V30's drums do not pivot: the CORE bends and the drums")
+    print("     *** sit on it, so the pivot question does not arise. ***")
     print()
 
     out = {

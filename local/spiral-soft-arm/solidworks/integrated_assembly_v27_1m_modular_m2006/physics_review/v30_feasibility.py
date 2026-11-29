@@ -53,7 +53,8 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import v29_arm
+import v30_layout as vl
+
 
 DTHETA = 30.0
 TH = math.radians(DTHETA)
@@ -93,7 +94,7 @@ def main() -> int:
     print("=" * 78)
     print()
 
-    lay = v29_arm.solve_with_core(verbose=False)
+    lay = vl.the_layout()
 
     print("  THE SAG, TWO WAYS")
     print()

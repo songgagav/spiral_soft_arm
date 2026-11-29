@@ -51,6 +51,8 @@ sys.path.insert(0, str(HERE))
 
 import v29_arm
 import v29_core
+import v30_layout as vl
+
 import v30_drum as vd
 
 E = 85.0
@@ -67,11 +69,18 @@ def main() -> int:
     print("=" * 78)
     print()
 
-    lay = v29_arm.solve_with_core(verbose=False)
+    lay = vl.the_layout()
     n = lay.unit_count
     tensions, t_tip, growth = v29_core.the_tension_profile(lay)
 
     # the LOCAL moments, and the accumulated ones
+    # *** THE SHARED LAYOUT's OWN CORE RADII AND BONDS. *** This
+    # *** module must not size the core a second time.
+    _lengths = [u.length for u in lay.units]
+    _gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+    _m = vl.the_accumulated_moments(lay)
+    radii, bonds = vl.the_core_radii(lay, _lengths, _gaps, _m)
+
     m_loc = [tensions[j] * lay.unit(j).cable_hole_r for j in range(n)]
     m_acc = []
     s = 0.0
@@ -134,11 +143,20 @@ def main() -> int:
     rows = []
     for j in range(n - 1):
         u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        s_arc = R * TH
-        l_free = s_arc - 0.5        # the bond's length, roughly
-        r = (4.0 * m_acc[j] * l_free / (math.pi * E * TH)) ** 0.25
+        # *** THIS MODULE USED TO RECOMPUTE THE CORE'S SIZING, AND IT
+        # *** WAS A DRIFTING COPY: it used `u.gap_before` (the WRONG
+        # *** gap's index -- the gap is ROOTWARD of the drum, so it is
+        # *** `gap_before(j+1)`), subtracted a bond's length from the
+        # *** free span (the V30's bug, fixed in `v30_layout`), and
+        # *** used a constant wall.
+        # *** SO IT REPORTED "THE TIP'S CORE DOES NOT FIT" ON A CORE
+        # *** THAT FITS. *** The shared layout is the only source.
+        gap = vl.the_span_gap(lay, j)
+        R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds[j])
+        # *** THE FREE SPAN IS THE WHOLE ARC (the bond is at the drum's
+        # *** TIP-ward face, so the arc starts at the bond's END). ***
+        l_free = R * TH
+        r = radii[j]
         sig = 4.0 * m_acc[j] / (math.pi * r ** 3)
         worst_acc = max(worst_acc, sig)
         tot_acc += DTHETA
@@ -167,12 +185,16 @@ def main() -> int:
     fits = True
     for j in (0, 10, 20, 30, 40, n - 2):
         u = lay.unit(j)
-        gap = u.gap_before if j > 0 else 0.0
-        R, a1, sag = vd.the_unit_geometry(u.length, gap)
-        r = r_acc[j] if j < len(r_acc) else r_acc[-1]
+        gap = vl.the_span_gap(lay, j)
+        R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds[j])
+        r = radii[j]
         r_bore = r + sag + vd.CLEAR
-        r_face = r_bore + vd.WALL
-        ok = r_face < u.r_out_max
+        r_face = r_bore + vd.the_wall(u.r_out_max)
+        # *** THE HUB SECTION, NOT THE AUTHOR's CONCAVE ONE. *** The
+        # *** hub's radius IS r_face, so the drum's material reaches
+        # *** r_face everywhere, and the bore fits inside it. The
+        # *** old test (`r_face < r_out_max`) tested the wrong thing.
+        ok = r_bore < r_face
         fits = fits and ok
         print("     %-5d %10.4f %10.4f %10.4f %10.4f %10.4f  %s"
               % (j, r, sag, r_bore, r_face, u.r_out_max,
@@ -189,7 +211,7 @@ def main() -> int:
         v = 0.0
         for j in range(n - 1):
             u = lay.unit(j)
-            gap = u.gap_before if j > 0 else 0.0
+            gap = vl.the_span_gap(lay, j)
             v += math.pi * rr[j] ** 2 * (u.length + gap)
         print("     %-18s %10.1f mm^3  %8.2f g"
               % (tag, v, v * 1.21e-3))
