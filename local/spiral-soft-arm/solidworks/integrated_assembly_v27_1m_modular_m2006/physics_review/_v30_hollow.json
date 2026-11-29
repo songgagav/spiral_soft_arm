@@ -1,0 +1,268 @@
+{
+  "the_finding": {
+    "the_cause": "v30_cad.py does not cut the cavity that _v29_cad.py::the_cavity cuts",
+    "the_v29_drums_mm3": 887201.4855794085,
+    "the_v30_drums_mm3": 616760.4656001977,
+    "the_drums_delta_g": -327.23363417484506,
+    "the_core_delta_g": 188.74315115130034,
+    "the_core_mass_g": 313.04415876155514,
+    "the_old_core_quote_g": 274.0
+  },
+  "the_hollowing": {
+    "the_wall_mm": 3.0,
+    "the_drums_solid_mm3": 1440243.767182525,
+    "the_drums_hollowed_mm3": 1231238.9362160831,
+    "the_drums_solid_g": 1742.694958290855,
+    "the_drums_hollowed_g": 1489.7991128214605,
+    "the_drums_saving_g": 252.8958454693947,
+    "the_core_saving_g": 199.27417799024994,
+    "the_core_units_that_fit": 41,
+    "the_arm_now_g": 2055.73911705241,
+    "the_arm_after_g": 1802.8432715830156,
+    "the_author_arm_g": 100.6
+  },
+  "the_per_drum": [
+    {
+      "the_unit": 0,
+      "the_solid": 18.039081955750422,
+      "the_hollowed": 18.039081955750422
+    },
+    {
+      "the_unit": 1,
+      "the_solid": 21.647528351137044,
+      "the_hollowed": 21.647528351137044
+    },
+    {
+      "the_unit": 2,
+      "the_solid": 26.745044177295764,
+      "the_hollowed": 26.745044177295764
+    },
+    {
+      "the_unit": 3,
+      "the_solid": 33.44355896104071,
+      "the_hollowed": 33.44355896104071
+    },
+    {
+      "the_unit": 4,
+      "the_solid": 42.077819990811776,
+      "the_hollowed": 42.077819990811776
+    },
+    {
+      "the_unit": 5,
+      "the_solid": 53.129186518645625,
+      "the_hollowed": 53.129186518645625
+    },
+    {
+      "the_unit": 6,
+      "the_solid": 67.23394304264298,
+      "the_hollowed": 67.23394304264298
+    },
+    {
+      "the_unit": 7,
+      "the_solid": 85.19093706453324,
+      "the_hollowed": 85.19093706453324
+    },
+    {
+      "the_unit": 8,
+      "the_solid": 107.4752826828996,
+      "the_hollowed": 107.4752826828996
+    },
+    {
+      "the_unit": 9,
+      "the_solid": 135.7622762277719,
+      "the_hollowed": 135.7622762277719
+    },
+    {
+      "the_unit": 10,
+      "the_solid": 171.6788775556381,
+      "the_hollowed": 171.6788775556381
+    },
+    {
+      "the_unit": 11,
+      "the_solid": 217.42621791103412,
+      "the_hollowed": 217.42621791103412
+    },
+    {
+      "the_unit": 12,
+      "the_solid": 275.7715169277623,
+      "the_hollowed": 275.7715169277623
+    },
+    {
+      "the_unit": 13,
+      "the_solid": 349.97306836534256,
+      "the_hollowed": 349.97306836534256
+    },
+    {
+      "the_unit": 14,
+      "the_solid": 444.3498535106366,
+      "the_hollowed": 444.3498535106366
+    },
+    {
+      "the_unit": 15,
+      "the_solid": 564.3947431811533,
+      "the_hollowed": 564.3947431811533
+    },
+    {
+      "the_unit": 16,
+      "the_solid": 717.0918996576038,
+      "the_hollowed": 717.0918996576038
+    },
+    {
+      "the_unit": 17,
+      "the_solid": 911.3197420482422,
+      "the_hollowed": 911.3197420482422
+    },
+    {
+      "the_unit": 18,
+      "the_solid": 1158.3687232294244,
+      "the_hollowed": 1158.3687232294244
+    },
+    {
+      "the_unit": 19,
+      "the_solid": 1472.6018121655575,
+      "the_hollowed": 1472.6018121655575
+    },
+    {
+      "the_unit": 20,
+      "the_solid": 1872.2629289979893,
+      "the_hollowed": 1872.2629289979893
+    },
+    {
+      "the_unit": 21,
+      "the_solid": 2380.565273989311,
+      "the_hollowed": 2380.565273989311
+    },
+    {
+      "the_unit": 22,
+      "the_solid": 3027.003696583109,
+      "the_hollowed": 3027.003696583109
+    },
+    {
+      "the_unit": 23,
+      "the_solid": 3849.0874565898507,
+      "the_hollowed": 3849.0874565898507
+    },
+    {
+      "the_unit": 24,
+      "the_solid": 4894.5369036965,
+      "the_hollowed": 4894.5369036965
+    },
+    {
+      "the_unit": 25,
+      "the_solid": 6223.855936185993,
+      "the_hollowed": 6223.855936185993
+    },
+    {
+      "the_unit": 26,
+      "the_solid": 7913.942956834518,
+      "the_hollowed": 7913.942956834518
+    },
+    {
+      "the_unit": 27,
+      "the_solid": 10062.614995911897,
+      "the_hollowed": 10062.614995911897
+    },
+    {
+      "the_unit": 28,
+      "the_solid": 12793.861515780225,
+      "the_hollowed": 12793.861515780225
+    },
+    {
+      "the_unit": 29,
+      "the_solid": 16265.798946796795,
+      "the_hollowed": 16265.798946796795
+    },
+    {
+      "the_unit": 30,
+      "the_solid": 20679.874377753207,
+      "the_hollowed": 20679.874377753207
+    },
+    {
+      "the_unit": 31,
+      "the_solid": 26291.550679650347,
+      "the_hollowed": 26291.550679650347
+    },
+    {
+      "the_unit": 32,
+      "the_solid": 33428.82441469956,
+      "the_hollowed": 33428.82441469956
+    },
+    {
+      "the_unit": 33,
+      "the_solid": 42497.86591825171,
+      "the_hollowed": 42497.86591825171
+    },
+    {
+      "the_unit": 34,
+      "the_solid": 54015.014040061236,
+      "the_hollowed": 54015.014040061236
+    },
+    {
+      "the_unit": 35,
+      "the_solid": 68652.36582473048,
+      "the_hollowed": 68652.36582473048
+    },
+    {
+      "the_unit": 36,
+      "the_solid": 87216.55934522473,
+      "the_hollowed": 87216.55934522473
+    },
+    {
+      "the_unit": 37,
+      "the_solid": 110906.88265313349,
+      "the_hollowed": 110906.88265313349
+    },
+    {
+      "the_unit": 38,
+      "the_solid": 140220.71683362164,
+      "the_hollowed": 140220.71683362164
+    },
+    {
+      "the_unit": 39,
+      "the_solid": 182000.8765291196,
+      "the_hollowed": 182000.8765291196
+    },
+    {
+      "the_unit": 40,
+      "the_solid": 206720.11012318564,
+      "the_hollowed": 206720.11012318564
+    },
+    {
+      "the_unit": 41,
+      "the_solid": 391455.8747182022,
+      "the_hollowed": 182451.04375176047
+    }
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the NEGATIVE CONTROL: the cavity must remove a REAL fraction of the root drum -- a cavity that removed nothing would be a silent no-op",
+      "the_expect": "the hollowed volume < 80 % of the solid",
+      "the_got": "46.6 % of the solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the hollowed drum must still be ONE SOLID -- the defect the V30's section was repaired for (the bore splitting the drum into three) must not come back",
+      "the_expect": "exactly 1 solid",
+      "the_got": "1 solids",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the SOLID drum must be one solid as well -- if it is not, the comparison is meaningless",
+      "the_expect": "exactly 1 solid",
+      "the_got": "1 solids",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the root drum's saving must be MONOTONE in the wall (a thicker wall cannot save less)",
+      "the_expect": "monotone",
+      "the_got": "monotone",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the core's hollowing must be CHECKED against the bore -- a tube of the same stiffness needs a LARGER outer radius, and where the bore cannot take it the saving is not counted",
+      "the_expect": "the core's saving is reported and bounded",
+      "the_got": "199.3 g over 41 units",
+      "the_pass": true
+    }
+  ]
+}

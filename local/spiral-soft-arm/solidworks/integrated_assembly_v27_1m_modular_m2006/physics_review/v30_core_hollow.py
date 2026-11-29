@@ -7,15 +7,21 @@ THE USER ASKED
 
 WHAT THE MEASUREMENTS SAY NOW
 -----------------------------
-*** THE 274 g QUOTE WAS STALE. *** The measured rod is **131.1 g**
-(`_v30_core.json`, after the bond double-count in the free span was
-fixed).  *** AND THE ARM'S REAL WEIGHT PROBLEM WAS THE DRUMS, NOT THE
-CORE: `v30_cad.py` never cut the cavity, so the drums were SOLID where
-the V29's were hollow barrels. *** That is fixed now, and it moved the
-arm from 1894 g to **882.1 g** -- **LIGHTER than the V29's 1197.8 g**.
+*** THE 274 g QUOTE WAS STALE. *** The measured rod is **332.80 g**
+(`_v30_core.json`). *** AND THE ARM'S REAL WEIGHT PROBLEM WAS THE
+DRUMS, NOT THE CORE: `v30_cad.py` never cut the cavity, so the drums
+were SOLID where the V29's were hollow barrels. *** That is fixed now,
+and it moved the arm from 1894 g to **1079.1 g** -- **LIGHTER than the
+V29's 1197.8 g**.
 
-So the core's 131.1 g is now **15 % of the arm**, and the question is
+So the core's 332.8 g is now **31 % of the arm**, and the question is
 whether hollowing it is worth the coupling.
+
+*** AND THE 131.1 g THAT AN EARLIER VERSION OF THIS HEADER CITED WAS
+ALSO STALE. *** It was the rod's mass after the bond double-count was
+fixed, but BEFORE the accumulated-moment law made the core fatter.
+*** NO PRODUCER EMITS 131.1 g OR 274 g ANY MORE. *** A QUOTED NUMBER
+IN A HEADER DRIFTS; A NUMBER READ FROM THE ARTEFACT DOES NOT.
 
 THE COUPLING, AND IT IS THE WHOLE STORY
 ----------------------------------------
@@ -146,8 +152,21 @@ def main() -> int:
     # ---- 1. the premise, corrected --------------------------------------
     print("  1. THE PREMISE")
     core_mass = core_json["the_rod_mass_g"]
-    drums_mass = (cad30["the_total_volume"] - core_json["the_rod_volume_mm3"]
-                  ) * TPU_DENSITY
+    # *** THE CAD's TOTAL IS THE DRUMS' VOLUME, NOT THE ARM's. *** It is
+    # exactly the sum of the 42 drum volumes (checked: the difference is
+    # 0.0 mm3). This line used to SUBTRACT the core's volume from it --
+    # subtracting material that was never in the drums -- so the "drums"
+    # came out 332.8 g light and the core CANCELLED ITSELF OUT of the
+    # arm's total. The arm came out at 746.3 g, which is neither the
+    # drums nor the arm: it is the drums alone.
+    #
+    # *** THE V29's CAD IS DIFFERENT, AND THAT IS WHY THE BUG LOOKED
+    # PLAUSIBLE. *** `_v29_cad.json`'s `material_volume_mm3` is the WHOLE
+    # arm (drums + core), so subtracting the drums gives the core
+    # there. The V30's `the_total_volume` is the drums ONLY. The two
+    # files have the same shape and different meanings. See
+    # [[v30-the-rod-volume-omitted-the-straight-bond]].
+    drums_mass = cad30["the_total_volume"] * TPU_DENSITY
     arm_mass = drums_mass + core_mass
     print("     the core rod: %.1f g  (the old quote was 274 g -- STALE)"
           % core_mass)
@@ -305,6 +324,41 @@ def main() -> int:
         best["the_NET_saving_g"] <= best["the_core_saving_g"] + 1e-6)
     print("     the best net saving: %.1f g (the core's own saving is "
           "%.1f g)" % (best["the_NET_saving_g"], best["the_core_saving_g"]))
+
+    # *** THE PREMISE's OWN ARITHMETIC MUST BE CHECKED. *** This module
+    # used to compute the drums' mass as
+    #     (the CAD total - the core's volume) * density
+    # and the CAD's total IS the drums' volume alone -- so it
+    # subtracted the core from the drums and the core CANCELLED ITSELF
+    # out of the arm's total, reporting an "arm" of 746.3 g that was
+    # neither the drums nor the arm.
+    #
+    # *** THE CHECK: THE ARM MUST BE THE SUM OF ITS TWO PARTS, AND THE
+    # *** DRUMS' MASS MUST BE THE CAD's TOTAL DIRECTLY. *** The second
+    # *** clause is the one that fires: if the core is subtracted from
+    # *** the drums again, the drums' mass comes out below the CAD's
+    # *** own total and this fails.
+    cad_rows = cad30["the_rows"]
+    cad_drums_vol = sum(r["the_volume"] for r in cad_rows)
+    add("the PREMISE: the CAD's total must BE the drums' volume (the sum "
+        "of the %d drum volumes) -- it is NOT the arm's volume, so the "
+        "core must NOT be subtracted from it"
+        % len(cad_rows),
+        "the CAD's total %.1f == the drums' sum %.1f"
+        % (cad30["the_total_volume"], cad_drums_vol),
+        "the difference %.9f mm3"
+        % (cad30["the_total_volume"] - cad_drums_vol),
+        abs(cad30["the_total_volume"] - cad_drums_vol) < 1e-6)
+    add("the PREMISE: the drums' mass must be the CAD's total, and the "
+        "arm must be the drums PLUS the core -- the core must not "
+        "cancel itself out",
+        "the drums %.1f g, the arm %.1f g"
+        % (drums_mass, arm_mass),
+        "the drums %.1f g, the arm %.1f g"
+        % (cad30["the_total_volume"] * TPU_DENSITY,
+           cad30["the_total_volume"] * TPU_DENSITY + core_mass),
+        abs(drums_mass - cad30["the_total_volume"] * TPU_DENSITY) < 1e-6
+        and abs(arm_mass - (drums_mass + core_mass)) < 1e-6)
 
     n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
