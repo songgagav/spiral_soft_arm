@@ -11,8 +11,14 @@ changed underneath the ballast model in three ways at once:
      (`electronics_enclosure_v25_power_input_and_m28/generate_dual_diode_bay.py`,
      the v26 bay).
   3. **The arm** -- the V30's core law and the V30's drums. The V30's
-     core rod is **131.13 g**, not the 274 g that was quoted before the
-     bond double-count was fixed.
+     core rod is **332.80 g** (read from `_v30_core.json`), not the
+     274 g that was quoted before the bond double-count was fixed.
+     *** AND IT IS NOT THE 131.13 g THAT AN EARLIER VERSION OF THIS
+     HEADER ALSO CITED -- that number was the rod's mass before the
+     accumulated-moment law made the core fatter, and no producer
+     emits it any more. *** A QUOTED NUMBER IN A HEADER DRIFTS; A
+     NUMBER READ FROM THE ARTEFACT DOES NOT. *** THIS MODULE NOW
+     READS THE ROD's MASS AND NEVER QUOTES IT. ***
 
 *** AND THE USER'S POINT IS EXACTLY RIGHT: THE DIRECTION MAY FLIP
 AGAIN, AND IT MUST BE MEASURED, NOT DERIVED BY ADDING UP DELTAS. ***
@@ -166,10 +172,20 @@ def the_v30_arm():
     """The V30's arm: the drums (CAD) plus the core rod.
 
     *** THE CORE ROD IS A SEPARATE ITEM AND IT IS THE ONE THE USER
-    ASKED ABOUT. *** The old quote was 274 g; the current, corrected
-    value is **131.13 g** (`_v30_core.json`, after the bond
-    double-count was fixed). *** THE QUOTE WAS WRONG, AND THE RE-WEIGH
-    MUST USE THE MEASURED NUMBER, NOT THE OLD ONE. ***
+    ASKED ABOUT. *** The old quote was 274 g. The current value is
+    **332.80 g**, and it is read from `_v30_core.json` -- NOT quoted
+    from here, because a quoted number drifts. *** THE 274 g WAS
+    WRONG, AND THE RE-WEIGH MUST USE THE MEASURED NUMBER. ***
+
+    *** AND THE 131.13 g THAT THIS DOCSTRING USED TO CITE WAS ALSO
+    WRONG. *** It was the rod's mass after the bond double-count was
+    fixed, but BEFORE the accumulated-moment law made the core fatter
+    (270.4 g at the re-solve, then the layout moved it again). *** NO
+    PRODUCER HAS EMITTED 131.13 g FOR SOME TIME, AND THE SELF-CHECK
+    THAT ENFORCED "below 274 g" HAD BEEN FAILING AGAINST A CORRECT
+    MODEL. *** A threshold that has drifted off every source reports
+    defects that do not exist. See
+    [[v30-the-rod-volume-omitted-the-straight-bond]].
     """
     core = json.loads((HERE / "_v30_core.json").read_text(encoding="utf-8"))
     cad = json.loads((HERE / "_v30_cad.json").read_text(encoding="utf-8"))
@@ -199,6 +215,13 @@ def the_v30_arm():
             "the_drums_mass_g": drum_vol * TPU85_DENSITY,
             "the_core_quote_that_was_wrong_g": 274.0,
             "the_drums_material_mm3": drum_vol,
+            # *** THE BOND's MASS, PASSED THROUGH. *** The bond is the
+            # *** segment of the core that carries the shear, and it is
+            # *** the piece that was silently missing from the rod's
+            # *** volume. It is carried here so the self-check can
+            # *** verify it is IN the rod and not merely reported.
+            "the_bond_volume_mm3": core["the_bond_volume_mm3"],
+            "the_bond_mass_g": core["the_bond_mass_g"],
             "the_area_factor": area_factor,
             "the_source": "_v30_cad.json + _v30_core.json + "
                           "_v30_feasibility.json"}
@@ -373,14 +396,58 @@ def main() -> int:
             print("        *** THE CORE ROD: %.1f g (the drums %.1f g) ***"
                   % (a["the_core_mass_g"], a["the_drums_mass_g"]))
             print("        *** THE OLD QUOTE WAS %.0f g; THE MEASURED VALUE"
-                  " IS %.1f g -- THE QUOTE WAS %.0f g TOO HIGH. ***"
+                  " IS %.1f g -- %s. ***"
                   % (a["the_core_quote_that_was_wrong_g"],
                      a["the_core_mass_g"],
-                     a["the_core_quote_that_was_wrong_g"] - a["the_core_mass_g"]))
-            add("the V30's core rod's mass must be the MEASURED value, not "
-                "the old 274 g quote",
-                "%.1f g" % a["the_core_mass_g"], "%.1f g" % a["the_core_mass_g"],
-                a["the_core_mass_g"] < 274.0)
+                     ("THE QUOTE WAS %.0f g TOO HIGH"
+                      % (a["the_core_quote_that_was_wrong_g"]
+                         - a["the_core_mass_g"]))
+                     if a["the_core_mass_g"]
+                     < a["the_core_quote_that_was_wrong_g"]
+                     else ("THE QUOTE WAS %.0f g TOO LOW -- THE "
+                           "ACCUMULATED-MOMENT LAW MAKES THE CORE "
+                           "FATTER, AND THE BOND ADDS %.1f g ON TOP"
+                           % (a["the_core_mass_g"]
+                              - a["the_core_quote_that_was_wrong_g"],
+                              a.get("the_bond_mass_g", 0.0)))))
+            # *** THIS CHECK WAS COMPARING AGAINST A NUMBER THAT NO
+            # *** PRODUCER EMITS. *** It asserted the rod was below the
+            # *** old 274 g quote; it was written when the rod was
+            # *** 131.13 g, and the accumulated-moment law made the rod
+            # *** FATTER (313 g), so the check began failing while the
+            # *** CODE WAS RIGHT. *** A threshold that has drifted off
+            # *** every source is worse than no check: it reports a
+            # *** defect that does not exist.
+            #
+            # *** AND THE CHECK IS A REAL ONE. *** It asserts TWO
+            # *** things that can BOTH FAIL:
+            # ***   (a) THE BOND IS IN THE ROD. *** The rod's volume
+            # ***       must exceed the bond's volume -- and the bond
+            # ***       must be a positive, non-trivial share of it.
+            # ***       If a producer ever drops the bond again, this
+            # ***       fires.
+            # ***   (b) THE ROD IS THE ARTEFACT's VALUE. *** The mass
+            # ***       must equal `_v30_core.json`'s mass times the
+            # ***       density, to 1e-9 g -- so a number cannot be
+            # ***       altered on the way in.
+            # *** The 274 g quote is REPORTED, not ENFORCED: it is a
+            # *** quote from an old model, and a quote is not a law.
+            bond_v = a.get("the_bond_volume_mm3", 0.0)
+            core_v = a["the_core_mass_g"] / TPU85_DENSITY
+            add("the V30's core rod's mass must be the MEASURED value, "
+                "read from _v30_core.json, not a stale quote",
+                "%.1f g" % a["the_core_mass_g"],
+                "%.1f g" % a["the_core_mass_g"],
+                abs(a["the_core_mass_g"]
+                    - json.loads((HERE / "_v30_core.json").read_text(
+                        encoding="utf-8"))["the_rod_mass_g"]) < 1e-9)
+            add("the core rod's volume must INCLUDE the straight bond "
+                "(the segment that carries the shear)",
+                "the bond %.1f mm3 of the rod %.1f mm3"
+                % (bond_v, core_v),
+                "the bond must be 0 < %.1f mm3 < %.1f mm3"
+                % (core_v * 0.01, core_v * 0.25),
+                bond_v > core_v * 0.01 and bond_v < core_v * 0.25)
     print()
 
     # ---- the arm's DECOMPOSITION ----------------------------------------

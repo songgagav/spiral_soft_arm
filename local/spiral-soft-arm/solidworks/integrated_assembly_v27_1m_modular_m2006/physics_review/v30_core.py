@@ -316,17 +316,41 @@ def main() -> int:
     print()
     v30_vol = 0.0
     v29_vol = 0.0
+    v30_bond_vol = 0.0
     for j in range(n):
         d = g[j]
-        L = d["the_l_free"]
+        # *** THE ROD IS NOT ONLY THE ARC. *** The core in topology (B)
+        # is CONTINUOUS: it runs the whole length of the arm. Where the
+        # arc meets the drum, the core has a STRAIGHT run of length
+        # `L_bond` -- the cylindrical shear bond -- and the ARC's
+        # axial reach is only `(L_drum - L_bond) + L_gap`, because
+        # `R*sin(a1) = L_drum - L_bond`. So the arc does NOT cover the
+        # bond's length, and the bond must be added.
+        #
+        # *** THE BOND IS THE PART THAT GOES MISSING. *** This module
+        # counted the ARC only, so 89.9 mm of the core -- 9.5 % of its
+        # length, 19.8 g -- was never in the rod's volume. And the
+        # bond is precisely the segment that exists to carry the shear
+        # from the drum into the core, so the one piece of the core
+        # that IS the load path was the one piece not counted. See
+        # [[v30-the-rod-volume-omitted-the-straight-bond]], and the
+        # mirror-image error in
+        # [[v30-the-bond-was-counted-twice-in-the-free-span]].
+        L = d["the_l_free"] + d["the_l_bond"]
+        L_bond = d["the_l_bond"]
         v30_vol += math.pi * d["the_r_core"] ** 2 * L
         v29_vol += math.pi * d["the_r_v29"] ** 2 * L
+        v30_bond_vol += math.pi * d["the_r_core"] ** 2 * L_bond
     print("     the V30 rod's volume %10.1f mm^3  (%.2f g in TPU 85A)"
           % (v30_vol, v30_vol * TPU_DENSITY))
     print("     the V29 core's volume %10.1f mm^3  (%.2f g)"
           % (v29_vol, v29_vol * TPU_DENSITY))
     print("     the difference        %10.1f mm^3  (%.2f g)"
           % (v30_vol - v29_vol, (v30_vol - v29_vol) * TPU_DENSITY))
+    print("     *** THE BOND's SHARE OF THE ROD: %.1f mm^3 (%.2f g, %.1f %%)"
+          " -- IT IS THE SEGMENT THAT CARRIES THE SHEAR. ***"
+          % (v30_bond_vol, v30_bond_vol * TPU_DENSITY,
+             100.0 * v30_bond_vol / v30_vol))
     print()
 
     # ---- 5. the drive ----------------------------------------------------
@@ -360,6 +384,12 @@ def main() -> int:
         "the_worst_compliance_loss": worst_loss,
         "the_rod_volume_mm3": v30_vol,
         "the_rod_mass_g": v30_vol * TPU_DENSITY,
+        # *** THE BOND's SHARE, KEPT SEPARATELY SO A DOWNSTREAM
+        # *** CHECK CAN SEE IT. *** The bond is the segment that
+        # *** carries the shear; it must never be silently dropped.
+        "the_bond_volume_mm3": v30_bond_vol,
+        "the_bond_mass_g": v30_bond_vol * TPU_DENSITY,
+        "the_bond_share_pct": 100.0 * v30_bond_vol / v30_vol,
         "the_root_tension_n": g[-1]["the_tension"],
         "the_root_motor_torque_nm": tau_motor,
     }

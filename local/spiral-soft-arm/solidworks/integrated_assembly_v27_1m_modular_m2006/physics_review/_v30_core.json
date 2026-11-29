@@ -3,11 +3,15 @@
   "the_worst_stress_mpa": 18.47506105190911,
   "the_margin": 1.8944457017847471,
   "the_tip_r_mm": 0.8244665225217529,
-  "the_root_r_mm": 13.917298075497959,
+  "the_root_drum_r_mm": 13.917298075497959,
+  "the_root_joint_r_mm": 13.27526523379853,
   "the_worst_shear_margin": 2.999999999999999,
   "the_worst_compliance_loss": 0.23076843464835609,
-  "the_rod_volume_mm3": 258714.18079467368,
-  "the_rod_mass_g": 313.04415876155514,
+  "the_rod_volume_mm3": 275042.21412790986,
+  "the_rod_mass_g": 332.8010790947709,
+  "the_bond_volume_mm3": 16328.033333236132,
+  "the_bond_mass_g": 19.756920333215717,
+  "the_bond_share_pct": 5.936555370239526,
   "the_root_tension_n": 51.14754098360656,
   "the_root_motor_torque_nm": 0.78
 }
