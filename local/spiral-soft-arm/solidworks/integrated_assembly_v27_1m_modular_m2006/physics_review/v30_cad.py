@@ -203,8 +203,15 @@ def build_the_drum(lay, j, r_face, r_bore, use_cache=True):
         # The floor exists so that the drum has a real annulus at its
         # faces (not a knife edge) -- and the layout's profile already
         # provides that.  So the floor is `r_bore + END_WALL`.
+        #
+        # *** AND THE FLOOR IS A FLOOR, NOT AN OVERRIDE. *** `max()`
+        # here is the shape of the bug: it lets the local detail beat
+        # the layout's contract.  The floor must be CAPPED at the
+        # contract, so the floor can only ever RAISE the profile up to
+        # the face the layout asked for -- never past it.  See
+        # [[a-floor-that-overrides-the-contract]].
         face = r_bore + v29_arm.END_WALL
-        r_out = max(prof, min(fl, face) if fl > 0.0 else prof)
+        r_out = max(prof, min(fl, face))
         # *** AND THE HUB's FACE RADIUS FOLLOWS. *** The hub's waist is
         # filled in to `r_face`, but at the end faces the hub's radius
         # must be the SECTION's radius, not the inflated one -- so the

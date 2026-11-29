@@ -523,35 +523,48 @@ def main() -> int:
     print("  5b. THE ANALYTIC JOINT CRITERION, AGAINST THE BOOLEAN")
     print()
 
-    def the_face_radii(j):
-        """(the root face's outer radius, its inner radius) for drum j,
-        measured OFF THE SOLID -- because the check must measure the
-        artefact, not the layout."""
+    def the_face_radii(j, tip):
+        """(the inner radius, the outer radius) of drum j's TIP or ROOT
+        face, measured OFF THE SOLID -- because the check must measure
+        the artefact, not the layout.
+
+        *** THE JOINT USES TWO DIFFERENT FACES. *** The joint between
+        drum j and drum j+1 is drum j's ROOT face and drum j+1's TIP
+        face.  The drum's own frame has the tip-ward face at the local
+        origin and the root-ward face at `u.length`.
+        """
         u = lay.unit(j)
         rb = vd.the_bore_radius(radii[j], sags[j], angles[j])
         rf = rb + vd.the_wall(u.r_out_max)
         s = vc.build_the_drum_cached(lay, j, rf, rb)
-        out = 0.0
+        x = 0.0 if tip else u.length
+        rmax = 0.0
+        rmin = float("inf")
         for f in s.Faces():
             try:
                 c = f.Center()
             except Exception:
                 continue
-            if abs(c.x - u.length) > 1e-6:
+            if abs(c.x - x) > 1e-6:
                 continue
             for w in f.Wires():
                 for e in w.Edges():
                     for p in (e.positionAt(0.5), e.positionAt(0.0),
                               e.positionAt(1.0)):
-                        out = max(out, math.hypot(p.y, p.z))
-        return out, rb
+                        r = math.hypot(p.y, p.z)
+                        rmax = max(rmax, r)
+                        rmin = min(rmin, r)
+        if rmin == float("inf"):
+            rmin = 0.0
+        return rmin, rmax
 
     crit_bad = []
     for j in range(n - 1):
         d0 = spine.the_drum(j)
         d1 = spine.the_drum(j + 1)
-        r0, b0 = the_face_radii(j)
-        r1, b1 = the_face_radii(j + 1)
+        # *** DRUM j's ROOT FACE AND DRUM j+1's TIP FACE. ***
+        b0, r0 = the_face_radii(j, tip=False)
+        b1, r1 = the_face_radii(j + 1, tip=True)
         if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
                                  math.radians(30.0), r0, r1, b0, b1,
                                  d0["ang"]):
