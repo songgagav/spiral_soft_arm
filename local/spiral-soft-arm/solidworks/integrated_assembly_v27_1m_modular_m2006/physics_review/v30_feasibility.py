@@ -156,6 +156,47 @@ def main() -> int:
           % (n_ok, len(feas), WALL))
     print("     wall. The rest are limited by the drum's own outer radius.")
     print()
+    # ---- THE REAL FEASIBILITY, FROM THE REAL LAYOUT ----------------------
+    # *** THE TABLE ABOVE IS A DESIGN STUDY, NOT THE VERDICT. *** It uses
+    # the ARCENTRED arc (`sag_b`) and a 1.5 mm wall, both of which are
+    # SUPERSEDED: the layout now uses the TANGENT model, and the end
+    # face's wall is `v29_arm.END_WALL` = 0.30 mm, not 1.5 mm. So the
+    # table's "TIGHT" at the tip was an ARTEFACT OF THE OLD MODEL, and
+    # it has been sitting in `_v30_feasibility.json` as `the_n_ok = 6 of
+    # 7` while the real answer was 42 of 42.
+    #
+    # *** THE VERDICT BELOW IS COMPUTED FROM THE LAYOUT's OWN NUMBERS,
+    # WITH NO MODEL OF ITS OWN. *** See
+    # [[v30-the-sag-and-the-truncated-drum]] and
+    # [[a-check-must-measure-against-the-law-it-verifies]].
+    import v29_arm
+    import v30_drum as vd
+    print("  THE REAL FEASIBILITY (from the layout's own numbers)")
+    print()
+    real = []
+    for j in range(lay.unit_count):
+        u = lay.unit(j)
+        rb = vd.the_bore_radius(lay.core_radius_at(u.mid), 0.0, 0.0)
+        need = rb + v29_arm.END_WALL
+        # the face must hold the bore AND its wall, at BOTH ends
+        r_face = min(u.outer_radius(0.0), u.outer_radius(u.length))
+        ok = need <= r_face + 1e-9
+        real.append({"j": j, "r_bore": rb, "r_end_needed": need,
+                     "r_face": r_face, "the_ok": ok})
+    n_real_ok = sum(1 for f in real if f["the_ok"])
+    print("     %-5s %10s %12s %10s %s"
+          % ("drum", "r_bore", "r_end needed", "r_face", "verdict"))
+    for f in real[::7] + [real[-1]]:
+        print("     %-5d %10.4f %12.4f %10.4f %s"
+              % (f["j"], f["r_bore"], f["r_end_needed"], f["r_face"],
+                 "OK" if f["the_ok"] else "TIGHT"))
+    print()
+    print("     %d of %d drums can hold their bore AND the %.2f mm end"
+          % (n_real_ok, len(real), v29_arm.END_WALL))
+    print("     wall at both ends. *** THE OLD MODEL SAID 6 of 7; THE")
+    print("     REAL ANSWER IS %d of %d. ***"
+          % (n_real_ok, len(real)))
+    print()
 
     # ---- what the truncation costs --------------------------------------
     print("  WHAT THE TRUNCATION COSTS (the V29's drum vs the truncated one)")
@@ -197,7 +238,15 @@ def main() -> int:
     print()
 
     out = {"the_rows": rows, "the_feas": feas,
-           "the_n_ok": n_ok, "the_n": len(feas)}
+           "the_n_ok": n_ok, "the_n": len(feas),
+           # *** THE REAL VERDICT. *** The keys above are the OLD
+           # *** DESIGN STUDY's, kept for the record; these are the ones
+           # *** to read.
+           "the_real_feas": real,
+           "the_real_n_ok": n_real_ok, "the_real_n": len(real),
+           "the_real_rule": "the face must hold r_bore + v29_arm.END_WALL"
+                            " at BOTH ends; the old study used a"
+                            " SUPERSEDED arcentred sag and a 1.5 mm wall"}
     (HERE / "_v30_feasibility.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
