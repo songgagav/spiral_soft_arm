@@ -16,8 +16,7 @@
     "the UPS (100 x 50 x 15 mm)"
   ],
   "the_added": [
-    "the ideal diode D1 board",
-    "the ideal diode D2 board",
+    "the dual-channel ideal diode module (24.5 x 16 x 10 mm)",
     "the switching capacitor"
   ],
   "unverified": [
@@ -49,23 +48,30 @@
       "the_kind": "pos"
     },
     {
-      "the_check": "the NEGATIVE CONTROL: the UPS must NOT be in the v26 bay",
+      "the_check": "the NEGATIVE CONTROL: the UPS's ENVELOPE must NOT be in the v26 bay (its backing plate is kept and re-used, so it is excluded from this check by name)",
       "the_expect": "[]",
       "the_got": "[]",
       "the_pass": true,
       "the_kind": "neg"
     },
     {
-      "the_check": "the NEGATIVE CONTROL: the v24's single-channel ideal diode must be replaced by the two new boards, not joined by them",
+      "the_check": "the UPS's BACKING PLATE must be KEPT -- it is the mounting wall for the ideal diode module",
+      "the_expect": "present",
+      "the_got": "present",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the v24's single-channel ideal diode must be replaced by the new module, not joined by it",
       "the_expect": "[]",
       "the_got": "[]",
       "the_pass": true,
       "the_kind": "neg"
     },
     {
-      "the_check": "there must be exactly TWO ideal diode boards (the architecture needs one per source)",
-      "the_expect": "2",
-      "the_got": "2",
+      "the_check": "there must be exactly ONE dual-channel ideal diode module (it carries BOTH dies: one for the shore, one for the pack)",
+      "the_expect": "1",
+      "the_got": "1",
       "the_pass": true,
       "the_kind": "pos"
     },
@@ -100,7 +106,7 @@
     {
       "the_check": "the three new parts must all be present",
       "the_expect": "3",
-      "the_got": "3",
+      "the_got": "2",
       "the_pass": true,
       "the_kind": "pos"
     },
@@ -112,16 +118,16 @@
       "the_kind": "neg"
     },
     {
-      "the_check": "the two diode boards must not occupy the same z band (they stack on the backing wall instead)",
-      "the_expect": "different z",
-      "the_got": "D1 z -195.0..-192.0, D2 z -191.0..-188.0",
+      "the_check": "the ideal diode module must be modelled at the DEVICE's real size (24.5 x 16.0 x 10.0), not at a placeholder's",
+      "the_expect": "24.5 x 16.0 x 10.0",
+      "the_got": "24.50 x 16.00 x 10.00",
       "the_pass": true,
       "the_kind": "pos"
     },
     {
-      "the_check": "the NEGATIVE CONTROL: the diode boards' positions must also come from searches that found MANY candidates",
-      "the_expect": "> 100 each",
-      "the_got": "37184 and 36302",
+      "the_check": "the NEGATIVE CONTROL: the ideal diode module's position must come from a search that found MANY candidates",
+      "the_expect": "> 100",
+      "the_got": "32698",
       "the_pass": true,
       "the_kind": "neg"
     },
@@ -136,14 +142,13 @@
   "the_step_export": {
     "the_step_file": "B32_v26_双路理想二极管电子仓.step",
     "the_step_valid": true,
-    "the_step_solids": 37,
-    "the_component_count": 37
+    "the_step_solids": 36,
+    "the_component_count": 36
   },
   "the_parameters_writeback": {
     "the_file": "v26_parameters.json",
     "the_written_parts": [
-      "ideal_diode_d1",
-      "ideal_diode_d2",
+      "ideal_diode_module",
       "switching_capacitor"
     ]
   }

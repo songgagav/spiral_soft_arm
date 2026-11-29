@@ -42,42 +42,6 @@
         "external supply powers load while charging battery"
       ]
     },
-    "ideal_diode_d1": {
-      "size": [
-        30.0,
-        16.0,
-        3.0
-      ],
-      "aabb": [
-        7.0,
-        37.0,
-        -7.0,
-        9.0,
-        -195.0,
-        -192.0
-      ],
-      "the_aabb_note": "*** WRITTEN BY THE GENERATOR. *** The positions are SEARCHED, not chosen, so they are not transcribed here -- the generator writes them into this file after the search and after the OCC boolean verification. *** A transcribed position is a second copy of a fact, and it drifts. ***",
-      "role": "the SHORE's ideal diode: prevents the pack from back-feeding the shore",
-      "status": "PLACEHOLDER -- the device selection is deferred; the board's size is the repo's existing 30x16x3 envelope"
-    },
-    "ideal_diode_d2": {
-      "size": [
-        30.0,
-        16.0,
-        3.0
-      ],
-      "aabb": [
-        7.0,
-        37.0,
-        -7.0,
-        9.0,
-        -191.0,
-        -188.0
-      ],
-      "the_aabb_note": "written by the generator -- see the ideal_diode_d1 note",
-      "role": "the PACK's ideal diode: prevents the shore from charging the pack (a SAFETY edge, not an efficiency one)",
-      "status": "PLACEHOLDER -- the device selection is deferred"
-    },
     "switching_capacitor": {
       "size": [
         35.0,
@@ -152,6 +116,31 @@
       "rated_voltage_v": 500.0,
       "drawing_source": "user-supplied WXM product image dated 2026-11-06",
       "seal_and_terminal_status": "gasket groove, nut and terminal-tail details remain unmeasured"
+    },
+    "ideal_diode_module": {
+      "size": [
+        24.5,
+        16.0,
+        10.0
+      ],
+      "the_device": "*** ONE DUAL-CHANNEL MODULE, NOT TWO BOARDS. *** The device carries BOTH dies -- one for the shore, one for the pack -- and it is the power-switching part of the architecture. *** IT IS ONE PACKAGE, SO THE CAD MUST MODEL ONE SOLID AT ITS REAL SIZE. ***",
+      "aabb": [
+        -35.0,
+        -10.5,
+        -9.0,
+        7.0,
+        -215.0,
+        -205.0
+      ],
+      "the_aabb_note": "*** WRITTEN BY THE GENERATOR. *** The position is SEARCHED, not chosen -- the generator writes it into this file after the search and after the OCC boolean verification. *** A transcribed position is a second copy of a fact, and it drifts. ***",
+      "the_channels": 2,
+      "the_channel_roles": {
+        "D1": "the SHORE's die: prevents the pack from back-feeding the shore; it carries the MOTOR bus's rated point",
+        "D2": "the PACK's die: prevents the shore from charging the pack (a SAFETY edge, not an efficiency one)"
+      },
+      "the_asymmetry_note": "*** THE TWO CHANNELS ARE NOT INTERCHANGEABLE. *** D1 carries up to 30 A; D2 carries at most the pack's 2.68 A. Only D1 needs a low-Vf device with a large SOA -- and that is a cost saving lost by specifying one device for both. ***",
+      "the_mounting": "on the UPS's old backing plate (v24_UPS_backing), which is KEPT and re-used as the mounting wall",
+      "status": "PLACEHOLDER -- the device selection is deferred; the SIZE is the user's candidate's real size (2026-11-27)"
     }
   },
   "deleted_from_v25": {
@@ -193,7 +182,7 @@
     "buck_location": "vertical service lane beside STM32 and UPS",
     "upper_stack_shift_z": 7.0,
     "upper_stack_shift_reason": "clear confirmed M28 socket tail while preserving regulator and cell-shelf relationship",
-    "the_new_parts_positions": "*** SEARCHED, NOT CHOSEN. *** The capacitor's position comes from a grid search with an exact-distance pre-filter and an OCC boolean verification (2140 valid candidates); it is ranked by proximity to the regulator, which is the OR node's location."
+    "the_new_parts_positions": "*** SEARCHED, NOT CHOSEN. *** The capacitor's and the module's positions come from a grid search with an exact-distance pre-filter (on the CANDIDATE's own AABB, not its centre point) and an OCC boolean verification; they are ranked by proximity to the regulator, which is the OR node's location."
   },
   "the_search": {
     "the_generator": "generate_dual_diode_bay.py",
@@ -202,8 +191,7 @@
     "the_decider": "the OCC boolean intersection",
     "the_candidate_counts": {
       "the_capacitor": 912,
-      "the_ideal_diode_d1": 37184,
-      "the_ideal_diode_d2": 36302
+      "the_ideal_diode_module": 32698
     },
     "the_note": "*** THE POSITIONS ARE NOT TRANSCRIBED. They are searched, verified by boolean, and written here by the generator. ***"
   }

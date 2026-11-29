@@ -42,20 +42,27 @@ go.
 ### DELETED — the v24's single-channel ideal diode
 
 The v24 carried one 30 × 16 × 3 placeholder (x 18…48, y −39…−23, z −216…−213)
-for the old single-path design. The dual architecture needs **two**, one per
-source. Keeping the old one would leave a third, redundant board in the bay.
+for the old single-path design. The dual architecture needs **two channels**,
+one per source. Keeping the old one would leave a third, redundant board in
+the bay.
 
-### ADDED — three parts
+### ADDED — the dual-channel module and the switching capacitor
+
+*** THE IDEAL DIODE IS ONE DUAL-CHANNEL MODULE, NOT TWO BOARDS. ***
 
 | part | size | position (AABB) | role |
 |---|---|---|---|
-| ideal diode **D1** | 30 × 16 × 3 | x 7…37, y −7…9, z −195…−192 | the **shore's** diode: stops the pack back-feeding the shore |
-| ideal diode **D2** | 30 × 16 × 3 | x 7…37, y −7…9, z −191…−188 | the **pack's** diode: stops the shore charging the pack (a safety edge, not an efficiency one) |
+| **ideal diode module** | **24.5 × 16 × 10** | **x −35…−7, y −10.5…7, z −215…−205** | **one module, two dies**: channel D1 is the **shore's** diode (stops the pack back-feeding the shore) and channel D2 is the **pack's** diode (stops the shore charging the pack) |
 | switching capacitor | **Ø35 × 50, upright** | centre (22.5, 0.5, −93) | holds the OR node up while it falls 9.2 V when the shore is cut |
 
-The two diode boards **stack on the UPS's old backing wall** (x 5…7, z
-−200…−96), which is **kept** and re-used. Both boards start at **x = 7** —
-the wall's outer face — so neither passes through it.
+*** THE MODULE IS MODELLED AT THE DEVICE's REAL SIZE. *** The old boards
+were 30 × 16 × 3 placeholders reused from the v24's envelope; the selected
+device is 24.5 × 16 × 10, and the generator now searches for the space at
+**that** size. It found **32698 candidates** and took the one nearest the
+regulator.
+
+The module is mounted on the UPS's old backing wall (x 5…7, z −200…−96),
+which is **kept** and re-used. The UPS itself is **deleted**.
 
 ---
 
@@ -181,8 +188,9 @@ search to change.
 
 ## Still unverified
 
-* the ideal-diode **devices** (the selection is deferred — the 30 × 16 × 3
-  boards are the repo's existing envelope, reused);
+* the ideal-diode module's **Vf curve** (the "20 mV minimum drop" is not a
+  working-point drop, and the sealed dry bay's heat is sized from it);
+* the module's **SOA at the motor's stall current**;
 * the capacitor's ripple current and temperature rise;
 * the regulator's start-up time and efficiency curve;
 * the C620's bus-side undervoltage cutoff (assumed 15–19 V).

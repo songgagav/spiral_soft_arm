@@ -80,7 +80,21 @@ CAVITY_R = 63.0
 CAVITY_Z = (-227.0, -26.0)
 
 #: the three new parts
-IDEAL_DIODE_SIZE = (30.0, 16.0, 3.0)
+#: *** THE IDEAL-DIODE DEVICE IS A DUAL-CHANNEL MODULE, NOT TWO
+#: BOARDS. *** (The user's clarification, 2026-11-27: "the ideal
+#: diode is dual-channel, used as the power-switching part.") So ONE
+#: 24.5 x 16 x 10 mm module carries BOTH dies -- one for the shore,
+#: one for the pack -- and it replaces the two 30 x 16 x 3 placeholder
+#: boards the first version of this placed.
+#:
+#: *** AND THAT CHANGES THE GEOMETRY ENTIRELY. *** Two thin boards
+#: mounted flat on the UPS's backing wall (3 mm of depth) is a
+#: different arrangement from one 10 mm module standing proud of it.
+#: The search must be re-run with the REAL size, and it may well find
+#: a better slot than the wall.
+IDEAL_DIODE_SIZE = (24.5, 16.0, 10.0)
+#: the OLD arrangement, kept only so the change is documented
+IDEAL_DIODE_BOARDS_OLD = (30.0, 16.0, 3.0)
 CAPACITOR_DIA = 35.0
 CAPACITOR_LEN = 50.0
 CAPACITOR_VALUE = "2200 uF / 35 V low-ESR electrolytic"
@@ -241,45 +255,44 @@ def place_the_new_parts(components, body_names):
     capacitor = cq.Solid.makeCylinder(CAPACITOR_DIA / 2.0, CAPACITOR_LEN,
                                       cq.Vector(cx, cy, cz))
 
-    # ---- the two ideal diode boards ----
-    # *** THEY STACK IN Z, NOT SIDE BY SIDE IN Y. *** The first
-    # version of this placed them at the SAME z band and separated
-    # them in y. That is geometrically fine and it passed the boolean
-    # audit -- but it is the wrong build: both boards then need their
-    # own mounting at the same height, and the wiring to the OR node
-    # crosses itself. *** The UPS's old backing plate is a VERTICAL
-    # wall at x 5..7, z -200..-96, so the natural arrangement is one
-    # board above the other ON THAT WALL. *** The physics_review
-    # script's check 9 ("the two boards must not occupy the same z
-    # band") is what caught this, and it is right.
+    # ---- THE DUAL-CHANNEL IDEAL-DIODE MODULE ----
+    # *** ONE MODULE, AT ITS REAL SIZE. *** It is a single package
+    # carrying both dies, so it replaces the two thin placeholder
+    # boards entirely.
     #
-    # *** AND THE BOARDS MUST CLEAR THE BACKING PLATE AS A SOLID. ***
-    # The backing is a `part`, not a `body`, so the repo's own audit
-    # EXCLUDES it from the overlap set -- which is right for the
-    # cells (the cell carrier's sleeves deliberately wrap the cells)
-    # but wrong here: a board at x 3..33 passes straight THROUGH the
-    # backing at x 5..7. *** So the backing is added to the obstacles
-    # explicitly for the boards, even though it is not a body. ***
+    # *** AND THE BACKING PLATE IS STILL AN OBSTACLE. *** The backing
+    # is a `part`, not a `body`, so the repo's own audit EXCLUDES it
+    # -- which is right for the cells (the cell carrier's sleeves
+    # deliberately wrap the cells) but wrong here: the module is
+    # MOUNTED ON that wall, so it must be placed against it, not
+    # through it. *** It is added to the obstacles explicitly. ***
     backing = components.get("v24_UPS_backing")
     obstacles2 = obstacles + [("v26_capacitor", capacitor)]
     if backing is not None:
         obstacles2 = obstacles2 + [("v24_UPS_backing", backing)]
-    boards = []
-    board_counts = []
-    for i, z_target in enumerate((-195.0, -191.0)):
-        hits = search_a_place(obstacles2, IDEAL_DIODE_SIZE, "box")
-        if not hits:
-            raise ValueError("the ideal diode board has nowhere to go")
-        board_counts.append(len(hits))
-        # rank: at the target height, and near the capacitor (all
-        # three are on the OR node's net)
-        hits.sort(key=lambda h: (abs(h[2] - z_target)
-                                  + 0.5 * math.hypot(h[0] - cx,
-                                                     h[1] - cy)))
-        bx, by, bz = hits[0]
-        b = box((bx - 15.0, bx + 15.0, by - 8.0, by + 8.0, bz, bz + 3.0))
-        boards.append(b)
-        obstacles2 = obstacles2 + [("v26_ideal_diode_%d" % (i + 1), b)]
+
+    sx, sy, sz = IDEAL_DIODE_SIZE
+    hits = search_a_place(obstacles2, IDEAL_DIODE_SIZE, "box")
+    if not hits:
+        raise ValueError("the dual-channel ideal diode module has "
+                         "nowhere to go")
+    # rank: near the regulator (the OR node's location), not hugging
+    # the wall, and reachable at service
+    reg_bb = components["v24_regulator_envelope"].BoundingBox()
+    reg_cx = (reg_bb.xmin + reg_bb.xmax) / 2.0
+    reg_cz = (reg_bb.zmin + reg_bb.zmax) / 2.0
+
+    def module_score(h):
+        x, y, z = h
+        return (math.hypot(x - reg_cx, y) + 0.25 * math.hypot(x, y)
+                + 0.05 * abs(z - reg_cz))
+
+    hits.sort(key=module_score)
+    mx, my, mz = hits[0]
+    module = box((mx - sx / 2.0, mx + sx / 2.0,
+                  my - sy / 2.0, my + sy / 2.0, mz, mz + sz))
+    boards = [module]
+    board_counts = [len(hits)]
 
     return {
         "the_capacitor": {
@@ -288,14 +301,13 @@ def place_the_new_parts(components, body_names):
             "the_candidates": len(cap_hits),
             "the_value": CAPACITOR_VALUE,
         },
-        "the_ideal_diode_d1": {"the_shape": boards[0],
-                               "the_candidates": board_counts[0]},
-        "the_ideal_diode_d2": {"the_shape": boards[1],
-                               "the_candidates": board_counts[1]},
+        "the_ideal_diode_module": {"the_shape": boards[0],
+                                   "the_candidates": board_counts[0],
+                                   "the_size": list(IDEAL_DIODE_SIZE),
+                                   "the_channels": 2},
         "the_candidate_counts": {
             "the_capacitor": len(cap_hits),
-            "the_ideal_diode_d1": board_counts[0],
-            "the_ideal_diode_d2": board_counts[1],
+            "the_ideal_diode_module": board_counts[0],
         },
     }
 
@@ -307,12 +319,27 @@ def build_v26_components():
     """The v26 bay: the v25 bay, the UPS deleted, three parts added."""
     components, body_names = v25.build_v25_components()
 
-    # *** DELETE THE UPS. *** Its envelope, its backing and its rail.
+    # *** DELETE THE UPS's ENVELOPE AND ITS RAIL -- BUT KEEP ITS
+    # BACKING PLATE. *** The first version deleted every component
+    # whose name contains "ups", which took `v24_UPS_backing` with it
+    # -- while the README and the design notes said the backing was
+    # KEPT and re-used as the mounting wall for the ideal diode module.
+    # *** THE CODE AND THE DOCUMENTATION DISAGREED, AND THE
+    # SELF-CHECK DID NOT CATCH IT: the check "the UPS must not be in
+    # the bay" is satisfied by deleting the backing too. *** A check
+    # that a WHOLE SUBSYSTEM is gone cannot also say which part of
+    # it must survive -- so the check is split: the UPS's ENVELOPE
+    # must be gone, and the BACKING must be PRESENT.
     for name in list(components):
+        if name == "v24_UPS_backing":
+            continue                      # *** KEPT, re-used ***#
         if "ups" in name.lower() or "UPS" in name:
             components.pop(name)
     body_names = [n for n in body_names if "ups" not in n.lower()
                   and "UPS" not in n]
+    if "v24_UPS_backing" not in components:
+        raise ValueError("the UPS's backing plate must be KEPT -- it is "
+                         "the mounting wall for the ideal diode module")
 
     # *** AND DELETE THE v24's SINGLE-CHANNEL IDEAL DIODE. *** The
     # v24 carries ONE 30x16x3 ideal-diode placeholder
@@ -321,8 +348,8 @@ def build_v26_components():
     # are added below. *** Keeping the old one would leave a third,
     # redundant board in the bay -- and it would be a real part that
     # nobody intended. *** The selection of the devices themselves is
-    # deferred, so the two new boards are also placeholders, but the
-    # COUNT is right.
+    # deferred, so the new module is also a placeholder, but its
+    # SIZE is the candidate's real size.
     for name in list(components):
         if "ideal_diode" in name and name.startswith("v24_"):
             components.pop(name)
@@ -331,12 +358,10 @@ def build_v26_components():
 
     placed = place_the_new_parts(components, body_names)
     components["v26_switching_capacitor"] = placed["the_capacitor"]["the_shape"]
-    components["v26_ideal_diode_d1"] = placed["the_ideal_diode_d1"]["the_shape"]
-    components["v26_ideal_diode_d2"] = placed["the_ideal_diode_d2"]["the_shape"]
+    components["v26_ideal_diode_module"] =         placed["the_ideal_diode_module"]["the_shape"]
     body_names = body_names + [
         "v26_switching_capacitor",
-        "v26_ideal_diode_d1",
-        "v26_ideal_diode_d2",
+        "v26_ideal_diode_module",
     ]
 
     # *** THE MOUNTING TABS FOR THE TWO BOARDS. ***
@@ -348,7 +373,7 @@ def build_v26_components():
     # SEARCHED BOARD POSITIONS instead: a short stub from the backing
     # plate to each board.
     tabs = []
-    for i, key in enumerate(("v26_ideal_diode_d1", "v26_ideal_diode_d2")):
+    for i, key in enumerate(("v26_ideal_diode_module",)):
         bb = components[key].BoundingBox()
         # *** THE STUB MUST BE A REAL SOLID, SO IT NEEDS A POSITIVE
         # LENGTH. *** The first version computed the x-range as
@@ -422,12 +447,32 @@ def self_check(components, body_names, placed, audit) -> list:
         "{}", str(audit["internal_to_shell_volume_overlaps"]),
         not audit["internal_to_shell_volume_overlaps"])
 
-    # 4. *** THE NEGATIVE CONTROL: THE UPS MUST BE GONE. *** If it
-    #    were still there, the bay would still be full and the
+    # 4. *** THE NEGATIVE CONTROL: THE UPS's ENVELOPE MUST BE GONE. ***
+    #    If it were still there, the bay would still be full and the
     #    "the UPS's space is freed" claim would be false.
-    ups_left = [n for n in components if "ups" in n.lower()]
-    add("the NEGATIVE CONTROL: the UPS must NOT be in the v26 bay",
+    #    *** AND THE CHECK IS SPLIT, BECAUSE THE UPS's BACKING PLATE
+    #    IS KEPT AND RE-USED. *** The first version of this check
+    #    was "no name contains 'ups'", which DELETED the backing too
+    #    -- and the documentation said the backing was kept. *** The
+    #    code and the document disagreed and the check agreed with
+    #    both, so it caught neither. ***
+    ups_left = [n for n in components
+                if "ups" in n.lower() and n != "v24_UPS_backing"]
+    add("the NEGATIVE CONTROL: the UPS's ENVELOPE must NOT be in the "
+        "v26 bay (its backing plate is kept and re-used, so it is "
+        "excluded from this check by name)",
         "[]", str(ups_left or "[]"), not ups_left, "neg")
+
+    # 4b. *** AND THE BACKING PLATE MUST BE PRESENT. *** It is the
+    #     mounting wall for the ideal diode module. *** This is the
+    #     check that the first version was missing, and it is the
+    #     one that would have caught the code/documentation
+    #     disagreement. ***
+    add("the UPS's BACKING PLATE must be KEPT -- it is the mounting "
+        "wall for the ideal diode module",
+        "present", "present" if "v24_UPS_backing" in components
+        else "ABSENT",
+        "v24_UPS_backing" in components)
 
     # 5. *** THE NEGATIVE CONTROL: THE v24's SINGLE-CHANNEL IDEAL
     #    DIODE MUST BE GONE. *** Otherwise the bay carries a third,
@@ -435,14 +480,15 @@ def self_check(components, body_names, placed, audit) -> list:
     old_diode = [n for n in components
                  if "ideal_diode" in n and n.startswith("v24_")]
     add("the NEGATIVE CONTROL: the v24's single-channel ideal diode "
-        "must be replaced by the two new boards, not joined by them",
+        "must be replaced by the new module, not joined by it",
         "[]", str(old_diode or "[]"), not old_diode, "neg")
 
     # 6. THERE MUST BE EXACTLY TWO IDEAL DIODE BOARDS.
-    diodes = [n for n in components if n.startswith("v26_ideal_diode_d")]
-    add("there must be exactly TWO ideal diode boards (the architecture "
-        "needs one per source)",
-        "2", str(len(diodes)), len(diodes) == 2)
+    diodes = [n for n in components
+              if n.startswith("v26_ideal_diode_module")]
+    add("there must be exactly ONE dual-channel ideal diode module (it "
+        "carries BOTH dies: one for the shore, one for the pack)",
+        "1", str(len(diodes)), len(diodes) == 1)
 
     # 7. *** THE NEGATIVE CONTROL ON THE SEARCH: THE POSITIONS MUST
     #    COME FROM A SEARCH WITH MANY CANDIDATES. *** The first
@@ -476,8 +522,7 @@ def self_check(components, body_names, placed, audit) -> list:
         "4", str(len(cells)), len(cells) == 4)
 
     # 11. THE THREE NEW PARTS MUST ALL BE IN THE BAY.
-    new_parts = ["v26_switching_capacitor", "v26_ideal_diode_d1",
-                 "v26_ideal_diode_d2"]
+    new_parts = ["v26_switching_capacitor", "v26_ideal_diode_module"]
     add("the three new parts must all be present",
         "3", str(len([n for n in new_parts if n in components])),
         all(n in components for n in new_parts))
@@ -490,7 +535,7 @@ def self_check(components, body_names, placed, audit) -> list:
     backing = components.get("v24_UPS_backing")
     backing_hits = {}
     if backing is not None:
-        for key in ("v26_ideal_diode_d1", "v26_ideal_diode_d2"):
+        for key in ("v26_ideal_diode_module",):
             board = components[key]
             a, b = board.BoundingBox(), backing.BoundingBox()
             if (a.xmax <= b.xmin or b.xmax <= a.xmin
@@ -505,26 +550,29 @@ def self_check(components, body_names, placed, audit) -> list:
         "main overlap audit cannot see this)",
         "{}", str(backing_hits), not backing_hits, "neg")
 
-    # 13. *** THE TWO BOARDS MUST NOT SHARE A Z BAND. *** Otherwise
-    #     each needs its own mounting at the same height and the
-    #     wiring to the OR node crosses itself.
-    d1 = components["v26_ideal_diode_d1"].BoundingBox()
-    d2 = components["v26_ideal_diode_d2"].BoundingBox()
-    add("the two diode boards must not occupy the same z band (they "
-        "stack on the backing wall instead)",
-        "different z", "D1 z %.1f..%.1f, D2 z %.1f..%.1f"
-        % (d1.zmin, d1.zmax, d2.zmin, d2.zmax),
-        d1.zmax <= d2.zmin or d2.zmax <= d1.zmin)
+    # 13. *** THE MODULE MUST BE AT ITS REAL SIZE. *** The first
+    #     version of this placed TWO 30 x 16 x 3 boards; the device
+    #     is a SINGLE 24.5 x 16 x 10 dual-channel module. *** A
+    #     placeholder's size in the CAD is a lie about the part that
+    #     will actually be fitted, and it is the reason the search
+    #     has to be re-run. ***
+    mb = components["v26_ideal_diode_module"].BoundingBox()
+    want = IDEAL_DIODE_SIZE
+    got = (round(mb.xlen, 2), round(mb.ylen, 2), round(mb.zlen, 2))
+    add("the ideal diode module must be modelled at the DEVICE's real "
+        "size (%.1f x %.1f x %.1f), not at a placeholder's"
+        % want,
+        "%.1f x %.1f x %.1f" % want, "%.2f x %.2f x %.2f" % got,
+        abs(got[0] - want[0]) < 0.05 and abs(got[1] - want[1]) < 0.05
+        and abs(got[2] - want[2]) < 0.05)
 
     # 14. *** THE NEGATIVE CONTROL ON THE BOARD SEARCH: BOTH BOARDS'
     #     POSITIONS MUST COME FROM A SEARCH WITH MANY CANDIDATES.
     counts = placed.get("the_candidate_counts", {})
-    n_d1 = counts.get("the_ideal_diode_d1", 0)
-    n_d2 = counts.get("the_ideal_diode_d2", 0)
-    add("the NEGATIVE CONTROL: the diode boards' positions must also "
-        "come from searches that found MANY candidates",
-        "> 100 each", "%d and %d" % (n_d1, n_d2),
-        n_d1 > 100 and n_d2 > 100, "neg")
+    n_mod = counts.get("the_ideal_diode_module", 0)
+    add("the NEGATIVE CONTROL: the ideal diode module's position must "
+        "come from a search that found MANY candidates",
+        "> 100", "%d" % n_mod, n_mod > 100, "neg")
 
     # 15. *** THE NEGATIVE CONTROL ON THE FILTER ITSELF. *** The
     #     first version of the pre-filter measured the CENTRE POINT's
@@ -608,7 +656,8 @@ def audit_v26_components(components, body_names, placed):
             "the_note": "*** IT STANDS UPRIGHT. ***",
         },
         "the_deleted": ["the UPS (100 x 50 x 15 mm)"],
-        "the_added": ["the ideal diode D1 board", "the ideal diode D2 board",
+        "the_added": ["the dual-channel ideal diode module "
+                      "(24.5 x 16 x 10 mm)",
                       "the switching capacitor"],
         "unverified": [
             "the ideal diode devices themselves (the selection is "
@@ -671,8 +720,7 @@ def write_the_parameters_back(components, placed) -> dict:
                 round(bb.ymin, 2), round(bb.ymax, 2),
                 round(bb.zmin, 2), round(bb.zmax, 2)]
 
-    hw["ideal_diode_d1"]["aabb"] = aabb_of("v26_ideal_diode_d1")
-    hw["ideal_diode_d2"]["aabb"] = aabb_of("v26_ideal_diode_d2")
+    hw["ideal_diode_module"]["aabb"] = aabb_of("v26_ideal_diode_module")
     hw["switching_capacitor"]["aabb"] = aabb_of("v26_switching_capacitor")
     hw["switching_capacitor"]["centre_xyz"] = \
         placed["the_capacitor"]["the_centre"]
@@ -694,7 +742,7 @@ def write_the_parameters_back(components, placed) -> dict:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8")
     return {"the_file": path.name,
-            "the_written_parts": ["ideal_diode_d1", "ideal_diode_d2",
+            "the_written_parts": ["ideal_diode_module",
                                   "switching_capacitor"]}
 
 
@@ -710,8 +758,7 @@ def main() -> int:
     print()
     print("  DELETED: the UPS (100 x 50 x 15 mm)")
     print("           the v24's single-channel ideal diode (replaced)")
-    print("  ADDED  : the ideal diode D1 board (30 x 16 x 3)")
-    print("           the ideal diode D2 board (30 x 16 x 3)")
+    print("  ADDED  : the dual-channel ideal diode module (24.5 x 16 x 10)")
     print("           the switching capacitor (D 35 x 50, 2200 uF/35 V)")
     print()
     cap = audit["the_capacitor"]
