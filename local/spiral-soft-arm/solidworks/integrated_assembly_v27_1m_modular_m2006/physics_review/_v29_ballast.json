@@ -1,5 +1,5 @@
 {
-  "arm_material_volume_mm3": 989929.5910424289,
+  "arm_material_volume_mm3": 989929.591042429,
   "arm_mass_g": 1197.8148051613389,
   "arm_displaced_volume_mm3": 2601874.570353723,
   "arm_buoyancy_g": 2601.8745703537234,
@@ -19,6 +19,8 @@
     "label": "the electronics bay SEALED and dry"
   },
   "the_as_built_case": "A (the bay is not sealed as built; seven leaks were measured on 2026-11-21. Case B is the state after the seven-closure sealing kit is fitted and pressure-tested)",
+  "the_pod_printed_litre": 0.5048052000000001,
+  "the_pod_printed_litre_each": 0.05048052,
   "pod_capacity_kg": 1.164,
   "pod_tare_kg": 0.085,
   "pods": 10,
