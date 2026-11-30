@@ -10,74 +10,74 @@
   "the_sweep": [
     {
       "the_wall_mm": 1.0,
-      "the_core_mass_g": 82.64159735715764,
-      "the_core_saving_g": 230.4025614043975,
+      "the_core_mass_g": 88.40915925234187,
+      "the_core_saving_g": 244.39191984242902,
       "the_drum_added_g": 495.69655122909114,
-      "the_NET_saving_g": -265.29398982469365,
+      "the_NET_saving_g": -251.30463138666212,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 41
     },
     {
       "the_wall_mm": 0.8,
-      "the_core_mass_g": 71.25382494166605,
-      "the_core_saving_g": 241.79033381988907,
+      "the_core_mass_g": 76.2298033155893,
+      "the_core_saving_g": 256.57127577918163,
       "the_drum_added_g": 620.4736455670618,
-      "the_NET_saving_g": -378.68331174717275,
+      "the_NET_saving_g": -363.90236978788016,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 41
     },
     {
       "the_wall_mm": 0.6,
-      "the_core_mass_g": 58.83813162610912,
-      "the_core_saving_g": 254.20602713544602,
+      "the_core_mass_g": 62.94877191513904,
+      "the_core_saving_g": 269.8523071796319,
       "the_drum_added_g": 809.8745215993619,
-      "the_NET_saving_g": -555.6684944639159,
+      "the_NET_saving_g": -540.02221441973,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 41
     },
     {
       "the_wall_mm": 0.5,
-      "the_core_mass_g": 52.109709114259566,
-      "the_core_saving_g": 260.93444964729554,
+      "the_core_mass_g": 55.750777523461785,
+      "the_core_saving_g": 277.0503015713091,
       "the_drum_added_g": 948.6013375144399,
-      "the_NET_saving_g": -687.6668878671444,
+      "the_NET_saving_g": -671.5510359431308,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 41
     },
     {
       "the_wall_mm": 0.4,
-      "the_core_mass_g": 44.910287823837486,
-      "the_core_saving_g": 268.13387093771763,
+      "the_core_mass_g": 48.04861855263591,
+      "the_core_saving_g": 284.752460542135,
       "the_drum_added_g": 1140.7036234833722,
-      "the_NET_saving_g": -872.5697525456546,
+      "the_NET_saving_g": -855.9511629412373,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 42
     },
     {
       "the_wall_mm": 0.3,
-      "the_core_mass_g": 37.074530274926694,
-      "the_core_saving_g": 275.96962848662844,
+      "the_core_mass_g": 39.665466019967354,
+      "the_core_saving_g": 293.13561307480353,
       "the_drum_added_g": 1429.6139525229185,
-      "the_NET_saving_g": -1153.64432403629,
+      "the_NET_saving_g": -1136.4783394481149,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 42
     },
     {
       "the_wall_mm": 0.2,
-      "the_core_mass_g": 28.29399446204743,
-      "the_core_saving_g": 284.75016429950773,
+      "the_core_mass_g": 30.271379996000455,
+      "the_core_saving_g": 302.52969909877044,
       "the_drum_added_g": 1931.0516802601676,
-      "the_NET_saving_g": -1646.3015159606598,
+      "the_NET_saving_g": -1628.5219811613972,
       "the_units_where_the_bore_binds": 42,
       "the_units_where_the_waist_binds": 42
     }
   ],
   "the_best": {
     "the_wall_mm": 1.0,
-    "the_core_mass_g": 82.64159735715764,
-    "the_core_saving_g": 230.4025614043975,
+    "the_core_mass_g": 88.40915925234187,
+    "the_core_saving_g": 244.39191984242902,
     "the_drum_added_g": 495.69655122909114,
-    "the_NET_saving_g": -265.29398982469365,
+    "the_NET_saving_g": -251.30463138666212,
     "the_units_where_the_bore_binds": 42,
     "the_units_where_the_waist_binds": 41
   },
@@ -97,19 +97,19 @@
     {
       "the_check": "the NEGATIVE CONTROL: the hollowed core must never be HEAVIER than the solid rod -- a hollow core that is heavier is a sign the tube's radius was solved wrongly",
       "the_expect": "<= the solid's 332.8 g",
-      "the_got": "82.6 g",
+      "the_got": "88.4 g",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the NET saving must be reported explicitly -- a core's saving that is cancelled by the drum's growth is not a saving, and the first version of this script reported only the core's",
       "the_expect": "the NET is computed and reported",
-      "the_got": "the best NET is -265.3 g",
+      "the_got": "the best NET is -251.3 g",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the lever must be PRICED, not asserted -- the NET saving is what the user actually gets, and it includes the drum's growth",
       "the_expect": "the NET is <= the core's saving",
-      "the_got": "the NET -265.3 g vs the core's 230.4 g",
+      "the_got": "the NET -251.3 g vs the core's 244.4 g",
       "the_pass": true
     },
     {
