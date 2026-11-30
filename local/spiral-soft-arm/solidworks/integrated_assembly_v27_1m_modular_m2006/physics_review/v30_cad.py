@@ -848,6 +848,52 @@ def main() -> int:
         print("           %d drums are split, up to %d pieces"
               % (n_split, worst_split))
 
+    # *** THE NEGATIVE CONTROL FOR (1). *** THE SPLIT-DRUM CHECK HAD NO
+    # *** CONTROL, AND IT IS THE CHECK THAT CAUGHT THE BIGGEST DEFECT
+    # *** IN THE V30's HISTORY -- the bore splitting the concave section
+    # *** into three pieces on 33 of the 42 drums. *** A check that has
+    # *** never been shown to fail cannot be trusted to report a
+    # *** failure. *** So: CUT A DRUM IN TWO and require the check to
+    # *** count it as split. *** If it does not, the check is measuring
+    # *** something else -- or nothing. *** See
+    # *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+    _nc_j = len(solids) - 1
+    _nc_solid = solids[_nc_j]
+    _nc_parts = []
+    try:
+        # *** SPLIT IT WITH A THIN SLICE THROUGH ITS MIDDLE. *** The
+        # *** point is only to make a TWO-PIECE SOLID, so the check
+        # *** must count it as split -- the shape of the cut does not
+        # *** matter. *** AND IT MUST BE A SLICE, NOT A HALF-SPACE: a
+        # *** half-space takes the drum's whole half away and leaves
+        # *** ONE piece, which is NOT a split -- and a control that
+        # *** passed for that reason would be proving nothing. *** A
+        # *** thin slice across the whole cross-section at the middle
+        # *** leaves TWO DISJOINT pieces, which is exactly the defect
+        # *** the check exists to catch.
+        _nc_b = _nc_solid.BoundingBox()
+        _nc_cutter = (cq.Workplane("XY")
+                      .box(1.0, 10.0 * _nc_b.ylen + 10.0,
+                           10.0 * _nc_b.zlen + 10.0,
+                           centered=(True, True, True))
+                      .translate((_nc_b.center.x, _nc_b.center.y,
+                                  _nc_b.center.z)).val())
+        _nc_a = _nc_solid.cut(_nc_cutter)
+        _nc_parts = list(_nc_a.Solids())
+    except Exception as _exc:
+        print("           *** the control's split FAILED: %s" % _exc)
+    _nc_n = len(_nc_parts) if _nc_parts else len(_nc_solid.Solids())
+    _nc_caught = (_nc_n != 1)
+    add("the NEGATIVE CONTROL: the split-drum check must CATCH a drum "
+        "that has been cut in two -- 33 of the 42 drums were once "
+        "shipped in three pieces, and a check that cannot fail is "
+        "indistinguishable from a check that does not work",
+        "the cut drum is counted as split",
+        "the cut drum has %d piece(s)" % _nc_n,
+        _nc_caught)
+    print("    [%s] 1b  the split-drum check catches a cut drum"
+          % ("PASS" if _nc_caught else "FAIL"))
+
     # (2) THE CABLE MUST HAVE A HOLE. *** THE V30 IS A THREE-CABLE ARM,
     # SO EVERY DRUM MUST HAVE THREE CHANNELS. *** A drum with no
     # channel is solid TPU where the cable must run.
