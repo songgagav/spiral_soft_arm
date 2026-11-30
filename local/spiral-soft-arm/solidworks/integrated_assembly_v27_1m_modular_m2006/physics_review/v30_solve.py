@@ -70,16 +70,17 @@ import v29_arm
 import v29_core
 import v30_drum as vd
 import v30_layout as vl
+import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
 
-E = 85.0
-STRENGTH = 35.0
-DTHETA = 30.0
-MU = 0.12
-SPOOL_R = 15.25
-TAU_ALLOW = 10.0
-SHEAR_SF = 3.0
+E = vconst.E
+STRENGTH = vconst.STRENGTH
+DTHETA = vconst.DTHETA
+MU = vconst.MU
+SPOOL_R = vconst.SPOOL_R
+TAU_ALLOW = vconst.TAU_ALLOW
+SHEAR_SF = vconst.SHEAR_SF
 WALL = 1.5
-CLEAR = 0.10
+CLEAR = vconst.CLEAR
 TH = math.radians(DTHETA)
 
 

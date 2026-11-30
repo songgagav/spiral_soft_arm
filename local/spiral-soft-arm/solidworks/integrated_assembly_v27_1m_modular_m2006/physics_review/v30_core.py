@@ -82,16 +82,17 @@ sys.path.insert(0, str(HERE))
 import v29_arm
 import v30_layout as vl
 import v30_drum as vd
+import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
 
 
-E = 85.0
-STRENGTH = 35.0
-DTHETA = 30.0
-MU = 0.12
-SPOOL_R = 15.25
-TPU_DENSITY = 1.21e-3
-TAU_ALLOW = 10.0     # a TPU shear strength, conservatively
-SHEAR_SF = 3.0       # the safety factor ON the shear
+E = vconst.E
+STRENGTH = vconst.STRENGTH
+DTHETA = vconst.DTHETA
+MU = vconst.MU
+SPOOL_R = vconst.SPOOL_R
+TPU_DENSITY = vconst.TPU_DENSITY
+TAU_ALLOW = vconst.TAU_ALLOW  # a TPU shear strength, conservatively
+SHEAR_SF = vconst.SHEAR_SF  # the safety factor ON the shear
 LOSS_ALLOW = 0.02    # the bond's TARGET compliance cost
 TH = math.radians(DTHETA)
 

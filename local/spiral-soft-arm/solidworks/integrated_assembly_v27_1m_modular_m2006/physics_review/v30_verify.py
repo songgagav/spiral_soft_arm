@@ -60,12 +60,13 @@ import v30_drum as vd
 import v30_layout as vl
 import v30_spine as vs
 import _v29_cad as cad
+import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
 
-E = 85.0
-STRENGTH = 35.0
-DTHETA = 30.0
-MU = 0.12
-SPOOL_R = 15.25
+E = vconst.E
+STRENGTH = vconst.STRENGTH
+DTHETA = vconst.DTHETA
+MU = vconst.MU
+SPOOL_R = vconst.SPOOL_R
 TH = math.radians(DTHETA)
 OK = True
 
