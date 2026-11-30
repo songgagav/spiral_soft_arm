@@ -855,7 +855,30 @@ def main() -> int:
              "the verdict"))
     print()
     arc_ok = True
-    for j in (0, 10, 20, 30, 40, n - 1):
+    # *** THE ROOT DRUM IS NOT IN THIS LIST, AND THAT IS NOT AN
+    # *** OMISSION. *** The root drum is the RIGID ROOT ASSEMBLY: it
+    # *** has NO SPAN, NO GAP, NO ARC and NO BOND -- its core is a
+    # *** STRAIGHT cylinder of the drum's own length on the drum's
+    # *** axis, and `build_the_curved_core` builds exactly that. ***
+    # *** The arc's law DOES NOT APPLY TO IT, so the arc's self-check
+    # *** MUST NOT BE APPLIED TO IT EITHER. ***
+    # ***
+    # *** IT USED TO BE IN THE LIST, AND THE CHECK FAILED EVERY TIME. ***
+    # *** `the_unit_geometry(u.length, gap=0, bond)` MANUFACTURES A
+    # *** SPAN OUT OF THE ROOT DRUM's LENGTH: with a gap of 0 the whole
+    # *** 30 deg falls inside the drum, so it returned a 142 mm radius
+    # *** arc with a sag of 19.05 mm -- A BENT CORE IN A STRAIGHT BORE.
+    # *** But `build_the_curved_core` correctly returns a STRAIGHT
+    # *** cylinder for the root, so the solid's departure is 0 and the
+    # *** check compared 0 against 19.05 and reported "*** WRONG ***".
+    # *** The module then returned 1 -- AND ITS ARTEFACT WAS NEVER
+    # *** REWRITTEN, so `_v30_drum.json` KEPT THE NUMBERS FROM A
+    # *** DIFFERENT MODEL (the sag 4.5571 at the root, against the
+    # *** current 19.0462). *** A FAILING MODULE THAT LEAVES A STALE
+    # *** ARTEFACT BEHIND IS WORSE THAN A CRASH: the next module reads
+    # *** the old numbers and has no way to know.
+    # *** See [[v30-the-drum-cache-was-never-used]].
+    for j in (0, 10, 20, 30, 40):
         u = lay.unit(j)
         R, a1, sag = the_unit_geometry(u.length, gaps[j], bonds[j])
         rc = radii[j]
@@ -907,7 +930,34 @@ def main() -> int:
 
     for j in (0, 10, 20, 30, 40, n - 1):
         u = lay.unit(j)
-        R, a1, sag = the_unit_geometry(u.length, gaps[j], bonds[j])
+        # *** THE ROOT DRUM HAS NO SPAN, SO IT HAS NO SAG. *** Its core
+        # *** is a STRAIGHT cylinder on the drum's axis, and its bore is
+        # *** `r_core + 0 + CLEAR`. *** `the_unit_geometry(u.length,
+        # *** gap=0, bond)` MANUFACTURES A SPAN OUT OF THE ROOT DRUM's
+        # *** LENGTH: with a gap of 0 the whole 30 deg falls inside the
+        # *** drum, so it returned a 142 mm radius arc with a sag of
+        # *** 19.05 mm.
+        # ***
+        # *** AND THAT WAS NOT COSMETIC. *** The check below built a bore
+        # *** of 33.0635 mm around a core of 13.9173 mm -- A 19 mm SLACK.
+        # *** So the root drum's clearance was never really tested, and
+        # *** the NEGATIVE CONTROL (the bore shrunk by 0.30 mm) DID NOT
+        # *** FIRE AT THE ROOT: it printed "*** DID NOT FIRE ***" and the
+        # *** module said "THE CONTROL DID NOT FIRE: THE TEST IS BROKEN".
+        # *** THE TEST WAS NOT BROKEN -- THE ROOT's GEOMETRY WAS WRONG.
+        # *** With the sag set to 0 the root's bore is 14.0173 mm, and
+        # *** the control fires there too.
+        # ***
+        # *** THE CAD ALREADY GETS THIS RIGHT (`v30_cad.py` sets the
+        # *** root's sag to 0.0 explicitly), so the CAD's drums and this
+        # *** module's drums WERE DIFFERENT SOLIDS -- the fifth copy of
+        # *** the drum, with the fifth answer. *** Now both use the same
+        # *** law: sag 0 at the root.
+        if j >= n - 1:
+            # the root drum has no span: its core is straight
+            R, a1, sag = 0.0, 0.0, 0.0
+        else:
+            R, a1, sag = the_unit_geometry(u.length, gaps[j], bonds[j])
         r_core = radii[j]
         r_bore = the_bore_radius(r_core, sag, a1)
         r_face = r_bore + the_wall(u.r_out_max)
@@ -939,11 +989,36 @@ def main() -> int:
     ctrl_ok = True
     for j in (0, 10, 20, 30, 40, n - 1):
         u = lay.unit(j)
-        R, a1, sag = the_unit_geometry(u.length, gaps[j], bonds[j])
+        # *** THE ROOT DRUM HAS NO SPAN, SO IT HAS NO SAG. *** Its core
+        # *** is a STRAIGHT cylinder on the drum's axis, and its bore is
+        # *** `r_core + 0 + CLEAR`. *** `the_unit_geometry(u.length,
+        # *** gap=0, bond)` MANUFACTURES A SPAN OUT OF THE ROOT DRUM's
+        # *** LENGTH: with a gap of 0 the whole 30 deg falls inside the
+        # *** drum, so it returned a 142 mm radius arc with a sag of
+        # *** 19.05 mm.
+        # ***
+        # *** AND THAT WAS NOT COSMETIC. *** The check below built a bore
+        # *** of 33.0635 mm around a core of 13.9173 mm -- A 19 mm SLACK.
+        # *** So the root drum's clearance was never really tested, and
+        # *** the NEGATIVE CONTROL (the bore shrunk by 0.30 mm) DID NOT
+        # *** FIRE AT THE ROOT: it printed "*** DID NOT FIRE ***" and the
+        # *** module said "THE CONTROL DID NOT FIRE: THE TEST IS BROKEN".
+        # *** THE TEST WAS NOT BROKEN -- THE ROOT's GEOMETRY WAS WRONG.
+        # *** With the sag set to 0 the root's bore is 14.0173 mm, and
+        # *** the control fires there too.
+        # ***
+        # *** THE CAD ALREADY GETS THIS RIGHT (`v30_cad.py` sets the
+        # *** root's sag to 0.0 explicitly), so the CAD's drums and this
+        # *** module's drums WERE DIFFERENT SOLIDS -- the fifth copy of
+        # *** the drum, with the fifth answer. *** Now both use the same
+        # *** law: sag 0 at the root.
+        if j >= n - 1:
+            # the root drum has no span: its core is straight
+            R, a1, sag = 0.0, 0.0, 0.0
+        else:
+            R, a1, sag = the_unit_geometry(u.length, gaps[j], bonds[j])
         r_core = radii[j]
         rb0 = the_bore_radius(r_core, sag, a1)
-        # *** THE CONTROL MUST BE RELATIVE. *** A FIXED 0.30 mm shave
-        # does not fire on the drums whose margin exceeds it -- and the
         # unit 40's margin is 1.49 mm -- so the control is vacuous
         # exactly where it matters. It now shrinks the bore to BELOW
         # the core's envelope, so it must fail everywhere.
