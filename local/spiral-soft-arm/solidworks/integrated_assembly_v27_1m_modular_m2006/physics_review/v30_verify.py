@@ -249,8 +249,24 @@ def main() -> int:
         core = vd.build_the_curved_core(lay, j, rc, l_bond=bonds[j])
         rb = vd.the_bore_radius(rc, sags[j], angles[j])
         drum = vd.build_v30_drum(lay, j, rb + vd.the_wall(u.r_out_max), rb)
-        inter = drum.intersect(core)
-        v = inter.Volume() if inter is not None else 0.0
+        # *** THE BOOLEAN MUST BE GUARDED. *** An OCC `intersect` that
+        # *** fails can return the SOLID UNCHANGED rather than raising
+        # *** -- and an unchanged drum reports a huge intrusion, while a
+        # *** degenerate one raises "Null TopoDS_Shape object". *** And
+        # *** `inter is not None` does NOT catch either: a failed
+        # *** boolean that returns the drum is not None, and its volume
+        # *** is the drum's whole volume. *** So the guard has to be an
+        # *** EXCEPTION HANDLER, and a failure must be a FAILURE --
+        # *** never a small number. *** See
+        # *** [[v30-a-second-copy-of-the-drum-kept-the-old-face-law]].
+        try:
+            inter = drum.intersect(core)
+            v = inter.Volume() if inter is not None else 0.0
+            if inter is None:
+                v = float("nan")
+        except Exception as e:
+            v = float("nan")
+            print("     *** THE BOOLEAN FAILED AT THE DRUM %d: %s" % (j, e))
         # *** THE NEGATIVE CONTROL MUST BE RELATIVE, NOT ABSOLUTE. ***
         # The first version shaved a FIXED 0.30 mm off the bore -- and
         # on the drums whose margin is larger than that (the unit 30's
@@ -267,10 +283,32 @@ def main() -> int:
             env = the_arc_envelope(R0, a10, rc)
         rb1 = env - 0.10
         drum1 = vd.build_v30_drum(lay, j, rb1 + vd.the_wall(u.r_out_max), rb1)
-        inter1 = drum1.intersect(core)
-        v1 = inter1.Volume() if inter1 is not None else 0.0
-        good = v < 1e-6
-        fired = v1 > 1e-6
+        # *** THE CONTROL's BOOLEAN NEEDS THE SAME GUARD. *** A failed
+        # *** boolean that returned the drum UNCHANGED would report a
+        # *** LARGE intrusion -- which would look like the control
+        # *** firing when it did not. *** A failed boolean must be a
+        # *** failure, never a number.
+        try:
+            inter1 = drum1.intersect(core)
+            v1 = inter1.Volume() if inter1 is not None else 0.0
+            if inter1 is None:
+                v1 = float("nan")
+        except Exception as e:
+            v1 = float("nan")
+            print("     *** THE CONTROL's BOOLEAN FAILED AT THE DRUM %d: %s"
+                  % (j, e))
+        # *** A NaN IS NEITHER A PASS NOR A FAILURE. *** It is a GAP IN
+        # *** THE EVIDENCE, and it must be reported as one. *** `nan`
+        # *** compares false against everything, so both `v < 1e-6` and
+        # *** `v1 > 1e-6` are False for it -- which is right for the
+        # *** control (a broken control has not fired) but WRONG for
+        # *** the interference (a broken measurement has not passed
+        # *** either). *** So the interference is checked explicitly.
+        good = (v == v) and (v < 1e-6)
+        fired = (v1 == v1) and (v1 > 1e-6)
+        if v != v:
+            print("     *** THE INTERFERENCE AT THE DRUM %d WAS NOT "
+                  "MEASURED ***" % j)
         inter_ok = inter_ok and good
         ctrl_ok = ctrl_ok and fired
         print("     %-5d %10.4f %10.4f %10.4f %12.6f %14.6f %s"
@@ -434,6 +472,10 @@ def main() -> int:
     worst = 0.0
     worst_j = -1
     worst_roll = 0.0
+    # *** EVERY MEASUREMENT IS KEPT, SO A FAILED BOOLEAN CAN BE COUNTED.
+    # *** A NaN in here means "not measured", and the verdict below
+    # *** treats it as a failure, not as a zero.
+    all_vals = []
     for j in range(n - 1):
         st = vk.the_state(lay, spine, j)
         vals = []
@@ -453,19 +495,49 @@ def main() -> int:
                          st["u0"], d0["p_tip"], d0["ang"], 0.0).val()
             b = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j + 1)]),
                          st["u1"], d1["p_tip"], d1["ang"], roll).val()
-            inter = a.intersect(b)
-            vals.append(inter.Volume() if inter is not None else 0.0)
-            if vals[-1] > worst:
-                worst = vals[-1]
+            # *** THE BOOLEAN MUST BE GUARDED. *** This is THE check --
+            # *** the 3D joint interference, the whole reason the verify
+            # *** suite exists. *** A failed OCC `intersect` that returns
+            # *** the SOLID UNCHANGED would report a huge number, and a
+            # *** degenerate one raises "Null TopoDS_Shape object" and
+            # *** `inter is not None` would read the exception as 0.0 --
+            # *** WHICH READS AS "NO INTERFERENCE". *** So the failure
+            # *** must be a NaN, and the verdict must treat a NaN as
+            # *** "NOT MEASURED", not as a pass. *** See
+            # *** [[v30-a-second-copy-of-the-drum-kept-the-old-face-law]].
+            try:
+                inter = a.intersect(b)
+                _v = inter.Volume() if inter is not None else 0.0
+                if inter is None:
+                    _v = float("nan")
+            except Exception as e:
+                _v = float("nan")
+                print("     *** THE BOOLEAN FAILED AT THE JOINT %d (the "
+                      "roll %.0f deg): %s" % (j, roll, e))
+            vals.append(_v)
+            all_vals.append(_v)
+            if _v == _v and _v > worst:
+                worst = _v
                 worst_j = j
                 worst_roll = roll
         if j % 8 == 0 or j == n - 2:
             print("     %-5d %14.6f %14.6f %14.6f" % (j, vals[0], vals[1],
                                                       vals[2]))
     print()
-    say(worst < 1e-6, "the drums never touch in the curled state",
-        "the worst %.6f mm3 (the joint %d, the roll %.0f deg)"
-        % (worst, worst_j, worst_roll))
+    # *** A NaN IS NOT A PASS. *** If any boolean failed, the number it
+    # *** would have produced is UNKNOWN -- and an unknown is not zero.
+    # *** The check must FAIL, and it must say why. *** (Without this,
+    # *** a failed boolean would be counted as "no interference" -- the
+    # *** most expensive kind of false pass.)
+    n_nan = sum(1 for v in all_vals if v != v)
+    if n_nan:
+        say(False, "the drums never touch in the curled state",
+            "%d of the %d booleans FAILED -- the interference was NOT "
+            "measured" % (n_nan, len(all_vals)))
+    else:
+        say(worst < 1e-6, "the drums never touch in the curled state",
+            "the worst %.6f mm3 (the joint %d, the roll %.0f deg)"
+            % (worst, worst_j, worst_roll))
 
     # *** THE NEGATIVE CONTROL FOR THE INTERFERENCE. *** The check
     # above had reported 0.000000 mm3 at 40 of the 41 joints for a
@@ -497,10 +569,20 @@ def main() -> int:
         try:
             inter = a.intersect(b)
             v = inter.Volume() if inter is not None else 0.0
+            if inter is None:
+                v = float("nan")
         except Exception:
-            v = -1.0
-        ctrl_worst = min(ctrl_worst, v)
-        if v <= 1e-6:
+            # *** A FAILED BOOLEAN IS NOT A SMALL NUMBER. *** It is a
+            # *** gap in the evidence. *** `nan` compares false against
+            # *** everything, so `v <= 1e-6` is True for it -- which
+            # *** makes the control FAIL, which is right: a control that
+            # *** could not be measured has not fired. *** (The old
+            # *** `-1.0` did the same thing by accident, but by a route
+            # *** that reads as "a negative volume".)
+            v = float("nan")
+        if v == v:
+            ctrl_worst = min(ctrl_worst, v)
+        if not ((v == v) and (v > 1e-6)):
             ctrl_ok = False
             print("     *** THE CONTROL DID NOT FIRE AT THE JOINT %d"
                   % j)
