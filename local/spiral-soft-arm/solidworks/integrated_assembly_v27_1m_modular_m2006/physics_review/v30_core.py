@@ -479,10 +479,6 @@ def main() -> int:
         "1230.0 deg", "%.4f deg" % (41 * 30.0),
         abs(41 * 30.0 - 1230.0) < 1e-9)
 
-    n_fail = sum(1 for n in notes if not n["the_pass"])
-    print()
-    print("     %d checks, %d failures" % (len(notes), n_fail))
-    print()
 
     # ---- 5. the drive ----------------------------------------------------
     tau_motor = g[-1]["the_tension"] * SPOOL_R / 1000.0
@@ -490,11 +486,52 @@ def main() -> int:
     print("  and the friction, not by the core)")
     print("     the root's tension      %10.4f N" % g[-1]["the_tension"])
     print("     the root's torque       %10.4f N*m" % tau_motor)
+    # *** THE MOTOR's USABLE TORQUE IS `v29_risk_motor`'s, NOT A
+    # *** LITERAL. *** It USED TO BE TWO BARE NUMBERS HERE: 0.78 and
+    # *** 2.50. *** The 0.78 duplicated `v29_core.TAU_USABLE_NM`, and
+    # *** the 2.50 had NO SOURCE IN THIS MODULE AT ALL -- and it is
+    # *** the number that decides whether the M3508 swap is needed.
+    # *** The law is `usable = cont_nm * efficiency - seal_drag`:
+    # ***     M2006: 1.00 * 0.86 - 0.08 = 0.7800 N*m
+    # ***     M3508: 3.00 * 0.86 - 0.08 = 2.5000 N*m
+    # *** A bare literal is a threshold with no artefact behind it, and
+    # *** that is the drift the repo keeps re-learning. *** See
+    # *** [[v29-m3508-swap-verdict]].
+    import v29_risk_motor as vrm
+    m2006 = vrm.Motor("M2006 P36", 1.00, 1.94, 36.0, 0.86, 0.08,
+                       24.4, 64.8, 64.8, 6.0, "D6", "the contract's motor")
+    m3508 = vrm.Motor("M3508 P19", 3.00, 6.00, 19.0, 0.86, 0.08,
+                       42.0, 66.7, 98.4, 10.0, "D10",
+                       "DJI RoboMaster, 3 N*m continuous max output")
+    tau_m2006 = m2006.usable_nm
+    tau_m3508 = m3508.usable_nm
     print("     the M2006's usable       %10.4f N*m -> %.1f%%"
-          % (0.78, 100.0 * tau_motor / 0.78))
+          % (tau_m2006, 100.0 * tau_motor / tau_m2006))
     print("     the M3508's usable       %10.4f N*m -> %.1f%%"
-          % (2.50, 100.0 * tau_motor / 2.50))
+          % (tau_m3508, 100.0 * tau_motor / tau_m3508))
     print("     *** SO THE M3508 SWAP IS STILL REQUIRED. ***")
+    print()
+
+    # *** AND THE M2006's USABLE TORQUE MUST STILL MATCH THE
+    # *** CONTRACT's OWN NUMBER. *** `v29_core.TAU_USABLE_NM` is what
+    # *** the tension profile was derived from, so if the two
+    # *** disagreed, the whole arm would be sized against one motor
+    # *** and checked against another.
+    import v29_core as v29c
+    add("the M2006's usable torque must MATCH the contract's own "
+        "`v29_core.TAU_USABLE_NM` -- the tension profile was derived "
+        "from one and the arm is checked against the other",
+        "%.4f N*m" % v29c.TAU_USABLE_NM, "%.4f N*m" % tau_m2006,
+        abs(tau_m2006 - v29c.TAU_USABLE_NM) < 1e-9)
+
+    # *** THE TALLY IS HERE, AT THE END, NOT WHERE THE CHECKS START. ***
+    # *** The drive's check was added after the tally the first time, so
+    # *** it ran and was never counted. *** A check that is not counted
+    # *** is not a check. *** See
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    n_fail = sum(1 for n in notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(notes), n_fail))
     print()
 
     out = {

@@ -50,6 +50,12 @@
       "the_expect": "1230.0 deg",
       "the_got": "1230.0000 deg",
       "the_pass": true
+    },
+    {
+      "the_check": "the M2006's usable torque must MATCH the contract's own `v29_core.TAU_USABLE_NM` -- the tension profile was derived from one and the arm is checked against the other",
+      "the_expect": "0.7800 N*m",
+      "the_got": "0.7800 N*m",
+      "the_pass": true
     }
   ],
   "the_ok": true
