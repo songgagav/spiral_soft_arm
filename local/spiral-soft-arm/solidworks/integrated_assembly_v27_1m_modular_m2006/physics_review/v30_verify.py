@@ -133,6 +133,16 @@ def main() -> int:
     print("  *** A CHECK WHOSE CONTROL DOES NOT FIRE IS A FAILURE.")
     print()
 
+    # *** THE NOTES MUST START EMPTY. *** `NOTES` is module-level, so a
+    # *** second call to `main()` in the same process would APPEND to
+    # *** the first run's checks -- and the tally would count every
+    # *** check twice. *** A count that grows when you run it twice is
+    # *** a count measuring the wrong thing. *** See
+    # *** [[a-counter-in-the-worker-measures-calls-not-the-part]].
+    del NOTES[:]
+    global OK
+    OK = True
+
     lay = vl.the_layout()
     spine = vs.Spine(lay)
     n = lay.unit_count
