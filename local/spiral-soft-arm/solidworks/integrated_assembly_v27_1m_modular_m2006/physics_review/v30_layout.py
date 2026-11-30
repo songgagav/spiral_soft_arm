@@ -827,7 +827,7 @@ def main() -> int:
     # *** [[a-check-that-is-not-counted-is-not-a-check]].
     the_notes = []
 
-    def add(the_check, the_verdict):
+    def add(the_check, the_expect, the_got, the_verdict):
         """Record one check, and ACCUMULATE the overall verdict.
 
         *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
@@ -839,6 +839,8 @@ def main() -> int:
         """
         nonlocal ok
         the_notes.append({"the_check": the_check,
+                          "the_expect": the_expect,
+                          "the_got": the_got,
                           "the_pass": bool(the_verdict)})
         ok = ok and bool(the_verdict)
         return the_verdict
@@ -850,7 +852,8 @@ def main() -> int:
     sags = the_sags(lay, lengths, gaps, bonds)
 
     span_ok = abs(lay.length_mm - 1000.0) < 1e-6
-    add("the span's geometry is the law's, at every joint", span_ok)
+    add("the span's geometry is the law's, at every joint",
+        "the length is 1000 mm", "%.6f mm" % lay.length_mm, span_ok)
     print("     [%s] the span is 1000 mm: %.6f"
           % ("PASS" if span_ok else "FAIL", lay.length_mm))
 
@@ -884,7 +887,9 @@ def main() -> int:
             worst = slack
             worst_j = j
     bore_ok = worst >= -1e-9
-    add("the bore holds the core's departure, at every unit", bore_ok)
+    add("the bore holds the core's departure, at every unit",
+        "the worst slack >= 0", "the worst slack %.6f mm (at the unit %d)"
+        % (worst, worst_j), bore_ok)
     print("     [%s] the bore holds the core's departure at every unit:"
           % ("PASS" if bore_ok else "FAIL"))
     print("           the worst slack %.6f mm (at the unit %d)"
@@ -934,7 +939,9 @@ def main() -> int:
             worst_t = slack
             worst_tj = j
     tilt_ok = worst_t >= -1e-9
-    add("the bore holds the core's TRUE ENVELOPE, at every unit", tilt_ok)
+    add("the bore holds the core's TRUE ENVELOPE, at every unit",
+        "the worst slack >= 0", "the worst slack %.6f mm (at the unit %d)"
+        % (worst_t, worst_tj), tilt_ok)
     print("     [%s] the bore holds the core's TRUE ENVELOPE at every"
           % ("PASS" if tilt_ok else "FAIL"))
     print("           unit: the worst slack %.6f mm (at the unit %d)"
@@ -949,7 +956,8 @@ def main() -> int:
         if u.r_out_max - rf < 0.0:
             tight.append((j, u.r_out_max - rf))
     fits = not tight
-    add('the core fits in every drum', fits)
+    add('the core fits in every drum',
+        "0 tight units", "%d tight unit(s)" % len(tight), fits)
     print("     [%s] the core fits in every drum: %s"
           % ("PASS" if fits else "FAIL",
              "yes" if fits else "%d tight" % len(tight)))
@@ -960,7 +968,8 @@ def main() -> int:
     ctrl = (lay.bore_radius_at(lay.unit(41).mid)
             - lay.core_radius_at(lay.unit(41).mid) - sags[41] - 0.30)
     fired = ctrl < 0.0
-    add('the NEGATIVE CONTROL (the clearance cut by 0.30) fires', fired)
+    add('the NEGATIVE CONTROL (the clearance cut by 0.30) fires',
+        "the root's slack < 0", "the root's slack %.6f mm" % ctrl, fired)
     print("     [%s] the NEGATIVE CONTROL (the clearance cut by 0.30):"
           % ("PASS" if fired else "FAIL"))
     print("           the root's slack %.6f mm -- so the check can fail"
@@ -979,7 +988,9 @@ def main() -> int:
         R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
         turn_err = max(turn_err, abs(a1 + (TH - a1) - TH))
     turn_ok = turn_err < 1e-9
-    add('every span turns exactly 30 deg', turn_ok)
+    add('every span turns exactly 30 deg',
+        "the worst error < 1e-9 deg", "the worst error %.2e deg" % turn_err,
+        turn_ok)
     print("     [%s] every span turns exactly 30 deg: the worst error %.2e"
           % ("PASS" if turn_ok else "FAIL", turn_err))
 
@@ -1005,7 +1016,9 @@ def main() -> int:
     _law_ok = _worst_law < 1e-9
     add('the CACHE must rebuild the layout with the SAME bore law that '
         'solved it -- a solved layout and a reloaded one must answer '
-        'identically', _law_ok)
+        'identically',
+        'the biggest disagreement < 1e-9 mm',
+        'the biggest disagreement %.2e mm' % _worst_law, _law_ok)
     print("     [%s] the cache's bore law is the one the solve used: the "
           "biggest disagreement %.2e mm"
           % ("PASS" if _law_ok else "FAIL", _worst_law))
@@ -1046,7 +1059,8 @@ def main() -> int:
                                % (_got, THE_CACHE_VERSION))
     add('the CACHE must carry the law\'s VERSION, so a cache written by '
         'another law is REJECTED instead of answering with the old law\'s '
-        'numbers forever', _ver_ok)
+        'numbers forever',
+        "the cache carries THIS code's version", _ver_detail, _ver_ok)
     print("     [%s] the cache is versioned, and a stale cache is "
           "rejected: %s" % ("PASS" if _ver_ok else "FAIL", _ver_detail))
 
@@ -1079,7 +1093,10 @@ def main() -> int:
         print("     *** THE CONTROL COULD NOT RUN: %s" % (e,))
     add('the NEGATIVE CONTROL: a cache stamped with another version must '
         'be REJECTED -- if it were accepted, the version check would be '
-        'a comment', _ctl_fired)
+        'a comment',
+        'the mis-stamped cache is REJECTED',
+        'the mis-stamped cache was rejected' if _ctl_fired
+        else 'the mis-stamped cache was ACCEPTED', _ctl_fired)
     print("     [%s] the negative control: a mis-stamped cache is rejected"
           % ("PASS" if _ctl_fired else "FAIL"))
     print()
