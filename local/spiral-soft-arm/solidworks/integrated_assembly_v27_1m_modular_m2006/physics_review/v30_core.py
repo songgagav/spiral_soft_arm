@@ -88,6 +88,8 @@ import v30_fresh as vfresh  # *** THE ARTEFACT's FRESHNESS GUARD ***
 
 E = vconst.E
 STRENGTH = vconst.STRENGTH
+#: the safety factor ON the strength -- the same one `v30_seat` uses
+SAFETY_FACTOR = 1.5
 DTHETA = vconst.DTHETA
 MU = vconst.MU
 SPOOL_R = vconst.SPOOL_R
@@ -515,18 +517,40 @@ def main() -> int:
 
     # (4) THE CORE MUST BE STRESSED BELOW TPU's STRENGTH. This is the
     # load path's own margin, and it must be a real margin -- not one.
-    add("the core's worst stress must be BELOW TPU 85A's 35 MPa, with a "
-        "margin above 1 -- the load path's own margin",
-        "< 35 MPa, the margin > 1",
-        "%.2f MPa, the margin %.2fx" % (worst_sig, 35.0 / worst_sig),
-        (worst_sig < 35.0 and 35.0 / worst_sig > 1.0))
+    # *** THE CHECK MUST MEASURE AGAINST THE LAW IT VERIFIES. ***
+    # *** (2026-12-01) It USED TO HARD-CODE 35.0 in the expression
+    # *** while the module's own `STRENGTH` was `vconst.STRENGTH`
+    # *** -- so the check reported a margin the module never
+    # *** computed. *** And 35.0 was 85A's, not the user's
+    # *** material's. *** Now it measures `STRENGTH`, which is
+    # *** the authority, and it applies the SAFETY FACTOR rather
+    # *** than a bare "margin > 1".
+    add("the core's worst stress must be BELOW the material's "
+        "strength WITH THE SAFETY FACTOR -- the load path's own "
+        "margin",
+        "< %.2f MPa, the margin >= %.2fx"
+        % (STRENGTH / SAFETY_FACTOR, SAFETY_FACTOR),
+        "%.2f MPa, the margin %.2fx"
+        % (worst_sig, STRENGTH / worst_sig),
+        (worst_sig <= STRENGTH / SAFETY_FACTOR
+         and STRENGTH / worst_sig >= SAFETY_FACTOR))
 
     # (5) THE CURL MUST BE EXACTLY 1230 DEG. The core is sized FOR that,
     # so it is a construction -- but it is the construction that makes
     # the arm a 1230-degree spiral.
-    add("the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
-        "1230.0 deg", "%.4f deg" % (41 * 30.0),
-        abs(41 * 30.0 - 1230.0) < 1e-9)
+    # *** AND THE CURL IS DERIVED, NOT A LITERAL. *** (2026-12-01)
+    # *** It USED TO BE `41 * 30.0` -- the V29's 42-unit layout
+    # *** at 30 deg -- inside a module that builds the V30's
+    # *** layout. *** Same defect as `v30_spine.py`: a superseded
+    # *** design point baked into a check, so the check passed for
+    # *** a layout that was not the one being built. ***
+    _lay, _g = the_geometry()
+    _curl = _lay.dtheta_deg * (_lay.unit_count - 1)
+    add("the total curl must be EXACTLY the contract's -- and it is "
+        "DERIVED FROM THE LAYOUT, not a literal "
+        "(41 * 30.0 was the V29's)",
+        "%.4f deg" % vconst.TOTAL_CURL, "%.4f deg" % _curl,
+        abs(_curl - vconst.TOTAL_CURL) < 1e-9)
 
 
     # ---- 5. the drive ----------------------------------------------------

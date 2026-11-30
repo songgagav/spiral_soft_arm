@@ -725,7 +725,7 @@ def main() -> int:
     print("     %-5s %12s %12s %12s %12s"
           % ("unit", "x", "y", "the heading", "the sag"))
     print()
-    for j in (0, 5, 10, 20, 30, 40, lay.unit_count - 1):
+    for j in the_report_indexes(lay.unit_count):
         d = spine.the_drum(j)
         sag = spine.spans[j]["sag"] if j < len(spine.spans) else 0.0
         print("     %-5d %12.4f %12.4f %12.4f %12.4f"
@@ -1079,6 +1079,26 @@ def main() -> int:
     print("  written: _v30_cad.json")
     return 1 if n_fail else 0
 
+
+
+def the_report_indexes(n):
+    """The unit indexes a REPORT prints -- DERIVED from the unit count.
+
+    *** (2026-12-01) *** The reports used to name a literal tuple of
+    *** indexes -- `(0, 1, 2, 5, 10, 20, 30, 40, n - 2)` -- and the
+    *** V30's layout has **30 units**, so `lay.unit(40)` raised an
+    *** IndexError and `v30_solve.py` CRASHED. *** The list was
+    *** written for the V29's 42-unit layout and never updated.
+    *** *** THIS IS THE SIXTH INSTANCE OF THE SAME DEFECT SHAPE *** --
+    *** a literal from a superseded design point, baked into the code.
+    *** *** The indexes are now DERIVED, so they can never point past
+    *** the end again, whatever the unit count is. ***
+    """
+    _want = [0, 1, 2, 5, 10, 20, 30, 40, n - 2]
+    _out = sorted(set(j for j in _want if 0 <= j < n))
+    if n - 1 not in _out:
+        _out.append(n - 1)
+    return tuple(_out)
 
 if __name__ == "__main__":
     sys.exit(main())

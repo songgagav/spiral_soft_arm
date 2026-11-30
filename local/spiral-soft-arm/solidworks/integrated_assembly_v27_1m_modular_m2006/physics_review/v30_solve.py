@@ -274,7 +274,7 @@ def main() -> int:
     print()
     fits = True
     tight = []
-    for j in (0, 1, 2, 5, 10, 20, 30, 40, n - 2):
+    for j in the_report_indexes(n):
         u = lay.unit(j)
         # *** THE GAP's INDEX AND THE BOND. *** The gap that span j
         # covers is ROOTWARD of drum j -- `gap_before(j+1)` -- and the
@@ -473,6 +473,26 @@ def main() -> int:
                     else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
     return 0 if ok else 1
 
+
+
+def the_report_indexes(n):
+    """The unit indexes a REPORT prints -- DERIVED from the unit count.
+
+    *** (2026-12-01) *** The reports used to name a literal tuple of
+    *** indexes -- `(0, 1, 2, 5, 10, 20, 30, 40, n - 2)` -- and the
+    *** V30's layout has **30 units**, so `lay.unit(40)` raised an
+    *** IndexError and `v30_solve.py` CRASHED. *** The list was
+    *** written for the V29's 42-unit layout and never updated.
+    *** *** THIS IS THE SIXTH INSTANCE OF THE SAME DEFECT SHAPE *** --
+    *** a literal from a superseded design point, baked into the code.
+    *** *** The indexes are now DERIVED, so they can never point past
+    *** the end again, whatever the unit count is. ***
+    """
+    _want = [0, 1, 2, 5, 10, 20, 30, 40, n - 2]
+    _out = sorted(set(j for j in _want if 0 <= j < n))
+    if n - 1 not in _out:
+        _out.append(n - 1)
+    return tuple(_out)
 
 if __name__ == "__main__":
     sys.exit(main())

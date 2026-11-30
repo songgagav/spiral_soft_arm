@@ -46,8 +46,19 @@ from __future__ import annotations
 
 import math
 
-#: TPU's tensile strength, MPa (TPU has no yield point)
-STRENGTH = 35.0
+#: THE ONE AUTHORITY for the physical constants. (2026-12-01)
+import v30_const as vconst
+
+#: TPU's tensile strength, MPa (TPU has no yield point).
+#: *** IT WAS A COPY, AND THE WRONG ONE. *** (2026-12-01) This
+#: module carried `STRENGTH = 35.0` -- eSUN TPU **85A**'s number --
+#: while the user's material is **Bambu Lab TPU 95A**, whose printed
+#: strength is 20.58 MPa. *** AND THE SEAT's MARGINS ARE THE
+#: BALANCED NUMBER THAT DECIDES THE WHOLE DESIGN POINT *** -- so
+#: every balanced margin reported so far was against the wrong
+#: material. *** Now it ALIASES `v30_const`, which is the one
+#: authority. ***
+STRENGTH = v30_const.STRENGTH
 #: the safety factor
 SAFETY = 1.5
 #: the ball's radial clearance in the pocket
