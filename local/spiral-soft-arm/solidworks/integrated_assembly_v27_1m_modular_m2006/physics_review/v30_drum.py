@@ -108,10 +108,24 @@ import cadquery as cq
 import v29_arm
 import _v29_cad as cad
 
-# *** THE JOINT's TURN IS NOT A COPY. *** `v29_arm.DTHETA_DEG` is
-# *** the authority; this is an ALIAS, so it cannot drift. ***
-DTHETA = v29_arm.DTHETA_DEG
-TH = math.radians(DTHETA)
+# *** THE JOINT's TURN IS NOT A COPY. *** The V30's design point lives
+# *** in `v30_const` (30 units / 42.4138 deg / TPU 95A), and the V29's
+# *** `v29_arm.DTHETA_DEG` is the V29's design (42 units / 30 deg /
+# *** 85A) -- NOT the V30's. *** (2026-12-01) *** This module used to
+# *** alias `v29_arm.DTHETA_DEG`, so the arc was the 30-deg arc while
+# *** the layout was the 42.41-deg layout: the arc's radius and the
+# *** sag were wrong at EVERY drum, and the bore -- which is sized
+# *** from the sag -- with them. *** *** THE IMPORT IS LAZY, BECAUSE
+# *** `v30_const` IMPORTS THIS MODULE for `CLEAR`. *** See
+# *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+DTHETA = None            # resolved lazily, below
+TH = None
+
+
+def _the_turn():
+    """The joint's turn, in radians, from the design point's authority."""
+    import v30_const as vconst
+    return math.radians(vconst.DTHETA)
 WALL = 1.5          # the wall between the bore and the end face
 WALL_FRAC = 0.35    # *** THE WALL IS min(WALL, WALL_FRAC*r_out_max) ***
 CLEAR = 0.10        # the running clearance, core to bore
@@ -162,9 +176,20 @@ def the_face_radius(prof, fl, r_bore):
     return max(prof, min(fl, face))
 
 
-def the_unit_geometry(l_drum, l_gap, l_bond=0.0):
+def the_unit_geometry(l_drum, l_gap, l_bond=0.0, theta=None):
     """The unit's arc radius R, the drum's arc angle, and the sag.
 
+    *** THE JOINT's TURN IS A PARAMETER, NOT THE MODULE's CONSTANT. ***
+    *** (2026-12-01) *** The design point is 30 units / 42.4138 deg,
+    *** but this function solved for `a1` with the module's `TH` --
+    *** 30 deg -- so the arc was the 30-deg arc while the layout was
+    *** the 42.41-deg layout. *** The arc's radius and the sag were
+    *** then wrong at EVERY drum, and the bore -- which is sized from
+    *** the sag -- was wrong with them. *** This is the same class as
+    *** the friction's exponent bug in `the_tensions`: a constant
+    *** standing in for a parameter. *** See
+    *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    ***
     *** THE AXIAL RELATION, NOT THE CHORD RELATION (2026-11-25). ***
 
     THE EQUATION IS: a1 + a2 = dTheta, WITH THE AXIAL RELATIONS
@@ -223,6 +248,7 @@ def the_unit_geometry(l_drum, l_gap, l_bond=0.0):
     which is strictly monotone in a1, so a bisection is exact.
     """
     l_curved = max(1e-9, l_drum - l_bond)
+    th = _the_turn() if theta is None else theta
 
     def the_residual(a1):
         """`L_gap` implied by the turn a1, minus the wanted gap."""
@@ -230,10 +256,10 @@ def the_unit_geometry(l_drum, l_gap, l_bond=0.0):
         if s < 1e-12:
             return -1e9 - l_gap
         R = l_curved / s
-        return R * math.sin(TH - a1) - l_gap
+        return R * math.sin(th - a1) - l_gap
 
     lo = 1e-9
-    hi = TH - 1e-9
+    hi = th - 1e-9
     if the_residual(lo) < 0.0:
         # the gap is wider than the drum's own arc can ever close:
         # the geometry has no solution, and the honest answer is the
@@ -292,7 +318,7 @@ def the_core_length(l_drum, l_gap, l_bond=0.0):
         # *** THE ROOT DRUM: a straight rod, no arc. ***
         return l_drum
     R, a1, sag = the_unit_geometry(l_drum, l_gap, l_bond)
-    return l_bond + R * TH
+    return l_bond + R * _the_turn()
 
 
 def the_core_volume(radii, lengths, gaps, bonds):

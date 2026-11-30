@@ -73,12 +73,37 @@ import v30_drum as vd
 # --------------------------------------------------------------------------
 # THE CONSTANTS
 # --------------------------------------------------------------------------
-#: TPU 85A's modulus, MPa
-E = 85.0
+# --------------------------------------------------------------------------
+# THE DESIGN POINT
+# --------------------------------------------------------------------------
+# *** THE MATERIAL, THE UNIT COUNT, AND THE JOINT's TURN ARE ONE
+# *** DECISION, NOT THREE. *** The user fixed the material: BAMBU LAB
+# *** ORIGINAL TPU 95A (E = 190 MPa).  The contract fixes the total curl
+# *** at 1230 deg, and
+# ***     total curl = dTheta x (n - 1)
+# *** so the unit count and the joint's turn cannot be chosen separately.
+# *** See the contract's §7.6f.
+# --------------------------------------------------------------------------
+
+#: the arm body's material
+MATERIAL = "TPU 95A (Bambu Lab original)"
+
+#: TPU 95A's modulus, MPa
+E = 190.0
+
+#: the unit count
+N_UNITS = 30
+
+#: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
+#: contract's 1230 deg spread over the joints, and the unit count is
+#: what makes it 42.4138 deg rather than 30.
+DTHETA = 1230.0 / (N_UNITS - 1)
+
+#: the contract's total curl, degrees
+TOTAL_CURL = 1230.0
+
 #: TPU's TENSILE STRENGTH (NOT a yield -- TPU has no yield point)
 STRENGTH = v29_core.CORE_STRENGTH_MPA
-#: the joint's turn, degrees
-DTHETA = v29_arm.DTHETA_DEG
 #: the cable's friction coefficient
 MU = v29_core.MU
 #: the spool's radius, mm
@@ -119,9 +144,17 @@ def the_self_check() -> int:
         "strength",
         "%.4f MPa" % v29_core.CORE_STRENGTH_MPA, "%.4f MPa" % STRENGTH,
         abs(STRENGTH - v29_core.CORE_STRENGTH_MPA) < 1e-12)
-    add("the joint's turn must be `v29_arm.DTHETA_DEG`",
-        "%.4f deg" % v29_arm.DTHETA_DEG, "%.4f deg" % DTHETA,
-        abs(DTHETA - v29_arm.DTHETA_DEG) < 1e-12)
+    add("the joint's turn must be the contract's 1230 deg spread over "
+        "the joints -- it is NOT free, and the unit count is what "
+        "makes it 42.4138 deg",
+        "%.6f deg" % (TOTAL_CURL / (N_UNITS - 1)), "%.6f deg" % DTHETA,
+        abs(DTHETA - TOTAL_CURL / (N_UNITS - 1)) < 1e-12)
+    add("the total curl must be EXACTLY the contract's 1230 deg",
+        "%.6f deg" % TOTAL_CURL, "%.6f deg" % (DTHETA * (N_UNITS - 1)),
+        abs(DTHETA * (N_UNITS - 1) - TOTAL_CURL) < 1e-9)
+    add("the unit count must be the design point (30) -- it is a "
+        "DECISION, and the joint's turn follows from it",
+        "30", "%d" % N_UNITS, N_UNITS == 30)
     add("the spool's radius must be `v29_core.SPOOL_R_MM`",
         "%.4f mm" % v29_core.SPOOL_R_MM, "%.4f mm" % SPOOL_R,
         abs(SPOOL_R - v29_core.SPOOL_R_MM) < 1e-12)
@@ -131,12 +164,13 @@ def the_self_check() -> int:
     add("the bore's clearance must be `v30_drum.CLEAR`",
         "%.4f mm" % vd.CLEAR, "%.4f mm" % CLEAR,
         abs(CLEAR - vd.CLEAR) < 1e-12)
-    add("the material's modulus must be the TPU 85A row of "
-        "`v29_material.MATERIALS`",
-        "85.0 MPa",
+    add("the material's modulus must be the TPU 95A row of "
+        "`v29_material.MATERIALS` -- the user fixed the material, and "
+        "the modulus IS the design's biggest lever",
+        "190.0 MPa",
         "%.1f MPa" % E,
         abs(E - [m[1] for m in __import__("v29_material").MATERIALS
-                 if m[0].startswith("TPU 85A")][0]) < 1e-12)
+                 if m[0].startswith("TPU 95A")][0]) < 1e-12)
 
     # *** NO MODULE MAY CARRY ITS OWN COPY. *** The six numbers above
     # *** are the V30's PHYSICS. *** A module that writes
@@ -160,7 +194,8 @@ def the_self_check() -> int:
                     "v30_feasibility", "v30_spine", "v30_kinematics",
                     "v30_hollow", "v30_core_hollow", "v30_ballast_reweigh"]
     _the_names = ["E", "STRENGTH", "DTHETA", "MU", "SPOOL_R", "TAU_ALLOW",
-                  "CLEAR", "TPU_DENSITY", "SHEAR_SF"]
+                  "CLEAR", "TPU_DENSITY", "SHEAR_SF", "N_UNITS",
+                  "TOTAL_CURL"]
     import re as _re
     # *** A BARE NUMBER IS A COPY. *** An alias -- `v29_arm.DTHETA_DEG`,
     # *** `vconst.DTHETA`, `vd.CLEAR` -- is not.
@@ -176,7 +211,8 @@ def the_self_check() -> int:
                    "E": "v30_const", "STRENGTH": "v30_const",
                    "DTHETA": "v30_const", "MU": "v30_const",
                    "SPOOL_R": "v30_const", "TAU_ALLOW": "v30_const",
-                   "SHEAR_SF": "v30_const"}
+                   "SHEAR_SF": "v30_const", "N_UNITS": "v30_const",
+                   "TOTAL_CURL": "v30_const"}
 
     def _copies_in(src, where):
         out = []
@@ -294,10 +330,13 @@ if __name__ == "__main__":
     print("V30: THE CONSTANTS, AND WHERE THEY COME FROM")
     print("=" * 78)
     print()
-    print("     E          %8.2f MPa   (TPU 85A's modulus)" % E)
+    print("     MATERIAL   %s" % MATERIAL)
+    print("     E          %8.2f MPa   (TPU 95A's modulus)" % E)
     print("     STRENGTH   %8.2f MPa   (TPU's TENSILE strength, not a yield)"
           % STRENGTH)
-    print("     DTHETA     %8.2f deg   (per joint)" % DTHETA)
+    print("     N_UNITS    %8d" % N_UNITS)
+    print("     DTHETA     %8.4f deg   (per joint, = 1230/(n-1))" % DTHETA)
+    print("     TOTAL CURL %8.2f deg" % TOTAL_CURL)
     print("     MU         %8.4f       (the cable's friction)" % MU)
     print("     SPOOL_R    %8.2f mm    (the spool's radius)" % SPOOL_R)
     print("     CLEAR      %8.3f mm    (the core's running clearance)"

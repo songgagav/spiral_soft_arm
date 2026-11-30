@@ -63,11 +63,16 @@ import cadquery as cq
 import v29_arm
 import v30_drum as vd
 import v30_layout as vl
+import v30_const as vconst
 import _v29_cad as cad
 
-# *** THE JOINT's TURN IS NOT A COPY. *** `v29_arm.DTHETA_DEG` is
-# *** the authority; this is an ALIAS, so it cannot drift. ***
-DTHETA = v29_arm.DTHETA_DEG
+# *** THE JOINT's TURN IS NOT A COPY. *** (2026-12-01) This aliased
+# *** `v29_arm.DTHETA_DEG` -- the V29's design (42 units / 30 deg /
+# *** 85A) -- so the CAD built the OLD arm's geometry while the layout
+# *** solved the NEW one. *** The V30's design point lives in
+# *** `v30_const`, so that is what this aliases now. *** See
+# *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+DTHETA = vconst.DTHETA
 TH = math.radians(DTHETA)
 CABLE_AZIMUTHS = (0.0, 120.0, 240.0)
 

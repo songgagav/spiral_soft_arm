@@ -596,10 +596,10 @@ class the_bore_law_holder:
 # *** HOW TO BUMP IT: change the string. *** The old cache is then
 # *** simply ignored, and the next run re-solves (about 110 s) and
 # *** rewrites it.
-THE_CACHE_VERSION = "2026-11-30-unified-bore-law"
+THE_CACHE_VERSION = "2026-12-01-design-point-30-units-95A"
 
 
-def the_layout(verbose=False, use_cache=True):
+def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None):
     """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
 
     It is the accumulated law's layout, with a bore that holds the
@@ -616,22 +616,60 @@ def the_layout(verbose=False, use_cache=True):
     *** different version of the law is IGNORED, not used. *** See
     *** `THE_CACHE_VERSION` above.
     """
-    cache = HERE / "_v30_layout.cache"
+    # *** THE DESIGN POINT IS A PARAMETER. *** (2026-12-01) The
+    # *** unit count and the joint's turn are ONE decision -- the
+    # *** contract's 1230 deg spread over the joints -- and the
+    # *** design space around it has to be SWEPT, not guessed at.
+    # *** So `n_units` and `dtheta_deg` override the design point,
+    # *** and a sweep gets its OWN cache file, so a sweep can never
+    # *** overwrite the design's. *** AND THE CACHE's DESIGN-POINT
+    # *** STAMP MUST BE BUILT FROM THE OVERRIDE, not from
+    # *** `v30_const` -- otherwise a swept layout would be stamped
+    # *** as the design's and would be rejected on reload.
+    _n_units = vconst.N_UNITS if n_units is None else int(n_units)
+    _dtheta = (vconst.DTHETA if dtheta_deg is None
+               else float(dtheta_deg))
+    _design = {"the_n_units": _n_units,
+               "the_dtheta": _dtheta,
+               "the_e": vconst.E,
+               "the_total_curl": _dtheta * (_n_units - 1)}
+    # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's IS SAFE. ***
+    # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's CACHE IS SAFE. ***
+    # *** *** AND THE TURN IS IN THE NAME TOO, *** because the same
+    # *** unit count at a different turn is a DIFFERENT layout -- and
+    # *** the stamp would reject it, so the file would be re-solved
+    # *** every time instead of being reused. *** The turn is written
+    # *** with one decimal, which is finer than any turn that is
+    # *** physically distinguishable. ***
+    _the_tag = "" if (n_units is None and dtheta_deg is None) \
+        else "-n%d-d%.1f" % (_n_units, _dtheta)
+    cache = HERE / ("_v30_layout%s.cache" % _the_tag)
     if use_cache and cache.exists():
         try:
-            lay = the_layout_from_cache(cache)
+            lay = the_layout_from_cache(cache, design=_design)
             if verbose:
                 print("    (the cached layout)")
             return lay
         except Exception:
             pass
-
-    lay = v29_arm.solve(verbose=False)
+    # *** THE DESIGN POINT'S PARAMETERS, NOT `v29_arm`'s GLOBALS. ***
+    # *** `v29_arm` still defaults to 42 units / 30 deg (the V29's
+    # *** design), and the V30's design point is 30 units / 42.4138 deg
+    # *** with TPU 95A. *** If the parameters are not passed, the layout
+    # *** is SOLVED AT THE WRONG DESIGN and every number downstream is
+    # *** wrong while looking plausible. *** This is the same class of
+    # *** bug as the one fixed in `v29_arm.solve` itself, where the
+    # *** FINAL build did not pass them on -- so the layout reported
+    # *** one count while carrying another. *** See
+    # *** [[a-floor-that-overrides-the-contract]].
+    lay = v29_arm.solve(verbose=False, n_units=_n_units,
+                        dtheta_deg=_dtheta)
     holder = the_bore_law_holder(lay)
     for it in range(120):
         core_law = the_accumulated_law(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
-                                bore_law=holder)
+                                bore_law=holder, n_units=_n_units,
+                                dtheta_deg=_dtheta)
         # the sag the law now uses, and the sag the layout actually has
         s_new = holder.update(lay_new)
         # the change: the core's radii and the sag
@@ -659,7 +697,8 @@ def the_layout(verbose=False, use_cache=True):
         core_law = the_accumulated_law(lay)
         bore_law = the_bore_law_holder(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
-                                bore_law=bore_law)
+                                bore_law=bore_law, n_units=_n_units,
+                                dtheta_deg=_dtheta)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
         d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))
@@ -668,13 +707,13 @@ def the_layout(verbose=False, use_cache=True):
             break
 
     try:
-        the_layout_to_cache(lay, cache)
+        the_layout_to_cache(lay, cache, design=_design)
     except Exception:
         pass
     return lay
 
 
-def the_layout_to_cache(lay, path):
+def the_layout_to_cache(lay, path, design=None):
     """The layout, pickled: the units, the core's radii and the sag.
 
     *** THE VERSION GOES IN WITH IT. *** Without the stamp, a cache
@@ -685,6 +724,19 @@ def the_layout_to_cache(lay, path):
     radii = [lay.core_radius_at(u.mid) for u in lay.units]
     data = {
         "the_cache_version": THE_CACHE_VERSION,
+        # *** THE DESIGN POINT GOES IN WITH IT. *** (2026-12-01) The
+        # *** version stamp says WHICH LAW solved it; this says WHICH
+        # *** DESIGN it solved. *** Without it, a cache solved at 42
+        # *** units / 30 deg / 85A could be loaded by the 30-unit /
+        # *** 42.4138-deg / 95A code, and it would answer with the
+        # *** wrong geometry while looking entirely plausible. *** See
+        # *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
+        "the_design_point": design if design is not None else {
+            "the_n_units": vconst.N_UNITS,
+            "the_dtheta": vconst.DTHETA,
+            "the_e": vconst.E,
+            "the_total_curl": vconst.TOTAL_CURL,
+        },
         "the_units": lay.units, "the_mids": mids, "the_radii": radii,
         "the_sags": the_sags(lay), "the_angles": the_angles(lay),
         "the_p": lay.p, "the_b": lay.b, "the_a": lay.a,
@@ -699,7 +751,7 @@ def the_layout_to_cache(lay, path):
         pickle.dump(data, f)
 
 
-def the_layout_from_cache(path):
+def the_layout_from_cache(path, design=None):
     """The layout, from the cache, with the two laws rebuilt.
 
     *** THE VERSION IS CHECKED FIRST. *** A cache written by a different
@@ -715,6 +767,24 @@ def the_layout_from_cache(path):
             "the cache is version %r, but this code is version %r -- the "
             "cache was solved by a DIFFERENT law, so its numbers are not "
             "this code's answer" % (got, THE_CACHE_VERSION))
+    # *** AND THE DESIGN POINT MUST MATCH TOO. *** (2026-12-01) The
+    # *** version stamp says which LAW solved it; this says which
+    # *** DESIGN it solved. *** A cache solved at 42 units / 30 deg /
+    # *** 85A must not be loaded by the 30-unit / 42.4138-deg / 95A
+    # *** code: it would answer with the wrong geometry, and every
+    # *** number would look entirely plausible.
+    _want = design
+    if _want is None:
+        _want = {"the_n_units": vconst.N_UNITS,
+                 "the_dtheta": vconst.DTHETA,
+                 "the_e": vconst.E,
+                 "the_total_curl": vconst.TOTAL_CURL}
+    _have = data.get("the_design_point")
+    if _have != _want:
+        raise ValueError(
+            "the cache's design point is %r, but this code's is %r -- the "
+            "cache was solved for a DIFFERENT design, so its geometry is "
+            "not this code's geometry" % (_have, _want))
     units = data["the_units"]
     mids = data["the_mids"]
     radii = data["the_radii"]
@@ -763,8 +833,31 @@ def the_layout_from_cache(path):
         """
         return the_bore_at(x, mids, radii, sags, angles)
 
+    # *** THE DESIGN POINT, NOT `v29_arm`'s GLOBALS. *** (2026-12-01)
+    # *** The cache rebuild used `v29_arm.DTHETA_DEG` -- the V29's
+    # *** design (42 units / 30 deg / 85A) -- and `gap_factor(30.0)`.
+    # *** So a layout SOLVED at 30 units / 42.4138 deg came BACK from
+    # *** the cache claiming 30 deg, and every downstream number was
+    # *** computed against the wrong geometry while looking plausible.
+    # *** *** THIS IS THE SAME CLASS AS THE STALE-CACHE BUG THE REPO
+    # *** *** ALREADY PAID FOR: *** the cache must rebuild its subject
+    # *** *** with the SAME law that solved it, and the same DESIGN
+    # *** *** POINT. *** See [[a-stale-cache-hides-the-fix-it-was-built-by]].
+    # *** AND THE OVERRIDE WINS, NOT `v30_const`. *** (2026-12-01) The
+    # *** design point is a PARAMETER of `the_layout`, and a SWEEP
+    # *** passes its own. *** So the rebuild must use the SAME turn
+    # *** the sweep asked for -- otherwise the swept layout comes back
+    # *** claiming the DESIGN's turn, and every row of the sweep
+    # *** *** measures the design instead of itself. *** *** THAT
+    # *** *** HAPPENED: *** the first sweep's rows n=22..38 all
+    # *** *** reported 42.4138 deg, because they were the design's
+    # *** *** geometry under a different label. *** So the rebuild
+    # *** *** takes the turn from the DESIGN STAMP, which the writer
+    # *** *** put there. ***
+    _dtheta = (vconst.DTHETA if design is None
+               else design["the_dtheta"])
     return v29_arm.Layout29(
-        unit_count=len(units), dtheta_deg=v29_arm.DTHETA_DEG,
+        unit_count=len(units), dtheta_deg=_dtheta,
         b=data["the_b"], p=data["the_p"], a=data["the_a"],
         gamma=data["the_gamma"], c_factor=data["the_c_factor"],
         turns=data["the_turns"], length_mm=data["the_length"],
@@ -772,7 +865,7 @@ def the_layout_from_cache(path):
         taper_deg=data["the_taper"], l_vtip_mm=data["the_l_vtip"],
         core_scale=data["the_core_scale"],
         core_r_tip=data["the_core_r_tip"], core_r_root=data["the_core_r_root"],
-        gap_factor=v29_arm.gap_factor(30.0), units=tuple(units),
+        gap_factor=v29_arm.gap_factor(_dtheta), units=tuple(units),
         core_law=core_law, bore_law=bore_law)
 
 
