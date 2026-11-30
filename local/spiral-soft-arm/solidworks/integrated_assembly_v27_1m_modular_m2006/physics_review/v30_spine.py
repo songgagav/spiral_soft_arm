@@ -75,8 +75,11 @@ sys.path.insert(0, str(HERE))
 
 import v30_layout as vl
 import v30_drum as vd
+import v29_arm
 
-DTHETA = 30.0
+# *** THE JOINT's TURN IS NOT A COPY. *** `v29_arm.DTHETA_DEG` is
+# *** the authority; this is an ALIAS, so it cannot drift. ***
+DTHETA = v29_arm.DTHETA_DEG
 TH = math.radians(DTHETA)
 
 

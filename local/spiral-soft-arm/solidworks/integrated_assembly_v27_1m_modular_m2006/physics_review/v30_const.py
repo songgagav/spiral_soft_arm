@@ -138,6 +138,89 @@ def the_self_check() -> int:
         abs(E - [m[1] for m in __import__("v29_material").MATERIALS
                  if m[0].startswith("TPU 85A")][0]) < 1e-12)
 
+    # *** NO MODULE MAY CARRY ITS OWN COPY. *** The six numbers above
+    # *** are the V30's PHYSICS. *** A module that writes
+    # *** `DTHETA = 30.0` is a second answer -- it agrees today by luck,
+    # *** and the day `v29_arm.DTHETA_DEG` moves, this module does not.
+    # *** And the drift is invisible: nothing compares them.
+    # ***
+    # *** THIS IS THE THIRD-COPY RULE APPLIED TO CONSTANTS. *** See
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    # ***
+    # *** THE SCAN IS BY SOURCE TEXT, NOT BY IMPORTING THE MODULE. *** An
+    # *** import would only see the module's CURRENT value -- which is
+    # *** an ALIAS to this one, so it would agree. *** The drift lives
+    # *** in the SOURCE, and only the source can show it. *** (This is
+    # *** the same reason the cross-validation in `v30_core` calls the
+    # *** CODE rather than reading a JSON -- but here the JSON is the
+    # *** only thing that WOULD be stale, so the source is right.)
+    _copies = []
+    _the_modules = ["v30_layout", "v30_core", "v30_solve", "v30_moment",
+                    "v30_architecture", "v30_drum", "v30_cad", "v30_verify",
+                    "v30_feasibility", "v30_spine", "v30_kinematics",
+                    "v30_hollow", "v30_core_hollow", "v30_ballast_reweigh"]
+    _the_names = ["E", "STRENGTH", "DTHETA", "MU", "SPOOL_R", "TAU_ALLOW",
+                  "CLEAR", "TPU_DENSITY", "SHEAR_SF"]
+    import re as _re
+    # *** A BARE NUMBER IS A COPY. *** An alias -- `v29_arm.DTHETA_DEG`,
+    # *** `vconst.DTHETA`, `vd.CLEAR` -- is not.
+    _num = _re.compile(r"^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$")
+
+    # *** BUT THE OWNER OF A CONSTANT IS NOT A COPY OF IT. *** `CLEAR`
+    # *** lives in `v30_drum` because the drum's bore is what makes it
+    # *** meaningful; `v30_const` then sources it from there. *** A
+    # *** scanner that flagged the owner would be flagging the right
+    # *** thing, so the owner is exempt -- and the exemption is
+    # *** EXPLICIT, not inferred.
+    _the_owners = {"CLEAR": "v30_drum", "TPU_DENSITY": "v30_const",
+                   "E": "v30_const", "STRENGTH": "v30_const",
+                   "DTHETA": "v30_const", "MU": "v30_const",
+                   "SPOOL_R": "v30_const", "TAU_ALLOW": "v30_const",
+                   "SHEAR_SF": "v30_const"}
+
+    def _copies_in(src, where):
+        out = []
+        for i, line in enumerate(src.split("\n")):
+            t = line.strip()
+            if t.startswith("#") or t.startswith('"') or t.startswith("*"):
+                continue
+            for name in _the_names:
+                m = _re.match(r"^%s\s*=\s*(\S+)\s*(#.*)?$" % _re.escape(name),
+                               t)
+                if not m:
+                    continue
+                if _the_owners.get(name) == where:
+                    break           # the owner defines it -- not a copy
+                if _num.match(m.group(1)):
+                    out.append("%s line %d: %s" % (where, i + 1, t))
+                break
+        return out
+
+    for _m in _the_modules:
+        _p = HERE / (_m + ".py")
+        if not _p.exists():
+            continue
+        _copies += _copies_in(_p.read_text(encoding="utf-8"), _m)
+    add("NO V30 MODULE MAY CARRY ITS OWN COPY of a physical constant -- "
+        "they must ALIAS `v30_const` (or the producer that owns them), "
+        "or a drift becomes invisible",
+        "no copies", "%d cop(y/ies)" % len(_copies),
+        len(_copies) == 0)
+    for _c in _copies:
+        print("        *** %s" % _c)
+
+    # *** AND THE NEGATIVE CONTROL: THE SCAN MUST BE ABLE TO FIND A
+    # *** COPY. *** A scanner that finds nothing because it is broken
+    # *** is the same shape as a check that passes because it is
+    # *** vacuous. *** So scan a string that DOES contain a copy, and
+    # *** the scanner must flag it.
+    _ctl_found = _copies_in("x = 1\nDTHETA = 30.0\nSTRENGTH = 35.0\n",
+                             "a module that owns neither")
+    add("the NEGATIVE CONTROL: the copy-scanner must FIND a copy when "
+        "there is one -- otherwise it is a scanner that cannot fail",
+        "2 copies found", "%d found" % len(_ctl_found),
+        len(_ctl_found) == 2)
+
     n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
     print("     %d checks, %d failures" % (len(notes), n_fail))

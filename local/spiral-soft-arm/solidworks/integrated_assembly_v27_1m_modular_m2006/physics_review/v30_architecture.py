@@ -56,15 +56,22 @@ sys.path.insert(0, str(HERE))
 
 import v30_layout as vl
 
-E = 85.0
-STRENGTH = 35.0
+# *** NOT COPIES. *** `v30_const` is the one authority for these
+# *** numbers (it is checked against the producers that own them), and
+# *** this module ALIASES them -- so a drift in the authority shows up
+# *** HERE as a changed number, instead of as two modules disagreeing.
+# *** See [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+import v30_const as vconst
+
+E = vconst.E
+STRENGTH = vconst.STRENGTH
 SAFETY = 2.0
-DTHETA = 30.0
-MU = 0.12
-SPOOL_R = 15.25
+DTHETA = vconst.DTHETA
+MU = vconst.MU
+SPOOL_R = vconst.SPOOL_R
 N = 42
 TH = math.radians(DTHETA)
-TAU_ALLOW = 10.0     # a TPU shear strength, conservatively
+TAU_ALLOW = vconst.TAU_ALLOW   # a TPU shear strength, conservatively
 LOSS_ALLOW = 0.02    # the boss may cost at most 2 % of the compliance
 
 

@@ -77,8 +77,14 @@ sys.path.insert(0, str(HERE))
 
 OUT = HERE / "_v30_hollow.json"
 
-TPU_DENSITY = 1.21e-3       # g/mm^3
-CLEAR = 0.10                # the core's running clearance in the bore
+# *** NOT COPIES. *** `v30_const` is the one authority for these; this
+# *** module ALIASES them, so a drift in the authority shows up here as
+# *** a changed number instead of as two modules disagreeing. *** See
+# *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+import v30_const as vconst
+
+TPU_DENSITY = vconst.TPU_DENSITY
+CLEAR = vconst.CLEAR
 
 #: the author's whole 1 m arm, measured from his 3MF
 AUTHOR_ARM_G = 100.6
