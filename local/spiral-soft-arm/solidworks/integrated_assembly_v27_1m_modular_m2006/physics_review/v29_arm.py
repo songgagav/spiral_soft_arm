@@ -727,7 +727,7 @@ def _units_from_rows(rows, shapes, a):
 
 
 def solve_with_core(*, verbose: bool = True, e=None, drive=None,
-                    n_units=None, dtheta_deg=None):
+                    n_units=None, dtheta_deg=None, tip_dia_mm=None):
     """THE LAYOUT, WITH THE LOAD-DERIVED CORE LAW.
 
     **THIS IS THE V29's REAL SOLVE.** The bare `solve()` uses the
@@ -746,11 +746,12 @@ def solve_with_core(*, verbose: bool = True, e=None, drive=None,
         import v29_core as vcore
         e = vcore.CORE_E_MPA
 
-    lay = solve(verbose=False, n_units=n_units, dtheta_deg=dtheta_deg)
+    lay = solve(verbose=False, n_units=n_units, dtheta_deg=dtheta_deg,
+                tip_dia_mm=tip_dia_mm)
     for _ in range(60):
         law = _core_law_callable(lay, drive, e)
         lay = solve(verbose=False, core_law=law, n_units=n_units,
-                    dtheta_deg=dtheta_deg)
+                    dtheta_deg=dtheta_deg, tip_dia_mm=tip_dia_mm)
         law2 = _core_law_callable(lay, drive, e)
         a = law([u.length for u in lay.units],
                 [u.cable_hole_r for u in lay.units])
@@ -792,7 +793,7 @@ def _core_law_callable(lay, drive, e):
 
 
 def solve(*, verbose: bool = True, core_law=None, bore_law=None,
-          n_units=None, dtheta_deg=None):
+          n_units=None, dtheta_deg=None, tip_dia_mm=None):
     """Solve the layout.
 
     **THE CORE'S LAW IS OPTIONAL.** Without it, the layout uses its own
@@ -826,14 +827,21 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     # *** globals, so every existing caller is unchanged.
     n_units = N_UNITS if n_units is None else n_units
     dtheta_deg = DTHETA_DEG if dtheta_deg is None else dtheta_deg
+    # *** THE TIP's DIAMETER IS A PARAMETER TOO. *** (2026-12-01)
+    # *** It was a module global, and a global is INVISIBLE to the
+    # *** layout's cache -- so a sweep that changed the global read
+    # *** the same cached layout thirty times and returned thirty
+    # *** identical rows. *** The global remains the default, so
+    # *** every existing caller is unchanged. ***
+    tip_dia = TIP_DIA_MM if tip_dia_mm is None else float(tip_dia_mm)
 
     # ---- b: the base/tip radius ratio --------------------------------
-    target_rr = BASE_DIA_MM / TIP_DIA_MM
+    target_rr = BASE_DIA_MM / tip_dia
     b = math.log(target_rr) / ((n_units - 1) * math.radians(dtheta_deg))
 
     def build(p, core=None):
         sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
-        a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+        a = (tip_dia / 2.0) / sh[0]["h_j"]
         return _build(b, p, a, core, bore_law, n_units, dtheta_deg)
 
     # ---- p: the length, including the gaps ---------------------------
@@ -864,7 +872,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             # ---- p, solved against the CURRENT core ----
             def span_at(pp, cc):
                 sh = _layout_shapes(1.0, b, pp, dtheta_deg, n_units)
-                aa = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+                aa = (tip_dia / 2.0) / sh[0]["h_j"]
                 return _build(b, pp, aa, cc, bore_law, n_units, dtheta_deg)[1]
 
             if core is None:
@@ -892,7 +900,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
 
             # ---- the build with the current p and core ----
             sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
-            a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+            a = (tip_dia / 2.0) / sh[0]["h_j"]
             rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core,
                                                            bore_law,
                                                            n_units,
@@ -917,7 +925,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
                 break
         # the final build with the settled core
         sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
-        a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+        a = (tip_dia / 2.0) / sh[0]["h_j"]
         rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core,
                                                        bore_law,
                                                        n_units,
@@ -925,7 +933,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     else:
         rows, span, l_vtip, taper, m_core, cf = build(p)
     sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
-    a = (TIP_DIA_MM / 2.0) / sh[0]["h_j"]
+    a = (tip_dia / 2.0) / sh[0]["h_j"]
 
     units = _units_from_rows(rows, None, None)
 

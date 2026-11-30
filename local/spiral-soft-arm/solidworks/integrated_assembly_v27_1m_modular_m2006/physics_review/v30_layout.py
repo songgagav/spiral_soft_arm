@@ -630,7 +630,8 @@ class the_bore_law_holder:
 THE_CACHE_VERSION = "2026-12-01-design-point-30-units-95A"
 
 
-def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None):
+def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
+               tip_dia_mm=None):
     """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
 
     It is the accumulated law's layout, with a bore that holds the
@@ -660,10 +661,20 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None):
     _n_units = vconst.N_UNITS if n_units is None else int(n_units)
     _dtheta = (vconst.DTHETA if dtheta_deg is None
                else float(dtheta_deg))
+    # *** AND THE TIP's DIAMETER IS PART OF THE DESIGN POINT. ***
+    # *** (2026-12-01) It was NOT, and the tip-diameter sweep
+    # *** returned thirty identical rows -- every one of them read
+    # *** the SAME cached layout. *** The tip's diameter changes the
+    # *** radius ratio, the tip drum's radius, the cable hole's
+    # *** radius, the moment arm and the drum's length, so it is
+    # *** as much a part of the design as the unit count. ***
+    _tip_dia = (v29_arm.TIP_DIA_MM if tip_dia_mm is None
+                else float(tip_dia_mm))
     _design = {"the_n_units": _n_units,
                "the_dtheta": _dtheta,
                "the_e": vconst.E,
-               "the_total_curl": _dtheta * (_n_units - 1)}
+               "the_total_curl": _dtheta * (_n_units - 1),
+               "the_tip_dia_mm": _tip_dia}
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's IS SAFE. ***
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's CACHE IS SAFE. ***
     # *** *** AND THE TURN IS IN THE NAME TOO, *** because the same
@@ -672,8 +683,9 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None):
     # *** every time instead of being reused. *** The turn is written
     # *** with one decimal, which is finer than any turn that is
     # *** physically distinguishable. ***
-    _the_tag = "" if (n_units is None and dtheta_deg is None) \
-        else "-n%d-d%.1f" % (_n_units, _dtheta)
+    _the_tag = "" if (n_units is None and dtheta_deg is None \
+                       and tip_dia_mm is None) \
+        else "-n%d-d%.1f-t%.1f" % (_n_units, _dtheta, _tip_dia)
     cache = HERE / ("_v30_layout%s.cache" % _the_tag)
     if use_cache and cache.exists():
         try:
@@ -694,13 +706,15 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None):
     # *** one count while carrying another. *** See
     # *** [[a-floor-that-overrides-the-contract]].
     lay = v29_arm.solve(verbose=False, n_units=_n_units,
-                        dtheta_deg=_dtheta)
+                        dtheta_deg=_dtheta,
+                        tip_dia_mm=_tip_dia)
     holder = the_bore_law_holder(lay)
     for it in range(120):
         core_law = the_accumulated_law(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=holder, n_units=_n_units,
-                                dtheta_deg=_dtheta)
+                                dtheta_deg=_dtheta,
+                                tip_dia_mm=_tip_dia)
         # the sag the law now uses, and the sag the layout actually has
         s_new = holder.update(lay_new)
         # the change: the core's radii and the sag
@@ -729,7 +743,8 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None):
         bore_law = the_bore_law_holder(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=bore_law, n_units=_n_units,
-                                dtheta_deg=_dtheta)
+                                dtheta_deg=_dtheta,
+                                tip_dia_mm=_tip_dia)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
         d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))
