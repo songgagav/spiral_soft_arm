@@ -244,6 +244,14 @@ def main() -> int:
     worst = 0.0
     worst_j = -1
     worst_roll = 0.0
+    # *** THE BOOLEANS MUST BE GUARDED, AND A FAILED ONE MUST NOT READ
+    # *** AS "NO INTERFERENCE". *** The old code set `v = -1.0`, and
+    # *** -1.0 is never the worst -- so a boolean that blew up was
+    # *** silently counted as a clean joint. *** 0.0 mm^3 is EXACTLY
+    # *** what this check exists to prove, so a broken measurement is
+    # *** the most expensive kind of false pass. *** See
+    # *** [[a-failed-occt-boolean-is-not-zero]].
+    the_boolean_failures = []
     rows = []
     for j in range(n - 1):
         st = the_state(lay, spine, j)
@@ -271,11 +279,14 @@ def main() -> int:
                           st["u1"], d1["p_tip"], d1["ang"], roll).val()
                 inter = a.intersect(b)
                 v = inter.Volume() if inter is not None else 0.0
+                if inter is None:
+                    raise ValueError("the boolean returned nothing")
             except Exception as e:
-                v = -1.0
+                v = float("nan")
+                the_boolean_failures.append((j, roll))
                 print("     j=%d roll=%g FAILED: %s" % (j, roll, e))
             vals.append(v)
-            if v > worst:
+            if v == v and v > worst:
                 worst = v
                 worst_j = j
                 worst_roll = roll
@@ -357,6 +368,32 @@ def main() -> int:
         "the worst %.9f mm, the best %.9f mm"
         % (min(slacks), max(slacks)),
         all(abs(s - vl.CLEAR) < 1e-9 for s in slacks))
+
+    # *** AND THE INTERFERENCE MUST BE CHECKED, NOT JUST PRINTED. *** This
+    # *** module computed the drums' interference against each other --
+    # *** 41 joints x 3 rolls -- and PRINTED the worst. *** It never
+    # *** MADE A VERDICT from it. *** So a joint that DID touch would
+    # *** have been printed in bold and still reported "ALL GREEN".
+    # *** A conclusion that is printed rather than checked is a
+    # *** conclusion that survives its own refutation.
+    _n_nan = len(the_boolean_failures)
+    if _n_nan:
+        add("the drums must NEVER touch in the curled state -- and every "
+            "boolean must have SUCCEEDED, because a failed boolean is "
+            "not a measurement",
+            "0 mm^3, and no boolean failed",
+            "%d boolean(s) FAILED, so the interference was NOT measured"
+            % _n_nan,
+            False)
+    else:
+        add("the drums must NEVER touch in the curled state -- the worst "
+            "interference over all %d joints and 3 rolls must be 0"
+            % (n - 1),
+            "0 mm^3", "%.6f mm^3" % worst, worst < 1e-6)
+    print("     [%s] the drums never touch in the curled state: %s"
+          % ("PASS" if (worst < 1e-6 and not _n_nan) else "FAIL",
+             ("%.6f mm^3" % worst) if not _n_nan
+             else ("%d boolean(s) failed" % _n_nan)))
 
     n_fail = sum(1 for n in notes if not n["the_pass"])
     print()

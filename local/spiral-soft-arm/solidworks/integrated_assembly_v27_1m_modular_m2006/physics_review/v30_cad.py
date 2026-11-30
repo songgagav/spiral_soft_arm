@@ -671,19 +671,39 @@ def main() -> int:
     print()
     worst = 0.0
     worst_j = -1
+    # *** THE BOOLEANS MUST BE GUARDED. *** `inter is not None` catches
+    # *** NEITHER of OCC's two failure modes: a failed `intersect` can
+    # *** RETURN THE SOLID UNCHANGED (so the "interference" is the
+    # *** solid's whole volume), and a degenerate coincidence RAISES.
+    # *** And the old `except: v = -1.0` DISCARDS the measurement -- and
+    # *** -1.0 is never the worst, so a failed boolean read as "no
+    # *** interference". *** See [[a-failed-occt-boolean-is-not-zero]].
+    the_boolean_failures = []
+    the_all_vols = []
     for j in range(len(solids) - 1):
         a = solids[j]
         b = solids[j + 1]
         try:
             inter = a.intersect(b)
             v = inter.Volume() if inter is not None else 0.0
-        except Exception:
-            v = -1.0
-        if v > worst:
+            if inter is None:
+                the_boolean_failures.append(j)
+                v = float("nan")
+        except Exception as e:
+            the_boolean_failures.append(j)
+            v = float("nan")
+            print("     *** THE BOOLEAN FAILED AT THE DRUM %d: %s" % (j, e))
+        the_all_vols.append(v)
+        if v == v and v > worst:
             worst = v
             worst_j = j
-    print("     the worst drum-to-drum interference: %.6f mm3 (at %d)"
-          % (worst, worst_j))
+    if the_boolean_failures:
+        print("     *** %d of the %d BOOLEANS FAILED -- the interference "
+              "was NOT measured ***" % (len(the_boolean_failures),
+                                        len(the_all_vols)))
+    else:
+        print("     the worst drum-to-drum interference: %.6f mm3 (at %d)"
+              % (worst, worst_j))
     print()
 
     # ---- THE SELF-CHECK --------------------------------------------------
@@ -758,6 +778,40 @@ def main() -> int:
         % ("yes" if j_nc in caught else "NO"), j_nc in caught)
     print("    [%s] 3   the channel check catches a filled channel"
           % ("PASS" if j_nc in caught else "FAIL"))
+    print()
+
+    # (4) THE DRUMS MUST NOT TOUCH -- AND THAT MUST BE A VERDICT, NOT A
+    # PRINTED NUMBER. *** The interference was computed and PRINTED, but
+    # *** no check was made from it. *** So a pair of drums that DID
+    # *** touch would have been printed in the middle of the log and
+    # *** still reported "ALL GREEN". *** A conclusion that is printed
+    # *** rather than checked is a conclusion that survives its own
+    # *** refutation. *** See
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    #
+    # *** AND A FAILED BOOLEAN IS NOT "NO INTERFERENCE". *** The old
+    # *** code caught an exception and set `v = -1.0` -- and -1.0 is
+    # *** never the worst, so a boolean that blew up was silently
+    # *** counted as a clean joint. *** 0.0 mm^3 is exactly what this
+    # *** check exists to prove. *** See
+    # *** [[a-failed-occt-boolean-is-not-zero]].
+    _n_fail_bool = len(the_boolean_failures)
+    if _n_fail_bool:
+        add("the drums must NEVER touch -- and every boolean must have "
+            "SUCCEEDED, because a failed boolean is not a measurement",
+            "0 mm^3, and no boolean failed",
+            "%d of the %d booleans FAILED -- the interference was NOT "
+            "measured" % (_n_fail_bool, len(the_all_vols)),
+            False)
+    else:
+        add("the drums must NEVER touch -- the worst drum-to-drum "
+            "interference must be 0",
+            "0 mm^3", "%.6f mm^3 (at the drum %d)" % (worst, worst_j),
+            worst < 1e-6)
+    print("    [%s] 4   the drums never touch: %s"
+          % ("PASS" if (worst < 1e-6 and not _n_fail_bool) else "FAIL",
+             ("%.6f mm^3" % worst) if not _n_fail_bool
+             else ("%d boolean(s) failed" % _n_fail_bool)))
     print()
 
     n_fail = sum(1 for _n, _e, _g, ok in checks if not ok)
