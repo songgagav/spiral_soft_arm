@@ -8,14 +8,17 @@ each wrote:
     # *** THE STRENGTH IS THE USER's MATERIAL's, NOT 85A's. *** (2026-12-01)
     # *** It was 35.0 -- eSUN TPU **85A**'s tensile strength -- while the
     # *** user's material is **Bambu Lab TPU 95A**. *** Bambu's TDS gives
-    # *** 27.3 MPa (X-Y) on moulded specimens, and third-party testing of
-    # *** Bambu 95A HF **printed** parts measured **20.58 MPa**. *** The arm
-    # *** is printed, so the PRINTED number is the one the design is checked
-    # *** against. *** And the REPO CONTRADICTED ITSELF: the contract's §6.5
+    # *** 27.3 MPa (X-Y, ISO 527) on **PRINTED** specimens -- Bambu's own
+    # *** TDS -- and third-party testing of Bambu 95A HF printed parts
+    # *** measured **20.58 MPa**. *** BOTH ARE PRINTED PARTS. *** The
+    # *** lower one is lower because that specimen was printed faster and
+    # *** not dried first (TPU is hygroscopic, and moisture is worth
+    # *** several MPa). *** So the design is checked against the LOWER
+    # *** one. *** And the REPO CONTRADICTED ITSELF: the contract's §6.5
     # *** table said 95A was 25 MPa, and §7.6f said 35. *** The code used
     # *** 35 -- which was 85A's. ***
-    STRENGTH = 20.58          # the PRINTED part's tensile strength, MPa
-    STRENGTH_MOULDED = 27.3   # Bambu's TDS, on moulded specimens
+    STRENGTH = 20.58          # the measured PRINTED part's strength, MPa
+    STRENGTH_TDS = 27.3       # Bambu's own TDS, on PRINTED specimens
     DTHETA = 30.0
     MU = 0.12
     SPOOL_R = 15.25
@@ -120,15 +123,16 @@ TOTAL_CURL = 1230.0
 #: *** It was `v29_core.CORE_STRENGTH_MPA` = 35.0, which is eSUN TPU
 #: *** **85A**'s tensile strength -- while the user's material is
 #: *** **Bambu Lab TPU 95A**. *** Bambu's TDS gives 27.3 MPa (X-Y,
-#: *** ISO 527) on MOULDED specimens, and third-party testing of Bambu
-#: *** 95A HF **PRINTED** parts measured **20.58 MPa**. *** The arm is
-#: *** PRINTED, so the PRINTED number is the one the design is checked
-#: *** against. *** (And the repo contradicted itself: the contract's
+#: *** ISO 527) on **PRINTED** specimens, and third-party testing of
+#: *** Bambu 95A HF printed parts measured **20.58 MPa**. *** BOTH ARE
+#: *** PRINTED PARTS -- the lower one was printed faster and not dried
+#: *** first (TPU is hygroscopic). *** So the design is checked against
+#: *** the LOWER one. *** (And the repo contradicted itself: the contract's
 #: *** §6.5 table said 95A was 25 MPa, §7.6f said 35, and the code
 #: *** used 35 -- which was 85A's.)
 STRENGTH = 20.58
-#: Bambu's TDS value, on MOULDED specimens -- the material's strength
-STRENGTH_MOULDED = 27.3
+#: Bambu's own TDS value, on PRINTED specimens -- the material's number
+STRENGTH_TDS = 27.3
 #: the cable's friction coefficient
 MU = v29_core.MU
 #: the spool's radius, mm
@@ -169,16 +173,16 @@ def the_self_check() -> int:
     # *** **85A**'s strength, not the user's material's. *** The
     # *** authority is now the USER's MATERIAL's own measured number,
     # *** and the check pins BOTH: the printed part's AND the
-    # *** moulded specimen's, so neither can drift silently.
+    # *** TDS specimen's, so neither can drift silently.
     add("the core's STRENGTH must be the PRINTED part's strength -- "
         "the arm is printed, so the printed number is the one that "
-        "binds (and it is BELOW the moulded specimen's)",
-        "%.4f MPa (the printed part) and %.4f MPa (the moulded "
-        "specimen)" % (STRENGTH, STRENGTH_MOULDED),
-        "%.4f MPa and %.4f MPa" % (STRENGTH, STRENGTH_MOULDED),
+        "binds (and it is BELOW the TDS specimen's)",
+        "%.4f MPa (the measured part) and %.4f MPa (the TDS "
+        "specimen)" % (STRENGTH, STRENGTH_TDS),
+        "%.4f MPa and %.4f MPa" % (STRENGTH, STRENGTH_TDS),
         abs(STRENGTH - 20.58) < 1e-9
-        and abs(STRENGTH_MOULDED - 27.3) < 1e-9
-        and STRENGTH < STRENGTH_MOULDED)
+        and abs(STRENGTH_TDS - 27.3) < 1e-9
+        and STRENGTH < STRENGTH_TDS)
     add("*** THE NEGATIVE CONTROL: *** `v29_core.CORE_STRENGTH_MPA` "
         "is 85A's strength, so it must NOT be this module's "
         "authority -- if the two ever agree again, one of them is "
