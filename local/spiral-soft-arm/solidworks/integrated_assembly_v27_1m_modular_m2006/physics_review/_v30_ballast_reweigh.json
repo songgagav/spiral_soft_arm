@@ -194,7 +194,7 @@
     "the_density_g": 17.836053594562156,
     "the_total_g": 305.74417784166315
   },
-  "the_regression": [
+  "the_self_check": [
     {
       "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case A net (376.4 g) EXACTLY -- otherwise it is a different model",
       "the_expect": "within 0.001 g of 376.4 g",
@@ -208,6 +208,13 @@
       "the_got": "-158.127 g",
       "the_pass": true,
       "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the REGRESSION must BREAK when the arm's mass is perturbed by the 610.3 g that the old model was out by -- a regression that cannot fail is not a regression",
+      "the_expect": "the regression breaks in BOTH cases",
+      "the_got": "it broke in 2 of the 2 cases: ['A', 'B']",
+      "the_pass": true,
+      "the_kind": "neg"
     },
     {
       "the_check": "the V30's record must CARRY the core's mass -- if the key is missing, the core's checks below are skipped and the module would report one fewer check with nothing to show for it",
@@ -245,5 +252,66 @@
       "the_kind": "pos"
     }
   ],
+  "the_regression": [
+    {
+      "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case A net (376.4 g) EXACTLY -- otherwise it is a different model",
+      "the_expect": "within 0.001 g of 376.4 g",
+      "the_got": "376.411 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case B net (-158.1 g) EXACTLY -- otherwise it is a different model",
+      "the_expect": "within 0.001 g of -158.1 g",
+      "the_got": "-158.127 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the REGRESSION must BREAK when the arm's mass is perturbed by the 610.3 g that the old model was out by -- a regression that cannot fail is not a regression",
+      "the_expect": "the regression breaks in BOTH cases",
+      "the_got": "it broke in 2 of the 2 cases: ['A', 'B']",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the V30's record must CARRY the core's mass -- if the key is missing, the core's checks below are skipped and the module would report one fewer check with nothing to show for it",
+      "the_expect": "the_core_mass_g present",
+      "the_got": "present",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the V30's core rod's mass must be the MEASURED value, read from _v30_core.json, not a stale quote",
+      "the_expect": "332.8 g",
+      "the_got": "332.8 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the core rod's volume must INCLUDE the straight bond (the segment that carries the shear)",
+      "the_expect": "the bond 16328.0 mm3 of the rod 275042.2 mm3",
+      "the_got": "the bond must be 0 < 2750.4 mm3 < 68760.6 mm3",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the cartridges' capacity must cover the worst case (the machine sinking in case A)",
+      "the_expect": "0.684 kg <= 11.640 kg",
+      "the_got": "0.684 kg",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the cartridge's shot step must cover the model's uncertainty",
+      "the_expect": "the step >= the uncertainty",
+      "the_got": "1012 g step vs 306 g uncertainty",
+      "the_pass": true,
+      "the_kind": "pos"
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 8,
+  "the_n_failures": 0,
   "the_double_count_note": "*** THE FIRST VERSION REBUILT THE BUDGET FROM SCRATCH AND WAS 610.3 g HIGH IN BOTH CASES -- A CONSTANT, WHICH IS A MASS DOUBLE-COUNT. THE M-01 BASELINE'S 5.2955 kg LINE ALREADY CONTAINS THE MOTORS, THE CELLS AND THE UPS. SO THE MODEL IS A LADDER ON THE REPRODUCED BASELINE, NOT A REBUILD. ***"
 }

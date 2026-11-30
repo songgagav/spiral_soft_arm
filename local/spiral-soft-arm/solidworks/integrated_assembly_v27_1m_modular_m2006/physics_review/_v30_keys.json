@@ -1,0 +1,31 @@
+{
+  "the_self_check": [
+    {
+      "the_check": "EVERY V30 artefact must carry `the_ok`, `the_n_checks`, `the_n_failures` and `the_self_check`, and its tally must agree with the list -- a missing key reads as a silent PASS",
+      "the_expect": "0 artefact(s) incomplete",
+      "the_got": "1 incomplete: ['_v30_verify.json']",
+      "the_pass": false
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must REJECT an artefact whose checks are filed under the WRONG key -- the ballast's seven checks were once invisible this way",
+      "the_expect": "the checker rejects it",
+      "the_got": "the checker rejected it: the artefact is missing `the_self_check`",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must ACCEPT a complete artefact -- a checker that rejects everything is just as useless as one that accepts everything",
+      "the_expect": "the checker accepts it",
+      "the_got": "the checker accepted it",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must REJECT a tally that disagrees with the list -- a count that disagrees with what it counts is a second answer",
+      "the_expect": "the checker rejects it",
+      "the_got": "the checker rejected it: `the_n_checks` says 7 but `the_self_check` holds 1",
+      "the_pass": true
+    }
+  ],
+  "the_ok": false,
+  "the_n_checks": 4,
+  "the_n_failures": 1
+}

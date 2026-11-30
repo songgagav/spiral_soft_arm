@@ -318,5 +318,7 @@
       "the_pass": true
     }
   ],
-  "the_ok": true
+  "the_ok": true,
+  "the_n_checks": 4,
+  "the_n_failures": 0
 }

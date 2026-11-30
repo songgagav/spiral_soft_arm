@@ -539,5 +539,7 @@
     }
   ],
   "the_ok": true,
+  "the_n_checks": 5,
+  "the_n_failures": 0,
   "the_worst_intrusion_mm3": 0.0
 }

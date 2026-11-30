@@ -74,7 +74,7 @@ OK = True
 NOTES = []
 
 
-def say(ok, what, detail=""):
+def say(ok, what, detail="", expect=None):
     """Record one check, and ACCUMULATE the overall verdict.
 
     *** THE COUNT MUST BE HERE. *** The module printed each check's
@@ -92,7 +92,23 @@ def say(ok, what, detail=""):
     *** [[a-tally-that-shrinks-when-you-break-something-is-a-broken-tally]].
     """
     global OK
-    NOTES.append({"the_check": what, "the_detail": detail,
+    # *** THE SAME FOUR KEYS AS EVERY OTHER MODULE. *** The verify used
+    # *** to file its checks under `the_detail`, and every other one of
+    # *** the fifteen modules used `the_expect` and `the_got`. *** So a
+    # *** reader scanning for `the_expect` would have found this
+    # *** module's ~17 checks MISSING -- and a missing key reads as
+    # *** "no failures". *** See
+    # *** [[every-artefact-must-carry-the-same-three-keys]].
+    #
+    # *** AND `the_expect` MUST SAY WHAT WAS EXPECTED, NOT "it passes".
+    # *** The detail is WHAT WAS GOT; the expectation is what the
+    # *** number was compared AGAINST. *** A reader who cannot see the
+    # *** threshold cannot tell how much margin there was.
+    NOTES.append({"the_check": what,
+                  "the_expect": (expect if expect is not None
+                                 else "the check must hold"),
+                  "the_got": detail,
+                  "the_detail": detail,
                   "the_pass": bool(ok)})
     if not ok:
         OK = False
@@ -160,7 +176,8 @@ def main() -> int:
     for j in range(n):
         worst = max(worst, abs(vd.the_span_gap(lay, j) - gaps[j]))
     say(worst < 1e-12, "the two copies of the_span_gap agree",
-        "the worst difference %.2e mm" % worst)
+        "the worst difference %.2e mm" % worst,
+        "the difference < 1e-12 mm")
     print()
 
     # ---- 2. the arc's self-check, on the solid -------------------------
@@ -243,7 +260,8 @@ def main() -> int:
                  "OK" if good else "*** WRONG ***"))
     print()
     say(arc_ok, "the core's arc is right on every drum",
-        "" if arc_ok else "the checks below are VACUOUS")
+        "" if arc_ok else "the checks below are VACUOUS",
+        "the arc is right on EVERY drum")
     print("     *** THE CORE DEPARTS TOWARDS -y AT EVERY DRUM (the sign")
     print("     *** is uniform, so the bore's law `r_core + sag` holds")
     print("     *** at every drum and not inward at some). ***")
@@ -348,9 +366,11 @@ def main() -> int:
                        else "*** THE CONTROL DID NOT FIRE ***")))
     print()
     say(inter_ok, "the core never touches the bore",
-        "" if inter_ok else "there is an intrusion")
+        "" if inter_ok else "there is an intrusion",
+        "0 mm^3 of intrusion at every drum")
     say(ctrl_ok, "the NEGATIVE CONTROL fired on every drum",
-        "" if ctrl_ok else "the test is BROKEN")
+        "" if ctrl_ok else "the test is BROKEN",
+        "the control fires at EVERY drum")
     print()
 
     # ---- 3a. THE DRUM MUST BE ONE SOLID --------------------------------
@@ -386,7 +406,8 @@ def main() -> int:
                  else "*** SPLIT INTO %d ***" % len(ss)))
     print()
     say(one_ok, "every drum is ONE solid",
-        "" if one_ok else "the bore split the drum")
+        "" if one_ok else "the bore split the drum",
+        "1 solid per drum")
     print("     *** THE HUB SECTION (the author's lobes with the waist")
     print("     *** filled in to r_face) IS WHAT MAKES THIS TRUE. ***")
     print()
@@ -417,7 +438,8 @@ def main() -> int:
                  else "*** TOO SMALL ***"))
     print()
     say(law_ok, "the bore's law clears the true envelope",
-        "" if law_ok else "the law is optimistic")
+        "" if law_ok else "the law is optimistic",
+        "the envelope is inside the bore at every drum")
     print()
 
     # ---- 4. the spine ----------------------------------------------------
@@ -429,14 +451,16 @@ def main() -> int:
         b = spine.the_drum(j + 1)["ang"]
         worst = max(worst, abs(math.degrees(b - a) - 30.0))
     say(worst < 1e-9, "every joint turns exactly 30 deg",
-        "the worst error %.2e deg" % worst)
+        "the worst error %.2e deg" % worst,
+        "the error < 1e-9 deg at every joint")
     worst = 0.0
     for j in range(n - 1):
         u = spine.spans[j]
         adv = u["L_bond"] + u["the_drum_advance"] + u["the_gap_advance"]
         worst = max(worst, abs(adv - (u["L_drum"] + u["gap"])))
     say(worst < 1e-9, "the arc's axial advance is the drum plus the gap",
-        "the worst error %.2e mm" % worst)
+        "the worst error %.2e mm" % worst,
+        "the error < 1e-9 mm at every joint")
     worst = 0.0
     for j in range(n - 1):
         u = spine.spans[j]
@@ -453,7 +477,8 @@ def main() -> int:
         e1 = abs((p1[0] - d["p_tip"][0]) * nx + (p1[1] - d["p_tip"][1]) * ny)
         worst = max(worst, max(e0, abs(e1 - u["sag"])))
     say(worst < 1e-9, "the departure is 0 at the bond and the sag at the far",
-        "the worst error %.2e mm" % worst)
+        "the worst error %.2e mm" % worst,
+        "the error < 1e-9 mm at every drum")
     print()
 
     # ---- 5. the drums against each other --------------------------------
@@ -564,11 +589,13 @@ def main() -> int:
     if n_nan:
         say(False, "the drums never touch in the curled state",
             "%d of the %d booleans FAILED -- the interference was NOT "
-            "measured" % (n_nan, len(all_vals)))
+            "measured" % (n_nan, len(all_vals)),
+            "0 mm^3, and every boolean must have SUCCEEDED")
     else:
         say(worst < 1e-6, "the drums never touch in the curled state",
             "the worst %.6f mm3 (the joint %d, the roll %.0f deg)"
-            % (worst, worst_j, worst_roll))
+            % (worst, worst_j, worst_roll),
+            "0 mm^3 over every joint and every roll")
 
     # *** THE NEGATIVE CONTROL FOR THE INTERFERENCE. *** The check
     # above had reported 0.000000 mm3 at 40 of the 41 joints for a
@@ -618,7 +645,8 @@ def main() -> int:
             print("     *** THE CONTROL DID NOT FIRE AT THE JOINT %d"
                   % j)
     say(ctrl_ok, "the NEGATIVE CONTROL fired at every joint",
-        "the smallest control %.4f mm3 (the joint flattened)" % ctrl_worst)
+        "the smallest control %.4f mm3 (the joint flattened)" % ctrl_worst,
+        "the control fires at EVERY joint")
     print()
 
     # ---- 5b. the ANALYTIC JOINT CRITERION ------------------------------
@@ -686,7 +714,8 @@ def main() -> int:
     say(not crit_bad,
         "the criterion agrees: no joint overlaps",
         "" if not crit_bad else "the criterion says OVERLAP at %s"
-        % crit_bad)
+        % crit_bad,
+        "the criterion reports no overlap at any joint")
 
     # *** THE CRITERION's OWN NEGATIVE CONTROL: THE PRE-FIX FACES. ***
     # The pre-fix faces were `r_bore + the_wall`, and the boolean
@@ -713,7 +742,8 @@ def main() -> int:
     say(bool(pre_bad),
         "the criterion's NEGATIVE CONTROL fired on the pre-fix faces",
         "the criterion says OVERLAP at %d of the %d joints" % (len(pre_bad), n - 1)
-        if pre_bad else "*** THE CRITERION NEVER FIRES ***")
+        if pre_bad else "*** THE CRITERION NEVER FIRES ***",
+        "the criterion MUST fire on the pre-fix faces")
     print()
 
     # ---- 6. the law ------------------------------------------------------
@@ -733,10 +763,12 @@ def main() -> int:
             worst_j = j
     say(worst_sigma < STRENGTH, "the core's stress is under TPU's strength",
         "the worst %.3f MPa (the unit %d) against %.1f"
-        % (worst_sigma, worst_j, STRENGTH))
+        % (worst_sigma, worst_j, STRENGTH),
+        "the stress < %.1f MPa" % STRENGTH)
     # the total curl
     say(abs(lay.length_mm - 1000.0) < 1e-6, "the arm is 1000 mm long",
-        "%.6f mm" % lay.length_mm)
+        "%.6f mm" % lay.length_mm,
+        "1000 mm within 1e-6 mm")
     print()
 
     # ---- 7. the drive ----------------------------------------------------
@@ -759,7 +791,8 @@ def main() -> int:
     load = t_root / t_max
     say(load <= 1.0 + 1e-6, "the motor's torque covers the root's tension",
         "the load %.4f N against %.4f N (%.1f %%)"
-        % (t_root, t_max, 100.0 * load))
+        % (t_root, t_max, 100.0 * load),
+        "the load <= 100 % of the motor's usable torque")
     # and the arm's moment at the cable hole, for the record
     m_root = m_acc[-1]
     print("           the arm's moment at the root's hole: %.2f N*m"

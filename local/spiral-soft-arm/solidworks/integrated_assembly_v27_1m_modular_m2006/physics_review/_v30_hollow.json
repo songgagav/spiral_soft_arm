@@ -341,5 +341,8 @@
       "the_got": "0 failed",
       "the_pass": true
     }
-  ]
+  ],
+  "the_ok": true,
+  "the_n_checks": 6,
+  "the_n_failures": 0
 }

@@ -51,40 +51,60 @@
   "the_self_check": [
     {
       "the_check": "the span's geometry is the law's, at every joint",
+      "the_expect": "the length is 1000 mm",
+      "the_got": "1000.000000 mm",
       "the_pass": true
     },
     {
       "the_check": "the bore holds the core's departure, at every unit",
+      "the_expect": "the worst slack >= 0",
+      "the_got": "the worst slack 0.100000 mm (at the unit 15)",
       "the_pass": true
     },
     {
       "the_check": "the bore holds the core's TRUE ENVELOPE, at every unit",
+      "the_expect": "the worst slack >= 0",
+      "the_got": "the worst slack 0.100000 mm (at the unit 41)",
       "the_pass": true
     },
     {
       "the_check": "the core fits in every drum",
+      "the_expect": "0 tight units",
+      "the_got": "0 tight unit(s)",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL (the clearance cut by 0.30) fires",
+      "the_expect": "the root's slack < 0",
+      "the_got": "the root's slack -0.200000 mm",
       "the_pass": true
     },
     {
       "the_check": "every span turns exactly 30 deg",
+      "the_expect": "the worst error < 1e-9 deg",
+      "the_got": "the worst error 0.00e+00 deg",
       "the_pass": true
     },
     {
       "the_check": "the CACHE must rebuild the layout with the SAME bore law that solved it -- a solved layout and a reloaded one must answer identically",
+      "the_expect": "the biggest disagreement < 1e-9 mm",
+      "the_got": "the biggest disagreement 0.00e+00 mm",
       "the_pass": true
     },
     {
       "the_check": "the CACHE must carry the law's VERSION, so a cache written by another law is REJECTED instead of answering with the old law's numbers forever",
+      "the_expect": "the cache carries THIS code's version",
+      "the_got": "the cache is stamped '2026-11-30-unified-bore-law', which is THIS code's version",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: a cache stamped with another version must be REJECTED -- if it were accepted, the version check would be a comment",
+      "the_expect": "the mis-stamped cache is REJECTED",
+      "the_got": "the mis-stamped cache was rejected",
       "the_pass": true
     }
   ],
-  "the_ok": true
+  "the_ok": true,
+  "the_n_checks": 9,
+  "the_n_failures": 0
 }
