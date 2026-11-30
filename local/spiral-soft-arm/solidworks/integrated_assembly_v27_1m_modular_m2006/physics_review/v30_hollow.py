@@ -335,6 +335,13 @@ def main() -> int:
     print("     *** at the root, and there is no room for the ribs.")
     print()
 
+    # *** THE COUNT MUST BE TAKEN BEFORE THE ARTEFACT IS WRITTEN. *** The
+    # *** old order counted the failures AFTER the write, so the file
+    # *** could not have carried the count at all. *** A check that is
+    # *** not counted is not a check -- and an artefact that cannot
+    # *** report its own verdict is a file that has to be read.
+    n_fail_check = sum(1 for nn in notes if not nn["the_pass"])
+
     out = {"the_finding": {
                "the_solid_volume_mm3": tot_solid,
                "the_hollowed_volume_mm3": tot_hollow,
@@ -345,12 +352,18 @@ def main() -> int:
                "the_arm_g": arm_after,
                "the_core_g": core_vol * TPU_DENSITY},
            "the_per_drum": per_drum,
-           "the_self_check": notes}
+           "the_self_check": notes,
+           # *** THE SAME THREE KEYS, EVERYWHERE. *** A reader must not
+           # *** have to know which subset a given module happens to
+           # *** use. *** And the count MUST be taken BEFORE the write --
+           # *** see the note below.
+           "the_ok": n_fail_check == 0 and n_fail == 0,
+           "the_n_checks": len(notes),
+           "the_n_failures": n_fail_check + n_fail}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False,
                                default=float), encoding="utf-8")
     print("  written: _v30_hollow.json")
 
-    n_fail_check = sum(1 for nn in notes if not nn["the_pass"])
     print()
     print("     %d checks, %d failures" % (len(notes), n_fail_check))
     print()

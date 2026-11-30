@@ -404,7 +404,10 @@ def main() -> int:
            "the_roll": worst_roll, "the_worst_slack": worst_slack,
            "the_sag_rows": sag_rows,
            "the_self_check": notes,
-           "the_ok": n_fail == 0}
+           "the_ok": n_fail == 0,
+           "the_ok": n_fail == 0,
+           "the_n_checks": len(notes),
+           "the_n_failures": n_fail}
     (HERE / "_v30_kinematics.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")

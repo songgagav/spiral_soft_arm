@@ -391,7 +391,10 @@ def main() -> int:
     out = {"the_arc_len": sp.arc_len, "the_axial": sp.axial,
            "the_turn_deg": math.degrees(TH) * (lay.unit_count - 1),
            "the_worst_joint_error": worst,
-           "the_self_check": the_notes, "the_ok": n_fail == 0}
+           "the_self_check": the_notes, "the_ok": n_fail == 0,
+           "the_ok": n_fail == 0,
+           "the_n_checks": len(the_notes),
+           "the_n_failures": n_fail}
     (HERE / "_v30_spine.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")

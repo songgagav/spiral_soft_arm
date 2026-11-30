@@ -1207,6 +1207,8 @@ def main() -> int:
 
     out = {"the_rows": rows, "the_control_ok": ctrl_ok,
            "the_self_check": the_notes, "the_ok": n_fail == 0,
+           "the_n_checks": len(the_notes),
+           "the_n_failures": n_fail,
            "the_worst_intrusion_mm3": _worst_v}
     (HERE / "_v30_drum.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),

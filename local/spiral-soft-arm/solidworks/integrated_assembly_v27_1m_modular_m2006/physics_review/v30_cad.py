@@ -822,7 +822,13 @@ def main() -> int:
            "the_worst_interference": worst,
            "the_self_check": [{"the_check": n, "the_expect": e,
                                "the_got": g, "the_pass": ok}
-                              for (n, e, g, ok) in checks]}
+                              for (n, e, g, ok) in checks],
+           # *** THE SAME THREE KEYS, EVERYWHERE. *** A reader must not
+           # *** have to know which subset a given module happens to
+           # *** use. *** See [[a-check-that-is-not-counted-is-not-a-check]].
+           "the_ok": n_fail == 0,
+           "the_n_checks": len(checks),
+           "the_n_failures": n_fail}
     (HERE / "_v30_cad.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")

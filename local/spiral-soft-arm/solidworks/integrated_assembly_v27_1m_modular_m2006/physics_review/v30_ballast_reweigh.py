@@ -757,6 +757,12 @@ def main() -> int:
                             "the_density_g": dens_unc,
                             "the_total_g": total_unc},
         "the_regression": notes,
+        # *** THE SAME THREE KEYS, EVERYWHERE. *** A reader must not have
+        # *** to know which subset a given module happens to use. *** See
+        # *** [[a-check-that-is-not-counted-is-not-a-check]].
+        "the_ok": n_fail == 0,
+        "the_n_checks": len(notes),
+        "the_n_failures": n_fail,
         "the_double_count_note":
             "*** THE FIRST VERSION REBUILT THE BUDGET FROM SCRATCH AND "
             "WAS 610.3 g HIGH IN BOTH CASES -- A CONSTANT, WHICH IS A "

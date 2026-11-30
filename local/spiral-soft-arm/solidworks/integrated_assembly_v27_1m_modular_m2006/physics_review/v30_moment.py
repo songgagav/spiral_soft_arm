@@ -379,7 +379,10 @@ def main() -> int:
     out = {"the_local": {"the_total": tot_loc, "the_worst": worst_loc},
            "the_accumulated": {"the_total": tot_acc, "the_worst": worst_acc},
            "the_rows": rows,
-           "the_self_check": the_notes, "the_ok": n_fail == 0}
+           "the_self_check": the_notes, "the_ok": n_fail == 0,
+           "the_ok": n_fail == 0,
+           "the_n_checks": len(the_notes),
+           "the_n_failures": n_fail}
     (HERE / "_v30_moment.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")

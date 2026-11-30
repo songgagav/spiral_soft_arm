@@ -489,6 +489,8 @@ def main() -> int:
         "the_root_motor_torque_nm": tau_motor,
         "the_rows": out_rows,
         "the_self_check": the_notes, "the_ok": n_fail == 0,
+           "the_n_checks": len(the_notes),
+           "the_n_failures": n_fail
     }
     (HERE / "_v30_architecture.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),

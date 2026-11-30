@@ -594,6 +594,8 @@ def main() -> int:
         # *** ABOVE WERE CHECKED AND NOT MERELY PRINTED. ***
         "the_self_check": notes,
         "the_ok": n_fail == 0,
+           "the_n_checks": len(notes),
+           "the_n_failures": n_fail
     }
     (HERE / "_v30_core.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),

@@ -1097,7 +1097,10 @@ def main() -> int:
            "the_root_bore": lay.bore_radius_at(lay.unit(41).mid),
            "the_root_sag": sags[41], "the_fits": fits,
            "the_sags": sags,
-           "the_self_check": the_notes, "the_ok": n_fail == 0}
+           "the_self_check": the_notes, "the_ok": n_fail == 0,
+           "the_ok": n_fail == 0,
+           "the_n_checks": len(the_notes),
+           "the_n_failures": n_fail}
     (HERE / "_v30_layout.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")

@@ -443,6 +443,12 @@ def main() -> int:
         "the_sweep": rows_out,
         "the_best": best,
         "the_self_check": notes,
+        # *** THE SAME THREE KEYS, EVERYWHERE. *** A reader must not have
+        # *** to know which subset a given module happens to use. *** See
+        # *** [[a-check-that-is-not-counted-is-not-a-check]].
+        "the_ok": n_fail == 0,
+        "the_n_checks": len(notes),
+        "the_n_failures": n_fail,
     }
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=float),
                    encoding="utf-8")
