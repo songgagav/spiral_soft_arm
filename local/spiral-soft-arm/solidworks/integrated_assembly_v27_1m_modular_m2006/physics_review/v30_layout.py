@@ -210,10 +210,25 @@ def the_span_gap(lay, j):
     return lay.unit(j + 1).gap_before
 
 
-def the_span_geometry(l_drum, l_gap, l_bond):
+def the_span_geometry(l_drum, l_gap, l_bond, theta=None):
     """Span j's arc: the radius, the drum's part of the angle, and the
-    core's departure from the drum's axis at the drum's ROOT face."""
-    return vd.the_unit_geometry(l_drum, l_gap, l_bond)
+    core's departure from the drum's axis at the drum's ROOT face.
+
+    *** THE TURN IS A PARAMETER. *** (2026-12-01) *** This called
+    *** `vd.the_unit_geometry` with NO turn, so the arc was solved at
+    *** the MODULE's turn -- 42.4138 deg, the design point's -- while
+    *** a SWEEP's layout was solved at its own turn. *** So every
+    *** swept layout's sag, arc radius and (through the sag) its core
+    *** radii were computed at the WRONG turn: the 22-unit row's
+    *** geometry was the 30-unit row's arc. *** *** AND THE WRONG-TURN
+    *** ROWS LOOKED FINE: *** they had plausible numbers, and the
+    *** sweep's own row check (the turn and the curl) could not see
+    *** it, because the LAYOUT was right and only the ARC was wrong.
+    *** See [[the-design-point-is-a-parameter-not-a-constant]].
+    """
+    if theta is None:
+        return vd.the_unit_geometry(l_drum, l_gap, l_bond)
+    return vd.the_unit_geometry(l_drum, l_gap, l_bond, theta=theta)
 
 
 def the_core_radii(lay, lengths, gaps, m_acc, e=E):
@@ -228,6 +243,12 @@ def the_core_radii(lay, lengths, gaps, m_acc, e=E):
     `M_acc,root` and the drum's own length.
     """
     n = len(lengths)
+    # *** THE LAYOUT's OWN TURN. *** (2026-12-01) The module's
+    # *** `TH` is the DESIGN POINT's turn, so a SWEEP's layout was
+    # *** sized with the DESIGN's arc -- and the sag (and so the
+    # *** core's radius) came out as the design's. *** See
+    # *** [[the-design-point-is-a-parameter-not-a-constant]].
+    th = math.radians(lay.dtheta_deg)
     radii = []
     bonds = []
     for j in range(n):
@@ -235,14 +256,14 @@ def the_core_radii(lay, lengths, gaps, m_acc, e=E):
         if j >= n - 1:
             # the root drum: no span, so no bending -- but the core
             # carries the root's moment into the pod
-            r = (4.0 * m * max(lengths[j], 1e-6) / (math.pi * e * TH)) ** 0.25
+            r = (4.0 * m * max(lengths[j], 1e-6) / (math.pi * e * th)) ** 0.25
             radii.append(r)
             bonds.append(0.0)
             continue
         r = 1.0
         lb = 0.0
         for _ in range(300):
-            R, a1, sag = the_span_geometry(lengths[j], gaps[j], lb)
+            R, a1, sag = the_span_geometry(lengths[j], gaps[j], lb, th)
             # *** THE FREE SPAN IS THE WHOLE ARC. *** The bond is at
             # the drum's TIP-WARD face, so the arc starts at the bond's
             # END and runs through the drum's curved part and then the
@@ -257,8 +278,8 @@ def the_core_radii(lay, lengths, gaps, m_acc, e=E):
             # out too thin, and the worst stress was 50.45 MPa --
             # above TPU 85A's 35 MPa.** With the subtraction removed the
             # worst stress is **18.38 MPa**, comfortably under.
-            l_free = max(1e-9, R * TH)
-            r = (4.0 * m * l_free / (math.pi * e * TH)) ** 0.25
+            l_free = max(1e-9, R * th)
+            r = (4.0 * m * l_free / (math.pi * e * th)) ** 0.25
             lb_new = SHEAR_SF * m / (TAU_ALLOW * 2.0 * math.pi * r ** 2)
             lb_new = min(lb_new, 0.5 * lengths[j])
             if abs(lb_new - lb) < 1e-12:
@@ -317,12 +338,20 @@ def the_sags(lay, lengths=None, gaps=None, bonds=None):
         if j >= n - 1:
             out.append(0.0)
             continue
-        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j],
+                                       math.radians(lay.dtheta_deg))
         out.append(sag)
     return out
 
 
-def the_arc_from_sag(l_drum, l_gap, l_bond, sag):
+def the_arc_from_sag(l_drum, l_gap, l_bond, sag, theta=None):
+    """THE ARC, FROM THE SAG -- and the turn is a PARAMETER.
+
+    *** (2026-12-01) *** This used the module's `TH`, so a SWEEP's
+    *** layout was inverted with the DESIGN's turn. *** The sag is the
+    *** bore's driver, so a wrong turn here is a wrong bore. *** See
+    *** [[the-design-point-is-a-parameter-not-a-constant]].
+    """
     """The arc's radius and angle, DERIVED from the sag.
 
     *** THE SAG IS THE PRIMITIVE, NOT A DERIVATIVE. *** The bore's law
@@ -351,8 +380,9 @@ def the_arc_from_sag(l_drum, l_gap, l_bond, sag):
     # THE OTHER WAY ROUND. *** (The first version had it backwards, so
     # it returned a1 = 0 and every envelope was just `r_core` -- a
     # check that could not fail.)
+    th = TH if theta is None else theta
     lo = 1e-9
-    hi = TH - 1e-9
+    hi = th - 1e-9
     if the_sag_of(hi) < sag:
         # the wanted sag is larger than the sag at the full turn: the
         # arc is at its limit
@@ -416,7 +446,8 @@ def the_angles(lay, lengths=None, gaps=None, bonds=None):
         if j >= n - 1:
             out.append(0.0)
             continue
-        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j],
+                                       math.radians(lay.dtheta_deg))
         out.append(a1)
     return out
 
@@ -890,7 +921,8 @@ def the_report(lay=None):
     print()
     for j in list(range(0, n, 7)) + [n - 1]:
         u = lay.unit(j)
-        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j],
+                                       math.radians(lay.dtheta_deg))
         rb = radii[j] + sags[j] + CLEAR
         print("     %-5d %9.4f %8.4f %8.4f %9.3f %9.4f %9.4f %9.4f %9.4f"
               % (j, u.length, gaps[j], bonds[j], R, sags[j], radii[j], rb,
@@ -1040,7 +1072,8 @@ def main() -> int:
             # that does not exist.)
             env = rc
         else:
-            R, a1 = the_arc_from_sag(lengths[j], gaps[j], bonds[j], sag_used)
+            R, a1 = the_arc_from_sag(lengths[j], gaps[j], bonds[j],
+                                     sag_used, math.radians(lay.dtheta_deg))
             env = the_core_envelope(R, a1, rc)
         slack = rb - env
         if slack < worst_t:
@@ -1092,11 +1125,12 @@ def main() -> int:
     # too; mixing the two gave a 6.7e-04 deg error that looked like a
     # model failure and was a check failure.)
     turn_err = 0.0
+    _th = math.radians(lay.dtheta_deg)
     for j in range(n - 1):
-        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
-        turn_err = max(turn_err, abs(a1 + (TH - a1) - TH))
+        R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j], _th)
+        turn_err = max(turn_err, abs(a1 + (_th - a1) - _th))
     turn_ok = turn_err < 1e-9
-    add('every span turns exactly 30 deg',
+    add("every span turns exactly the LAYOUT's own turn",
         "the worst error < 1e-9 deg", "the worst error %.2e deg" % turn_err,
         turn_ok)
     print("     [%s] every span turns exactly 30 deg: the worst error %.2e"

@@ -64,7 +64,7 @@ BALL_MIN_R_MM = 1.00
 
 def the_seat_design(m, theta, l_free, l_axial, e, l_seat,
                     sigma_allow=None, r_seat_min=SEAT_MIN_R_MM,
-                    r_seat_max=None):
+                    r_seat_max=None, socket_depth=None):
     """The joint's two paths, and the balance point.
 
     `m` is the joint's moment (N*mm), `theta` its angle (rad),
@@ -78,6 +78,17 @@ def the_seat_design(m, theta, l_free, l_axial, e, l_seat,
     axial span instead makes the arm appear to curl 944 deg instead
     of 1230, which is a contradiction with the spine -- and the
     contradiction is in the LENGTH, not in the law.)
+
+    *** AND `socket_depth` IS A HARD CONSTRAINT, NOT A NOTE. *** The
+    seat's neck carries the moment, and the neck's radius IS the
+    ball's radius -- so the ball must FIT inside the socket.  A ball
+    that protrudes out of the socket has no bearing at all, and the
+    joint would pivot on the socket's rim: the seat would then be
+    RIGID, which is the V29's defect.  *** So when `socket_depth` is
+    given, the ball's radius is capped at half the depth (less the
+    clearance), and the design is searched only within that cap. *** See
+    [[the-seat-is-a-parallel-path-not-a-stiffness-match]] and
+    [[v29-the-joints-lock-is-a-flange-not-a-pin]].
     """
     if sigma_allow is None:
         sigma_allow = STRENGTH / SAFETY
@@ -85,6 +96,33 @@ def the_seat_design(m, theta, l_free, l_axial, e, l_seat,
     best = None
     r = r_seat_min
     step = 0.01
+    # *** THE BALL's RADIUS IS CAPPED BY THE SOCKET's DEPTH. *** The
+    # *** ball must be RECESSED inside the socket: a ball that stands
+    # *** proud of the socket has no bearing, and the joint would pivot
+    # *** on the socket's rim -- making the seat RIGID, which is the
+    # *** V29's defect. *** So the cap is
+    # ***     r_ball <= (socket_depth - the_clearance) / 2
+    # *** and the ball's radius IS the neck's radius, so the neck is
+    # *** capped too. *** A design that cannot meet the cap does not
+    # *** exist, and `the_seat_design` returns NOTHING -- which is the
+    # *** honest answer, and the caller must then say so.
+    r_ball_cap = None
+    if socket_depth is not None:
+        r_ball_cap = 0.5 * (socket_depth - BALL_CLEAR_MM)
+        r = max(r, BALL_MIN_R_MM)
+        if r > r_ball_cap:
+            # *** THE BALL CANNOT FIT AT ALL. *** Return nothing, and
+            # *** record WHY, so the caller can report the real cause
+            # *** instead of a mysterious "no design".
+            return {"the_no_design": "the ball cannot be recessed in a "
+                                     "%.4f mm socket: it needs at least "
+                                     "%.4f mm" % (socket_depth,
+                                                  2.0 * (BALL_MIN_R_MM
+                                                         + BALL_CLEAR_MM)),
+                    "the_r_ball_cap_mm": r_ball_cap,
+                    "the_socket_depth_mm": socket_depth}
+        if r_seat_max is None or r_seat_max > r_ball_cap:
+            r_seat_max = r_ball_cap
     while True:
         i_seat = math.pi * r ** 4 / 4.0
         k_seat = e * i_seat / l_seat
@@ -115,6 +153,9 @@ def the_seat_design(m, theta, l_free, l_axial, e, l_seat,
         r += step
         if r_seat_max is not None and r > r_seat_max:
             break
+    if best is not None and r_ball_cap is not None:
+        best["the_r_ball_cap_mm"] = r_ball_cap
+        best["the_socket_depth_mm"] = socket_depth
     return best
 
 
@@ -196,7 +237,36 @@ def the_self_check() -> int:
             longer is None or d is None or
             longer["the_sigma_seat"] != d["the_sigma_seat"])
 
-    n_fail = sum(1 for n in notes if not n["the_pass"])
+        # *** AND THE BALL MUST FIT THE SOCKET. *** (2026-12-01) The
+        # *** socket's depth caps the ball's radius, and the ball's
+        # *** radius IS the neck's radius. *** So a shallow socket
+        # *** makes the seat stiffer than the design wants, and the
+        # *** joint's angle collapses. *** *** AND A SOCKET THAT CANNOT
+        # *** HOLD THE BALL MUST PRODUCE NO DESIGN, NOT A BAD ONE. ***
+        deep = the_seat_design(m, theta, l_free, l_axial, e, l_seat,
+                               socket_depth=20.0)
+        shallow = the_seat_design(m, theta, l_free, l_axial, e, l_seat,
+                                  socket_depth=2.0)
+        add("the socket's depth must CAP the seat's radius -- a ball "
+            "that does not fit its pocket is not a joint",
+            "the radius is capped by the depth",
+            "capped" if (deep and "the_r_ball_cap_mm" in deep)
+            else "not capped",
+            deep is not None and "the_r_ball_cap_mm" in deep)
+        add("a socket that CANNOT hold the ball must produce NO design "
+            "(not a bad one)",
+            "no design", "no design" if shallow is None
+            else ("a design" if "the_no_design" not in shallow
+                  else "no design"),
+            shallow is None or "the_no_design" in shallow)
+        if deep is not None and "the_r_ball_cap_mm" in deep:
+            add("the capped radius must BE the cap -- otherwise the "
+                "constraint is not enforced",
+                "<= %.4f mm" % deep["the_r_ball_cap_mm"],
+                "%.4f mm" % deep["the_r_seat"],
+                deep["the_r_seat"] <= deep["the_r_ball_cap_mm"] + 1e-9)
+
+        n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
     print("     %d checks, %d failures" % (len(notes), n_fail))
     print()
