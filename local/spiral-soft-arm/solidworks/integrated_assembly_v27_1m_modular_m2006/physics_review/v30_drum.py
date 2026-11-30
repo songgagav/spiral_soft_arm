@@ -928,7 +928,29 @@ def main() -> int:
              "r_bore", "r_face", "the intrus."))
     print()
 
-    for j in (0, 10, 20, 30, 40, n - 1):
+    # *** THE INTRUSION WAS MEASURED AND NEVER ASSERTED. *** The old
+    # *** loop computed `v` and appended it to `rows`, and the module's
+    # *** only verdict was the NEGATIVE CONTROL's -- whether the
+    # *** *control* fired. *** So the ACTUAL result -- the clearance
+    # *** between the curved core and the drum's bore, which is the
+    # *** whole reason this module exists -- was printed and never
+    # *** checked. *** A module can measure the wrong thing perfectly
+    # *** and report success; see
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    # ***
+    # *** AND ONLY SIX OF THE FORTY-TWO DRUMS WERE TESTED. *** The
+    # *** other 36 had no clearance check at all. *** The whole set is
+    # *** now tested -- 42 booleans, about 10 minutes.
+    # ***
+    # *** AND THE BOOLEAN MUST BE GUARDED. *** An OCC `intersect` that
+    # *** fails can return the SOLID UNCHANGED rather than raising --
+    # *** and an unchanged drum reports a huge intrusion, while a
+    # *** degenerate one raises "Null TopoDS_Shape object". *** Either
+    # *** way the result is not a measurement. *** So a failure is
+    # *** recorded as a failure, never as a small number. *** See
+    # *** [[v30-a-second-copy-of-the-drum-kept-the-old-face-law]].
+    the_boolean_failures = []
+    for j in range(n):
         u = lay.unit(j)
         # *** THE ROOT DRUM HAS NO SPAN, SO IT HAS NO SAG. *** Its core
         # *** is a STRAIGHT cylinder on the drum's axis, and its bore is
@@ -964,8 +986,19 @@ def main() -> int:
 
         drum = build_v30_drum(lay, j, r_face, r_bore)
         core = build_the_curved_core(lay, j, r_core, l_bond=bonds[j])
-        inter = drum.intersect(core)
-        v = inter.Volume() if inter is not None else 0.0
+        try:
+            inter = drum.intersect(core)
+            v = inter.Volume() if inter is not None else 0.0
+            if inter is None:
+                # *** A NULL SHAPE IS NOT A MEASUREMENT OF ZERO. ***
+                # *** It is a boolean that gave up. *** Report it as a
+                # *** failure, not as a clearance.
+                the_boolean_failures.append(j)
+                v = float("nan")
+        except Exception as e:
+            the_boolean_failures.append(j)
+            v = float("nan")
+            print("     *** THE BOOLEAN FAILED AT THE DRUM %d: %s" % (j, e))
 
         print("     %-5d %8.3f %8.3f %8.2f %9.4f %9.4f %9.4f %9.4f %11.6f"
               % (j, u.length, gaps[j], R, sag, r_core, r_bore, r_face, v))
@@ -975,7 +1008,8 @@ def main() -> int:
                      "the_wall_left": u.r_out_max - r_face})
 
     print()
-    worst = max(rows, key=lambda r: r["the_intrusion"])
+    _ok_rows = [r for r in rows if r["the_intrusion"] == r["the_intrusion"]]
+    worst = max(_ok_rows, key=lambda r: r["the_intrusion"])
     print("     *** THE WORST INTRUSION: %.6f mm3 (the drum %d)."
           % (worst["the_intrusion"], worst["j"]))
     print()
@@ -987,7 +1021,13 @@ def main() -> int:
                                        "the intrus."))
     print()
     ctrl_ok = True
-    for j in (0, 10, 20, 30, 40, n - 1):
+    # *** THE CONTROL ALSO RAN ON ONLY SIX OF THE FORTY-TWO DRUMS. *** A
+    # *** control that fires on six drums says the six are tested; it
+    # *** says nothing about the other 36. *** And a control on a subset
+    # *** is exactly how the root drum's 19 mm of slack survived -- the
+    # *** root was in the list, but with the wrong sag. *** Now every
+    # *** drum is controlled, so a wrong drum cannot hide.
+    for j in range(n):
         u = lay.unit(j)
         # *** THE ROOT DRUM HAS NO SPAN, SO IT HAS NO SAG. *** Its core
         # *** is a STRAIGHT cylinder on the drum's axis, and its bore is
@@ -1027,16 +1067,37 @@ def main() -> int:
         v1 = 0.0
         for rb in (rb0, rb1):
             drum = build_v30_drum(lay, j, rb + the_wall(u.r_out_max), rb)
-            inter = drum.intersect(core)
-            v = inter.Volume() if inter is not None else 0.0
+            # *** THE CONTROL's BOOLEAN NEEDS THE SAME GUARD. *** A
+            # *** failed boolean that returns the solid UNCHANGED would
+            # *** report a LARGE intrusion -- which would look like the
+            # *** control firing when it did not. *** A failed boolean
+            # *** must be a failure, never a number.
+            try:
+                inter = drum.intersect(core)
+                v = inter.Volume() if inter is not None else 0.0
+                if inter is None:
+                    v = float("nan")
+            except Exception:
+                v = float("nan")
             if rb == rb0:
                 v0 = v
             else:
                 v1 = v
-        fired = v1 > 1e-6
+        # *** A FAILED CONTROL BOOLEAN IS NOT A FIRE. *** `nan` compares
+        # *** false against everything, so `v1 > 1e-6` is False for it --
+        # *** which is the right answer, and it is stated here so that
+        # *** nobody later "fixes" the comparison into something that
+        # *** treats a broken boolean as a pass.
+        fired = (v1 == v1) and (v1 > 1e-6)
         ctrl_ok = ctrl_ok and fired
         print("     %-5d %10.4f %10.4f %14.6f  %s"
               % (j, rb0, rb1, v1, "FIRED" if fired else "*** DID NOT FIRE ***"))
+        # *** THE CONTROL's VERDICT MUST BE RECORDED PER DRUM. *** The
+        # *** tally reads it back, so it has to be in the rows.
+        _row = next((r for r in rows if r["j"] == j), None)
+        if _row is not None:
+            _row["the_control_fired"] = bool(fired)
+            _row["the_control_intrusion"] = v1
     print()
     if ctrl_ok:
         print("     *** THE CONTROL FIRED ON EVERY DRUM: THE 0.000000 IS")
@@ -1048,12 +1109,108 @@ def main() -> int:
         print("     *** THE CONTROL DID NOT FIRE: THE TEST IS BROKEN. ***")
     print()
 
-    out = {"the_rows": rows, "the_control_ok": ctrl_ok}
+    # ---- THE SELF-CHECK --------------------------------------------------
+    # *** THIS MODULE MEASURES THE MOST IMPORTANT NUMBER IN THE WHOLE
+    # *** PROJECT: whether the curved core FITS inside the drum's bore.
+    # *** Every joint's clearance depends on it. *** And it had ONE check
+    # *** -- the negative control -- and no count. *** The result itself
+    # *** was never asserted.
+    the_notes = []
+
+    def add(the_check, the_expect, the_got, the_verdict):
+        """Record one check, and ACCUMULATE the overall verdict.
+
+        *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
+        *** `ok = ok and add(name, good)` SHORT-CIRCUITS: once `ok` is
+        *** False, `add` is never called again, so the tally under-counts
+        *** EXACTLY WHEN SOMETHING FAILED -- a tally that shrinks when
+        *** you break something cannot be trusted to report a failure.
+        *** See [[a-tally-that-shrinks-when-you-break-something-is-a-broken-tally]].
+        """
+        nonlocal ok
+        the_notes.append({"the_check": the_check,
+                          "the_expect": the_expect,
+                          "the_got": the_got,
+                          "the_pass": bool(the_verdict)})
+        ok = ok and bool(the_verdict)
+        return the_verdict
+
+    ok = True
+    print("  THE SELF-CHECK")
+    print()
+
+    # (1) THE INTRUSION MUST BE ZERO AT EVERY DRUM. This is the module's
+    #     actual result, and it was never asserted.
+    _worst_v = max(r["the_intrusion"] for r in _ok_rows)
+    _n_over = sum(1 for r in _ok_rows if r["the_intrusion"] > 1e-6)
+    add("the curved core must NOT intrude into ANY drum's bore -- the "
+        "result this module exists to measure, on all %d drums" % n,
+        "0.000000 mm3 at every drum",
+        "the worst %.6f mm3, %d drum(s) over" % (_worst_v, _n_over),
+        _n_over == 0)
+    print("     [%s] the core does not intrude into any drum: the worst "
+          "%.6f mm3 (%d over)"
+          % ("PASS" if _n_over == 0 else "FAIL", _worst_v, _n_over))
+
+    # (2) EVERY BOOLEAN MUST HAVE SUCCEEDED. A boolean that failed is
+    #     NOT a clearance -- it is a gap in the evidence.
+    add("every boolean must have SUCCEEDED -- a failed boolean is a gap "
+        "in the evidence, not a clearance",
+        "0 failures", "%d failures at %s"
+        % (len(the_boolean_failures), the_boolean_failures),
+        len(the_boolean_failures) == 0)
+    print("     [%s] every boolean succeeded: %d failure(s)"
+          % ("PASS" if len(the_boolean_failures) == 0 else "FAIL",
+             len(the_boolean_failures)))
+
+    # (3) EVERY DRUM MUST HAVE BEEN TESTED. The old loop tested six.
+    add("EVERY drum must have been tested -- the old loop tested only "
+        "six of the %d" % n,
+        "%d drums" % n, "%d drums" % len(rows),
+        len(rows) == n)
+    print("     [%s] every drum was tested: %d of %d"
+          % ("PASS" if len(rows) == n else "FAIL", len(rows), n))
+
+    # (4) THE NEGATIVE CONTROL MUST HAVE FIRED AT EVERY DRUM. This is
+    #     the check that existed; it now covers all 42.
+    add("the NEGATIVE CONTROL must have fired at EVERY drum -- a control "
+        "that fires on a few drums says nothing about the rest",
+        "fired at all %d" % n,
+        "fired at %d" % sum(1 for r in rows if r["the_control_fired"]),
+        ctrl_ok)
+    print("     [%s] the NEGATIVE CONTROL fired at every drum"
+          % ("PASS" if ctrl_ok else "FAIL"))
+
+    # (5) THE ROOT DRUM's BORE MUST BE ITS OWN. The root has no span,
+    #     so its sag is 0 -- and its bore must be r_core + CLEAR, not
+    #     the 33.06 mm the fabricated span produced.
+    _root = rows[n - 1]
+    _root_want = _root["r_core"] + CLEAR
+    add("the ROOT drum's bore must be r_core + CLEAR -- the root has no "
+        "span, so no sag",
+        "%.4f mm" % _root_want, "%.4f mm" % _root["r_bore"],
+        abs(_root["r_bore"] - _root_want) < 1e-9)
+    print("     [%s] the root drum's bore is r_core + CLEAR: %.4f mm"
+          % ("PASS" if abs(_root["r_bore"] - _root_want) < 1e-9
+             else "FAIL", _root["r_bore"]))
+
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n_ in the_notes if not n_["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(the_notes), n_fail))
+    print()
+
+    out = {"the_rows": rows, "the_control_ok": ctrl_ok,
+           "the_self_check": the_notes, "the_ok": n_fail == 0,
+           "the_worst_intrusion_mm3": _worst_v}
     (HERE / "_v30_drum.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
     print("  written: _v30_drum.json")
-    return 0 if ctrl_ok else 1
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
