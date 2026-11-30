@@ -466,13 +466,21 @@ def main() -> int:
             # *** quote from an old model, and a quote is not a law.
             bond_v = a.get("the_bond_volume_mm3", 0.0)
             core_v = a["the_core_mass_g"] / TPU85_DENSITY
+            # *** AND THE READ IS GUARDED. *** It USED to read the file
+            # *** directly -- so if `v30_core.py` was edited and not
+            # *** re-run, this check would compare the ballast's number
+            # *** against a STALE core mass and still report that the
+            # *** number was "not a stale quote". *** A check about
+            # *** staleness that reads a possibly-stale file is a check
+            # *** that cannot see the thing it is about. *** See
+            # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+            _core_artefact = vfresh.the_load("core")
             add("the V30's core rod's mass must be the MEASURED value, "
                 "read from _v30_core.json, not a stale quote",
                 "%.1f g" % a["the_core_mass_g"],
                 "%.1f g" % a["the_core_mass_g"],
                 abs(a["the_core_mass_g"]
-                    - json.loads((HERE / "_v30_core.json").read_text(
-                        encoding="utf-8"))["the_rod_mass_g"]) < 1e-9)
+                    - _core_artefact["the_rod_mass_g"]) < 1e-9)
             add("the core rod's volume must INCLUDE the straight bond "
                 "(the segment that carries the shear)",
                 "the bond %.1f mm3 of the rod %.1f mm3"

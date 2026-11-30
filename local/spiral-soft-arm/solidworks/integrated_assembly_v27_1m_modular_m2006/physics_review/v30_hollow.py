@@ -171,7 +171,12 @@ def main() -> int:
     lay = vl.the_layout()
     _, g = vcore.the_geometry()
     cad30 = vfresh.the_load("cad")
-    v29cad = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
+    # *** AND THE V29's CAD IS GUARDED TOO. *** This file USED to be
+    # *** read directly -- and it is dated 2026-11-23 while its
+    # *** producer was edited on 2026-11-24. *** So the hollow
+    # *** comparison was against a V29 that no longer existed. *** See
+    # *** [[the-v29-cad-artefact-was-stale-and-nobody-checked]].
+    v29cad = vfresh.the_load("_v29_cad.py")
     core_json = vfresh.the_load("core")
     rows = {r["j"]: r for r in cad30["the_rows"]}
 
