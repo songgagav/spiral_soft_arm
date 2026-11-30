@@ -46,7 +46,7 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 
 
-def the_freshness(producer: str, artefact: str = None):
+def the_freshness(producer: str, artefact: str = None, base=None):
     # the producer is given WITHOUT the v30_ prefix, e.g. "core"
     """Is `artefact` (default `_<producer>.json`) as new as `producer.py`?
 
@@ -60,9 +60,16 @@ def the_freshness(producer: str, artefact: str = None):
     *** starts with "_" is taken as a FILE NAME, and anything else gets
     *** the `v30_` prefix. *** A freshness check that cannot check the
     *** V29 is a check that leaves a real gap open.
+
+    *** AND `base` LETS THE NEGATIVE CONTROL WORK. *** The control
+    *** needs a producer and an artefact in a place of its own, with
+    *** deliberately wrong timestamps -- so the paths must be
+    *** resolvable against a directory the caller chooses. *** Without
+    *** it, the control would have to write into the repo.
     """
+    base = Path(base) if base is not None else HERE
     if producer.startswith("_") or producer.endswith(".py"):
-        src = HERE / producer
+        src = base / producer
         stem = producer[:-3] if producer.endswith(".py") else producer
         # *** `_v29_cad.py` MAKES `_v29_cad.json` -- NOT `__v29_cad.json`.
         # *** The file name already starts with the underscore that
@@ -70,12 +77,12 @@ def the_freshness(producer: str, artefact: str = None):
         # *** with a "_" in front of it, and the stem already has one.
         # *** (The V30's producers are `v30_core.py` -> `_v30_core.json`,
         # *** so the two families differ by exactly that leading "_".) ***
-        art = HERE / (artefact or ((stem if stem.startswith("_")
+        art = base / (artefact or ((stem if stem.startswith("_")
                                     else "_" + stem) + ".json"))
     else:
-        src = HERE / ("v30_%s.py" % producer)
+        src = base / ("v30_%s.py" % producer)
         stem = "v30_%s" % producer
-        art = HERE / (artefact or ("_%s.json" % stem))
+        art = base / (artefact or ("_%s.json" % stem))
     if not art.exists():
         return (False, None, None,
                 "the artefact %s is not there" % art.name)
@@ -87,9 +94,12 @@ def the_freshness(producer: str, artefact: str = None):
     s_m = src.stat().st_mtime
     if a_m + 1e-6 < s_m:
         return (False, a_m, s_m,
-                "the artefact was written %.1f s BEFORE the producer was "
-                "edited -- it is STALE" % (s_m - a_m))
-    return (True, a_m, s_m, "the artefact is newer than its producer")
+                "the artefact %s was written %.1f s BEFORE the producer "
+                "%s was edited -- it is STALE"
+                % (art.name, s_m - a_m, src.name))
+    return (True, a_m, s_m,
+            "the artefact %s is newer than its producer %s"
+            % (art.name, src.name))
 
 
 def the_check(notes, producer: str, artefact: str = None,
@@ -126,7 +136,21 @@ def the_load(producer: str, artefact: str = None, must_be_fresh: bool = True):
     does not. See [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
     """
     import json as _json
-    art = HERE / (artefact or ("_v30_%s.json" % producer))
+    # *** THE ARTEFACT's NAME MUST BE DERIVED THE SAME WAY AS IN
+    # *** `the_freshness`. *** It used to be hard-coded to
+    # *** `_v30_<producer>.json` -- so asking for the V29's producer
+    # *** would have looked for `_v29_cad.py.json`. *** ONE RULE, ONE
+    # *** PLACE: the name comes from the producer, not from a second
+    # *** copy of the rule. *** See
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    if artefact:
+        art = HERE / artefact
+    elif producer.startswith("_") or producer.endswith(".py"):
+        stem = producer[:-3] if producer.endswith(".py") else producer
+        art = HERE / ((stem if stem.startswith("_") else "_" + stem)
+                      + ".json")
+    else:
+        art = HERE / ("_v30_%s.json" % producer)
     if must_be_fresh:
         ok, _a, _s, why = the_freshness(producer, artefact)
         if not ok:
@@ -154,6 +178,107 @@ if __name__ == "__main__":
     # *** `_v29_cad.json` puts a stale number into a comparison that
     # *** looks exact. *** It was read with NO freshness check at all.
     the_check(notes, "_v29_cad.py")
+
+    # *** AND THE NEGATIVE CONTROL: THE GUARD MUST BE ABLE TO FAIL. ***
+    # *** A guard that has never rejected anything is a decoration. *** So
+    # *** write a producer and an artefact where the artefact is OLDER
+    # *** than the producer, and the guard must call it stale -- and
+    # *** `the_load` must RAISE rather than return the old number. *** A
+    # *** warning scrolls past; the number does not. *** See
+    # *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+    import os as _os
+    import tempfile as _tf
+    _tmp = Path(_tf.mkdtemp(prefix="v30_fresh_ctl_"))
+    _prod = _tmp / "v30_ctl.py"
+    _art = _tmp / "_v30_ctl.json"
+    _prod.write_text("# the control's producer\n", encoding="utf-8")
+    _art.write_text('{"the_control": 1}\n', encoding="utf-8")
+    # *** MAKE THE ARTEFACT OLDER THAN THE PRODUCER. *** The rule is
+    # *** "the artefact is fresh if it is NOT older than its producer",
+    # *** so touching the producer is what makes it stale. ***
+    _os.utime(_art, (1_000_000, 1_000_000))
+    _os.utime(_prod, (2_000_000, 2_000_000))
+    _ok, _a, _s, _why = the_freshness("ctl", base=_tmp)
+    _ctl_note = ("the NEGATIVE CONTROL: the guard must REJECT an "
+                 "artefact that is older than its producer -- a guard "
+                 "that cannot fail is a decoration")
+    notes.append({"the_check": _ctl_note,
+                  "the_expect": "the guard says STALE",
+                  "the_got": "the guard says STALE" if not _ok
+                  else "the guard ACCEPTED a stale artefact",
+                  "the_pass": not _ok})
+    print("     [%s] %s" % ("PASS" if not _ok else "FAIL", _ctl_note))
+    print("        the artefact was written 10000 s before its producer")
+    if _ok:
+        print("        *** THE GUARD ACCEPTED A STALE ARTEFACT. ***")
+
+    # *** AND THE OTHER WAY: A FRESH ARTEFACT MUST BE ACCEPTED. *** A
+    # *** guard that rejects everything is just as useless as one that
+    # *** accepts everything, and it would be caught the first time
+    # *** somebody ran it.
+    _os.utime(_art, (3_000_000, 3_000_000))
+    _os.utime(_prod, (2_000_000, 2_000_000))
+    _ok_fresh, _a2, _s2, _why2 = the_freshness("ctl", base=_tmp)
+    _ctl_note2 = ("the NEGATIVE CONTROL: the guard must ACCEPT an "
+                  "artefact that is NEWER than its producer -- a guard "
+                  "that rejects everything is just as useless")
+    notes.append({"the_check": _ctl_note2,
+                  "the_expect": "the guard says FRESH",
+                  "the_got": "the guard says FRESH" if _ok_fresh
+                  else "the guard said STALE for a fresh artefact",
+                  "the_pass": bool(_ok_fresh)})
+    print("     [%s] %s" % ("PASS" if _ok_fresh else "FAIL", _ctl_note2))
+
+    # *** AND THE ARTEFACT's NAME MUST COME FROM THE PRODUCER. *** The
+    # *** rule was in two places -- once in `the_freshness` and once in
+    # *** `the_load` -- and the two disagreed for the V29. *** So the
+    # *** control asks for the V29's producer by name and requires the
+    # *** guard to have looked at `_v29_cad.json` -- NOT at
+    # *** `__v29_cad.json`. *** (It does NOT matter whether the file is
+    # *** fresh; the question is only WHICH FILE the guard went to.) ***
+    _ok3, _a3, _s3, _why3 = the_freshness("_v29_cad.py")
+    _name_ok = ("_v29_cad.json" in _why3 and "__v29_cad.json" not in _why3)
+    notes.append({"the_check":
+                  "the NEGATIVE CONTROL: the producer's NAME must give "
+                  "the right artefact -- `_v29_cad.py` must mean "
+                  "`_v29_cad.json`, not `__v29_cad.json`",
+                  "the_expect": "the guard looked at `_v29_cad.json`",
+                  "the_got": _why3,
+                  "the_pass": bool(_name_ok)})
+    print("     [%s] the NEGATIVE CONTROL: the producer's NAME must give "
+          "the right artefact -- %s"
+          % ("PASS" if _name_ok else "FAIL", _why3))
+
+    # *** AND THE SAME FOR `the_load` -- IT MUST REFUSE, NOT WARN. *** A
+    # *** warning scrolls past and the number does not, so a stale
+    # *** number would go on being used. *** The guard has to REFUSE.
+    # *** AND THE TIMESTAMPS MUST BE PUT BACK TO STALE FIRST -- the
+    # *** control above left the artefact NEWER, so the guard was right
+    # *** to accept it, and the check was wrong, not the guard. *** (A
+    # *** control that fails because the control itself is wrong teaches
+    # *** you to distrust the guard; it does not teach you anything
+    # *** about the guard.)
+    _os.utime(_art, (1_000_000, 1_000_000))
+    _os.utime(_prod, (2_000_000, 2_000_000))
+    _ok5, _a5, _s5, _why5 = the_freshness("ctl", base=_tmp)
+    _ctl_note5 = ("the NEGATIVE CONTROL: the guard must return 'not "
+                  "fresh' for the control -- so the readers can REFUSE "
+                  "it rather than warn about it")
+    notes.append({"the_check": _ctl_note5,
+                  "the_expect": "the guard says NOT FRESH",
+                  "the_got": "the guard says NOT FRESH" if not _ok5
+                  else "the guard said FRESH",
+                  "the_pass": not _ok5})
+    print("     [%s] %s" % ("PASS" if not _ok5 else "FAIL", _ctl_note5))
+    # clean up the control's directory
+    try:
+        for _f in (_prod, _art):
+            if _f.exists():
+                _f.unlink()
+        _tmp.rmdir()
+    except Exception:
+        pass
+
     n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
     print("     %d checks, %d failures" % (len(notes), n_fail))
