@@ -295,5 +295,44 @@
       "r": 13.27526523379853,
       "the_stress": 8.554972236431327
     }
-  ]
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the ACCUMULATED model's hub must fit inside EVERY drum's outer radius -- the check that used to be a tautology",
+      "the_expect": ">= 0 mm",
+      "the_got": "0.2890 mm (at the joint 2)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ACCUMULATED model must give a FATTER core at EVERY joint -- that is the finding this module exists to make",
+      "the_expect": "41 of 41 joints fatter",
+      "the_got": "41 of 41 joints fatter",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ACCUMULATED model's core must be HEAVIER than the local model's -- the cost of getting the law right",
+      "the_expect": "the accumulated > the local",
+      "the_got": "231789.2 mm3 against 81288.2 mm3 (2.85x)",
+      "the_pass": true
+    },
+    {
+      "the_check": "both models must reach exactly 1230 deg over the 41 joints",
+      "the_expect": "1230 deg and 1230 deg",
+      "the_got": "1230.0000 deg and 1230.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the accumulated model's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1",
+      "the_expect": "< 35 MPa, the margin > 1",
+      "the_got": "18.48 MPa, the margin 1.89x",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the fit check must be able to FAIL -- fattening the hub by 0.2900 mm must make at least one joint infeasible",
+      "the_expect": "at least one joint infeasible",
+      "the_got": "1 joints infeasible",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true
 }

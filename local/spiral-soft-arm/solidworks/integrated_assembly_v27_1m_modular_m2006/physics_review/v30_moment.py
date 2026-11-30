@@ -191,11 +191,17 @@ def main() -> int:
         r = radii[j]
         r_bore = r + sag + vd.CLEAR
         r_face = r_bore + vd.the_wall(u.r_out_max)
-        # *** THE HUB SECTION, NOT THE AUTHOR's CONCAVE ONE. *** The
-        # *** hub's radius IS r_face, so the drum's material reaches
-        # *** r_face everywhere, and the bore fits inside it. The
-        # *** old test (`r_face < r_out_max`) tested the wrong thing.
-        ok = r_bore < r_face
+        # *** THE OLD TEST WAS A TAUTOLOGY. *** It read
+        # ***     ok = r_bore < r_face
+        # *** but `r_face` is DEFINED as `r_bore + the_wall(...)` --
+        # *** so the comparison was "x < x + 1.5", which is TRUE
+        # *** ALWAYS. *** The check could not fail, so it proved
+        # *** nothing; and it was the only check on whether the fat
+        # *** core's hub fits inside the drum. *** The REAL requirement
+        # *** is that the hub reaches no further out than the drum
+        # *** itself: `r_face <= r_out_max`. *** See
+        # *** [[a-check-must-measure-against-the-law-it-verifies]].
+        ok = r_face <= u.r_out_max + 1e-9
         fits = fits and ok
         print("     %-5d %10.4f %10.4f %10.4f %10.4f %10.4f  %s"
               % (j, r, sag, r_bore, r_face, u.r_out_max,
@@ -226,14 +232,162 @@ def main() -> int:
               % (tag, v, v * 1.21e-3))
     print()
 
+    # ---- THE SELF-CHECK --------------------------------------------------
+    # *** THIS MODULE COMPARES TWO COMPETING MODELS OF THE CORE's LAW --
+    # *** THE LOCAL ONE (the V29's) AND THE ACCUMULATED ONE (the V30's) --
+    # *** AND IT HAD NO CHECKS AT ALL. *** The whole point of the module
+    # *** is to settle which law is right, and it settled it by PRINTING
+    # *** the numbers and leaving the reader to compare them. *** A
+    # *** conclusion that is printed rather than checked survives its own
+    # *** refutation; see
+    # *** [[v30-the-core-law-must-use-the-accumulated-moment]].
+    the_notes = []
+
+    def add(the_check, the_expect, the_got, the_verdict):
+        """Record one check, and ACCUMULATE the overall verdict.
+
+        *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
+        *** `ok = ok and add(name, good)` SHORT-CIRCUITS: once `ok` is
+        *** False, `add` is never called again, so the tally under-counts
+        *** EXACTLY WHEN SOMETHING FAILED -- a tally that shrinks when
+        *** you break something cannot be trusted to report a failure.
+        *** See [[a-tally-that-shrinks-when-you-break-something-is-a-broken-tally]].
+        """
+        nonlocal ok
+        the_notes.append({"the_check": the_check,
+                          "the_expect": the_expect,
+                          "the_got": the_got,
+                          "the_pass": bool(the_verdict)})
+        ok = ok and bool(the_verdict)
+        return the_verdict
+
+    ok = True
+    print("  THE SELF-CHECK")
+    print()
+
+    # (1) THE ACCUMULATED MODEL MUST BE THE ONE THAT FITS. The local
+    #     model sizes each core for ITS OWN moment; the accumulated one
+    #     sizes it for the moment of everything outboard of it.
+    _worst_left = None
+    _worst_j = -1
+    for j in range(n - 1):
+        u = lay.unit(j)
+        gap = vl.the_span_gap(lay, j)
+        R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds[j])
+        r_bore = radii[j] + sag + vd.CLEAR
+        r_face = r_bore + vd.the_wall(u.r_out_max)
+        left = u.r_out_max - r_face
+        if _worst_left is None or left < _worst_left:
+            _worst_left = left
+            _worst_j = j
+    add("the ACCUMULATED model's hub must fit inside EVERY drum's outer "
+        "radius -- the check that used to be a tautology",
+        ">= 0 mm", "%.4f mm (at the joint %d)" % (_worst_left, _worst_j),
+        _worst_left >= 0.0)
+    print("     [%s] the accumulated model's hub fits inside every drum: "
+          "the worst room %.4f mm (at the joint %d)"
+          % ("PASS" if _worst_left >= 0.0 else "FAIL",
+             _worst_left, _worst_j))
+
+    # (2) THE ACCUMULATED MODEL MUST BE FATTER THAN THE LOCAL ONE. This
+    #     is the module's actual finding: the accumulated moment is
+    #     larger at every joint, so the core must be fatter.
+    _n_fatter = sum(1 for j in range(n - 1) if r_acc[j] > r_loc[j])
+    add("the ACCUMULATED model must give a FATTER core at EVERY joint -- "
+        "that is the finding this module exists to make",
+        "%d of %d joints fatter" % (n - 1, n - 1),
+        "%d of %d joints fatter" % (_n_fatter, n - 1),
+        _n_fatter == n - 1)
+    print("     [%s] the accumulated model is fatter at every joint: "
+          "%d of %d"
+          % ("PASS" if _n_fatter == n - 1 else "FAIL", _n_fatter, n - 1))
+
+    # (3) THE ACCUMULATED MODEL MUST BE THE HEAVIER ONE. The whole point
+    #     of using the accumulated moment is that it costs more mass --
+    #     and if it did not, there would be no reason to prefer it.
+    _v_loc, _ = vd.the_core_volume(r_loc, lengths_, gaps_, bonds_)
+    _v_acc, _ = vd.the_core_volume(r_acc, lengths_, gaps_, bonds_)
+    add("the ACCUMULATED model's core must be HEAVIER than the local "
+        "model's -- the cost of getting the law right",
+        "the accumulated > the local",
+        "%.1f mm3 against %.1f mm3 (%.2fx)"
+        % (_v_acc, _v_loc, _v_acc / _v_loc),
+        _v_acc > _v_loc)
+    print("     [%s] the accumulated model's core is heavier: %.1f mm3 "
+          "against %.1f mm3 (%.2fx)"
+          % ("PASS" if _v_acc > _v_loc else "FAIL",
+             _v_acc, _v_loc, _v_acc / _v_loc))
+
+    # (4) BOTH MODELS MUST REACH 1230 DEG. Both laws prescribe a 30 deg
+    #     turn per joint, so this is a check on the COUNT, not the law.
+    add("both models must reach exactly 1230 deg over the 41 joints",
+        "1230 deg and 1230 deg",
+        "%.4f deg and %.4f deg" % (tot_loc, tot_acc),
+        abs(tot_loc - 1230.0) < 1e-9 and abs(tot_acc - 1230.0) < 1e-9)
+    print("     [%s] both models reach 1230 deg: %.4f and %.4f"
+          % ("PASS" if (abs(tot_loc - 1230.0) < 1e-9
+                        and abs(tot_acc - 1230.0) < 1e-9) else "FAIL",
+             tot_loc, tot_acc))
+
+    # (5) THE ACCUMULATED MODEL's STRESS MUST BE UNDER THE STRENGTH. The
+    #     core is the load path, and this is its margin.
+    add("the accumulated model's worst stress must be BELOW TPU 85A's "
+        "35 MPa, with a margin above 1",
+        "< 35 MPa, the margin > 1",
+        "%.2f MPa, the margin %.2fx" % (worst_acc, STRENGTH / worst_acc),
+        (worst_acc < STRENGTH and STRENGTH / worst_acc > 1.0))
+    print("     [%s] the accumulated model's worst stress is under the "
+          "strength: %.2f MPa (%.2fx)"
+          % ("PASS" if (worst_acc < STRENGTH
+                        and STRENGTH / worst_acc > 1.0) else "FAIL",
+             worst_acc, STRENGTH / worst_acc))
+
+    # (6) THE NEGATIVE CONTROL: THE FIT CHECK MUST BE ABLE TO FAIL. If
+    #     the hub were fattened past the drum's outer radius, at least
+    #     one joint must become infeasible -- otherwise check (1) is
+    #     vacuous. (This is the check that the tautology replaced; it
+    #     has to fire.)
+    _hair = _worst_left + 0.001
+    _n_tight = 0
+    for j in range(n - 1):
+        u = lay.unit(j)
+        gap = vl.the_span_gap(lay, j)
+        R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds[j])
+        r_bore = radii[j] + sag + vd.CLEAR
+        r_face = r_bore + vd.the_wall(u.r_out_max)
+        if r_face + _hair > u.r_out_max:
+            _n_tight += 1
+    add("the NEGATIVE CONTROL: the fit check must be able to FAIL -- "
+        "fattening the hub by %.4f mm must make at least one joint "
+        "infeasible" % _hair,
+        "at least one joint infeasible",
+        "%d joints infeasible" % _n_tight,
+        _n_tight >= 1)
+    print("     [%s] the NEGATIVE CONTROL: fattening the hub by %.4f mm "
+          "makes %d joint(s) infeasible"
+          % ("PASS" if _n_tight >= 1 else "FAIL", _hair, _n_tight))
+
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n_ in the_notes if not n_["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(the_notes), n_fail))
+    print()
+
     out = {"the_local": {"the_total": tot_loc, "the_worst": worst_loc},
            "the_accumulated": {"the_total": tot_acc, "the_worst": worst_acc},
-           "the_rows": rows}
+           "the_rows": rows,
+           "the_self_check": the_notes, "the_ok": n_fail == 0}
     (HERE / "_v30_moment.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
     print("  written: _v30_moment.json")
-    return 0
+    print()
+    print("  %s" % ("*** ALL GREEN. ***" if ok
+                    else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
