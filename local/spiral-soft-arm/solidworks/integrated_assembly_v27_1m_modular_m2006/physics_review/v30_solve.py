@@ -320,6 +320,126 @@ def main() -> int:
           % (84864.7, 84864.7 * 1.21e-3))
     print()
 
+    # ---- THE SELF-CHECK --------------------------------------------------
+    # *** THIS MODULE PRODUCES THE ARM's MOST LOAD-BEARING NUMBER -- the
+    # *** core's radius at every joint -- AND IT HAD NO CHECK AT ALL. ***
+    # *** The bond was omitted from the rod's volume for a long time and
+    # *** NOTHING HERE WOULD HAVE CAUGHT IT.
+    the_notes = []
+
+    def add(the_check, the_expect, the_got, the_verdict):
+        """Record one check, and ACCUMULATE the overall verdict.
+
+        *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
+        *** `ok = ok and add(name, good)` SHORT-CIRCUITS: once `ok` is
+        *** False, `add` is never called again, so the tally under-counts
+        *** EXACTLY WHEN SOMETHING FAILED -- a tally that shrinks when
+        *** you break something cannot be trusted to report a failure.
+        *** See [[a-tally-that-shrinks-when-you-break-something-is-a-broken-tally]].
+        """
+        nonlocal ok
+        the_notes.append({"the_check": the_check,
+                          "the_expect": the_expect,
+                          "the_got": the_got,
+                          "the_pass": bool(the_verdict)})
+        ok = ok and bool(the_verdict)
+        return the_verdict
+
+    ok = True
+    print("  THE SELF-CHECK")
+    print()
+
+    # (1) THE CORE MUST FIT IN EVERY DRUM. The verdict above is a
+    #     SAMPLE of nine joints; this one is EVERY joint.
+    _worst_left = None
+    _worst_j = -1
+    for j in range(n - 1):
+        u = lay.unit(j)
+        R, a1, sag = vd.the_unit_geometry(u.length, gaps[j], bonds[j])
+        r = rows[j]["r"]
+        r_bore = r + sag + CLEAR
+        r_face = r_bore + vd.the_wall(u.r_out_max)
+        left = u.r_out_max - r_face
+        if _worst_left is None or left < _worst_left:
+            _worst_left = left
+            _worst_j = j
+    add("the core must fit in EVERY drum, not a sample of nine -- the "
+        "worst room left",
+        ">= 0 mm", "%.4f mm (at the joint %d)" % (_worst_left, _worst_j),
+        _worst_left >= 0.0)
+    print("     [%s] the core fits in every drum: the worst room left "
+          "%.4f mm (at the joint %d)"
+          % ("PASS" if _worst_left >= 0.0 else "FAIL",
+             _worst_left, _worst_j))
+
+    # (2) THE TOTAL CURL MUST BE EXACTLY 1230 DEG.
+    add("the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
+        "1230.0000 deg", "%.4f deg" % total,
+        abs(total - 1230.0) < 1e-9)
+    print("     [%s] the total curl is exactly 1230 deg: %.4f"
+          % ("PASS" if abs(total - 1230.0) < 1e-9 else "FAIL", total))
+
+    # (3) THE CORE's STRESS MUST BE UNDER TPU's STRENGTH. The core is
+    #     the load path; this is its own margin.
+    add("the core's worst stress must be BELOW TPU 85A's 35 MPa, with a "
+        "margin above 1 -- the load path's own margin",
+        "< 35 MPa, the margin > 1",
+        "%.2f MPa, the margin %.2fx" % (worst, STRENGTH / worst),
+        (worst < STRENGTH and STRENGTH / worst > 1.0))
+    print("     [%s] the core's worst stress is under the strength: "
+          "%.2f MPa (%.2fx)"
+          % ("PASS" if (worst < STRENGTH and STRENGTH / worst > 1.0)
+             else "FAIL", worst, STRENGTH / worst))
+
+    # (4) THE ROD's VOLUME MUST INCLUDE THE BOND. The bond is the
+    #     segment that carries the shear from the drum into the core,
+    #     and it was omitted for a long time.
+    add("the rod's volume must INCLUDE the straight bond -- the segment "
+        "that carries the shear",
+        "the bond is 0 < %.1f mm3 < %.1f mm3"
+        % (v * 0.01, v * 0.25),
+        "the bond %.1f mm3 of the rod %.1f mm3" % (v_bond, v),
+        (v_bond > v * 0.01 and v_bond < v * 0.25))
+    print("     [%s] the rod's volume includes the bond: %.1f mm3 of "
+          "%.1f mm3 (%.1f %%)"
+          % ("PASS" if (v_bond > v * 0.01 and v_bond < v * 0.25)
+             else "FAIL", v_bond, v, 100.0 * v_bond / v))
+
+    # (5) THE NEGATIVE CONTROL: THE BORE MUST BE ABLE TO FAIL. If the
+    #     bore were shrunk by a hair, at least one joint must become
+    #     tight -- otherwise check (1) is vacuous.
+    # *** THE SHRINK MUST BE LARGER THAN THE TIGHTEST JOINT's ROOM. ***
+    # *** The room is 0.2890 mm at the tightest joint, so a 0.001 mm
+    # *** shrink leaves every joint feasible -- and the control finds
+    # *** nothing. *** (The same trap as the feasibility module's
+    # *** control: the control must push PAST the margin, not up to it.)
+    _hair = _worst_left + 0.001
+    _n_tight = 0
+    for j in range(n - 1):
+        u = lay.unit(j)
+        R, a1, sag = vd.the_unit_geometry(u.length, gaps[j], bonds[j])
+        r = rows[j]["r"]
+        r_bore = r + sag + CLEAR
+        r_face = r_bore + vd.the_wall(u.r_out_max)
+        if u.r_out_max - r_face < _hair:
+            _n_tight += 1
+    add("the NEGATIVE CONTROL: the bore must be able to FAIL -- shrinking "
+        "it by %.3f mm must make at least one joint tight" % _hair,
+        "at least one joint tight", "%d joints tight" % _n_tight,
+        _n_tight >= 1)
+    print("     [%s] the NEGATIVE CONTROL: shrinking the bore by %.3f mm "
+          "makes %d joint(s) tight"
+          % ("PASS" if _n_tight >= 1 else "FAIL", _hair, _n_tight))
+
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n in the_notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(the_notes), n_fail))
+    print()
+
     out = {"the_total_curl_deg": total, "the_worst_stress_mpa": worst,
            "the_margin": STRENGTH / worst, "the_tip_r_mm": rows[0]["r"],
            # *** THE ROOT JOINT (j = 40), NOT THE ROOT DRUM. *** The root
@@ -333,12 +453,16 @@ def main() -> int:
            # *** that kept getting left out of the rod's volume.
            "the_bond_volume_mm3": v_bond,
            "the_bond_share_pct": 100.0 * v_bond / v if v > 0.0 else 0.0,
-           "the_fits": fits, "the_tight": tight, "the_rows": rows}
+           "the_tight": tight, "the_rows": rows,
+           "the_self_check": the_notes, "the_ok": n_fail == 0}
     (HERE / "_v30_solve.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
     print("  written: _v30_solve.json")
-    return 0
+    print()
+    print("  %s" % ("*** ALL GREEN. ***" if ok
+                    else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

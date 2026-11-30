@@ -7,7 +7,6 @@
   "the_rod_volume_mm3": 231789.19294600928,
   "the_bond_volume_mm3": 16328.033333236132,
   "the_bond_share_pct": 7.044346255193798,
-  "the_fits": true,
   "the_tight": [],
   "the_rows": [
     {
@@ -379,5 +378,38 @@
       "the_bond": 4.258857206490317,
       "the_sag": 14.100671183616928
     }
-  ]
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the core must fit in EVERY drum, not a sample of nine -- the worst room left",
+      "the_expect": ">= 0 mm",
+      "the_got": "0.2890 mm (at the joint 2)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
+      "the_expect": "1230.0000 deg",
+      "the_got": "1230.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1 -- the load path's own margin",
+      "the_expect": "< 35 MPa, the margin > 1",
+      "the_got": "18.48 MPa, the margin 1.89x",
+      "the_pass": true
+    },
+    {
+      "the_check": "the rod's volume must INCLUDE the straight bond -- the segment that carries the shear",
+      "the_expect": "the bond is 0 < 2317.9 mm3 < 57947.3 mm3",
+      "the_got": "the bond 16328.0 mm3 of the rod 231789.2 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the bore must be able to FAIL -- shrinking it by 0.290 mm must make at least one joint tight",
+      "the_expect": "at least one joint tight",
+      "the_got": "1 joints tight",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true
 }
