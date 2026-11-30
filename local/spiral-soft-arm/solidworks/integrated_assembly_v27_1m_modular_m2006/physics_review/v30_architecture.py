@@ -328,6 +328,149 @@ def main() -> int:
     print("     *** sit on it, so the pivot question does not arise. ***")
     print()
 
+    # ---- THE SELF-CHECK --------------------------------------------------
+    # *** THIS MODULE IS THE ONE THAT SETTLES THE ARCHITECTURE: topology
+    # *** (B) over (A), the accumulated core law over the local one, the
+    # *** core's radius READ from the layout rather than rebuilt. *** And
+    # *** it had NO CHECKS. *** Its conclusions were printed, and the
+    # *** reader was left to verify them. *** A conclusion that is
+    # *** printed rather than checked survives its own refutation; see
+    # *** [[v30-the-core-law-must-use-the-accumulated-moment]].
+    the_notes = []
+
+    def add(the_check, the_expect, the_got, the_verdict):
+        """Record one check, and ACCUMULATE the overall verdict.
+
+        *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
+        *** `ok = ok and add(name, good)` SHORT-CIRCUITS: once `ok` is
+        *** False, `add` is never called again, so the tally under-counts
+        *** EXACTLY WHEN SOMETHING FAILED -- a tally that shrinks when
+        *** you break something cannot be trusted to report a failure.
+        *** See [[a-tally-that-shrinks-when-you-break-something-is-a-broken-tally]].
+        """
+        nonlocal ok
+        the_notes.append({"the_check": the_check,
+                          "the_expect": the_expect,
+                          "the_got": the_got,
+                          "the_pass": bool(the_verdict)})
+        ok = ok and bool(the_verdict)
+        return the_verdict
+
+    ok = True
+    print("  THE SELF-CHECK")
+    print()
+
+    # (1) THE LAW MUST REPRODUCE THE TURN. This is the strongest check
+    #     available here: the core's radius was SIZED so that the
+    #     accumulated moment over the free span gives exactly 30 deg.
+    #     So computing the angle back from the radius MUST give 30 deg at
+    #     every joint. *** IF IT DOES NOT, THE CORE IS NOT THE SIZE THE
+    #     LAW SAYS IT SHOULD BE. *** This is not a restatement of the
+    #     law -- the radius came from the layout, and the angle is
+    #     computed here from the layout's radius, the layout's moment
+    #     and the free span's own length.
+    _worst_ang = 0.0
+    _worst_ang_j = -1
+    for row in out_rows:
+        e = abs(row["the_angle"] - DTHETA)
+        if e > _worst_ang:
+            _worst_ang = e
+            _worst_ang_j = row["the_unit"]
+    add("the core's radius must REPRODUCE the 30 deg turn at every joint -- "
+        "the accumulated law, computed back from the radius the layout "
+        "gives",
+        "30 deg at every joint, the worst error < 0.001 deg",
+        "the worst error %.6f deg (at the unit %d)"
+        % (_worst_ang, _worst_ang_j),
+        _worst_ang < 1e-3)
+    print("     [%s] the law reproduces the turn: the worst error "
+          "%.6f deg (at the unit %d)"
+          % ("PASS" if _worst_ang < 1e-3 else "FAIL",
+             _worst_ang, _worst_ang_j))
+
+    # (2) THE TOTAL CURL MUST BE EXACTLY 1230 DEG.
+    add("the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
+        "1230.0000 deg", "%.4f deg" % total,
+        abs(total - 1230.0) < 1e-6)
+    print("     [%s] the total curl is exactly 1230 deg: %.4f"
+          % ("PASS" if abs(total - 1230.0) < 1e-6 else "FAIL", total))
+
+    # (3) THE CORE's STRESS MUST BE UNDER THE STRENGTH.
+    add("the core's worst stress must be BELOW TPU 85A's 35 MPa, with a "
+        "margin above 1",
+        "< 35 MPa, the margin > 1",
+        "%.2f MPa, the margin %.2fx" % (worst, STRENGTH / worst),
+        (worst < STRENGTH and STRENGTH / worst > 1.0))
+    print("     [%s] the core's worst stress is under the strength: "
+          "%.2f MPa (%.2fx)"
+          % ("PASS" if (worst < STRENGTH and STRENGTH / worst > 1.0)
+             else "FAIL", worst, STRENGTH / worst))
+
+    # (4) THE ACCUMULATED CORE MUST BE FATTER THAN THE V29's LOCAL ONE.
+    #     This is the module's actual architectural finding: getting the
+    #     law right costs material.
+    _n_fatter = sum(1 for row in out_rows if row["r"] > row["r_v29"])
+    add("the ACCUMULATED core must be FATTER than the V29's LOCAL core at "
+        "every joint -- the cost of the correct law",
+        "%d of %d joints fatter" % (len(out_rows), len(out_rows)),
+        "%d of %d joints fatter" % (_n_fatter, len(out_rows)),
+        _n_fatter == len(out_rows))
+    print("     [%s] the accumulated core is fatter at every joint: "
+          "%d of %d"
+          % ("PASS" if _n_fatter == len(out_rows) else "FAIL",
+             _n_fatter, len(out_rows)))
+
+    # (5) TOPOLOGY (A) MUST REALLY BE IMPOSSIBLE. The module prints
+    #     "IMPOSSIBLE" as a hard-coded string, which is a claim, not a
+    #     measurement. *** A CLAIM PRINTED AS A CONSTANT IS NOT A
+    #     CHECK. *** Here the stress is computed and compared against the
+    #     strength, so the claim is earned.
+    _sig_a_95 = TH * 190.0 / (2 * math.tan(TH / 2.0))
+    _sig_a_85 = TH * 85.0 / (2 * math.tan(TH / 2.0))
+    add("topology (A) must be IMPOSSIBLE -- its stress must exceed the "
+        "strength in BOTH TPU grades, so topology (B) is not a "
+        "preference but a necessity",
+        "> 35 MPa in both 95A and 85A",
+        "%.1f MPa in 95A, %.1f MPa in 85A" % (_sig_a_95, _sig_a_85),
+        (_sig_a_95 > STRENGTH and _sig_a_85 > STRENGTH))
+    print("     [%s] topology (A) is impossible in both grades: %.1f MPa "
+          "(95A), %.1f MPa (85A)"
+          % ("PASS" if (_sig_a_95 > STRENGTH and _sig_a_85 > STRENGTH)
+             else "FAIL", _sig_a_95, _sig_a_85))
+
+    # (6) THE NEGATIVE CONTROL: THE LAW CHECK MUST BE ABLE TO FAIL. If
+    #     the core's radius were 2 % too big, the turn it produces would
+    #     be less than 30 deg -- so at least one joint must miss. ***
+    # *** Otherwise check (1) is vacuous. *** (The radius goes as
+    # *** M^(1/4), so a 2 % radius change is a ~8 % moment change.)
+    _n_miss = 0
+    for row in out_rows:
+        r = row["r"] * 1.02
+        i_core = math.pi * r ** 4 / 4.0
+        d = g[row["the_unit"]]
+        R, a1, sag = vd.the_unit_geometry(d["the_length_mm"],
+                                          d["the_gap_mm"], d["the_bond_mm"])
+        k = E * i_core / (R * TH)
+        if abs(math.degrees(d["the_m_acc"] / k) - DTHETA) > 1e-3:
+            _n_miss += 1
+    add("the NEGATIVE CONTROL: the law check must be able to FAIL -- "
+        "fattening the core by 2 %% must make at least one joint miss "
+        "30 deg",
+        "at least one joint misses", "%d joints miss" % _n_miss,
+        _n_miss >= 1)
+    print("     [%s] the NEGATIVE CONTROL: fattening the core by 2 %% makes "
+          "%d joint(s) miss 30 deg"
+          % ("PASS" if _n_miss >= 1 else "FAIL", _n_miss))
+
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n_ in the_notes if not n_["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(the_notes), n_fail))
+    print()
+
     out = {
         "the_topology": "B",
         "the_total_curl_deg": total,
@@ -338,12 +481,16 @@ def main() -> int:
         "the_root_tension_n": tensions[-1],
         "the_root_motor_torque_nm": tau_motor,
         "the_rows": out_rows,
+        "the_self_check": the_notes, "the_ok": n_fail == 0,
     }
     (HERE / "_v30_architecture.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
     print("  written: _v30_architecture.json")
-    return 0
+    print()
+    print("  %s" % ("*** ALL GREEN. ***" if ok
+                    else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

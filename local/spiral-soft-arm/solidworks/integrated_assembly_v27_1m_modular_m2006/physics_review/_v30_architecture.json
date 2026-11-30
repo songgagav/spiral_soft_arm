@@ -295,5 +295,44 @@
       "the_angle": 29.999999999999932,
       "the_stress": 8.554972236431327
     }
-  ]
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the core's radius must REPRODUCE the 30 deg turn at every joint -- the accumulated law, computed back from the radius the layout gives",
+      "the_expect": "30 deg at every joint, the worst error < 0.001 deg",
+      "the_got": "the worst error 0.000000 deg (at the unit 3)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
+      "the_expect": "1230.0000 deg",
+      "the_got": "1230.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1",
+      "the_expect": "< 35 MPa, the margin > 1",
+      "the_got": "18.48 MPa, the margin 1.89x",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ACCUMULATED core must be FATTER than the V29's LOCAL core at every joint -- the cost of the correct law",
+      "the_expect": "41 of 41 joints fatter",
+      "the_got": "41 of 41 joints fatter",
+      "the_pass": true
+    },
+    {
+      "the_check": "topology (A) must be IMPOSSIBLE -- its stress must exceed the strength in BOTH TPU grades, so topology (B) is not a preference but a necessity",
+      "the_expect": "> 35 MPa in both 95A and 85A",
+      "the_got": "185.6 MPa in 95A, 83.0 MPa in 85A",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the law check must be able to FAIL -- fattening the core by 2 %% must make at least one joint miss 30 deg",
+      "the_expect": "at least one joint misses",
+      "the_got": "41 joints miss",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true
 }
