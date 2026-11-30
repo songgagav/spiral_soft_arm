@@ -392,6 +392,28 @@ def main() -> int:
               % (a["the_material_mm3"], a["the_mass_g"]))
         print("        the displaced %10.1f mm^3 = %.3f L"
               % (a["the_displaced_mm3"], a["the_displaced_mm3"] / 1e6))
+        # *** A CONDITIONAL CHECK IS A CHECK THAT MIGHT NOT RUN. ***
+        # *** The two core checks below live inside this `if`, so if
+        # *** the key were ever dropped from the producer, they would
+        # *** quietly VANISH -- and the module would report one fewer
+        # *** check and one fewer failure, with nothing to show for
+        # *** it. *** So the key's PRESENCE is itself a check, and it
+        # *** is added OUTSIDE the `if` so it always runs. *** See
+        # *** [[a-check-that-is-not-counted-is-not-a-check]].
+        # *** ONLY THE V30 HAS A CORE ROD IN ITS RECORD. *** The
+        # *** V29's record carries the old model's whole arm
+        # *** (drums + its own local-law core) as one mass, so it
+        # *** has no separate core key -- and that is CORRECT, not
+        # *** a missing field. *** The check is therefore scoped to
+        # *** the arms that are supposed to carry one. ***
+        if k == "V30":
+            add("the V30's record must CARRY the core's mass -- if the "
+                "key is missing, the core's checks below are skipped "
+                "and the module would report one fewer check with "
+                "nothing to show for it",
+                "the_core_mass_g present",
+                "present" if "the_core_mass_g" in a else "MISSING",
+                "the_core_mass_g" in a)
         if "the_core_mass_g" in a:
             print("        *** THE CORE ROD: %.1f g (the drums %.1f g) ***"
                   % (a["the_core_mass_g"], a["the_drums_mass_g"]))

@@ -210,6 +210,13 @@
       "the_kind": "pos"
     },
     {
+      "the_check": "the V30's record must CARRY the core's mass -- if the key is missing, the core's checks below are skipped and the module would report one fewer check with nothing to show for it",
+      "the_expect": "the_core_mass_g present",
+      "the_got": "present",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
       "the_check": "the V30's core rod's mass must be the MEASURED value, read from _v30_core.json, not a stale quote",
       "the_expect": "332.8 g",
       "the_got": "332.8 g",
