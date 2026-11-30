@@ -46,6 +46,38 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 
 
+def the_artefact_name(producer: str, artefact: str = None):
+    """The artefact's FILE NAME, derived from its producer.
+
+    *** ONE RULE, ONE PLACE. *** This used to be written TWICE -- once
+    *** in `the_freshness` and once in `the_load` -- and the two
+    *** disagreed for the V29 (`_v29_cad.py` -> `_v29_cad.json` in one
+    *** and `_v29_cad.py.json` in the other). *** So the rule now lives
+    *** here, and BOTH callers ask this function.
+
+    *** AND THE POINT IS NOT PEDANTIC. *** This module exists to stop
+    *** the V30 from reading a COPY of a number instead of the number.
+    *** A module that carries two copies of its own naming rule is the
+    *** same defect one level down: the day the two copies disagree,
+    *** the guard will check the freshness of one file while the reader
+    *** loads another -- and the guard will PASS. *** See
+    *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
+    *** and [[v30-the-bore-law-has-three-copies-that-disagree]].
+    """
+    if artefact:
+        return artefact
+    if producer.startswith("_") or producer.endswith(".py"):
+        stem = producer[:-3] if producer.endswith(".py") else producer
+        # *** `_v29_cad.py` MAKES `_v29_cad.json` -- NOT `__v29_cad.json`.
+        # *** The file name already starts with the underscore that
+        # *** prefixes the artefact, so the artefact's name is the stem
+        # *** with a "_" in front of it, and the stem already has one.
+        # *** (The V30's producers are `v30_core.py` -> `_v30_core.json`,
+        # *** so the two families differ by exactly that leading "_".) ***
+        return (stem if stem.startswith("_") else "_" + stem) + ".json"
+    return "_v30_%s.json" % producer
+
+
 def the_freshness(producer: str, artefact: str = None, base=None):
     # the producer is given WITHOUT the v30_ prefix, e.g. "core"
     """Is `artefact` (default `_<producer>.json`) as new as `producer.py`?
@@ -70,19 +102,9 @@ def the_freshness(producer: str, artefact: str = None, base=None):
     base = Path(base) if base is not None else HERE
     if producer.startswith("_") or producer.endswith(".py"):
         src = base / producer
-        stem = producer[:-3] if producer.endswith(".py") else producer
-        # *** `_v29_cad.py` MAKES `_v29_cad.json` -- NOT `__v29_cad.json`.
-        # *** The file name already starts with the underscore that
-        # *** prefixes the artefact, so the artefact's name is the stem
-        # *** with a "_" in front of it, and the stem already has one.
-        # *** (The V30's producers are `v30_core.py` -> `_v30_core.json`,
-        # *** so the two families differ by exactly that leading "_".) ***
-        art = base / (artefact or ((stem if stem.startswith("_")
-                                    else "_" + stem) + ".json"))
     else:
         src = base / ("v30_%s.py" % producer)
-        stem = "v30_%s" % producer
-        art = base / (artefact or ("_%s.json" % stem))
+    art = base / the_artefact_name(producer, artefact)
     if not art.exists():
         return (False, None, None,
                 "the artefact %s is not there" % art.name)
@@ -106,13 +128,7 @@ def the_check(notes, producer: str, artefact: str = None,
               what: str = "") -> bool:
     """Add a freshness check to a module's `notes` list. Returns True if fresh."""
     ok, a_m, s_m, why = the_freshness(producer, artefact)
-    if artefact:
-        name = artefact
-    elif producer.startswith("_") or producer.endswith(".py"):
-        stem = producer[:-3] if producer.endswith(".py") else producer
-        name = (stem if stem.startswith("_") else "_" + stem) + ".json"
-    else:
-        name = "_v30_%s.json" % producer
+    name = the_artefact_name(producer, artefact)
     check = ("the ARTEFACT `%s` must be FRESH -- %s%s"
              % (name, what, why))
     notes.append({"the_check": check,
@@ -128,31 +144,30 @@ def the_check(notes, producer: str, artefact: str = None,
     return ok
 
 
-def the_load(producer: str, artefact: str = None, must_be_fresh: bool = True):
+def the_load(producer: str, artefact: str = None,
+              must_be_fresh: bool = True, base=None):
     """Load an artefact, refusing a STALE one.
 
-    *** A STALE ARTEFACT RAISES. *** It does not return the old number
-    with a warning -- because a warning scrolls past, and the number
-    does not. See [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    *** A STALE ARTEFACT RAISES. *** It does not return the old
+    number with a warning -- because a warning scrolls past, and the
+    number does not. See
+    [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+
+    *** AND `base` LETS THE NEGATIVE CONTROL WORK. *** The control
+    *** needs a producer and an artefact in a place of its own, so
+    *** it can make one stale without touching the repo. ***
     """
     import json as _json
-    # *** THE ARTEFACT's NAME MUST BE DERIVED THE SAME WAY AS IN
-    # *** `the_freshness`. *** It used to be hard-coded to
-    # *** `_v30_<producer>.json` -- so asking for the V29's producer
-    # *** would have looked for `_v29_cad.py.json`. *** ONE RULE, ONE
-    # *** PLACE: the name comes from the producer, not from a second
-    # *** copy of the rule. *** See
+    # *** THE ARTEFACT's NAME COMES FROM THE ONE RULE. *** It used to
+    # *** be hard-coded to `_v30_<producer>.json` -- so asking for the
+    # *** V29's producer would have looked for `_v29_cad.py.json`. ***
+    # *** It used to be written out a SECOND time here, which is the
+    # *** same drift the guard is meant to catch. *** See
     # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
-    if artefact:
-        art = HERE / artefact
-    elif producer.startswith("_") or producer.endswith(".py"):
-        stem = producer[:-3] if producer.endswith(".py") else producer
-        art = HERE / ((stem if stem.startswith("_") else "_" + stem)
-                      + ".json")
-    else:
-        art = HERE / ("_v30_%s.json" % producer)
+    base = Path(base) if base is not None else HERE
+    art = base / the_artefact_name(producer, artefact)
     if must_be_fresh:
-        ok, _a, _s, why = the_freshness(producer, artefact)
+        ok, _a, _s, why = the_freshness(producer, artefact, base=base)
         if not ok:
             raise RuntimeError(
                 "*** THE ARTEFACT %s IS STALE: %s ***\n"
@@ -270,6 +285,58 @@ if __name__ == "__main__":
                   else "the guard said FRESH",
                   "the_pass": not _ok5})
     print("     [%s] %s" % ("PASS" if not _ok5 else "FAIL", _ctl_note5))
+
+    # *** AND `the_load` ITSELF MUST REFUSE. *** The guard
+    # *** (`the_freshness`) returning False is not enough: what the
+    # *** READERS actually call is `the_load`, and it is `the_load`
+    # *** that must RAISE rather than hand back the old number. *** So
+    # *** the control calls `the_load` on a stale artefact and requires
+    # *** it to raise. *** If `the_load` returned the number anyway,
+    # *** every reader in the V30 would be reading a stale number with
+    # *** a warning attached -- and a warning scrolls past.
+    _os.utime(_art, (1_000_000, 1_000_000))
+    _os.utime(_prod, (2_000_000, 2_000_000))
+    _load_refused = False
+    _load_got = "the_load RETURNED the stale artefact"
+    try:
+        _the_value = the_load("ctl", base=_tmp)
+        _load_got = ("the_load returned %r instead of raising"
+                     % (_the_value,))
+    except RuntimeError as _exc:
+        _load_refused = True
+        _load_got = "the_load raised: %s" % str(_exc).split("\n")[0]
+    except Exception as _exc:
+        _load_got = "the_load raised the WRONG error: %r" % (_exc,)
+    _ctl_note6 = ("the NEGATIVE CONTROL: `the_load` must REFUSE a stale "
+                  "artefact, not return it with a warning -- the readers "
+                  "call `the_load`, not the guard")
+    notes.append({"the_check": _ctl_note6,
+                  "the_expect": "the_load RAISES on a stale artefact",
+                  "the_got": _load_got,
+                  "the_pass": bool(_load_refused)})
+    print("     [%s] %s" % ("PASS" if _load_refused else "FAIL",
+                            _ctl_note6))
+    print("        %s" % _load_got)
+
+    # *** AND THE ONE RULE MUST SERVE BOTH CALLERS. *** The artefact's
+    # *** NAME used to be derived twice -- once in `the_freshness` and
+    # *** once in `the_load` -- and the two copies disagreed for the
+    # *** V29. *** So the control asks the ONE RULE for the V29's
+    # *** producer's name and requires it to be `_v29_cad.json` -- and
+    # *** it also asks what `the_load` WOULD read, because the guard
+    # *** checking one file while the reader loads another is exactly
+    # *** the failure this module exists to prevent.
+    _one_name = the_artefact_name("_v29_cad.py")
+    _one_ok = (_one_name == "_v29_cad.json")
+    _ctl_note7 = ("the ONE RULE must give the SAME name to the guard "
+                  "and to the reader -- `_v29_cad.py` must mean "
+                  "`_v29_cad.json` everywhere")
+    notes.append({"the_check": _ctl_note7,
+                  "the_expect": "the rule gives `_v29_cad.json`",
+                  "the_got": "the rule gives %r" % _one_name,
+                  "the_pass": bool(_one_ok)})
+    print("     [%s] %s" % ("PASS" if _one_ok else "FAIL", _ctl_note7))
+
     # clean up the control's directory
     try:
         for _f in (_prod, _art):
