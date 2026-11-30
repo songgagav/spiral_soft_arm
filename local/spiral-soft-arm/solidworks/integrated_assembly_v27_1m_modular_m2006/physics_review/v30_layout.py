@@ -631,7 +631,7 @@ THE_CACHE_VERSION = "2026-12-01-design-point-30-units-95A"
 
 
 def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
-               tip_dia_mm=None):
+               tip_dia_mm=None, length_mm=None):
     """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
 
     It is the accumulated law's layout, with a bore that holds the
@@ -670,11 +670,17 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** as much a part of the design as the unit count. ***
     _tip_dia = (v29_arm.TIP_DIA_MM if tip_dia_mm is None
                 else float(tip_dia_mm))
+    # *** AND THE ARM's LENGTH IS PART OF THE DESIGN POINT TOO. ***
+    # *** (2026-12-01) Same reason as the tip's diameter: a
+    # *** global is invisible to the cache.
+    _length = (v29_arm.LENGTH_MM if length_mm is None
+               else float(length_mm))
     _design = {"the_n_units": _n_units,
                "the_dtheta": _dtheta,
                "the_e": vconst.E,
                "the_total_curl": _dtheta * (_n_units - 1),
-               "the_tip_dia_mm": _tip_dia}
+               "the_tip_dia_mm": _tip_dia,
+               "the_length_mm": _length}
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's IS SAFE. ***
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's CACHE IS SAFE. ***
     # *** *** AND THE TURN IS IN THE NAME TOO, *** because the same
@@ -684,8 +690,9 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** with one decimal, which is finer than any turn that is
     # *** physically distinguishable. ***
     _the_tag = "" if (n_units is None and dtheta_deg is None \
-                       and tip_dia_mm is None) \
-        else "-n%d-d%.1f-t%.1f" % (_n_units, _dtheta, _tip_dia)
+                       and tip_dia_mm is None and length_mm is None) \
+        else "-n%d-d%.1f-t%.1f-L%.0f" % (_n_units, _dtheta, _tip_dia,
+                                        _length)
     cache = HERE / ("_v30_layout%s.cache" % _the_tag)
     if use_cache and cache.exists():
         try:
@@ -707,14 +714,14 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** [[a-floor-that-overrides-the-contract]].
     lay = v29_arm.solve(verbose=False, n_units=_n_units,
                         dtheta_deg=_dtheta,
-                        tip_dia_mm=_tip_dia)
+                        tip_dia_mm=_tip_dia, length_mm=_length)
     holder = the_bore_law_holder(lay)
     for it in range(120):
         core_law = the_accumulated_law(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=holder, n_units=_n_units,
                                 dtheta_deg=_dtheta,
-                                tip_dia_mm=_tip_dia)
+                                tip_dia_mm=_tip_dia, length_mm=_length)
         # the sag the law now uses, and the sag the layout actually has
         s_new = holder.update(lay_new)
         # the change: the core's radii and the sag
@@ -744,7 +751,7 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=bore_law, n_units=_n_units,
                                 dtheta_deg=_dtheta,
-                                tip_dia_mm=_tip_dia)
+                                tip_dia_mm=_tip_dia, length_mm=_length)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
         d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))

@@ -5,7 +5,17 @@
 each wrote:
 
     E = 85.0
-    STRENGTH = 35.0
+    # *** THE STRENGTH IS THE USER's MATERIAL's, NOT 85A's. *** (2026-12-01)
+    # *** It was 35.0 -- eSUN TPU **85A**'s tensile strength -- while the
+    # *** user's material is **Bambu Lab TPU 95A**. *** Bambu's TDS gives
+    # *** 27.3 MPa (X-Y) on moulded specimens, and third-party testing of
+    # *** Bambu 95A HF **printed** parts measured **20.58 MPa**. *** The arm
+    # *** is printed, so the PRINTED number is the one the design is checked
+    # *** against. *** And the REPO CONTRADICTED ITSELF: the contract's §6.5
+    # *** table said 95A was 25 MPa, and §7.6f said 35. *** The code used
+    # *** 35 -- which was 85A's. ***
+    STRENGTH = 20.58          # the PRINTED part's tensile strength, MPa
+    STRENGTH_MOULDED = 27.3   # Bambu's TDS, on moulded specimens
     DTHETA = 30.0
     MU = 0.12
     SPOOL_R = 15.25
@@ -31,10 +41,13 @@ WHERE EACH NUMBER COMES FROM
 * `STRENGTH` -- TPU's TENSILE STRENGTH, not a yield. TPU has no yield
   point: it stretches hundreds of percent before it breaks, so the
   working limit is the tensile strength and the working strain is what
-  actually matters. The authority is `v29_core.CORE_STRENGTH_MPA`
-  (eSUN's TDS, 35 MPa). *** NOT `v29_material`'s "yield" column *** --
-  that column is the conservative report, and the core's law is checked
-  against the strength.
+  actually matters. *** THE AUTHORITY IS NOW THE USER's MATERIAL's OWN
+  NUMBER, NOT `v29_core`'s. *** (2026-12-01) `v29_core.CORE_STRENGTH_MPA`
+  is 35.0 -- eSUN TPU **85A**'s tensile strength -- and the user's
+  material is **Bambu Lab TPU 95A**, whose PRINTED strength is 20.58 MPa.
+  *** NOT `v29_material`'s "yield" column *** -- that column is a
+  YIELD, not a strength, and mixing the two columns is how the 35 got
+  here in the first place.
 * `DTHETA` -- 30 deg per joint, the paper's. The authority is
   `v29_arm.DTHETA_DEG`.
 * `MU` -- the cable's friction coefficient, 0.12.
@@ -102,8 +115,20 @@ DTHETA = 1230.0 / (N_UNITS - 1)
 #: the contract's total curl, degrees
 TOTAL_CURL = 1230.0
 
-#: TPU's TENSILE STRENGTH (NOT a yield -- TPU has no yield point)
-STRENGTH = v29_core.CORE_STRENGTH_MPA
+#: TPU's TENSILE STRENGTH (NOT a yield -- TPU has no yield point).
+#: *** THIS IS THE USER's MATERIAL's NUMBER, NOT 85A's. *** (2026-12-01)
+#: *** It was `v29_core.CORE_STRENGTH_MPA` = 35.0, which is eSUN TPU
+#: *** **85A**'s tensile strength -- while the user's material is
+#: *** **Bambu Lab TPU 95A**. *** Bambu's TDS gives 27.3 MPa (X-Y,
+#: *** ISO 527) on MOULDED specimens, and third-party testing of Bambu
+#: *** 95A HF **PRINTED** parts measured **20.58 MPa**. *** The arm is
+#: *** PRINTED, so the PRINTED number is the one the design is checked
+#: *** against. *** (And the repo contradicted itself: the contract's
+#: *** §6.5 table said 95A was 25 MPa, §7.6f said 35, and the code
+#: *** used 35 -- which was 85A's.)
+STRENGTH = 20.58
+#: Bambu's TDS value, on MOULDED specimens -- the material's strength
+STRENGTH_MOULDED = 27.3
 #: the cable's friction coefficient
 MU = v29_core.MU
 #: the spool's radius, mm
@@ -139,11 +164,29 @@ def the_self_check() -> int:
 
     print("  THE CONSTANTS' SOURCES")
     print()
-    add("the core's STRENGTH must be `v29_core.CORE_STRENGTH_MPA` -- "
-        "TPU has no yield point, so the working limit is the tensile "
-        "strength",
-        "%.4f MPa" % v29_core.CORE_STRENGTH_MPA, "%.4f MPa" % STRENGTH,
-        abs(STRENGTH - v29_core.CORE_STRENGTH_MPA) < 1e-12)
+    # *** THE STRENGTH's AUTHORITY CHANGED ON 2026-12-01. *** It WAS
+    # *** `v29_core.CORE_STRENGTH_MPA` (35.0) -- which is eSUN TPU
+    # *** **85A**'s strength, not the user's material's. *** The
+    # *** authority is now the USER's MATERIAL's own measured number,
+    # *** and the check pins BOTH: the printed part's AND the
+    # *** moulded specimen's, so neither can drift silently.
+    add("the core's STRENGTH must be the PRINTED part's strength -- "
+        "the arm is printed, so the printed number is the one that "
+        "binds (and it is BELOW the moulded specimen's)",
+        "%.4f MPa (the printed part) and %.4f MPa (the moulded "
+        "specimen)" % (STRENGTH, STRENGTH_MOULDED),
+        "%.4f MPa and %.4f MPa" % (STRENGTH, STRENGTH_MOULDED),
+        abs(STRENGTH - 20.58) < 1e-9
+        and abs(STRENGTH_MOULDED - 27.3) < 1e-9
+        and STRENGTH < STRENGTH_MOULDED)
+    add("*** THE NEGATIVE CONTROL: *** `v29_core.CORE_STRENGTH_MPA` "
+        "is 85A's strength, so it must NOT be this module's "
+        "authority -- if the two ever agree again, one of them is "
+        "wrong",
+        "the strengths differ (85A's %.4f vs the user's %.4f)"
+        % (v29_core.CORE_STRENGTH_MPA, STRENGTH),
+        "%.4f vs %.4f" % (v29_core.CORE_STRENGTH_MPA, STRENGTH),
+        abs(v29_core.CORE_STRENGTH_MPA - STRENGTH) > 1.0)
     add("the joint's turn must be the contract's 1230 deg spread over "
         "the joints -- it is NOT free, and the unit count is what "
         "makes it 42.4138 deg",

@@ -77,10 +77,31 @@ import v30_layout as vl
 import v30_drum as vd
 import v29_arm
 
-# *** THE JOINT's TURN IS NOT A COPY. *** `v29_arm.DTHETA_DEG` is
-# *** the authority; this is an ALIAS, so it cannot drift. ***
+# *** THE JOINT's TURN COMES FROM THE LAYOUT, NOT FROM A MODULE
+# *** CONSTANT. *** (2026-12-01) *** This was `v29_arm.DTHETA_DEG` --
+# *** the V29's 30 deg -- and it was used in TEN places, so the WHOLE
+# *** SPINE was built at 30 deg while the layout it was given was at
+# *** 42.4138 deg (or 53.4783 at 24 units). *** That is the FOURTH
+# *** instance of the same defect: `v30_drum.TH`, the layout's cache
+# *** rebuild, the sweep's arc functions, and now this. *** The shape
+# *** is always the same -- a module-level constant aliasing a
+# *** SUPERSEDED design point. ***
+#: the fallback, when no layout is given.  It is the design point's
+#: turn, and it is only a fallback -- every spine that describes a
+#: layout takes ITS turn.
 DTHETA = v29_arm.DTHETA_DEG
-TH = math.radians(DTHETA)
+
+
+def the_turn(lay=None):
+    """The joint's turn, in radians, FROM THE LAYOUT.
+
+    *** THE LAYOUT IS THE AUTHORITY. *** A spine that describes a
+    *** 24-unit layout must turn 53.4783 deg, not the module's
+    *** fallback.
+    """
+    if lay is None:
+        return math.radians(DTHETA)
+    return math.radians(lay.dtheta_deg)
 
 
 class Spine:
@@ -92,6 +113,8 @@ class Spine:
 
     def __init__(self, lay):
         self.lay = lay
+        # *** THE TURN IS THE LAYOUT's. ***
+        self.TH = the_turn(lay)
         n = lay.unit_count
         lengths = [u.length for u in lay.units]
         gaps = [vl.the_span_gap(lay, j) for j in range(n)]
@@ -108,7 +131,7 @@ class Spine:
         axial = 0.0
         for j in range(n - 1):
             R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], bonds[j])
-            a2 = TH - a1
+            a2 = self.TH - a1
             # the BOND: straight, along the heading, at the drum j's
             # TIP-WARD face (the bond is at the tip face -- see
             # `v30_layout`).
@@ -137,17 +160,17 @@ class Spine:
                 "j": j, "R": R, "a1": a1, "a2": a2, "sag": sag,
                 "the_bond_start": (x, y), "the_arc_start": (bx, by),
                 "the_centre": (cx, cy), "the_heading0": th,
-                "the_arc_len": R * TH, "the_axial": R * math.sin(TH),
+                "the_arc_len": R * self.TH, "the_axial": R * math.sin(self.TH),
                 "L_drum": lengths[j], "gap": gaps[j],
                 "L_bond": bonds[j],
                 "the_drum_advance": R * math.sin(a1),
                 "the_gap_advance": R * math.sin(a2),
             })
-            # the arc's end (t = TH)
-            x = cx + R * (math.sin(TH) * dx_ - math.cos(TH) * lx)
-            y = cy + R * (math.sin(TH) * dy_ - math.cos(TH) * ly)
-            th = th + TH
-            arc_total += bonds[j] + R * TH
+            # the arc's end (t = self.TH)
+            x = cx + R * (math.sin(self.TH) * dx_ - math.cos(self.TH) * lx)
+            y = cy + R * (math.sin(self.TH) * dy_ - math.cos(self.TH) * ly)
+            th = th + self.TH
+            arc_total += bonds[j] + R * self.TH
             axial += lengths[j] + gaps[j]
         # *** THE ROOT DRUM IS PART OF THE SPINE. *** It has no span --
         # it is the rigid root assembly -- but it is still MATERIAL,
@@ -230,7 +253,14 @@ def the_report(lay):
     print("     %-5s %9s %9s %9s %9s %10s %10s"
           % ("unit", "R", "a1", "a2", "the sag", "the arc", "the axial"))
     print()
-    for j in (0, 5, 10, 20, 30, 40, lay.unit_count - 2):
+    # *** THE INDICES MUST FIT THE SPAN COUNT. *** The design point
+    # *** has 30 units, so the old hard-coded 40 was out of range --
+    # *** and it only showed up now, because the turn was wrong
+    # *** before and the span count was different. ***
+    _n_spans = len(sp.spans)
+    _idx = sorted(set([j for j in (0, 5, 10, 20, 30, 40)
+                      if j < _n_spans] + [_n_spans - 1]))
+    for j in _idx:
         u = sp.spans[j]
         print("     %-5d %9.3f %9.4f %9.4f %9.4f %10.4f %10.4f"
               % (j, u["R"], math.degrees(u["a1"]), math.degrees(u["a2"]),
@@ -240,7 +270,7 @@ def the_report(lay):
     # `"..." % x * n` IS THE STRING REPEATED n TIMES -- which is why
     # the first version printed the same line 41 times.
     print("     the total turn         %10.4f deg  (41 spans x 30)"
-          % (math.degrees(TH) * (lay.unit_count - 1)))
+          % (math.degrees(the_turn(lay)) * (lay.unit_count - 1)))
     print("     the spine's arc length %10.4f mm" % sp.arc_len)
     print("     the spine's AXIAL      %10.4f mm  (the arm's material)"
           % sp.axial)
@@ -296,15 +326,20 @@ def main() -> int:
     for j in range(lay.unit_count - 1):
         a = sp.the_drum(j)["ang"]
         b = sp.the_drum(j + 1)["ang"]
-        e = abs(math.degrees(b - a) - 30.0)
+        # *** THE LAYOUT's TURN, NOT A HARD-CODED 30. *** (2026-12-01)
+        # *** This was the FIFTH instance of the same defect: a constant
+        # *** that aliased a SUPERSEDED design point. *** The check
+        # *** measured the layout s own turn against 30 deg, so it
+        # *** failed for every design but the V29 s.
+        e = abs(math.degrees(b - a) - lay.dtheta_deg)
         if e > worst:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    add('every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)',
+    add("every joint turns exactly the LAYOUT s OWN turn (the turn is DERIVED, not prescribed)",
         'the worst error < 1e-9 deg', 'the worst error %.3e deg (at the joint %d)' % (worst, worst_j), good)
-    print("     [%s] every joint turns exactly 30 deg: the worst error %.2e"
-          % ("PASS" if good else "FAIL", worst))
+    print("     [%s] every joint turns exactly %.4f deg: the worst error %.2e"
+          % ("PASS" if good else "FAIL", lay.dtheta_deg, worst))
     print("           (at the joint %d; the turn is DERIVED from the"
           % worst_j)
     print("            axial relation, not prescribed)")
@@ -378,12 +413,12 @@ def main() -> int:
           % (sp.axial, want))
 
     # 5. THE TOTAL TURN
-    good = abs(math.degrees(TH) * (lay.unit_count - 1) - 1230.0) < 0.01
+    good = abs(math.degrees(the_turn(lay)) * (lay.unit_count - 1) - 1230.0) < 0.01
     add('the total turn is 1230 deg',
-        '1230 deg +/- 0.01', '%.4f deg' % (math.degrees(TH) * (lay.unit_count - 1)), good)
+        '1230 deg +/- 0.01', '%.4f deg' % (math.degrees(the_turn(lay)) * (lay.unit_count - 1)), good)
     print("     [%s] the total turn is 1230 deg: %.4f"
           % ("PASS" if good else "FAIL",
-             math.degrees(TH) * (lay.unit_count - 1)))
+             math.degrees(the_turn(lay)) * (lay.unit_count - 1)))
 
     # ---- THE NEGATIVE CONTROLS ------------------------------------------
     # *** THIS MODULE HAD NO NEGATIVE CONTROL AT ALL. *** Five checks,
@@ -469,7 +504,7 @@ def main() -> int:
     print()
 
     out = {"the_arc_len": sp.arc_len, "the_axial": sp.axial,
-           "the_turn_deg": math.degrees(TH) * (lay.unit_count - 1),
+           "the_turn_deg": math.degrees(the_turn(lay)) * (lay.unit_count - 1),
            "the_worst_joint_error": worst,
            "the_self_check": the_notes, "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),

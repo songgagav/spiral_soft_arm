@@ -727,7 +727,8 @@ def _units_from_rows(rows, shapes, a):
 
 
 def solve_with_core(*, verbose: bool = True, e=None, drive=None,
-                    n_units=None, dtheta_deg=None, tip_dia_mm=None):
+                    n_units=None, dtheta_deg=None, tip_dia_mm=None,
+                    length_mm=None):
     """THE LAYOUT, WITH THE LOAD-DERIVED CORE LAW.
 
     **THIS IS THE V29's REAL SOLVE.** The bare `solve()` uses the
@@ -747,11 +748,12 @@ def solve_with_core(*, verbose: bool = True, e=None, drive=None,
         e = vcore.CORE_E_MPA
 
     lay = solve(verbose=False, n_units=n_units, dtheta_deg=dtheta_deg,
-                tip_dia_mm=tip_dia_mm)
+                tip_dia_mm=tip_dia_mm, length_mm=length_mm)
     for _ in range(60):
         law = _core_law_callable(lay, drive, e)
         lay = solve(verbose=False, core_law=law, n_units=n_units,
-                    dtheta_deg=dtheta_deg, tip_dia_mm=tip_dia_mm)
+                    dtheta_deg=dtheta_deg, tip_dia_mm=tip_dia_mm,
+                    length_mm=length_mm)
         law2 = _core_law_callable(lay, drive, e)
         a = law([u.length for u in lay.units],
                 [u.cable_hole_r for u in lay.units])
@@ -793,7 +795,8 @@ def _core_law_callable(lay, drive, e):
 
 
 def solve(*, verbose: bool = True, core_law=None, bore_law=None,
-          n_units=None, dtheta_deg=None, tip_dia_mm=None):
+          n_units=None, dtheta_deg=None, tip_dia_mm=None,
+          length_mm=None):
     """Solve the layout.
 
     **THE CORE'S LAW IS OPTIONAL.** Without it, the layout uses its own
@@ -834,6 +837,11 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     # *** identical rows. *** The global remains the default, so
     # *** every existing caller is unchanged. ***
     tip_dia = TIP_DIA_MM if tip_dia_mm is None else float(tip_dia_mm)
+    # *** AND THE ARM's LENGTH IS A PARAMETER TOO. *** (2026-12-01)
+    # *** It was a module global, so it was invisible to the layout's
+    # *** cache and could not be swept -- and it has to be swept,
+    # *** because the core's stress depends on the arm's length.
+    span_len = LENGTH_MM if length_mm is None else float(length_mm)
 
     # ---- b: the base/tip radius ratio --------------------------------
     target_rr = BASE_DIA_MM / tip_dia
@@ -846,12 +854,12 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
 
     # ---- p: the length, including the gaps ---------------------------
     lo, hi = 0.02, 0.98
-    flo = build(lo)[1] - LENGTH_MM
-    fhi = build(hi)[1] - LENGTH_MM
+    flo = build(lo)[1] - span_len
+    fhi = build(hi)[1] - span_len
     assert flo * fhi < 0, "no solution for p"
     for _ in range(40):
         mid = 0.5 * (lo + hi)
-        fm = build(mid)[1] - LENGTH_MM
+        fm = build(mid)[1] - span_len
         if flo * fm <= 0:
             hi = mid
         else:
@@ -878,12 +886,12 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             if core is None:
                 # the first pass: the bare layout, to get a starting p
                 lo_p, hi_p = 0.02, 0.98
-                flo = span_at(lo_p, None) - LENGTH_MM
-                fhi = span_at(hi_p, None) - LENGTH_MM
+                flo = span_at(lo_p, None) - span_len
+                fhi = span_at(hi_p, None) - span_len
             else:
                 lo_p, hi_p = 0.02, 0.98
-                flo = span_at(lo_p, core) - LENGTH_MM
-                fhi = span_at(hi_p, core) - LENGTH_MM
+                flo = span_at(lo_p, core) - span_len
+                fhi = span_at(hi_p, core) - span_len
             if flo * fhi > 0:
                 # the core is too big for the arm's length; fall back
                 # to the bracketing interval and let the loop settle
@@ -891,7 +899,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             else:
                 for _ in range(40):
                     mid = 0.5 * (lo_p + hi_p)
-                    fm = span_at(mid, core) - LENGTH_MM
+                    fm = span_at(mid, core) - span_len
                     if flo * fm <= 0:
                         hi_p = mid
                     else:
@@ -921,7 +929,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             delta = max(abs(radii[j] - core[0][j]) for j in range(n_units))
             delta_mid = max(abs(mids[j] - core[1][j]) for j in range(n_units))
             core = (radii, mids)
-            if delta < 1e-9 and delta_mid < 1e-9 and abs(span - LENGTH_MM) < 1e-6:
+            if delta < 1e-9 and delta_mid < 1e-9 and abs(span - span_len) < 1e-6:
                 break
         # the final build with the settled core
         sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
