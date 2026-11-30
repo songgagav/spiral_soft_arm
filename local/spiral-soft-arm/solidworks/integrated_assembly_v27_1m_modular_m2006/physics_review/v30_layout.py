@@ -556,6 +556,34 @@ class the_bore_law_holder:
 # ==========================================================================
 # The layout
 # ==========================================================================
+
+# *** THE CACHE's VERSION. *** *** BUMP THIS WHENEVER A LAW THAT
+# *** PRODUCES THE LAYOUT CHANGES. ***
+# ***
+# *** WHY. *** A cache is a witness as well as a speed-up, and a witness
+# *** that was produced by an OLD law keeps answering with the OLD
+# *** numbers -- forever. *** On 2026-11-30 the bore law was unified
+# *** (§5.10 of the contract) and the "the cache rebuilds the layout
+# *** with the same law" check went green IMMEDIATELY -- because the
+# *** cache REBUILDS itself with the new law. *** But the cached
+# *** SOLUTION had been solved with the old one, and it held a
+# *** 13.4586 mm bore error. *** The check compared the cache against
+# *** the cache. ***
+# ***
+# *** THE RULE: A CACHE MUST BE INVALIDATED BY THE THING IT CACHES. ***
+# *** So the version goes IN the cache, and a mismatch means "re-solve".
+# ***
+# *** WHAT THE VERSION MUST COVER: anything that changes the SOLVED
+# *** NUMBERS. *** The law's FORM is not enough -- a change to
+# *** `the_accumulated_law`, to `the_bore_at`, or to `v29_arm.solve`
+# *** itself all change the numbers.
+# ***
+# *** HOW TO BUMP IT: change the string. *** The old cache is then
+# *** simply ignored, and the next run re-solves (about 110 s) and
+# *** rewrites it.
+THE_CACHE_VERSION = "2026-11-30-unified-bore-law"
+
+
 def the_layout(verbose=False, use_cache=True):
     """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
 
@@ -568,6 +596,10 @@ def the_layout(verbose=False, use_cache=True):
     layout, so the result is pickled. The two laws are REBUILT from the
     cache on load, so the restored layout behaves exactly like the one
     that was solved.
+
+    *** THE CACHE's VERSION IS CHECKED. *** A cache written by a
+    *** different version of the law is IGNORED, not used. *** See
+    *** `THE_CACHE_VERSION` above.
     """
     cache = HERE / "_v30_layout.cache"
     if use_cache and cache.exists():
@@ -628,11 +660,16 @@ def the_layout(verbose=False, use_cache=True):
 
 
 def the_layout_to_cache(lay, path):
-    """The layout, pickled: the units, the core's radii and the sag."""
+    """The layout, pickled: the units, the core's radii and the sag.
+
+    *** THE VERSION GOES IN WITH IT. *** Without the stamp, a cache
+    written by an older law is indistinguishable from a current one.
+    """
     import pickle
     mids = [u.mid for u in lay.units]
     radii = [lay.core_radius_at(u.mid) for u in lay.units]
     data = {
+        "the_cache_version": THE_CACHE_VERSION,
         "the_units": lay.units, "the_mids": mids, "the_radii": radii,
         "the_sags": the_sags(lay), "the_angles": the_angles(lay),
         "the_p": lay.p, "the_b": lay.b, "the_a": lay.a,
@@ -648,10 +685,21 @@ def the_layout_to_cache(lay, path):
 
 
 def the_layout_from_cache(path):
-    """The layout, from the cache, with the two laws rebuilt."""
+    """The layout, from the cache, with the two laws rebuilt.
+
+    *** THE VERSION IS CHECKED FIRST. *** A cache written by a different
+    *** version of the law is REJECTED -- by raising, which makes
+    *** `the_layout` re-solve rather than use it.
+    """
     import pickle
     with open(path, "rb") as f:
         data = pickle.load(f)
+    got = data.get("the_cache_version")
+    if got != THE_CACHE_VERSION:
+        raise ValueError(
+            "the cache is version %r, but this code is version %r -- the "
+            "cache was solved by a DIFFERENT law, so its numbers are not "
+            "this code's answer" % (got, THE_CACHE_VERSION))
     units = data["the_units"]
     mids = data["the_mids"]
     radii = data["the_radii"]
@@ -963,6 +1011,77 @@ def main() -> int:
           % ("PASS" if _law_ok else "FAIL", _worst_law))
     print("           (the cache had its OWN copy, which disagreed by up "
           "to 0.7390 mm)")
+    print()
+
+    # *** THE CACHE's VERSION MUST BE ENFORCED -- AND THE ENFORCEMENT
+    # *** MUST BE PROVEN. *** On 2026-11-30 the bore law was unified and
+    # *** the check above went green IMMEDIATELY, because the cache
+    # *** REBUILDS itself with the new law. *** But the cached SOLUTION
+    # *** had been solved with the OLD one and held a 13.4586 mm bore
+    # *** error: the check compared the cache against the cache. *** A
+    # *** version stamp makes the stale cache REJECTABLE, but a stamp
+    # *** that is never checked is just a comment -- so the check must
+    # *** be shown to FIRE.
+    _cache_p = HERE / "_v30_layout.cache"
+    _ver_ok = True
+    _ver_detail = "there is no cache to check"
+    if _cache_p.exists():
+        try:
+            import pickle as _pk3
+            _raw = _pk3.loads(_cache_p.read_bytes())
+            _got = _raw.get("the_cache_version")
+        except Exception as e:
+            _got = None
+            _ver_ok = False
+            _ver_detail = "the cache could not be read: %r" % (e,)
+        if _ver_ok:
+            if _got == THE_CACHE_VERSION:
+                _ver_detail = ("the cache is stamped %r, which is THIS "
+                               "code's version" % THE_CACHE_VERSION)
+            else:
+                _ver_ok = False
+                _ver_detail = ("the cache is stamped %r, but this code is "
+                               "%r -- the cache was solved by a DIFFERENT "
+                               "law, and it must be rejected"
+                               % (_got, THE_CACHE_VERSION))
+    add('the CACHE must carry the law\'s VERSION, so a cache written by '
+        'another law is REJECTED instead of answering with the old law\'s '
+        'numbers forever', _ver_ok)
+    print("     [%s] the cache is versioned, and a stale cache is "
+          "rejected: %s" % ("PASS" if _ver_ok else "FAIL", _ver_detail))
+
+    # *** THE NEGATIVE CONTROL: PUT A WRONG VERSION INTO A COPY OF THE
+    # *** CACHE AND CONFUSE IT IS REJECTED. *** Without this, the check
+    # *** above passes whenever there is no cache at all -- and it would
+    # *** pass just as happily if the version check were deleted.
+    _ctl_fired = False
+    try:
+        import pickle as _pk
+        import tempfile as _tf
+        _raw = _pk.loads(_cache_p.read_bytes()) if _cache_p.exists() else None
+        if _raw is not None:
+            _raw["the_cache_version"] = "A-VERSION-THAT-IS-NOT-THE-CODE'S"
+            with _tf.NamedTemporaryFile(delete=False, suffix=".cache") as _tfh:
+                _tfh.write(_pk.dumps(_raw))
+                _bad_path = _tfh.name
+            try:
+                the_layout_from_cache(_bad_path)
+                # *** IT WAS ACCEPTED -- the control did NOT fire. ***
+            except ValueError:
+                _ctl_fired = True
+            finally:
+                import os as _os
+                try:
+                    _os.unlink(_bad_path)
+                except Exception:
+                    pass
+    except Exception as e:
+        print("     *** THE CONTROL COULD NOT RUN: %s" % (e,))
+    add('the NEGATIVE CONTROL: a cache stamped with another version must '
+        'be REJECTED -- if it were accepted, the version check would be '
+        'a comment', _ctl_fired)
+    print("     [%s] the negative control: a mis-stamped cache is rejected"
+          % ("PASS" if _ctl_fired else "FAIL"))
     print()
 
     # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
