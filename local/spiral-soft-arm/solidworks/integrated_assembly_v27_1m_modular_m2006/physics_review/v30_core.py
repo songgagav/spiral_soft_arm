@@ -165,7 +165,8 @@ def the_geometry():
     gaps = [vl.the_span_gap(lay, j) for j in range(n)]
     m_acc = vl.the_accumulated_moments(lay)
     radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
-    tensions = vl.the_tensions(n)
+    # *** THE LAYOUT's OWN ANGLE (see `v30_layout.the_tensions`). ***
+    tensions = vl.the_tensions(n, lay.dtheta_deg)
 
     g = []
     # *** THE V29's LOCAL-LAW RADIUS, FOR AN HONEST COMPARISON. ***

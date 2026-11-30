@@ -749,7 +749,7 @@ def main() -> int:
     # ---- 6. the law ------------------------------------------------------
     print("  6. THE CORE's LAW")
     print()
-    tensions = vl.the_tensions(n)
+    tensions = vl.the_tensions(n, lay.dtheta_deg)
     # the stress: sigma = M*c/I on the core's outermost fibre
     worst_sigma = 0.0
     worst_j = -1

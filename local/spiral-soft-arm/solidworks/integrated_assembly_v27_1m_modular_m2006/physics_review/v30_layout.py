@@ -147,17 +147,32 @@ DAMP = 0.5
 # ==========================================================================
 # The drive: the tensions, and the moments
 # ==========================================================================
-def the_tensions(n):
+def the_tensions(n, dtheta_deg=None):
     """The tension profile: the tip's tension and the friction's growth.
 
     *** THIS IS THE DRIVE's, NOT THE CORE's. *** The motor sets the
     root's torque and the friction sets the growth, so changing the
     core's law does NOT change the tensions -- which is why the two
     laws give the same ARM and different CORES.
+
+    *** AND THE JOINT's TURN IS A PARAMETER, NOT THE MODULE's CONSTANT.
+    *** (2026-12-01) *** This function used the module-level `TH`,
+    *** which is 30 deg -- the 42-unit design's angle. *** It was
+    *** correct there, and SILENTLY WRONG everywhere else: *** the
+    *** friction's growth is `e^(mu*dTheta*(n-1))`, so the angle is
+    *** INSIDE the exponent. *** At 34 units and 37.2727 deg, the
+    *** growth is 13.1458 -- but this function returned the 30-deg
+    *** growth, 7.9522. *** So the tip's tension came out 6.4319 N
+    *** instead of 3.8908 N: *** the tip was credited with 65 % MORE
+    *** FORCE THAN THE MOTOR CAN DELIVER, at EVERY joint in the arm.
+    *** *** THAT IS A SAFETY-CRITICAL DEFECT, AND IT WAS INVISIBLE
+    *** BECAUSE THE 42-UNIT DESIGN MADE THE TWO NUMBERS THE SAME. ***
+    *** See [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     """
-    growth = math.exp(MU * TH * (n - 1))
+    th = TH if dtheta_deg is None else math.radians(dtheta_deg)
+    growth = math.exp(MU * th * (n - 1))
     t_tip = 0.78 / (SPOOL_R / 1000.0) / growth
-    return [t_tip * math.exp(MU * TH * j) for j in range(n)]
+    return [t_tip * math.exp(MU * th * j) for j in range(n)]
 
 
 def the_accumulated_moments(lay):
@@ -167,7 +182,7 @@ def the_accumulated_moments(lay):
     -- the drums 0..j, since the core's moment grows towards the root.
     """
     n = lay.unit_count
-    tensions = the_tensions(n)
+    tensions = the_tensions(n, lay.dtheta_deg)
     out = []
     s = 0.0
     for j in range(n):
@@ -262,7 +277,7 @@ def the_accumulated_law(lay_prev, e=E):
     (the gaps) and the cable holes come from it.
     """
     n = lay_prev.unit_count
-    tensions = the_tensions(n)
+    tensions = the_tensions(n, lay_prev.dtheta_deg)
     hole_rs = [lay_prev.unit(j).cable_hole_r for j in range(n)]
     gaps = [the_span_gap(lay_prev, j) for j in range(n)]
 

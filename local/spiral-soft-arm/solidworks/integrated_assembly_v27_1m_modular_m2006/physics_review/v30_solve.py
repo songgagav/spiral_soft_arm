@@ -84,11 +84,18 @@ CLEAR = vconst.CLEAR
 TH = math.radians(DTHETA)
 
 
-def the_tensions(n):
+def the_tensions(n, dtheta_deg=None):
     """*** THE TENSION PROFILE IS `v30_layout`'s. *** It is the DRIVE's,
     not the core's, so it does not change with the law -- but it must
-    be ONE copy, so it is read from the authority."""
-    return vl.the_tensions(n)
+    be ONE copy, so it is read from the authority.
+
+    *** AND THE ANGLE MUST COME FROM THE LAYOUT. *** The friction's
+    *** growth is `e^(mu*dTheta*(n-1))`, so the joint's turn is INSIDE
+    *** the exponent, and using the module's 30 deg would credit the
+    *** tip with 65 % more force than the motor can deliver. *** See
+    *** `v30_layout.the_tensions`.
+    """
+    return vl.the_tensions(n, dtheta_deg)
 
 
 # *** THE ACCUMULATED LAW CALLABLE IS GONE FROM HERE. ***

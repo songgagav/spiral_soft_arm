@@ -140,7 +140,9 @@ def _the_v29_local_radii(lay):
     See [[a-check-must-measure-against-the-law-it-verifies]].
     """
     n = lay.unit_count
-    tensions = vl.the_tensions(n)
+    # *** THE LAYOUT's OWN ANGLE. *** `the_tensions` used the module's
+    # *** 30 deg, which is only right for the 42-unit design.
+    tensions = vl.the_tensions(n, lay.dtheta_deg)
     out = []
     for j in range(n):
         u = lay.unit(j)
@@ -159,7 +161,7 @@ def main() -> int:
     # *** THE TENSION PROFILE IS THE AUTHORITY's. *** It used to be a
     # *** hard-coded literal (3.89078), which silently decoupled this
     # *** module from the layout.
-    tensions = vl.the_tensions(lay.unit_count)
+    tensions = vl.the_tensions(lay.unit_count, lay.dtheta_deg)
 
     print("  THE DECISION")
     print("     topology (A), the flexure in the gap:  sigma = theta*E/kappa")

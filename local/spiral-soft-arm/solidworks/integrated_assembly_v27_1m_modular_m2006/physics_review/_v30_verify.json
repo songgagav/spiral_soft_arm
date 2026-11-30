@@ -1,5 +1,89 @@
 {
   "the_ok": true,
   "the_worst_interference_mm3": 0.0,
-  "the_worst_stress_mpa": 18.475061051909105
+  "the_worst_stress_mpa": 18.475061051909105,
+  "the_self_check": [
+    {
+      "the_check": "the two copies of the_span_gap agree",
+      "the_detail": "the worst difference 0.00e+00 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's arc is right on every drum",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core never touches the bore",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL fired on every drum",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "every drum is ONE solid",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore's law clears the true envelope",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "every joint turns exactly 30 deg",
+      "the_detail": "the worst error 3.55e-14 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the arc's axial advance is the drum plus the gap",
+      "the_detail": "the worst error 1.42e-14 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the departure is 0 at the bond and the sag at the far",
+      "the_detail": "the worst error 1.24e-14 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the drums never touch in the curled state",
+      "the_detail": "the worst 0.000000 mm3 (the joint -1, the roll 0 deg)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL fired at every joint",
+      "the_detail": "the smallest control 17.4867 mm3 (the joint flattened)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the criterion agrees: no joint overlaps",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the criterion's NEGATIVE CONTROL fired on the pre-fix faces",
+      "the_detail": "the criterion says OVERLAP at 13 of the 41 joints",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's stress is under TPU's strength",
+      "the_detail": "the worst 18.475 MPa (the unit 5) against 35.0",
+      "the_pass": true
+    },
+    {
+      "the_check": "the arm is 1000 mm long",
+      "the_detail": "1000.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the motor's torque covers the root's tension",
+      "the_detail": "the load 51.1475 N against 51.1475 N (100.0 %)",
+      "the_pass": true
+    }
+  ],
+  "the_n_checks": 16,
+  "the_n_failures": 0
 }
