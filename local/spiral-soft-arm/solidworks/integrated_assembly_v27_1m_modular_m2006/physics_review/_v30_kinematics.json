@@ -310,6 +310,12 @@
       "the_expect": "every slack == 0.100000 mm",
       "the_got": "the worst 0.100000000 mm, the best 0.100000000 mm",
       "the_pass": true
+    },
+    {
+      "the_check": "the drums must NEVER touch in the curled state -- the worst interference over all 41 joints and 3 rolls must be 0",
+      "the_expect": "0 mm^3",
+      "the_got": "0.000000 mm^3",
+      "the_pass": true
     }
   ],
   "the_ok": true

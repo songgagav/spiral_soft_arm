@@ -76,6 +76,14 @@
     {
       "the_check": "the CACHE must rebuild the layout with the SAME bore law that solved it -- a solved layout and a reloaded one must answer identically",
       "the_pass": true
+    },
+    {
+      "the_check": "the CACHE must carry the law's VERSION, so a cache written by another law is REJECTED instead of answering with the old law's numbers forever",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a cache stamped with another version must be REJECTED -- if it were accepted, the version check would be a comment",
+      "the_pass": true
     }
   ],
   "the_ok": true
