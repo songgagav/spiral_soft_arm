@@ -71,8 +71,29 @@ TH = math.radians(DTHETA)
 OK = True
 
 
+NOTES = []
+
+
 def say(ok, what, detail=""):
+    """Record one check, and ACCUMULATE the overall verdict.
+
+    *** THE COUNT MUST BE HERE. *** The module printed each check's
+    *** verdict and set a global `OK`, but it never said HOW MANY checks
+    *** there were -- so a check that was added and never wired in would
+    *** be invisible, and a check that ran but was not counted would be
+    *** invisible too. *** See
+    *** [[a-check-that-is-not-counted-is-not-a-check]].
+
+    *** AND THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
+    *** `OK = OK and say(...)` SHORT-CIRCUITS: once `OK` is False,
+    *** `say` is never called again, so the tally under-counts EXACTLY
+    *** WHEN SOMETHING FAILED. *** A tally that shrinks when you break
+    *** something cannot be trusted to report a failure. *** See
+    *** [[a-tally-that-shrinks-when-you-break-something-is-a-broken-tally]].
+    """
     global OK
+    NOTES.append({"the_check": what, "the_detail": detail,
+                  "the_pass": bool(ok)})
     if not ok:
         OK = False
     print("  [%s] %-52s %s" % ("PASS" if ok else "FAIL", what, detail))
@@ -737,11 +758,21 @@ def main() -> int:
     print("     *** AND FRICTION IS NOT A LEVER. ***")
     print()
 
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n_ in NOTES if not n_["the_pass"])
+    print()
+    print("  %d checks, %d failures" % (len(NOTES), n_fail))
+    print()
     print("  %s" % ("*** ALL GREEN. ***" if OK
                     else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
     print()
     out = {"the_ok": OK, "the_worst_interference_mm3": worst,
-           "the_worst_stress_mpa": worst_sigma}
+           "the_worst_stress_mpa": worst_sigma,
+           "the_self_check": NOTES, "the_n_checks": len(NOTES),
+           "the_n_failures": n_fail}
     (HERE / "_v30_verify.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
