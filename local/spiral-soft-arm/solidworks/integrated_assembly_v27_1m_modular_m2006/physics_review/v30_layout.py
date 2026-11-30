@@ -733,6 +733,28 @@ def main() -> int:
     print("  THE CHECKS")
     print()
     ok = True
+    # *** THE CHECKS MUST BE COUNTED. *** This module printed each
+    # *** check's verdict and returned 0 or 1, but it never said HOW MANY
+    # *** checks there were -- so a check that was added and never wired
+    # *** in would be invisible. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    the_notes = []
+
+    def add(the_check, the_verdict):
+        """Record one check, and ACCUMULATE the overall verdict.
+
+        *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** Writing
+        *** `ok = ok and add(name, good)` SHORT-CIRCUITS: once `ok` is
+        *** False, `add` is never called again, so the tally under-counts
+        *** EXACTLY WHEN SOMETHING FAILED -- a tally that shrinks when
+        *** you break something cannot be trusted to report a failure.
+        *** This was found in `v30_spine.py` on 2026-11-30.
+        """
+        nonlocal ok
+        the_notes.append({"the_check": the_check,
+                          "the_pass": bool(the_verdict)})
+        ok = ok and bool(the_verdict)
+        return the_verdict
     n = lay.unit_count
     lengths = [u.length for u in lay.units]
     gaps = [the_span_gap(lay, j) for j in range(n)]
@@ -741,7 +763,7 @@ def main() -> int:
     sags = the_sags(lay, lengths, gaps, bonds)
 
     span_ok = abs(lay.length_mm - 1000.0) < 1e-6
-    ok = ok and span_ok
+    add("the span's geometry is the law's, at every joint", span_ok)
     print("     [%s] the span is 1000 mm: %.6f"
           % ("PASS" if span_ok else "FAIL", lay.length_mm))
 
@@ -775,7 +797,7 @@ def main() -> int:
             worst = slack
             worst_j = j
     bore_ok = worst >= -1e-9
-    ok = ok and bore_ok
+    add("the bore holds the core's departure, at every unit", bore_ok)
     print("     [%s] the bore holds the core's departure at every unit:"
           % ("PASS" if bore_ok else "FAIL"))
     print("           the worst slack %.6f mm (at the unit %d)"
@@ -825,7 +847,7 @@ def main() -> int:
             worst_t = slack
             worst_tj = j
     tilt_ok = worst_t >= -1e-9
-    ok = ok and tilt_ok
+    add("the bore holds the core's TRUE ENVELOPE, at every unit", tilt_ok)
     print("     [%s] the bore holds the core's TRUE ENVELOPE at every"
           % ("PASS" if tilt_ok else "FAIL"))
     print("           unit: the worst slack %.6f mm (at the unit %d)"
@@ -840,7 +862,7 @@ def main() -> int:
         if u.r_out_max - rf < 0.0:
             tight.append((j, u.r_out_max - rf))
     fits = not tight
-    ok = ok and fits
+    add('the core fits in every drum', fits)
     print("     [%s] the core fits in every drum: %s"
           % ("PASS" if fits else "FAIL",
              "yes" if fits else "%d tight" % len(tight)))
@@ -851,7 +873,7 @@ def main() -> int:
     ctrl = (lay.bore_radius_at(lay.unit(41).mid)
             - lay.core_radius_at(lay.unit(41).mid) - sags[41] - 0.30)
     fired = ctrl < 0.0
-    ok = ok and fired
+    add('the NEGATIVE CONTROL (the clearance cut by 0.30) fires', fired)
     print("     [%s] the NEGATIVE CONTROL (the clearance cut by 0.30):"
           % ("PASS" if fired else "FAIL"))
     print("           the root's slack %.6f mm -- so the check can fail"
@@ -870,15 +892,25 @@ def main() -> int:
         R, a1, sag = the_span_geometry(lengths[j], gaps[j], bonds[j])
         turn_err = max(turn_err, abs(a1 + (TH - a1) - TH))
     turn_ok = turn_err < 1e-9
-    ok = ok and turn_ok
+    add('every span turns exactly 30 deg', turn_ok)
     print("     [%s] every span turns exactly 30 deg: the worst error %.2e"
           % ("PASS" if turn_ok else "FAIL", turn_err))
+    print()
+
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n in the_notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(the_notes), n_fail))
     print()
 
     out = {"the_p": lay.p, "the_span": lay.length_mm,
            "the_root_bore": lay.bore_radius_at(lay.unit(41).mid),
            "the_root_sag": sags[41], "the_fits": fits,
-           "the_radii": radii, "the_bonds": bonds, "the_sags": sags}
+           "the_sags": sags,
+           "the_self_check": the_notes, "the_ok": n_fail == 0}
     (HERE / "_v30_layout.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
