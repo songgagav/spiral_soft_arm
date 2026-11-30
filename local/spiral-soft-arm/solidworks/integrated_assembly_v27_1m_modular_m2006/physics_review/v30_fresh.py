@@ -51,9 +51,31 @@ def the_freshness(producer: str, artefact: str = None):
     """Is `artefact` (default `_<producer>.json`) as new as `producer.py`?
 
     Returns ``(is_fresh, artefact_mtime, producer_mtime, why)``.
+
+    *** THE PRODUCER's FILE NAME MAY BE GIVEN EXPLICITLY. *** The
+    *** producer is normally named WITHOUT the `v30_` prefix -- "core"
+    *** means `v30_core.py`. *** But the V29's artefacts have V29
+    *** producers (`_v29_cad.py` makes `_v29_cad.json`), and the
+    *** ballast re-weigh READS the V29's CAD. *** So a producer that
+    *** starts with "_" is taken as a FILE NAME, and anything else gets
+    *** the `v30_` prefix. *** A freshness check that cannot check the
+    *** V29 is a check that leaves a real gap open.
     """
-    src = HERE / ("v30_%s.py" % producer)
-    art = HERE / (artefact or ("_v30_%s.json" % producer))
+    if producer.startswith("_") or producer.endswith(".py"):
+        src = HERE / producer
+        stem = producer[:-3] if producer.endswith(".py") else producer
+        # *** `_v29_cad.py` MAKES `_v29_cad.json` -- NOT `__v29_cad.json`.
+        # *** The file name already starts with the underscore that
+        # *** prefixes the artefact, so the artefact's name is the stem
+        # *** with a "_" in front of it, and the stem already has one.
+        # *** (The V30's producers are `v30_core.py` -> `_v30_core.json`,
+        # *** so the two families differ by exactly that leading "_".) ***
+        art = HERE / (artefact or ((stem if stem.startswith("_")
+                                    else "_" + stem) + ".json"))
+    else:
+        src = HERE / ("v30_%s.py" % producer)
+        stem = "v30_%s" % producer
+        art = HERE / (artefact or ("_%s.json" % stem))
     if not art.exists():
         return (False, None, None,
                 "the artefact %s is not there" % art.name)
@@ -67,14 +89,20 @@ def the_freshness(producer: str, artefact: str = None):
         return (False, a_m, s_m,
                 "the artefact was written %.1f s BEFORE the producer was "
                 "edited -- it is STALE" % (s_m - a_m))
-    return (True, a_m, s_m, "the artefact is newer than the producer")
+    return (True, a_m, s_m, "the artefact is newer than its producer")
 
 
 def the_check(notes, producer: str, artefact: str = None,
               what: str = "") -> bool:
     """Add a freshness check to a module's `notes` list. Returns True if fresh."""
     ok, a_m, s_m, why = the_freshness(producer, artefact)
-    name = artefact or ("_v30_%s.json" % producer)
+    if artefact:
+        name = artefact
+    elif producer.startswith("_") or producer.endswith(".py"):
+        stem = producer[:-3] if producer.endswith(".py") else producer
+        name = (stem if stem.startswith("_") else "_" + stem) + ".json"
+    else:
+        name = "_v30_%s.json" % producer
     check = ("the ARTEFACT `%s` must be FRESH -- %s%s"
              % (name, what, why))
     notes.append({"the_check": check,
@@ -84,7 +112,9 @@ def the_check(notes, producer: str, artefact: str = None,
     print("     [%s] %s" % ("PASS" if ok else "FAIL", check))
     if not ok:
         print("        the artefact %s" % name)
-        print("        the producer %s.py" % producer)
+        print("        the producer %s" % (producer if
+                                          producer.endswith(".py")
+                                          else producer + ".py"))
     return ok
 
 
@@ -118,6 +148,12 @@ if __name__ == "__main__":
     for prod in ("layout", "solve", "core", "moment", "cad", "drum",
                  "hollow", "kinematics", "spine", "feasibility"):
         the_check(notes, prod)
+    # *** AND THE V29's CAD, WHICH THE BALLAST RE-WEIGH READS. *** It is
+    # *** the V29's arm's mass and volume, and the ballast's whole job
+    # *** is to weigh the arms AGAINST EACH OTHER. *** So a stale
+    # *** `_v29_cad.json` puts a stale number into a comparison that
+    # *** looks exact. *** It was read with NO freshness check at all.
+    the_check(notes, "_v29_cad.py")
     n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
     print("     %d checks, %d failures" % (len(notes), n_fail))

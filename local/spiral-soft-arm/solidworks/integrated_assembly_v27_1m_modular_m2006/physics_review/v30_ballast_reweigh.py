@@ -160,7 +160,16 @@ TPU85_DENSITY = 1.21e-3      # g/mm^3
 # --------------------------------------------------------------------------
 def the_v29_arm():
     """The V29's arm: mass and DISPLACED volume."""
-    cad = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
+    # *** THE V29's CAD MUST BE FRESH TOO. *** This function USED to
+    # *** read `_v29_cad.json` with no check at all -- and the file is
+    # *** from 2026-11-23 while `_v29_cad.py` was edited on 2026-11-24
+    # *** (the flange fix and the cache-key fix). *** So the ballast's
+    # *** whole job -- weighing the two arms AGAINST EACH OTHER -- was
+    # *** comparing the V30 against a STALE V29. *** The comparison
+    # *** looked exact, and it was exact about a part that no longer
+    # *** existed. *** See
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    cad = vfresh.the_load("_v29_cad.py")
     base = json.loads(BASE_FILE.read_text(encoding="utf-8"))
     return {"the_name": "the V29 (TPU 95A, 42 barrel drums)",
             "the_mass_g": base["arm_mass_g"],
@@ -480,7 +489,11 @@ def main() -> int:
     # OPPOSITE directions and lumping them hides the mechanism.
     print("  THE ARM's DELTA, SPLIT (the drums and the core move in")
     print("  OPPOSITE directions, and lumping them hides the mechanism)")
-    v29_cad = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
+    # *** AND THIS READ IS GUARDED TOO. *** It is the same file, and
+    # *** the same staleness. *** One guarded read and one unguarded
+    # *** read of the same artefact is how a module ends up with two
+    # *** different V29s inside it.
+    v29_cad = vfresh.the_load("_v29_cad.py")
     v29_drums_vol = sum(d["volume_mm3"] for d in v29_cad["drums"])
     v29_core_vol = v29_cad["material_volume_mm3"] - v29_drums_vol
     v30 = arms["V30"]
