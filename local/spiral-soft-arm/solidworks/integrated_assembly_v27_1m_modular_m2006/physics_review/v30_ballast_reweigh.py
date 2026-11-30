@@ -392,6 +392,47 @@ def main() -> int:
             d < 0.001)
         print("        case %s: the old %+.3f g, the ladder %+.3f g, "
               "the difference %.6f g" % (case, old_net, got, got - old_net))
+
+    # ---- THE NEGATIVE CONTROL FOR THE REGRESSION -----------------------
+    # *** THIS MODULE HAD NO NEGATIVE CONTROL AT ALL. *** And the
+    # *** regression is its STRONGEST check -- it reproduces the old
+    # *** model's two cases to 0.001 g, which is what makes the whole
+    # *** ladder trustworthy. *** But a check that has never been shown
+    # *** to FAIL cannot be trusted to report a failure. *** See
+    # *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+    #
+    # *** THE CONTROL: PERTURB THE ARM's MASS AND THE REGRESSION MUST
+    # *** BREAK. *** The perturbation must EXCEED the margin -- the
+    # *** margin is 0.001 g, so the perturbation must be much bigger,
+    # *** or the control would pass for the wrong reason (it would
+    # *** pass because the numbers moved AT ALL, not because the
+    # *** regression is sensitive to the thing it claims to check). ***
+    # *** *** AND THE PERTURBATION MUST BE THE RIGHT KIND. *** The
+    # *** regression's job is to catch a CONSTANT offset (the first
+    # *** version was 610.3 g out, in BOTH cases), so the control must
+    # *** perturb in a way that produces EXACTLY that shape of error.
+    _ctl_perturbed = {"the_mass_g": 610.3, "the_displaced_mm3": 0.0}
+    _ctl_ladder = the_ladder(base, _ctl_perturbed, ZERO_MOT, ZERO_BAY,
+                              ZERO_CELL)
+    _ctl_broke = []
+    for _case in ("A", "B"):
+        _old = (base["case_A_flooded_bay"]["net_g"] if _case == "A"
+                else base["case_B_sealed_bay"]["net_g"])
+        _d = abs(_ctl_ladder[_case]["the_net_g"] - _old)
+        if _d >= 0.001:
+            _ctl_broke.append(_case)
+    _ctl_ok = (len(_ctl_broke) == 2)
+    add("the NEGATIVE CONTROL: the REGRESSION must BREAK when the arm's "
+        "mass is perturbed by the 610.3 g that the old model was out by "
+        "-- a regression that cannot fail is not a regression",
+        "the regression breaks in BOTH cases",
+        "it broke in %d of the 2 cases: %s"
+        % (len(_ctl_broke), _ctl_broke),
+        _ctl_ok, kind="neg")
+    print("     [%s] the NEGATIVE CONTROL: the regression breaks"
+          % ("PASS" if _ctl_ok else "FAIL"))
+    print("        the perturbation: the arm's mass +610.3 g")
+    print("        the old model was 610.3 g out, in BOTH cases")
     print()
 
     # ---- the arms --------------------------------------------------------
