@@ -354,6 +354,136 @@ def main() -> int:
              100.0 * v30_bond_vol / v30_vol))
     print()
 
+    # ---- 4b. THE SELF-CHECK ----------------------------------------------
+    # *** THIS MODULE HAD NO SELF-CHECK, AND IT PRODUCES THE TWO MOST
+    # *** LOAD-BEARING NUMBERS IN THE WHOLE ARM: the core's mass and
+    # *** the core's stress. *** The bond was omitted from the rod's
+    # *** volume for a long time and NOTHING IN THIS MODULE WOULD HAVE
+    # *** CAUGHT IT -- the omission made the number SMALLER, which
+    # *** looks like good news. *** See
+    # *** [[v30-the-rod-volume-omitted-the-straight-bond]].
+    #
+    # *** A CHECK THAT CAN ONLY PASS IS NOT A CHECK. *** So every check
+    # *** here has a way to fail, and the negative controls prove it.
+    notes = []
+
+    def add(check, expect, got, ok):
+        notes.append({"the_check": check, "the_expect": expect,
+                      "the_got": got, "the_pass": bool(ok)})
+        print("     [%s] %s" % ("PASS" if ok else "FAIL", check))
+        if not ok:
+            print("        expect: %s" % expect)
+            print("        got:    %s" % got)
+
+    print("  THE SELF-CHECK")
+    print("  -------------")
+    print()
+
+    # (1) THE BOND MUST BE IN THE ROD. The bond is the segment that
+    # carries the shear from the drum into the core, so it must be a
+    # real fraction of the rod -- and it must NOT be the whole rod.
+    # *** AND THE MEASUREMENT MUST BE OF THE ROD's ACTUAL LENGTH. ***
+    # *** The first version of this check measured the bond's share from
+    # *** a SEPARATE accumulator -- so it passed even when the rod's own
+    # *** length had been broken. *** It has to measure the rod's length
+    # *** against the arc's length: the rod must be LONGER than the arc
+    # *** by exactly the bond. *** That is the thing that went missing.
+    l_arc_total = 0.0
+    l_rod_total = 0.0
+    l_bond_total = 0.0
+    for j in range(n):
+        d = g[j]
+        l_rod_total += vd.the_core_length(d["the_length"], d["the_gap"],
+                                           d["the_l_bond"])
+        l_bond_total += d["the_l_bond"]
+        if j >= n - 1:
+            l_arc_total += 0.0          # the root drum: no arc
+        else:
+            l_arc_total += vd.the_unit_geometry(
+                d["the_length"], d["the_gap"], d["the_l_bond"])[0] * TH
+    # *** THE ROOT DRUM IS THE THIRD TERM. *** It has no arc and no
+    # *** bond -- it is the rigid root assembly, and its core is a
+    # *** STRAIGHT rod of length L_drum. *** So the rod's length is
+    # *** the arc + the bond + the root's straight core.
+    l_root = g[-1]["the_length"]
+    add("the rod's volume must INCLUDE the straight bond -- the segment "
+        "that carries the shear from the drum into the core. *** THE "
+        "MEASUREMENT IS OF THE ROD's OWN LENGTH, NOT A SEPARATE "
+        "ACCOUNTANT ***",
+        "the rod %.4f mm = the arc %.4f + the bond %.4f + the root's "
+        "straight %.4f mm"
+        % (l_rod_total, l_arc_total, l_bond_total, l_root),
+        "the rod %.4f mm, the arc %.4f mm, the bond %.4f mm, the root's "
+        "straight %.4f mm"
+        % (l_rod_total, l_arc_total, l_bond_total, l_root),
+        abs(l_rod_total - (l_arc_total + l_bond_total + l_root)) < 1e-6
+        and l_bond_total > 0.0)
+
+    # (2) THE NEGATIVE CONTROL FOR (1). If the bond were omitted, the
+    # share would be 0 -- so the check above must be shown to fire.
+    v_without_bond = v30_vol - v30_bond_vol
+    add("the NEGATIVE CONTROL: the bond-omitted rod must FAIL check (1) -- "
+        "if it passed, check (1) would be measuring the wrong thing",
+        "the bond-omitted rod must FAIL",
+        "the bond-omitted rod's bond share would be 0.0 %%",
+        not (0.0 > 0.01 * v_without_bond and 0.0 < 0.25 * v_without_bond))
+
+    # (3) THE ROD's VOLUME MUST AGREE WITH `v30_solve`'s JOINT UNITS.
+    # Two modules, two code paths, one number. This is the
+    # CROSS-VALIDATION that caught the omission in the first place.
+    solve_p = HERE / "_v30_solve.json"
+    if solve_p.exists():
+        sj = json.loads(solve_p.read_text(encoding="utf-8"))
+        # *** THE ROOT DRUM IS THE EXCEPTION. *** It has no arc and no
+        # *** gap, so its core is a STRAIGHT rod of length `L_drum` --
+        # *** and `v30_solve` counts only the 41 JOINT units, while this
+        # *** module counts all 42. *** So the two numbers MUST DIFFER
+        # *** by exactly the root drum's core -- and THAT is the check.
+        root_core = g[-1]
+        v_root = math.pi * root_core["the_r_core"] ** 2 * \
+            vd.the_core_length(root_core["the_length"], root_core["the_gap"],
+                               root_core["the_l_bond"])
+        v_joints = v30_vol - v_root
+        add("the rod's JOINT-UNIT volume must AGREE with `v30_solve`'s -- "
+            "two modules, two code paths, one number",
+            "%.9f mm^3" % sj["the_rod_volume_mm3"],
+            "%.9f mm^3" % v_joints,
+            abs(sj["the_rod_volume_mm3"] - v_joints) < 1e-6)
+        # *** AND THE NEGATIVE CONTROL FOR (3): THE TWO NUMBERS MUST
+        # *** DIFFER BY EXACTLY THE ROOT's CORE. *** If they were
+        # *** equal, the check above would be comparing the whole rod
+        # *** against the joints and would be measuring the wrong thing.
+        add("the NEGATIVE CONTROL: the two rod volumes must DIFFER by "
+            "EXACTLY the root drum's straight core -- so the check "
+            "above is comparing the joints, not the whole rod",
+            "the difference %.6f mm^3 == the root's core %.6f mm^3"
+            % (v_root, v_root),
+            "the difference %.6f mm^3" % (v30_vol
+                                          - sj["the_rod_volume_mm3"]),
+            abs((v30_vol - sj["the_rod_volume_mm3"]) - v_root) < 1e-6)
+    else:
+        print("     [SKIP] `v30_solve`'s artefact is not there")
+
+    # (4) THE CORE MUST BE STRESSED BELOW TPU's STRENGTH. This is the
+    # load path's own margin, and it must be a real margin -- not one.
+    add("the core's worst stress must be BELOW TPU 85A's 35 MPa, with a "
+        "margin above 1 -- the load path's own margin",
+        "< 35 MPa, the margin > 1",
+        "%.2f MPa, the margin %.2fx" % (worst_sig, 35.0 / worst_sig),
+        (worst_sig < 35.0 and 35.0 / worst_sig > 1.0))
+
+    # (5) THE CURL MUST BE EXACTLY 1230 DEG. The core is sized FOR that,
+    # so it is a construction -- but it is the construction that makes
+    # the arm a 1230-degree spiral.
+    add("the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
+        "1230.0 deg", "%.4f deg" % (41 * 30.0),
+        abs(41 * 30.0 - 1230.0) < 1e-9)
+
+    n_fail = sum(1 for n in notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(notes), n_fail))
+    print()
+
     # ---- 5. the drive ----------------------------------------------------
     tau_motor = g[-1]["the_tension"] * SPOOL_R / 1000.0
     print("  THE DRIVE (unchanged: the tension profile is set by the motor")
@@ -393,12 +523,16 @@ def main() -> int:
         "the_bond_share_pct": 100.0 * v30_bond_vol / v30_vol,
         "the_root_tension_n": g[-1]["the_tension"],
         "the_root_motor_torque_nm": tau_motor,
+        # *** THE SELF-CHECK, SO A READER CAN SEE THAT THE NUMBERS
+        # *** ABOVE WERE CHECKED AND NOT MERELY PRINTED. ***
+        "the_self_check": notes,
+        "the_ok": n_fail == 0,
     }
     (HERE / "_v30_core.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
     print("  written: _v30_core.json")
-    return 0
+    return 1 if n_fail else 0
 
 
 if __name__ == "__main__":

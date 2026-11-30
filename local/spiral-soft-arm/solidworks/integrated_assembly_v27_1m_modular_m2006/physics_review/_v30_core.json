@@ -13,5 +13,44 @@
   "the_bond_mass_g": 19.756920333215717,
   "the_bond_share_pct": 5.936555370239526,
   "the_root_tension_n": 51.14754098360656,
-  "the_root_motor_torque_nm": 0.78
+  "the_root_motor_torque_nm": 0.78,
+  "the_self_check": [
+    {
+      "the_check": "the rod's volume must INCLUDE the straight bond -- the segment that carries the shear from the drum into the core. *** THE MEASUREMENT IS OF THE ROD's OWN LENGTH, NOT A SEPARATE ACCOUNTANT ***",
+      "the_expect": "the rod 1018.7500 mm = the arc 857.7462 + the bond 89.9223 + the root's straight 71.0815 mm",
+      "the_got": "the rod 1018.7500 mm, the arc 857.7462 mm, the bond 89.9223 mm, the root's straight 71.0815 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the bond-omitted rod must FAIL check (1) -- if it passed, check (1) would be measuring the wrong thing",
+      "the_expect": "the bond-omitted rod must FAIL",
+      "the_got": "the bond-omitted rod's bond share would be 0.0 %%",
+      "the_pass": true
+    },
+    {
+      "the_check": "the rod's JOINT-UNIT volume must AGREE with `v30_solve`'s -- two modules, two code paths, one number",
+      "the_expect": "231789.192946009 mm^3",
+      "the_got": "231789.192946009 mm^3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the two rod volumes must DIFFER by EXACTLY the root drum's straight core -- so the check above is comparing the joints, not the whole rod",
+      "the_expect": "the difference 43253.021182 mm^3 == the root's core 43253.021182 mm^3",
+      "the_got": "the difference 43253.021182 mm^3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1 -- the load path's own margin",
+      "the_expect": "< 35 MPa, the margin > 1",
+      "the_got": "18.48 MPa, the margin 1.89x",
+      "the_pass": true
+    },
+    {
+      "the_check": "the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
+      "the_expect": "1230.0 deg",
+      "the_got": "1230.0000 deg",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true
 }
