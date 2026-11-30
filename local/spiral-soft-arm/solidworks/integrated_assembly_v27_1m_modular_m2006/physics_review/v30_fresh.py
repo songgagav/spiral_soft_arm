@@ -169,12 +169,24 @@ def the_load(producer: str, artefact: str = None,
     if must_be_fresh:
         ok, _a, _s, why = the_freshness(producer, artefact, base=base)
         if not ok:
+            # *** THE MESSAGE MUST NAME THE PRODUCER's FILE, NOT THE
+            # *** PRODUCER'S NAME PLUS ".py". *** For the V29 the producer
+            # *** IS "_v29_cad.py", so the naive form printed
+            # *** "_v29_cad.py.py" -- a file that does not exist, in the
+            # *** one message that tells the reader what to run. *** A
+            # *** wrong instruction is worse than no instruction.
+            if producer.endswith(".py"):
+                _name = producer
+            elif producer.startswith("_"):
+                _name = producer + ".py"
+            else:
+                _name = "v30_%s.py" % producer
             raise RuntimeError(
                 "*** THE ARTEFACT %s IS STALE: %s ***\n"
-                "    Re-run %s.py before reading it. A stale artefact is a "
+                "    Re-run %s before reading it. A stale artefact is a "
                 "stale number, and a stale number is a wrong answer that "
                 "looks right."
-                % (art.name, why, producer))
+                % (art.name, why, _name))
     return _json.loads(art.read_text(encoding="utf-8"))
 
 
