@@ -1,5 +1,5 @@
 {
-  "the_ok": false,
-  "the_worst_interference_mm3": 0.08766091282874758,
+  "the_ok": true,
+  "the_worst_interference_mm3": 0.0,
   "the_worst_stress_mpa": 18.475061051909105
 }
