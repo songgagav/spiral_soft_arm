@@ -252,6 +252,23 @@ def build_the_drum(lay, j, r_face, r_bore, use_cache=True):
     return solid
 
 
+# *** THE DEGRADATION MUST BE COUNTED. *** `_cut_the_cavity` has three
+# *** paths that return the drum SOLID.  The first is BY DESIGN (the
+# *** tip's drums are 2.5 mm across -- there is nothing to hollow).  The
+# *** other two are FAILURES: the offset blew up, or no pocket could be
+# *** built, and the drum came back heavy with no record. *** A SOLID
+# *** DRUM IS HEAVIER THAN A HOLLOW ONE, so the mass would be
+# *** OVERSTATED -- and nothing counted it, so the module would report
+# *** success either way. *** THIS IS THE "CAUGHT EXCEPTION MUST NOT
+# *** BECOME A SUCCESSFUL RESULT" RULE, IN ITS QUIETEST FORM: the
+# *** degradation was not an exception, it was a `return`. *** See
+# *** [[a-duplicate-dict-key-is-a-defect-no-run-can-see]] for the same
+# *** shape -- a defect that only a source-level check can see.
+the_HOLLOWED = []
+the_SOLID_BY_DESIGN = []
+the_SOLID_FAILED = []
+
+
 def build_the_drum_cached(lay, j, r_face, r_bore, use_cache=True):
     """`build_the_drum`, cached on disk.
 
@@ -455,9 +472,19 @@ def _cut_the_cavity(solid, lay, j, r_bore, r_face):
     u = lay.unit(j)
     r_max = u.r_out_max
     if r_max < cad.SHELL_MIN_R_MM:
+        # *** BY DESIGN: the drum is too small to hollow. *** The tip's
+        # drums are 2.5 mm across. *** But it is COUNTED, so a drum that
+        # stops being small is noticed. ***
+        the_SOLID_BY_DESIGN.append(j)
         return solid
     prof, wall_now = _the_cavity_profile(r_max, cad.SHELL_WALL_MM, r_max)
     if prof is None:
+        # *** A FAILURE: the offset could not be built at any wall. ***
+        # *** The drum comes back SOLID, and SILENTLY. *** Now it is
+        # *** counted, so `v30_cad` can fail the build. ***
+        the_SOLID_FAILED.append((j, "the offset2D failed at every wall"))
+        print("     *** THE DRUM %d CAME BACK SOLID: the offset failed."
+              % j)
         return solid
 
     # the pocket's axial span: the drum's middle
@@ -476,7 +503,13 @@ def _cut_the_cavity(solid, lay, j, r_bore, r_face):
             continue
         inner.append((xl, p))
     if len(inner) < 2:
+        # *** A FAILURE: no pocket could be built at any station. ***
+        the_SOLID_FAILED.append((j, "only %d pocket station(s) could be built"
+                                 % len(inner)))
+        print("     *** THE DRUM %d CAME BACK SOLID: only %d pocket "
+              "station(s)." % (j, len(inner)))
         return solid
+    the_HOLLOWED.append(j)
 
     # ---- THE POCKET's CROSS-SECTION: the offset's lobe arc, from the
     # hub's face out to the shell. *** THREE POINTS BOUND IT: the
@@ -603,6 +636,14 @@ def main() -> int:
     # instead of the accumulated law's (14.02 mm). **Every V30 module
     # now calls `v30_layout.the_layout()`.**
     import v30_layout as vl
+    # *** THE HOLLOWING's COUNTERS MUST START EMPTY. *** They are
+    # *** module-level, so a second call to `main()` in the same
+    # *** process would DOUBLE-COUNT them -- and a count that grows
+    # *** when you run it twice is a count that measures the wrong
+    # *** thing. *** See [[a-check-that-is-not-counted-is-not-a-check]].
+    del the_HOLLOWED[:]
+    del the_SOLID_BY_DESIGN[:]
+    del the_SOLID_FAILED[:]
     lay = vl.the_layout()
     spine = Spine(lay)
     print("  THE SPINE: %d spans" % len(spine.spans))
@@ -812,6 +853,31 @@ def main() -> int:
           % ("PASS" if (worst < 1e-6 and not _n_fail_bool) else "FAIL",
              ("%.6f mm^3" % worst) if not _n_fail_bool
              else ("%d boolean(s) failed" % _n_fail_bool)))
+
+    # *** CHECK 5: NO DRUM MAY SILENTLY FAIL TO HOLLOW. *** The cavity
+    # *** is the biggest mass lever in the arm -- cutting it took the
+    # *** drums from 1763 g to 746 g. *** And `_cut_the_cavity` has two
+    # *** paths that return the drum SOLID with no record: the offset
+    # *** failing, and no pocket being buildable. *** A solid drum is
+    # *** HEAVIER, so the mass would be OVERSTATED -- and nothing
+    # *** counted it, so the module reported success either way. *** The
+    # *** degradation was not even an exception; it was a `return`. ***
+    # *** NOW IT IS COUNTED, AND A SILENT FAILURE FAILS THE BUILD. ***
+    _n_degraded = len(the_SOLID_FAILED)
+    add("NO DRUM MAY SILENTLY FAIL TO HOLLOW -- a drum that degrades to "
+        "solid is HEAVIER, so the mass would be overstated and nothing "
+        "would have said so",
+        "0 silent failures",
+        "%d silent failure(s): %s" % (_n_degraded, the_SOLID_FAILED)
+        if _n_degraded else
+        "%d hollowed, %d solid by design (r < %g mm)"
+        % (len(the_HOLLOWED), len(the_SOLID_BY_DESIGN),
+           cad.SHELL_MIN_R_MM),
+        _n_degraded == 0)
+    print("    [%s] 5   no drum silently failed to hollow: %d hollowed, "
+          "%d solid by design"
+          % ("PASS" if _n_degraded == 0 else "FAIL",
+             len(the_HOLLOWED), len(the_SOLID_BY_DESIGN)))
     print()
 
     n_fail = sum(1 for _n, _e, _g, ok in checks if not ok)
@@ -820,6 +886,12 @@ def main() -> int:
 
     out = {"the_rows": rows, "the_total_volume": vol,
            "the_worst_interference": worst,
+           # *** AND THE HOLLOWING IS COUNTED IN THE ARTEFACT TOO. ***
+           # *** A reader must be able to see HOW MANY drums were
+           # *** hollowed without re-running the build. ***
+           "the_n_hollowed": len(the_HOLLOWED),
+           "the_n_solid_by_design": len(the_SOLID_BY_DESIGN),
+           "the_solid_failed": [list(x) for x in the_SOLID_FAILED],
            "the_self_check": [{"the_check": n, "the_expect": e,
                                "the_got": g, "the_pass": ok}
                               for (n, e, g, ok) in checks],
