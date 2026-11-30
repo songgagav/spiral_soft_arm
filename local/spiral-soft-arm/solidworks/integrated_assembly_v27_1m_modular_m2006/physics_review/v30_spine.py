@@ -268,7 +268,7 @@ def main() -> int:
     # *** [[a-check-that-is-not-counted-is-not-a-check]].
     the_notes = []
 
-    def add(the_check, the_verdict):
+    def add(the_check, the_expect, the_got, the_verdict):
         """Record one check, and ACCUMULATE the overall verdict.
 
         *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** The first
@@ -283,6 +283,8 @@ def main() -> int:
         """
         nonlocal ok
         the_notes.append({"the_check": the_check,
+                          "the_expect": the_expect,
+                          "the_got": the_got,
                           "the_pass": bool(the_verdict)})
         ok = ok and bool(the_verdict)
         return the_verdict
@@ -299,7 +301,8 @@ def main() -> int:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    add('every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)', good)
+    add('every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)',
+        'the worst error < 1e-9 deg', 'the worst error %.3e deg (at the joint %d)' % (worst, worst_j), good)
     print("     [%s] every joint turns exactly 30 deg: the worst error %.2e"
           % ("PASS" if good else "FAIL", worst))
     print("           (at the joint %d; the turn is DERIVED from the"
@@ -319,7 +322,8 @@ def main() -> int:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    add("the arc's axial advance is the drum plus the gap", good)
+    add("the arc's axial advance is the drum plus the gap",
+        'the worst error < 1e-9 mm', 'the worst error %.3e mm (at the unit %d)' % (worst, worst_j), good)
     print("     [%s] the arc's axial advance is the drum plus the gap:"
           % ("PASS" if good else "FAIL"))
     print("           the worst error %.3e mm (at the unit %d)"
@@ -355,7 +359,8 @@ def main() -> int:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    add('the departure is 0 at the bond and the sag at the far face', good)
+    add('the departure is 0 at the bond and the sag at the far face',
+        'the worst error < 1e-9 mm', 'the worst error %.3e mm (at the unit %d)' % (worst, worst_j), good)
     print("     [%s] the departure is 0 at the bond and the sag at the"
           % ("PASS" if good else "FAIL"))
     print("           far face: the worst error %.3e mm (at the unit %d)"
@@ -365,7 +370,8 @@ def main() -> int:
     want = sum(u.length for u in lay.units) + sum(
         vl.the_span_gap(lay, j) for j in range(lay.unit_count))
     good = abs(sp.axial - want) < 1e-9
-    add("the spine's axial extent is the arm's material length", good)
+    add("the spine's axial extent is the arm's material length",
+        'the difference < 1e-9 mm', 'the spine %.6f mm, the layout %.6f mm' % (sp.axial, want), good)
     print("     [%s] the spine's axial extent is the arm's material:"
           % ("PASS" if good else "FAIL"))
     print("           the spine %.6f mm, the layout %.6f mm"
@@ -373,10 +379,84 @@ def main() -> int:
 
     # 5. THE TOTAL TURN
     good = abs(math.degrees(TH) * (lay.unit_count - 1) - 1230.0) < 0.01
-    add('the total turn is 1230 deg', good)
+    add('the total turn is 1230 deg',
+        '1230 deg +/- 0.01', '%.4f deg' % (math.degrees(TH) * (lay.unit_count - 1)), good)
     print("     [%s] the total turn is 1230 deg: %.4f"
           % ("PASS" if good else "FAIL",
              math.degrees(TH) * (lay.unit_count - 1)))
+
+    # ---- THE NEGATIVE CONTROLS ------------------------------------------
+    # *** THIS MODULE HAD NO NEGATIVE CONTROL AT ALL. *** Five checks,
+    # *** all of them SELF-CONSISTENCY checks -- they compare the spine
+    # *** against its own definitions. *** A self-consistency check is
+    # *** TRUE BY CONSTRUCTION if the definition and the implementation
+    # *** agree, so it proves the code was written consistently, and
+    # *** nothing more. *** That is worth having -- but a check that has
+    # *** never been shown to FAIL cannot be trusted to report a
+    # *** failure. *** See
+    # *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+    #
+    # *** CONTROL ONE: THE TURN. *** The turn is DERIVED from the axial
+    # *** relation, so it is 30 deg by construction -- and the check
+    # *** must notice if it ever stops being 30. *** So: ask for 30.001
+    # *** deg and the SAME comparison must fail. *** A comparison that
+    # *** accepts anything is not a comparison.
+    _ctl_turn = 0.0
+    _ctl_turn_j = -1
+    for j in range(lay.unit_count - 1):
+        a = sp.the_drum(j)["ang"]
+        b = sp.the_drum(j + 1)["ang"]
+        e = abs(math.degrees(b - a) - 30.001)
+        if e > _ctl_turn:
+            _ctl_turn = e
+            _ctl_turn_j = j
+    _ctl_ok = _ctl_turn >= 1e-9
+    add("the NEGATIVE CONTROL: the turn check must FAIL when it is "
+        "asked for 30.001 deg -- a comparison that accepts anything is "
+        "not a comparison",
+        "the worst error >= 1e-9",
+        "the worst error %.3e mm (at the joint %d)"
+        % (_ctl_turn, _ctl_turn_j),
+        _ctl_ok)
+    print("     [%s] the NEGATIVE CONTROL: the turn check fires"
+          % ("PASS" if _ctl_ok else "FAIL"))
+
+    # *** CONTROL TWO: THE SAG's PAIRING. *** This is THE defect that
+    # *** struck the V30 before -- the span j's sag paired with drum
+    # *** j+1's bore, which produced a slack of -14.0007 mm and was
+    # *** PRINTED under a heading that said "it holds". *** Here the
+    # *** pairing is: the departure is the sag at t = a1 (the drum's
+    # *** ROOT-WARD FACE) and at the span's END (t = a1 + a2) it is
+    # *** DIFFERENT -- because that point is the NEXT drum's face, along
+    # *** the arc. *** So the control measures the departure at the
+    # *** span's END and requires it to DIFFER from the sag. *** If it
+    # *** did NOT differ, the two would be interchangeable, and the
+    # *** pairing would not be a check at all. *** See
+    # *** [[v30-the-sag-belongs-to-the-drum-the-arc-passes-through]].
+    _ctl_sag = 0.0
+    _ctl_sag_j = -1
+    for j in range(lay.unit_count - 1):
+        u = sp.spans[j]
+        d = sp.the_drum(j)
+        nx, ny = -d["d"][1], d["d"][0]
+        p_end = sp.the_arc_point(j, u["a1"] + u["a2"])
+        e_end = abs((p_end[0] - d["p_tip"][0]) * nx
+                    + (p_end[1] - d["p_tip"][1]) * ny)
+        e = abs(e_end - u["sag"])
+        if e > _ctl_sag:
+            _ctl_sag = e
+            _ctl_sag_j = j
+    _ctl_sag_ok = _ctl_sag > 1e-6
+    add("the NEGATIVE CONTROL: the departure at the SPAN's END must "
+        "DIFFER from the sag at the drum's root-ward face -- if the two "
+        "were interchangeable, the sag's pairing would not be a check "
+        "(this is the pairing that gave -14.0007 mm when it was wrong)",
+        "the difference > 1e-6 mm",
+        "the worst difference %.6f mm (at the unit %d)"
+        % (_ctl_sag, _ctl_sag_j),
+        _ctl_sag_ok)
+    print("     [%s] the NEGATIVE CONTROL: the sag's pairing is a real "
+          "distinction" % ("PASS" if _ctl_sag_ok else "FAIL"))
     print()
 
     # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
