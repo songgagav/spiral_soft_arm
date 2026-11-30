@@ -65,6 +65,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import v30_fresh as vfresh  # *** A STALE ARTEFACT IS A WRONG ANSWER THAT LOOKS RIGHT ***
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -163,10 +164,9 @@ def main() -> int:
     import v30_drum as vd
     lay = vl.the_layout()
     _, g = vcore.the_geometry()
-    cad30 = json.loads((HERE / "_v30_cad.json").read_text(encoding="utf-8"))
+    cad30 = vfresh.the_load("cad")
     v29cad = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
-    core_json = json.loads((HERE / "_v30_core.json").read_text(
-        encoding="utf-8"))
+    core_json = vfresh.the_load("core")
     rows = {r["j"]: r for r in cad30["the_rows"]}
 
     # ==================================================================

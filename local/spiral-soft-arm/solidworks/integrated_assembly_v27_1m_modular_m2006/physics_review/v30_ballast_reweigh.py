@@ -65,6 +65,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import v30_fresh as vfresh  # *** A STALE ARTEFACT IS A WRONG ANSWER THAT LOOKS RIGHT ***
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -187,9 +188,9 @@ def the_v30_arm():
     defects that do not exist. See
     [[v30-the-rod-volume-omitted-the-straight-bond]].
     """
-    core = json.loads((HERE / "_v30_core.json").read_text(encoding="utf-8"))
-    cad = json.loads((HERE / "_v30_cad.json").read_text(encoding="utf-8"))
-    feas = json.loads((HERE / "_v30_feasibility.json").read_text(encoding="utf-8"))
+    core = vfresh.the_load("core")
+    cad = vfresh.the_load("cad")
+    feas = vfresh.the_load("feasibility")
     drum_vol = cad["the_total_volume"]
     v_core = core["the_rod_volume_mm3"]
     v_mat = drum_vol + v_core
