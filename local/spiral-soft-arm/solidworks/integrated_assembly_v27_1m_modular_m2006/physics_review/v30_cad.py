@@ -210,8 +210,14 @@ def build_the_drum(lay, j, r_face, r_bore, use_cache=True):
         # contract, so the floor can only ever RAISE the profile up to
         # the face the layout asked for -- never past it.  See
         # [[a-floor-that-overrides-the-contract]].
-        face = r_bore + v29_arm.END_WALL
-        r_out = max(prof, min(fl, face))
+        #
+        # *** AND IT IS NOW ONE FUNCTION, `v30_drum.the_face_radius`. ***
+        # *** The same law was hand-written here AND in
+        # *** `v30_drum.build_v30_drum` -- and only THIS copy was fixed
+        # *** on 2026-11-30, so the verify suite's sections 3 and 4 were
+        # *** still measuring the inflated faces. *** A third copy of a
+        # *** formula is the signal to make it a function.
+        r_out = vd.the_face_radius(prof, fl, r_bore)
         # *** AND THE HUB's FACE RADIUS FOLLOWS. *** The hub's waist is
         # filled in to `r_face`, but at the end faces the hub's radius
         # must be the SECTION's radius, not the inflated one -- so the

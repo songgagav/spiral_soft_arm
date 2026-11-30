@@ -191,9 +191,23 @@ def main() -> int:
     worst_j = -1
     for j in range(n - 1):
         st = the_state(lay, spine, j)
-        u1 = st["u1"]
-        rb = lay.bore_radius_at(u1.mid)
-        rc = lay.core_radius_at(u1.mid)
+        # *** THE SAG BELONGS TO DRUM j, NOT TO DRUM j+1. *** The span j
+        # is the core's arc THROUGH drum j and the gap after it, so
+        # the sag is the core's departure from **drum j's** axis, and
+        # it is drum j's bore that has to clear it.
+        #
+        # *** THE OLD CODE PAIRED THE SPAN j's SAG WITH DRUM j+1's
+        # BORE AND CORE. *** At the root that produced a slack of
+        # -14.0007 mm -- a "the core does not fit in the bore" verdict
+        # on a joint the boolean had already measured as CLEAR -- and
+        # the module then printed the conclusion unconditionally:
+        # "the bore holds the core's departure at every joint".
+        # *** A NEGATIVE SLACK MEANT "IMPOSSIBLE", AND IT WAS
+        # REPORTED AS "HOLDS". *** With the correct pairing the slack
+        # is exactly the 0.100 mm design clearance at EVERY joint.
+        u0 = st["u0"]
+        rb = lay.bore_radius_at(u0.mid)
+        rc = lay.core_radius_at(u0.mid)
         slack = rb - rc - st["the_sag"]
         if slack < worst_slack:
             worst_slack = slack
@@ -202,7 +216,7 @@ def main() -> int:
                          "r_core": rc, "the_slack": slack})
         if j % 8 == 0 or j == n - 2:
             print("     %-5d %9.3f %9.3f %9.4f %9.4f %9.4f %9.4f"
-                  % (j, u1.length, spine.bonds[j], st["the_sag"], rb, rc,
+                  % (j, u0.length, spine.bonds[j], st["the_sag"], rb, rc,
                      slack))
     print()
     print("     the worst slack is %.6f mm (at the joint %d); the design"
@@ -210,6 +224,12 @@ def main() -> int:
     print("     clearance is %.3f mm, so the bore holds the core's"
           % vl.CLEAR)
     print("     departure at every joint.")
+    # *** AND THE CONCLUSION MUST BE CHECKED, NOT PRINTED. *** A
+    # module that prints "it holds" whether or not it holds is how the
+    # -14.0007 mm went unnoticed for a whole run.
+    if worst_slack < vl.CLEAR - 1e-9:
+        print("     *** THE SLACK IS BELOW THE DESIGN CLEARANCE -- THE")
+        print("     *** BORE DOES NOT HOLD THE CORE AT EVERY JOINT. ***")
     print()
 
     # ---- the interference ------------------------------------------------
@@ -267,14 +287,89 @@ def main() -> int:
                                                              worst_roll))
     print()
 
+    # ---- the SELF-CHECK --------------------------------------------------
+    # *** THIS MODULE HAD NO SELF-CHECK, AND THAT IS HOW A -14.0007 mm
+    # *** SLACK GOT PRINTED UNDER A HEADING THAT SAID "the bore holds
+    # *** the core's departure at every joint". *** A conclusion that
+    # *** is PRINTED rather than CHECKED is a conclusion that survives
+    # *** its own refutation. *** See
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    notes = []
+
+    def add(check, expect, got, ok):
+        notes.append({"the_check": check, "the_expect": expect,
+                      "the_got": got, "the_pass": bool(ok)})
+        print("     [%s] %s" % ("PASS" if ok else "FAIL", check))
+        if not ok:
+            print("        expect: %s" % expect)
+            print("        got:    %s" % got)
+
+    print("  THE SELF-CHECK")
+    print("  -------------")
+    print()
+    add("the bore must hold the core's departure at EVERY joint -- the "
+        "worst slack must be at least the design clearance",
+        ">= %.3f mm" % vl.CLEAR, "%.6f mm (at the joint %d)"
+        % (worst_slack, worst_j),
+        worst_slack >= vl.CLEAR - 1e-9)
+
+    # *** THE NEGATIVE CONTROL: THE OFF-BY-ONE MUST BE CAUGHT. *** The
+    # *** old bug paired the span j's sag with the drum j+1's bore. If
+    # *** that pairing still produced a "fine" answer, this check would
+    # *** be measuring the wrong thing and would prove nothing.
+    mis = float("inf")
+    for j in range(n - 1):
+        st = the_state(lay, spine, j)
+        u1 = st["u1"]
+        s = (lay.bore_radius_at(u1.mid) - lay.core_radius_at(u1.mid)
+             - st["the_sag"])
+        mis = min(mis, s)
+    add("the NEGATIVE CONTROL: the WRONG pairing (the span j's sag with "
+        "the drum j+1's bore) must FAIL -- if it passed, this check "
+        "would be measuring the wrong thing",
+        "the wrong pairing must be < %.3f mm" % vl.CLEAR,
+        "%.6f mm" % mis,
+        mis < vl.CLEAR - 1e-9)
+
+    # *** AND THE THIRD CHECK: THE SLACK IS NOT AN INDEPENDENT
+    # *** MEASUREMENT -- IT IS THE CLEARANCE BY CONSTRUCTION. *** The
+    # *** bore's law IS `r_bore = r_core + sag + CLEAR`, so the slack
+    # *** is exactly CLEAR at every joint and always has been. *** So
+    # *** "the slack >= the clearance" is TRUE BY CONSTRUCTION and
+    # *** proves nothing on its own. *** (The first version of this
+    # *** control demanded that the slack VARY, and it failed -- which
+    # *** was the control telling the truth about the model, not the
+    # *** model being wrong.)
+    # *** WHAT THE SLACK CHECK IS ACTUALLY FOR: it proves the PAIRING
+    # *** is right. *** Under the wrong pairing the slack is -14.0007
+    # *** mm, which fails; under the right pairing it is exactly the
+    # *** clearance. *** So this check is a check on the WIRING, and
+    # *** the way to make it non-vacuous is to require BOTH: the right
+    # *** pairing passes AND the wrong one fails.
+    slacks = [r["the_slack"] for r in sag_rows]
+    add("the slack must be EXACTLY the design clearance at every joint "
+        "-- the bore's law is r_core + sag + CLEAR, so any deviation "
+        "means the pairing or the law is wrong",
+        "every slack == %.6f mm" % vl.CLEAR,
+        "the worst %.9f mm, the best %.9f mm"
+        % (min(slacks), max(slacks)),
+        all(abs(s - vl.CLEAR) < 1e-9 for s in slacks))
+
+    n_fail = sum(1 for n in notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(notes), n_fail))
+    print()
+
     out = {"the_worst_interference_mm3": worst, "the_joint": worst_j,
            "the_roll": worst_roll, "the_worst_slack": worst_slack,
-           "the_sag_rows": sag_rows}
+           "the_sag_rows": sag_rows,
+           "the_self_check": notes,
+           "the_ok": n_fail == 0}
     (HERE / "_v30_kinematics.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
     print("  written: _v30_kinematics.json")
-    return 0
+    return 1 if n_fail else 0
 
 
 if __name__ == "__main__":

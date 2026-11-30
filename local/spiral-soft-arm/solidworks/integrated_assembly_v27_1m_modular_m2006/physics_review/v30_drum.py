@@ -129,6 +129,37 @@ def the_wall(r_out_max):
     return min(WALL, WALL_FRAC * r_out_max)
 
 
+def the_face_radius(prof, fl, r_bore):
+    """THE DRUM's OUTER RADIUS AT A STATION -- THE ONE FACE LAW.
+
+    *** THIS IS THE AUTHORITY, AND IT IS CALLED FROM BOTH `v30_cad`
+    (the producer) AND `v30_drum.build_v30_drum` (the checker). ***
+
+    *** THE `max(prof, fl)` WAS THE SEVENTH FALSE PASS. *** `fl` is the
+    end face's floor, `r_face = r_bore + the_wall`, and `the_wall` is
+    1.5 mm at the root -- **FOUR TIMES `END_WALL` (0.30 mm)**. So
+    `max(prof, fl)` REPLACED the layout's face with a face up to
+    1.2 mm BIGGER, and the gap's law was sized for the layout's face,
+    so consecutive drums touched.
+
+    *** THE FLOOR MUST BE A FLOOR, NOT AN OVERRIDE. *** It may only
+    RAISE the profile up to the face the layout asked for -- never past
+    it. So it is CAPPED:
+
+        r_out = max(prof, min(fl, r_bore + END_WALL))
+
+    *** AND IT IS ONE FUNCTION, NOT TWO COPIES. *** The same law was
+    hand-written in `v30_cad` (fixed 2026-11-30) and in
+    `v30_drum.build_v30_drum` (NOT fixed, and used by the verify
+    suite's sections 3 and 4). *** The third copy of a formula is the
+    signal to make it a function. *** See
+    [[a-floor-that-overrides-the-contract]] and
+    [[the-third-copy-of-a-formula-is-the-signal-to-make-it-a-function]].
+    """
+    face = r_bore + v29_arm.END_WALL
+    return max(prof, min(fl, face))
+
+
 def the_unit_geometry(l_drum, l_gap, l_bond=0.0):
     """The unit's arc radius R, the drum's arc angle, and the sag.
 
@@ -608,7 +639,11 @@ def build_v30_drum(lay, j, r_face, r_bore, use_channel=True):
         if u.length - xl < ramp:
             f = 1.0 - (u.length - xl) / ramp
             fl = max(fl, r_face * (0.5 - 0.5 * math.cos(math.pi * f)))
-        r_out = max(prof, fl)
+        # *** THE FACE LAW IS `v30_drum.the_face_radius` -- ONE COPY. ***
+        # *** It used to say `max(prof, fl)`, which is the defect fixed
+        # *** in `v30_cad.py` on 2026-11-30 (the inflated end faces).
+        # *** See [[a-floor-that-overrides-the-contract]].
+        r_out = the_face_radius(prof, fl, r_bore)
         wires.append(cad._wire(the_hub_section(r_out, min(r_face, r_out)),
                                u.x_start + xl))
     solid = cq.Solid.makeLoft(wires, ruled=True)
