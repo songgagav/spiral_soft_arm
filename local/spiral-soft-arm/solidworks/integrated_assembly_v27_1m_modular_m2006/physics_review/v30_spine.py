@@ -258,6 +258,31 @@ def main() -> int:
     print("  THE CHECKS")
     print()
     ok = True
+    # *** THE CHECKS MUST BE COUNTED. *** The module printed each
+    # *** check's verdict and returned 0 or 1, but it never said HOW MANY
+    # *** checks there were -- so a check that was added and never wired
+    # *** in would be invisible. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    the_notes = []
+
+    def add(the_check, the_verdict):
+        """Record one check, and ACCUMULATE the overall verdict.
+
+        *** THE ACCUMULATION MUST BE INSIDE THIS FUNCTION. *** The first
+        *** version wrote `ok = ok and add(name, good)` -- and `and`
+        *** SHORT-CIRCUITS: once `ok` was False, `add` was never called
+        *** again, so the TALLY UNDER-COUNTED EXACTLY WHEN SOMETHING
+        *** FAILED. *** The normal run said "5 checks"; the run with one
+        *** deliberate failure said "4 checks, 1 failures". *** A tally
+        *** that shrinks when you break something is a tally that cannot
+        *** be trusted to report a failure. *** See
+        *** [[a-check-that-is-not-counted-is-not-a-check]].
+        """
+        nonlocal ok
+        the_notes.append({"the_check": the_check,
+                          "the_pass": bool(the_verdict)})
+        ok = ok and bool(the_verdict)
+        return the_verdict
 
     # 1. the angle between consecutive drums' axes -- DERIVED, not
     #    prescribed
@@ -271,7 +296,7 @@ def main() -> int:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    ok = ok and good
+    add('every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)', good)
     print("     [%s] every joint turns exactly 30 deg: the worst error %.2e"
           % ("PASS" if good else "FAIL", worst))
     print("           (at the joint %d; the turn is DERIVED from the"
@@ -291,7 +316,7 @@ def main() -> int:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    ok = ok and good
+    add("the arc's axial advance is the drum plus the gap", good)
     print("     [%s] the arc's axial advance is the drum plus the gap:"
           % ("PASS" if good else "FAIL"))
     print("           the worst error %.3e mm (at the unit %d)"
@@ -327,7 +352,7 @@ def main() -> int:
             worst = e
             worst_j = j
     good = worst < 1e-9
-    ok = ok and good
+    add('the departure is 0 at the bond and the sag at the far face', good)
     print("     [%s] the departure is 0 at the bond and the sag at the"
           % ("PASS" if good else "FAIL"))
     print("           far face: the worst error %.3e mm (at the unit %d)"
@@ -337,7 +362,7 @@ def main() -> int:
     want = sum(u.length for u in lay.units) + sum(
         vl.the_span_gap(lay, j) for j in range(lay.unit_count))
     good = abs(sp.axial - want) < 1e-9
-    ok = ok and good
+    add("the spine's axial extent is the arm's material length", good)
     print("     [%s] the spine's axial extent is the arm's material:"
           % ("PASS" if good else "FAIL"))
     print("           the spine %.6f mm, the layout %.6f mm"
@@ -345,15 +370,25 @@ def main() -> int:
 
     # 5. THE TOTAL TURN
     good = abs(math.degrees(TH) * (lay.unit_count - 1) - 1230.0) < 0.01
-    ok = ok and good
+    add('the total turn is 1230 deg', good)
     print("     [%s] the total turn is 1230 deg: %.4f"
           % ("PASS" if good else "FAIL",
              math.degrees(TH) * (lay.unit_count - 1)))
     print()
 
+    # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
+    # *** check must be added before the count is taken, or a check runs
+    # *** and is never counted. *** See
+    # *** [[a-check-that-is-not-counted-is-not-a-check]].
+    n_fail = sum(1 for n in the_notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(the_notes), n_fail))
+    print()
+
     out = {"the_arc_len": sp.arc_len, "the_axial": sp.axial,
            "the_turn_deg": math.degrees(TH) * (lay.unit_count - 1),
-           "the_worst_joint_error": worst}
+           "the_worst_joint_error": worst,
+           "the_self_check": the_notes, "the_ok": n_fail == 0}
     (HERE / "_v30_spine.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")

@@ -2,5 +2,28 @@
   "the_arc_len": 1018.7499779371243,
   "the_axial": 999.9999999996116,
   "the_turn_deg": 1229.9999999999998,
-  "the_worst_joint_error": 1.2434497875801753e-14
+  "the_worst_joint_error": 1.2434497875801753e-14,
+  "the_self_check": [
+    {
+      "the_check": "every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the arc's axial advance is the drum plus the gap",
+      "the_pass": true
+    },
+    {
+      "the_check": "the departure is 0 at the bond and the sag at the far face",
+      "the_pass": true
+    },
+    {
+      "the_check": "the spine's axial extent is the arm's material length",
+      "the_pass": true
+    },
+    {
+      "the_check": "the total turn is 1230 deg",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true
 }
