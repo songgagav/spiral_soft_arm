@@ -406,6 +406,49 @@ def the_angles(lay, lengths=None, gaps=None, bonds=None):
     return out
 
 
+def the_bore_at(x, mids, radii, sags, angles):
+    """THE BORE LAW -- THE ONE COPY.  `r_core + sag + CLEAR`, with the
+    TILT taken into account.
+
+    *** THE LAW IS PIECEWISE-CONSTANT PER UNIT. *** The sag, the angle
+    and the radius are all the UNIT's own -- so the bore jumps at every
+    unit boundary.  That is the law the layout's fixed point was solved
+    with, and it is the law the cache must reproduce.
+
+    *** THE UNIT IS FOUND BY ITS MID. *** At a unit's tip-ward face
+    the law still answers with THAT unit's bore, not the next one's --
+    and the next unit's bore is very different at the tip (the root
+    drum's own bore is 14.0173 mm and the drum above it is 27.4759
+    mm).  So this choice is not cosmetic.
+
+    *** AND THE TILTED SECTION IS CHECKED, NOT ASSUMED. *** The core
+    crosses the drum's end face at the angle `a1`, so its section there
+    is an ellipse with the semi-axis `r_core/cos(a1)`, and the bore
+    must clear it.
+
+    *** THIS FUNCTION IS CALLED BY BOTH THE HOLDER AND THE CACHE. *** A
+    second copy of a law is a second answer, and the two drift; see
+    [[v30-the-bore-law-has-three-copies-that-disagree]].
+    """
+    n = len(mids)
+    if x <= mids[0]:
+        j = 0
+    elif x >= mids[-1]:
+        j = n - 1
+    else:
+        j = 0
+        for i in range(1, n):
+            if x <= mids[i]:
+                j = i
+                break
+    rc = radii[j]
+    sag = sags[j]
+    a1 = angles[j]
+    radial = rc + sag
+    tilted = rc / max(1e-6, math.cos(a1))
+    return max(radial, tilted) + CLEAR
+
+
 class the_bore_law_holder:
     """The bore's law, with the sag VECTOR it uses.
 
@@ -460,13 +503,14 @@ class the_bore_law_holder:
         (The radial demand dominates at every drum of this layout, but
         the tilted one is a real constraint and it is checked, not
         assumed.)
+
+        *** IT IS THE SAME FUNCTION THE CACHE CALLS. *** The formula is
+        *** written ONCE, in `the_bore_at`; this method evaluates it at
+        *** the unit's own mid. *** See
+        *** [[v30-the-bore-law-has-three-copies-that-disagree]].
         """
-        rc = self.radii[j]
-        sag = self.sags[j]
-        a1 = self.angles[j]
-        radial = rc + sag
-        tilted = rc / max(1e-6, math.cos(a1))
-        return max(radial, tilted) + CLEAR
+        return the_bore_at(self.mids[j], self.mids, self.radii,
+                            self.sags, self.angles)
 
     def the_core(self, x):
         """The core's radius at x, from the holder's own radii."""
@@ -489,31 +533,24 @@ class the_bore_law_holder:
         return self.radii[-1]
 
     def __call__(self, x):
-        n = len(self.mids)
-        if x <= self.mids[0]:
-            sag = self.sags[0]
-        elif x >= self.mids[-1]:
-            sag = self.sags[-1]
-        else:
-            sag = self.sags[-1]
-            for i in range(1, n):
-                if x <= self.mids[i]:
-                    t = ((x - self.mids[i - 1])
-                         / max(1e-9, self.mids[i] - self.mids[i - 1]))
-                    sag = self.sags[i - 1] + t * (self.sags[i] - self.sags[i - 1])
-                    break
-        # the sag and the tilt are interpolated between the units
-        if x <= self.mids[0]:
-            j = 0
-        elif x >= self.mids[-1]:
-            j = len(self.mids) - 1
-        else:
-            j = 0
-            for i in range(1, len(self.mids)):
-                if x <= self.mids[i]:
-                    j = i
-                    break
-        return self.the_bore(j)
+        """The bore at x -- THE ONE LAW.
+
+        *** THE OLD CODE INTERPOLATED THE SAG AND THEN THREW IT AWAY,
+        *** using only the index. *** That is the same answer as
+        *** `the_bore_at`, so it is not a defect -- but the sag's
+        *** interpolation was dead code, and dead code that LOOKS like
+        *** the law is how the next copy drifted. *** Now there is one
+        *** function.
+        #***
+        #*** THE INDEX MUST BE THE UNIT THAT OWNS THE MATERIAL AT x. ***
+        #*** At a unit's tip-ward face the law answers with THAT unit's
+        #*** bore, NOT the next one's -- and at the tip the two are very
+        #*** different (the root drum's own bore is 14.0173 mm and the
+        #*** drum above it is 27.4759 mm). *** See
+        #*** [[v30-the-bore-law-has-three-copies-that-disagree]].
+        """
+        return the_bore_at(x, self.mids, self.radii, self.sags,
+                            self.angles)
 
 
 # ==========================================================================
@@ -640,26 +677,28 @@ def the_layout_from_cache(path):
         return radii[-1]
 
     def bore_law(x):
-        """THE TILT-AWARE BORE LAW -- the same one `the_bore_law_holder`
-        builds, so the cached layout behaves exactly like the solved
-        one."""
-        n = len(mids)
-        if x <= mids[0]:
-            j = 0
-        elif x >= mids[-1]:
-            j = n - 1
-        else:
-            j = 0
-            for i in range(1, n):
-                if x <= mids[i]:
-                    j = i
-                    break
-        rc = core_law(x)
-        sag = sags[j]
-        a1 = angles[j]
-        radial = rc + sag
-        tilted = rc / max(1e-6, math.cos(a1))
-        return max(radial, tilted) + CLEAR
+        """THE BORE LAW -- *** THE SAME ONE THE SOLVE USED. ***
+
+        *** THIS WAS A FIFTH COPY, AND A DIFFERENT ONE. *** It claimed
+        *** "the same one `the_bore_law_holder` builds", but it did NOT:
+        *** it took `rc = core_law(x)` -- the radius INTERPOLATED
+        *** between the units -- while the holder uses each unit's own
+        *** radius. *** So the two disagreed by up to **0.7390 mm**.
+
+        *** AND THE CONSEQUENCE WAS A REPRODUCIBILITY FAILURE. *** The
+        *** layout is SOLVED with the holder's law, so it satisfies its
+        *** own invariant under that law (0 violations). *** Under THIS
+        *** copy there was **1 violation** -- the root drum's tip-ward
+        *** face. *** So a layout that was solved and the SAME layout
+        *** reloaded from the cache answered DIFFERENT questions. *** A
+        *** cache that re-implements its subject's law is a second
+        *** answer, and the two drift. *** See
+        *** [[v30-the-bore-law-has-three-copies-that-disagree]].
+        #***
+        #*** SO THE LAW IS NOW CALLED FROM ONE PLACE. *** `the_bore_at`
+        #*** is the SAME function the holder uses.
+        """
+        return the_bore_at(x, mids, radii, sags, angles)
 
     return v29_arm.Layout29(
         unit_count=len(units), dtheta_deg=v29_arm.DTHETA_DEG,
@@ -895,6 +934,35 @@ def main() -> int:
     add('every span turns exactly 30 deg', turn_ok)
     print("     [%s] every span turns exactly 30 deg: the worst error %.2e"
           % ("PASS" if turn_ok else "FAIL", turn_err))
+
+    # *** THE CACHE MUST REBUILD THE LAYOUT WITH THE LAW THAT SOLVED
+    # *** IT. *** This is the check for the defect fixed on 2026-11-30:
+    # *** the cache had its OWN copy of the bore law, which took the
+    # *** radius INTERPOLATED between the units while the holder takes
+    # *** each unit's own -- so the two disagreed by up to 0.7390 mm, and
+    # *** a layout that was SOLVED and the SAME layout RELOADED answered
+    # *** different questions. *** See
+    # *** [[v30-the-bore-law-has-three-copies-that-disagree]].
+    #
+    # *** THE RULE: A CACHE MUST REBUILD ITS SUBJECT WITH THE SAME
+    # *** FUNCTION THAT BUILT IT. *** A cache that re-implements the law
+    # *** is a second answer, and the two drift.
+    _holder = the_bore_law_holder(lay)
+    _worst_law = 0.0
+    for _k in range(601):
+        _x = lay.length_mm * _k / 600.0
+        _d = abs(lay.bore_radius_at(_x) - _holder(_x))
+        if _d > _worst_law:
+            _worst_law = _d
+    _law_ok = _worst_law < 1e-9
+    add('the CACHE must rebuild the layout with the SAME bore law that '
+        'solved it -- a solved layout and a reloaded one must answer '
+        'identically', _law_ok)
+    print("     [%s] the cache's bore law is the one the solve used: the "
+          "biggest disagreement %.2e mm"
+          % ("PASS" if _law_ok else "FAIL", _worst_law))
+    print("           (the cache had its OWN copy, which disagreed by up "
+          "to 0.7390 mm)")
     print()
 
     # *** THE TALLY IS THE LAST THING BEFORE THE ARTEFACT. *** Every
