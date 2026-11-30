@@ -455,7 +455,6 @@ def main() -> int:
            "the_bond_share_pct": 100.0 * v_bond / v if v > 0.0 else 0.0,
            "the_tight": tight, "the_rows": rows,
            "the_self_check": the_notes, "the_ok": n_fail == 0,
-           "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail}
     (HERE / "_v30_solve.json").write_text(

@@ -221,6 +221,67 @@ def the_self_check() -> int:
         "2 copies found", "%d found" % len(_ctl_found),
         len(_ctl_found) == 2)
 
+    # *** AND NO ARTEFACT MAY CARRY A DUPLICATE DICT KEY. *** Six of
+    # *** the V30's modules had `"the_ok"` TWICE in the same dict --
+    # *** a patch script that ran twice. *** In Python the LAST one
+    # *** silently wins, so a duplicate key means one of two values is
+    # *** discarded without a trace. *** Here the two happened to be
+    # *** IDENTICAL (`n_fail == 0` both times), so no wrong answer was
+    # *** produced -- but "it happened to be identical" is not a
+    # *** property that survives the next edit. *** AND A DUPLICATE KEY
+    # *** IS A STRUCTURAL DEFECT THAT A RUN CANNOT DETECT: the JSON
+    # *** that is written is a correct JSON with no duplicate in it, so
+    # *** EVERY check that reads the artefact passes. *** Only a scan
+    # *** of the SOURCE finds it. *** See
+    # *** [[a-scanner-must-read-the-source-not-an-import]].
+    import ast as _ast
+    import collections as _collections
+    _dups = []
+    for _m in _the_modules:
+        _p = HERE / (_m + ".py")
+        if not _p.exists():
+            continue
+        try:
+            _tree = _ast.parse(_p.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        for _node in _ast.walk(_tree):
+            if not isinstance(_node, _ast.Dict):
+                continue
+            _seen = _collections.Counter(
+                k.value for k in _node.keys
+                if isinstance(k, _ast.Constant) and isinstance(k.value, str))
+            for _k, _c in _seen.items():
+                if _c > 1:
+                    _dups.append("%s line %d: the key %r appears %d times"
+                                 % (_m, _node.lineno, _k, _c))
+    add("NO ARTEFACT's DICT MAY CARRY A DUPLICATE KEY -- a duplicate is "
+        "silently resolved by the last one winning, and the JSON that is "
+        "written hides it completely",
+        "no duplicate keys", "%d duplicate(s)" % len(_dups),
+        len(_dups) == 0)
+    for _d in _dups:
+        print("        *** %s" % _d)
+
+    # *** AND THE NEGATIVE CONTROL FOR THAT SCAN TOO. *** A scanner
+    # *** that finds nothing because it is broken is a check that
+    # *** passes because it is vacuous.
+    _ctl_tree = _ast.parse("d = {'the_ok': 1, 'the_ok': 2}\n")
+    _ctl_dups = []
+    for _node in _ast.walk(_ctl_tree):
+        if isinstance(_node, _ast.Dict):
+            _seen = _collections.Counter(
+                k.value for k in _node.keys
+                if isinstance(k, _ast.Constant) and isinstance(k.value, str))
+            for _k, _c in _seen.items():
+                if _c > 1:
+                    _ctl_dups.append(_k)
+    add("the NEGATIVE CONTROL: the duplicate-key scanner must FIND a "
+        "duplicate when there is one -- otherwise it is a scanner that "
+        "cannot fail",
+        "1 duplicate found", "%d found" % len(_ctl_dups),
+        len(_ctl_dups) == 1)
+
     n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
     print("     %d checks, %d failures" % (len(notes), n_fail))

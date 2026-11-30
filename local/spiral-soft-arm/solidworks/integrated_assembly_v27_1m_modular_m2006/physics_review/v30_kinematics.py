@@ -405,7 +405,6 @@ def main() -> int:
            "the_sag_rows": sag_rows,
            "the_self_check": notes,
            "the_ok": n_fail == 0,
-           "the_ok": n_fail == 0,
            "the_n_checks": len(notes),
            "the_n_failures": n_fail}
     (HERE / "_v30_kinematics.json").write_text(

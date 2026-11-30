@@ -380,7 +380,6 @@ def main() -> int:
            "the_accumulated": {"the_total": tot_acc, "the_worst": worst_acc},
            "the_rows": rows,
            "the_self_check": the_notes, "the_ok": n_fail == 0,
-           "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail}
     (HERE / "_v30_moment.json").write_text(

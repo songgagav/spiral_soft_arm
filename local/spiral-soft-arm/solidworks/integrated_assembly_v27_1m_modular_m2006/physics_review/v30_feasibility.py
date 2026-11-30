@@ -342,7 +342,6 @@ def main() -> int:
                             " at BOTH ends; the old study used a"
                             " SUPERSEDED arcentred sag and a 1.5 mm wall",
            "the_self_check": the_notes, "the_ok": n_fail == 0,
-           "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail}
     (HERE / "_v30_feasibility.json").write_text(
