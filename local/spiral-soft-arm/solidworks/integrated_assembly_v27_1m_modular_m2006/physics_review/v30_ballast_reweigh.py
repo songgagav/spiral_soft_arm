@@ -836,6 +836,15 @@ def main() -> int:
         "the_uncertainty": {"the_arm_g": arm_unc, "the_bay_g": bay_unc,
                             "the_density_g": dens_unc,
                             "the_total_g": total_unc},
+        # *** THE CHECKS GO UNDER THE SAME KEY AS EVERY OTHER MODULE. ***
+        # *** This module was the ONLY one that filed them under
+        # *** `the_regression`, so a reader scanning the artefacts for
+        # *** `the_self_check` -- which every other one of the fourteen
+        # *** uses -- would have found this module's seven checks
+        # *** MISSING, and would have read a missing key as "no
+        # *** failures". *** See
+        # *** [[every-artefact-must-carry-the-same-three-keys]].
+        "the_self_check": notes,
         "the_regression": notes,
         # *** THE SAME THREE KEYS, EVERYWHERE. *** A reader must not have
         # *** to know which subset a given module happens to use. *** See
