@@ -170,7 +170,16 @@ def the_v29_arm():
     # *** existed. *** See
     # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
     cad = vfresh.the_load("_v29_cad.py")
-    base = json.loads(BASE_FILE.read_text(encoding="utf-8"))
+    # *** AND THE BASELINE GOES THROUGH THE GUARD TOO. *** The V29's
+    # *** CAD right above is guarded, but the BASELINE -- the V29's
+    # *** OWN arm's mass -- was read with a bare `read_text`. *** So
+    # *** one of the two numbers in the comparison was protected and
+    # *** the other was not, and the unprotected one is the one the
+    # *** whole module exists to compare against. *** A guard that
+    # *** covers one read and not the next leaves the module holding
+    # *** two different V29s. *** See
+    # *** [[the-v29-cad-artefact-was-stale-and-nobody-checked]].
+    base = vfresh.the_load("_v29_ballast.py")
     return {"the_name": "the V29 (TPU 95A, 42 barrel drums)",
             "the_mass_g": base["arm_mass_g"],
             "the_displaced_mm3": base["arm_displaced_volume_mm3"],
@@ -352,7 +361,16 @@ def main() -> int:
                       "the_got": got, "the_pass": bool(ok),
                       "the_kind": kind})
 
-    base = json.loads(BASE_FILE.read_text(encoding="utf-8"))
+    # *** AND THE BASELINE GOES THROUGH THE GUARD TOO. *** The V29's
+    # *** CAD right above is guarded, but the BASELINE -- the V29's
+    # *** OWN arm's mass -- was read with a bare `read_text`. *** So
+    # *** one of the two numbers in the comparison was protected and
+    # *** the other was not, and the unprotected one is the one the
+    # *** whole module exists to compare against. *** A guard that
+    # *** covers one read and not the next leaves the module holding
+    # *** two different V29s. *** See
+    # *** [[the-v29-cad-artefact-was-stale-and-nobody-checked]].
+    base = vfresh.the_load("_v29_ballast.py")
     arms = {"V29": the_v29_arm(), "V30": the_v30_arm()}
     motors = {"M2006": the_motor_delta("M2006"),
               "M3508": the_motor_delta("M3508")}

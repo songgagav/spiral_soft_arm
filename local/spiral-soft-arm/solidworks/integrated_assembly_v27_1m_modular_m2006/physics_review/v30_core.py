@@ -83,6 +83,7 @@ import v29_arm
 import v30_layout as vl
 import v30_drum as vd
 import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
+import v30_fresh as vfresh  # *** THE ARTEFACT's FRESHNESS GUARD ***
 
 
 E = vconst.E
@@ -479,20 +480,37 @@ def main() -> int:
     # *** AND THE ARTEFACT MUST MATCH THE LIVE COMPUTATION. *** The
     # *** JSON is still written -- it is what the other modules and
     # *** the reader read -- but it must not be a SECOND answer.
-    solve_p = HERE / "_v30_solve.json"
-    if solve_p.exists():
-        sj = json.loads(solve_p.read_text(encoding="utf-8"))
+    #
+    # *** AND IT MUST BE FRESH. *** This read was UNGUARDED: the file
+    # *** was read if it happened to exist, and the comparison was
+    # *** made against whatever was in it. *** `_v30_solve.json` was
+    # *** 1394 s OLDER than `v30_solve.py` when this was found -- so
+    # *** the check was comparing a live computation against a stale
+    # *** file, and the file was the one the OTHER modules read. *** A
+    # *** cross-validation that reads a file is stale by design; see
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    #
+    # *** AND THE FIX IS TO GO THROUGH THE GUARD, WHICH RAISES. *** A
+    # *** warning scrolls past; a raise does not. *** If the artefact is
+    # *** stale, this module must REFUSE to certify the agreement rather
+    # *** than certify it against an old number.
+    try:
+        sj = vfresh.the_load("solve")
+    except RuntimeError as _exc:
+        add("the ARTEFACT `_v30_solve.json` must be FRESH -- otherwise "
+            "the cross-validation below compares a live computation "
+            "against a stale file, and the file is what the other "
+            "modules read",
+            "the artefact is newer than `v30_solve.py`",
+            str(_exc).split("\n")[0], False)
+        sj = None
+    if sj is not None:
         add("the ARTEFACT `_v30_solve.json` must MATCH the live code -- "
             "otherwise the file is a second answer, and everything that "
             "reads it is reading a stale number",
             "%.9f mm^3" % sj_v,
             "%.9f mm^3" % sj.get("the_rod_volume_mm3", float("nan")),
             abs(sj.get("the_rod_volume_mm3", float("nan")) - sj_v) < 1e-6)
-    else:
-        add("the ARTEFACT `_v30_solve.json` must EXIST -- it is what "
-            "the other modules read, and a missing file is a missing "
-            "answer",
-            "the file is there", "MISSING", False)
 
     # (4) THE CORE MUST BE STRESSED BELOW TPU's STRENGTH. This is the
     # load path's own margin, and it must be a real margin -- not one.
