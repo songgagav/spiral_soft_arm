@@ -100,6 +100,66 @@ def the_tensions(n):
 # *** `v30_layout`, which owns the fixed point.
 
 
+def the_joint_units():
+    """THE 41 JOINT UNITS -- the ONE computation of the core's law.
+
+    *** THIS IS THE CODE PATH `v30_core` CROSS-VALIDATES AGAINST. ***
+    *** It used to read `_v30_solve.json` -- a FILE -- and a file goes
+    *** STALE: if `v30_solve.py` is edited and not re-run, the
+    *** cross-validation compares the reader against an OLD number and
+    *** still reports "two modules agree". *** That is the STALE-COPY
+    *** family again, in its newest dress: the check measures a COPY
+    *** instead of the thing.
+    ***
+    *** So the law is computed ONCE, HERE, and both modules call it.
+    *** `main()` calls it too -- so there is no second path to drift.
+    *** See [[v30-a-second-copy-of-the-drum-kept-the-old-face-law]].
+    """
+    lay = vl.the_layout(verbose=False)
+    n = lay.unit_count
+    lengths = [u.length for u in lay.units]
+    gaps = [vl.the_span_gap(lay, j) for j in range(n)]
+    m_acc = vl.the_accumulated_moments(lay)
+    radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
+
+    rows = []
+    worst = 0.0
+    total = 0.0
+    for j in range(n - 1):
+        R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], bonds[j])
+        # *** THE FREE SPAN IS THE WHOLE ARC. *** The bond is at the
+        # *** drum's TIP-ward face, so the arc begins at the bond's
+        # *** END -- subtracting the bond again is the bug that gave
+        # *** 50.45 MPa. *** See [[v30-the-bond-was-counted-twice-in-
+        # *** the-free-span]].
+        l_free = R * TH
+        sig = 4.0 * m_acc[j] / (math.pi * radii[j] ** 3)
+        worst = max(worst, sig)
+        total += DTHETA
+        rows.append({"j": j, "the_m": m_acc[j], "the_l_free": l_free,
+                     "r": radii[j], "the_stress": sig,
+                     "the_bond": bonds[j], "the_sag": sag})
+
+    # *** THE ROD's LENGTH IS THE ARC's LENGTH, NOT THE CHORD, AND THE
+    # *** ROD IS NOT ONLY THE ARC. *** The core is CONTINUOUS: where
+    # *** the arc meets the drum it has a STRAIGHT run of length
+    # *** `L_bond`, and the arc's axial reach is only
+    # *** `(L_drum - L_bond) + L_gap`, so the arc does NOT cover the
+    # *** bond. *** The rod's length per unit is `L_bond + L_free`.
+    # *** Omitting the bond under-counts 89.9 mm of core (19.8 g).
+    # *** See [[v30-the-rod-volume-omitted-the-straight-bond]].
+    v, v_bond = vd.the_core_volume([r["r"] for r in rows], lengths,
+                                    gaps, bonds)
+    return {"the_rows": rows, "the_rod_volume_mm3": v,
+            "the_bond_volume_mm3": v_bond,
+            "the_worst_stress_mpa": worst,
+            "the_total_curl_deg": total, "the_layout": lay,
+            "the_lengths": lengths, "the_gaps": gaps,
+            "the_bonds": bonds, "the_radii": radii,
+            "the_moments": m_acc}
+
+
+
 def main() -> int:
     print("=" * 78)
     print("V30's RE-SOLVE: THE ACCUMULATED CORE LAW")
@@ -163,32 +223,26 @@ def main() -> int:
           % ("joint", "M_acc", "L_free", "r_core", "the V29's",
              "sigma", "the bond"))
     print()
-    lengths = [u.length for u in lay.units]
-    gaps = [vl.the_span_gap(lay, j) for j in range(n)]
-    m_acc = vl.the_accumulated_moments(lay)
-    radii, bonds = vl.the_core_radii(lay, lengths, gaps, m_acc)
-
-    rows = []
-    worst = 0.0
-    total = 0.0
-    for j in range(n - 1):
-        r = radii[j]
-        lb = bonds[j]
-        R, a1, sag = vd.the_unit_geometry(lengths[j], gaps[j], lb)
-        # *** THE FREE SPAN IS THE WHOLE ARC. *** The bond is at the
-        # drum's TIP-ward face, so the arc begins at the bond's END --
-        # subtracting the bond again is the bug that gave 50.45 MPa.
-        l_free = R * TH
-        sig = 4.0 * m_acc[j] / (math.pi * r ** 3)
-        worst = max(worst, sig)
-        total += DTHETA
-        rows.append({"j": j, "the_m": m_acc[j], "the_l_free": l_free,
-                     "r": r, "the_stress": sig, "the_bond": lb,
-                     "the_sag": sag})
-        if j % 7 == 0 or j == n - 2:
+    # *** THE LAW IS COMPUTED ONCE, IN `the_joint_units()`. *** This
+    # *** module used to run its OWN copy of the loop, and `v30_core`
+    # *** cross-validated against the JSON this module wrote -- so a
+    # *** change to the law in ONE place would leave the other running
+    # *** on a stale number. *** One path now. ***
+    _ju = the_joint_units()
+    lengths = _ju["the_lengths"]
+    gaps = _ju["the_gaps"]
+    bonds = _ju["the_bonds"]
+    radii = _ju["the_radii"]
+    m_acc = _ju["the_moments"]
+    rows = _ju["the_rows"]
+    worst = _ju["the_worst_stress_mpa"]
+    total = _ju["the_total_curl_deg"]
+    for _row in rows:
+        if _row["j"] % 7 == 0 or _row["j"] == n - 2:
             print("     %-5d %10.2f %10.3f %10.4f %10.4f %10.2f %10.3f"
-                  % (j, m_acc[j], l_free, r, _v29_local[j],
-                     sig, lb))
+                  % (_row["j"], _row["the_m"], _row["the_l_free"],
+                     _row["r"], _v29_local[_row["j"]],
+                     _row["the_stress"], _row["the_bond"]))
     print()
     print("     the total curl (over %d joints)  %10.2f deg" % (n - 1,
                                                                  total))
@@ -255,8 +309,8 @@ def main() -> int:
     # *** bond. *** The rod's length per unit is `L_bond + L_free`.
     # *** Omitting the bond under-counts 89.9 mm of core (19.8 g).
     # *** See [[v30-the-rod-volume-omitted-the-straight-bond]].
-    v, v_bond = vd.the_core_volume([r["r"] for r in rows], lengths,
-                                    gaps, bonds)
+    v = _ju["the_rod_volume_mm3"]
+    v_bond = _ju["the_bond_volume_mm3"]
     print("     the rod's volume %10.1f mm^3  (%.2f g in TPU 85A)"
           % (v, v * 1.21e-3))
     print("     the bond's share %10.1f mm^3  (%.2f g) -- it is the"

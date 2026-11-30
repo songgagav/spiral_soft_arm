@@ -40,6 +40,12 @@
       "the_pass": true
     },
     {
+      "the_check": "the ARTEFACT `_v30_solve.json` must MATCH the live code -- otherwise the file is a second answer, and everything that reads it is reading a stale number",
+      "the_expect": "231789.192946009 mm^3",
+      "the_got": "231789.192946009 mm^3",
+      "the_pass": true
+    },
+    {
       "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1 -- the load path's own margin",
       "the_expect": "< 35 MPa, the margin > 1",
       "the_got": "18.48 MPa, the margin 1.89x",
