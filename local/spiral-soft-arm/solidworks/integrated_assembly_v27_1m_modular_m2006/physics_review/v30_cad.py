@@ -137,7 +137,15 @@ def _the_signature(lay, j, r_face, r_bore) -> str:
         # the cache would hand back the DEFECTIVE drums and every check
         # would pass on a part that is not the one that gets printed.
         # See [[v30-the-end-faces-were-inflated-not-the-layouts]].
-        "v30.drum.3",
+        # *** AND IT IS "v30.drum.4" NOW: the cavity's plan and cut
+        # *** were separated (2026-11-30), and the plan says what the
+        # *** drum's cavity SHOULD be. *** The SHAPE is unchanged, but
+        # *** the cache must still be invalidated: the plan and the
+        # *** cut are now compared against each other, and a drum from
+        # *** the OLD cache was cut by the OLD code. *** A cache is
+        # *** invalidated by the thing it caches -- see
+        # *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
+        "v30.drum.4",
         "%d" % lay.unit_count,
         "%.9f" % lay.unit(j).length,
         "%.9f" % lay.unit(j).x_start,
@@ -264,8 +272,15 @@ def build_the_drum(lay, j, r_face, r_bore, use_cache=True):
 # *** degradation was not an exception, it was a `return`. *** See
 # *** [[a-duplicate-dict-key-is-a-defect-no-run-can-see]] for the same
 # *** shape -- a defect that only a source-level check can see.
-the_HOLLOWED = []
-the_SOLID_BY_DESIGN = []
+#
+# *** AND THE COUNTS ARE SETS, NOT LISTS. *** A drum can be built more
+# *** than once in a run (the interference check builds each drum for
+# *** three rolls), so a LIST would DOUBLE-COUNT and the "how many
+# *** drums are hollowed" number would be a count of BUILDS, not of
+# *** DRUMS. *** A SET OF DRUM INDICES COUNTS DRUMS. *** See
+# *** [[a-check-that-is-not-counted-is-not-a-check]].
+the_HOLLOWED = set()
+the_SOLID_BY_DESIGN = set()
 the_SOLID_FAILED = []
 
 
@@ -428,6 +443,56 @@ def _the_profile_radius(table, deg: float) -> float:
     return r0 + (r1 - r0) * t
 
 
+def _the_cavity_plan(lay, j):
+    """What the drum j's cavity SHOULD be: the profile and the stations.
+
+    *** THE PLAN IS SEPARATE FROM THE CUT, ON PURPOSE. *** The plan
+    *** answers "is this drum hollowed, and if not, why?" -- and it can
+    *** be computed for a drum that was LOADED FROM THE CACHE, without
+    *** cutting anything. *** THAT MATTERS: the counters used to live
+    *** inside `_cut_the_cavity`, so a drum that came from the cache
+    *** never reached them -- and the check would have read
+    *** "0 hollowed" and PASSED. *** THAT IS A VACUOUS CHECK: it
+    *** measures the number of times a function ran, not the shape of
+    *** the part. *** See
+    *** [[a-check-that-is-not-counted-is-not-a-check]] and
+    *** [[a-check-must-measure-the-artefact-not-a-copy-of-it]].
+
+    Returns ``(kind, detail)`` where `kind` is one of:
+      * ``"hollow"``     -- it will be hollowed
+      * ``"by_design"``  -- the drum is too small to hollow
+      * ``"failed"``     -- it CANNOT be hollowed (and must not be
+                             allowed to pass silently)
+    """
+    import _v29_cad as cad
+    u = lay.unit(j)
+    r_max = u.r_out_max
+    if r_max < cad.SHELL_MIN_R_MM:
+        return ("by_design",
+                "r_out_max %.3f mm < %.1f mm" % (r_max, cad.SHELL_MIN_R_MM))
+    prof, wall_now = _the_cavity_profile(r_max, cad.SHELL_WALL_MM, r_max)
+    if prof is None:
+        return ("failed", "the offset2D failed at every wall")
+    inner = []
+    for xl in u.stations():
+        r_out = u.outer_radius(xl)
+        if r_out < r_max * 0.92:
+            continue                      # the ends taper to a knife edge
+        p, _w = _the_cavity_profile(r_out, wall_now, r_out)
+        if p is None:
+            continue
+        # the pocket must have room in the lobe, and the lobe must be
+        # wide enough at this station for a pocket to be a pocket
+        r_lobe = _the_profile_radius(p, 0.0)
+        if r_lobe <= r_max * 0.6:
+            continue
+        inner.append((xl, p))
+    if len(inner) < 2:
+        return ("failed", "only %d pocket station(s) could be built"
+                % len(inner))
+    return ("hollow", "%d pocket station(s)" % len(inner))
+
+
 def _cut_the_cavity(solid, lay, j, r_bore, r_face):
     """Cut the drum's hollow cavity, in the drum's own frame.
 
@@ -471,21 +536,22 @@ def _cut_the_cavity(solid, lay, j, r_bore, r_face):
     import _v29_cad as cad
     u = lay.unit(j)
     r_max = u.r_out_max
-    if r_max < cad.SHELL_MIN_R_MM:
+    kind, detail = _the_cavity_plan(lay, j)
+    if kind == "by_design":
         # *** BY DESIGN: the drum is too small to hollow. *** The tip's
         # drums are 2.5 mm across. *** But it is COUNTED, so a drum that
         # stops being small is noticed. ***
-        the_SOLID_BY_DESIGN.append(j)
+        the_SOLID_BY_DESIGN.add(j)
         return solid
+    if kind == "failed":
+        # *** A FAILURE: the drum comes back SOLID, and SILENTLY. ***
+        # *** Now it is counted, so `v30_cad` can fail the build. ***
+        the_SOLID_FAILED.append((j, detail))
+        print("     *** THE DRUM %d CAME BACK SOLID: %s." % (j, detail))
+        return solid
+    the_HOLLOWED.add(j)
+
     prof, wall_now = _the_cavity_profile(r_max, cad.SHELL_WALL_MM, r_max)
-    if prof is None:
-        # *** A FAILURE: the offset could not be built at any wall. ***
-        # *** The drum comes back SOLID, and SILENTLY. *** Now it is
-        # *** counted, so `v30_cad` can fail the build. ***
-        the_SOLID_FAILED.append((j, "the offset2D failed at every wall"))
-        print("     *** THE DRUM %d CAME BACK SOLID: the offset failed."
-              % j)
-        return solid
 
     # the pocket's axial span: the drum's middle
     inner = []
@@ -503,13 +569,16 @@ def _cut_the_cavity(solid, lay, j, r_bore, r_face):
             continue
         inner.append((xl, p))
     if len(inner) < 2:
-        # *** A FAILURE: no pocket could be built at any station. ***
-        the_SOLID_FAILED.append((j, "only %d pocket station(s) could be built"
-                                 % len(inner)))
-        print("     *** THE DRUM %d CAME BACK SOLID: only %d pocket "
-              "station(s)." % (j, len(inner)))
+        # *** THE PLAN SAID IT WOULD WORK, BUT IT DID NOT. *** That is
+        # *** a disagreement between the plan and the cut -- and it must
+        # *** be counted as a failure, not ignored. *** (The plan and
+        # *** the cut call the same functions, so they agree; but if
+        # *** they ever stop agreeing, THIS is where it shows.)
+        the_SOLID_FAILED.append((j, "the plan said hollow, the cut did "
+                                 "not"))
+        print("     *** THE DRUM %d CAME BACK SOLID: the plan and the "
+              "cut disagreed." % j)
         return solid
-    the_HOLLOWED.append(j)
 
     # ---- THE POCKET's CROSS-SECTION: the offset's lobe arc, from the
     # hub's face out to the shell. *** THREE POINTS BOUND IT: the
@@ -641,9 +710,9 @@ def main() -> int:
     # *** process would DOUBLE-COUNT them -- and a count that grows
     # *** when you run it twice is a count that measures the wrong
     # *** thing. *** See [[a-check-that-is-not-counted-is-not-a-check]].
-    del the_HOLLOWED[:]
-    del the_SOLID_BY_DESIGN[:]
-    del the_SOLID_FAILED[:]
+    the_HOLLOWED.clear()
+    the_SOLID_BY_DESIGN.clear()
+    the_SOLID_FAILED.clear()
     lay = vl.the_layout()
     spine = Spine(lay)
     print("  THE SPINE: %d spans" % len(spine.spans))
@@ -863,21 +932,69 @@ def main() -> int:
     # *** counted it, so the module reported success either way. *** The
     # *** degradation was not even an exception; it was a `return`. ***
     # *** NOW IT IS COUNTED, AND A SILENT FAILURE FAILS THE BUILD. ***
-    _n_degraded = len(the_SOLID_FAILED)
+    #
+    # *** AND THE COUNT COMES FROM THE PLAN, NOT FROM THE CUT. *** The
+    # *** first version counted inside `_cut_the_cavity` -- and a drum
+    # *** that came from the CACHE never reached it, so the check read
+    # *** "0 hollowed" and PASSED. *** THAT IS A VACUOUS CHECK: it
+    # *** measured how many times a function RAN, not the shape of the
+    # *** part. *** `_the_cavity_plan` answers the same question from
+    # *** the LAYOUT alone, so it works for a cached drum too. *** The
+    # *** two counts are cross-checked against each other below -- so
+    # *** if the plan and the cut ever disagree, THAT shows up. ***
+    _plan_hollow = []
+    _plan_by_design = []
+    _plan_failed = []
+    for _j in range(lay.unit_count):
+        _k, _d = _the_cavity_plan(lay, _j)
+        if _k == "hollow":
+            _plan_hollow.append(_j)
+        elif _k == "by_design":
+            _plan_by_design.append(_j)
+        else:
+            _plan_failed.append((_j, _d))
+
+    _n_degraded = len(_plan_failed) + len(the_SOLID_FAILED)
     add("NO DRUM MAY SILENTLY FAIL TO HOLLOW -- a drum that degrades to "
         "solid is HEAVIER, so the mass would be overstated and nothing "
         "would have said so",
         "0 silent failures",
-        "%d silent failure(s): %s" % (_n_degraded, the_SOLID_FAILED)
+        "%d silent failure(s): %s" % (_n_degraded, _plan_failed
+                                      + the_SOLID_FAILED)
         if _n_degraded else
         "%d hollowed, %d solid by design (r < %g mm)"
-        % (len(the_HOLLOWED), len(the_SOLID_BY_DESIGN),
+        % (len(_plan_hollow), len(_plan_by_design),
            cad.SHELL_MIN_R_MM),
         _n_degraded == 0)
     print("    [%s] 5   no drum silently failed to hollow: %d hollowed, "
           "%d solid by design"
           % ("PASS" if _n_degraded == 0 else "FAIL",
-             len(the_HOLLOWED), len(the_SOLID_BY_DESIGN)))
+             len(_plan_hollow), len(_plan_by_design)))
+
+    # *** AND THE PLAN MUST AGREE WITH THE CUT. *** The plan says what
+    # *** the drum's cavity SHOULD be; the cut is what happened. *** If
+    # *** they disagree, one of them is lying -- and the count of
+    # *** hollowed drums is exactly the number the mass depends on. ***
+    # *** (They agree today because they call the same functions, but
+    # *** a check that cannot fire is a decoration -- so the counts are
+    # *** compared, and the CACHE case is handled by the plan alone.)
+    _cut_hollow = sorted(the_HOLLOWED)
+    _cut_by_design = sorted(the_SOLID_BY_DESIGN)
+    add("the CAVITY's PLAN must agree with the CUT -- the plan says what "
+        "the drum should be and the cut is what happened; if they "
+        "disagree, the hollowed count (which the mass depends on) is "
+        "wrong",
+        "the same drums hollowed, and the same ones solid by design",
+        "the plan hollowed %d, the cut hollowed %d; the plan by design "
+        "%d, the cut by design %d"
+        % (len(_plan_hollow), len(_cut_hollow),
+           len(_plan_by_design), len(_cut_by_design)),
+        sorted(_plan_hollow) == _cut_hollow
+        and sorted(_plan_by_design) == _cut_by_design)
+    print("    [%s] 6   the cavity's plan agrees with the cut"
+          % ("PASS" if (sorted(_plan_hollow) == _cut_hollow
+                        and sorted(_plan_by_design) == _cut_by_design)
+             else "FAIL"))
     print()
 
     n_fail = sum(1 for _n, _e, _g, ok in checks if not ok)
@@ -888,10 +1005,14 @@ def main() -> int:
            "the_worst_interference": worst,
            # *** AND THE HOLLOWING IS COUNTED IN THE ARTEFACT TOO. ***
            # *** A reader must be able to see HOW MANY drums were
-           # *** hollowed without re-running the build. ***
-           "the_n_hollowed": len(the_HOLLOWED),
-           "the_n_solid_by_design": len(the_SOLID_BY_DESIGN),
-           "the_solid_failed": [list(x) for x in the_SOLID_FAILED],
+           # *** hollowed without re-running the build. *** AND THE
+           # *** COUNT IS THE PLAN's, not the cut's -- the plan is
+           # *** valid for a CACHED drum, while the cut's counters only
+           # *** see the drums that were actually rebuilt. *** See
+           # *** [[a-check-must-measure-the-artefact-not-a-copy-of-it]].
+           "the_n_hollowed": len(_plan_hollow),
+           "the_n_solid_by_design": len(_plan_by_design),
+           "the_solid_failed": [list(x) for x in _plan_failed],
            "the_self_check": [{"the_check": n, "the_expect": e,
                                "the_got": g, "the_pass": ok}
                               for (n, e, g, ok) in checks],
