@@ -102,7 +102,12 @@ def the_eval(n, tip, length):
     bbox = (max(p[0] for p in pts) - min(p[0] for p in pts),
             max(p[1] for p in pts) - min(p[1] for p in pts))
 
-    # the ARM's MASS: the drums' shells plus the core's rod
+    # *** THE ARM's MASS, AS AN UPPER BOUND. *** The drums' section
+    # *** is a CONCAVE TREFOIL, not a circle (see
+    # *** [[spirobs-section-is-a-concave-triangle-not-a-hexagon]]), so
+    # *** a cylinder over-counts. *** The REAL mass comes from the
+    # *** CAD's solids (the volume in the segment report), and this
+    # *** number is only a bound -- so it is labelled as one.
     drum_vol = 0.0
     for k in range(nn):
         u = lay.unit(k)
@@ -124,7 +129,7 @@ def the_eval(n, tip, length):
         "the_max_seg": max(s.length_mm for s in segs),
         "the_max_dia": max(2 * s.max_radius_mm for s in segs),
         "the_reach": reach, "the_bbox": bbox,
-        "the_mass_g": mass_g,
+        "the_mass_g_upper": mass_g,
         "the_ax_dia": max(2 * s.max_radius_mm for s in segs),
     }
 
@@ -156,11 +161,11 @@ if __name__ == "__main__":
                       and r["the_worst_dod"] >= rope.MIN_BEND_D_OVER_D)
                 print("  n=%2d the len %5.0f the tip %4.1f: the core "
                       "%7.4f (%6.4fx), the balanced %6.4fx, the d/D %6.3f, "
-                      "the reach %6.1f, %d segs, %5.1f g  %s"
+                      "the reach %6.1f, %d segs, <=%5.1f g  %s"
                       % (n, length, tip, r["the_core_mpa"],
                          r["the_core_margin"], r["the_balanced"],
                          r["the_worst_dod"], r["the_reach"], r["the_segments"],
-                         r["the_mass_g"], "*** PASSES ***" if ok else ""),
+                         r["the_mass_g_upper"], "*** PASSES ***" if ok else ""),
                       flush=True)
     out = "_v30_final_shard%d.json" % SHARD
     with open(out, "w", encoding="utf-8") as f:

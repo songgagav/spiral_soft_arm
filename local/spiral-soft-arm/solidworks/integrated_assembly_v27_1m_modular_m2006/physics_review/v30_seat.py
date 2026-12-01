@@ -58,7 +58,7 @@ import v30_const as vconst
 #: every balanced margin reported so far was against the wrong
 #: material. *** Now it ALIASES `v30_const`, which is the one
 #: authority. ***
-STRENGTH = v30_const.STRENGTH
+STRENGTH = vconst.STRENGTH
 #: the safety factor
 SAFETY = 1.5
 #: the ball's radial clearance in the pocket
