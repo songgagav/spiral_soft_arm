@@ -639,11 +639,11 @@ class the_bore_law_holder:
 # *** WAS BUILT BY *** -- see
 # *** [[a-stale-cache-hides-the-fix-it-was-built-by]] -- so the version
 # *** is bumped and the old caches are ignored.
-THE_CACHE_VERSION = "2026-12-01-f-fixed-own-span"
+THE_CACHE_VERSION = "2026-12-01-design-point-19u-1800mm-95A"
 
 
 def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
-               tip_dia_mm=None, length_mm=None):
+               tip_dia_mm=None, length_mm=None, gap_drum_k=None):
     """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
 
     It is the accumulated law's layout, with a bore that holds the
@@ -680,19 +680,28 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** radius ratio, the tip drum's radius, the cable hole's
     # *** radius, the moment arm and the drum's length, so it is
     # *** as much a part of the design as the unit count. ***
-    _tip_dia = (v29_arm.TIP_DIA_MM if tip_dia_mm is None
+    _tip_dia = (vconst.TIP_DIA_MM if tip_dia_mm is None
                 else float(tip_dia_mm))
     # *** AND THE ARM's LENGTH IS PART OF THE DESIGN POINT TOO. ***
     # *** (2026-12-01) Same reason as the tip's diameter: a
     # *** global is invisible to the cache.
-    _length = (v29_arm.LENGTH_MM if length_mm is None
+    _length = (vconst.ARM_LENGTH_MM if length_mm is None
                else float(length_mm))
+    # *** AND THE GAP's DRUM TERM IS A PARAMETER TOO. *** (2026-12-01)
+    # *** `gap_drum_k` is the cure for the bore that does not fit in the
+    # *** drum: it makes the gap long exactly where the drum is long,
+    # *** and the drum's length is what sets the sag. *** It is a
+    # *** PARAMETER because it is invisible to the cache otherwise, and
+    # *** it is a lever as real as the length or the unit count.
+    _gap_k = (vconst.GAP_DRUM_K if gap_drum_k is None
+              else float(gap_drum_k))
     _design = {"the_n_units": _n_units,
                "the_dtheta": _dtheta,
                "the_e": vconst.E,
                "the_total_curl": _dtheta * (_n_units - 1),
                "the_tip_dia_mm": _tip_dia,
-               "the_length_mm": _length}
+               "the_length_mm": _length,
+               "the_gap_drum_k": _gap_k}
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's IS SAFE. ***
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's CACHE IS SAFE. ***
     # *** *** AND THE TURN IS IN THE NAME TOO, *** because the same
@@ -702,9 +711,10 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** with one decimal, which is finer than any turn that is
     # *** physically distinguishable. ***
     _the_tag = "" if (n_units is None and dtheta_deg is None \
-                       and tip_dia_mm is None and length_mm is None) \
-        else "-n%d-d%.1f-t%.1f-L%.0f" % (_n_units, _dtheta, _tip_dia,
-                                        _length)
+                       and tip_dia_mm is None and length_mm is None \
+                       and gap_drum_k is None) \
+        else "-n%d-d%.1f-t%.1f-L%.0f-k%.2f" % (_n_units, _dtheta, _tip_dia,
+                                               _length, _gap_k)
     cache = HERE / ("_v30_layout%s.cache" % _the_tag)
     if use_cache and cache.exists():
         try:
@@ -716,7 +726,7 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
             pass
     # *** THE DESIGN POINT'S PARAMETERS, NOT `v29_arm`'s GLOBALS. ***
     # *** `v29_arm` still defaults to 42 units / 30 deg (the V29's
-    # *** design), and the V30's design point is 30 units / 42.4138 deg
+    # *** design), and the V30's design point is 19 units / 68.3333 deg
     # *** with TPU 95A. *** If the parameters are not passed, the layout
     # *** is SOLVED AT THE WRONG DESIGN and every number downstream is
     # *** wrong while looking plausible. *** This is the same class of
@@ -726,14 +736,16 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** [[a-floor-that-overrides-the-contract]].
     lay = v29_arm.solve(verbose=False, n_units=_n_units,
                         dtheta_deg=_dtheta,
-                        tip_dia_mm=_tip_dia, length_mm=_length)
+                        tip_dia_mm=_tip_dia, length_mm=_length,
+                        gap_drum_k=_gap_k)
     holder = the_bore_law_holder(lay)
     for it in range(120):
         core_law = the_accumulated_law(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=holder, n_units=_n_units,
                                 dtheta_deg=_dtheta,
-                                tip_dia_mm=_tip_dia, length_mm=_length)
+                                tip_dia_mm=_tip_dia, length_mm=_length,
+                                gap_drum_k=_gap_k)
         # the sag the law now uses, and the sag the layout actually has
         s_new = holder.update(lay_new)
         # the change: the core's radii and the sag
@@ -763,7 +775,8 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=bore_law, n_units=_n_units,
                                 dtheta_deg=_dtheta,
-                                tip_dia_mm=_tip_dia, length_mm=_length)
+                                tip_dia_mm=_tip_dia, length_mm=_length,
+                                gap_drum_k=_gap_k)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
         d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))
@@ -793,7 +806,7 @@ def the_layout_to_cache(lay, path, design=None):
         # *** version stamp says WHICH LAW solved it; this says WHICH
         # *** DESIGN it solved. *** Without it, a cache solved at 42
         # *** units / 30 deg / 85A could be loaded by the 30-unit /
-        # *** 42.4138-deg / 95A code, and it would answer with the
+        # *** 68.3333-deg / 95A code, and it would answer with the
         # *** wrong geometry while looking entirely plausible. *** See
         # *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
         "the_design_point": design if design is not None else {
@@ -835,7 +848,7 @@ def the_layout_from_cache(path, design=None):
     # *** AND THE DESIGN POINT MUST MATCH TOO. *** (2026-12-01) The
     # *** version stamp says which LAW solved it; this says which
     # *** DESIGN it solved. *** A cache solved at 42 units / 30 deg /
-    # *** 85A must not be loaded by the 30-unit / 42.4138-deg / 95A
+    # *** 85A must not be loaded by the 19-unit / 68.3333-deg / 95A
     # *** code: it would answer with the wrong geometry, and every
     # *** number would look entirely plausible.
     _want = design
@@ -1032,11 +1045,18 @@ def main() -> int:
     radii, bonds = the_core_radii(lay, lengths, gaps, m_acc)
     sags = the_sags(lay, lengths, gaps, bonds)
 
-    span_ok = abs(lay.length_mm - 1000.0) < 1e-6
+    # *** THE SPAN IS THE DESIGN POINT's LENGTH. *** (2026-12-01) It
+    # *** was hard-coded to 1000 mm -- the V29's arm -- and the V30's
+    # *** design point is 1800 mm. *** A hard-coded span is a hard-coded
+    # *** design, and it would make the check FAIL for every design
+    # *** that is not the V29's.
+    span_ok = abs(lay.length_mm - vconst.ARM_LENGTH_MM) < 1e-6
     add("the span's geometry is the law's, at every joint",
-        "the length is 1000 mm", "%.6f mm" % lay.length_mm, span_ok)
-    print("     [%s] the span is 1000 mm: %.6f"
-          % ("PASS" if span_ok else "FAIL", lay.length_mm))
+        "the length is %.1f mm (the design point)" % vconst.ARM_LENGTH_MM,
+        "%.6f mm" % lay.length_mm, span_ok)
+    print("     [%s] the span is %.1f mm: %.6f"
+          % ("PASS" if span_ok else "FAIL", vconst.ARM_LENGTH_MM,
+             lay.length_mm))
 
     # *** THE FRACTION MUST BE OF THE LAYOUT's OWN SPAN. *** (2026-12-01)
     # *** `v29_arm._build` used to divide the unit's position by the

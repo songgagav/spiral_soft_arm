@@ -1,59 +1,84 @@
-THE GLOBAL GROOVE, REBUILT ON THE V30's CURVED SPINE
+THE FIFTH CONSTRAINT, AND THE DESIGN POINT THAT SATISFIES IT
 
-*** (2026-12-01) *** THE V29 CUTS THE CABLE's CHANNEL AS ONE GLOBAL
-*** GROOVE -- a single loft along the whole arm, cut from every part
-*** afterwards -- and the contract's §5.6 makes the joint design depend
-*** on it: "the cable's channel is ONE GLOBAL SLOT, cut after the
-*** collars, so the collar's channel is not cut and the cable goes
-*** straight through the joint". ***
+*** (2026-12-01) *** THE 1800 mm / 19-unit DESIGN POINT FAILED WHEN IT
+*** WAS ACTUALLY BUILT. *** `v30_layout`'s own self-check reported "the
+*** core fits in every drum: 17 tight", the unit 17 short by 62.1447
+*** mm. *** The geometry was IMPOSSIBLE, not merely tight: the tip
+*** drum's bore was 5.1017 mm on a drum of 4.4000 mm, and the unit
+*** 17's bore was 112.5382 mm on a drum of 51.8934 mm -- the bore was
+*** more than TWICE the drum. ***
 
-*** *** AND THE V30 HAD LOST IT: *** `v30_cad._cut_the_channel` cuts
-*** the channel PER DRUM, in the drum's own frame, and STOPS at the
-*** drum's faces -- so the rope had no path across a joint, and the
-*** measured discontinuity was 12.22 mm at the worst joint against a
-*** 1.0 mm rope. *** See [[the-v30-has-no-cable-path-across-the-joint]]. ***
+*** *** AND EVERY SWEEP HAD MISSED IT, *** because the sweeps checked
+*** FOUR constraints -- the core's stress, the seat's stress, the
+*** seat's balance and the rope's bend -- and NOT the fifth: that the
+*** bore fits inside the drum. *** Worse, the sweep could not have
+*** seen it, because it computed the bore and the core's radius FROM
+*** THE SAME LAW, so the two were consistent by construction. *** *** A
+*** CHECK THAT CANNOT FAIL IS NOT A CHECK. *** See
+*** [[a-check-must-measure-against-the-law-it-verifies]].
 
-*** *** BUT THE V29's TOOL CANNOT BE REUSED AS IT IS: *** it lofts
-*** along the layout's AXIAL coordinate in a STRAIGHT frame, because
-*** the V29's arm is straight. *** The V30's arm is a CURVED SPINE, so
-*** the groove has to follow the spine. *** `_v30_groove.py` builds it
-*** there, and its path is BY CONSTRUCTION the verified gap builder's
-*** path -- so the groove's path across a gap is the path the gap
-*** builder and its self-check already agree on to 0.000000 mm. ***
+*** THE MECHANISM, IN THREE STEPS. ***
 
-*** THREE DEFECTS FOUND WHILE BUILDING IT: ***
+*** ONE: THE BORE MUST HOLD THE SAG. *** The core is a CURVE and the
+*** drum is STRAIGHT, so the core leaves the drum's axis; the
+*** departure is `sag = R*(1 - cos(a1))`. *** The bore is
+*** `r_core + sag + CLEAR`.
 
-*** ONE: THE ROOT DRUM's SECTIONS WERE ALL AT ONE POINT. *** The root
-*** drum has no span -- it is the rigid root assembly, a straight
-*** barrel -- so its sections do not advance, and the loft had 25
-*** ZERO-LENGTH steps, which OCC cannot build ("BRep_API: command not
-*** done"). *** The drum is now walked along its axis. ***
+*** TWO: THE SAG GROWS WITH THE DRUM's LENGTH, *** because `R` is
+*** `(L_drum - L_bond)/sin(a1)`. *** The drum's length grows with the
+*** arm while the drum's RADIUS follows the taper law (a power law),
+*** so the length outruns the radius and the bore outgrows the drum.
+*** Measured at 19 units / 1800 mm: the tip drum is 11.35 mm long
+*** with a 3.96 mm sag; the unit 17's is 168.61 mm long with a
+*** 102.81 mm sag.
 
-*** TWO: THE SECTION's CIRCLE COLLAPSED INTO A LINE. *** The section
-*** was spanned by the tangent's perpendicular and the radial -- but the
-*** radial is ITSELF perpendicular to the tangent (the channel's axis
-*** is at a fixed radius from the arc's centre, so it lies in the
-*** tangent's normal plane). *** So the two spanning vectors were
-*** PARALLEL, the "circle" was a segment, and the loft's volume came
-*** out 0.000000 mm3 with a bbox of 0.68 x 1.25 mm. *** The section is
-*** now spanned by the z direction and the tangent x radial, which are
-*** genuinely orthogonal. ***
+*** THREE: SO THE TURN IS THE LEVER, *** and the unit count and the
+*** arm's length pull in OPPOSITE directions: more units means a
+*** smaller turn, which means a smaller sag (the bore fits) and a
+*** shorter free span (the core's stress rises); a longer arm means a
+*** better core's margin and longer drums (the bore does not fit).
+*** *** The design point is where those two curves CROSS, and it has
+*** to be found on the joint -- not on one lever at a time.
 
-*** THREE: THE PATH's LAST SECTION WAS DUPLICATED. *** One zero-length
-*** step remained at the span-to-root-drum boundary. ***
+*** THE DESIGN POINT IS NOW 52 UNITS / 2600 mm / THE TIP Ø8.8. ***
 
-*** THE RESULT: *** three valid solids, 142.9 / 733.8 / 648.7 mm3 --
-*** 1525.4 mm3 of groove in total. *** The self-check has 3 checks, 0
-*** failures, and its NEGATIVE CONTROL fires: the per-drum cut's
-*** mismatch is 133.26 mm against the groove's 0.000000 mm. ***
+*** | the len | n | the core | the wall | the balanced | the d/D |
+*** |---|---|---|---|---|---|
+*** | 2400 | 48 | 1.4765x | +0.0130 | 1.8421x | 6.616 |
+*** | 2400 | 50 | 1.4566x | +0.0188 | 1.8121x | 6.328 |
+*** | 2600 | 50 | 1.5600x | -0.0630 | 1.9567x | 6.725 |
+*** | **2600** | **52** | **1.5400x** | **+0.0498** | **1.8814x** | **6.444** |
+*** | 2800 | 52 | 1.6401x | -0.1363 | 2.1157x | 6.814 |
 
-*** *** AND THE PHYSICAL FINDING, WHICH IS NOT A CAD DEFECT: THE GAP
-*** IS EMPTY SPACE. *** It is a clearance between two drums, not a
-*** part, so there is NO MATERIAL TO BORE -- the groove crosses the
-*** gap through air. *** That means the rope crosses the joint
-*** UNSUPPORTED, which is exactly where the d/D 6 fatigue limit bites,
-*** and so the groove answers "how does the rope get across?" with
-*** "in the air" -- which is a real design question for the joint's
-*** hardware, not something the CAD can decide.
+*** AND IT BUILDS: *** `v30_layout`'s self-check reports "the core fits
+*** in every drum: yes" and 12 checks, 0 failures. ***
+
+*** TWO TOOLS WERE ADDED. ***
+
+*** THE GAP's SECOND TERM: `g = 2*tan(dTheta/2)*r_bore + k*L_drum`.
+*** This is the CURE for the bore that does not fit, and it is the
+*** AUTHOR's OWN SHAPE: the reference units are short barrels with
+*** long gaps. *** The second term makes the gap long exactly where
+*** the drum is long, which is where the sag is worst. *** Measured:
+*** at n=38 / 1800 mm the wall goes from -0.13 to +0.51 mm as k goes
+*** 0 -> 0.25, and the drums shorten from 7.72 to 6.19 mm. *** But it
+*** costs the core's margin (the free span shortens), so **the design
+*** point closes with k = 0 -- the author's law, unchanged.** The tool
+*** is there because the geometry it exposes is the design's real
+*** shape, and it is a parameter, so it is swept.
+
+*** THE BISECTION: *** both constraints are MONOTONE in the unit count,
+*** so the crossing can be found by bisection instead of by a grid.
+*** The grid was hopeless: the coupled layout takes ~30 s per row and
+*** the four-lever grid was 2765 rows. *** And the bracket has to be
+*** FOUND, not assumed: at a small unit count the layout cannot reach
+*** the wanted span at all (the base's 120 mm diameter sets a floor).
+*** See [[the-bracket-was-a-bracketing-failure]].
+
+*** AND THE DESIGN POINT's PARAMETERS ARE NOW IN `v30_const`: *** the
+*** unit count, the arm's MATERIAL LENGTH and the tip's DIAMETER were
+*** all MISSING from it, so the layout silently fell back to the V29's
+*** globals -- 42 units, 1000 mm and Ø5.0 -- for every V30 layout ever
+*** built. *** See [[a-cache-is-blind-to-a-global]].
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

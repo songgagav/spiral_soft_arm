@@ -227,6 +227,52 @@ def gap_factor(dtheta_deg: float) -> float:
     return 2.0 * math.tan(math.radians(dtheta_deg) / 2.0)
 
 
+#: *** THE GAP's SECOND TERM. *** (2026-12-01) The gap's law is
+#: `g = gk*r_bore + GAP_DRUM_K*L_drum`, and the second term is the
+#: cure for the bore that does not fit in the drum. See
+#: `the_gap_law` for the whole argument.
+GAP_DRUM_K = 0.0
+
+
+def the_gap_law(dtheta_deg: float, l_drum: float, r_bore: float,
+                k_drum: float = None) -> float:
+    """THE JOINT's AXIAL CLEARANCE.
+
+    *** THE AUTHOR's LAW, AND WHY IT IS NOT ENOUGH. *** The gap must
+    *** clear the wedge the joint opens: `2*r*tan(dTheta/2)` at the
+    *** bore's radius. *** So `g = gk*r_bore`, with `gk =
+    *** 2*tan(dTheta/2)`. *** That is the author's law and it is
+    *** correct as far as it goes.
+
+    *** *** BUT IT MAKES THE DRUMS TOO LONG, AND THAT IS FATAL. *** The
+    *** core is a CURVE and the drum is STRAIGHT, so the core leaves
+    *** the drum's axis; the departure is `sag = R*(1-cos(a1))`, and
+    *** the bore must hold the core AND the sag. *** And `R` is
+    *** `(L_drum - L_bond)/sin(a1)`, so **THE SAG GROWS WITH THE DRUM's
+    *** LENGTH.** *** The drum's length grows with the arm, while the
+    *** drum's radius follows the taper law (a power law), so the
+    *** length outruns the radius and **the bore ends up BIGGER THAN
+    *** THE DRUM ITSELF** -- measured at 1800 mm / 19 units: the bore
+    *** is 112.54 mm on a drum of 51.89 mm, and at the tip 5.10 mm on
+    *** 4.40 mm. *** See [[v30-the-bore-must-fit-inside-the-drum]].
+
+    *** *** THE CURE IS THE AUTHOR's OWN SHAPE: SHORT BARRELS AND LONG
+    *** GAPS. *** The reference units are short drums with long gaps,
+    *** and the measured sag confirms it: `sag` falls as the gap grows
+    *** and the drum shortens (at a 12 mm drum, a 4 mm gap gives
+    *** 2.67 mm of sag and a 16 mm gap gives 1.49 mm). *** So the gap
+    *** gets a SECOND TERM, proportional to the drum's length:
+
+    ***     g = 2*tan(dTheta/2)*r_bore + k_drum*L_drum
+
+    *** which makes the gap long exactly where the drum is long, which
+    *** is where the sag is worst. *** With `k_drum = 0` the law is
+    *** the author's, unchanged.
+    """
+    k = GAP_DRUM_K if k_drum is None else k_drum
+    return gap_factor(dtheta_deg) * r_bore + k * l_drum
+
+
 # ==========================================================================
 # The records
 # ==========================================================================
@@ -471,7 +517,7 @@ def _cell_profile(sh, xl: float) -> float:
 
 
 def _build(b: float, p: float, a: float, core=None, bore_law=None,
-           n_units=None, dtheta_deg=None):
+           n_units=None, dtheta_deg=None, gap_drum_k=None):
     """Lay out the units, their trims, their gaps and the arm's span.
 
     **THE CORE'S LAW IS A PLUGIN.** `core` is either None -- the
@@ -594,7 +640,13 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
         new_sep = []
         for j in range(n_units - 1):
             x_joint = X[j] + shapes[j]["c_j"]
-            g = gk * bore_r(x_joint)
+            # *** THE GAP's LAW, WITH THE DRUM's LENGTH'S TERM. *** (2026-12-01)
+            # *** `gk*r_bore` alone makes the drums too long, and a long
+            # *** drum's SAG is what makes the bore bigger than the drum.
+            # *** The second term makes the gap long exactly where the
+            # *** drum is long. *** See `the_gap_law`.
+            g = the_gap_law(dth, shapes[j]["c_j"], bore_r(x_joint),
+                            gap_drum_k)
             new_sep.append(g - trims[j][1] - trims[j + 1][0])
         if max(abs(new_sep[i] - sep[i]) for i in range(len(sep))) < 1e-10:
             sep = new_sep
@@ -889,6 +941,7 @@ def the_bracket(build, span_len, what="the span"):
 
 
 def solve(*, verbose: bool = True, core_law=None, bore_law=None,
+           gap_drum_k=None,
           n_units=None, dtheta_deg=None, tip_dia_mm=None,
           length_mm=None):
     """Solve the layout.
@@ -944,7 +997,8 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     def build(p, core=None):
         sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
         a = (tip_dia / 2.0) / sh[0]["h_j"]
-        return _build(b, p, a, core, bore_law, n_units, dtheta_deg)
+        return _build(b, p, a, core, bore_law, n_units, dtheta_deg,
+                      gap_drum_k)
 
     # ---- p: the length, including the gaps ---------------------------
     # *** THE BRACKET IS FOUND, NOT ASSUMED. *** (2026-12-01) See
@@ -976,7 +1030,8 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             def span_at(pp, cc):
                 sh = _layout_shapes(1.0, b, pp, dtheta_deg, n_units)
                 aa = (tip_dia / 2.0) / sh[0]["h_j"]
-                return _build(b, pp, aa, cc, bore_law, n_units, dtheta_deg)[1]
+                return _build(b, pp, aa, cc, bore_law, n_units, dtheta_deg,
+                              gap_drum_k)[1]
 
             # *** THE SAME FIXED WINDOW WAS HERE TOO -- THREE MORE
             # *** COPIES (2026-12-01). *** Fixing only the bare one
@@ -1008,7 +1063,8 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core,
                                                            bore_law,
                                                            n_units,
-                                                           dtheta_deg)
+                                                           dtheta_deg,
+                                                           gap_drum_k)
 
             if core is None:
                 # the law needs the units, so build them first

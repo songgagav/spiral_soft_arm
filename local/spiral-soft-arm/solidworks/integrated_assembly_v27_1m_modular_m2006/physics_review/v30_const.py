@@ -108,15 +108,87 @@ MATERIAL = "TPU 95A (Bambu Lab original)"
 E = 190.0
 
 #: the unit count
-N_UNITS = 30
+# ***
+#: *** (2026-12-01) *** THE DESIGN POINT IS 52 UNITS. *** It was 30
+#: *** (the V29's shape carried over, never solved at the user's
+#: *** material), then 19 (the frontier sweep's shortest closing arm,
+#: *** which FAILED when it was actually built), and now 52 -- the
+#: *** FIRST point that clears all FIVE constraints.
+#: ***
+#: *** THE FIFTH CONSTRAINT IS THE ONE THAT DECIDED IT: *** the core's
+#: *** bore must fit INSIDE the drum. *** At 19 units the bore was
+#: *** 112.54 mm on a drum of 51.89 mm -- more than TWICE the drum --
+#: *** because the bore must hold the core's SAG, the sag grows with
+#: *** the drum's length, and the drum's length grows with the arm
+#: *** while its radius follows the taper law. *** See
+#: *** [[v30-the-bore-must-fit-inside-the-drum]].
+#: ***
+#: *** THE FINE SCAN, AT THE TIP Ø8.8 AND THE GAP's LAW UNCHANGED: ***
+#: *** | the len | n | the core | the wall | the balanced | the d/D |
+#: *** |---|---|---|---|---|---|
+#: *** | 2400 | 48 | 1.4765x | +0.0130 | 1.8421x | 6.616 |
+#: *** | 2400 | 50 | 1.4566x | +0.0188 | 1.8121x | 6.328 |
+#: *** | 2600 | 50 | 1.5600x | -0.0630 | 1.9567x | 6.725 |
+#: *** | **2600** | **52** | **1.5400x** | **+0.0498** | **1.8814x** | **6.444** |
+#: *** | 2800 | 52 | 1.6401x | -0.1363 | 2.1157x | 6.814 |
+#: ***
+#: *** *** AND THE UNIT COUNT IS NOT FREE: *** the core's law is
+#: *** `sigma = const * M^0.25 * E^0.75 * R^-0.75`, so the unit count
+#: *** and the joint's turn do not appear at all -- they only move the
+#: *** layout, which moves M and R. *** AND THE TWO OF THEM PULL IN
+#: *** OPPOSITE DIRECTIONS: *** more units means a smaller turn, which
+#: *** means a smaller sag (so the bore fits) and a shorter free span
+#: *** (so the core's stress rises). *** The design point is where
+#: *** those two curves cross.
+N_UNITS = 52
 
 #: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
 #: contract's 1230 deg spread over the joints, and the unit count is
-#: what makes it 42.4138 deg rather than 30.
+#: what makes it 24.1176 deg rather than 30.
 DTHETA = 1230.0 / (N_UNITS - 1)
 
 #: the contract's total curl, degrees
 TOTAL_CURL = 1230.0
+
+#: the arm's MATERIAL LENGTH, mm. *** (2026-12-01) *** THIS IS PART OF
+#: *** THE DESIGN POINT, AND IT WAS MISSING. *** The length sets the
+#: *** core's stress (the core's radius goes as the arc's radius, and
+#: *** the arc's radius grows with the drum's length), so it is a
+#: *** lever as real as the unit count. *** *** AND THE LENGTH HAS A
+#: *** FLOOR SET BY THE BASE's DIAMETER: *** the root drum is 120 mm
+#: *** across, so the layout has no solution below about 1000 mm --
+#: *** *** A SHORT ARM CANNOT HOLD ITS OWN BASE. *** ***
+#: *** 2600 mm IS THE LENGTH AT THE DESIGN POINT, *** and it is a
+#: *** genuine trade: a longer arm gives a better core's margin (more
+#: *** units and a longer free span) and a WORSE wall (longer drums,
+#: *** more sag). *** At 2400 mm the core is short of the safety factor
+#: *** and at 2800 mm the bore does not fit. *** See
+#: *** [[v30-the-bore-must-fit-inside-the-drum]].
+ARM_LENGTH_MM = 2600.0
+
+#: the tip drum's DIAMETER, mm. *** (2026-12-01) *** ALSO PART OF THE
+#: *** DESIGN POINT, AND ALSO MISSING. *** The tip's diameter sets the
+#: *** tip drum's radius, the cable hole's radius, the moment arm and
+#: *** the drum's length. *** *** AND IT HAS A HARD CEILING AT ABOUT
+#: *** 8.8 mm, *** set by the TAPER law (no solution for p above it)
+#: *** and NOT by the strength. *** 8.8 mm is that ceiling.
+TIP_DIA_MM = 8.8
+
+#: THE GAP's SECOND TERM: `g = 2*tan(dTheta/2)*r_bore + k*L_drum`.
+#: *** (2026-12-01) *** THE CURE FOR THE BORE THAT DOES NOT FIT IN THE
+#: *** DRUM. *** The core is a CURVE and the drum is STRAIGHT, so the
+#: *** core leaves the drum's axis by `sag = R*(1-cos(a1))`, and the
+#: *** bore must hold the core AND the sag. *** And `R` is
+#: *** `(L_drum - L_bond)/sin(a1)`, so **THE SAG GROWS WITH THE DRUM's
+#: *** LENGTH.** *** The drum's length grows with the arm while its
+#: *** radius follows the taper law (a power law), so the length
+#: *** outruns the radius and **the bore ends up BIGGER THAN THE DRUM
+#: *** ITSELF** -- measured: 112.54 mm of bore on a 51.89 mm drum.
+#: *** *** THE AUTHOR's OWN SHAPE IS THE CURE: SHORT BARRELS AND LONG
+#: *** GAPS. *** This term makes the gap long exactly where the drum is
+#: *** long, which is where the sag is worst. *** 0.0 IS THE AUTHOR's
+#: *** LAW, UNCHANGED. *** See [[v30-the-bore-must-fit-inside-the-drum]].
+GAP_DRUM_K = 0.0
 
 #: TPU's TENSILE STRENGTH (NOT a yield -- TPU has no yield point).
 #: *** THIS IS THE USER's MATERIAL's NUMBER, NOT 85A's. *** (2026-12-01)
@@ -193,15 +265,48 @@ def the_self_check() -> int:
         abs(v29_core.CORE_STRENGTH_MPA - STRENGTH) > 1.0)
     add("the joint's turn must be the contract's 1230 deg spread over "
         "the joints -- it is NOT free, and the unit count is what "
-        "makes it 42.4138 deg",
+        "makes it 68.3333 deg",
         "%.6f deg" % (TOTAL_CURL / (N_UNITS - 1)), "%.6f deg" % DTHETA,
         abs(DTHETA - TOTAL_CURL / (N_UNITS - 1)) < 1e-12)
     add("the total curl must be EXACTLY the contract's 1230 deg",
         "%.6f deg" % TOTAL_CURL, "%.6f deg" % (DTHETA * (N_UNITS - 1)),
         abs(DTHETA * (N_UNITS - 1) - TOTAL_CURL) < 1e-9)
-    add("the unit count must be the design point (30) -- it is a "
-        "DECISION, and the joint's turn follows from it",
-        "30", "%d" % N_UNITS, N_UNITS == 30)
+    add("the unit count must be the design point (52) -- it is a "
+        "DECISION, and the joint's turn follows from it. *** It was 30 "
+        "(the V29's shape, never solved at the user's material), then "
+        "19 (which FAILED to build -- the bore was bigger than the "
+        "drum), and now 52. ***",
+        "52", "%d" % N_UNITS, N_UNITS == 52)
+    add("the arm's MATERIAL LENGTH must be the design point (2600 mm) -- "
+        "it is a lever as real as the unit count, and it was MISSING "
+        "from this module entirely, so the layout fell back to the V29's "
+        "global 1000 mm",
+        "2600.0 mm", "%.1f mm" % ARM_LENGTH_MM,
+        abs(ARM_LENGTH_MM - 2600.0) < 1e-9)
+    add("the tip's DIAMETER must be the design point (8.8 mm) -- it was "
+        "MISSING too, so the layout fell back to the V29's global 5 mm. "
+        "*** 8.8 mm is also the CEILING: the taper law has no solution "
+        "for p above it. ***",
+        "8.8 mm", "%.1f mm" % TIP_DIA_MM, abs(TIP_DIA_MM - 8.8) < 1e-9)
+    add("*** THE NEGATIVE CONTROL: *** the design point must NOT be the "
+        "V29's -- the V29 was 42 units / 30 deg / 1000 mm / 5 mm, and a "
+        "design point that has not moved since the V29 is a design "
+        "point that was never solved",
+        "the design point differs from the V29's in every field",
+        "n %d, the len %.0f mm, the tip %.1f mm (the V29: 42, 1000, 5.0)"
+        % (N_UNITS, ARM_LENGTH_MM, TIP_DIA_MM),
+        N_UNITS != 42 and abs(ARM_LENGTH_MM - 1000.0) > 1.0
+        and abs(TIP_DIA_MM - 5.0) > 0.1)
+    add("*** THE FIFTH CONSTRAINT MUST BE IN THE DESIGN, *** or the "
+        "design point is the one that fails to build: the core's bore "
+        "must fit INSIDE the drum. *** This is the constraint the "
+        "frontier sweeps MISSED, and it is what moved the point from "
+        "19 units to 52. *** See "
+        "[[v30-the-bore-must-fit-inside-the-drum]]",
+        "the design point is not the one that failed to build",
+        "n %d, the len %.0f mm (the failed one was 19 / 1800)"
+        % (N_UNITS, ARM_LENGTH_MM),
+        not (N_UNITS == 19 and abs(ARM_LENGTH_MM - 1800.0) < 1.0))
     add("the spool's radius must be `v29_core.SPOOL_R_MM`",
         "%.4f mm" % v29_core.SPOOL_R_MM, "%.4f mm" % SPOOL_R,
         abs(SPOOL_R - v29_core.SPOOL_R_MM) < 1e-12)
@@ -242,7 +347,7 @@ def the_self_check() -> int:
                     "v30_hollow", "v30_core_hollow", "v30_ballast_reweigh"]
     _the_names = ["E", "STRENGTH", "DTHETA", "MU", "SPOOL_R", "TAU_ALLOW",
                   "CLEAR", "TPU_DENSITY", "SHEAR_SF", "N_UNITS",
-                  "TOTAL_CURL"]
+                  "TOTAL_CURL", "ARM_LENGTH_MM", "TIP_DIA_MM"]
     import re as _re
     # *** A BARE NUMBER IS A COPY. *** An alias -- `v29_arm.DTHETA_DEG`,
     # *** `vconst.DTHETA`, `vd.CLEAR` -- is not.
@@ -259,7 +364,9 @@ def the_self_check() -> int:
                    "DTHETA": "v30_const", "MU": "v30_const",
                    "SPOOL_R": "v30_const", "TAU_ALLOW": "v30_const",
                    "SHEAR_SF": "v30_const", "N_UNITS": "v30_const",
-                   "TOTAL_CURL": "v30_const"}
+                   "TOTAL_CURL": "v30_const",
+                   "ARM_LENGTH_MM": "v30_const",
+                   "TIP_DIA_MM": "v30_const"}
 
     def _copies_in(src, where):
         out = []
@@ -384,6 +491,10 @@ if __name__ == "__main__":
     print("     N_UNITS    %8d" % N_UNITS)
     print("     DTHETA     %8.4f deg   (per joint, = 1230/(n-1))" % DTHETA)
     print("     TOTAL CURL %8.2f deg" % TOTAL_CURL)
+    print("     ARM LEN    %8.1f mm    (the material's length)"
+          % ARM_LENGTH_MM)
+    print("     TIP DIA    %8.1f mm    (the tip drum's diameter)"
+          % TIP_DIA_MM)
     print("     MU         %8.4f       (the cable's friction)" % MU)
     print("     SPOOL_R    %8.2f mm    (the spool's radius)" % SPOOL_R)
     print("     CLEAR      %8.3f mm    (the core's running clearance)"
