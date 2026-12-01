@@ -65,6 +65,7 @@ import v30_drum as vd
 import v30_layout as vl
 import v30_const as vconst
 import _v29_cad as cad
+import _v30_groove as _groove
 
 # *** THE JOINT's TURN IS NOT A COPY. *** (2026-12-01) This aliased
 # *** `v29_arm.DTHETA_DEG` -- the V29's design (42 units / 30 deg /
@@ -776,8 +777,56 @@ def main() -> int:
             print("     the drum %2d: the volume %10.1f mm^3, r_bore %7.4f"
                   % (j, s.Volume(), r_bore))
     print()
+    # *** THE GLOBAL GROOVE, CUT FROM EVERY DRUM AFTERWARDS. ***
+    # *** (2026-12-01) *** The per-drum cut above STOPS at the drum's
+    # *** FACES, so the rope has no path across a joint -- the measured
+    # *** discontinuity was 12.22 mm at the worst joint against a 1.0
+    # *** mm rope. *** *** THE V29's ARCHITECTURE IS THE FIX: *** one
+    # *** global slot along the whole spine, cut from every part
+    # *** afterwards, which is what the contract's §5.6 describes. *** So
+    # *** the groove is built once and cut from every drum here.
+    # ***
+    # *** *** AND THE CUT MUST BE GUARDED: *** a failed OCC boolean can
+    # *** RETURN THE SOLID UNCHANGED, which reads as "no groove cut" and
+    # *** a drum that still weighs what it weighed. *** See
+    # *** [[a-failed-occt-boolean-is-not-zero]].
+    print("  THE GLOBAL GROOVE (one slot along the whole spine)")
+    print()
+    the_groove_failures = []
+    try:
+        _g = _groove.the_groove(lay, spine)
+        _g_v = _g.Volume()
+        print("     the groove's volume %10.1f mm^3, %d solid(s)"
+              % (_g_v, len(_g.Solids())))
+    except Exception as e:
+        _g = None
+        _g_v = -1.0
+        the_groove_failures.append("the groove's build: %s" % e)
+        print("     *** THE GROOVE's BUILD FAILED: %s" % e)
+    if _g is not None:
+        for j, s in enumerate(solids):
+            _before = s.Volume()
+            try:
+                _after = s.cut(_g)
+                _v = _after.Volume()
+                if _after is None or abs(_v - _before) < 1e-9:
+                    the_groove_failures.append("the drum %d: the cut did "
+                                               "not remove anything" % j)
+                    print("     *** THE GROOVE's CUT DID NOTHING ON THE "
+                          "DRUM %d" % j)
+                    continue
+                solids[j] = _after
+            except Exception as e:
+                the_groove_failures.append("the drum %d: %s" % (j, e))
+                print("     *** THE GROOVE's CUT FAILED ON THE DRUM %d: %s"
+                      % (j, e))
+        print("     the groove cut from %d drums, %d failure(s)"
+              % (len(solids) - len(the_groove_failures),
+                 len(the_groove_failures)))
+    print()
+
     vol = sum(s.Volume() for s in solids)
-    print("     the total volume %10.1f mm^3  (%.2f g in TPU 85A)"
+    print("     the total volume %10.1f mm^3  (%.2f g in TPU 95A)"
           % (vol, vol * 1.21e-3))
     print()
 

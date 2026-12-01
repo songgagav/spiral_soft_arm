@@ -452,9 +452,82 @@ def the_angles(lay, lengths=None, gaps=None, bonds=None):
     return out
 
 
-def the_bore_at(x, mids, radii, sags, angles):
+def the_unit_at(x, mids, spans=None):
+    """THE UNIT THAT OWNS THE MATERIAL AT x.  ONE FUNCTION.
+
+    *** THE CONTAINMENT LAW. *** (2026-12-01) A position between a
+    unit's `x_start` and `x_end` belongs to THAT unit -- including its
+    root end. *** The old law found the unit by its MID, so the second
+    half of every unit was attributed to the next one, and at the last
+    unit the root drum's bore -- which has no sag -- was used for the
+    whole second half of the drum 50. *** See
+    [[the-bore-law-was-sized-for-the-core-straight]].
+
+    *** AND A POSITION IN A GAP GOES TO THE NEARER UNIT. *** The gaps
+    are clearance, not material, so the bore there is whichever unit's
+    is nearer -- and the gap's law is sized on `bore_r(x_joint)`, so
+    this must agree with the law the gap was solved against.
+
+    *** AND WITHOUT SPANS IT FALLS BACK TO THE MID LAW, *** so the
+    function still answers for a caller that has no spans -- but the
+    self-check below FAILS in that case, so the fallback cannot be
+    used silently. *** A law that cannot find the unit's boundary is a
+    law that answers with the wrong unit's bore.
+    """
+    n = len(mids)
+    if spans:
+        for i in range(n):
+            x0, x1 = spans[i]
+            if x0 <= x <= x1:
+                return i
+        # in a gap (or outside the arm): the nearer unit
+        best = 0
+        best_d = None
+        for i in range(n):
+            x0, x1 = spans[i]
+            if x < x0:
+                d = x0 - x
+            elif x > x1:
+                d = x - x1
+            else:
+                d = 0.0
+            if best_d is None or d < best_d:
+                best_d = d
+                best = i
+        return best
+    # the fallback: the mid law
+    if x <= mids[0]:
+        return 0
+    if x >= mids[-1]:
+        return n - 1
+    for i in range(1, n):
+        if x <= mids[i]:
+            return i
+    return n - 1
+
+
+def the_bore_at(x, mids, radii, sags, angles, spans=None):
     """THE BORE LAW -- THE ONE COPY.  `r_core + sag + CLEAR`, with the
     TILT taken into account.
+
+    *** THE UNIT IS FOUND BY CONTAINMENT, NOT BY ITS MID. ***
+    *** (2026-12-01) *** This used to find the unit by walking the
+    *** mids and taking the first `mids[i] >= x` -- so a position
+    *** inside a unit but PAST its mid got the NEXT unit's bore. *** And
+    *** that is what SPLIT THE DRUM 50: its root end is past its own
+    *** mid, so it got the ROOT drum's bore (15.2924 mm, because the
+    *** root drum has no span and so no sag), and the layout's trim
+    *** solver -- which deliberately cuts the profile down to
+    *** `bore_r(x) + END_WALL` -- trimmed the drum 50's root cone to
+    *** 15.5924 mm, and the CAD's 38.9525 mm bore sheared it off as a
+    *** 48 mm^3 disc. *** See
+    *** [[the-bore-law-was-sized-for-the-core-straight]].
+    ***
+    *** *** AND THE OTHER 51 DRUMS WERE FINE, *** because the sag
+    *** grows toward the root, so the NEXT unit's bore is LARGER there
+    *** -- so the defect was ONE JOINT wide and every check passed. ***
+    *** *** So the unit's SPANS are now passed in, and a position
+    *** between `x_start` and `x_end` belongs to THAT unit. ***
 
     *** THE LAW IS PIECEWISE-CONSTANT PER UNIT. *** The sag, the angle
     and the radius are all the UNIT's own -- so the bore jumps at every
@@ -477,16 +550,7 @@ def the_bore_at(x, mids, radii, sags, angles):
     [[v30-the-bore-law-has-three-copies-that-disagree]].
     """
     n = len(mids)
-    if x <= mids[0]:
-        j = 0
-    elif x >= mids[-1]:
-        j = n - 1
-    else:
-        j = 0
-        for i in range(1, n):
-            if x <= mids[i]:
-                j = i
-                break
+    j = the_unit_at(x, mids, spans)
     rc = radii[j]
     sag = sags[j]
     a1 = angles[j]
@@ -521,11 +585,14 @@ class the_bore_law_holder:
         new_angles = the_angles(lay)
         new_radii = [lay.core_radius_at(lay.unit(j).mid) for j in range(n)]
         new_mids = [lay.unit(j).mid for j in range(n)]
+        new_spans = [(lay.unit(j).x_start, lay.unit(j).x_end)
+                      for j in range(n)]
         if not hasattr(self, "sags"):
             self.sags = list(new_sags)
             self.angles = list(new_angles)
             self.radii = list(new_radii)
             self.mids = list(new_mids)
+            self.spans = list(new_spans)
             return new_sags
         self.sags = [self.sags[j] + damp * (new_sags[j] - self.sags[j])
                      for j in range(n)]
@@ -533,6 +600,7 @@ class the_bore_law_holder:
         self.radii = [self.radii[j] + damp * (new_radii[j] - self.radii[j])
                       for j in range(n)]
         self.mids = new_mids
+        self.spans = list(new_spans)
         return new_sags
 
     def the_bore(self, j):
@@ -556,7 +624,7 @@ class the_bore_law_holder:
         *** [[v30-the-bore-law-has-three-copies-that-disagree]].
         """
         return the_bore_at(self.mids[j], self.mids, self.radii,
-                            self.sags, self.angles)
+                            self.sags, self.angles, self.spans)
 
     def the_core(self, x):
         """The core's radius at x, from the holder's own radii."""
@@ -580,6 +648,8 @@ class the_bore_law_holder:
 
     def __call__(self, x):
         """The bore at x -- THE ONE LAW.
+        *** AND IT PASSES THE SPANS, *** so the unit is found by
+        *** CONTAINMENT -- see `the_unit_at`. ***
 
         *** THE OLD CODE INTERPOLATED THE SAG AND THEN THREW IT AWAY,
         *** using only the index. *** That is the same answer as
@@ -596,7 +666,7 @@ class the_bore_law_holder:
         #*** [[v30-the-bore-law-has-three-copies-that-disagree]].
         """
         return the_bore_at(x, self.mids, self.radii, self.sags,
-                            self.angles)
+                            self.angles, self.spans)
 
 
 # ==========================================================================
@@ -639,7 +709,7 @@ class the_bore_law_holder:
 # *** WAS BUILT BY *** -- see
 # *** [[a-stale-cache-hides-the-fix-it-was-built-by]] -- so the version
 # *** is bumped and the old caches are ignored.
-THE_CACHE_VERSION = "2026-12-01-design-point-19u-1800mm-95A"
+THE_CACHE_VERSION = "2026-12-01-design-point-52u-2600mm-95A-bore-by-containment"
 
 
 def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
@@ -800,6 +870,13 @@ def the_layout_to_cache(lay, path, design=None):
     import pickle
     mids = [u.mid for u in lay.units]
     radii = [lay.core_radius_at(u.mid) for u in lay.units]
+    # *** THE SPANS GO IN WITH IT. *** (2026-12-01) The bore law finds
+    # *** the unit by CONTAINMENT, so it needs the units' `x_start` and
+    # *** `x_end` -- and the cache rebuilds the law from these arrays.
+    # *** A cache without the spans would fall back to the mid law,
+    # *** which is the defect the law was fixed for. *** See
+    # *** [[the-bore-law-was-sized-for-the-core-straight]].
+    spans = [(u.x_start, u.x_end) for u in lay.units]
     data = {
         "the_cache_version": THE_CACHE_VERSION,
         # *** THE DESIGN POINT GOES IN WITH IT. *** (2026-12-01) The
@@ -816,6 +893,7 @@ def the_layout_to_cache(lay, path, design=None):
             "the_total_curl": vconst.TOTAL_CURL,
         },
         "the_units": lay.units, "the_mids": mids, "the_radii": radii,
+        "the_spans": spans,
         "the_sags": the_sags(lay), "the_angles": the_angles(lay),
         "the_p": lay.p, "the_b": lay.b, "the_a": lay.a,
         "the_length": lay.length_mm, "the_gamma": lay.gamma,
@@ -868,6 +946,12 @@ def the_layout_from_cache(path, design=None):
     radii = data["the_radii"]
     sags = data["the_sags"]
     angles = data["the_angles"]
+    # *** THE SPANS, FOR THE CONTAINMENT LAW. *** (2026-12-01) If the
+    # *** cache has none, the law falls back to the mid law -- and the
+    # *** self-check below FAILS, because the fallback cannot find the
+    # *** unit's boundary. *** A fallback that works quietly is how the
+    # *** defect comes back.
+    spans = data.get("the_spans")
 
     def core_law(x):
         n = len(mids)
@@ -909,7 +993,7 @@ def the_layout_from_cache(path, design=None):
         #*** SO THE LAW IS NOW CALLED FROM ONE PLACE. *** `the_bore_at`
         #*** is the SAME function the holder uses.
         """
-        return the_bore_at(x, mids, radii, sags, angles)
+        return the_bore_at(x, mids, radii, sags, angles, spans)
 
     # *** THE DESIGN POINT, NOT `v29_arm`'s GLOBALS. *** (2026-12-01)
     # *** The cache rebuild used `v29_arm.DTHETA_DEG` -- the V29's
@@ -1223,6 +1307,68 @@ def main() -> int:
              "yes" if fits else "%d tight" % len(tight)))
     for j, w in tight:
         print("           the unit %d is short by %.4f mm" % (j, -w))
+
+    # *** THE BORE vs THE PROFILE, AT EVERY STATION. *** (2026-12-01)
+    # *** THIS IS THE CHECK THAT WAS MISSING, AND ITS ABSENCE IS WHY
+    # *** THE DRUM 50 SPLIT. *** The check above compares the bore with
+    # *** the drum's OUTER RADIUS -- but the drum's ROOT CONE necks
+    # *** down to `bore + END_WALL`, and the bore's radius AT THAT
+    # *** CONE is what shears it off. *** So the bore must clear the
+    # *** PROFILE at every station, not just the outer radius.
+    # *** See [[the-bore-law-was-sized-for-the-core-straight]].
+    _bad = []
+    _worst_prof = 1e9
+    _worst_prof_j = -1
+    for j in range(n):
+        u = lay.unit(j)
+        for xl in u.stations():
+            _x = u.x_start + xl
+            _rb = lay.bore_radius_at(_x)
+            _prof = u.outer_radius(xl)
+            _slack = _prof - _rb
+            if _slack < _worst_prof:
+                _worst_prof = _slack
+                _worst_prof_j = j
+            if _slack < 0.0:
+                _bad.append((j, xl, _rb, _prof, _slack))
+    add("the bore must clear the PROFILE at every station -- the drum's "
+        "root cone necks down to `bore + END_WALL`, and the bore's "
+        "radius there is what shears the drum off",
+        "0 stations with the bore outside the profile",
+        "%d station(s) outside; the worst slack %.6f mm (at the unit %d)"
+        % (len(_bad), _worst_prof, _worst_prof_j), not _bad)
+    print("     [%s] the bore clears the PROFILE at every station"
+          % ("PASS" if not _bad else "FAIL"))
+    print("           the worst slack %.6f mm (at the unit %d)"
+          % (_worst_prof, _worst_prof_j))
+    for (j, xl, rb, prof, sl) in _bad[:6]:
+        print("           the unit %d at x_local %.4f: the bore %.4f mm "
+              "vs the profile %.4f mm -- short by %.4f mm"
+              % (j, xl, rb, prof, -sl))
+
+    # *** THE NEGATIVE CONTROL FOR THAT CHECK: *** the OLD law -- the
+    # *** one that found the unit by its MID -- must FAIL it. *** If it
+    # *** passes, the check cannot fail and is not a check. *** See
+    # *** [[a-check-that-cannot-fail-is-not-a-check]].
+    _ctrl_bad = 0
+    for j in range(n):
+        u = lay.unit(j)
+        for xl in u.stations():
+            _x = u.x_start + xl
+            _rb = the_bore_at(_x, [uu.mid for uu in lay.units],
+                              [lay.core_radius_at(uu.mid) for uu in lay.units],
+                              sags, angles, None)
+            if u.outer_radius(xl) - _rb < 0.0:
+                _ctrl_bad += 1
+    add("*** THE NEGATIVE CONTROL: *** the OLD law (the unit found by "
+        "its MID) must FAIL the profile check -- if it passes, the "
+        "check cannot fail",
+        "the old law breaks the profile at >= 1 station",
+        "the old law breaks it at %d station(s)" % _ctrl_bad,
+        _ctrl_bad > 0)
+    print("     [%s] the NEGATIVE CONTROL (the old mid law): it breaks "
+          "the profile at %d station(s)"
+          % ("PASS" if _ctrl_bad > 0 else "FAIL", _ctrl_bad))
 
     # the negative control
     _root_i = lay.unit_count - 1
