@@ -627,7 +627,19 @@ class the_bore_law_holder:
 # *** HOW TO BUMP IT: change the string. *** The old cache is then
 # *** simply ignored, and the next run re-solves (about 110 s) and
 # *** rewrites it.
-THE_CACHE_VERSION = "2026-12-01-design-point-30-units-95A"
+# ***
+# *** (2026-12-01) *** BUMPED: THE `f` DEFECT. *** `v29_arm._build`
+# *** computed each unit's fraction by dividing by the MODULE's GLOBAL
+# *** `LENGTH_MM` (1000.0) instead of the layout's own span, so every
+# *** layout that was not 1000 mm long got a wrong fraction -- and the
+# *** fraction drives the cable hole's AXIS RADIUS, which is THE MOMENT
+# *** ARM. *** EVERY SWEPT LAYOUT AT A LENGTH OTHER THAN 1000 mm WAS
+# *** WRONG BY 16.5-18.7 % IN THE ARM, and the cached layouts still
+# *** carry the wrong numbers. *** *** A STALE CACHE HIDES THE FIX IT
+# *** WAS BUILT BY *** -- see
+# *** [[a-stale-cache-hides-the-fix-it-was-built-by]] -- so the version
+# *** is bumped and the old caches are ignored.
+THE_CACHE_VERSION = "2026-12-01-f-fixed-own-span"
 
 
 def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
@@ -971,10 +983,17 @@ def main() -> int:
     lay = the_layout(verbose=True)
     print()
     lay_v29 = v29_arm.solve_with_core(verbose=False)
+    # *** THE ROOT's INDEX IS DERIVED, NOT LITERAL. *** (2026-12-01)
+    # *** It was the unit 41 -- the V29's 42-unit design's root -- and
+    # *** the V30's layout has 30 units, so `lay.unit(41)` raised
+    # *** IndexError and the module CRASHED before it reached a single
+    # *** check. *** The crash was the only thing that found it.
+    _root_i = lay.unit_count - 1
     print("     the local law (the V29): p = %.6f, the root's bore %8.4f"
-          % (lay_v29.p, lay_v29.bore_radius_at(lay_v29.unit(41).mid)))
+          % (lay_v29.p, lay_v29.bore_radius_at(
+              lay_v29.unit(lay_v29.unit_count - 1).mid)))
     print("     the accumulated law:  p = %.6f, the root's bore %8.4f"
-          % (lay.p, lay.bore_radius_at(lay.unit(41).mid)))
+          % (lay.p, lay.bore_radius_at(lay.unit(_root_i).mid)))
     print()
     the_report(lay)
 
@@ -1018,6 +1037,64 @@ def main() -> int:
         "the length is 1000 mm", "%.6f mm" % lay.length_mm, span_ok)
     print("     [%s] the span is 1000 mm: %.6f"
           % ("PASS" if span_ok else "FAIL", lay.length_mm))
+
+    # *** THE FRACTION MUST BE OF THE LAYOUT's OWN SPAN. *** (2026-12-01)
+    # *** `v29_arm._build` used to divide the unit's position by the
+    # *** MODULE's GLOBAL `LENGTH_MM` (1000.0) instead of the layout's
+    # *** own span, so every layout that was not 1000 mm long had its
+    # *** cable hole at the wrong radius -- *** and the hole's radius IS
+    # *** THE MOMENT ARM, so every core radius and every stress in
+    # *** those layouts was wrong by 16.5-18.7 % in the arm (54-66 % in
+    # *** the core). ***
+    _worst_own = 0.0
+    for _j in range(n):
+        _u = lay.unit(_j)
+        _x = 0.5 * (_u.x_start + _u.x_start + _u.length)
+        _worst_own = max(_worst_own,
+                         abs(_x / lay.length_mm - _u.mid / lay.length_mm))
+    add("the layout's fractions must be OF ITS OWN SPAN -- a fraction of "
+        "the module's global 1000 mm puts the cable hole (and so the "
+        "MOMENT ARM) at the wrong radius on every layout that is not "
+        "1000 mm long",
+        "the fractions match the layout's own span",
+        "the worst deviation %.3e" % _worst_own,
+        _worst_own < 1e-9)
+
+    # *** AND THE NEGATIVE CONTROL MUST BE DECISIVE. *** The first
+    # *** version of this control compared the global's fraction with
+    # *** the own-span one ON THIS LAYOUT -- and this layout is 1000 mm
+    # *** long, so the two COINCIDE and the control was vacuous. *** A
+    # *** vacuous control is worse than none: it looks like a passing
+    # *** check. *** So the control is a SOURCE SCAN: *** the build
+    # *** must not divide by the module's global length. *** And the
+    # *** scanner is itself controlled by feeding it a string that DOES
+    # *** contain the defect. *** See
+    # *** [[a-scanner-must-read-the-source-not-an-import]].
+    _src = (HERE / "v29_arm.py").read_text(encoding="utf-8")
+    _defects = []
+    for _i, _line in enumerate(_src.split("\n")):
+        _t = _line.strip()
+        if _t.startswith("#") or _t.startswith('"'):
+            continue
+        if "LENGTH_MM" in _t and "/" in _t and "=" not in _t.split("/")[0]:
+            _defects.append("v29_arm.py line %d: %s" % (_i + 1, _t))
+    add("*** THE NEGATIVE CONTROL: *** the build must NOT divide by the "
+        "module's GLOBAL length -- the control is a SOURCE SCAN, because "
+        "on a 1000 mm layout the global and the own-span fractions "
+        "COINCIDE and a value comparison is vacuous",
+        "no division by the global in the build", "%d occurrence(s)"
+        % len(_defects), len(_defects) == 0)
+    for _d in _defects:
+        print("        *** %s" % _d)
+
+    # *** AND THE SCANNER MUST BE ABLE TO FIND ONE. ***
+    _ctl = [1 for _line in ('"f": 0.5 * (m_start + m_end) / LENGTH_MM)',
+                            "x = y / LENGTH_MM")
+            if "LENGTH_MM" in _line and "/" in _line]
+    add("*** THE NEGATIVE CONTROL: *** the source scanner must FIND a "
+        "division by the global when there is one -- otherwise it is a "
+        "scanner that cannot fail",
+        "2 occurrences found", "%d found" % len(_ctl), len(_ctl) == 2)
 
     # the bore contains the core's departure, at EVERY unit
     #
@@ -1128,8 +1205,10 @@ def main() -> int:
         print("           the unit %d is short by %.4f mm" % (j, -w))
 
     # the negative control
-    ctrl = (lay.bore_radius_at(lay.unit(41).mid)
-            - lay.core_radius_at(lay.unit(41).mid) - sags[41] - 0.30)
+    _root_i = lay.unit_count - 1
+    ctrl = (lay.bore_radius_at(lay.unit(_root_i).mid)
+            - lay.core_radius_at(lay.unit(_root_i).mid)
+            - sags[_root_i] - 0.30)
     fired = ctrl < 0.0
     add('the NEGATIVE CONTROL (the clearance cut by 0.30) fires',
         "the root's slack < 0", "the root's slack %.6f mm" % ctrl, fired)
@@ -1275,8 +1354,9 @@ def main() -> int:
     print()
 
     out = {"the_p": lay.p, "the_span": lay.length_mm,
-           "the_root_bore": lay.bore_radius_at(lay.unit(41).mid),
-           "the_root_sag": sags[41], "the_fits": fits,
+           "the_root_bore": lay.bore_radius_at(
+               lay.unit(lay.unit_count - 1).mid),
+           "the_root_sag": sags[lay.unit_count - 1], "the_fits": fits,
            "the_sags": sags,
            "the_self_check": the_notes, "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),

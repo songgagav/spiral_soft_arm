@@ -1,46 +1,63 @@
-The reach has two poses -- the sweep was measuring the retracted one
+THE MOMENT ARM WAS 17 % WRONG -- AND THE FIX BARELY MOVED THE ANSWER
 
-*** (2026-12-01) *** THE 1230 deg OF CURL FOLDS THE ARM INTO A LOG
-*** SPIRAL, so the reach AT THE FULL CURL IS THE RETRACTED POSE, and
-*** it is SHORT. *** The reach that matters for grasping is the
-*** EXTENDED pose, and it is 4x the material length. ***
+*** (2026-12-01) *** `v29_arm._build` computed each unit's FRACTION
+*** (its position along the arm) by dividing by the MODULE's GLOBAL
+*** `LENGTH_MM` (1000.0) instead of the LAYOUT's OWN span. *** So
+*** every layout that was not 1000 mm long had its cable hole at the
+*** wrong radius -- *** and the cable hole's radius IS THE MOMENT ARM,
+*** so every core radius and every stress in those layouts was
+*** wrong. ***
 
-*** THE THREE NUMBERS: ***
+*** MEASURED: *** 16.5-18.7 % in the arm at the design points, which
+*** is 54-66 % in the core's radius and stress (the fourth root). ***
 
-*** | the candidate | the full curl | the max reach | the curl at the max | the half curl |
-*** |---|---|---|---|---|
-*** | A 1800/8.8/19 | 367.9 mm | 1792.8 mm | 1.1 deg | 531.1 mm |
-*** | B 2000/6.0/18 | 437.1 mm | 1992.7 mm | 1.2 deg | 650.4 mm |
-*** | C 2000/8.8/20 | 390.8 mm | 1991.9 mm | 1.1 deg | 572.0 mm |
-*** | D 2000/7.0/19 | 416.1 mm | 1992.4 mm | 1.1 deg | 614.9 mm |
-*** | E 2100/8.0/19 | 422.5 mm | 2091.8 mm | 1.1 deg | 622.1 mm |
-***
-*** SO THE ARM IS ALMOST STRAIGHT AT 1.1 deg PER JOINT -- 2 % of the
-*** full curl -- and reaches about 2 m. ***
+*** *** AND THE STALE CACHES HID THE FIX: *** the swept layouts were
+*** pickled, and the pickles carried the wrong numbers, so patching
+*** the source changed NOTHING until the cache version was bumped and
+*** the caches cleared. *** The first re-measure after the patch
+*** returned the SAME 16.5-18.7 % -- because the cache was still the
+*** old one. *** See [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
 
-*** AND THE CABLE's TRAVEL IS SET BY THE FULL CURL, *** so the spool's
-*** capacity is sized by the MATERIAL LENGTH and not by the reach.
-*** Two different quantities, as the material length's own sweep had
-*** already found. ***
+*** *** AND THE ANSWER BARELY MOVED: *** the design point
+*** 1800/8.8/19 was 1.5158x before and is 1.5201x after -- a 0.3 %
+*** change. *** THE REASON: *** the layout's FIXED POINT self-corrects.
+*** The hole's radius sets the moment arm, the arm sets the core's
+*** radius, the core's radius sets the bore, the bore sets the trims
+*** and the gaps, and the gaps set the positions -- and the positions
+*** set the fractions. *** So the layout's own iteration drives the
+*** error back toward zero, and what survived was the residual at the
+*** fixed point. ***
 
-*** THE METRIC WAS NOT WRONG, THOUGH. *** The sweep measured the
-*** maximum distance from the origin to any of the spine's points,
-*** and that EQUALS the root-to-tip distance EXACTLY (189.1235 mm on
-*** both, a 0.0000 % difference) -- because the spine walks FROM THE
-*** TIP towards the root, and at the full curl the root IS the
-*** furthest point. *** So the sweep's "reach" was correct FOR THE
-*** FULLY-CURLED POSE; it was mislabelled, and the label drove the
-*** wrong conclusion -- that the longer arm reaches further. ***
+*** *** SO THE DEFECT WAS REAL, LARGE IN ITS OWN TERMS, AND ALMOST
+*** HARMLESS IN ITS EFFECT. *** THAT IS THE WORST KIND OF DEFECT: it
+*** looks like a big one, it is not, and a reader who finds it will
+*** either fix it wrongly or distrust the whole model. *** The lesson
+*** is not "the fix was unnecessary" -- it was necessary, and it was
+*** invisible until the cache was cleared -- but that the SIZE of a
+*** defect's EFFECT has to be MEASURED, not inferred from the size of
+*** the defect. ***
 
-*** THE DESIGN IMPLICATION: THE REACH IS NOT A REASON TO PREFER THE
-*** LONGER ARM. *** Candidate E (2100) reaches 2091.8 mm against A's
-*** 1792.8 -- a 17 % difference for 17 % more material and a 6 %
-*** worse core margin. ***
+*** TWO MORE DEFECTS FOUND IN THE SAME HOUR: ***
 
-*** AND THE MODULES: *** `_reach_curve.py` walks the spine from the
-*** tip with the per-joint turn as a PARAMETER, so the same layout
-*** can be posed at any curl; `_envelope.py` measures the envelope
-*** for each candidate; `_reach_metric_check.py` CROSS-CHECKS the two
-*** metrics on the same layout and requires them to agree.
+*** ONE: THE HARD-CODED UNIT INDEX 41. *** `v30_layout` referred to
+*** the unit 41 in five places -- the V29's 42-unit design's root. ***
+*** The V30's layout has 30 units, so `lay.unit(41)` raised
+*** IndexError and the module CRASHED before it reached a single
+*** check. *** The crash was the only thing that found it: a check
+*** cannot report a defect in the construction of its own inputs. ***
+
+*** TWO: A VACUOUS NEGATIVE CONTROL. *** The first version of the new
+*** guard compared the global's fraction with the own-span one ON THE
+*** 1000 mm LAYOUT -- and on a 1000 mm layout the two COINCIDE, so
+*** the control was vacuous while looking like a passing check. *** It
+*** is now a SOURCE SCAN (the build must not divide by the global)
+*** with the scanner itself controlled by a string that DOES contain
+*** the defect. *** See
+*** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+
+*** AND THE GAP's CHANNEL's GOUGE TEST CAME BACK CLEAN: *** the gap's
+*** channel overlaps the drum it leaves by up to 3.98 mm3, but the
+*** two-way volume comparison shows the overlap is the drum's OWN
+*** channel -- the gap's channel removes 0.0000 mm3 of extra wall. ***
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

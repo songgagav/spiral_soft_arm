@@ -617,8 +617,19 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
                      "c_j": sh["c_j"], "trim_a": ta, "trim_r": tr,
                      "rc": core_r(0.5 * (m_start + m_end)),
                      "r_bore": bore_r(0.5 * (m_start + m_end)),
-                     "f": 0.5 * (m_start + m_end) / LENGTH_MM})
+                     "f": 0.0})
     span = rows[-1]["x_end"] - rows[0]["x_start"]
+    # *** THE FRACTION MUST BE OF THE LAYOUT's OWN SPAN. *** (2026-12-01)
+    # *** It used to be of the MODULE's GLOBAL `LENGTH_MM` (1000.0),
+    # *** so every layout that was not 1000 mm long got a wrong `f` --
+    # *** and `f` drives the cable hole's AXIS RADIUS, which is THE
+    # *** MOMENT ARM: *** a 16.5-18.7 % error at the design points,
+    # *** which is 54-66 % in the core's radius and stress (the fourth
+    # *** root). *** The span is only known HERE, so the fraction is
+    # *** assigned HERE rather than in the row's literal. *** See
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    for _r in rows:
+        _r["f"] = 0.5 * (_r["x_start"] + _r["x_end"]) / span
     return rows, span, l_vtip, taper, m_core, cf
 
 
