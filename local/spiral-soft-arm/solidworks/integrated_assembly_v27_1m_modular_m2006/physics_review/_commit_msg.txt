@@ -1,63 +1,59 @@
-THE MOMENT ARM WAS 17 % WRONG -- AND THE FIX BARELY MOVED THE ANSWER
+THE GLOBAL GROOVE, REBUILT ON THE V30's CURVED SPINE
 
-*** (2026-12-01) *** `v29_arm._build` computed each unit's FRACTION
-*** (its position along the arm) by dividing by the MODULE's GLOBAL
-*** `LENGTH_MM` (1000.0) instead of the LAYOUT's OWN span. *** So
-*** every layout that was not 1000 mm long had its cable hole at the
-*** wrong radius -- *** and the cable hole's radius IS THE MOMENT ARM,
-*** so every core radius and every stress in those layouts was
-*** wrong. ***
+*** (2026-12-01) *** THE V29 CUTS THE CABLE's CHANNEL AS ONE GLOBAL
+*** GROOVE -- a single loft along the whole arm, cut from every part
+*** afterwards -- and the contract's §5.6 makes the joint design depend
+*** on it: "the cable's channel is ONE GLOBAL SLOT, cut after the
+*** collars, so the collar's channel is not cut and the cable goes
+*** straight through the joint". ***
 
-*** MEASURED: *** 16.5-18.7 % in the arm at the design points, which
-*** is 54-66 % in the core's radius and stress (the fourth root). ***
+*** *** AND THE V30 HAD LOST IT: *** `v30_cad._cut_the_channel` cuts
+*** the channel PER DRUM, in the drum's own frame, and STOPS at the
+*** drum's faces -- so the rope had no path across a joint, and the
+*** measured discontinuity was 12.22 mm at the worst joint against a
+*** 1.0 mm rope. *** See [[the-v30-has-no-cable-path-across-the-joint]]. ***
 
-*** *** AND THE STALE CACHES HID THE FIX: *** the swept layouts were
-*** pickled, and the pickles carried the wrong numbers, so patching
-*** the source changed NOTHING until the cache version was bumped and
-*** the caches cleared. *** The first re-measure after the patch
-*** returned the SAME 16.5-18.7 % -- because the cache was still the
-*** old one. *** See [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
+*** *** BUT THE V29's TOOL CANNOT BE REUSED AS IT IS: *** it lofts
+*** along the layout's AXIAL coordinate in a STRAIGHT frame, because
+*** the V29's arm is straight. *** The V30's arm is a CURVED SPINE, so
+*** the groove has to follow the spine. *** `_v30_groove.py` builds it
+*** there, and its path is BY CONSTRUCTION the verified gap builder's
+*** path -- so the groove's path across a gap is the path the gap
+*** builder and its self-check already agree on to 0.000000 mm. ***
 
-*** *** AND THE ANSWER BARELY MOVED: *** the design point
-*** 1800/8.8/19 was 1.5158x before and is 1.5201x after -- a 0.3 %
-*** change. *** THE REASON: *** the layout's FIXED POINT self-corrects.
-*** The hole's radius sets the moment arm, the arm sets the core's
-*** radius, the core's radius sets the bore, the bore sets the trims
-*** and the gaps, and the gaps set the positions -- and the positions
-*** set the fractions. *** So the layout's own iteration drives the
-*** error back toward zero, and what survived was the residual at the
-*** fixed point. ***
+*** THREE DEFECTS FOUND WHILE BUILDING IT: ***
 
-*** *** SO THE DEFECT WAS REAL, LARGE IN ITS OWN TERMS, AND ALMOST
-*** HARMLESS IN ITS EFFECT. *** THAT IS THE WORST KIND OF DEFECT: it
-*** looks like a big one, it is not, and a reader who finds it will
-*** either fix it wrongly or distrust the whole model. *** The lesson
-*** is not "the fix was unnecessary" -- it was necessary, and it was
-*** invisible until the cache was cleared -- but that the SIZE of a
-*** defect's EFFECT has to be MEASURED, not inferred from the size of
-*** the defect. ***
+*** ONE: THE ROOT DRUM's SECTIONS WERE ALL AT ONE POINT. *** The root
+*** drum has no span -- it is the rigid root assembly, a straight
+*** barrel -- so its sections do not advance, and the loft had 25
+*** ZERO-LENGTH steps, which OCC cannot build ("BRep_API: command not
+*** done"). *** The drum is now walked along its axis. ***
 
-*** TWO MORE DEFECTS FOUND IN THE SAME HOUR: ***
+*** TWO: THE SECTION's CIRCLE COLLAPSED INTO A LINE. *** The section
+*** was spanned by the tangent's perpendicular and the radial -- but the
+*** radial is ITSELF perpendicular to the tangent (the channel's axis
+*** is at a fixed radius from the arc's centre, so it lies in the
+*** tangent's normal plane). *** So the two spanning vectors were
+*** PARALLEL, the "circle" was a segment, and the loft's volume came
+*** out 0.000000 mm3 with a bbox of 0.68 x 1.25 mm. *** The section is
+*** now spanned by the z direction and the tangent x radial, which are
+*** genuinely orthogonal. ***
 
-*** ONE: THE HARD-CODED UNIT INDEX 41. *** `v30_layout` referred to
-*** the unit 41 in five places -- the V29's 42-unit design's root. ***
-*** The V30's layout has 30 units, so `lay.unit(41)` raised
-*** IndexError and the module CRASHED before it reached a single
-*** check. *** The crash was the only thing that found it: a check
-*** cannot report a defect in the construction of its own inputs. ***
+*** THREE: THE PATH's LAST SECTION WAS DUPLICATED. *** One zero-length
+*** step remained at the span-to-root-drum boundary. ***
 
-*** TWO: A VACUOUS NEGATIVE CONTROL. *** The first version of the new
-*** guard compared the global's fraction with the own-span one ON THE
-*** 1000 mm LAYOUT -- and on a 1000 mm layout the two COINCIDE, so
-*** the control was vacuous while looking like a passing check. *** It
-*** is now a SOURCE SCAN (the build must not divide by the global)
-*** with the scanner itself controlled by a string that DOES contain
-*** the defect. *** See
-*** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+*** THE RESULT: *** three valid solids, 142.9 / 733.8 / 648.7 mm3 --
+*** 1525.4 mm3 of groove in total. *** The self-check has 3 checks, 0
+*** failures, and its NEGATIVE CONTROL fires: the per-drum cut's
+*** mismatch is 133.26 mm against the groove's 0.000000 mm. ***
 
-*** AND THE GAP's CHANNEL's GOUGE TEST CAME BACK CLEAN: *** the gap's
-*** channel overlaps the drum it leaves by up to 3.98 mm3, but the
-*** two-way volume comparison shows the overlap is the drum's OWN
-*** channel -- the gap's channel removes 0.0000 mm3 of extra wall. ***
+*** *** AND THE PHYSICAL FINDING, WHICH IS NOT A CAD DEFECT: THE GAP
+*** IS EMPTY SPACE. *** It is a clearance between two drums, not a
+*** part, so there is NO MATERIAL TO BORE -- the groove crosses the
+*** gap through air. *** That means the rope crosses the joint
+*** UNSUPPORTED, which is exactly where the d/D 6 fatigue limit bites,
+*** and so the groove answers "how does the rope get across?" with
+*** "in the air" -- which is a real design question for the joint's
+*** hardware, not something the CAD can decide.
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
