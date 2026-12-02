@@ -1,0 +1,43 @@
+{
+ "the_self_check": [
+  {
+   "the_check": "every joint's gap MUST equal the law's gap -- the gap is sized by the gap law, so a disagreement means the law was asked the wrong question",
+   "the_expect": "the worst disagreement < 1e-6 mm",
+   "the_got": "the worst disagreement 0.000000000 mm (the joint 47)",
+   "the_pass": true
+  },
+  {
+   "the_check": "every joint's gap must CLEAR THE WEDGE the joint opens -- the wedge is 2*r*tan(dTheta/2) at the joint's own bore",
+   "the_expect": "the clearance >= 0 at every joint",
+   "the_got": "the worst clearance -0.000000 mm (the joint 47)",
+   "the_pass": true
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the OLD call -- the joint index used as a POSITION -- must DISAGREE with the layout's gaps, or the test cannot tell the right call from the wrong one",
+   "the_expect": "the old call disagrees by > 1 mm at some joint",
+   "the_got": "the old call's worst disagreement 13.994575 mm",
+   "the_pass": true
+  },
+  {
+   "the_check": "the joint's own bore MUST DIFFER from the position law at the same index -- the two answer different questions, and confusing them is the defect this test exists for",
+   "the_expect": "they differ at every joint",
+   "the_got": "they differ at 51 of 51 joints, the biggest difference 32.7543 mm",
+   "the_pass": true
+  },
+  {
+   "the_check": "the CACHED law must answer the joint's bore exactly as the holder does -- the cache serves the law, it does not keep its own copy",
+   "the_expect": "the difference < 1e-9 mm",
+   "the_got": "the worst difference 0.000000000 mm",
+   "the_pass": true
+  },
+  {
+   "the_check": "the call site must ask for the joint's bore BY ITS OWN NAME -- the source must call `the_joint_bore`, not the bare callable",
+   "the_expect": "the source contains `the_joint_bore`",
+   "the_got": "the source contains it: True",
+   "the_pass": true
+  }
+ ],
+ "the_ok": true,
+ "the_n_checks": 6,
+ "the_n_failures": 0
+}
