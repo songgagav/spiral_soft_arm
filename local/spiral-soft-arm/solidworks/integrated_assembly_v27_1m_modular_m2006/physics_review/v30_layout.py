@@ -1047,7 +1047,7 @@ class the_bore_law_cached:
 # *** caches are ignored and re-solved. *** They are cheap to re-solve
 # *** now -- the solver is about 1500x faster than when they were
 # *** written. *** See [[the-solver-was-a-nested-fixed-point]].
-THE_CACHE_VERSION = "2026-12-03-bore-as-a-law-of-the-core-curve"
+THE_CACHE_VERSION = "2026-12-03-the-joint-bore-asked-by-its-own-name"
 
 
 def the_design_stamp(n_units=None, dtheta_deg=None, tip_dia_mm=None,

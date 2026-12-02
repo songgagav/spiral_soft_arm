@@ -736,10 +736,34 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
             # *** *** AND THE JOINT's OWN BORE IS THE RIGHT ONE ANYWAY:
             # *** *** THE JOINT's WEDGE OPENS AT THE LARGER OF THE TWO
             # *** *** BORES, *** so that is what the gap must clear.
-            g = the_gap_law(dth, shapes[j]["c_j"],
-                            (joint_bore(j) if joint_bore is not None
-                             else bore_r(x_joint)),
-                            gap_drum_k)
+            # *** *** AND IT MUST BE ASKED FOR BY ITS OWN NAME. *** (2026-12-03)
+            # *** *** THIS IS A REAL DEFECT, AND IT HAD BEEN LIVE SINCE
+            # *** *** THE JOINT's OWN BORE WAS INTRODUCED. *** The
+            # *** *** `joint_bore` argument is a CALLABLE, and it was
+            # *** *** called as `joint_bore(j)` -- with a JOINT INDEX. ***
+            # *** *** But the object passed was the bore's LAW, whose
+            # *** *** `__call__` takes an AXIAL POSITION. *** So the index
+            # *** *** 50 was read as "50 mm along the arm", and the law
+            # *** *** answered 4.0520 mm -- a bore NEAR THE TIP -- INSTEAD
+            # *** *** OF THE JOINT's 41.8384 mm. *** *** AND SO EVERY GAP IN
+            # *** *** THE ARM WAS SIZED FOR A BORE ABOUT TEN TIMES TOO
+            # *** *** SMALL, *** AND AT THE ROOT THE GAP CAME OUT 1.72 mm
+            # *** *** WHERE THE LAW WANTED 17.88 mm, *** AND THE DRUMS
+            # *** *** TOUCHED: 535.198129 mm^3 at the joint 50. *** *** THE
+            # *** *** TWO CALLABLES HAVE DIFFERENT SIGNATURES -- ONE TAKES A
+            # *** *** POSITION, THE OTHER A JOINT -- *** SO CALLING THE
+            # *** *** WRONG ONE SILENTLY ANSWERS A DIFFERENT QUESTION. ***
+            # *** *** SEE [[the-gap-law-asked-a-position-law-for-a-joint]].
+            # *** *** SO THE JOINT's OWN BORE IS ASKED FOR BY ITS OWN NAME,
+            # *** *** and the callable form is kept only for a caller that
+            # *** *** has no such method.
+            if joint_bore is None:
+                _jb = bore_r(x_joint)
+            elif hasattr(joint_bore, "the_joint_bore"):
+                _jb = joint_bore.the_joint_bore(j)
+            else:
+                _jb = joint_bore(j)
+            g = the_gap_law(dth, shapes[j]["c_j"], _jb, gap_drum_k)
             new_sep.append(g - trims[j][1] - trims[j + 1][0])
         if max(abs(new_sep[i] - sep[i]) for i in range(len(sep))) < 1e-10:
             sep = new_sep
