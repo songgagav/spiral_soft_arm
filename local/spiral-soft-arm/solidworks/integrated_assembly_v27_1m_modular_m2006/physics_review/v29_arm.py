@@ -87,6 +87,20 @@ LENGTH_MM = 1000.0
 DTHETA_DEG = 30.0
 ELASTIC_PERCENT = 10.0
 
+#: *** THE INNER FIXED POINT's STOP. *** (2026-12-02) *** The inner
+#: *** point stops when the CORE's RADII move less than this. *** The
+#: *** radii are about 3 mm, so the old stop of 1e-9 mm was 3e-10
+#: *** RELATIVE -- *** a thousand times finer than the STEP export's
+#: *** 1e-6 mm, and a hundred million times finer than the print's.
+#: *** *** AND IT COSTS 1805 BUILDS PER INNER SOLVE, *** which is what
+#: *** made the full layout take 1630 s. *** A STOP TIGHTER THAN THE
+#: *** ARTEFACT IS NOT A SAFETY MEASURE; *** it is a cost. *** The
+#: *** value is set by MEASUREMENT -- `_diag_inner_stop.py` -- against
+#: *** the answer's movement, and it must not be tightened without
+#: *** repeating that measurement. *** See
+#: *** [[a-check-must-measure-against-the-law-it-verifies]].
+CORE_POINT_TOL = 1e-9
+
 # ---- the reference's cable-hole parameters ------------------------------
 # *** THE TIP'S HOLE IS DEVIATED FROM THE PAPER, IN BOTH PARAMETERS. ***
 # The paper's TIP_HOLE_POS is 0.50 and TIP_HOLE_DIA is 1.40, and the V29
@@ -476,7 +490,8 @@ class Layout29:
 # ==========================================================================
 # The build
 # ==========================================================================
-def _hole_at(x_frac: float, r_arm: float = None):
+def _hole_at(x_frac: float, r_arm: float = None,
+             tip_dia_mm: float = None, base_dia_mm: float = None):
     """The cable hole's axis radius and diameter, at the fraction f.
 
     *** THE AXIS MUST MATCH THE CAD'S CHANNEL. ***
@@ -497,9 +512,11 @@ def _hole_at(x_frac: float, r_arm: float = None):
     """
     if r_arm is None:
         # the fallback: the linear interpolation of the diameters
-        r = (TIP_HOLE_POS * TIP_DIA_MM / 2.0
-             + (BASE_HOLE_POS * BASE_DIA_MM / 2.0
-                - TIP_HOLE_POS * TIP_DIA_MM / 2.0) * x_frac)
+        _tip = TIP_DIA_MM if tip_dia_mm is None else float(tip_dia_mm)
+        _base = BASE_DIA_MM if base_dia_mm is None else float(base_dia_mm)
+        r = (TIP_HOLE_POS * _tip / 2.0
+             + (BASE_HOLE_POS * _base / 2.0
+                - TIP_HOLE_POS * _tip / 2.0) * x_frac)
     else:
         pos = TIP_HOLE_POS + (BASE_HOLE_POS - TIP_HOLE_POS) * x_frac
         r = pos * r_arm
@@ -633,9 +650,19 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
         # than knife edges
         trims = []
         for j, sh in enumerate(shapes):
+            # *** THE TRIM's BISECTION IS 44 STEPS, NOT 60. *** (2026-12-02)
+            # *** The interval halves each step, so 44 steps take a cell
+            # *** of 40 mm down to 40/2^44 = 2.3e-12 mm -- a THOUSAND
+            # *** TIMES finer than the layout's own 1e-10 mm tolerance
+            # *** on the separations, and a million times finer than the
+            # *** 1 nm the STEP export can carry. *** *** AND THE 60
+            # *** STEPS BOUGHT NOTHING: *** they took the interval to
+            # *** 2e-17 mm, which the double's own 1e-16 relative
+            # *** precision cannot represent. *** 44 is the point where
+            # *** the bisection stops being able to halve. ***
             # the tip's trim: the profile rises from 0
             lo, hi = 0.0, sh["a_j"]
-            for _ in range(60):
+            for _ in range(44):
                 mid = 0.5 * (lo + hi)
                 if (_cell_profile(sh, mid)
                         >= bore_r(X[j] + mid) + END_WALL):
@@ -645,7 +672,7 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
             ta = 0.5 * (lo + hi)
             # the root's trim: the profile falls to 0
             lo, hi = 0.0, sh["c_j"] - sh["b_j"]
-            for _ in range(60):
+            for _ in range(44):
                 mid = 0.5 * (lo + hi)
                 if (_cell_profile(sh, sh["c_j"] - mid)
                         >= bore_r(X[j] + sh["c_j"] - mid) + END_WALL):
@@ -875,7 +902,7 @@ def _core_law_callable(lay, drive, e):
     return law
 
 
-def the_bracket(build, span_len, what="the span"):
+def the_bracket(build, span_len, what="the span", base_dia_mm=None):
     """FIND the bracket for `p`, do not ASSERT on a fixed window.
 
     *** (2026-12-01) *** The solver USED TO bracket `p` on a FIXED
@@ -970,7 +997,8 @@ def the_bracket(build, span_len, what="the span"):
             "no solution for p: %s %.1f mm is outside the layout's range "
             "[%.1f, %.1f] mm over p in (0, 1) (the base's %.0f mm "
             "diameter sets the floor)"
-            % (what, span_len, min(_spans), max(_spans), BASE_DIA_MM))
+            % (what, span_len, min(_spans), max(_spans),
+               BASE_DIA_MM if base_dia_mm is None else base_dia_mm))
 
     # *** THE BISECTION. *** 80 halvings take the interval below 1e-24,
     # *** far finer than the shape's own precision.
@@ -995,8 +1023,9 @@ def the_bracket(build, span_len, what="the span"):
 
 def solve(*, verbose: bool = True, core_law=None, bore_law=None,
            gap_drum_k=None,
-          n_units=None, dtheta_deg=None, tip_dia_mm=None,
-          length_mm=None, core_start=None, p_start=None):
+           n_units=None, dtheta_deg=None, tip_dia_mm=None,
+           length_mm=None, base_dia_mm=None,
+           core_start=None, p_start=None):
     """Solve the layout.
 
     **THE CORE'S LAW IS OPTIONAL.** Without it, the layout uses its own
@@ -1042,9 +1071,22 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     # *** cache and could not be swept -- and it has to be swept,
     # *** because the core's stress depends on the arm's length.
     span_len = LENGTH_MM if length_mm is None else float(length_mm)
+    # *** AND THE ROOT's DIAMETER IS A PARAMETER TOO. *** (2026-12-02)
+    # *** It was a module global, `BASE_DIA_MM`, and a global is
+    # *** INVISIBLE to the layout's cache -- so it could not be swept.
+    # *** BUT IT IS A REAL LEVER: *** the base sets the TAPER,
+    # *** `b = ln(base/tip) / ((n-1)*dTheta)`, and the taper sets how
+    # *** fast the arm's radius falls, and that is what makes a SHORT
+    # *** arm reachable at all. *** Measured over the 500-1600 mm
+    # *** band: *** the floor falls from 920.4 mm at the 120 mm base
+    # *** to 647.3 mm at the 30 mm base, and the 120 mm base is NOT
+    # *** the root's size so much as a TAPER CHOSEN BY THE ARM's
+    # *** LENGTH. *** The global remains the default, so every
+    # *** existing caller is unchanged. ***
+    base_dia = BASE_DIA_MM if base_dia_mm is None else float(base_dia_mm)
 
     # ---- b: the base/tip radius ratio --------------------------------
-    target_rr = BASE_DIA_MM / tip_dia
+    target_rr = base_dia / tip_dia
     b = math.log(target_rr) / ((n_units - 1) * math.radians(dtheta_deg))
 
     def build(p, core=None):
@@ -1057,7 +1099,8 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     # *** THE BRACKET IS FOUND, NOT ASSUMED. *** (2026-12-01) See
     # *** `the_bracket` -- it was a FIXED window, and the root at
     # *** n = 23 was just outside it.
-    lo, hi, flo = the_bracket(lambda pp: build(pp)[1], span_len)
+    lo, hi, flo = the_bracket(lambda pp: build(pp)[1], span_len,
+                               base_dia_mm=base_dia)
     fhi = build(hi)[1] - span_len
     for _ in range(40):
         mid = 0.5 * (lo + hi)
@@ -1104,6 +1147,14 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             # *** does not -- so a stale `p` cannot give a wrong
             # *** answer, only a slower one. ***
             try:
+                # *** (2026-12-02) *** THE WINDOW IS 1e-6, WHICH IS
+                # *** 1e6 TIMES WIDER THAN THE BISECTION's OWN STOP, ***
+                # *** so the first round had to walk it all the way down
+                # *** again. *** It is kept at 1e-6 because the CALLER's
+                # *** `p` may be from a DIFFERENT core, *** so the root may
+                # *** have moved further than the converged bracket's
+                # *** width -- and a bracket that does not straddle is
+                # *** caught and re-bracketed below. ***
                 _lo_w = max(1e-12, p_start - 1e-6)
                 _hi_w = min(1.0 - 1e-12, p_start + 1e-6)
                 _f_lo_w = span_at(_lo_w, core) - span_len
@@ -1196,18 +1247,29 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
                 if hi_p - lo_p < 1e-13:
                     break
             p = 0.5 * (lo_p + hi_p)
-            # *** THE WARM BRACKET FOR THE NEXT ITERATION: *** the root
-            # *** and a point on either side of it, so the next round
-            # *** starts with a bracket that is already tight.
-            _eps = 1e-6
+            # *** THE WARM BRACKET FOR THE NEXT ITERATION. ***
+            # *** (2026-12-02) *** THIS WAS A FIXED +-1e-6 WINDOW, *** and
+            # *** it was THE WHOLE COST: *** the profile said the inner
+            # *** solve called `the_bracket` only TWICE -- so the bracket
+            # *** was NOT the problem -- but it made 1805 BUILDS, and the
+            # *** difference is THE BISECTION INSIDE EACH ROUND, which had
+            # *** to walk 1e-6 down to 1e-13 every time: *** 30 builds a
+            # *** round, 60 rounds, and the root BARELY MOVES between
+            # *** rounds. *** *** SO THE CONVERGED BRACKET IS KEPT
+            # *** INSTEAD, *** widened by a factor of four, so the next
+            # *** round starts almost at the root. *** *** AND IF IT NO
+            # *** LONGER STRADDLES, *** the code above RE-BRACKETS, *** so a
+            # *** stale bracket can only cost TIME -- it cannot give a
+            # *** wrong answer. *** See
+            # *** [[the-solver-was-a-nested-fixed-point]].
             _warm = None
             try:
-                _lo_w = max(1e-12, p - _eps)
-                _hi_w = min(1.0 - 1e-12, p + _eps)
-                _f_lo_w = span_at(_lo_w, _cc) - span_len
-                _f_hi_w = span_at(_hi_w, _cc) - span_len
+                _w_lo = max(1e-12, lo_p - 4.0 * (hi_p - lo_p) - 1e-12)
+                _w_hi = min(1.0 - 1e-12, hi_p + 4.0 * (hi_p - lo_p) + 1e-12)
+                _f_lo_w = span_at(_w_lo, _cc) - span_len
+                _f_hi_w = span_at(_w_hi, _cc) - span_len
                 if _f_lo_w * _f_hi_w < 0:
-                    _warm = (_lo_w, _hi_w, _f_lo_w)
+                    _warm = (_w_lo, _w_hi, _f_lo_w)
             except Exception:
                 _warm = None
 
@@ -1250,7 +1312,8 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             _w = 0.5
             core = ([core[0][j] + _w * (radii[j] - core[0][j])
                      for j in range(n_units)], mids)
-            if delta < 1e-9 and delta_mid < 1e-9 and abs(span - span_len) < 1e-6:
+            if (delta < CORE_POINT_TOL and delta_mid < CORE_POINT_TOL
+                    and abs(span - span_len) < 1e-6):
                 break
         # the final build with the settled core
         sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)

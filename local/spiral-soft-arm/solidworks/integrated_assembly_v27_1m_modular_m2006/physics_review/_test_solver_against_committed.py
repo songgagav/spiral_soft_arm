@@ -31,6 +31,35 @@ import v30_drum as vd
 
 THE_CACHE = "_v30_layout.cache"
 
+# *** THE REFERENCE IS THE OLD CACHE, READ DELIBERATELY. *** (2026-12-02)
+# *** The cache's version was bumped -- the root's diameter became a
+# *** PARAMETER, so the law's shape changed and the old cache must not
+# *** be read by the new code by accident. *** But THIS TEST NEEDS THE
+# *** OLD CACHE: *** it is the artefact the whole V30 chain was built
+# *** from, and the question is whether the new code still answers with
+# *** the same numbers. *** So the test lowers the version bar ON PURPOSE
+# *** and passes the old stamp, and says so. *** A reference that has
+# *** been quietly re-solved by the code under test measures nothing.
+THE_OLD_VERSION = "2026-12-01-design-point-52u-2600mm-95A-bore-by-containment"
+THE_OLD_STAMP = {"the_n_units": 52,
+                  "the_dtheta": 24.11764705882353,
+                  "the_e": 190.0,
+                  "the_total_curl": 1230.0,
+                  "the_tip_dia_mm": 8.8,
+                  "the_length_mm": 2600.0,
+                  "the_gap_drum_k": 0.0}
+
+
+def the_read_the_old_cache():
+    """the committed cache, read through the reader with the OLD bar."""
+    _v = vl.THE_CACHE_VERSION
+    vl.THE_CACHE_VERSION = THE_OLD_VERSION
+    try:
+        return vl.the_layout_from_cache(THE_CACHE, design=THE_OLD_STAMP)
+    finally:
+        vl.THE_CACHE_VERSION = _v
+
+
 
 def the_row(lay):
     n = lay.unit_count
@@ -58,7 +87,7 @@ def the_run():
     # ---- THE COMMITTED LAYOUT ----
     print("THE COMMITTED CACHE", flush=True)
     print("-" * 92, flush=True)
-    ref = vl.the_layout_from_cache(THE_CACHE)
+    ref = the_read_the_old_cache()
     r = the_row(ref)
     print("  n = %d, the turn %.6f deg, the tip %.4f mm"
           % (ref.unit_count, ref.dtheta_deg, ref.tip_dia_mm), flush=True)

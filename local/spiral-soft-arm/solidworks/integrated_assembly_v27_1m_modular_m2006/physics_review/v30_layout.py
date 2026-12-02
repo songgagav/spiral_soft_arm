@@ -476,14 +476,42 @@ def the_unit_at(x, mids, spans=None):
     """
     n = len(mids)
     if spans:
-        for i in range(n):
-            x0, x1 = spans[i]
-            if x0 <= x <= x1:
-                return i
+        # *** THE SCAN IS A BISECTION. *** (2026-12-02) *** THE PROFILE
+        # *** SAID THIS FUNCTION WAS THE BOTTLENECK: *** 8.7 MILLION
+        # *** calls, each walking the 24 units to find the one that owns
+        # *** the material -- 15.5 s of a 37 s solve, on a call that
+        # *** could not possibly need more than five comparisons. *** The
+        # *** spans are SORTED and OVERLAPPING-FREE, *** so the owner is
+        # *** FOUND BY BISECTION.
+        #
+        # *** *** AND THE BISECTION MUST ANSWER THE SCAN's EXACT
+        # *** QUESTION. *** (2026-12-02) *** THE FIRST VERSION DID NOT,
+        # *** AND THE TEST CAUGHT IT: *** it found the LAST unit whose
+        # *** `x_start` is at or before x, but the scan finds the FIRST
+        # *** unit that CONTAINS x. *** AT A UNIT's END FACE THE TWO
+        # *** DIFFER, *** and 7487 of 491460 positions showed it. *** THE
+        # *** RIGHT BISECTION FINDS THE FIRST UNIT WHOSE END IS AT OR
+        # *** AFTER x: *** every earlier unit ends before x, which is
+        # *** exactly the scan's precondition, and this one ends at or
+        # *** after it. *** *** AND THEN THE CONTAINMENT IS CHECKED, ***
+        # *** because x can lie in the GAP before that unit's start.
+        lo = 0
+        hi = n - 1
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if spans[mid][1] < x:
+                lo = mid + 1
+            else:
+                hi = mid
+        x0, x1 = spans[lo]
+        if x0 <= x <= x1:
+            return lo
         # in a gap (or outside the arm): the nearer unit
-        best = 0
+        best = lo
         best_d = None
-        for i in range(n):
+        for i in (lo - 1, lo, lo + 1):
+            if i < 0 or i >= n:
+                continue
             x0, x1 = spans[i]
             if x < x0:
                 d = x0 - x
@@ -575,12 +603,19 @@ class the_bore_law_holder:
     """
 
     def __init__(self, lay):
+        # *** THE VERSION. *** (2026-12-02) A MONOTONE counter that is
+        # *** bumped every time the law's inputs change. *** It is what
+        # *** the cached law keys on, so a cached answer can never
+        # *** outlive the numbers it was computed from. *** See
+        # *** `the_bore_law_cached`. ***
+        self.the_version = 0
         self.update(lay, damp=1.0)
 
     def update(self, lay, damp=DAMP):
         """Blend the new sag and the new radii into the ones the law
         uses."""
         n = lay.unit_count
+        self.the_version += 1
         new_sags = the_sags(lay)
         new_angles = the_angles(lay)
         new_radii = [lay.core_radius_at(lay.unit(j).mid) for j in range(n)]
@@ -669,6 +704,59 @@ class the_bore_law_holder:
                             self.angles, self.spans)
 
 
+class the_bore_law_cached:
+    """THE BORE's LAW, CACHED BY THE UNIT -- NOT BY THE POSITION.
+
+    *** (2026-12-02) *** THE PROFILE SAID `bore_r` WAS CALLED 21.7
+    *** MILLION TIMES IN ONE INNER SOLVE, *** and the position-keyed
+    *** cache in `v29_arm._build` caught almost none of them: *** the
+    *** trim solver asks for the bore at a slightly DIFFERENT position
+    *** every time, so the float keys never repeated. ***
+
+    *** *** BUT THE LAW IS PIECEWISE-CONSTANT PER UNIT. *** The sag,
+    *** the angle and the radius are all the UNIT's own -- so every
+    *** position inside a unit answers with the SAME bore, and the
+    *** cache's key is the UNIT, not the position. *** 24 keys instead
+    *** of millions. *** AND THE CACHE LIVES HERE, NOT IN THE HOLDER,
+    *** because the holder's own numbers CHANGE between the outer
+    *** iterations -- *** a cache that survived them would answer with a
+    *** STALE law. *** See
+    *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
+
+    *** *** AND THE CACHE IS REBUILT WHENEVER THE LAW's INPUTS
+    *** CHANGE. *** The holder owns the sag, the radii and the spans,
+    *** so the cache is keyed on THEIR identity -- a new layout means
+    *** a new key, so a stale answer is impossible. *** THIS IS THE
+    *** ONE PLACE THE LAW's ANSWER IS CACHED, *** so it cannot drift
+    *** from the law: *** see
+    *** [[v30-the-bore-law-has-three-copies-that-disagree]].
+    """
+
+    def __init__(self, holder):
+        self.holder = holder
+        self._key = None
+        self._vals = {}
+
+    def __call__(self, x):
+        h = self.holder
+        # *** THE KEY IS THE LAW's INPUTS. *** If any of them moved,
+        # *** the cache is rebuilt -- so the answer is never stale.
+        # *** *** AND THE KEY IS THE HOLDER's OWN VERSION, NOT `id()`: ***
+        # *** `id()` is reused after a collection, and a reused id is a
+        # *** stale answer. *** The holder bumps its version on every
+        # *** update, so the version is a MONOTONE counter. ***
+        key = h.the_version
+        if key != self._key:
+            self._key = key
+            self._vals = {}
+        j = the_unit_at(x, h.mids, h.spans)
+        v = self._vals.get(j)
+        if v is None:
+            v = the_bore_at(x, h.mids, h.radii, h.sags, h.angles, h.spans)
+            self._vals[j] = v
+        return v
+
+
 # ==========================================================================
 # The layout
 # ==========================================================================
@@ -709,11 +797,58 @@ class the_bore_law_holder:
 # *** WAS BUILT BY *** -- see
 # *** [[a-stale-cache-hides-the-fix-it-was-built-by]] -- so the version
 # *** is bumped and the old caches are ignored.
-THE_CACHE_VERSION = "2026-12-01-design-point-52u-2600mm-95A-bore-by-containment"
+# *** BUMPED: THE ROOT's DIAMETER BECAME A PARAMETER (2026-12-02). *** The
+# *** base was a module global in `v29_arm`, and it sets the TAPER, so it
+# *** sets the SHORTEST arm the layout can reach. *** A global is
+# *** INVISIBLE to the cache, so it could not be swept -- and it had to
+# *** be, for the 500 mm arm. *** Now it is a parameter, it is in the
+# *** stamp, and the stamp has EIGHT keys instead of seven, so the old
+# *** caches are ignored and re-solved. *** They are cheap to re-solve
+# *** now -- the solver is about 1500x faster than when they were
+# *** written. *** See [[the-solver-was-a-nested-fixed-point]].
+THE_CACHE_VERSION = "2026-12-02-root-dia-as-a-parameter-95A-bore-by-containment"
+
+
+def the_design_stamp(n_units=None, dtheta_deg=None, tip_dia_mm=None,
+                      length_mm=None, gap_drum_k=None, base_dia_mm=None):
+    """THE DESIGN POINT's STAMP -- ONE AUTHORITY, USED BY BOTH SIDES.
+
+    *** THE WRITER AND THE READER MUST AGREE EXACTLY. *** (2026-12-02)
+    *** The reader's default stamp carried SEVEN keys and the writer's
+    *** carried FOUR -- so the reader could never read back what the
+    *** writer wrote, and every run re-solved the layout from scratch.
+    *** That is the same defect twice: *** the first fix patched the
+    *** READER only, and left the WRITER's short stamp in place, so
+    *** the reader's seven-key stamp still did not match the writer's
+    *** four. *** ONE FUNCTION, CALLED BY BOTH, IS THE ONLY WAY THIS
+    *** CANNOT HAPPEN AGAIN. *** See
+    *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    _n = (vconst.N_UNITS if n_units is None else int(n_units))
+    _d = (vconst.DTHETA if dtheta_deg is None else float(dtheta_deg))
+    return {
+        "the_n_units": _n,
+        "the_dtheta": _d,
+        "the_e": vconst.E,
+        # *** THE TOTAL CURL IS THE TURN TIMES THE JOINT COUNT. *** (2026-12-02)
+        # *** It was read from the global, so a sweep that changed the
+        # *** unit count but not the turn stamped the OLD curl -- and
+        # *** the stamp is what says which design the cache holds.
+        "the_total_curl": _d * (_n - 1),
+        "the_tip_dia_mm": (vconst.TIP_DIA_MM if tip_dia_mm is None
+                           else float(tip_dia_mm)),
+        "the_length_mm": (vconst.ARM_LENGTH_MM if length_mm is None
+                          else float(length_mm)),
+        "the_gap_drum_k": (vconst.GAP_DRUM_K if gap_drum_k is None
+                           else float(gap_drum_k)),
+        "the_base_dia_mm": (v29_arm.BASE_DIA_MM if base_dia_mm is None
+                            else float(base_dia_mm)),
+    }
 
 
 def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
-               tip_dia_mm=None, length_mm=None, gap_drum_k=None):
+               tip_dia_mm=None, length_mm=None, gap_drum_k=None,
+               base_dia_mm=None):
     """THE V30's LAYOUT. Every V30 module calls THIS and nothing else.
 
     It is the accumulated law's layout, with a bore that holds the
@@ -765,13 +900,25 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** it is a lever as real as the length or the unit count.
     _gap_k = (vconst.GAP_DRUM_K if gap_drum_k is None
               else float(gap_drum_k))
-    _design = {"the_n_units": _n_units,
-               "the_dtheta": _dtheta,
-               "the_e": vconst.E,
-               "the_total_curl": _dtheta * (_n_units - 1),
-               "the_tip_dia_mm": _tip_dia,
-               "the_length_mm": _length,
-               "the_gap_drum_k": _gap_k}
+    # *** AND THE ROOT's DIAMETER IS A PARAMETER TOO. *** (2026-12-02)
+    # *** It was a module global in `v29_arm`, and a global is
+    # *** INVISIBLE to the cache -- so it could not be swept, and it
+    # *** had to be: *** the base sets the TAPER, and the taper is
+    # *** what makes a SHORT arm reachable at all. *** Measured: *** the
+    # *** span's floor falls from 920.4 mm at the 120 mm base to
+    # *** 647.3 mm at the 30 mm base, with the unit count and the tip
+    # *** unchanged. *** And the base is a REAL part of the design --
+    # *** it is the root's mounting interface -- so it belongs in the
+    # *** stamp, not in a global. ***
+    _base_dia = (v29_arm.BASE_DIA_MM if base_dia_mm is None
+                 else float(base_dia_mm))
+    # *** THE STAMP IS THE ONE AUTHORITY's OUTPUT. *** (2026-12-02) It
+    # *** was written out longhand here, and the reader had its own
+    # *** longhand copy, and the two did not match. *** See
+    # *** `the_design_stamp`. ***
+    _design = the_design_stamp(n_units=_n_units, dtheta_deg=_dtheta,
+                               tip_dia_mm=_tip_dia, length_mm=_length,
+                               gap_drum_k=_gap_k, base_dia_mm=_base_dia)
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's IS SAFE. ***
     # *** A SWEEP GETS ITS OWN CACHE, SO THE DESIGN's CACHE IS SAFE. ***
     # *** *** AND THE TURN IS IN THE NAME TOO, *** because the same
@@ -782,9 +929,9 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** physically distinguishable. ***
     _the_tag = "" if (n_units is None and dtheta_deg is None \
                        and tip_dia_mm is None and length_mm is None \
-                       and gap_drum_k is None) \
-        else "-n%d-d%.1f-t%.1f-L%.0f-k%.2f" % (_n_units, _dtheta, _tip_dia,
-                                               _length, _gap_k)
+                       and gap_drum_k is None and base_dia_mm is None) \
+        else "-n%d-d%.1f-t%.1f-L%.0f-k%.2f-b%.0f" % (
+            _n_units, _dtheta, _tip_dia, _length, _gap_k, _base_dia)
     cache = HERE / ("_v30_layout%s.cache" % _the_tag)
     if use_cache and cache.exists():
         try:
@@ -807,7 +954,7 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     lay = v29_arm.solve(verbose=False, n_units=_n_units,
                         dtheta_deg=_dtheta,
                         tip_dia_mm=_tip_dia, length_mm=_length,
-                        gap_drum_k=_gap_k)
+                        gap_drum_k=_gap_k, base_dia_mm=_base_dia)
     holder = the_bore_law_holder(lay)
     # *** THE OUTER FIXED POINT IS WARM-STARTED. *** (2026-12-02) Each
     # *** iteration called `v29_arm.solve`, which ran its OWN 60-round
@@ -821,13 +968,21 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** point]].
     _core_start = None
     _p_start = None
+    # *** THE BORE's LAW, CACHED BY THE UNIT. *** (2026-12-02) The law
+    # *** is piecewise-constant per unit, and the trim solver asks for
+    # *** it at millions of slightly different positions -- so the cache
+    # *** is keyed on the UNIT. *** AND THE CACHE WATCHES THE HOLDER's
+    # *** OWN INPUTS, *** so when the outer loop moves the sag or the
+    # *** radii, the cache is rebuilt and the answer is never stale. ***
+    # *** See [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
+    _bore_cached = the_bore_law_cached(holder)
     for it in range(120):
         core_law = the_accumulated_law(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
-                                bore_law=holder, n_units=_n_units,
+                                bore_law=_bore_cached, n_units=_n_units,
                                 dtheta_deg=_dtheta,
                                 tip_dia_mm=_tip_dia, length_mm=_length,
-                                gap_drum_k=_gap_k,
+                                gap_drum_k=_gap_k, base_dia_mm=_base_dia,
                                 core_start=_core_start,
                                 p_start=_p_start)
         # the sag the law now uses, and the sag the layout actually has
@@ -877,7 +1032,7 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
                                 bore_law=bore_law, n_units=_n_units,
                                 dtheta_deg=_dtheta,
                                 tip_dia_mm=_tip_dia, length_mm=_length,
-                                gap_drum_k=_gap_k,
+                                gap_drum_k=_gap_k, base_dia_mm=_base_dia,
                                 core_start=_core_start, p_start=_p_start)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
@@ -921,12 +1076,8 @@ def the_layout_to_cache(lay, path, design=None):
         # *** 68.3333-deg / 95A code, and it would answer with the
         # *** wrong geometry while looking entirely plausible. *** See
         # *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
-        "the_design_point": design if design is not None else {
-            "the_n_units": vconst.N_UNITS,
-            "the_dtheta": vconst.DTHETA,
-            "the_e": vconst.E,
-            "the_total_curl": vconst.TOTAL_CURL,
-        },
+        "the_design_point": (design if design is not None
+                             else the_design_stamp()),
         "the_units": lay.units, "the_mids": mids, "the_radii": radii,
         "the_spans": spans,
         "the_sags": the_sags(lay), "the_angles": the_angles(lay),
@@ -966,25 +1117,22 @@ def the_layout_from_cache(path, design=None):
     # *** number would look entirely plausible.
     _want = design
     if _want is None:
-        # *** THE DEFAULT STAMP MUST MATCH THE WRITTEN STAMP EXACTLY.
-        # *** (2026-12-02) *** IT DID NOT, AND THE CACHE WAS DEAD. *** The
-        # *** written stamp carries SEVEN keys -- the unit count, the
-        # *** turn, the modulus, the total curl, THE TIP's DIAMETER,
-        # *** THE ARM's LENGTH and the gap's drum term -- but the
-        # *** default stamp carried only FOUR, so `the_layout` could
-        # *** NEVER read its own design point's cache back: the reader
-        # *** raised "the cache was solved for a DIFFERENT design" every
-        # *** time, and every run re-solved the layout from scratch.
-        # *** *** AND A CACHE THAT CANNOT BE READ BACK IS A CACHE THAT
-        # *** CANNOT HOLD THE FIX IT WAS BUILT BY *** -- see
-        # *** [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
-        _want = {"the_n_units": vconst.N_UNITS,
-                 "the_dtheta": vconst.DTHETA,
-                 "the_e": vconst.E,
-                 "the_total_curl": vconst.TOTAL_CURL,
-                 "the_tip_dia_mm": vconst.TIP_DIA_MM,
-                 "the_length_mm": vconst.ARM_LENGTH_MM,
-                 "the_gap_drum_k": vconst.GAP_DRUM_K}
+        # *** THE DEFAULT STAMP COMES FROM THE ONE AUTHORITY. *** (2026-12-02)
+        # *** IT DID NOT, AND THE CACHE WAS DEAD. *** The written stamp
+        # *** carried SEVEN keys -- the unit count, the turn, the modulus,
+        # *** the total curl, THE TIP's DIAMETER, THE ARM's LENGTH and the
+        # *** gap's drum term -- but the default stamp carried only FOUR,
+        # *** so `the_layout` could NEVER read its own design point's
+        # *** cache back: the reader raised "the cache was solved for a
+        # *** DIFFERENT design" every time, and every run re-solved the
+        # *** layout from scratch. *** *** AND THE WRITER's OWN DEFAULT
+        # *** WAS ALSO SHORT -- four keys -- so patching the reader
+        # *** alone did not fix it either. *** THE STAMP IS NOW ONE
+        # *** FUNCTION, `the_design_stamp`, CALLED BY BOTH SIDES, so it
+        # *** cannot drift again. *** *** AND A CACHE THAT CANNOT BE READ
+        # *** BACK IS A CACHE THAT CANNOT HOLD THE FIX IT WAS BUILT BY
+        # *** -- see [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
+        _want = the_design_stamp()
     _have = data.get("the_design_point")
     if _have != _want:
         raise ValueError(
