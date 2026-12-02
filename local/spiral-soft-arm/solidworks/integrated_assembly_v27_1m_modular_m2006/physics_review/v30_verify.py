@@ -814,6 +814,10 @@ def main() -> int:
     print()
     out = {"the_ok": OK, "the_worst_interference_mm3": worst,
            "the_worst_stress_mpa": worst_sigma,
+           # *** THE DESIGN's STAMP, SO A STALE ARTEFACT CAN NEVER BE READ
+           # *** AS THE CURRENT ONE. *** (2026-12-03) *** See
+           # *** [[the-committed-artefacts-are-the-old-42-unit-design]].
+           "the_design": vl.the_design_stamp(),
            "the_self_check": NOTES, "the_n_checks": len(NOTES),
            "the_n_failures": n_fail}
     (HERE / "_v30_verify.json").write_text(

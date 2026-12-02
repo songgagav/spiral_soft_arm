@@ -1,0 +1,30 @@
+THE ARTEFACTS CARRY THE DESIGN's STAMP -- AND A GUARD THAT CAN FAIL
+
+*** (2026-12-03) *** THE COMMITTED ARTEFACTS HELD THE OLD 42-UNIT /
+*** 1000 mm DESIGN, AND NOTHING IN THEM SAID SO. *** `_v30_cad.json`
+*** CARRIED `the_ok: true`, 42 ROWS, AND NO FIELD THAT SAID WHICH
+*** DESIGN PRODUCED IT. *** A READER HAD NO WAY TO TELL. ***
+
+*** THIS IS THE SAME DEFECT AS THE STALE CACHE, ON THE ARTEFACT's
+*** SIDE: [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
+
+*** THE FIX: *** every artefact that comes from a layout now carries
+*** `the_design` -- THE STAMP FROM `v30_layout.the_design_stamp()`, THE
+*** SAME FUNCTION THE CACHE USES. *** `v30_cad.py`, `v30_core.py` and
+*** `v30_verify.py` write it. ***
+
+*** AND THE GUARD, `_test_artefact_freshness.py`, CHECKS IT: *** every
+*** artefact must CARRY the stamp AND MATCH it. *** AN ARTEFACT WITH NO
+*** STAMP IS STALE BY DEFAULT -- *** BECAUSE THE ABSENCE OF THE STAMP IS
+*** EXACTLY THE CONDITION THAT LET THE OLD ONE THROUGH. *** AND A
+*** MISSING ARTEFACT IS "ABSENT", NOT "STALE": *** A DIFFERENT THING,
+*** AND IT MUST NOT BE REPORTED AS A STALE ONE. ***
+
+*** THE GUARD HAS ITS NEGATIVE CONTROLS, *** because a check that cannot
+*** fail is not a check: *** a wrong stamp FIRES, *** a right stamp
+*** PASSES, *** and a missing file reads ABSENT. *** ALL THREE VERIFIED.
+*** SEE [[a-check-that-cannot-fail-is-not-a-check]]. ***
+
+*** RUN ON THE COMMITTED ARTEFACTS: *** 7 OF 7 ARE NOT CURRENT, *** and
+*** every one of them says why. *** THAT IS THE OLD DESIGN SHOWING ITS
+*** OWN FACE, *** which it could not do before. ***

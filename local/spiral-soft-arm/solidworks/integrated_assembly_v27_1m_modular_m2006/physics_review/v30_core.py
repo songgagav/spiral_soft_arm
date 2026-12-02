@@ -636,6 +636,14 @@ def main() -> int:
         # *** THE SELF-CHECK, SO A READER CAN SEE THAT THE NUMBERS
         # *** ABOVE WERE CHECKED AND NOT MERELY PRINTED. ***
         "the_self_check": notes,
+           # *** THE DESIGN's STAMP, SO A STALE ARTEFACT CAN NEVER BE
+           # *** READ AS THE CURRENT ONE. *** (2026-12-03) *** The
+           # *** committed artefacts held the OLD 42-unit / 1000 mm
+           # *** design, and NOTHING IN THEM SAID SO *** -- a reader
+           # *** had no way to tell. *** See
+           # *** [[the-committed-artefacts-are-the-old-42-unit-design]]
+           # *** and [[every-artefact-must-carry-the-same-three-keys]].
+           "the_design": vl.the_design_stamp(),
         "the_ok": n_fail == 0,
            "the_n_checks": len(notes),
            "the_n_failures": n_fail

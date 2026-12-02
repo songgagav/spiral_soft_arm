@@ -1119,6 +1119,14 @@ def main() -> int:
            # *** THE SAME THREE KEYS, EVERYWHERE. *** A reader must not
            # *** have to know which subset a given module happens to
            # *** use. *** See [[a-check-that-is-not-counted-is-not-a-check]].
+           # *** THE DESIGN's STAMP, SO A STALE ARTEFACT CAN NEVER BE
+           # *** READ AS THE CURRENT ONE. *** (2026-12-03) *** The
+           # *** committed artefacts held the OLD 42-unit / 1000 mm
+           # *** design, and NOTHING IN THEM SAID SO *** -- a reader
+           # *** had no way to tell. *** See
+           # *** [[the-committed-artefacts-are-the-old-42-unit-design]]
+           # *** and [[every-artefact-must-carry-the-same-three-keys]].
+           "the_design": vl.the_design_stamp(),
            "the_ok": n_fail == 0,
            "the_n_checks": len(checks),
            "the_n_failures": n_fail}
