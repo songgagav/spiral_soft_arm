@@ -445,14 +445,42 @@ def main() -> int:
     # ---- 4. the spine ----------------------------------------------------
     print("  4. THE SPINE: THE TURN IS DERIVED, NOT PRESCRIBED")
     print()
+    # *** THE EXPECTED TURN IS THE LAYOUT's OWN. *** (2026-12-03) *** This
+    # *** check HARDCODED 30 deg, *** but the layout's turn is
+    # *** `lay.dtheta_deg` -- 1230 deg over (n - 1) joints, which is
+    # *** 24.1176 deg at 51 units, NOT 30. *** *** SO THE CHECK WAS
+    # *** COMPARING THE SPINE AGAINST A CONSTANT THAT IS NOT THE LAW,
+    # *** and it reported a 5.88 deg error on a spine that was exactly
+    # *** right. *** *** THE MEASUREMENT CONFIRMS IT: *** 30.000000 -
+    # *** 1230/51 = 5.882353 deg, *** which is the error it reported. ***
+    # *** SEE [[a-check-must-measure-against-the-law-it-verifies]].
+    the_turn_deg = lay.dtheta_deg
     worst = 0.0
     for j in range(n - 1):
         a = spine.the_drum(j)["ang"]
         b = spine.the_drum(j + 1)["ang"]
-        worst = max(worst, abs(math.degrees(b - a) - 30.0))
-    say(worst < 1e-9, "every joint turns exactly 30 deg",
+        worst = max(worst, abs(math.degrees(b - a) - the_turn_deg))
+    say(worst < 1e-9, "every joint turns exactly the layout's turn",
         "the worst error %.2e deg" % worst,
-        "the error < 1e-9 deg at every joint")
+        "the error < 1e-9 deg at every joint (the turn %.6f deg)"
+        % the_turn_deg)
+    # *** THE NEGATIVE CONTROL FOR THE TURN. *** (2026-12-03) *** A CHECK
+    # *** THAT CANNOT FAIL IS NOT A CHECK, *** and this one compared the
+    # *** spine against a HARDCODED 30 deg *** that was not the law. *** So
+    # *** it reported a 5.88 deg error on a spine that was exactly right.
+    # *** *** THE CONTROL: *** THE OLD, WRONG EXPECTATION (30 deg) MUST
+    # *** FAIL AGAINST THIS SPINE. *** If it ever passes, the check has
+    # *** stopped testing anything. ***
+    ctrl_worst = 0.0
+    for j in range(n - 1):
+        a = spine.the_drum(j)["ang"]
+        b = spine.the_drum(j + 1)["ang"]
+        ctrl_worst = max(ctrl_worst, abs(math.degrees(b - a) - 30.0))
+    ctrl_fired = ctrl_worst > 1e-6
+    say(ctrl_fired, "the NEGATIVE CONTROL for the turn fired",
+        "" if ctrl_fired else "the test is BROKEN",
+        "the old 30 deg expectation FAILS against this spine "
+        "(the error %.6f deg)" % ctrl_worst)
     worst = 0.0
     for j in range(n - 1):
         u = spine.spans[j]

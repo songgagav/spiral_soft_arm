@@ -555,7 +555,7 @@ def _cell_profile(sh, xl: float) -> float:
 
 
 def _build(b: float, p: float, a: float, core=None, bore_law=None,
-           n_units=None, dtheta_deg=None, gap_drum_k=None):
+           n_units=None, dtheta_deg=None, gap_drum_k=None, joint_bore=None):
     """Lay out the units, their trims, their gaps and the arm's span.
 
     **THE CORE'S LAW IS A PLUGIN.** `core` is either None -- the
@@ -711,7 +711,34 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
             # *** drum's SAG is what makes the bore bigger than the drum.
             # *** The second term makes the gap long exactly where the
             # *** drum is long. *** See `the_gap_law`.
-            g = the_gap_law(dth, shapes[j]["c_j"], bore_r(x_joint),
+            # *** THE GAP's LAW, WITH THE DRUM's LENGTH'S TERM. ***
+            # *** (2026-12-01) `gk*r_bore` alone makes the drums too
+            # *** long, and a long drum's SAG is what makes the bore
+            # *** bigger than the drum. *** The second term makes the
+            # *** gap long exactly where the drum is long. *** See
+            # *** `the_gap_law`.
+            #
+            # *** *** AND THE BORE IS **THE JOINT's OWN**: *** THE
+            # *** *** MAXIMUM OF THE TWO UNITS IT SEPARATES. *** (2026-12-03)
+            # *** *** IT USED TO BE `bore_r(x_joint)`, *** AND x_joint IS
+            # *** *** THE END OF THE CELL -- WHICH IS **IN THE GAP**. ***
+            # *** *** SO WITH THE CONTINUOUS LAW THAT VALUE WAS THE
+            # *** *** **RAMP** BETWEEN THE TWO UNITS, *** AND THE RAMP
+            # *** *** DEPENDS ON WHERE IN IT THE JOINT FALLS -- *** AND
+            # *** *** THE JOINT's POSITION MOVES WITH THE SEPARATION. ***
+            # *** *** SO THE GAP's LAW BECAME A FIXED POINT WITH A
+            # *** *** DISCONTINUITY IN IT, *** AND THE SEPARATION CAME
+            # *** *** OUT NEGATIVE (measured: -0.261830 mm and
+            # *** *** -19.283103 mm), *** SO THE UNITS OVERLAPPED AND
+            # *** *** THE SPAN JUMPED BY 19.035421 mm. *** *** SEE
+            # *** *** [[the-span-function-has-a-jump-discontinuity]].
+            #
+            # *** *** AND THE JOINT's OWN BORE IS THE RIGHT ONE ANYWAY:
+            # *** *** THE JOINT's WEDGE OPENS AT THE LARGER OF THE TWO
+            # *** *** BORES, *** so that is what the gap must clear.
+            g = the_gap_law(dth, shapes[j]["c_j"],
+                            (joint_bore(j) if joint_bore is not None
+                             else bore_r(x_joint)),
                             gap_drum_k)
             new_sep.append(g - trims[j][1] - trims[j + 1][0])
         if max(abs(new_sep[i] - sep[i]) for i in range(len(sep))) < 1e-10:
@@ -1052,7 +1079,7 @@ def the_bracket(build, span_len, what="the span", base_dia_mm=None):
 
 
 def solve(*, verbose: bool = True, core_law=None, bore_law=None,
-           gap_drum_k=None,
+           gap_drum_k=None, joint_bore=None,
            n_units=None, dtheta_deg=None, tip_dia_mm=None,
            length_mm=None, base_dia_mm=None,
            core_start=None, p_start=None):
@@ -1123,7 +1150,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
         sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
         a = (tip_dia / 2.0) / sh[0]["h_j"]
         return _build(b, p, a, core, bore_law, n_units, dtheta_deg,
-                      gap_drum_k)
+                      gap_drum_k, joint_bore)
 
     # ---- p: the length, including the gaps ---------------------------
     # *** THE BRACKET IS FOUND, NOT ASSUMED. *** (2026-12-01) See
@@ -1169,7 +1196,7 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             sh = _layout_shapes(1.0, b, pp, dtheta_deg, n_units)
             aa = (tip_dia / 2.0) / sh[0]["h_j"]
             return _build(b, pp, aa, cc, bore_law, n_units, dtheta_deg,
-                          gap_drum_k)[1]
+                          gap_drum_k, joint_bore)[1]
 
         if p_start is not None:
             # *** THE WARM BRACKET FROM THE CALLER's LAST `p`. *** It
@@ -1323,7 +1350,8 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
                                                            bore_law,
                                                            n_units,
                                                            dtheta_deg,
-                                                           gap_drum_k)
+                                                           gap_drum_k,
+                                                           joint_bore)
 
             if core is None:
                 # the law needs the units, so build them first
@@ -1378,7 +1406,9 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
         rows, span, l_vtip, taper, m_core, cf = _build(b, p, a, core,
                                                        bore_law,
                                                        n_units,
-                                                       dtheta_deg)
+                                                       dtheta_deg,
+                                                       gap_drum_k,
+                                                       joint_bore)
     else:
         rows, span, l_vtip, taper, m_core, cf = build(p)
     if THE_TRACE is not None and THE_TRACE:

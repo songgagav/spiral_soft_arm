@@ -595,20 +595,6 @@ def the_bore_at(x, mids, radii, sags, angles, spans=None):
     tilted = rc / max(1e-6, math.cos(a1))
     return max(radial, tilted) + CLEAR
 
-def _the_unit_bore(j, radii, sags, angles):
-    """THE BORE OF ONE UNIT, WITH THE TILT.
-
-    *** THE ONE COPY OF A UNIT OWN VALUE, *** so the plain law and the
-    *** continuous law cannot drift. *** SEE
-    *** [[the-bore-law-has-three-copies-that-disagree]].
-    """
-    rc = radii[j]
-    sag = sags[j]
-    a1 = angles[j]
-    radial = rc + sag
-    tilted = rc / max(1e-6, math.cos(a1))
-    return max(radial, tilted) + CLEAR
-
 
 def _the_unit_bore(j, radii, sags, angles):
     """THE BORE OF ONE UNIT, WITH THE TILT.
@@ -625,79 +611,89 @@ def _the_unit_bore(j, radii, sags, angles):
     return max(radial, tilted) + CLEAR
 
 
-def the_bore_nodes(radii, sags, angles, spans):
-    """THE BORE LAW's NODES: THE UNITS SPAN ENDPOINTS, WITH EACH
-    UNIT's OWN VALUE.
+def the_bore_nodes(radii, sags, angles, mids):
+    """THE BORE LAW's NODES: THE UNITS' MIDS, WITH THE CORE's RADIUS,
+    THE SAG AND THE ANGLE.
 
-    *** (2026-12-03) *** THE LAW IS PIECEWISE-CONSTANT PER UNIT, *** and
-    *** THAT IS CORRECT ON THE MATERIAL: *** the unit own bore IS the
-    *** core plus the sag plus the clearance, *** and it is what the
-    *** drill and the trim need. ***
+    *** (2026-12-03) *** THE NODES ARE THE MIDS, *** NOT THE SPAN
+    *** ENDPOINTS, *** AND THAT IS THE WHOLE POINT. ***
 
-    *** *** BUT A CONSTANT LAW ON A UNIT AND A CONSTANT LAW ON THE NEXT
-    *** *** ARE TWO VALUES WITH A STEP BETWEEN THEM, *** and the step
-    *** *** makes the span function discontinuous. ***
+    *** *** THE LAW MUST BE A LAW OF THE **CORE's CURVE**, *** NOT OF
+    *** *** THE UNITS. *** The core's radius, the sag and the angle are
+    *** *** all interpolated between the mids, *** so the law is
+    *** *** continuous EVERYWHERE, *** and the bore at every position is
+    *** *** `core_radius_at(x) + sag(x) + CLEAR` -- which is exactly the
+    *** *** quantity the core has to fit into. ***
 
-    *** *** SO THE NODES ARE THE UNITS SPAN ENDPOINTS, *** not their
-    *** *** mids: *** the value is v_j at both of the unit j own
-    *** *** endpoints, *** and the law RAMPS from v_j to v_{j+1} ACROSS
-    *** *** THE GAP -- where there is no material to cut. *** *** So the
-    *** *** law is EXACT on every unit own material, *** and continuous
-    *** *** everywhere. *** SEE
+    *** *** THE SPAN-ENDPOINT NODES WERE WRONG (2026-12-03): *** they
+    *** *** made the law constant on the material and ramped it across
+    *** *** the gap, *** and that ramp -- 31.67 mm across 4.29 mm --
+    *** *** made the trim's bisection land on either side of it, *** so
+    *** *** the span still jumped by 19.035421 mm. *** SEE
     *** *** [[the-span-function-has-a-jump-discontinuity]].
+
+    *** *** AND THE NODES ARE SORTED BY POSITION, *** because the units
+    *** *** are stored TIP-FIRST, *** and the law needs them in order. ***
     """
     out = []
     for j in range(len(radii)):
-        v = _the_unit_bore(j, radii, sags, angles)
-        out.append((spans[j][0], v))
-        out.append((spans[j][1], v))
+        out.append((mids[j], radii[j], sags[j], angles[j]))
     out.sort()
     return out
 
 
 def the_bore_at_continuous(x, nodes):
-    """THE BORE LAW, CONTINUOUS AT THE UNIT BOUNDARIES.
+    """THE BORE LAW, CONTINUOUS EVERYWHERE.
 
     *** (2026-12-03) *** THE SPAN FUNCTION L(p) HAD A 20.505 mm JUMP AT
     *** p = 0.3920 *** (measured: 1611.122067 -> 1590.616874 across a
     *** step of 0.00005 in p, *** while everywhere else the span falls
     *** smoothly by 0.142 mm per step). *** *** SO THE BISECTION, WHICH
     *** ASSUMES CONTINUITY, LEFT A RESIDUAL OF ABOUT HALF THE JUMP
-    *** (measured: 9.32-11.04 mm), *** the inner loop stop test
+    *** (measured: 9.32-11.04 mm), *** the inner loop's stop test
     *** (abs(span - span_len) < 1e-6) NEVER FIRED, *** and the solve ran
     *** all 60 iterations and returned the last -- wrong -- answer. ***
 
-    *** *** THE CAUSE WAS MEASURED: *** THE BORE LAW HAS 35 STEPS, ONE
-    *** AT EVERY UNIT BOUNDARY, *** and `v29_arm._build` trims each drum
-    *** down to bore_r(x) + END_WALL, *** so a step in the law is a step
-    *** in the trim, *** a step in the drum length, *** a step in the
-    *** gap, *** and a step in the span. ***
+    *** *** THE CAUSE WAS MEASURED: *** THE BORE LAW HAD 35 STEPS, ONE
+    *** *** AT EVERY UNIT BOUNDARY, *** and `v29_arm._build` trims each
+    *** *** drum down to bore_r(x) + END_WALL, *** so a step in the law
+    *** *** is a step in the trim, *** a step in the drum's length, *** a
+    *** *** step in the gap, *** and a step in the span. ***
 
-    *** *** AND THE FIRST CURE WAS WRONG: *** taking the larger of the
-    *** *** two adjacent units bores AT the boundary MOVES THE STEP, it
-    *** *** does not remove it (measured: 20.505194 -> 20.377734 mm).
-    *** *** The right cure is to make the law CONTINUOUS BY
-    *** *** CONSTRUCTION, *** which the node list above does. ***
+    *** *** AND THE LAW IS NOW A LAW OF THE CORE's CURVE: *** the
+    *** *** core's radius, the sag and the angle are interpolated
+    *** *** between the units' mids, *** so the law is continuous
+    *** *** everywhere, *** and the bore at every position is the core
+    *** *** plus the sag plus the clearance -- *** so the core can never
+    *** *** be cut into. *** SEE
+    *** *** [[the-span-function-has-a-jump-discontinuity]].
 
-    *** *** AND THE VALUE IS THE MAX OF THE RADIAL AND THE TILTED
-    *** *** TERMS, *** which are both CONTINUOUS, *** so their max is
-    *** *** continuous too. *** AND ON EVERY UNIT OWN MATERIAL THE
-    *** *** VALUE IS THAT UNIT OWN BORE TO THE LAST BIT, *** so nothing
-    *** *** that reads the bore at a unit mid changes.
+    *** *** AND AT A UNIT's OWN MID THE LAW IS THAT UNIT's OWN VALUE,
+    *** *** to the last bit, *** so nothing that reads the bore at a
+    *** *** unit mid changes. ***
+
+    *** *** AND THE LAW EXTRAPOLATES PAST THE END MIDS, *** EXACTLY AS
+    *** *** THE CORE's LAW DOES. *** THAT WAS THE LAST 0.263261648 mm OF
+    *** *** SHORTFALL (measured: the shortfall's worst point was the x
+    *** *** 1600.106014 -- the layout's x_END -- past the last mid at
+    *** *** 1540.326640, where the law CLAMPED while the core law
+    *** *** EXTRAPOLATED). *** *** AND THE END MIDS ARE THE LAST TWO
+    *** *** UNITS' MIDPOINTS, *** so the ROOT END of the arm -- the most
+    *** *** heavily loaded part -- was exactly where the law was wrong.
+    *** *** SEE [[the-bore-law-has-three-copies-that-disagree]].
     """
     n = len(nodes)
     if n == 0:
         return 0.0
     if n == 1:
-        return nodes[0][1]
+        _x, _rc, _sg, _a1 = nodes[0]
+        return max(_rc + _sg, _rc / max(1e-6, math.cos(_a1))) + CLEAR
     if x <= nodes[0][0]:
-        return nodes[0][1]
+        # *** THE EXTRAPOLATION: *** the core's law extends its end
+        # *** segment, *** and so does this one. ***
+        return the_bore_from_pair(x, nodes[0], nodes[1])
     if x >= nodes[-1][0]:
-        return nodes[-1][1]
-    # *** THE BISECTION: *** the nodes are SORTED, so the segment is
-    # *** found in log(n) comparisons. *** *** AND THE LAST BIT IS THE
-    # *** UNIT OWN VALUE AT THE NODE, *** because the segment that
-    # *** ENDS at a node has that node's value at its end.
+        return the_bore_from_pair(x, nodes[-2], nodes[-1])
     lo = 0
     hi = n - 1
     while lo < hi - 1:
@@ -706,12 +702,44 @@ def the_bore_at_continuous(x, nodes):
             lo = mid
         else:
             hi = mid
-    x0, v0 = nodes[lo]
-    x1, v1 = nodes[lo + 1]
-    if x1 - x0 <= 1e-12:
-        return max(v0, v1)
-    t = (x - x0) / (x1 - x0)
-    return v0 + t * (v1 - v0)
+    return the_bore_from_pair(x, nodes[lo], nodes[lo + 1])
+
+
+def the_bore_from_pair(x, n0, n1):
+    """THE BORE LAW, EVALUATED FROM A PAIR OF NODES.
+
+    *** (2026-12-03) *** THE ONE COPY OF THE LAW's EVALUATION. *** The
+    *** law, *** the cache, *** and every reader of the law call THIS,
+    *** so the three cannot drift. *** SEE
+    *** [[the-bore-law-has-three-copies-that-disagree]].
+
+    *** *** THE CORE, THE SAG AND THE ANGLE ARE EACH INTERPOLATED, ***
+    *** *** AND THE LAW IS THE MAX OF TWO TERMS, *** SO THE LAW IS NOT
+    *** *** LINEAR IN THE NODE's VALUE. *** *** THAT MATTERED: *** THE
+    *** *** CACHE USED TO STORE `_v0 + (x - _x0) * _slope`, *** WHICH IS
+    *** *** THE LAW FOR THE FIRST COPY OF THE LAW ONLY. *** *** SO THE
+    *** *** CACHE NOW STORES THE SEGMENT's END NODES, *** and evaluates
+    *** *** the law from them. ***
+
+    *** *** AND IT EXTRAPOLATES PAST THE END NODES, *** EXACTLY AS THE
+    *** *** CORE's LAW DOES. *** THAT WAS THE LAST 0.263261648 mm OF
+    *** *** SHORTFALL (measured: the shortfall's worst point was the x
+    *** *** 1600.106014 -- the layout's x_END -- past the last mid at
+    *** *** 1540.326640, where the law CLAMPED while the core law
+    *** *** EXTRAPOLATED). *** *** AND THE END NODES ARE THE LAST TWO
+    *** *** UNITS' MIDPOINTS, *** so the ROOT END of the arm -- the most
+    *** *** heavily loaded part -- was exactly where the law was wrong.
+    """
+    x0, rc0, sg0, a10 = n0
+    x1, rc1, sg1, a11 = n1
+    w = x1 - x0
+    t = (x - x0) / w if w > 1e-12 else 0.0
+    rc = rc0 + t * (rc1 - rc0)
+    sg = sg0 + t * (sg1 - sg0)
+    a1 = a10 + t * (a11 - a10)
+    radial = rc + sg
+    tilted = rc / max(1e-6, math.cos(a1))
+    return max(radial, tilted) + CLEAR
 
 
 def the_bore_segment(x, nodes):
@@ -777,7 +805,7 @@ class the_bore_law_holder:
             self.mids = list(new_mids)
             self.spans = list(new_spans)
             self.nodes = the_bore_nodes(self.radii, self.sags,
-                                       self.angles, self.spans)
+                                       self.angles, self.mids)
             return new_sags
         self.sags = [self.sags[j] + damp * (new_sags[j] - self.sags[j])
                      for j in range(n)]
@@ -787,7 +815,7 @@ class the_bore_law_holder:
         self.mids = new_mids
         self.spans = list(new_spans)
         self.nodes = the_bore_nodes(self.radii, self.sags,
-                                   self.angles, self.spans)
+                                   self.angles, self.mids)
         return new_sags
 
     def the_bore(self, j):
@@ -854,6 +882,41 @@ class the_bore_law_holder:
         """
         return the_bore_at_continuous(x, self.nodes)
 
+    def the_joint_bore(self, j):
+        """THE JOINT's OWN BORE: THE MAXIMUM OF THE TWO UNITS IT
+        SEPARATES.
+
+        *** (2026-12-03) *** THE GAP's LAW NEEDS A SINGLE, WELL-DEFINED
+        *** BORE, *** AND IT IS THIS ONE. *** *** IT USED TO BE
+        *** `bore_r(x_joint)`, *** AND x_joint IS THE END OF THE CELL --
+        *** WHICH IS **IN THE GAP** -- so the gap's law saw a value that
+        *** DEPENDS ON WHERE IN THE GAP THE JOINT FALLS, *** and the
+        *** joint's position moves with the separation. *** *** SO THE
+        *** GAP's LAW BECAME A FIXED POINT WITH A DISCONTINUITY IN IT,
+        *** and the separation came out NEGATIVE (measured: -0.261830 mm
+        *** and -19.283103 mm), *** so the units overlapped and the span
+        *** jumped by 19.035421 mm. *** SEE
+        *** [[the-span-function-has-a-jump-discontinuity]].
+
+        *** *** AND IT IS THE RIGHT BORE ANYWAY: *** THE JOINT's WEDGE
+        *** OPENS AT THE LARGER OF THE TWO BORES, *** so that is what
+        *** the gap has to clear. ***
+
+        *** *** AND IT IS NOT A THIRD COPY OF THE BORE: *** it is the
+        *** MAXIMUM of two node-list values, *** so it cannot drift from
+        *** the law. *** SEE
+        *** [[a-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+        """
+        n = len(self.radii)
+        if n < 2:
+            return _the_unit_bore(0, self.radii, self.sags, self.angles)
+        if j < 0:
+            j = 0
+        if j >= n - 1:
+            j = n - 2
+        return max(_the_unit_bore(j, self.radii, self.sags, self.angles),
+                   _the_unit_bore(j + 1, self.radii, self.sags, self.angles))
+
 
 class the_bore_law_cached:
     """THE BORE's LAW, CACHED BY THE UNIT -- NOT BY THE POSITION.
@@ -902,35 +965,37 @@ class the_bore_law_cached:
             self._segs = {}
         # *** THE KEY IS THE SEGMENT OF THE NODE LIST, *** NOT THE
         # *** UNIT. *** (2026-12-03) *** The law is CONTINUOUS now,
-        # *** and it is a LINEAR RAMP across the gap between two
-        # *** units, *** so it is NOT constant on a unit any more. ***
-        # *** *** A KEY OF THE UNIT WOULD BE A STALE ANSWER: *** the
-        # *** first position to ask in a segment would fix the value
-        # *** for every other position in it. *** SEE
+        # *** and it interpolates the CORE's CURVE between the nodes,
+        # *** so it is NOT constant on a unit any more. *** *** A KEY OF
+        # *** THE UNIT WOULD BE A STALE ANSWER: *** the first position
+        # *** to ask in a segment would fix the value for every other
+        # *** position in it. *** SEE
         # *** [[the-span-function-has-a-jump-discontinuity]] and
         # *** [[a-cache-is-blind-to-a-global]].
-        # *** THE KEY IS THE SEGMENT, AND THE VALUE IS EVALUATED ON THE
-        # *** RAMP. *** (2026-12-03) *** The law is CONTINUOUS now: it
-        # *** is a linear ramp between the node list's endpoints, *** so
-        # *** it is NOT constant on a unit any more. *** *** A KEY OF
-        # *** THE UNIT WOULD BE A STALE ANSWER *** (the first position
-        # *** to ask would fix the value for every other position in
-        # *** it), *** and a key of the SEGMENT ALONE WAS ALSO WRONG: ***
-        # *** a segment spans the gap AND the whole of the next unit,
-        # *** so it holds a RANGE of values and the cache returned ONE
-        # *** of them for all of them (measured: 22 of 518 positions
-        # *** differed from the law). *** SEE
+        # *** THE VALUE IS EVALUATED FROM THE SEGMENT's END NODES,
+        # *** NOT BY INTERPOLATING ITS VALUES. *** (2026-12-03) *** The
+        # *** law is `max(core + sag, core/cos(a1)) + CLEAR`, *** and the
+        # *** core, the sag and the angle are EACH interpolated -- so
+        # *** the law is NOT linear in the node's value, *** and the old
+        # *** `_v0 + (x - _x0) * _slope` WAS THE LAW FOR THE FIRST COPY
+        # *** OF THE LAW ONLY. *** *** SO THE SEGMENT's END NODES ARE
+        # *** STORED, *** and the law is evaluated from them -- which is
+        # *** THE SAME EVALUATION THE LAW DOES, *** done once per
+        # *** SEGMENT instead of once per CALL. *** SEE
         # *** [[the-span-function-has-a-jump-discontinuity]].
         _seg = the_bore_segment(x, h.nodes)
         _c = self._segs.get(_seg)
         if _c is None:
-            _x0, _v0 = h.nodes[_seg]
-            _x1, _v1 = h.nodes[_seg + 1]
-            _w = _x1 - _x0
-            _c = (_x0, _v0, (_v1 - _v0) / _w if _w > 1e-12 else 0.0)
+            _c = (h.nodes[_seg], h.nodes[_seg + 1])
             self._segs[_seg] = _c
-        _x0, _v0, _slope = _c
-        return _v0 + (x - _x0) * _slope
+        return the_bore_from_pair(x, _c[0], _c[1])
+
+    def the_joint_bore(self, j):
+        """THE JOINT's OWN BORE, FROM THE HOLDER. *** THE CACHE SERVES
+        THE LAW; *** IT DOES NOT KEEP ITS OWN COPY. *** SEE
+        [[a-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+        """
+        return self.holder.the_joint_bore(j)
 
 
 # ==========================================================================
@@ -982,7 +1047,7 @@ class the_bore_law_cached:
 # *** caches are ignored and re-solved. *** They are cheap to re-solve
 # *** now -- the solver is about 1500x faster than when they were
 # *** written. *** See [[the-solver-was-a-nested-fixed-point]].
-THE_CACHE_VERSION = "2026-12-02-root-dia-as-a-parameter-95A-bore-by-containment"
+THE_CACHE_VERSION = "2026-12-03-bore-as-a-law-of-the-core-curve"
 
 
 def the_design_stamp(n_units=None, dtheta_deg=None, tip_dia_mm=None,
@@ -1160,7 +1225,8 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
                                 tip_dia_mm=_tip_dia, length_mm=_length,
                                 gap_drum_k=_gap_k, base_dia_mm=_base_dia,
                                 core_start=_core_start,
-                                p_start=_p_start)
+                                p_start=_p_start,
+                                joint_bore=holder)
         # the sag the law now uses, and the sag the layout actually has
         s_new = holder.update(lay_new)
         # the change: the core's radii and the sag
@@ -1209,7 +1275,8 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
                                 dtheta_deg=_dtheta,
                                 tip_dia_mm=_tip_dia, length_mm=_length,
                                 gap_drum_k=_gap_k, base_dia_mm=_base_dia,
-                                core_start=_core_start, p_start=_p_start)
+                                core_start=_core_start, p_start=_p_start,
+                                joint_bore=bore_law)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
         d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))
