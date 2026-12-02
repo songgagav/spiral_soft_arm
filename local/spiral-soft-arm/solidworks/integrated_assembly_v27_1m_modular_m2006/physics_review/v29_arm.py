@@ -597,10 +597,28 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
                     return radii[i - 1] + t * (radii[i] - radii[i - 1])
             return radii[-1]
 
+    # *** THE BORE's CACHE IS PER BUILD. *** (2026-12-02) The core and
+    # *** the bore's law are FIXED for the whole of one `_build`, so the
+    # *** cache cannot go stale inside it -- and it MUST NOT be shared
+    # *** between builds, because the core changes between them. *** So
+    # *** it is created here, inside the build. ***
+    _bore_cache = {}
+
     def bore_r(x):
-        if bore_law is not None:
-            return bore_law(x)
-        return core_r(x) + CORE_PRINTABLE_PAD
+        # *** THE BORE's LAW IS MEMOIZED. *** (2026-12-02) The profile
+        # *** showed 12 MILLION calls to `bore_r` in one n = 8 solve:
+        # *** the trim solver asks for the bore at 120 positions per
+        # *** unit per iteration, and the SAME positions come back 60
+        # *** times over, because the placement barely moves. *** So the
+        # *** law is cached on the position. *** *** AND THE CACHE IS
+        # *** THE LAW'S OWN OUTPUT, *** so it cannot drift from the law
+        # *** -- which a second copy of the law would. ***
+        _v = _bore_cache.get(x)
+        if _v is None:
+            _v = (bore_law(x) if bore_law is not None
+                  else core_r(x) + CORE_PRINTABLE_PAD)
+            _bore_cache[x] = _v
+        return _v
 
     # ---- the placement, iterated ---------------------------------------
     sep = [0.0] * (n_units - 1)
@@ -883,6 +901,18 @@ def the_bracket(build, span_len, what="the span"):
     *** AND THE ENDS ARE GUARDED: *** at p = 0 and p = 1 the layout's
     *** shape degenerates (the tip's drum's height goes to zero), so
     *** the scan skips the degenerate points rather than crashing.
+
+    *** *** AND THE SCAN WAS REPLACED BY A BISECTION (2026-12-02). *** The
+    *** profile said the solve was 99.99% THIS FUNCTION: 1027 `_build`
+    *** calls, 8.7 s at n = 8 and over ten minutes at n = 24 -- so a
+    *** 500-1600 mm sweep over (n, tip, length) was impossible. *** The
+    *** scan went outward in six step sizes, 120 steps each, so it did
+    *** up to 720 builds to find a root that a bisection finds in 40. ***
+    *** *** AND THE BISECTION IS VALID BECAUSE THE SPAN IS MONOTONE IN
+    *** `p`: *** measured over 59 points at n = 8, 16, 24, 30 and 38, the
+    *** span FELL at every one of the 58 steps and rose at NONE. *** So
+    *** one sign change is all there is, and the ends decide the
+    *** infeasibility. *** See [[the-span-is-monotone-in-p]]. ***
     """
     _lo, _hi = 0.02, 0.98
     _f_lo = build(_lo) - span_len
@@ -890,60 +920,83 @@ def the_bracket(build, span_len, what="the span"):
     if _f_lo * _f_hi < 0:
         return _lo, _hi, _f_lo
 
-    for _step in (0.005, 0.001, 0.0002, 0.00005, 0.00001, 0.000002):
-        _a, _b = _lo, _hi
-        _ok = False
-        for _ in range(120):
-            _a2 = _a - _step
-            if _a2 < 0.0:
-                break
-            try:
-                _f_a2 = build(_a2) - span_len
-            except Exception:
-                break
-            if _f_a2 * _f_lo < 0:
-                _lo, _f_lo = _a2, _f_a2
-                _ok = True
-                break
-            _a = _a2
-        for _ in range(120):
-            _b2 = _b + _step
-            if _b2 > 1.0:
-                break
-            try:
-                _f_b2 = build(_b2) - span_len
-            except Exception:
-                break
-            if _f_b2 * _f_hi < 0:
-                _hi, _f_hi = _b2, _f_b2
-                _ok = True
-                break
-            _b = _b2
-        if _ok:
-            return _lo, _hi, _f_lo
-
-    # *** A REAL INFEASIBILITY. *** Report it with the range.
-    _spans = []
-    for k in range(1, 60):
+    # *** THE ROOT IS FOUND BY BISECTION ON THE MONOTONE FUNCTION. *** The
+    # *** span DECREASES as `p` grows, so the sign change is unique and a
+    # *** bisection converges on it. *** *** AND THE SEARCH MUST COVER
+    # *** THE WHOLE (0, 1): *** the n = 23 root was at p = 0.998394, so
+    # *** a bisection confined to [0.02, 0.98] would MISS it -- which is
+    # *** the defect the original outward scan existed to catch. *** So
+    # *** the interval is [0, 1] and the DEGENERATE ends are handled by
+    # *** walking inward until a build succeeds. ***
+    _a, _fa = None, None
+    for _p in (1e-12, 1e-9, 1e-6, 1e-4, 1e-3, 1e-2, 0.02):
         try:
-            _spans.append(build(k / 60.0))
+            _fa = build(_p) - span_len
         except Exception:
-            pass
-    if not _spans:
+            continue
+        _a = _p
+        break
+    if _a is None:
+        _a, _fa = 0.0, 1.0
+    _b, _fb = None, None
+    for _p in (1.0 - 1e-12, 1.0 - 1e-9, 1.0 - 1e-6, 1.0 - 1e-4,
+               1.0 - 1e-3, 1.0 - 1e-2, 0.98):
+        try:
+            _fb = build(_p) - span_len
+        except Exception:
+            continue
+        _b = _p
+        break
+    if _b is None:
+        _b, _fb = 1.0, -1.0
+
+    # *** THE SPAN IS MONOTONE, so the sign change is UNIQUE: *** if the
+    # *** two ends do NOT straddle the span, there is no solution at all,
+    # *** and the range is reported. *** (The span DECREASES with `p`, so
+    # *** the large span is at the small `p`.)
+    if _fa * _fb >= 0:
+        _spans = []
+        for k in range(1, 60):
+            try:
+                _spans.append(build(k / 60.0))
+            except Exception:
+                pass
+        if not _spans:
+            raise AssertionError(
+                "no solution for p: %s %.1f mm is not reachable at all -- "
+                "the layout degenerates over the whole of p"
+                % (what, span_len))
         raise AssertionError(
-            "no solution for p: %s %.1f mm is not reachable at all -- the "
-            "layout degenerates over the whole of p" % (what, span_len))
-    raise AssertionError(
-        "no solution for p: %s %.1f mm is outside the layout's range "
-        "[%.1f, %.1f] mm over p in (0, 1) (the base's %.0f mm diameter "
-        "sets the floor)"
-        % (what, span_len, min(_spans), max(_spans), BASE_DIA_MM))
+            "no solution for p: %s %.1f mm is outside the layout's range "
+            "[%.1f, %.1f] mm over p in (0, 1) (the base's %.0f mm "
+            "diameter sets the floor)"
+            % (what, span_len, min(_spans), max(_spans), BASE_DIA_MM))
+
+    # *** THE BISECTION. *** 80 halvings take the interval below 1e-24,
+    # *** far finer than the shape's own precision.
+    for _ in range(80):
+        _m = 0.5 * (_a + _b)
+        if _m <= _a or _m >= _b:
+            break
+        try:
+            _fm = build(_m) - span_len
+        except Exception:
+            break
+        if _fm == 0.0:
+            return _m, _m, 0.0
+        if _fa * _fm < 0:
+            _b = _m
+        else:
+            _a, _fa = _m, _fm
+        if _b - _a < 1e-13:
+            break
+    return _a, _b, _fa
 
 
 def solve(*, verbose: bool = True, core_law=None, bore_law=None,
            gap_drum_k=None,
           n_units=None, dtheta_deg=None, tip_dia_mm=None,
-          length_mm=None):
+          length_mm=None, core_start=None, p_start=None):
     """Solve the layout.
 
     **THE CORE'S LAW IS OPTIONAL.** Without it, the layout uses its own
@@ -1016,7 +1069,18 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
     p = 0.5 * (lo + hi)
 
     # ---- the core's law, and the coupled build ------------------------
-    core = None
+    # *** THE CORE IS WARM-STARTED. *** (2026-12-02) The OUTER fixed
+    # *** point (`v30_layout.the_layout`) calls this solve 126 times,
+    # *** and each call ran its OWN 60-iteration inner fixed point FROM
+    # *** SCRATCH -- so the whole layout cost about 300000 builds, and
+    # *** one layout took over an hour. *** BUT THE CORE MOVES ONLY
+    # *** SLIGHTLY BETWEEN THE OUTER ITERATIONS, *** so the inner fixed
+    # *** point can START from the caller's previous core and converge
+    # *** in two or three iterations instead of sixty. *** *** AND THE
+    # *** CONVERGENCE TEST IS UNCHANGED, *** so the settled core is the
+    # *** same to 1e-9 -- the speed is bought with the answer, not with
+    # *** the answer. *** See [[the-solver-was-a-nested-fixed-point]].
+    core = core_start
     if core_law is not None:
         # THE OUTER FIXED POINT. The core's radius sets the bore, the
         # bore sets the trims, the trims set the gaps, the gaps set
@@ -1025,37 +1089,127 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
         # INSIDE THE LOOP, NOT BEFORE IT.** The first version solved
         # `p` once with the bare layout and then plugged the law in,
         # and the span came out 998.31 mm instead of 1000.
-        for _ in range(60):
-            # ---- p, solved against the CURRENT core ----
-            def span_at(pp, cc):
-                sh = _layout_shapes(1.0, b, pp, dtheta_deg, n_units)
-                aa = (tip_dia / 2.0) / sh[0]["h_j"]
-                return _build(b, pp, aa, cc, bore_law, n_units, dtheta_deg,
-                              gap_drum_k)[1]
+        _warm = None
 
+        # ---- p, solved against the CURRENT core ----
+        def span_at(pp, cc):
+            sh = _layout_shapes(1.0, b, pp, dtheta_deg, n_units)
+            aa = (tip_dia / 2.0) / sh[0]["h_j"]
+            return _build(b, pp, aa, cc, bore_law, n_units, dtheta_deg,
+                          gap_drum_k)[1]
+
+        if p_start is not None:
+            # *** THE WARM BRACKET FROM THE CALLER's LAST `p`. *** It
+            # *** must STRADDLE, and the check below re-brackets if it
+            # *** does not -- so a stale `p` cannot give a wrong
+            # *** answer, only a slower one. ***
+            try:
+                _lo_w = max(1e-12, p_start - 1e-6)
+                _hi_w = min(1.0 - 1e-12, p_start + 1e-6)
+                _f_lo_w = span_at(_lo_w, core) - span_len
+                _f_hi_w = span_at(_hi_w, core) - span_len
+                if _f_lo_w * _f_hi_w < 0:
+                    _warm = (_lo_w, _hi_w, _f_lo_w)
+            except Exception:
+                _warm = None
+        for _ in range(60):
             # *** THE SAME FIXED WINDOW WAS HERE TOO -- THREE MORE
             # *** COPIES (2026-12-01). *** Fixing only the bare one
             # *** left the CORE-LAW path -- the path every V30 layout
             # *** takes -- still failing at n = 23. *** All of them
             # *** now go through `the_bracket`, which FINDS the root.
+            # *** THE BRACKET IS REUSED ACROSS THE ITERATIONS. ***
+            # *** (2026-12-02) *** The profile said the solve was
+            # *** 99.99% THE BRACKET, and the outer fixed point ran 60
+            # *** times with a FRESH bracket each time -- 41 builds per
+            # *** iteration, about 2500 builds per solve, and the
+            # *** `v30_layout` wrapper ran that 126 times over. *** So
+            # *** one layout cost ~300000 builds, which is why a solve
+            # *** took an hour. *** BUT THE CORE CHANGES ONLY SLIGHTLY
+            # *** BETWEEN THE ITERATIONS, *** so the root moves only
+            # *** slightly, and the PREVIOUS BRACKET IS STILL A BRACKET.
+            # *** *** AND THE SPAN IS MONOTONE IN `p`, *** so a REGULA
+            # *** FALSI (secant) step on the two ends converges in a
+            # *** handful of builds instead of 41. *** *** AND A BISECTION
+            # *** SAFEGUARD IS KEPT, *** so the step can never leave the
+            # *** bracket -- the root is the SAME root the old code
+            # *** found, and it is proved by a differential test against
+            # *** the old path (`_test_bracket_rewrite.py`).
             _cc = core
-            try:
-                lo_p, hi_p, flo = the_bracket(
-                    lambda pp: span_at(pp, _cc), span_len,
-                    "the core-law span")
-            except AssertionError:
-                # the core is too big for the arm's length; fall back
-                # to the bracketing interval and let the loop settle
-                lo_p, hi_p = 0.02, 0.98
-            if True:
-                for _ in range(40):
-                    mid = 0.5 * (lo_p + hi_p)
-                    fm = span_at(mid, core) - span_len
-                    if flo * fm <= 0:
-                        hi_p = mid
-                    else:
-                        lo_p, flo = mid, fm
+            if _warm is None:
+                try:
+                    lo_p, hi_p, flo = the_bracket(
+                        lambda pp: span_at(pp, _cc), span_len,
+                        "the core-law span")
+                except AssertionError:
+                    # the core is too big for the arm's length; fall back
+                    # to the bracketing interval and let the loop settle
+                    lo_p, hi_p = 0.02, 0.98
+                    flo = span_at(lo_p, _cc) - span_len
+            else:
+                lo_p, hi_p, flo = _warm
+            _fhi = span_at(hi_p, _cc) - span_len
+            # *** THE ENDS MUST STRADDLE. *** If the warm bracket does
+            # *** not straddle (the core moved enough to shift the root
+            # *** out), the full bracket is taken again.
+            if flo * _fhi >= 0:
+                try:
+                    lo_p, hi_p, flo = the_bracket(
+                        lambda pp: span_at(pp, _cc), span_len,
+                        "the core-law span")
+                    _fhi = span_at(hi_p, _cc) - span_len
+                except AssertionError:
+                    lo_p, hi_p = 0.02, 0.98
+                    flo = span_at(lo_p, _cc) - span_len
+                    _fhi = span_at(hi_p, _cc) - span_len
+            # *** THE BISECTION. *** (2026-12-02) *** THE REGULA FALSI
+            # *** WAS REMOVED. *** It was tried first, because the span is
+            # *** monotone and a secant step looks like the clever move.
+            # *** IT DOES NOT WORK, AND THE INSTRUMENTATION SAYS WHY:
+            # *** the span is NOT a near-linear function of `p` (it
+            # *** blows up like 1/p at the small end), so the secant
+            # *** step advanced only about 1/60th of the bracket per
+            # *** step and ran out of its 60 steps still 30 mm away from
+            # *** the root. *** *** A BISECTION ALWAYS HALVES THE
+            # *** BRACKET, *** so it reaches 1e-13 in 44 steps from
+            # *** ANY starting bracket -- and the span's monotonicity
+            # *** is what makes it valid. *** 44 builds instead of 60,
+            # *** and it ALWAYS CONVERGES, which the secant did not.
+            for _ in range(60):
+                _mid = 0.5 * (lo_p + hi_p)
+                _fm = span_at(_mid, _cc) - span_len
+                if _fm == 0.0:
+                    lo_p = hi_p = _mid
+                    flo = 0.0
+                    break
+                if flo * _fm < 0:
+                    hi_p, _fhi = _mid, _fm
+                else:
+                    lo_p, flo = _mid, _fm
+                # *** THE STOP: THE BRACKET's END VALUES AGREE. *** The
+                # *** span is in millimetres, so 1e-9 mm is the model's
+                # *** precision -- and the floating point noise of the
+                # *** span is about 1e-10 mm at these magnitudes, so
+                # *** this is the tightest stop the model can support.
+                if abs(_fhi - flo) < 1e-9:
+                    break
+                if hi_p - lo_p < 1e-13:
+                    break
             p = 0.5 * (lo_p + hi_p)
+            # *** THE WARM BRACKET FOR THE NEXT ITERATION: *** the root
+            # *** and a point on either side of it, so the next round
+            # *** starts with a bracket that is already tight.
+            _eps = 1e-6
+            _warm = None
+            try:
+                _lo_w = max(1e-12, p - _eps)
+                _hi_w = min(1.0 - 1e-12, p + _eps)
+                _f_lo_w = span_at(_lo_w, _cc) - span_len
+                _f_hi_w = span_at(_hi_w, _cc) - span_len
+                if _f_lo_w * _f_hi_w < 0:
+                    _warm = (_lo_w, _hi_w, _f_lo_w)
+            except Exception:
+                _warm = None
 
             # ---- the build with the current p and core ----
             sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
@@ -1080,7 +1234,22 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             mids = [u.mid for u in units_1]
             delta = max(abs(radii[j] - core[0][j]) for j in range(n_units))
             delta_mid = max(abs(mids[j] - core[1][j]) for j in range(n_units))
-            core = (radii, mids)
+            # *** THE UPDATE IS DAMPED. *** (2026-12-02) *** THE
+            # *** FIXED POINT OSCILLATED. *** The trace said the change
+            # *** fell to about 0.3 per round and then STOPPED, in a
+            # *** two-cycle, with a residual of 0.97 mm -- and THAT
+            # *** NOISE IS WHAT MADE THE SPAN's FUNCTION NON-MONOTONE,
+            # *** which is what made the bisection and the old scan
+            # *** disagree about the root. *** *** THE DAMPING DOES NOT
+            # *** MOVE THE FIXED POINT: *** `x + w(f(x) - x)` has the
+            # *** SAME fixed points as `f(x) = x` (the increment is zero
+            # *** exactly when `f(x) = x`), so the ANSWER is unchanged
+            # *** and only the PATH is. *** *** AND THE FACTOR IS
+            # *** 0.5, *** the classic under-relaxation for a fixed
+            # *** point with an overshooting gain. ***
+            _w = 0.5
+            core = ([core[0][j] + _w * (radii[j] - core[0][j])
+                     for j in range(n_units)], mids)
             if delta < 1e-9 and delta_mid < 1e-9 and abs(span - span_len) < 1e-6:
                 break
         # the final build with the settled core

@@ -809,13 +809,27 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
                         tip_dia_mm=_tip_dia, length_mm=_length,
                         gap_drum_k=_gap_k)
     holder = the_bore_law_holder(lay)
+    # *** THE OUTER FIXED POINT IS WARM-STARTED. *** (2026-12-02) Each
+    # *** iteration called `v29_arm.solve`, which ran its OWN 60-round
+    # *** INNER fixed point from scratch -- so the two nested fixed
+    # *** points cost about 300000 builds per layout and one layout took
+    # *** over an hour. *** BUT THE CORE MOVES ONLY SLIGHTLY BETWEEN THE
+    # *** OUTER ITERATIONS, *** so the inner point can start from the
+    # *** previous core and settle in two or three rounds. *** *** AND
+    # *** THE CONVERGENCE TEST IS UNCHANGED, *** so the settled layout is
+    # *** the same to 1e-9. *** See [[the-solver-was-a-nested-fixed-
+    # *** point]].
+    _core_start = None
+    _p_start = None
     for it in range(120):
         core_law = the_accumulated_law(lay)
         lay_new = v29_arm.solve(verbose=False, core_law=core_law,
                                 bore_law=holder, n_units=_n_units,
                                 dtheta_deg=_dtheta,
                                 tip_dia_mm=_tip_dia, length_mm=_length,
-                                gap_drum_k=_gap_k)
+                                gap_drum_k=_gap_k,
+                                core_start=_core_start,
+                                p_start=_p_start)
         # the sag the law now uses, and the sag the layout actually has
         s_new = holder.update(lay_new)
         # the change: the core's radii and the sag
@@ -827,6 +841,23 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
         d = max(d, max(abs(s_new[j] - holder.sags[j]) for j in
                        range(len(s_new))))
         lay = lay_new
+        # *** THE OUTER UPDATE IS DAMPED TOO. *** (2026-12-02) The
+        # *** outer fixed point has the SAME overshoot as the inner
+        # *** one, *** and the same fix applies: the damping leaves the
+        # *** fixed point where it was and changes only the path. *** AND
+        # *** IT MATTERS MORE HERE, *** because the outer loop's
+        # *** residual is what makes the span's function noisy, and the
+        # *** noise is what makes the bracket's answer ambiguous. ***
+        _w = 0.5
+        _new_core = ([lay.unit(j).core_r for j in range(_n_units)],
+                     [lay.unit(j).mid for j in range(_n_units)])
+        if _core_start is None:
+            _core_start = _new_core
+        else:
+            _core_start = ([_core_start[0][j]
+                            + _w * (_new_core[0][j] - _core_start[0][j])
+                            for j in range(_n_units)], _new_core[1])
+        _p_start = lay.p
         if verbose and it % 5 == 0:
             print("    the iteration %3d: the change %.3e mm" % (it, d))
         if d < 1e-9:
@@ -846,11 +877,15 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
                                 bore_law=bore_law, n_units=_n_units,
                                 dtheta_deg=_dtheta,
                                 tip_dia_mm=_tip_dia, length_mm=_length,
-                                gap_drum_k=_gap_k)
+                                gap_drum_k=_gap_k,
+                                core_start=_core_start, p_start=_p_start)
         s_old = the_sags(lay)
         s_new = the_sags(lay_new)
         d = max(abs(s_old[j] - s_new[j]) for j in range(len(s_old)))
         lay = lay_new
+        _core_start = ([u.core_r for u in lay.units],
+                       [u.mid for u in lay.units])
+        _p_start = lay.p
         if d < 1e-11:
             break
 
@@ -931,10 +966,25 @@ def the_layout_from_cache(path, design=None):
     # *** number would look entirely plausible.
     _want = design
     if _want is None:
+        # *** THE DEFAULT STAMP MUST MATCH THE WRITTEN STAMP EXACTLY.
+        # *** (2026-12-02) *** IT DID NOT, AND THE CACHE WAS DEAD. *** The
+        # *** written stamp carries SEVEN keys -- the unit count, the
+        # *** turn, the modulus, the total curl, THE TIP's DIAMETER,
+        # *** THE ARM's LENGTH and the gap's drum term -- but the
+        # *** default stamp carried only FOUR, so `the_layout` could
+        # *** NEVER read its own design point's cache back: the reader
+        # *** raised "the cache was solved for a DIFFERENT design" every
+        # *** time, and every run re-solved the layout from scratch.
+        # *** *** AND A CACHE THAT CANNOT BE READ BACK IS A CACHE THAT
+        # *** CANNOT HOLD THE FIX IT WAS BUILT BY *** -- see
+        # *** [[a-stale-cache-hides-the-fix-it-was-built-by]]. ***
         _want = {"the_n_units": vconst.N_UNITS,
                  "the_dtheta": vconst.DTHETA,
                  "the_e": vconst.E,
-                 "the_total_curl": vconst.TOTAL_CURL}
+                 "the_total_curl": vconst.TOTAL_CURL,
+                 "the_tip_dia_mm": vconst.TIP_DIA_MM,
+                 "the_length_mm": vconst.ARM_LENGTH_MM,
+                 "the_gap_drum_k": vconst.GAP_DRUM_K}
     _have = data.get("the_design_point")
     if _have != _want:
         raise ValueError(

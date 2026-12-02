@@ -109,7 +109,7 @@ import v29_arm
 import _v29_cad as cad
 
 # *** THE JOINT's TURN IS NOT A COPY. *** The V30's design point lives
-# *** in `v30_const` (30 units / 42.4138 deg / TPU 95A), and the V29's
+# *** in `v30_const` (52 units / 24.1176 deg / TPU 95A), and the V29's
 # *** `v29_arm.DTHETA_DEG` is the V29's design (42 units / 30 deg /
 # *** 85A) -- NOT the V30's. *** (2026-12-01) *** This module used to
 # *** alias `v29_arm.DTHETA_DEG`, so the arc was the 30-deg arc while
@@ -180,7 +180,7 @@ def the_unit_geometry(l_drum, l_gap, l_bond=0.0, theta=None):
     """The unit's arc radius R, the drum's arc angle, and the sag.
 
     *** THE JOINT's TURN IS A PARAMETER, NOT THE MODULE's CONSTANT. ***
-    *** (2026-12-01) *** The design point is 30 units / 42.4138 deg,
+    *** (2026-12-01) *** The design point is 52 units / 24.1176 deg,
     *** but this function solved for `a1` with the module's `TH` --
     *** 30 deg -- so the arc was the 30-deg arc while the layout was
     *** the 42.41-deg layout. *** The arc's radius and the sag were
