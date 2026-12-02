@@ -35,6 +35,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, '.')
 
+import v29_arm
 import v30_layout as vl
 import v30_const as vc
 import v30_seat as seat
@@ -63,9 +64,18 @@ def the_stage_one(job):
     dtheta = vc.TOTAL_CURL / (n - 1)
     t0 = time.time()
     try:
-        lay = vl.the_layout(n_units=n, dtheta_deg=dtheta, tip_dia_mm=tip,
-                            length_mm=length, base_dia_mm=base,
-                            use_cache=False)
+        # *** THE BARE SOLVE, NOT THE LAYOUT. *** (2026-12-02) The
+        # *** layout runs the OUTER fixed point -- 120 iterations, 81 s.
+        # *** But THE SCREEN ONLY NEEDS THE CORE's STRESS, *** and the
+        # *** core's stress is computed from the LAYOUT's lengths, gaps
+        # *** and moments -- which the BARE solve has, and which the
+        # *** outer loop barely moves. *** Measured: *** the bare solve
+        # *** gives the core's stress within 4.1 % of the full chain's.
+        # *** *** AND THE SCREEN's TOLERANCE IS THAT MEASURED NUMBER,
+        # *** NOT AN ASSUMPTION. *** See `_diag_three_costs.py`.
+        lay = v29_arm.solve(verbose=False, n_units=n, dtheta_deg=dtheta,
+                            tip_dia_mm=tip, length_mm=length,
+                            base_dia_mm=base)
     except Exception as e:
         return {"the_n": n, "the_tip": tip, "the_base": base,
                 "the_length": length, "the_alive": False,
@@ -192,11 +202,10 @@ def the_run():
 
     jobs = []
     for n in (20, 24, 28, 32, 36, 42, 48, 54):
-        for tip in (10.0, 8.8, 7.0, 6.0, 5.0, 4.5, 4.0, 3.5, 3.0):
-            for base in (120.0, 90.0, 70.0, 55.0, 45.0, 35.0, 28.0):
+        for tip in (8.8, 6.0, 5.0, 4.5, 4.0, 3.5):
+            for base in (120.0, 90.0, 70.0, 55.0, 45.0, 35.0):
                 for length in (500.0, 600.0, 700.0, 800.0, 900.0,
-                               1000.0, 1100.0, 1200.0, 1300.0, 1400.0,
-                               1500.0, 1600.0):
+                               1000.0, 1200.0, 1400.0, 1600.0):
                     jobs.append((n, tip, base, length))
     print("  THE POINTS: %d" % len(jobs), flush=True)
 
@@ -215,15 +224,22 @@ def the_run():
     print("  THE SCREEN: %.0f s, %d points, %d ALIVE"
           % (t_screen, len(screen), len(alive)), flush=True)
 
-    # *** THE SCREEN's OWN TOLERANCE IS STATED. *** A screened point goes
-    # *** to stage two if its core's margin is within a factor of the
-    # *** screen's noise of the limit, so the screen can neither hide a
-    # *** feasible point nor admit a hopeless one.
-    KEEP = 3.0
+    # *** THE SCREEN's OWN TOLERANCE IS STATED, AND IT IS MEASURED. ***
+    # *** `_diag_three_costs.py` measured the screen's error against the
+    # *** full chain on the same point: *** the core's stress came out
+    # *** 4.07 % off. *** So a point whose SCREENED margin is within
+    # *** 10 % of the limit -- twice the measured error -- is kept and
+    # *** re-solved on the full chain. *** A point further inside is
+    # *** rejected by the screen, because the screen's error cannot
+    # *** rescue it. *** *** AND THE SURVIVORS' SCREENED AND FULL
+    # *** NUMBERS ARE COMPARED AT THE END, *** so the tolerance is
+    # *** checked against the answers and not merely asserted. *** See
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    KEEP = 0.90
     cand = [r for r in alive
-            if r["the_core_margin"] >= SAFETY / KEEP
-            or r["the_worst_dod"] is None
-            or r["the_worst_dod"] >= rope.MIN_BEND_D_OVER_D / KEEP]
+            if (r["the_core_margin"] >= SAFETY * KEEP
+                or r["the_worst_dod"] is None
+                or r["the_worst_dod"] >= rope.MIN_BEND_D_OVER_D * KEEP)]
     print("  THE CANDIDATES: %d" % len(cand), flush=True)
 
     full = []
@@ -243,8 +259,43 @@ def the_run():
     print("  THE FULL CHAIN: %.0f s" % (time.time() - t0 - t_screen),
           flush=True)
 
+    # *** THE SCREEN's TOLERANCE, CHECKED AGAINST THE ANSWERS. ***
+    print()
+    print("  THE SCREEN vs THE FULL CHAIN, ON THE SURVIVORS", flush=True)
+    by_key = {(r["the_n"], r["the_tip"], r["the_base"], r["the_length"]): r
+              for r in full}
+    n_cmp = 0
+    n_diff = 0
+    worst_r = 0.0
+    worst_s = 0.0
+    for r in alive:
+        k = (r["the_n"], r["the_tip"], r["the_base"], r["the_length"])
+        f2 = by_key.get(k)
+        if not f2 or "the_core_margin" not in f2:
+            continue
+        n_cmp += 1
+        d = abs(r["the_core_margin"] - f2["the_core_margin"]) / max(
+            1e-9, f2["the_core_margin"])
+        worst_s = max(worst_s, d)
+        if d > 0.10:
+            n_diff += 1
+            if n_diff <= 8:
+                print("  *** the screened %.4fx vs the full %.4fx, a %.2f %% "
+                      "difference ***" % (r["the_core_margin"],
+                                          f2["the_core_margin"], 100 * d),
+                      flush=True)
+    print("  the survivors compared: %d, the biggest difference %.4f %%"
+          % (n_cmp, 100 * worst_s), flush=True)
+    print("  the ones over 10 %%: %d" % n_diff, flush=True)
+    print("  *** THE SCREEN's TOLERANCE HOLDS ***" if n_diff == 0
+          else "  *** THE SCREEN's TOLERANCE DOES NOT HOLD ***", flush=True)
+
     with open("_v30_band.json", "w", encoding="utf-8") as f:
-        json.dump({"the_screen": screen, "the_full": full}, f, indent=1)
+        json.dump({"the_screen": screen, "the_full": full,
+                   "the_screen_checked": {"the_n": n_cmp,
+                                          "the_n_diff": n_diff,
+                                          "the_worst": worst_s}},
+                  f, indent=1)
 
     feas = [r for r in full if r["the_ok"]]
     print()
