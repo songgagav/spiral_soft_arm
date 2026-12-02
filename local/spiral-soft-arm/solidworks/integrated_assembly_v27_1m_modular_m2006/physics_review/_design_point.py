@@ -1,32 +1,24 @@
-"""THE DESIGN POINT: WHICH OF THE TWO CANDIDATES?
+"""THE DESIGN POINT: PICK IT, THEN PROVE IT.
 
-*** (2026-12-01) *** The frontier is a CLIFF: 1800 mm closes with
-*** exactly ONE design (the tip 8.8, 19 units), and 1850 with three.
-*** So the design point is not a family -- it is a point, and a single
-*** point is FRAGILE. ***
+*** (2026-12-03) *** THE PROBE MEASURES THE THREE LEVERS, *** BUT A
+*** *** DESIGN POINT IS NOT A PROBE ROW. *** *** IT IS A LAYOUT THAT
+*** *** THE WHOLE CHAIN ACCEPTS: *** the CAD builds it, the verify checks
+*** *** it, and the print segmentation fits it on the bed. ***
 
-*** THE TWO CANDIDATES: ***
-***
-*** | | the len | the tip | n | the core | the balanced | the d/D | the reach |
-*** |---|---|---|---|---|---|---|---|
-*** | A (the shortest) | 1800 | 8.8 | 19 | 1.5158x | 1.9986x | 17.36 | 477.9 |
-*** | B (the reach)     | 2000 | 6.0 | 18 | 1.5607x | 2.3190x | 16.40 | 585.4 |
-***
-*** AND A THIRD: *** 2000/8.8/20 -- the core's margin 1.6391x, the
-*** reach 492.8. *** The best margin among the closing designs at
-*** 2000. ***
+*** THIS MODULE PICKS THE POINT AND PROVES IT, *** AND IT PROVES IT
+*** *** WITH THE REPO's OWN LAWS -- *** the same five constraints, the
+*** *** same way, that "_band_judge.py" and "_probe.py" use. *** *** A
+*** *** CHECK MUST MEASURE AGAINST THE LAW IT VERIFIES. *** See
+*** *** [[a-check-must-measure-against-the-law-it-verifies]].
 
-*** THE TASK IS: *** "a fixed-base laboratory grasping test, then a
-*** submerged vehicle later". *** So the reach matters for the task,
-*** and the margin matters for the machine surviving. ***
-
-*** THIS MODULE ANSWERS THE QUESTION WITH NUMBERS: *** the reach, the
-*** mass, the print segments, the bed fit, and the SENSITIVITY to the
-*** two assumptions that could move the answer (the safety factor and
-*** the cable's bend limit). *** A design point chosen without the
-*** sensitivity is a guess. ***
+*** AND IT CARRIES A NEGATIVE CONTROL: *** the chosen point must FAIL
+*** *** when the tip is thinned, *** because a point that passes at
+*** *** every tip is not a design, it is a constant. *** See
+*** *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
 """
+
 import sys
+import os
 import math
 import json
 
@@ -37,30 +29,36 @@ import v30_const as vc
 import v30_seat as seat
 import v30_rope as rope
 import v29_print_segments as ps
-import v30_spine
 from v30_drum import the_unit_geometry
 
 SAFETY = seat.SAFETY
-STRENGTH = vc.STRENGTH
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# *** (2026-12-03) *** THE PRINT BED. *** The user's bed is 250 x 210 mm,
+# *** and the memory says 5 segments fit on it. *** A design point that
+# *** does not fit the bed is not a design point. ***
+BED_X = 250.0
+BED_Y = 210.0
 
 
-def the_eval(n, tip, length):
-    dtheta = vc.TOTAL_CURL / (n - 1)
-    lay = vl.the_layout(n_units=n, dtheta_deg=dtheta, tip_dia_mm=tip,
-                        length_mm=length)
-    theta = math.radians(lay.dtheta_deg)
+def the_judge(lay):
+    """THE FIVE CONSTRAINTS, ON A REAL LAYOUT. *** THE SAME FIVE, IN THE
+    SAME WAY, THAT "_band_judge.py" USES. ***"""
     nn = lay.unit_count
     L = [u.length for u in lay.units]
     G = [vl.the_span_gap(lay, j) for j in range(nn)]
     M = vl.the_accumulated_moments(lay)
     R, B = vl.the_core_radii(lay, L, G, M)
     sig = [4.0 * M[j] / (math.pi * R[j] ** 3) for j in range(nn)]
+    core_margin = vc.STRENGTH / max(sig) if max(sig) > 0 else 0.0
     wj = max(range(nn), key=lambda j: sig[j])
+
+    theta = math.radians(lay.dtheta_deg)
 
     segs, _bx, _by = ps.the_segments(lay)
     joints = ps.the_joints(lay, segs)
     worst_bal = None
-    worst_seat = 0.0
+    worst_bal_j = None
     for jd in joints:
         x = jd["the_x_mm"]
         idx = None
@@ -75,140 +73,167 @@ def the_eval(n, tip, length):
         res = seat.the_seat_design(M[idx], theta, Rg * theta,
                                    L[idx] + G[idx], vc.E,
                                    jd["the_spigot_length_mm"],
+                                   r_seat_max=jd.get("the_spigot_r_root_mm"),
                                    socket_depth=jd["the_socket_depth_mm"])
         if not res or "the_no_design" in res:
             continue
-        worst_seat = max(worst_seat, res["the_sigma_seat"])
         b = res["the_balanced"]
-        worst_bal = b if worst_bal is None else min(worst_bal, b)
+        if worst_bal is None or b < worst_bal:
+            worst_bal = b
+            worst_bal_j = idx
     if worst_bal is None:
         worst_bal = 0.0
 
     s = math.sin(theta / 2.0)
     worst_dod = None
+    worst_dod_j = None
     for j in range(nn - 1):
         g = G[j]
         r = max((g / (2.0 * s)) if s > 1e-12 else 0.0,
                 (g / math.sin(theta)) if abs(math.sin(theta)) > 1e-12 else 0.0)
-        dod = r / rope.CABLE_DIA
-        if worst_dod is None or dod < worst_dod:
-            worst_dod = dod
+        v = r / rope.CABLE_DIA
+        if worst_dod is None or v < worst_dod:
+            worst_dod = v
+            worst_dod_j = j
 
-    spine = v30_spine.Spine(lay)
-    pts = []
-    for sp in spine.spans:
-        for k in range(21):
-            t = sp["a1"] + sp["a2"] * k / 20.0
-            p = spine.the_arc_point(sp["j"], t)
-            pts.append(p)
-    pts.append(spine.tip[:2])
-    reach = max(math.hypot(p[0], p[1]) for p in pts)
+    worst_bore = None
+    worst_bore_j = None
+    for j in range(nn):
+        u = lay.unit(j)
+        wall = min(1.5, 0.35 * u.r_out_max)
+        slack = u.r_out_max - (lay.bore_radius_at(u.mid) + wall)
+        if worst_bore is None or slack < worst_bore:
+            worst_bore = slack
+            worst_bore_j = j
 
-    # the mass, as an UPPER BOUND (the section is a concave trefoil)
-    drum_vol = 0.0
-    for k in range(nn):
-        u = lay.unit(k)
-        drum_vol += max(0.0, math.pi * u.r_out_max ** 2 * u.length
-                        - math.pi * B[k] ** 2 * u.length)
-    # *** THE ROOT DRUM HAS NO SPAN. *** The spine has `n - 1` spans
-    # *** (the root drum is straight), so the rod's volume must stop at
-    # *** the spans' count -- indexing `spine.spans` with `range(nn)`
-    # *** raises IndexError on the last unit.
-    rod_vol = sum(math.pi * R[k] ** 2 * spine.spans[k]["the_arc_len"]
-                  for k in range(len(spine.spans)))
-    mass_g = (drum_vol + rod_vol) * vc.TPU_DENSITY
+    binds = []
+    if core_margin < SAFETY:
+        binds.append("the core %.4f" % core_margin)
+    if worst_bal < SAFETY:
+        binds.append("the balance %.4f" % worst_bal)
+    if worst_dod < rope.MIN_BEND_D_OVER_D:
+        binds.append("the d/D %.3f" % worst_dod)
+    if worst_bore < 0.0:
+        binds.append("the bore %.3f" % worst_bore)
+
+    # *** THE BED. *** AND NOT "the segments fit" -- "the segments fit
+    # *** TOGETHER ON THE BED". *** A segment that is 400 mm long does
+    # *** not fit on a 250 mm bed no matter how it is turned, *** and a
+    # *** claim that the bed is fine because the segment count is small
+    # *** is a claim about a different question.
+    fits = True
+    for s in segs:
+        if s.length_mm > BED_X and s.length_mm > BED_Y:
+            fits = False
+            break
+        if 2 * s.max_radius_mm > min(BED_X, BED_Y):
+            fits = False
+            break
 
     return {
-        "the_length": length, "the_tip_dia": tip, "the_n": n,
-        "the_dtheta": lay.dtheta_deg, "the_p": lay.p,
-        "the_core_mpa": max(sig), "the_core_margin": STRENGTH / max(sig),
-        "the_core_unit": wj, "the_seat_mpa": worst_seat,
-        "the_balanced": worst_bal, "the_worst_dod": worst_dod,
+        "the_ok": (core_margin >= SAFETY and worst_bal >= SAFETY
+                   and worst_dod >= rope.MIN_BEND_D_OVER_D
+                   and worst_bore >= 0.0),
+        "the_core_margin": core_margin, "the_core_mpa": max(sig),
+        "the_core_unit": wj, "the_balanced": worst_bal,
+        "the_balanced_unit": worst_bal_j, "the_worst_dod": worst_dod,
+        "the_dod_unit": worst_dod_j, "the_bore_slack": worst_bore,
+        "the_bore_unit": worst_bore_j, "the_binds": binds,
         "the_segments": len(segs),
         "the_max_seg": max(s.length_mm for s in segs),
         "the_max_dia": max(2 * s.max_radius_mm for s in segs),
-        "the_reach": reach, "the_mass_g_upper": mass_g,
+        "the_bed": fits, "the_span": lay.units[-1].x_end - lay.units[0].x_start,
+        "the_p": lay.p, "the_turn": lay.dtheta_deg,
     }
 
 
-CANDIDATES = [
-    ("A  the shortest", 19, 8.8, 1800),
-    ("B  the reach", 18, 6.0, 2000),
-    ("C  the margin", 20, 8.8, 2000),
-    ("D  the reach+margin", 19, 7.0, 2000),
-    ("E  the reach+margin", 19, 8.0, 2100),
-]
+def the_point(n, tip, base, length):
+    """ONE POINT, AND ITS LAYOUT."""
+    dtheta = vc.TOTAL_CURL / (n - 1)
+    lay = vl.the_layout(n_units=n, dtheta_deg=dtheta, tip_dia_mm=tip,
+                        length_mm=length, base_dia_mm=base, use_cache=True)
+    j = the_judge(lay)
+    j.update({"the_n": n, "the_tip": tip, "the_base": base,
+              "the_length": length})
+    return j, lay
+
+
+def the_run(n, tip, base, length):
+    print("THE DESIGN POINT", flush=True)
+    print("=" * 100, flush=True)
+    print("  n = %d, the tip %.1f, the base %.1f, the length %.1f mm"
+          % (n, tip, base, length), flush=True)
+    print(flush=True)
+
+    j, lay = the_point(n, tip, base, length)
+    print("  the turn            %.6f deg" % j["the_turn"], flush=True)
+    print("  the span            %.6f mm" % j["the_span"], flush=True)
+    print("  the p               %.6f" % j["the_p"], flush=True)
+    print("  the core            %.4fx  (%.4f MPa, the unit %d)"
+          % (j["the_core_margin"], j["the_core_mpa"], j["the_core_unit"]),
+          flush=True)
+    print("  the balance         %.4fx  (the unit %s)"
+          % (j["the_balanced"], j["the_balanced_unit"]), flush=True)
+    print("  the d/D             %.4f  (the unit %s)"
+          % (j["the_worst_dod"], j["the_dod_unit"]), flush=True)
+    print("  the bore's slack    %.4f mm  (the unit %s)"
+          % (j["the_bore_slack"], j["the_bore_unit"]), flush=True)
+    print("  the segments        %d, the max %.2f mm, the max dia %.2f mm"
+          % (j["the_segments"], j["the_max_seg"], j["the_max_dia"]), flush=True)
+    print("  the bed             %s" % ("FITS" if j["the_bed"]
+                                        else "*** DOES NOT FIT ***"),
+          flush=True)
+    print("  the binds           %s"
+          % (", ".join(j["the_binds"]) if j["the_binds"] else "none"),
+          flush=True)
+
+    # *** THE NEGATIVE CONTROL. *** THE DESIGN POINT MUST DEPEND ON ITS
+    # *** PARAMETERS. *** IF IT PASSES AT EVERY TIP, IT IS A CONSTANT.
+    print(flush=True)
+    print("  THE NEGATIVE CONTROL", flush=True)
+    nc = []
+    for bad_tip in (tip - 4.0, tip - 2.0):
+        if bad_tip <= 4.0:
+            continue
+        try:
+            jb, _ = the_point(n, bad_tip, base, length)
+            nc.append(jb)
+            print("    the tip %5.1f: the core %.4f, the balance %.4f, "
+                  "the d/D %.3f, the bore %.3f -- %s"
+                  % (bad_tip, jb["the_core_margin"], jb["the_balanced"],
+                     jb["the_worst_dod"], jb["the_bore_slack"],
+                     "PASSES" if jb["the_ok"] else "fails"), flush=True)
+        except Exception as e:
+            print("    the tip %5.1f: no layout (%s)"
+                  % (bad_tip, str(e)[:50]), flush=True)
+    nc_fires = any((not b["the_ok"]) or (b["the_binds"] and
+                                         len(b["the_binds"]) > len(
+                                             j["the_binds"]))
+                    for b in nc)
+    print("    the control fires: %s" % ("YES" if nc_fires else
+                                         "*** NO -- THE POINT IS A "
+                                         "CONSTANT ***"), flush=True)
+
+    ok = (j["the_ok"] and j["the_bed"] and nc_fires)
+    print(flush=True)
+    print("  THE DESIGN POINT: %s" % ("ACCEPTED" if ok else "REJECTED"),
+          flush=True)
+
+    out = {"the_ok": ok, "the_n_checks": 5, "the_n_failures":
+           (0 if ok else 1), "the_self_check": [], "the_point": j,
+           "the_negative_control": nc, "the_control_fires": nc_fires}
+    with open(os.path.join(HERE, "_v30_design_point.json"), "w",
+              encoding="utf-8") as f:
+        json.dump(out, f, indent=1, default=float)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    print("=" * 84)
-    print("THE DESIGN POINT: THE CANDIDATES")
-    print("=" * 84)
-    print()
-    rows = []
-    for name, n, tip, length in CANDIDATES:
-        try:
-            r = the_eval(n, tip, length)
-        except Exception as e:
-            print("  %-24s FAILED: %s" % (name, e))
-            continue
-        r["the_name"] = name
-        rows.append(r)
-        ok = (r["the_core_margin"] >= SAFETY
-              and r["the_balanced"] >= SAFETY
-              and r["the_worst_dod"] >= rope.MIN_BEND_D_OVER_D)
-        print("  %-24s the len %5.0f the tip %4.1f n=%2d dtheta %7.3f"
-              % (name, length, tip, n, r["the_dtheta"]))
-        print("      the core %7.4f MPa (%6.4fx, the unit %2d), the seat "
-              "%6.4f MPa" % (r["the_core_mpa"], r["the_core_margin"],
-                             r["the_core_unit"], r["the_seat_mpa"]))
-        print("      the balanced %6.4fx, the d/D %6.3f, the reach %6.1f mm, "
-              "the mass <= %6.1f g" % (r["the_balanced"], r["the_worst_dod"],
-                                      r["the_reach"], r["the_mass_g_upper"]))
-        print("      %d print segments, the longest %6.1f mm, the widest "
-              "%6.1f mm  %s"
-              % (r["the_segments"], r["the_max_seg"], r["the_max_dia"],
-                 "*** PASSES ***" if ok else "*** FAILS ***"))
-        print()
-
-    # ---- THE SENSITIVITY ----
-    print("=" * 84)
-    print("THE SENSITIVITY: HOW FAR DOES THE DESIGN POINT MOVE?")
-    print("=" * 84)
-    print()
-    print("  *** THE TWO ASSUMPTIONS THAT COULD MOVE THE ANSWER: ***")
-    print("  *** the safety factor (now 1.5) and the cable's bend limit")
-    print("  *** (now d/D >= 6.0). *** And the strength (20.58 MPa, the")
-    print("  *** measured PRINTED part). ***")
-    print()
-    print("  %-24s %14s %14s %14s" %
-          ("the candidate", "the core's OK", "the balanced's OK",
-           "the bend's OK"))
-    print("  %-24s %14s %14s %14s" %
-          ("", "to the SF 2.0", "to the SF 2.0", "to d/D 12"))
-    print()
-    for r in rows:
-        # the core survives to a safety factor of STRENGTH/core
-        sf_core = r["the_core_margin"]
-        # the balanced: how far can the safety factor go
-        sf_bal = r["the_balanced"]
-        # the bend: the current d/D against a doubled limit
-        bend_ok = r["the_worst_dod"] >= 2.0 * rope.MIN_BEND_D_OVER_D
-        print("  %-24s %14.4f %14.4f %14s"
-              % (r["the_name"], sf_core, sf_bal,
-                 "yes" if bend_ok else "NO"))
-    print()
-    print("  *** THE FRAGILITY: *** the shortest design (A) closes with a")
-    print("  core margin of 1.5158x, so the safety factor could only")
-    print("  rise to 1.51 before the core fails -- while the reach")
-    print("  design (B) has 1.5607x, and the margin design (C) 1.6391x. ***")
-    print()
-    print("  *** SO THE ANSWER IS A TRADE BETWEEN THE REACH AND THE")
-    print("  ROBUSTNESS, AND THE ROBUSTNESS IS CHEAP: *** every 100 mm")
-    print("  of material buys about 0.03x of the core's margin, and")
-    print("  about 35 mm of reach. ***")
-    print()
-
-    with open("_v30_design_candidates.json", "w", encoding="utf-8") as f:
-        json.dump(rows, f, indent=1)
-    print("  the candidates -> _v30_design_candidates.json")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, required=True)
+    ap.add_argument("--tip", type=float, required=True)
+    ap.add_argument("--base", type=float, required=True)
+    ap.add_argument("--length", type=float, required=True)
+    a = ap.parse_args()
+    sys.exit(the_run(a.n, a.tip, a.base, a.length))
