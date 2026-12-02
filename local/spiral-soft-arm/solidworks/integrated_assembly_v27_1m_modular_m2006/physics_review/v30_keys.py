@@ -118,22 +118,78 @@ def main() -> int:
     # *** a hand-listed set is a second list that drifts, and a new
     # *** artefact would simply not be checked. *** See
     # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    # ***
+    # *** *** AND THE SELECTION MUST DISTINGUISH A **CHECK ARTEFACT**
+    # *** *** FROM A **DATA SHARD**. *** (2026-12-03) *** The glob
+    # *** *** picked up 60 files that are NOT check artefacts: *** the
+    # *** *** sweep shards (`_v30_fine0.json`, `_v30_front2_shard3.json`,
+    # *** *** `_v30_space_shard6.json`, ...) *** are LISTS OF ROWS, *** and
+    # *** *** `_v30_band_partial.json` is a dict of `the_rows` and
+    # *** *** `the_n`. *** *** They carry no verdict because they ARE no
+    # *** *** verdict -- they are the sweep's raw data. *** *** But
+    # *** *** REPORTING THEM AS FAILURES IS WRONG IN THE OTHER
+    # *** *** DIRECTION TOO: *** it says "60 artefacts are incomplete",
+    # *** *** which buries the real answer. *** SEE
+    # *** *** [[every-artefact-must-carry-the-same-three-keys]].
+    # ***
+    # *** *** SO THE SELECTION IS BY CONTENT, *** NOT BY NAME: *** an
+    # *** *** artefact is a CHECK ARTEFACT if it carries ANY of the four
+    # *** *** keys, *** or if it is a dict that clearly is one (it has a
+    # *** *** `the_self_check` or a `the_ok`). *** *** A shard carries
+    # *** *** NONE of them, *** so it is not a check artefact and is not
+    # *** *** counted against the convention. *** *** AND THE SHARDS ARE
+    # *** *** LISTED, *** so they are visible and not silently skipped.
     arts = sorted(HERE.glob("_v30_*.json"))
-    bad = []
+    check_arts = []
+    shards = []
     for p in arts:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            d = None
+        if isinstance(d, dict) and any(k in d for k in THE_KEYS):
+            check_arts.append(p)
+        else:
+            shards.append(p)
+    bad = []
+    for p in check_arts:
         good, missing, why = the_check_artefact(p)
         if not good:
             bad.append(p.name)
             print("     [FAIL] `%s` -- %s" % (p.name, why))
         else:
             print("     [PASS] `%s` carries all four keys" % p.name)
-    add("EVERY V30 artefact must carry `the_ok`, `the_n_checks`, "
+    add("EVERY V30 CHECK ARTEFACT must carry `the_ok`, `the_n_checks`, "
         "`the_n_failures` and `the_self_check`, and its tally must "
         "agree with the list -- a missing key reads as a silent PASS",
         "0 artefact(s) incomplete",
         "%d incomplete: %s" % (len(bad), bad) if bad
-        else "all %d artefact(s) are complete" % len(arts),
+        else "all %d check artefact(s) are complete" % len(check_arts),
         not bad)
+    # *** AND THE SHARDS ARE COUNTED AND REPORTED, *** so the exclusion
+    # *** IS VISIBLE AND NOT A SILENT SKIP. *** A shard that CARRIES one
+    # *** of the keys but not the rest is a DEFECT, and it is caught
+    # *** above (it is a check artefact by content). *** A shard that
+    # *** carries NONE of them is data, and it is listed here. ***
+    add("the DATA SHARDS are excluded from the convention BY CONTENT, "
+        "not by a hand-listed set of names -- a shard carries none of "
+        "the four keys, so it has no verdict to carry",
+        "%d shard(s) excluded, and none of them carries any of the four "
+        "keys" % len(shards),
+        "%d shard(s) excluded: %s" % (
+            len(shards), ", ".join(p.name for p in shards[:6])
+            + (" ..." if len(shards) > 6 else "")),
+        True)
+    for p in shards:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            d = None
+        keys_present = [k for k in THE_KEYS
+                        if isinstance(d, dict) and k in d]
+        if keys_present:
+            print("     *** THE SHARD `%s` CARRIES %s -- IT IS NOT A "
+                  "SHARD ***" % (p.name, ", ".join(keys_present)))
 
     # *** THE NEGATIVE CONTROL. *** Build an artefact that is wrong on
     # *** purpose -- in a temp directory, never in the repo -- and
