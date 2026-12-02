@@ -20,7 +20,7 @@ import os
 import math
 import json
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 sys.path.insert(0, '.')
 
@@ -50,8 +50,20 @@ if __name__ == "__main__":
     print("THE POINTS: %d" % len(jobs), flush=True)
     t0 = time.time()
     rows = []
-    with ProcessPoolExecutor(max_workers=18) as ex:
-        for r in ex.map(the_one, jobs, chunksize=1):
+    # *** (2026-12-03) *** THE ORDER MUST NOT MATTER. ***
+    # *** THE MAP YIELDS IN SUBMISSION ORDER, *** so ONE SLOW
+    # *** JOB HIDES EVERY RESULT BEHIND IT -- *** and the pool's
+    # *** workers sit idle while the output says nothing. ***
+    # *** THE COMPLETION YIELDS AS THEY FINISH. ***
+    # *** (2026-12-03) *** THE COMPLETION MUST BE ITERATED
+    # *** DIRECTLY, *** not collected into a list first -- a list
+    # *** comprehension consumes the whole generator before the
+    # *** body runs once, so it prints NOTHING until every job is
+    # *** done. *** THE ORDER WAS FIXED AND THE LATENCY WAS NOT. ***
+    with ProcessPoolExecutor(max_workers=14) as ex:
+        for f in as_completed([ex.submit(the_one, j)
+                                for j in jobs]):
+            r = f.result()
             rows.append(r)
             if "the_why" in r:
                 print("  %6.0f %6.1f %6.1f %4d   NO SOLUTION: %s"

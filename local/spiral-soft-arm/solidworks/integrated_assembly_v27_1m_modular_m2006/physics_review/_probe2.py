@@ -13,7 +13,7 @@ import os
 import math
 import json
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 sys.path.insert(0, '.')
 
@@ -34,18 +34,38 @@ def the_one(job):
 
 
 if __name__ == "__main__":
+    # *** (2026-12-03) *** THE FIRST GRID WAS 540 POINTS, *** WHICH IS
+    # *** *** TWO AND A HALF HOURS. *** *** AND THE THREE LEVERS SAY
+    # *** *** WHERE TO LOOK: *** the unit count (the bore), the tip (the
+    # *** *** balance) and the length (the core). *** *** SO THIS IS A
+    # *** *** SMALLER GRID ON THE THREE OF THEM, *** AT THE RESOLUTION
+    # *** *** THE MEASUREMENTS SUGGEST. *** *** AND EVERY ROW IS
+    # *** *** PRINTED, *** because the TREND is the answer and the trend
+    # *** *** is only visible if every row is printed.
     jobs = []
-    for n in (38, 42, 46, 50, 54, 58, 62, 66, 70):
-        for tip in (9.5, 11.0, 12.5, 14.0, 16.0):
-            for base in (45.0, 60.0, 80.0):
-                for length in (1000.0, 1200.0, 1400.0, 1600.0):
+    for n in (40, 48, 56):
+        for tip in (13.0, 15.0, 17.0):
+            for base in (45.0, 65.0):
+                for length in (1200.0, 1600.0):
                     jobs.append((n, tip, base, length))
     print("THE POINTS: %d" % len(jobs), flush=True)
     t0 = time.time()
     rows = []
     n_done = 0
-    with ProcessPoolExecutor(max_workers=18) as ex:
-        for r in ex.map(the_one, jobs, chunksize=1):
+    # *** (2026-12-03) *** THE ORDER MUST NOT MATTER. ***
+    # *** THE MAP YIELDS IN SUBMISSION ORDER, *** so ONE SLOW
+    # *** JOB HIDES EVERY RESULT BEHIND IT -- *** and the pool's
+    # *** workers sit idle while the output says nothing. ***
+    # *** THE COMPLETION YIELDS AS THEY FINISH. ***
+    # *** (2026-12-03) *** THE COMPLETION MUST BE ITERATED
+    # *** DIRECTLY, *** not collected into a list first -- a list
+    # *** comprehension consumes the whole generator before the
+    # *** body runs once, so it prints NOTHING until every job is
+    # *** done. *** THE ORDER WAS FIXED AND THE LATENCY WAS NOT. ***
+    with ProcessPoolExecutor(max_workers=14) as ex:
+        for f in as_completed([ex.submit(the_one, j)
+                                for j in jobs]):
+            r = f.result()
             rows.append(r)
             n_done += 1
             if r.get("the_ok"):
@@ -59,9 +79,20 @@ if __name__ == "__main__":
                          r["the_balanced"], r["the_worst_dod"],
                          r["the_bore_slack"], r["the_segments"],
                          r["the_max_seg"], r["the_max_dia"]), flush=True)
-            if n_done % 100 == 0:
-                print("  ... %d of %d, %.0f s"
-                      % (n_done, len(jobs), time.time() - t0), flush=True)
+            if "the_why" in r:
+                print("  %6.0f %6.1f %6.1f %4d   NO SOLUTION: %s"
+                      % (r["the_length"], r["the_tip"], r["the_base"],
+                         r["the_n"], r["the_why"][:60]), flush=True)
+            else:
+                print("  %6.0f %6.1f %6.1f %4d %9.4f %9.4f %9.3f %9.3f %6d "
+                      "%8.1f %8.1f %s"
+                      % (r["the_length"], r["the_tip"], r["the_base"],
+                         r["the_n"], r["the_core_margin"], r["the_balanced"],
+                         r["the_worst_dod"], r["the_bore_slack"],
+                         r["the_segments"], r["the_max_seg"],
+                         r["the_max_dia"],
+                         "*** FEASIBLE ***" if r["the_ok"] else ""),
+                      flush=True)
     print("THE FULL CHAIN: %.0f s" % (time.time() - t0), flush=True)
     with open("_v30_probe.json", "w", encoding="utf-8") as f:
         json.dump({"the_rows": rows, "the_ok": True, "the_n_checks": 1,
