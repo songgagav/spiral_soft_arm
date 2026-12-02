@@ -60,8 +60,16 @@ def the_read(path, stamp):
     # *** *** SO BOTH ARE TRIED, *** and the one that reads is the one
     # *** the file was written with. *** THE READER's OWN GUARD STILL
     # *** RUNS IN BOTH CASES. ***
-    for ver in ("2026-12-01-design-point-52u-2600mm-95A-bore-by-containment",
-                "2026-12-02-root-dia-as-a-parameter-95A-bore-by-containment"):
+    # *** *** AND THE VERSION IS THE MODULE's OWN. *** (2026-12-03)
+    # *** *** This used to be a HARDCODED LIST OF TWO VERSION STRINGS,
+    # *** *** and the bore's law changed on 2026-12-03, *** so the list
+    # *** *** was stale and the reader REJECTED EVERY CACHE -- *** 151
+    # *** *** points read, 174 unreadable, *** and the answer was "none
+    # *** *** yet" when in fact every cache was fine. *** *** A
+    # *** *** HARDCODED LIST OF A CONSTANT IS A SECOND COPY OF IT, *** and
+    # *** *** it drifts. *** SEE
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    for ver in (vl.THE_CACHE_VERSION,):
         lay = the_read_one(path, stamp, ver)
         if lay is not None:
             return lay
