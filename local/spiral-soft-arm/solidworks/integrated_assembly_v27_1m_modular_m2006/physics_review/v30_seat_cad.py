@@ -89,9 +89,15 @@ def the_seat_geometry(joint, m, theta, l_free, e):
     left around it. *** If the ball does not fit, the design is not
     buildable -- and that has to be a CHECK, not an assumption.
     """
+    # *** THE SPIgot's OWN RADIUS IS THE CAP. *** (2026-12-03) *** The
+    # *** neck IS the spigot, *** so the socket is cut for it, and the
+    # *** ball's cap -- which required the neck's radius to fit a
+    # *** recessed ball -- *** is GONE: *** the user decided no shot.
+    # *** SEE [[the-seat-is-a-parallel-path-not-a-stiffness-match]].
     d = seat.the_seat_design(m, theta, l_free,
                              joint["the_gap_mm"] + joint["the_socket_depth_mm"],
-                             e, joint["the_spigot_length_mm"])
+                             e, joint["the_spigot_length_mm"],
+                             r_seat_max=joint.get("the_spigot_r_root_mm"))
     if d is None:
         return None
     r_seat = d["the_r_seat"]

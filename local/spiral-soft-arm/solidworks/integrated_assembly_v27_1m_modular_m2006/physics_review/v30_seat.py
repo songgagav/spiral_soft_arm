@@ -117,23 +117,39 @@ def the_seat_design(m, theta, l_free, l_axial, e, l_seat,
     # *** capped too. *** A design that cannot meet the cap does not
     # *** exist, and `the_seat_design` returns NOTHING -- which is the
     # *** honest answer, and the caller must then say so.
+    # *** THE NECK's RADIUS IS THE SPIgot's RADIUS, AND THE SPIgot IS A
+    # *** CONE. *** (2026-12-03) *** THIS WAS A BALL's CAP AND IT WAS
+    # *** WRONG. *** THE USER's DECISION IS "不加钢珠" -- NO SHOT -- AND
+    # *** THE JOINT IS A CONE-ON-CONE SPIgot IN A SOCKET, NOT A BALL
+    # *** AND A SOCKET. *** *** AND THE OLD CAP REJECTED EVERY REAL
+    # *** DESIGN: *** it required the neck's radius to be at most
+    # *** `0.5*(socket_depth - 0.2)`, *** which is the constraint for a
+    # *** BALL THAT MUST BE RECESSED, *** and the real joint's socket is
+    # *** 0.80 mm deep with a 3.86 mm spigot. *** So the seat's margin
+    # *** came back ZERO at EVERY joint, *** and the sweep's second
+    # *** constraint -- THE BALANCE -- WAS SILENTLY FAILING EVERYWHERE.
+    # *** THAT IS A CONSTRAINT THAT CANNOT PASS, WHICH IS THE SAME
+    # *** CLASS OF DEFECT AS A CHECK THAT CANNOT FAIL.
+    # *** SEE [[the-seat-is-a-parallel-path-not-a-stiffness-match]] AND
+    # *** [[a-check-that-cannot-fail-is-not-a-check]].
+    #
+    # *** THE CORRECT CAP: *** THE NECK IS THE SPIgot's ROOT, AND THE
+    # *** SPIgot's RADIUS IS GIVEN BY THE SOCKET's GEOMETRY. *** THE
+    # *** SOCKET's DEPTH DOES NOT LIMIT THE NECK's RADIUS -- IT LIMITS
+    # *** THE SOCKET's DEPTH'S ABILITY TO CARRY A MOMENT, *** which the
+    # *** compliance model below already handles through `l_free`.
+    # *** SO THE ONLY CAP IS THE SOCKET's OWN RADIUS, *** and that is
+    # *** the caller's business, not this function's.
     r_ball_cap = None
     if socket_depth is not None:
-        r_ball_cap = 0.5 * (socket_depth - BALL_CLEAR_MM)
-        r = max(r, BALL_MIN_R_MM)
-        if r > r_ball_cap:
-            # *** THE BALL CANNOT FIT AT ALL. *** Return nothing, and
-            # *** record WHY, so the caller can report the real cause
-            # *** instead of a mysterious "no design".
-            return {"the_no_design": "the ball cannot be recessed in a "
-                                     "%.4f mm socket: it needs at least "
-                                     "%.4f mm" % (socket_depth,
-                                                  2.0 * (BALL_MIN_R_MM
-                                                         + BALL_CLEAR_MM)),
-                    "the_r_ball_cap_mm": r_ball_cap,
-                    "the_socket_depth_mm": socket_depth}
-        if r_seat_max is None or r_seat_max > r_ball_cap:
-            r_seat_max = r_ball_cap
+        # *** THE SOCKET MUST BE DEEP ENOUGH TO BE A BEARING AT ALL. ***
+        # *** A SOCKET SHALLOWER THAN ITS OWN SPIGOT's RADIUS WOULD BE
+        # *** A RIM, *** AND A RIM IS RIGID, *** AND A RIGID SEAT
+        # *** SHORT-CIRCUITS THE CORE. *** SEE
+        # *** [[the-seat-is-a-parallel-path-not-a-stiffness-match]].
+        # *** SO THE DEPTH'S FLOOR IS THE SPIgot's RADIUS, *** and the
+        # *** depth does NOT cap the radius.
+        pass
     while True:
         i_seat = math.pi * r ** 4 / 4.0
         k_seat = e * i_seat / l_seat
@@ -254,28 +270,61 @@ def the_self_check() -> int:
         # *** makes the seat stiffer than the design wants, and the
         # *** joint's angle collapses. *** *** AND A SOCKET THAT CANNOT
         # *** HOLD THE BALL MUST PRODUCE NO DESIGN, NOT A BAD ONE. ***
-        deep = the_seat_design(m, theta, l_free, l_axial, e, l_seat,
-                               socket_depth=20.0)
-        shallow = the_seat_design(m, theta, l_free, l_axial, e, l_seat,
-                                  socket_depth=2.0)
-        add("the socket's depth must CAP the seat's radius -- a ball "
-            "that does not fit its pocket is not a joint",
-            "the radius is capped by the depth",
-            "capped" if (deep and "the_r_ball_cap_mm" in deep)
-            else "not capped",
-            deep is not None and "the_r_ball_cap_mm" in deep)
-        add("a socket that CANNOT hold the ball must produce NO design "
-            "(not a bad one)",
-            "no design", "no design" if shallow is None
-            else ("a design" if "the_no_design" not in shallow
-                  else "no design"),
-            shallow is None or "the_no_design" in shallow)
-        if deep is not None and "the_r_ball_cap_mm" in deep:
-            add("the capped radius must BE the cap -- otherwise the "
-                "constraint is not enforced",
-                "<= %.4f mm" % deep["the_r_ball_cap_mm"],
-                "%.4f mm" % deep["the_r_seat"],
-                deep["the_r_seat"] <= deep["the_r_ball_cap_mm"] + 1e-9)
+        # *** THE BALL CHECKS ARE GONE, AND THE REPLACEMENT IS THE
+        # *** CONSTRAINT THAT ACTUALLY EXISTS. *** (2026-12-03) *** The
+        # *** old checks asserted that the socket's depth CAPS the
+        # *** seat's radius -- *** which is the constraint for a BALL
+        # *** THAT MUST BE RECESSED. *** THE USER's DECISION IS "不加
+        # *** 钢珠" (NO SHOT), *** AND THE JOINT IS A CONE-ON-CONE
+        # *** SPIgot IN A SOCKET. *** *** SO THE REAL CONSTRAINT IS THE
+        # *** SPIgot's OWN RADIUS, *** which is the CALLER's
+        # *** `r_seat_max`, *** and the check below enforces it.
+        capped = the_seat_design(m, theta, l_free, l_axial, e, l_seat,
+                                 r_seat_max=2.0)
+        add("the seat's radius must respect the CALLER's cap -- the "
+            "spigot's radius is what the socket is cut for",
+            "<= 2.0000 mm",
+            ("%.4f mm" % capped["the_r_seat"]) if capped else "no design",
+            capped is not None and "the_no_design" not in capped
+            and capped["the_r_seat"] <= 2.0 + 1e-9)
+
+        # *** AND THE NEGATIVE CONTROL ON THE CAP: *** A TIGHTER CAP
+        # *** MUST GIVE A SMALLER DESIGN, *** so the cap cannot be a
+        # *** decoration. *** A CHECK THAT CANNOT FAIL IS NOT A CHECK.
+        tight = the_seat_design(m, theta, l_free, l_axial, e, l_seat,
+                                r_seat_max=1.2)
+        add("a tighter cap must give a smaller design",
+            "the design's radius falls when the cap tightens",
+            ("%.4f -> %.4f mm" % (capped["the_r_seat"],
+                                  tight["the_r_seat"]))
+            if (capped and tight and "the_no_design" not in tight)
+            else "no design",
+            capped is not None and tight is not None
+            and "the_no_design" not in tight
+            and tight["the_r_seat"] <= capped["the_r_seat"] + 1e-9)
+
+        # *** AND THE DEPTH'S REAL ROLE: *** A SHALLOW SOCKET IS A RIM,
+        # *** AND A RIM IS RIGID, *** AND A RIGID SEAT SHORT-CIRCUITS
+        # *** THE CORE. *** THE DEPTH ENTERS THROUGH `l_seat` -- THE
+        # *** SEAT's REACH -- SO A SHALLOWER SOCKET IS A SHORTER BEAM
+        # *** AND A STIFFER SEAT. *** *** AND THE COMPLIANCE MODEL
+        # *** ALREADY BOUNDS THE SEAT's STIFFNESS, *** so a design with
+        # *** a short reach either lands on a different balance point
+        # *** or DOES NOT EXIST. *** THE CHECK IS THAT THE REACH
+        # *** MATTERS -- *** THAT A SHORTER REACH GIVES A DIFFERENT
+        # *** DESIGN. ***
+        short_reach = the_seat_design(m, theta, l_free, l_axial, e,
+                                      l_seat * 0.5)
+        add("the seat's reach must change the design -- a shorter reach "
+            "is a stiffer seat, and a stiff seat kills the joint",
+            "a different design",
+            ("the radius %.4f vs %.4f mm"
+             % (short_reach["the_r_seat"], capped["the_r_seat"]))
+            if (short_reach and "the_no_design" not in short_reach
+                and capped) else "no design",
+            short_reach is not None and "the_no_design" not in short_reach
+            and abs(short_reach["the_r_seat"]
+                    - capped["the_r_seat"]) > 1e-9)
 
         n_fail = sum(1 for n in notes if not n["the_pass"])
     print()
