@@ -793,10 +793,16 @@ def main() -> int:
         "the worst %.3f MPa (the unit %d) against %.1f"
         % (worst_sigma, worst_j, STRENGTH),
         "the stress < %.1f MPa" % STRENGTH)
-    # the total curl
-    say(abs(lay.length_mm - 1000.0) < 1e-6, "the arm is 1000 mm long",
+    # *** (2026-12-03) *** THE LENGTH's EXPECTATION WAS HARDCODED
+    # *** *** AT 1000 mm, *** WHICH WAS THE V29's GLOBAL AND IS NOT
+    # *** *** THE DESIGN POINT. *** THE CHECK MUST READ THE DESIGN
+    # *** *** POINT, *** or IT ANSWERS A QUESTION ABOUT A DIFFERENT
+    # *** *** ARM. *** *** SEE [[a-check-must-measure-against-the-law
+    # *** *** -it-verifies]]. *** A CONSTANT IS A SMELL. ***
+    say(abs(lay.length_mm - vc.ARM_LENGTH_MM) < 1e-6,
+        "the arm is the design point's length",
         "%.6f mm" % lay.length_mm,
-        "1000 mm within 1e-6 mm")
+        "%.1f mm within 1e-6 mm" % vc.ARM_LENGTH_MM)
     print()
 
     # ---- 7. the drive ----------------------------------------------------
