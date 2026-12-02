@@ -99,6 +99,27 @@ ELASTIC_PERCENT = 10.0
 #: *** the answer's movement, and it must not be tightened without
 #: *** repeating that measurement. *** See
 #: *** [[a-check-must-measure-against-the-law-it-verifies]].
+#: *** THE TRACE HOOK. *** (2026-12-03) *** None BY DEFAULT, so the
+#: *** solver's speed is UNCHANGED. *** When it is a LIST, the inner
+#: *** fixed point appends one row per iteration: *** the iteration,
+#: *** the root `p`, the core's radius at the root and the tip drum,
+#: *** the span, and the change. ***
+#:
+#: *** IT EXISTS BECAUSE THE INNER LOOP IS A TWO-DIMENSIONAL FIXED
+#: *** POINT -- the core's radii AND the root `p` ARE SOLVED BY
+#: *** ALTERNATING STEPS -- *** AND THAT SCHEME OSCILLATES AT SOME
+#: *** POINTS. *** SEE
+#: *** [[the-inner-solve-is-a-two-dimensional-fixed-point]].
+THE_TRACE = None
+
+#: *** THE PLACEMENT's TRACE. *** (2026-12-03) *** None BY DEFAULT, so
+#: *** the solver's speed is UNCHANGED. *** When it is a LIST, `_build`
+#: *** appends one row per build: *** the iteration count and the
+#: *** final residual of the PLACEMENT's OWN fixed point -- the one
+#: *** that cuts the trims and the separations alternately. ***
+#: *** SEE [[the-span-function-has-a-jump-discontinuity]].
+PLACEMENT_TRACE = None
+
 CORE_POINT_TOL = 1e-9
 
 # ---- the reference's cable-hole parameters ------------------------------
@@ -640,7 +661,7 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
     # ---- the placement, iterated ---------------------------------------
     sep = [0.0] * (n_units - 1)
     rows = []
-    for _ in range(60):
+    for _place_it in range(60):
         # the cells' positions
         X = [0.0] * n_units
         for j in range(1, n_units):
@@ -697,6 +718,15 @@ def _build(b: float, p: float, a: float, core=None, bore_law=None,
             sep = new_sep
             break
         sep = new_sep
+
+    if PLACEMENT_TRACE is not None:
+        _res = 0.0
+        for _i in range(len(sep)):
+            _res = max(_res, abs(new_sep[_i] - sep[_i]))
+        PLACEMENT_TRACE.append({
+            "the_iterations": _place_it + 1,
+            "the_residual": _res,
+        })
 
     # the final placement
     X = [0.0] * n_units
@@ -1247,6 +1277,19 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
                 if hi_p - lo_p < 1e-13:
                     break
             p = 0.5 * (lo_p + hi_p)
+            if THE_TRACE is not None:
+                THE_TRACE.append({
+                    "the_it": len(THE_TRACE),
+                    "the_p": p,
+                    "the_core_root": core[0][0] if core else None,
+                    "the_core_tip": core[0][-1] if core else None,
+                    "the_mid_root": core[1][0] if core else None,
+                    "the_mid_tip": core[1][-1] if core else None,
+                    "the_span": None,
+                    "the_bisect_span": span_at(p, _cc),
+                    "the_delta": None,
+                    "the_span_err": abs(span_at(p, _cc) - span_len),
+                })
             # *** THE WARM BRACKET FOR THE NEXT ITERATION. ***
             # *** (2026-12-02) *** THIS WAS A FIXED +-1e-6 WINDOW, *** and
             # *** it was THE WHOLE COST: *** the profile said the inner
@@ -1311,7 +1354,21 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
             # *** point with an overshooting gain. ***
             _w = 0.5
             core = ([core[0][j] + _w * (radii[j] - core[0][j])
-                     for j in range(n_units)], mids)
+                     for j in range(n_units)],
+                    [core[1][j] + _w * (mids[j] - core[1][j])
+                     for j in range(n_units)])
+            if THE_TRACE is not None:
+                THE_TRACE.append({
+                    "the_it": len(THE_TRACE),
+                    "the_p": p,
+                    "the_core_root": core[0][0] if core else None,
+                    "the_core_tip": core[0][-1] if core else None,
+                    "the_mid_root": core[1][0] if core else None,
+                    "the_mid_tip": core[1][-1] if core else None,
+                    "the_span": span,
+                    "the_delta": delta,
+                    "the_span_err": abs(span - span_len),
+                })
             if (delta < CORE_POINT_TOL and delta_mid < CORE_POINT_TOL
                     and abs(span - span_len) < 1e-6):
                 break
@@ -1324,6 +1381,9 @@ def solve(*, verbose: bool = True, core_law=None, bore_law=None,
                                                        dtheta_deg)
     else:
         rows, span, l_vtip, taper, m_core, cf = build(p)
+    if THE_TRACE is not None and THE_TRACE:
+        THE_TRACE[-1]["the_span"] = span
+        THE_TRACE[-1]["the_span_err"] = abs(span - span_len)
     sh = _layout_shapes(1.0, b, p, dtheta_deg, n_units)
     a = (tip_dia / 2.0) / sh[0]["h_j"]
 

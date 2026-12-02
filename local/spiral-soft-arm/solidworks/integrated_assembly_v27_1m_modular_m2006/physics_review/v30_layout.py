@@ -138,6 +138,15 @@ SHEAR_SF = vconst.SHEAR_SF
 TH = math.radians(DTHETA)
 CLEAR = vconst.CLEAR
 
+#: *** THE BOUNDARY HALF-WIDTH, IN MM. *** (2026-12-03) *** THE
+#: *** CONTINUOUS LAW VALUE IS CONSTANT ACROSS A UNIT BOUNDARY,
+#: *** so the half-width MUST BE AT LEAST THE GAP WIDTH, *** or
+#: *** the law would step again on the far side of the gap. *** AND
+#: *** IT MUST NOT REACH INTO THE UNIT OWN MATERIAL, *** or the
+#: *** trim would cut a groove instead of a clean annulus. ***
+#: *** SEE [[the-span-function-has-a-jump-discontinuity]].
+THE_BOUNDARY_MM = 1.0
+
 #: the damping of the fixed point. The loop is `bore -> trims -> gaps ->
 #: lengths -> sag -> bore`, and it oscillates undamped with a gain of
 #: 0.86. Half-step damping kills the oscillation.
@@ -586,6 +595,145 @@ def the_bore_at(x, mids, radii, sags, angles, spans=None):
     tilted = rc / max(1e-6, math.cos(a1))
     return max(radial, tilted) + CLEAR
 
+def _the_unit_bore(j, radii, sags, angles):
+    """THE BORE OF ONE UNIT, WITH THE TILT.
+
+    *** THE ONE COPY OF A UNIT OWN VALUE, *** so the plain law and the
+    *** continuous law cannot drift. *** SEE
+    *** [[the-bore-law-has-three-copies-that-disagree]].
+    """
+    rc = radii[j]
+    sag = sags[j]
+    a1 = angles[j]
+    radial = rc + sag
+    tilted = rc / max(1e-6, math.cos(a1))
+    return max(radial, tilted) + CLEAR
+
+
+def _the_unit_bore(j, radii, sags, angles):
+    """THE BORE OF ONE UNIT, WITH THE TILT.
+
+    *** THE ONE COPY OF A UNIT OWN VALUE, *** so the plain law and the
+    *** continuous law cannot drift. *** SEE
+    *** [[the-bore-law-has-three-copies-that-disagree]].
+    """
+    rc = radii[j]
+    sag = sags[j]
+    a1 = angles[j]
+    radial = rc + sag
+    tilted = rc / max(1e-6, math.cos(a1))
+    return max(radial, tilted) + CLEAR
+
+
+def the_bore_nodes(radii, sags, angles, spans):
+    """THE BORE LAW's NODES: THE UNITS SPAN ENDPOINTS, WITH EACH
+    UNIT's OWN VALUE.
+
+    *** (2026-12-03) *** THE LAW IS PIECEWISE-CONSTANT PER UNIT, *** and
+    *** THAT IS CORRECT ON THE MATERIAL: *** the unit own bore IS the
+    *** core plus the sag plus the clearance, *** and it is what the
+    *** drill and the trim need. ***
+
+    *** *** BUT A CONSTANT LAW ON A UNIT AND A CONSTANT LAW ON THE NEXT
+    *** *** ARE TWO VALUES WITH A STEP BETWEEN THEM, *** and the step
+    *** *** makes the span function discontinuous. ***
+
+    *** *** SO THE NODES ARE THE UNITS SPAN ENDPOINTS, *** not their
+    *** *** mids: *** the value is v_j at both of the unit j own
+    *** *** endpoints, *** and the law RAMPS from v_j to v_{j+1} ACROSS
+    *** *** THE GAP -- where there is no material to cut. *** *** So the
+    *** *** law is EXACT on every unit own material, *** and continuous
+    *** *** everywhere. *** SEE
+    *** *** [[the-span-function-has-a-jump-discontinuity]].
+    """
+    out = []
+    for j in range(len(radii)):
+        v = _the_unit_bore(j, radii, sags, angles)
+        out.append((spans[j][0], v))
+        out.append((spans[j][1], v))
+    out.sort()
+    return out
+
+
+def the_bore_at_continuous(x, nodes):
+    """THE BORE LAW, CONTINUOUS AT THE UNIT BOUNDARIES.
+
+    *** (2026-12-03) *** THE SPAN FUNCTION L(p) HAD A 20.505 mm JUMP AT
+    *** p = 0.3920 *** (measured: 1611.122067 -> 1590.616874 across a
+    *** step of 0.00005 in p, *** while everywhere else the span falls
+    *** smoothly by 0.142 mm per step). *** *** SO THE BISECTION, WHICH
+    *** ASSUMES CONTINUITY, LEFT A RESIDUAL OF ABOUT HALF THE JUMP
+    *** (measured: 9.32-11.04 mm), *** the inner loop stop test
+    *** (abs(span - span_len) < 1e-6) NEVER FIRED, *** and the solve ran
+    *** all 60 iterations and returned the last -- wrong -- answer. ***
+
+    *** *** THE CAUSE WAS MEASURED: *** THE BORE LAW HAS 35 STEPS, ONE
+    *** AT EVERY UNIT BOUNDARY, *** and `v29_arm._build` trims each drum
+    *** down to bore_r(x) + END_WALL, *** so a step in the law is a step
+    *** in the trim, *** a step in the drum length, *** a step in the
+    *** gap, *** and a step in the span. ***
+
+    *** *** AND THE FIRST CURE WAS WRONG: *** taking the larger of the
+    *** *** two adjacent units bores AT the boundary MOVES THE STEP, it
+    *** *** does not remove it (measured: 20.505194 -> 20.377734 mm).
+    *** *** The right cure is to make the law CONTINUOUS BY
+    *** *** CONSTRUCTION, *** which the node list above does. ***
+
+    *** *** AND THE VALUE IS THE MAX OF THE RADIAL AND THE TILTED
+    *** *** TERMS, *** which are both CONTINUOUS, *** so their max is
+    *** *** continuous too. *** AND ON EVERY UNIT OWN MATERIAL THE
+    *** *** VALUE IS THAT UNIT OWN BORE TO THE LAST BIT, *** so nothing
+    *** *** that reads the bore at a unit mid changes.
+    """
+    n = len(nodes)
+    if n == 0:
+        return 0.0
+    if n == 1:
+        return nodes[0][1]
+    if x <= nodes[0][0]:
+        return nodes[0][1]
+    if x >= nodes[-1][0]:
+        return nodes[-1][1]
+    # *** THE BISECTION: *** the nodes are SORTED, so the segment is
+    # *** found in log(n) comparisons. *** *** AND THE LAST BIT IS THE
+    # *** UNIT OWN VALUE AT THE NODE, *** because the segment that
+    # *** ENDS at a node has that node's value at its end.
+    lo = 0
+    hi = n - 1
+    while lo < hi - 1:
+        mid = (lo + hi) // 2
+        if nodes[mid][0] <= x:
+            lo = mid
+        else:
+            hi = mid
+    x0, v0 = nodes[lo]
+    x1, v1 = nodes[lo + 1]
+    if x1 - x0 <= 1e-12:
+        return max(v0, v1)
+    t = (x - x0) / (x1 - x0)
+    return v0 + t * (v1 - v0)
+
+
+def the_bore_segment(x, nodes):
+    """THE SEGMENT OF THE NODE LIST THAT x FALLS IN. *** IT IS THE
+    CACHE's KEY, *** because the law is not constant on a segment any
+    more. *** SEE [[the-span-function-has-a-jump-discontinuity]]. ***"""
+    n = len(nodes)
+    if n < 2:
+        return 0
+    if x <= nodes[0][0]:
+        return 0
+    if x >= nodes[-1][0]:
+        return n - 2
+    lo = 0
+    hi = n - 1
+    while lo < hi - 1:
+        mid = (lo + hi) // 2
+        if nodes[mid][0] <= x:
+            lo = mid
+        else:
+            hi = mid
+    return lo
 
 class the_bore_law_holder:
     """The bore's law, with the sag VECTOR it uses.
@@ -628,6 +776,8 @@ class the_bore_law_holder:
             self.radii = list(new_radii)
             self.mids = list(new_mids)
             self.spans = list(new_spans)
+            self.nodes = the_bore_nodes(self.radii, self.sags,
+                                       self.angles, self.spans)
             return new_sags
         self.sags = [self.sags[j] + damp * (new_sags[j] - self.sags[j])
                      for j in range(n)]
@@ -636,6 +786,8 @@ class the_bore_law_holder:
                       for j in range(n)]
         self.mids = new_mids
         self.spans = list(new_spans)
+        self.nodes = the_bore_nodes(self.radii, self.sags,
+                                   self.angles, self.spans)
         return new_sags
 
     def the_bore(self, j):
@@ -700,8 +852,7 @@ class the_bore_law_holder:
         #*** drum above it is 27.4759 mm). *** See
         #*** [[v30-the-bore-law-has-three-copies-that-disagree]].
         """
-        return the_bore_at(x, self.mids, self.radii, self.sags,
-                            self.angles, self.spans)
+        return the_bore_at_continuous(x, self.nodes)
 
 
 class the_bore_law_cached:
@@ -735,7 +886,7 @@ class the_bore_law_cached:
     def __init__(self, holder):
         self.holder = holder
         self._key = None
-        self._vals = {}
+        self._segs = {}
 
     def __call__(self, x):
         h = self.holder
@@ -748,13 +899,38 @@ class the_bore_law_cached:
         key = h.the_version
         if key != self._key:
             self._key = key
-            self._vals = {}
-        j = the_unit_at(x, h.mids, h.spans)
-        v = self._vals.get(j)
-        if v is None:
-            v = the_bore_at(x, h.mids, h.radii, h.sags, h.angles, h.spans)
-            self._vals[j] = v
-        return v
+            self._segs = {}
+        # *** THE KEY IS THE SEGMENT OF THE NODE LIST, *** NOT THE
+        # *** UNIT. *** (2026-12-03) *** The law is CONTINUOUS now,
+        # *** and it is a LINEAR RAMP across the gap between two
+        # *** units, *** so it is NOT constant on a unit any more. ***
+        # *** *** A KEY OF THE UNIT WOULD BE A STALE ANSWER: *** the
+        # *** first position to ask in a segment would fix the value
+        # *** for every other position in it. *** SEE
+        # *** [[the-span-function-has-a-jump-discontinuity]] and
+        # *** [[a-cache-is-blind-to-a-global]].
+        # *** THE KEY IS THE SEGMENT, AND THE VALUE IS EVALUATED ON THE
+        # *** RAMP. *** (2026-12-03) *** The law is CONTINUOUS now: it
+        # *** is a linear ramp between the node list's endpoints, *** so
+        # *** it is NOT constant on a unit any more. *** *** A KEY OF
+        # *** THE UNIT WOULD BE A STALE ANSWER *** (the first position
+        # *** to ask would fix the value for every other position in
+        # *** it), *** and a key of the SEGMENT ALONE WAS ALSO WRONG: ***
+        # *** a segment spans the gap AND the whole of the next unit,
+        # *** so it holds a RANGE of values and the cache returned ONE
+        # *** of them for all of them (measured: 22 of 518 positions
+        # *** differed from the law). *** SEE
+        # *** [[the-span-function-has-a-jump-discontinuity]].
+        _seg = the_bore_segment(x, h.nodes)
+        _c = self._segs.get(_seg)
+        if _c is None:
+            _x0, _v0 = h.nodes[_seg]
+            _x1, _v1 = h.nodes[_seg + 1]
+            _w = _x1 - _x0
+            _c = (_x0, _v0, (_v1 - _v0) / _w if _w > 1e-12 else 0.0)
+            self._segs[_seg] = _c
+        _x0, _v0, _slope = _c
+        return _v0 + (x - _x0) * _slope
 
 
 # ==========================================================================
