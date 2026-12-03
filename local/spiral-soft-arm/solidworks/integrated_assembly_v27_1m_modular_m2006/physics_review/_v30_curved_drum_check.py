@@ -158,13 +158,14 @@ def the_channel_probe(lay, j, spine, azimuth_deg, shrink=0.0):
         pts = []
         for m in range(16):
             th = 2.0 * math.pi * m / 16.0
-            uu = r_h * math.cos(th)
-            vv = r_h * math.sin(th)
-            pts.append(cq.Vector(cx + uu * tx + vv * rx,
-                                 cy + uu * ty + vv * ry, cz))
-        # *** THE WIRE IS BUILT IN THREE DIMENSIONS: *** `_v29_cad._wire`
-        # *** WORKS ON THE "YZ" WORKPLANE, *** so IT CANNOT EXPRESS A
-        # *** CIRCLE SPANNING THE TANGENT AND THE RADIAL.
+            uu = r_h * math.cos(th)      # along the RADIAL
+            vv = r_h * math.sin(th)      # along Z
+            pts.append(cq.Vector(cx + uu * rx, cy + uu * ry, cz + vv))
+        # *** THE CIRCLE IS PERPENDICULAR TO THE ARC's TANGENT, *** so it
+        # *** is spanned by the RADIAL and Z. *** *** THE FIRST VERSION
+        # *** SPANNED IT BY THE TANGENT AND THE RADIAL, *** WHICH PUTS
+        # *** THE TANGENT IN THE CIRCLE's OWN PLANE *** and gives a
+        # *** channel of 0.000000 mm3.
         secs.append(cq.Wire.makePolygon(pts, close=True))
     return cq.Solid.makeLoft(secs, ruled=True)
 

@@ -401,6 +401,39 @@ def _cut_the_channel(solid, lay, j):
     return solid
 
 
+def _cut_the_gap_channel(solid, lay, spine, j):
+    """Cut the cable's channel across the gap j, in the SPINE's frame.
+
+    *** (2026-12-03) *** THE V30's ROPE HAD **NO PATH ACROSS A JOINT**,
+    *** AND THE MEASUREMENT WAS **31.2315 mm APART AT THE ROOT JOINT**,
+    *** AGAINST A 1.0 mm ROPE. *** *** SEE
+    *** [[the-v30-has-no-cable-path-across-the-joint]] AND
+    *** [[the-cable-channel-is-straight-in-the-drum-but-arc-in-the-gap]].
+
+    *** THE CHANNEL IS **THE CORE's ARC, OFFSET INWARD BY `r_c·cos(a)`**,
+    *** -- WHICH IS EXACTLY WHAT `_v30_gap_channel.the_gap_axis` BUILDS
+    *** AND WHAT `v30_cable_path` MEASURES. *** *** MEASURED: THE ARC
+    *** CHANNEL AND THE VERIFIED GAP BUILDER AGREE TO **0.000000 mm AT
+    *** EVERY JOINT**, *** AND THE CHANNEL's END MEETS THE NEXT ONE's
+    *** START TO **0.000000 mm**. *** *** SEE
+    *** [[a-check-must-measure-against-the-law-it-verifies]].
+
+    *** AND THE OFFSET IS EVALUATED AT EVERY STATION, *** because `r_c`
+    *** IS THE MOMENT ARM and it grows along the arm -- *** so the
+    *** channel is a SPIRAL-SURFACE offset of the arc, *** and the drum's
+    *** channel and the gap's channel ARE THE SAME SURFACE.
+    """
+    import _v30_arc_channel as ac
+    for azimuth in cad.CABLE_AZIMUTHS_DEG:
+        gap = ac.the_channel_over(lay, spine, j, azimuth, 17, 16)
+        try:
+            solid = solid.cut(gap)
+        except Exception as exc:
+            raise ValueError("the gap channel's cut failed on the joint "
+                             "%d: %s" % (j, exc))
+    return solid
+
+
 def _the_cavity_profile(r_out: float, wall: float, r_face: float):
     """The cavity's outer boundary: the HUB section offset inward by `wall`.
 

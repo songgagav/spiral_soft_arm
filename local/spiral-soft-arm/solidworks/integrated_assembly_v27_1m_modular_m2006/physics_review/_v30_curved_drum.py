@@ -186,17 +186,23 @@ def the_channel(lay, j, R, a1, azimuth_deg, n_stations=9):
         pts = []
         for m in range(16):
             th = 2.0 * math.pi * m / 16.0
-            uu = r_h * math.cos(th)      # along the tangent
-            vv = r_h * math.sin(th)      # along the radial
-            pts.append(cq.Vector(cx + uu * tx + vv * rx,
-                                 cy + uu * ty + vv * ry,
-                                 cz))
+            uu = r_h * math.cos(th)      # along the RADIAL
+            vv = r_h * math.sin(th)      # along Z, OUT OF THE PLANE
+            pts.append(cq.Vector(cx + uu * rx,
+                                 cy + uu * ry,
+                                 cz + vv))
         # *** THE WIRE IS BUILT IN THREE DIMENSIONS. *** `_v29_cad._wire`
         # *** BUILDS ON THE "YZ" WORKPLANE, *** so IT CANNOT EXPRESS A
-        # *** CIRCLE THAT SPANS THE TANGENT AND THE RADIAL -- *** AND
-        # *** THE FIRST VERSION PASSED (x, y) PAIRS TO IT, *** WHICH
-        # *** READ THEM AS (y, z) AND PUT THE CHANNEL *** 90 DEG OUT OF
-        # *** PLACE. *** SEE
-        # *** [[the-per-drum-channel-is-cut-in-the-drums-local-frame]].
+        # *** CIRCLE THAT SPANS THE RADIAL AND Z. *** *** AND THE FIRST
+        # *** VERSION SPANNED THE CIRCLE BY THE **TANGENT** AND THE
+        # *** RADIAL -- *** WHICH PUTS THE TANGENT **IN** THE CIRCLE's
+        # *** OWN PLANE, *** so the circle was NOT PERPENDICULAR TO THE
+        # *** ARC, and the loft came out with a volume of **0.000000
+        # *** mm3**. *** SEE
+        # *** [[the-section-collapsed-because-two-of-its-spanning-vectors-were-parallel]].
+        # ***
+        # *** AND THE POLYGON's POINTS MUST BE IN ORDER AROUND THE
+        # *** CIRCLE, *** or "makePolygon" builds a self-intersecting
+        # *** figure.
         secs.append(cq.Wire.makePolygon(pts, close=True))
     return cq.Solid.makeLoft(secs, ruled=True)
