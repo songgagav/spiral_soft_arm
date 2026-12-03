@@ -1,0 +1,150 @@
+{
+  "the_ok": true,
+  "the_n_checks": 3,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_name": "the slice finds a section at every station",
+      "the_expect": "no empty slice",
+      "the_got": "18 drums, all sliced"
+    },
+    {
+      "the_name": "the barrel is asymmetric",
+      "the_expect": "the root's taper is longer than the tip's",
+      "the_got": "the tip 0.0900 .. 0.0900, the root 0.7000 .. 0.7000"
+    },
+    {
+      "the_name": "the tapers are a small fraction of the drum",
+      "the_expect": "both under 0.30",
+      "the_got": "the max 0.7000"
+    }
+  ],
+  "the_rows": [
+    {
+      "the_comp": 2,
+      "the_L": 5.064788818359375,
+      "the_r_max": 4.08700410801279,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 3,
+      "the_L": 5.45281982421875,
+      "the_r_max": 4.3916929970640375,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 4,
+      "the_L": 5.870361328125,
+      "the_r_max": 4.719594716080392,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 5,
+      "the_L": 6.319610595703125,
+      "the_r_max": 5.072456110963702,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 6,
+      "the_L": 6.803070068359375,
+      "the_r_max": 5.45227256291839,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 7,
+      "the_L": 7.32330322265625,
+      "the_r_max": 5.861114238044752,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 8,
+      "the_L": 7.88311767578125,
+      "the_r_max": 6.3010601236758985,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 9,
+      "the_L": 8.485443115234375,
+      "the_r_max": 6.774493855105332,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 10,
+      "the_L": 9.1336669921875,
+      "the_r_max": 7.283958235873303,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 11,
+      "the_L": 9.831146240234375,
+      "the_r_max": 7.832188560895402,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 12,
+      "the_L": 10.581695556640625,
+      "the_r_max": 8.422599311361697,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 13,
+      "the_L": 11.389312744140625,
+      "the_r_max": 9.058389448618271,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 14,
+      "the_L": 12.25836181640625,
+      "the_r_max": 9.742561202439099,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 15,
+      "the_L": 14.1998291015625,
+      "the_r_max": 11.270962961261372,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 16,
+      "the_L": 15.28265380859375,
+      "the_r_max": 12.127638444673828,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 17,
+      "the_L": 16.447845458984375,
+      "the_r_max": 13.057495219788505,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 18,
+      "the_L": 17.701675415039062,
+      "the_r_max": 14.058085676854343,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    },
+    {
+      "the_comp": 19,
+      "the_L": 19.05084228515625,
+      "the_r_max": 15.134772928355362,
+      "the_f_tip": 0.09,
+      "the_f_root": 0.7
+    }
+  ]
+}
