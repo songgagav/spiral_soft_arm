@@ -113,15 +113,41 @@ def the_groove_solid(lay, spine, azimuth_deg, n_stations=25,
     a = math.radians(azimuth_deg)
     n = lay.unit_count
 
-    # ---- the path, as (point, heading, j, t, f) -----------------------
+    # ---- the path, as (point, heading, j, the_local_x) --------------
+    #
+    # *** (2026-12-03) *** THE PATH MUST FOLLOW THE PART IT CUTS.
+    # *** *** IT USED TO FOLLOW THE SPINE's ARC, *** BUT THE DRUM IS
+    # *** *** NOT AN ARC: "spine.the_drum(j)" PUTS IT ON A STRAIGHT
+    # *** *** LINE ALONG THE TANGENT AT ITS BOND. *** THE ARC IS THE
+    # *** *** SPINE's CENTRELINE, WHICH PASSES THROUGH THE GAP AND NOT
+    # *** *** THROUGH THE DRUM. *** SO THE GROOVE WAS 4.3 TO 11.9 mm
+    # *** *** AWAY FROM THE DRUM IT WAS SUPPOSED TO CUT, *** AND THE
+    # *** *** CUT MISSED THE DRUM ENTIRELY. ***
+    #
+    # *** THE FIX: *** THE GROOVE RUNS ALONG EACH DRUM's OWN STRAIGHT
+    # *** *** AXIS, FROM ITS TIP FACE TO ITS ROOT FACE, *** WITH A
+    # *** *** CONSTANT HEADING -- *** AND THE GAP's ARC IS THE STRAIGHT
+    # *** *** DRUM's CONTINUATION, *** so THE PATH IS CONTINUOUS.
     path = []
     for j in range(n - 1):
         sp = spine.spans[j]
+        d = spine.the_drum(j)
+        u = lay.unit(j)
+        ux, uy = d["d"]
+        ang = d["ang"]
+        # --- THE DRUM: STRAIGHT, ALONG ITS OWN AXIS ---
         for k in range(n_stations):
-            t = sp["a1"] + sp["a2"] * k / float(n_stations - 1)
+            f = k / float(n_stations - 1)
+            xl = u.length * f
+            p = (d["p_tip"][0] + xl * ux, d["p_tip"][1] + xl * uy)
+            path.append((p, ang, j, xl))
+        # --- THE GAP: THE ARC, WHICH IS THE DRUM's CONTINUATION ---
+        for k in range(1, n_stations):
+            f = k / float(n_stations - 1)
+            t = sp["a1"] + sp["a2"] * f
             p = spine.the_arc_point(j, t)
             heading = sp["the_heading0"] + t
-            path.append((p, heading, j, t, k / float(n_stations - 1)))
+            path.append((p, heading, j, None))
     # the root drum: straight, along the last heading
     # *** AND IT MUST BE WALKED ALONG ITS AXIS. *** The root drum has
     # *** NO SPAN -- it is the rigid root assembly, a straight barrel
@@ -137,17 +163,35 @@ def the_groove_solid(lay, spine, azimuth_deg, n_stations=25,
         _f = k / float(n_stations - 1)
         _p = (_root["p_tip"][0] + _root_len * _f * _root["d"][0],
               _root["p_tip"][1] + _root_len * _f * _root["d"][1])
-        path.append((_p, spine.tip[2], n - 1, None, _f))
+        path.append((_p, spine.tip[2], n - 1,
+                     lay.unit(n - 1).length * _f))
 
     # ---- the sections --------------------------------------------------
     secs = []
-    for i, (p, heading, j, t, f) in enumerate(path):
-        # the layout's x at this point of the spine
-        if t is None:
-            # the root drum: the x advances along the drum's length
-            x = lay.unit(j).x_start + lay.unit(j).length * f
+    for i, (p, heading, j, xl) in enumerate(path):
+        # the layout's x at this point of the path
+        #
+        # *** (2026-12-03) *** IT USED TO SAY
+        #
+        # ***     x = lay.unit(j).x_start + lay.unit(j).length * t / spine.TH
+        #
+        # *** WHICH IS DIMENSIONALLY WRONG: "spine.TH" IS THE JOINT's
+        # *** TURN (0.7403 rad), NOT A SPAN FRACTION, AND "t" WAS AN ARC
+        # *** ANGLE IN RADIANS. *** AT THE FIRST STATION IT GAVE
+        # *** x = 13.36 mm WHERE THE UNIT BEGINS AT 1.73 mm, *** AND AT
+        # *** THE LAST 17.00 mm WHERE THE UNIT ENDS AT 17.00 mm -- *** so
+        # *** THE WHOLE SPAN's SECTIONS WERE SAMPLED FROM THE UNIT's
+        # *** LAST THIRD. *** AND THE RADIUS IS A FUNCTION OF x, *** so
+        # *** THE GROOVE WAS ALSO THE WRONG SIZE.
+        #
+        # *** NOW THE PATH CARRIES THE LOCAL DISTANCE ALONG THE DRUM
+        # *** ITSELF, *** so THE RADIUS IS SAMPLED AT THE DRUM's OWN
+        # *** COORDINATES. *** FOR THE GAP, "xl" IS None *** AND THE x
+        # *** IS THE DRUM's ROOT END, *** which IS WHERE THE GAP STARTS.
+        if xl is None:
+            x = lay.unit(j).x_start + lay.unit(j).length
         else:
-            x = lay.unit(j).x_start + lay.unit(j).length * t / spine.TH
+            x = lay.unit(j).x_start + xl
         r_c = v29_arm.the_channel_axis(lay, x)
         r_h = v29_arm.the_channel_radius(lay, x)
         # the spine's tangent
