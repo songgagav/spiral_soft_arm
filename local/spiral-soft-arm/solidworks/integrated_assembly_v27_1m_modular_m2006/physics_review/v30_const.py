@@ -140,7 +140,16 @@ E = 190.0
 #: *** means a smaller sag (so the bore fits) and a shorter free span
 #: *** (so the core's stress rises). *** The design point is where
 #: *** those two curves cross.
-N_UNITS = 52
+#: *** (2026-12-03) *** THE UNIT COUNT IS 30, *** not 52. *** THE UNIT
+#: *** COUNT TRADES THE BORE AGAINST THE CORE -- MORE UNITS MEAN A
+#: *** SMALLER SAG (SO THE BORE FITS) BUT A SHORTER FREE SPAN (SO THE
+#: *** CORE IS THINNER AND ITS STRESS RISES), *** WHILE THE ROOT's
+#: *** MOMENT DOES NOT FALL. *** MEASURED AT 1600 mm, THE BASE 65 AND
+#: *** THE TIP 13: *** n = 40 GIVES THE CORE 1.3857 AND THE BORE
+#: *** +0.508; n = 48 GIVES 1.3354 AND +1.304; n = 56 GIVES 1.2636 AND
+#: *** +1.822. *** THE CORE FALLS MONOTONICALLY WITH n WHILE THE BORE
+#: *** RISES. *** SEE [[the-unit-count-trades-the-bore-against-the-core]].
+N_UNITS = 30
 
 #: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
 #: contract's 1230 deg spread over the joints, and the unit count is
@@ -164,7 +173,17 @@ TOTAL_CURL = 1230.0
 #: *** more sag). *** At 2400 mm the core is short of the safety factor
 #: *** and at 2800 mm the bore does not fit. *** See
 #: *** [[v30-the-bore-must-fit-inside-the-drum]].
-ARM_LENGTH_MM = 2600.0
+#: *** (2026-12-03) *** THE LENGTH IS 1800 mm, *** not 2600. *** THE
+#: *** LENGTH RAISES THE CORE's MARGIN *** BECAUSE THE ROOT's TORQUE
+#: *** DOES NOT CONTAIN THE ARM LENGTH *** (tau_root = t_tip * r_spool
+#: *** * e^(mu*dTheta*(n-1)), *** AND dTheta*(n-1) IS THE FIXED 1230
+#: *** DEG), *** SO THE MOMENT ARM GROWS WITH THE LENGTH WHILE THE
+#: *** MOMENT DOES NOT. *** *** 1800 mm IS THE SHORTEST ARM THAT CLEARS
+#: *** ALL FOUR CONSTRAINTS AT THE CONSERVATIVE 20.58 MPa PRINTED
+#: *** STRENGTH; *** AT THE TDS's 27.30 MPa THE SHORTEST IS 1200 mm,
+#: *** AND THIS POINT CLEARS BOTH. *** SEE
+#: *** [[the-arm-length-floor-is-set-by-the-strength-number]].
+ARM_LENGTH_MM = 1800.0
 
 #: the tip drum's DIAMETER, mm. *** (2026-12-01) *** ALSO PART OF THE
 #: *** DESIGN POINT, AND ALSO MISSING. *** The tip's diameter sets the
@@ -172,7 +191,32 @@ ARM_LENGTH_MM = 2600.0
 #: *** the drum's length. *** *** AND IT HAS A HARD CEILING AT ABOUT
 #: *** 8.8 mm, *** set by the TAPER law (no solution for p above it)
 #: *** and NOT by the strength. *** 8.8 mm is that ceiling.
-TIP_DIA_MM = 8.8
+#: *** (2026-12-03) *** THE TIP IS 16.0 mm, *** not 8.8. *** THE TIP's
+#: *** DIAMETER SETS THE TIP DRUM's RADIUS, THE CABLE HOLE's RADIUS,
+#: *** THE MOMENT ARM AND THE DRUM's LENGTH, *** AND THE SEAT's NECK IS
+#: *** CAPPED BY THE SPIgot's ROOT, *** WHICH IS CAPPED BY THE DRUM's
+#: *** RADIUS -- *** SO A FATTER TIP GIVES THE TIP-SIDE JOINTS A
+#: *** FATTER NECK AND RAISES THE BALANCE. *** MEASURED AT 1800 mm, THE
+#: *** BASE 105 AND n = 30: *** THE TIP 16 GIVES THE CORE 1.5258x AND
+#: *** THE BALANCE 1.5402x, *** AND THE TIP 12 GIVES 1.4894x AND
+#: *** FAILS THE BORE. *** SEE
+#: *** [[the-two-levers-are-the-unit-count-and-the-tip]].
+TIP_DIA_MM = 16.0
+
+#: *** (2026-12-03) *** THE BASE's DIAMETER, mm. *** IT WAS NOT PART OF
+#: *** THE DESIGN POINT AT ALL -- *** IT WAS A MODULE GLOBAL IN
+#: *** "v29_arm" -- *** AND IT IS A LEVER AND A FLOOR AT ONCE. *** THE
+#: *** BASE SETS THE TAPER, THE TAPER SETS THE ROOT DRUM's LENGTH, THE
+#: *** ROOT DRUM's LENGTH SETS THE FREE ARC's RADIUS, AND THE ARC SETS
+#: *** THE CORE's RADIUS: *** MEASURED AT 1600 mm, n = 40 AND THE TIP
+#: *** 13, *** THE BASE 65 GIVES THE ROOT DRUM 72.80 mm AND THE MARGIN
+#: *** 1.3857x, *** THE BASE 135 GIVES 93.70 mm AND 1.4485x. *** *** AND
+#: *** THE BASE IS ALSO THE LENGTH's FLOOR: *** AT THE BASE 135 AND 160
+#: *** THE 1000 mm AND 1200 mm ARMS REPORT "no solution for p: the span
+#: *** is outside the layout's reachable range". *** *** AN ARM CANNOT
+#: *** BE SHORTER THAN ITS OWN ROOT. *** SEE
+#: *** [[the-root-diameter-was-a-global-and-a-lever]].
+BASE_DIA_MM = 105.0
 
 #: THE GAP's SECOND TERM: `g = 2*tan(dTheta/2)*r_bore + k*L_drum`.
 #: *** (2026-12-01) *** THE CURE FOR THE BORE THAT DOES NOT FIT IN THE
@@ -271,32 +315,36 @@ def the_self_check() -> int:
     add("the total curl must be EXACTLY the contract's 1230 deg",
         "%.6f deg" % TOTAL_CURL, "%.6f deg" % (DTHETA * (N_UNITS - 1)),
         abs(DTHETA * (N_UNITS - 1) - TOTAL_CURL) < 1e-9)
-    add("the unit count must be the design point (52) -- it is a "
+    add("the unit count must be the design point (30) -- it is a "
         "DECISION, and the joint's turn follows from it. *** It was 30 "
         "(the V29's shape, never solved at the user's material), then "
         "19 (which FAILED to build -- the bore was bigger than the "
-        "drum), and now 52. ***",
-        "52", "%d" % N_UNITS, N_UNITS == 52)
-    add("the arm's MATERIAL LENGTH must be the design point (2600 mm) -- "
+        "drum), then 52 (the 2600 mm point, which the user's band"
+        " supersedes), and now 30 -- the FIRST point that clears all"
+        " FOUR constraints at the conservative 20.58 MPa. ***",
+        "30", "%d" % N_UNITS, N_UNITS == 30)
+    add("the arm's MATERIAL LENGTH must be the design point (1800 mm) -- "
         "it is a lever as real as the unit count, and it was MISSING "
         "from this module entirely, so the layout fell back to the V29's "
         "global 1000 mm",
-        "2600.0 mm", "%.1f mm" % ARM_LENGTH_MM,
-        abs(ARM_LENGTH_MM - 2600.0) < 1e-9)
-    add("the tip's DIAMETER must be the design point (8.8 mm) -- it was "
+        "1800.0 mm", "%.1f mm" % ARM_LENGTH_MM,
+        abs(ARM_LENGTH_MM - 1800.0) < 1e-9)
+    add("the tip's DIAMETER must be the design point (16.0 mm) -- it was "
         "MISSING too, so the layout fell back to the V29's global 5 mm. "
-        "*** 8.8 mm is also the CEILING: the taper law has no solution "
-        "for p above it. ***",
-        "8.8 mm", "%.1f mm" % TIP_DIA_MM, abs(TIP_DIA_MM - 8.8) < 1e-9)
+        "*** 16.0 mm is well clear of the taper law's ceiling, and a "
+        "fatter tip gives the seat a fatter neck. ***",
+        "16.0 mm", "%.1f mm" % TIP_DIA_MM, abs(TIP_DIA_MM - 16.0) < 1e-9)
     add("*** THE NEGATIVE CONTROL: *** the design point must NOT be the "
         "V29's -- the V29 was 42 units / 30 deg / 1000 mm / 5 mm, and a "
         "design point that has not moved since the V29 is a design "
         "point that was never solved",
         "the design point differs from the V29's in every field",
-        "n %d, the len %.0f mm, the tip %.1f mm (the V29: 42, 1000, 5.0)"
-        % (N_UNITS, ARM_LENGTH_MM, TIP_DIA_MM),
+        "n %d, the len %.0f mm, the tip %.1f mm, the base %.0f mm "
+        "(the V29: 42, 1000, 5.0, 120)"
+        % (N_UNITS, ARM_LENGTH_MM, TIP_DIA_MM, BASE_DIA_MM),
         N_UNITS != 42 and abs(ARM_LENGTH_MM - 1000.0) > 1.0
-        and abs(TIP_DIA_MM - 5.0) > 0.1)
+        and abs(TIP_DIA_MM - 5.0) > 0.1
+        and abs(BASE_DIA_MM - 120.0) > 1.0)
     add("*** THE FIFTH CONSTRAINT MUST BE IN THE DESIGN, *** or the "
         "design point is the one that fails to build: the core's bore "
         "must fit INSIDE the drum. *** This is the constraint the "

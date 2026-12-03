@@ -1047,7 +1047,7 @@ class the_bore_law_cached:
 # *** caches are ignored and re-solved. *** They are cheap to re-solve
 # *** now -- the solver is about 1500x faster than when they were
 # *** written. *** See [[the-solver-was-a-nested-fixed-point]].
-THE_CACHE_VERSION = "2026-12-03-the-joint-bore-asked-by-its-own-name"
+THE_CACHE_VERSION = "2026-12-03-the-design-point-moved-to-30-units-1800mm"
 
 
 def the_design_stamp(n_units=None, dtheta_deg=None, tip_dia_mm=None,
@@ -1151,7 +1151,16 @@ def the_layout(verbose=False, use_cache=True, n_units=None, dtheta_deg=None,
     # *** unchanged. *** And the base is a REAL part of the design --
     # *** it is the root's mounting interface -- so it belongs in the
     # *** stamp, not in a global. ***
-    _base_dia = (v29_arm.BASE_DIA_MM if base_dia_mm is None
+    # *** (2026-12-03) *** THE BASE's DIAMETER COMES FROM THE DESIGN
+    # *** POINT, *** NOT FROM THE MODULE GLOBAL. *** IT USED TO COME
+    # *** FROM "v29_arm.BASE_DIA_MM", *** WHICH IS THE V29's 120 mm,
+    # *** AND "v30_const.BASE_DIA_MM" WAS WRITTEN BUT NEVER READ --
+    # *** *** A CONSTANT THAT IS WRITTEN BUT NOT READ IS A NOTE. ***
+    # *** THE BASE IS A LEVER AND A FLOOR: *** IT SETS THE TAPER,
+    # *** THE TAPER SETS THE ROOT DRUM's LENGTH, *** AND AN ARM CANNOT
+    # *** BE SHORTER THAN ITS OWN ROOT. *** SEE
+    # *** [[the-root-diameter-was-a-global-and-a-lever]].
+    _base_dia = (vconst.BASE_DIA_MM if base_dia_mm is None
                  else float(base_dia_mm))
     # *** THE STAMP IS THE ONE AUTHORITY's OUTPUT. *** (2026-12-02) It
     # *** was written out longhand here, and the reader had its own

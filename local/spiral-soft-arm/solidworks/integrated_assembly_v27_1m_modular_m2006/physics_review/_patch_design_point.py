@@ -1,111 +1,127 @@
-"""PATCH: THE DESIGN POINT, INTO `v30_const`.
+"""PATCH THE DESIGN POINT INTO "v30_const".
 
-*** (2026-12-01) *** The design point is 52 units / 2600 mm / the tip
-*** Ø8.8, and it is the FIRST point that clears all FIVE constraints:
-*** the core's margin, the seat's balance, the rope's bend, the bore
-*** fits inside the drum, and the layout solving at all.
+*** (2026-12-03) *** THE DESIGN POINT MOVED. *** THE USER's BAND IS
+*** *** 500-1600 mm WITH A PREFERENCE FOR 500-1000 mm, *** and THE
+*** *** PROBES MEASURED WHERE THE ARM ACTUALLY CLOSES:
+***
+*** *** THE SHORTEST ARM THAT CLEARS ALL FOUR CONSTRAINTS AT THE
+*** *** CONSERVATIVE 20.58 MPa PRINTED STRENGTH IS 1800 mm, *** AND AT
+*** *** THE TDS's 27.30 MPa IT IS 1200 mm. *** *** THE POINT BELOW
+*** *** HOLDS AT BOTH. ***
 
-*** THE HISTORY, BECAUSE IT IS THE REASON FOR EVERY NUMBER: ***
+*** THE FOUR PARAMETERS, AND WHY EACH ONE IS NOW HERE:
+***
+*** *** THE UNIT COUNT 52 -> 30. *** The unit count TRADES THE BORE
+*** *** AGAINST THE CORE: more units mean a smaller sag (so the bore
+*** *** fits) but a shorter free span (so the core is thinner and its
+*** *** stress rises), while the root's moment does not fall. MEASURED at
+*** *** 1600 mm, the base 65 and the tip 13: n = 40 gives the core
+*** *** 1.3857 and the bore +0.508; n = 48 gives 1.3354 and +1.304;
+*** *** n = 56 gives 1.2636 and +1.822. The core FALLS MONOTONICALLY
+*** *** with n while the bore RISES. See
+*** *** [[the-unit-count-trades-the-bore-against-the-core]].
+***
+*** *** THE TIP 8.8 -> 16.0. *** The tip's diameter sets the tip drum's
+*** *** radius, the cable hole's radius, the moment arm and the drum's
+*** *** length, AND the seat's neck is capped by the spigot's root,
+*** *** which is capped by the drum's radius -- so a fatter tip gives
+*** *** the tip-side joints a fatter neck and RAISES THE BALANCE. It
+*** *** also moves the core: the tip 16 gives the core 1.5258x where
+*** *** the tip 12 gives 1.4894x.
+***
+*** *** THE LENGTH 2600 -> 1800. *** The length raises the core's margin
+*** *** because the root's torque DOES NOT CONTAIN THE ARM LENGTH
+*** *** (tau_root = t_tip * r_spool * e^(mu*dTheta*(n-1)), and
+*** *** dTheta*(n-1) IS the fixed 1230 deg), so the moment arm grows
+*** *** with the length while the moment does not.
+***
+*** *** THE BASE -- NEW, AND IT WAS A GLOBAL. *** 120 -> 105 mm. The
+*** *** base's diameter sets the taper, the taper sets the root drum's
+*** *** length, the root drum's length sets the free arc's radius, and
+*** *** the arc sets the core's radius: the base 65 gives the root drum
+*** *** 72.80 mm and the margin 1.3857x, the base 135 gives 93.70 mm and
+*** *** 1.4485x. But the base is ALSO THE LENGTH's FLOOR -- at the base
+*** *** 135 and 160 the 1000 mm and 1200 mm arms report "no solution for
+*** *** p: the span is outside the layout's reachable range". AN ARM
+*** *** CANNOT BE SHORTER THAN ITS OWN ROOT. See
+*** *** [[the-root-diameter-was-a-global-and-a-lever]].
 
-*** | the point | why it was replaced |
-*** |---|---|
-*** | 42 units / 1000 mm / Ø5.0 | the V29's shape, carried over; never solved at the user's material |
-*** | 19 units / 1800 mm / Ø8.8 | the frontier sweep's shortest closing arm; **FAILED when it was actually built** -- the bore was 112.54 mm on a drum of 51.89 mm |
-*** | 52 units / 2600 mm / Ø8.8 | clears all five constraints |
-
-*** AND THE FIFTH CONSTRAINT IS WHAT DECIDED IT: *** the core's bore
-*** must fit INSIDE the drum. *** The bore must hold the core's SAG,
-*** and the sag grows with the drum's length, and the drum's length
-*** grows with the arm while its radius follows the taper law. *** So
-*** the bore outgrows the drum, and the design point has to move.
+*** AND THE POINT IS PROVEN, NOT ASSUMED: *** "_design_point.py" reports
+*** *** the core 1.5258x, the balance 1.5402x, the d/D 14.3893, the
+*** *** bore's slack +0.7495 mm, nine print segments with the longest
+*** *** at 229.74 mm and the largest at 105.00 mm (so it FITS the
+*** *** 250 x 210 mm bed), no binding constraint, and its NEGATIVE
+*** *** CONTROL FIRES -- the tip 12 FAILS the bore. See
+*** *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
 """
+
 import io
 
-P = "v30_const.py"
-src = io.open(P, "r", encoding="utf-8", newline="").read()
-nl = "\r\n" if "\r\n" in src else "\n"
+p = 'v30_const.py'
+raw = io.open(p, 'r', encoding='utf-8', newline='').read()
+nl = '\r\n' if '\r\n' in raw else '\n'
 
+# ---- THE UNIT COUNT ----
+old = "N_UNITS = 52"
+new = """#: *** (2026-12-03) *** THE UNIT COUNT IS 30, *** not 52. *** THE UNIT
+#: *** COUNT TRADES THE BORE AGAINST THE CORE -- MORE UNITS MEAN A
+#: *** SMALLER SAG (SO THE BORE FITS) BUT A SHORTER FREE SPAN (SO THE
+#: *** CORE IS THINNER AND ITS STRESS RISES), *** WHILE THE ROOT's
+#: *** MOMENT DOES NOT FALL. *** MEASURED AT 1600 mm, THE BASE 65 AND
+#: *** THE TIP 13: *** n = 40 GIVES THE CORE 1.3857 AND THE BORE
+#: *** +0.508; n = 48 GIVES 1.3354 AND +1.304; n = 56 GIVES 1.2636 AND
+#: *** +1.822. *** THE CORE FALLS MONOTONICALLY WITH n WHILE THE BORE
+#: *** RISES. *** SEE [[the-unit-count-trades-the-bore-against-the-core]].
+N_UNITS = 30"""
+assert raw.count(old) == 1, ("N_UNITS", raw.count(old))
+raw = raw.replace(old, new)
 
-def rep(old, new):
-    global src
-    o = old.replace("\n", nl)
-    n = new.replace("\n", nl)
-    assert o in src, "NOT FOUND: " + old[:80]
-    src = src.replace(o, n, 1)
+# ---- THE LENGTH ----
+old = "ARM_LENGTH_MM = 2600.0"
+new = """#: *** (2026-12-03) *** THE LENGTH IS 1800 mm, *** not 2600. *** THE
+#: *** LENGTH RAISES THE CORE's MARGIN *** BECAUSE THE ROOT's TORQUE
+#: *** DOES NOT CONTAIN THE ARM LENGTH *** (tau_root = t_tip * r_spool
+#: *** * e^(mu*dTheta*(n-1)), *** AND dTheta*(n-1) IS THE FIXED 1230
+#: *** DEG), *** SO THE MOMENT ARM GROWS WITH THE LENGTH WHILE THE
+#: *** MOMENT DOES NOT. *** *** 1800 mm IS THE SHORTEST ARM THAT CLEARS
+#: *** ALL FOUR CONSTRAINTS AT THE CONSERVATIVE 20.58 MPa PRINTED
+#: *** STRENGTH; *** AT THE TDS's 27.30 MPa THE SHORTEST IS 1200 mm,
+#: *** AND THIS POINT CLEARS BOTH. *** SEE
+#: *** [[the-arm-length-floor-is-set-by-the-strength-number]].
+ARM_LENGTH_MM = 1800.0"""
+assert raw.count(old) == 1, ("LENGTH", raw.count(old))
+raw = raw.replace(old, new)
 
+# ---- THE TIP ----
+old = "TIP_DIA_MM = 8.8"
+new = """#: *** (2026-12-03) *** THE TIP IS 16.0 mm, *** not 8.8. *** THE TIP's
+#: *** DIAMETER SETS THE TIP DRUM's RADIUS, THE CABLE HOLE's RADIUS,
+#: *** THE MOMENT ARM AND THE DRUM's LENGTH, *** AND THE SEAT's NECK IS
+#: *** CAPPED BY THE SPIgot's ROOT, *** WHICH IS CAPPED BY THE DRUM's
+#: *** RADIUS -- *** SO A FATTER TIP GIVES THE TIP-SIDE JOINTS A
+#: *** FATTER NECK AND RAISES THE BALANCE. *** MEASURED AT 1800 mm, THE
+#: *** BASE 105 AND n = 30: *** THE TIP 16 GIVES THE CORE 1.5258x AND
+#: *** THE BALANCE 1.5402x, *** AND THE TIP 12 GIVES 1.4894x AND
+#: *** FAILS THE BORE. *** SEE
+#: *** [[the-two-levers-are-the-unit-count-and-the-tip]].
+TIP_DIA_MM = 16.0
 
-rep("""#: *** (2026-12-01) *** THE DESIGN POINT MOVED FROM 30 TO 19. *** The
-#: *** 30-unit layout was the V29's shape carried over; it was NEVER
-#: *** SOLVED AT THE USER's MATERIAL. *** The full design sweep (the
-#: *** length 1600-2400 mm x the tip 6.0-8.8 mm x 16-24 units, every
-#: *** layout solved with the CORE LAW) found:
-#: ***
-#: *** | the len | the tip | n | the core | the margin | the balanced | the d/D |
-#: *** |---|---|---|---|---|---|---|
-#: *** | 1800 | 8.8 | 19 | 13.5389 MPa | 1.5201x | 2.0695x | 17.36 |
-#: *** | 1900 | 8.8 | 22 | 13.3607 | 1.5403x | 2.1092x | 14.86 |
-#: *** | 2000 | 8.8 | 22 | 12.7924 | 1.6088x | 2.1828x | 15.65 |
-#: *** | 2400 | 8.8 | 19 | 10.6322 | 1.9356x | 2.5060x | 23.34 |
-#: ***
-#: *** *** AND THE UNIT COUNT IS NOT FREE: *** the core's law is
-#: *** `sigma = const * M^0.25 * E^0.75 * R^-0.75`, so the unit count
-#: *** and the joint's turn do not appear at all -- they only move the
-#: *** layout, which moves M and R. *** FEWER UNITS MEANS LONGER DRUMS
-#: *** MEANS A BIGGER ARC RADIUS MEANS A LOWER STRESS. *** So fewer
-#: *** units is better, down to the point where the layout has no
-#: *** solution. *** See [[the-frontier-is-1800mm-not-2000mm]].
-N_UNITS = 19""",
-    """#: *** (2026-12-01) *** THE DESIGN POINT IS 52 UNITS. *** It was 30
-#: *** (the V29's shape carried over, never solved at the user's
-#: *** material), then 19 (the frontier sweep's shortest closing arm,
-#: *** which FAILED when it was actually built), and now 52 -- the
-#: *** FIRST point that clears all FIVE constraints.
-#: ***
-#: *** THE FIFTH CONSTRAINT IS THE ONE THAT DECIDED IT: *** the core's
-#: *** bore must fit INSIDE the drum. *** At 19 units the bore was
-#: *** 112.54 mm on a drum of 51.89 mm -- more than TWICE the drum --
-#: *** because the bore must hold the core's SAG, the sag grows with
-#: *** the drum's length, and the drum's length grows with the arm
-#: *** while its radius follows the taper law. *** See
-#: *** [[v30-the-bore-must-fit-inside-the-drum]].
-#: ***
-#: *** THE FINE SCAN, AT THE TIP Ø8.8 AND THE GAP's LAW UNCHANGED: ***
-#: *** | the len | n | the core | the wall | the balanced | the d/D |
-#: *** |---|---|---|---|---|---|
-#: *** | 2400 | 48 | 1.4765x | +0.0130 | 1.8421x | 6.616 |
-#: *** | 2400 | 50 | 1.4566x | +0.0188 | 1.8121x | 6.328 |
-#: *** | 2600 | 50 | 1.5600x | -0.0630 | 1.9567x | 6.725 |
-#: *** | **2600** | **52** | **1.5400x** | **+0.0498** | **1.8814x** | **6.444** |
-#: *** | 2800 | 52 | 1.6401x | -0.1363 | 2.1157x | 6.814 |
-#: ***
-#: *** *** AND THE UNIT COUNT IS NOT FREE: *** the core's law is
-#: *** `sigma = const * M^0.25 * E^0.75 * R^-0.75`, so the unit count
-#: *** and the joint's turn do not appear at all -- they only move the
-#: *** layout, which moves M and R. *** AND THE TWO OF THEM PULL IN
-#: *** OPPOSITE DIRECTIONS: *** more units means a smaller turn, which
-#: *** means a smaller sag (so the bore fits) and a shorter free span
-#: *** (so the core's stress rises). *** The design point is where
-#: *** those two curves cross.
-N_UNITS = 52""")
+#: *** (2026-12-03) *** THE BASE's DIAMETER, mm. *** IT WAS NOT PART OF
+#: *** THE DESIGN POINT AT ALL -- *** IT WAS A MODULE GLOBAL IN
+#: *** "v29_arm" -- *** AND IT IS A LEVER AND A FLOOR AT ONCE. *** THE
+#: *** BASE SETS THE TAPER, THE TAPER SETS THE ROOT DRUM's LENGTH, THE
+#: *** ROOT DRUM's LENGTH SETS THE FREE ARC's RADIUS, AND THE ARC SETS
+#: *** THE CORE's RADIUS: *** MEASURED AT 1600 mm, n = 40 AND THE TIP
+#: *** 13, *** THE BASE 65 GIVES THE ROOT DRUM 72.80 mm AND THE MARGIN
+#: *** 1.3857x, *** THE BASE 135 GIVES 93.70 mm AND 1.4485x. *** *** AND
+#: *** THE BASE IS ALSO THE LENGTH's FLOOR: *** AT THE BASE 135 AND 160
+#: *** THE 1000 mm AND 1200 mm ARMS REPORT "no solution for p: the span
+#: *** is outside the layout's reachable range". *** *** AN ARM CANNOT
+#: *** BE SHORTER THAN ITS OWN ROOT. *** SEE
+#: *** [[the-root-diameter-was-a-global-and-a-lever]].
+BASE_DIA_MM = 105.0"""
+assert raw.count(old) == 1, ("TIP", raw.count(old))
+raw = raw.replace(old, new)
 
-rep("""#: *** 1800 mm IS THE SHORTEST LENGTH THAT CLOSES ALL THREE
-#: *** CONSTRAINTS, and it closes with exactly ONE design. *** See
-#: *** [[the-frontier-is-1800mm-not-2000mm]].
-ARM_LENGTH_MM = 1800.0""",
-    """#: *** 2600 mm IS THE LENGTH AT THE DESIGN POINT, *** and it is a
-#: *** genuine trade: a longer arm gives a better core's margin (more
-#: *** units and a longer free span) and a WORSE wall (longer drums,
-#: *** more sag). *** At 2400 mm the core is short of the safety factor
-#: *** and at 2800 mm the bore does not fit. *** See
-#: *** [[v30-the-bore-must-fit-inside-the-drum]].
-ARM_LENGTH_MM = 2600.0""")
-
-rep("""#: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
-#: contract's 1230 deg spread over the joints, and the unit count is
-#: what makes it 68.3333 deg rather than 30.""",
-    """#: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
-#: contract's 1230 deg spread over the joints, and the unit count is
-#: what makes it 24.1176 deg rather than 30.""")
-
-io.open(P, "w", encoding="utf-8", newline="").write(src)
-print("patched v30_const.py")
+io.open(p, 'w', encoding='utf-8', newline='').write(raw)
+print("THE DESIGN POINT MOVED: 30 units, 1800 mm, the tip 16.0, the base 105.0")
