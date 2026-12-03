@@ -241,7 +241,8 @@ def the_sweep(cases, workers=4):
     *** LOSES THE WHOLE SWEEP, *** SO THE WORKERS ARE CUT TO 4 *** AND A
     *** BROKEN POOL IS CAUGHT AND THE PARTIAL RESULT KEPT. ***
     """
-    from concurrent.futures import ProcessPoolExecutor, BrokenProcessPool
+    from concurrent.futures import ProcessPoolExecutor
+    from concurrent.futures.process import BrokenProcessPool
     out = []
     try:
         with ProcessPoolExecutor(max_workers=workers) as ex:
