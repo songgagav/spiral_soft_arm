@@ -99,6 +99,20 @@ CABLE_R = vc.CABLE_R
 G = 9.80665
 RHO = 1.21e-3
 
+#: (2026-12-04) *** THE **LEVER**: *** THE CABLE's MOMENT ARM IS THE
+#: *** **HOLE's CENTRE DISTANCE** FROM THE CORE's AXIS, *** NOT
+#: *** `r_core + 0.875`. *** *** THE OLD EXPRESSION WAS **REFUTED** BY
+#: *** MEASUREMENT (*** SEE `_v30_slottopo.py` ***): *** THE SLOT DOES
+#: *** **NOT** REACH THE CORE (*** THERE IS **1.5 - 5.7 mm** OF MATERIAL
+#: *** BETWEEN THE BORE AND THE SLOT ***), *** SO THE CABLE **DOES NOT
+#: *** RUN ON THE CORE**. *** *** AND THE **MEASURED** ARM IS **LINEAR IN
+#: *** x**, *** LIKE THE AUTHOR's OTHER **THREE** LAWS. *** *** ON THE
+#: *** AUTHOR's OWN ARM IT IS **2.7 - 13.6 mm**, *** AGAINST **1.4 - 2.6
+#: *** mm** FOR THE OLD ONE, *** I.E. **2x TO 5x** BIGGER.
+#: *** SEE [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+CABLE_ARM_K = vc.CABLE_ARM_K
+CABLE_ARM_C = vc.CABLE_ARM_C
+
 #: THE MOTOR: *** THE M2006's USABLE TORQUE, IN N.m *** (*** `v29_core` ***).
 TAU_USABLE = 0.78
 
@@ -311,7 +325,13 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
 
     rows = []
     for j in range(len(st) - 1):
-        r_c = r_core[j] + CABLE_R
+        # *** (2026-12-04) *** THE **LEVER** IS THE **MEASURED** HOLE's
+        # *** **CENTRE DISTANCE**, *** AND THE OLD `r_core + CABLE_R` IS
+        # *** **WRONG BY 2x TO 5x**. *** SEE `v30_const.the_cable_moment_arm`
+        # *** AND [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+        r_c = CABLE_ARM_K * st[j]["the_x"] + CABLE_ARM_C
+        # *** THE HOLE's OWN RADIUS (THE **PASSAGE**), *** MEASURED. ***
+        r_hole = vc.the_cable_hole_radius(st[j]["the_x"])
         i_sec = math.pi * r_core[j] ** 4 / 4.0
         # *** THE MOMENT THE CORE CARRIES AT THAT STRAIN: ***
         # *** `M = E*I*kappa`, *** AND `kappa = theta/l_free` IN **1/mm**.
@@ -357,7 +377,13 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
             "the_t_needed": t_need,
             "the_stress_axial": sig_ax,
             "the_margin_axial": vc.STRENGTH / sig_ax if sig_ax > 0 else 0.0,
-            "the_wall": st[j]["the_r_out"] - (r_core[j] + 2.0 * CABLE_R),
+            # *** (2026-12-04) *** THE **WALL**: *** THE CABLE HOLE's
+            # *** **OUTER** EDGE MUST CLEAR THE DRUM's **OUTER** SURFACE.
+            # *** THE HOLE's CENTRE IS AT `r_c` AND ITS RADIUS IS
+            # *** `r_hole`, *** SO THE HOLE's OUTER EDGE IS AT
+            # *** `r_c + r_hole`, *** AND THE WALL IS WHAT IS LEFT.
+            "the_wall": st[j]["the_r_out"] - (r_c + r_hole),
+            "the_wall_core": st[j]["the_r_out"] - (r_core[j] + 2.0 * CABLE_R),
         })
 
     # *** THE **DRIVE**, PROPERLY. *** *** THE MOTOR APPLIES **ONE**

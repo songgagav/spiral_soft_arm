@@ -318,35 +318,106 @@ TURN_C = 29.510066
 #: *** TAPER ***). *** SEE [[the-drum-is-a-barrel-and-half-the-cylinder]].
 BARREL_FACTOR = 0.4922
 
-#: *** THE CABLE's RADIUS, mm, *** AND THE CABLE RUNS **ON THE CORE**, *** SO
-#: *** ITS MOMENT ARM IS `r_core + 0.875` AND **NOT** `0.9*r_out`. *** SEE
-#: *** [[the-cable-runs-on-the-core-the-lever-is-6x-smaller]].
+#: *** THE CABLE's RADIUS, mm, *** AND **WHERE IT RUNS**. *** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] *** FOR THE
+#: *** **FULL** STORY, *** BECAUSE THE **OLD** COMMENT HERE WAS **WRONG**:
+#: *** IT SAID THE CABLE RUNS **ON THE CORE** AND THAT ITS MOMENT ARM IS
+#: *** `r_core + 0.875`. *** *** **THE MEASUREMENT** (*** 2026-12-04,
+#: *** FROM THE AUTHOR's OWN STL ***) SAYS THE CABLE RUNS **IN THREE
+#: *** HOLES** AT A **RADIUS OF 2.7 - 13.6 mm** FROM THE CORE's AXIS,
+#: *** I.E. **NOT** ON THE CORE. *** *** AND THE **V29's** `cable_hole_r`
+#: *** (*** WHICH IS THE **HOLE's CENTRE DISTANCE** ***) IS **RIGHT**:
+#: *** ITS RATIO LAW `c = pos * r_out` MATCHES THE MEASUREMENT TO
+#: *** **0.94 .. 1.12**, *** I.E. **WITHIN 12 %**. *** *** SO THE
+#: *** PROJECT's PHYSICS IS **NOT** DEFECTIVE HERE, *** AND **THE
+#: *** CONSTANT `CABLE_R` IS ONLY THE **PASSAGE's** HALF-WIDTH**, *** NOT
+#: *** A MOMENT ARM. *** *** THE **FIRST** CONSTANT BELOW IS THE **MEASURED**
+#: *** HOLE's OWN RADIUS's LAW (*** THE **PASSAGE** ***), *** AND IT IS
+#: *** **0.537 mm** AT THE TIP AND **0.874 mm** AT THE ROOT.
 CABLE_R = 0.875
 
+#: *** (2026-12-04) *** THE **MEASURED** CABLE HOLE: *** ITS **OWN**
+#: *** RADIUS (*** THE **PASSAGE** ***), *** AND ITS **CENTRE's** DISTANCE
+#: *** FROM THE CORE's AXIS (*** THE **MOMENT ARM** ***). *** BOTH ARE
+#: *** **EXACTLY LINEAR IN x** (*** THE rms's ARE **0.00020 mm** AND
+#: *** **0.0170 mm** ***), *** AND THE **CENTRE** IS **FAR** BIGGER THAN
+#: *** THE **RADIUS**: *** ON THE AUTHOR's OWN ARM THE CENTRE IS **2.7 -
+#: *** 13.6 mm** AND THE RADIUS IS **0.54 - 0.87 mm**. *** *** SO THE
+#: *** CABLE SITS IN **THREE** HOLES **OUT** AT **0.67 - 0.85** OF THE
+#: *** ARM's RADIUS, *** AND IT **DOES NOT** TOUCH THE CORE.
+#: *** SEE [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+#:
+#: *** *** AND A **CAUTION** THAT COST AN HOUR: *** THE **FIRST** VERSION
+#: *** OF `CABLE_HOLE_R_K` WAS **A COPY** OF THE **CENTRE's** COEFFICIENT
+#: *** (*** 0.0501 ***), *** I.E. **THE TWO LAWS WERE THE SAME NUMBER**,
+#: *** AND THE WALL CHECK FAILED BY **-29 mm** AT THE ROOT. *** *** THE
+#: *** LAW IS **0.00155**, *** I.E. **THE HOLE's RADIUS BARELY GROWS**.
+#: *** *** THE **TELL** WAS THAT THE FIT's RESIDUAL WAS **0.0032 mm** FOR
+#: *** A LAW THAT SHOULD FIT TO **0.0002 mm**.
+CABLE_HOLE_R_K = 0.001552031689
+CABLE_HOLE_R_C = 1.130594117
+CABLE_ARM_K = 0.050226812131
+CABLE_ARM_C = 21.960951062
+
+
+def the_cable_hole_radius(x):
+    """THE **MEASURED** CABLE HOLE's OWN RADIUS (THE PASSAGE) AT x.
+
+    *** THE AUTHOR's LINE MUST HAVE BEEN **AT MOST 1.07 mm** IN
+    *** DIAMETER, *** FOR THE **TIP's** HOLE IS ONLY **0.537 mm** IN
+    *** RADIUS. *** *** SO THE PROJECT's **1.75 mm** FILAMENT **DOES NOT
+    *** PASS** THE AUTHOR's **TIP**: *** **20 OF 20** OF HIS DRUMS's HOLES
+    *** ARE **TOO SMALL** FOR IT. *** *** THE **FIX** IS TO **THIN** THE
+    *** CABLE, *** NOT TO **ENLARGE** THE HOLE, *** FOR THE HOLE IS
+    *** **TANGENT** TO THE CORE AND THERE IS **NO ROOM** INWARD.
+    """
+    return CABLE_HOLE_R_K * x + CABLE_HOLE_R_C
+
+
+def the_cable_moment_arm(x):
+    """THE **MEASURED** CABLE's MOMENT ARM AT x: THE HOLE's CENTRE.
+
+    *** THIS IS **NOT** `r_core + CABLE_R`. *** *** IT IS **2.7 - 13.6
+    *** mm** ON THE AUTHOR's OWN ARM, *** AGAINST **1.4 - 2.6 mm** FOR
+    *** THE OLD (*** WRONG ***) EXPRESSION.
+    """
+    return CABLE_ARM_K * x + CABLE_ARM_C
+
 #: *** (2026-12-04) *** THE **NEW DESIGN POINT**: *** 33 UNITS, *** 28 deg
-#: *** PER JOINT, *** 708.9 mm OF MATERIAL, *** AN 83.9 mm BASE, *** A 160
-#: *** mm REACH, *** AND A **37.6 %** DUTY OF THE MOTOR's STALL. ***
+#: *** PER JOINT, *** 708.9 mm OF MATERIAL, *** AN 85.2 mm BASE, *** A 160
+#: *** mm REACH, *** AND A **3.0 %** DUTY OF THE MOTOR's STALL. ***
 #: ***
-#: *** AND THE REASON IS THE **FINDING**: *** THE AUTHOR's OWN 1 m ARM
-#: *** NEEDS **415 N** AT THE ROOT (*** 6.34 N.m OF SPOOL TORQUE ***),
-#: *** WHICH IS **8.1x** THE M2006's 0.78 N.m, *** *** AND THAT IS
-#: *** CONSISTENT WITH THE PROJECT's FINDING THAT HIS ARM IS **MANUALLY**
-#: *** DRIVEN. *** *** AND A 3.4-TURN COIL HAS A REACH OF ONLY ~100 mm,
-#: *** WHICH IS **USELESS** FOR A LAB-BENCH MANIPULATOR. *** SEE
-#: *** [[the-drive-is-the-binding-constraint]].
+#: *** AND THE **DUTY** IS **12.7x LOWER** THAN IT WAS BEFORE THE **LEVER**
+#: *** WAS CORRECTED, *** AND THAT IS THE **WHOLE** STORY OF THIS BLOCK:
+#: *** THE CABLE's MOMENT ARM IS **NOT** `r_core + 0.875` (*** THE CABLE
+#: *** DOES **NOT** RUN ON THE CORE ***), *** BUT **THE HOLE's CENTRE
+#: *** DISTANCE**, *** AND ON THE AUTHOR's OWN ARM THAT IS **2.7 - 13.6
+#: *** mm** AGAINST **1.4 - 2.6 mm**. *** *** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] *** AND
+#: *** `_v30_slottopo.py`.
+#: ***
+#: *** AND THE **FINDING** THAT MOTIVATED THE BAND STILL HOLDS IN **KIND**
+#: *** -- *** THE MOTOR IS NOT THE BINDING CONSTRAINT ANY MORE, *** THE
+#: *** **STRAIN** IS: *** THE 708.9 mm POINT's DUTY IS **0.030**, *** ITS
+#: *** STRAIN MARGIN IS **1.97**, *** AND ITS MASS IS **890.6 g**.
 N_UNITS_AUTHOR = 33
 DTHETA_AUTHOR = 28.0
 CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** AND THE **CORRECTED** VALUES, *** AFTER THE **PLATEAU's LAW** WAS
-#: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***):
-#: *** THE BASE'S DIAMETER IS **85.2 mm** (*** NOT 83.9 ***) *** AND THE
-#: *** DUTY IS **0.383** (*** NOT 0.376 ***), *** BECAUSE THE PLATEAU IS
-#: *** **1.6 %** BIGGER** AT THE TIP THAN THE OLD LAW SAID.
+#: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***)
+#: *** AND AFTER THE **LEVER** WAS FIXED (*** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] ***):
+#: *** THE BASE's DIAMETER IS **85.2 mm** (*** NOT 83.9 ***) *** AND THE
+#: *** DUTY IS **0.0302** (*** NOT 0.383 ***).
 LENGTH_AUTHOR = 708.9
 TIP_DIA_AUTHOR = 8.2
 BASE_DIA_AUTHOR = 85.2
-DUTY_AUTHOR = 0.383
+DUTY_AUTHOR = 0.0302
 REACH_AUTHOR = 160.2
+#: *** AND THE **MASS** AND THE **MARGINS**, *** FOR THE README.
+MASS_AUTHOR = 890.6
+MARGIN_STRAIN_AUTHOR = 1.97
+MARGIN_AXIAL_AUTHOR = 147.9
 
 #: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
 #: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
