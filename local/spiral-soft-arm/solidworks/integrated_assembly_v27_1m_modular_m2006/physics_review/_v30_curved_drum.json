@@ -1,0 +1,78 @@
+{
+  "the_ok": false,
+  "the_n_checks": 7,
+  "the_n_failures": 3,
+  "the_self_check": [
+    {
+      "the_name": "the curved drum is ONE solid, holds the core, keeps the channel inside the section, and the channel is clear of the bore",
+      "the_expect": "every sampled drum passes all four",
+      "the_got": "4 of 6 pass"
+    },
+    {
+      "the_name": "the NEGATIVE CONTROL: a core 0.30 mm fatter must collide with the bore",
+      "the_expect": "the collision is > 0 mm3",
+      "the_got": "the boolean FAILED"
+    }
+  ],
+  "the_rows": [
+    {
+      "the_joint": 0,
+      "the_n_solids": 1,
+      "the_core_in_the_bore_mm3": 0.0,
+      "the_channel_outside_mm3": 0.0,
+      "the_channel_volume_mm3": 10.072488117189696,
+      "the_channel_in_the_bore_mm3": 0.0,
+      "the_ok": true
+    },
+    {
+      "the_joint": 6,
+      "the_n_solids": 1,
+      "the_core_in_the_bore_mm3": 0.0,
+      "the_channel_outside_mm3": 0.0,
+      "the_channel_volume_mm3": 18.95469579582596,
+      "the_channel_in_the_bore_mm3": 0.0,
+      "the_ok": true
+    },
+    {
+      "the_joint": 12,
+      "the_n_solids": 1,
+      "the_core_in_the_bore_mm3": 0.0,
+      "the_channel_outside_mm3": 0.0,
+      "the_channel_volume_mm3": 40.1315683186267,
+      "the_channel_in_the_bore_mm3": 0.0,
+      "the_ok": true
+    },
+    {
+      "the_joint": 17,
+      "the_n_solids": 1,
+      "the_core_in_the_bore_mm3": 0.0,
+      "the_channel_outside_mm3": 0.0,
+      "the_channel_volume_mm3": 79.55750699510192,
+      "the_channel_in_the_bore_mm3": 0.0,
+      "the_ok": true
+    },
+    {
+      "the_joint": 23,
+      "the_n_solids": 1,
+      "the_core_in_the_bore_mm3": 0.0,
+      "the_channel_outside_mm3": 2.1366332224499445,
+      "the_channel_volume_mm3": 191.69866733953916,
+      "the_channel_in_the_bore_mm3": 0.0,
+      "the_ok": false
+    },
+    {
+      "the_joint": 29,
+      "the_n_solids": 1,
+      "the_core_in_the_bore_mm3": 0.0,
+      "the_channel_outside_mm3": null,
+      "the_channel_volume_mm3": null,
+      "the_channel_in_the_bore_mm3": null,
+      "the_ok": false
+    }
+  ],
+  "the_control": {
+    "the_joint": 28,
+    "the_collision_mm3": null,
+    "the_ok": false
+  }
+}
