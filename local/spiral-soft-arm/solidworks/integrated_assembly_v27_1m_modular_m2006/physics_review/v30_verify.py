@@ -41,6 +41,7 @@ RUN:  python.exe -X utf8 v30_verify.py
 """
 from __future__ import annotations
 
+import gc
 import json
 import math
 import sys
@@ -61,6 +62,32 @@ import v30_layout as vl
 import v30_spine as vs
 import _v29_cad as cad
 import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
+
+
+def _the_report_memory(where: str) -> None:
+    """*** REPORT THE MEMORY, *** AND **COLLECT** WHAT IS **FREE**. ***
+
+    *** (2026-12-05) *** THIS VERIFY WAS **KILLED BY WINDOWS** (*** the
+    *** event log's 2004, *** 5.59 GB ***) *** IN THE MIDDLE OF SECTION
+    *** 5, *** WHICH IS THE **96 BOOLEAN INTERSECTIONS** *** OVER THE
+    *** **33 DRUMS**. *** *** AND A PROCESS THAT VANISHES LEAVES **NO
+    *** *** TRACE**: *** THE LOG's LAST LINE IS THE MATRIX's HEADER, *** AND
+    *** *** THAT SAYS **NOTHING** ABOUT **WHERE** IT DIED. *** *** SO THE
+    *** *** MEMORY GOES **INTO THE LOG**, *** AT EVERY PHASE BOUNDARY.
+
+    *** AND `gc.collect()` IS **NOT** COSMETIC: *** OCC's BOOLEANS LEAVE
+    *** *** PYTHON OBJECTS HOLDING **C** MEMORY, *** AND WITHOUT THE
+    *** *** COLLECT THE PHASES' TEMPORARIES **ACCUMULATE** *** AND THE
+    *** *** PEAK GROWS WITH EVERY SECTION.
+    """
+    gc.collect()
+    try:
+        import psutil
+        _mb = psutil.Process().memory_info().rss / (1024.0 * 1024.0)
+    except Exception:
+        _mb = float("nan")
+    print("     *** the memory at %-28s %8.1f MB ***" % (where, _mb))
+
 
 E = vconst.E
 STRENGTH = vconst.STRENGTH
@@ -530,6 +557,7 @@ def main() -> int:
     print()
 
     # ---- 5. the drums against each other --------------------------------
+    _the_report_memory("before section 5")
     print("  5. THE DRUMS AGAINST EACH OTHER, IN THE CURLED STATE")
     print()
     print("     %-5s %14s %14s %14s"
@@ -710,6 +738,7 @@ def main() -> int:
     # pre-fix faces are a KNOWN-BAD case with a KNOWN boolean answer
     # (joints 0 and 7 overlap, joint 13 does not).  So the criterion
     # must PREDICT the known-bad overlap, or it is not discriminating.
+    _the_report_memory("before section 5b")
     print("  5b. THE ANALYTIC JOINT CRITERION, AGAINST THE BOOLEAN")
     print()
 
@@ -854,6 +883,7 @@ def main() -> int:
     print()
 
     # ---- 6. the law ------------------------------------------------------
+    _the_report_memory("before section 6")
     print("  6. THE CORE's LAW")
     print()
     tensions = vl.the_tensions(n, lay.dtheta_deg)

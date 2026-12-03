@@ -46,6 +46,7 @@ Run:  python.exe -X utf8 v30_cad.py
 """
 from __future__ import annotations
 
+import gc
 import json
 import math
 import sys
@@ -131,6 +132,31 @@ def the_spine_stations(spine, lay, j, n=9):
 #     channel's law and the cavity's constants. Change any of them and
 #     every cached drum is stale, which is exactly right.
 _CACHE_DIR = HERE / "_v30_cache"
+
+
+def _the_report_memory(where: str) -> None:
+    """*** REPORT THE MEMORY, *** AND **COLLECT** WHAT IS **FREE**. ***
+
+    *** (2026-12-05) *** WINDOWS KILLED THIS CAD AT **4.45 GB** *** ON
+    *** 2026-12-05 (*** the event log's 2004 ***), *** AND THE ONLY
+    *** TRACE OF IT WAS **THE PROCESS VANISHING**. *** *** AND A
+    *** PROCESS THAT VANISHES LEAVES **NOTHING** TO READ: *** THE LOG's
+    *** LAST LINE IS "BUILDING THE DRUMS", *** WHICH SAYS **NOTHING**
+    *** ABOUT **WHERE** IT DIED. *** *** AND **THEREFORE** THE MEMORY
+    *** GOES **INTO THE LOG**, *** AT EVERY PHASE BOUNDARY, *** SO THAT
+    *** THE NEXT RUN SAYS **HOW FAR IT GOT** AND **HOW BIG IT WAS**.
+
+    *** AND `gc.collect()` IS **NOT** A COSMETIC: *** OCC's BOOLEANS
+    *** LEAVE **PYTHON** OBJECTS HOLDING **C** MEMORY, *** AND WITHOUT
+    *** THE COLLECT THE PHASES' TEMPORARIES **ACCUMULATE**.
+    """
+    gc.collect()
+    try:
+        import psutil
+        _mb = psutil.Process().memory_info().rss / (1024.0 * 1024.0)
+    except Exception:
+        _mb = float("nan")
+    print("     *** the memory at %-28s %8.1f MB ***" % (where, _mb))
 
 
 def _the_signature(lay, j, r_face, r_bore) -> str:
@@ -780,6 +806,16 @@ def main() -> int:
     # ---- build the drums ------------------------------------------------
     print("  BUILDING THE DRUMS (the V30's truncated barrels on the spine)")
     print()
+    # *** (2026-12-05) *** THE MEMORY IS **A CONSTRAINT** HERE, *** AND
+    # *** IT IS **NOT** SATISFIED BY THE DISK CACHE. *** The 33 drums
+    # *** are ALL HELD IN ONE LIST, *** AND THE 32 DRUM-TO-DRUM BOOLEANS
+    # *** EACH ADD A TEMPORARY, *** SO THE PEAK IS **ABOVE** WHAT THE
+    # *** BOOLEANS THEMSELVES NEED. *** AND ON 2026-12-05 **WINDOWS
+    # *** KILLED THIS PROCESS** (*** the event log's 2004, *** 4.45 GB
+    # *** ***) *** WHILE **ANOTHER** JOB **ALSO** RAN ON THE MACHINE.
+    # *** SO THE REPORT IS **IN THE LOG**, *** NOT ONLY IN A PROFILER:
+    # *** *** A RUN THAT DIES LEAVES **A NUMBER** TO LOOK AT.
+    _the_report_memory("before the drums")
     solids = []
     rows = []
     # *** THE GEOMETRY COMES FROM THE SHARED LAYOUT. *** The old code
@@ -858,6 +894,7 @@ def main() -> int:
                  len(the_groove_failures)))
     print()
 
+    _the_report_memory("after the groove")
     vol = sum(s.Volume() for s in solids)
     print("     the total volume %10.1f mm^3  (%.2f g in TPU 95A)"
           % (vol, vol * 1.21e-3))
@@ -894,9 +931,9 @@ def main() -> int:
         if v == v and v > worst:
             worst = v
             worst_j = j
+    _the_report_memory("after the drum-to-drum booleans")
     if the_boolean_failures:
-        print("     *** %d of the %d BOOLEANS FAILED -- the interference "
-              "was NOT measured ***" % (len(the_boolean_failures),
+        print("     *** %d of the %d BOOLEANS FAILED -- the interference "              "was NOT measured ***" % (len(the_boolean_failures),
                                         len(the_all_vols)))
     else:
         print("     the worst drum-to-drum interference: %.6f mm3 (at %d)"
