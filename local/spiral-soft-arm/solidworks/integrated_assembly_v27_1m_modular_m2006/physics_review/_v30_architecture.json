@@ -1,340 +1,428 @@
 {
-  "the_topology": "B",
-  "the_total_curl_deg": 1229.999999999953,
-  "the_worst_stress_mpa": 18.47506105190911,
-  "the_margin": 1.8944457017847471,
-  "the_tip_core_r_mm": 0.8244665225217529,
-  "the_root_core_r_mm": 13.27526523379853,
-  "the_root_tension_n": 51.14754098360656,
-  "the_root_motor_torque_nm": 0.78,
-  "the_rows": [
-    {
-      "the_unit": 0,
-      "r": 0.8244665225217529,
-      "r_v29": 0.7910699695003178,
-      "the_angle": 29.999999999997925,
-      "the_stress": 13.268257073556164
-    },
-    {
-      "the_unit": 1,
-      "r": 1.0053536596376962,
-      "r_v29": 0.8350782981002898,
-      "the_angle": 29.999999999998668,
-      "the_stress": 15.751567373418517
-    },
-    {
-      "the_unit": 2,
-      "r": 1.147609921310656,
-      "r_v29": 0.8824591630646764,
-      "the_angle": 29.999999999998323,
-      "the_stress": 17.12594297738336
-    },
-    {
-      "the_unit": 3,
-      "r": 1.276662789867306,
-      "r_v29": 0.9329428583465098,
-      "the_angle": 29.999999999993808,
-      "the_stress": 17.912716582806187
-    },
-    {
-      "the_unit": 4,
-      "r": 1.4011625606094402,
-      "r_v29": 0.9865370720125085,
-      "the_angle": 29.999999999998263,
-      "the_stress": 18.322948572241938
-    },
-    {
-      "the_unit": 5,
-      "r": 1.5251782008143282,
-      "r_v29": 1.0433459433923131,
-      "the_angle": 29.99999999999774,
-      "the_stress": 18.47506105190911
-    },
-    {
-      "the_unit": 6,
-      "r": 1.6509988649585077,
-      "r_v29": 1.1035206776318602,
-      "the_angle": 29.999999999997847,
-      "the_stress": 18.445943695483535
-    },
-    {
-      "the_unit": 7,
-      "r": 1.7800909379909087,
-      "r_v29": 1.1672412999356039,
-      "the_angle": 29.99999999999833,
-      "the_stress": 18.28901968573311
-    },
-    {
-      "the_unit": 8,
-      "r": 1.9135022884109572,
-      "r_v29": 1.2347090341423128,
-      "the_angle": 29.999999999998902,
-      "the_stress": 18.042572612107335
-    },
-    {
-      "the_unit": 9,
-      "r": 2.052057055714229,
-      "r_v29": 1.3061431107957442,
-      "the_angle": 29.999999999995335,
-      "the_stress": 17.73441349743242
-    },
-    {
-      "the_unit": 10,
-      "r": 2.196458196123767,
-      "r_v29": 1.3817796726718719,
-      "the_angle": 29.999999999997364,
-      "the_stress": 17.384858512040704
-    },
-    {
-      "the_unit": 11,
-      "r": 2.34734509686635,
-      "r_v29": 1.4618717688926426,
-      "the_angle": 29.999999999998604,
-      "the_stress": 17.008773683532308
-    },
-    {
-      "the_unit": 12,
-      "r": 2.505327738147116,
-      "r_v29": 1.5466899619778236,
-      "the_angle": 29.999999999999304,
-      "the_stress": 16.61703163227519
-    },
-    {
-      "the_unit": 13,
-      "r": 2.671008011197664,
-      "r_v29": 1.6365233127591403,
-      "the_angle": 29.99999999999697,
-      "the_stress": 16.217567405030852
-    },
-    {
-      "the_unit": 14,
-      "r": 2.8449937627593487,
-      "r_v29": 1.7316806253627302,
-      "the_angle": 29.999999999998476,
-      "the_stress": 15.816149850890117
-    },
-    {
-      "the_unit": 15,
-      "r": 3.0279086291740382,
-      "r_v29": 1.8324918947945181,
-      "the_angle": 29.999999999999236,
-      "the_stress": 15.4169474969348
-    },
-    {
-      "the_unit": 16,
-      "r": 3.2203994079040927,
-      "r_v29": 1.9393099319596907,
-      "the_angle": 29.999999999999623,
-      "the_stress": 15.022944822109668
-    },
-    {
-      "the_unit": 17,
-      "r": 3.4231419962144596,
-      "r_v29": 2.052512158849856,
-      "the_angle": 29.999999999998025,
-      "the_stress": 14.636249243391317
-    },
-    {
-      "the_unit": 18,
-      "r": 3.63684652244816,
-      "r_v29": 2.172502576933868,
-      "the_angle": 29.99999999999898,
-      "the_stress": 14.258318090962613
-    },
-    {
-      "the_unit": 19,
-      "r": 3.862262062070003,
-      "r_v29": 2.299713918006878,
-      "the_angle": 29.999999999999478,
-      "the_stress": 13.89012688347952
-    },
-    {
-      "the_unit": 20,
-      "r": 4.100181193426108,
-      "r_v29": 2.434609990753794,
-      "the_angle": 29.999999999999723,
-      "the_stress": 13.532294432699594
-    },
-    {
-      "the_unit": 21,
-      "r": 4.351444566223203,
-      "r_v29": 2.5776882390768154,
-      "the_angle": 29.999999999998145,
-      "the_stress": 13.185176106558048
-    },
-    {
-      "the_unit": 22,
-      "r": 4.616945606305519,
-      "r_v29": 2.7294825303727377,
-      "the_angle": 29.999999999999005,
-      "the_stress": 12.848933529902164
-    },
-    {
-      "the_unit": 23,
-      "r": 4.897635450402692,
-      "r_v29": 2.8905661937250753,
-      "the_angle": 29.99999999999944,
-      "the_stress": 12.523586787643644
-    },
-    {
-      "the_unit": 24,
-      "r": 5.19452818654602,
-      "r_v29": 3.0615553295650995,
-      "the_angle": 29.99999999999969,
-      "the_stress": 12.209053586156152
-    },
-    {
-      "the_unit": 25,
-      "r": 5.508706465312199,
-      "r_v29": 3.243112413827706,
-      "the_angle": 29.999999999999844,
-      "the_stress": 11.905178657787463
-    },
-    {
-      "the_unit": 26,
-      "r": 5.841327541190211,
-      "r_v29": 3.435950221103969,
-      "the_angle": 29.999999999999904,
-      "the_stress": 11.611755839367785
-    },
-    {
-      "the_unit": 27,
-      "r": 6.193629800657161,
-      "r_v29": 3.640836092369471,
-      "the_angle": 29.999999999999083,
-      "the_stress": 11.328544629999543
-    },
-    {
-      "the_unit": 28,
-      "r": 6.5669398321305,
-      "r_v29": 3.858596575860233,
-      "the_angle": 29.999999999999456,
-      "the_stress": 11.055282577825942
-    },
-    {
-      "the_unit": 29,
-      "r": 6.962680096499662,
-      "r_v29": 4.090122462084396,
-      "the_angle": 29.999999999999673,
-      "the_stress": 10.791694491302673
-    },
-    {
-      "the_unit": 30,
-      "r": 7.382377241832274,
-      "r_v29": 4.336374283130988,
-      "the_angle": 29.999999999999808,
-      "the_stress": 10.53749929898047
-    },
-    {
-      "the_unit": 31,
-      "r": 7.827671194926974,
-      "r_v29": 4.598388091362346,
-      "the_angle": 29.999999999999897,
-      "the_stress": 10.29241481088272
-    },
-    {
-      "the_unit": 32,
-      "r": 8.300324703790027,
-      "r_v29": 4.877282699507123,
-      "the_angle": 29.999999999999922,
-      "the_stress": 10.056162371688245
-    },
-    {
-      "the_unit": 33,
-      "r": 8.802235432801712,
-      "r_v29": 5.174262322424778,
-      "the_angle": 29.99999999999996,
-      "the_stress": 9.828464190130891
-    },
-    {
-      "the_unit": 34,
-      "r": 9.335440004357615,
-      "r_v29": 5.490646810663023,
-      "the_angle": 29.99999999999936,
-      "the_stress": 9.609070046337077
-    },
-    {
-      "the_unit": 35,
-      "r": 9.902165741244277,
-      "r_v29": 5.827760506835984,
-      "the_angle": 29.9999999999996,
-      "the_stress": 9.397638138658372
-    },
-    {
-      "the_unit": 36,
-      "r": 10.50464073233388,
-      "r_v29": 6.18756457941658,
-      "the_angle": 29.99999999999972,
-      "the_stress": 9.194311620525479
-    },
-    {
-      "the_unit": 37,
-      "r": 11.146162076901756,
-      "r_v29": 6.569416058283882,
-      "the_angle": 29.999999999999833,
-      "the_stress": 8.996967596058154
-    },
-    {
-      "the_unit": 38,
-      "r": 11.825688525730296,
-      "r_v29": 6.986928856358785,
-      "the_angle": 29.999999999999883,
-      "the_stress": 8.814294203668382
-    },
-    {
-      "the_unit": 39,
-      "r": 12.56600819297295,
-      "r_v29": 7.380030951186565,
-      "the_angle": 29.99999999999993,
-      "the_stress": 8.60321465669411
-    },
-    {
-      "the_unit": 40,
-      "r": 13.27526523379853,
-      "r_v29": 8.05349248520762,
-      "the_angle": 29.999999999999932,
-      "the_stress": 8.554972236431327
-    }
-  ],
+  "the_ok": true,
+  "the_n_checks": 30,
+  "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_check": "the core's radius must REPRODUCE the 30 deg turn at every joint -- the accumulated law, computed back from the radius the layout gives",
-      "the_expect": "30 deg at every joint, the worst error < 0.001 deg",
-      "the_got": "the worst error 0.000000 deg (at the unit 3)",
-      "the_pass": true
-    },
-    {
-      "the_check": "the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
-      "the_expect": "1230.0000 deg",
-      "the_got": "1230.0000 deg",
-      "the_pass": true
-    },
-    {
-      "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1",
-      "the_expect": "< 35 MPa, the margin > 1",
-      "the_got": "18.48 MPa, the margin 1.89x",
-      "the_pass": true
-    },
-    {
-      "the_check": "the ACCUMULATED core must be FATTER than the V29's LOCAL core at every joint -- the cost of the correct law",
-      "the_expect": "41 of 41 joints fatter",
-      "the_got": "41 of 41 joints fatter",
-      "the_pass": true
-    },
-    {
-      "the_check": "topology (A) must be IMPOSSIBLE -- its stress must exceed the strength in BOTH TPU grades, so topology (B) is not a preference but a necessity",
-      "the_expect": "> 35 MPa in both 95A and 85A",
-      "the_got": "185.6 MPa in 95A, 83.0 MPa in 85A",
-      "the_pass": true
-    },
-    {
-      "the_check": "the NEGATIVE CONTROL: the law check must be able to FAIL -- fattening the core by 2 %% must make at least one joint miss 30 deg",
-      "the_expect": "at least one joint misses",
-      "the_got": "41 joints miss",
-      "the_pass": true
+      "the_name": "the NEGATIVE CONTROL: relaxing one of the three demands must close the contradiction",
+      "the_expect": "both relaxations close it",
+      "the_got": "-5.1353 mm and -5.1353 mm"
     }
   ],
-  "the_ok": true,
-  "the_n_checks": 6,
-  "the_n_failures": 0
+  "the_rows": [
+    {
+      "the_joint": 0,
+      "the_sag_mm": 4.285422448631537,
+      "the_channel_axis_mm": 4.812486849417836,
+      "the_channel_radius_mm": 0.5052028539240979,
+      "the_profile_mm": 8.000000000000004,
+      "the_need_mm": 9.603112151973471,
+      "the_shortfall_mm": 1.603112151973468,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 4.285422448631537,
+      "the_free_span_now_mm": 20.484186703891904,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 5.325926167872517,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9611544240840806
+    },
+    {
+      "the_joint": 1,
+      "the_sag_mm": 4.472982088033114,
+      "the_channel_axis_mm": 5.164358356439701,
+      "the_channel_radius_mm": 0.5166490436070582,
+      "the_profile_mm": 8.536204110165059,
+      "the_need_mm": 10.153989488079874,
+      "the_shortfall_mm": 1.6177853779148155,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 4.472982088033114,
+      "the_free_span_now_mm": 21.64131809100685,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 5.737256222761115,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9421811351401943
+    },
+    {
+      "the_joint": 2,
+      "the_sag_mm": 4.708516625767216,
+      "the_channel_axis_mm": 5.543872419561287,
+      "the_channel_radius_mm": 0.5288613908361679,
+      "the_profile_mm": 9.108347576299852,
+      "the_need_mm": 10.78125043616467,
+      "the_shortfall_mm": 1.6729028598648181,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 4.708516625767216,
+      "the_free_span_now_mm": 22.954002015562008,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 6.158050228451024,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9306679815959065
+    },
+    {
+      "the_joint": 3,
+      "the_sag_mm": 4.98050641032402,
+      "the_channel_axis_mm": 5.953456444343384,
+      "the_channel_radius_mm": 0.5418955699858887,
+      "the_profile_mm": 9.71883925220284,
+      "the_need_mm": 11.475858424653293,
+      "the_shortfall_mm": 1.7570191724504518,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 4.98050641032402,
+      "the_free_span_now_mm": 24.400211234255824,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 6.596350816165671,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9232906514031898
+    },
+    {
+      "the_joint": 4,
+      "the_sag_mm": 5.283736930316399,
+      "the_channel_axis_mm": 6.3957764410369276,
+      "the_channel_radius_mm": 0.5558092564484137,
+      "the_profile_mm": 10.370249446335922,
+      "the_need_mm": 12.235322627801741,
+      "the_shortfall_mm": 1.865073181465819,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 5.283736930316399,
+      "the_free_span_now_mm": 25.971556004126573,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 7.056917882292885,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9184101034147305
+    },
+    {
+      "the_joint": 5,
+      "the_sag_mm": 5.616645223310745,
+      "the_channel_axis_mm": 6.873763162447397,
+      "the_channel_radius_mm": 0.5706624241758382,
+      "the_profile_mm": 11.065320743406193,
+      "the_need_mm": 13.06107080993398,
+      "the_shortfall_mm": 1.995750066527787,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 5.616645223310745,
+      "the_free_span_now_mm": 27.668485113607623,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 7.543201848102506,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9152030568067469
+    },
+    {
+      "the_joint": 6,
+      "the_sag_mm": 5.9790718017950395,
+      "the_channel_axis_mm": 7.390644669734788,
+      "the_channel_radius_mm": 0.5865185821211799,
+      "the_profile_mm": 11.80697955126983,
+      "the_need_mm": 13.956235053651007,
+      "the_shortfall_mm": 2.149255502381177,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 5.9790718017950395,
+      "the_free_span_now_mm": 29.49479015976917,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 8.05811167257459,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9131808031217425
+    },
+    {
+      "the_joint": 7,
+      "the_sag_mm": 6.371604095416979,
+      "the_channel_axis_mm": 7.94998093696961,
+      "the_channel_radius_mm": 0.6034452746811627,
+      "the_profile_mm": 12.598348421773032,
+      "the_need_mm": 14.925030307067752,
+      "the_shortfall_mm": 2.32668188529472,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 6.371604095416979,
+      "the_free_span_now_mm": 31.45614284248012,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 8.60433523771935,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9120272290496314
+    },
+    {
+      "the_joint": 8,
+      "the_sag_mm": 6.795296252364136,
+      "the_channel_axis_mm": 8.555702401541055,
+      "the_channel_radius_mm": 0.6215144589248254,
+      "the_profile_mm": 13.442759197403802,
+      "the_need_mm": 15.972513112830015,
+      "the_shortfall_mm": 2.5297539154262125,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 6.795296252364136,
+      "the_free_span_now_mm": 33.559500738685486,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 9.184496956042128,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9115253345400252
+    },
+    {
+      "the_joint": 9,
+      "the_sag_mm": 7.2515357741270225,
+      "the_channel_axis_mm": 9.212153204865006,
+      "the_channel_radius_mm": 0.6408028494770313,
+      "the_profile_mm": 14.34376703910468,
+      "the_need_mm": 17.104491828469058,
+      "the_shortfall_mm": 2.760724789364378,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 7.2515357741270225,
+      "the_free_span_now_mm": 35.81284244639429,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 9.801245223798443,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9115196570744353
+    },
+    {
+      "the_joint": 10,
+      "the_sag_mm": 7.741975077295948,
+      "the_channel_axis_mm": 9.924139818928984,
+      "the_channel_radius_mm": 0.6613922627325272,
+      "the_profile_mm": 15.305165394306925,
+      "the_need_mm": 18.32750715895746,
+      "the_shortfall_mm": 3.022341764650534,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 7.741975077295948,
+      "the_free_span_now_mm": 38.22504504780168,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 10.45730652492881,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9118952042075943
+    },
+    {
+      "the_joint": 11,
+      "the_sag_mm": 8.268495349440801,
+      "the_channel_axis_mm": 10.696985797829244,
+      "the_channel_radius_mm": 0.683369972982556,
+      "the_profile_mm": 16.331001968204845,
+      "the_need_mm": 19.648851120252605,
+      "the_shortfall_mm": 3.31784915204776,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 8.268495349440801,
+      "the_free_span_now_mm": 40.80583177136245,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 11.155522506475414,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.912564802317389
+    },
+    {
+      "the_joint": 12,
+      "the_sag_mm": 8.833187959877645,
+      "the_channel_axis_mm": 11.53659347644347,
+      "the_channel_radius_mm": 0.7068290866847646,
+      "the_profile_mm": 17.425595765512973,
+      "the_need_mm": 21.076610523005876,
+      "the_shortfall_mm": 3.651014757492902,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 8.833187959877645,
+      "the_free_span_now_mm": 43.56575806533909,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 11.89887794579659,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.913461078992754
+    },
+    {
+      "the_joint": 13,
+      "the_sag_mm": 9.438346156276433,
+      "the_channel_axis_mm": 12.449513542936211,
+      "the_channel_radius_mm": 0.7318689386674359,
+      "the_profile_mm": 18.59355527445583,
+      "the_need_mm": 22.61972863788008,
+      "the_shortfall_mm": 4.026173363424249,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 9.438346156276433,
+      "the_free_span_now_mm": 46.51622073247089,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 12.690523744963938,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9145311565563607
+    },
+    {
+      "the_joint": 14,
+      "the_sag_mm": 10.086463209372486,
+      "the_channel_axis_mm": 13.443023534432454,
+      "the_channel_radius_mm": 0.7585955130563589,
+      "the_profile_mm": 19.839797869548867,
+      "the_need_mm": 24.288082256861298,
+      "the_shortfall_mm": 4.44828438731243,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 10.086463209372486,
+      "the_free_span_now_mm": 49.6694821818533,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 13.5337972486881,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9157330124949117
+    },
+    {
+      "the_joint": 15,
+      "the_sag_mm": 10.78023486664178,
+      "the_channel_axis_mm": 14.525216446175312,
+      "the_channel_radius_mm": 0.7871218912981292,
+      "the_profile_mm": 21.169570514860872,
+      "the_need_mm": 26.09257320411522,
+      "the_shortfall_mm": 4.923002689254346,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 10.78023486664178,
+      "the_free_span_now_mm": 53.038705482514295,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 14.432241244636842,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9170329073901
+    },
+    {
+      "the_joint": 16,
+      "the_sag_mm": 11.522564885918813,
+      "the_channel_axis_mm": 15.70510080552689,
+      "the_channel_radius_mm": 0.8175687295116192,
+      "the_profile_mm": 22.588471854923043,
+      "the_need_mm": 28.04523442095732,
+      "the_shortfall_mm": 5.4567625660342784,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 11.522564885918813,
+      "the_free_span_now_mm": 56.63799775458324,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 15.389622437963409,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9184035233331034
+    },
+    {
+      "the_joint": 17,
+      "the_sag_mm": 12.316572850982826,
+      "the_channel_axis_mm": 16.992713745415347,
+      "the_channel_radius_mm": 0.8500647673546253,
+      "the_profile_mm": 24.10247578629272,
+      "the_need_mm": 30.159351363752798,
+      "the_shortfall_mm": 6.056875577460076,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 12.316572850982826,
+      "the_free_span_now_mm": 60.48246069926786,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 16.40995019174958,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.919822576457077
+    },
+    {
+      "the_joint": 18,
+      "the_sag_mm": 13.165604129418865,
+      "the_channel_axis_mm": 18.39924882172681,
+      "the_channel_radius_mm": 0.8847473708024608,
+      "the_profile_mm": 25.717956609013214,
+      "the_need_mm": 32.44960032194813,
+      "the_shortfall_mm": 6.731643712934918,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 13.165604129418865,
+      "the_free_span_now_mm": 64.58824649629277,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 17.497494592080397,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.921271820911377
+    },
+    {
+      "the_joint": 19,
+      "the_sag_mm": 14.073240025002606,
+      "the_channel_axis_mm": 19.937200550348756,
+      "the_channel_radius_mm": 0.9217631104964585,
+      "the_profile_mm": 27.44171586386313,
+      "the_need_mm": 34.93220368584782,
+      "the_shortfall_mm": 7.490487821984686,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 14.073240025002606,
+      "the_free_span_now_mm": 68.9726240308862,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 18.656811221966713,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9227360354966208
+    },
+    {
+      "the_joint": 20,
+      "the_sag_mm": 15.043316972105268,
+      "the_channel_axis_mm": 21.62052794636187,
+      "the_channel_radius_mm": 0.961268381944967,
+      "the_profile_mm": 29.28101096838627,
+      "the_need_mm": 37.62511330041211,
+      "the_shortfall_mm": 8.344102332025841,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 15.043316972105268,
+      "the_free_span_now_mm": 73.65402643791164,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 19.8927346377264,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9242035077574886
+    },
+    {
+      "the_joint": 21,
+      "the_sag_mm": 16.07990625126167,
+      "the_channel_axis_mm": 23.46483944592763,
+      "the_channel_radius_mm": 1.003430049820207,
+      "the_profile_mm": 31.24358577226586,
+      "the_need_mm": 40.54817574700951,
+      "the_shortfall_mm": 9.30458997474365,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 16.07990625126167,
+      "the_free_span_now_mm": 78.65223475728594,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 21.210545930693634,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9256600031379612
+    },
+    {
+      "the_joint": 22,
+      "the_sag_mm": 17.187514036098747,
+      "the_channel_axis_mm": 25.487603140082502,
+      "the_channel_radius_mm": 1.0484262285288466,
+      "the_profile_mm": 33.33770316068879,
+      "the_need_mm": 43.72354340471009,
+      "the_shortfall_mm": 10.385840244021303,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 17.187514036098747,
+      "the_free_span_now_mm": 83.98786842826661,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 22.615214684110725,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.92711628851132
+    },
+    {
+      "the_joint": 23,
+      "the_sag_mm": 18.370109851519004,
+      "the_channel_axis_mm": 27.708379795829792,
+      "the_channel_radius_mm": 1.0964466162553907,
+      "the_profile_mm": 35.572179842966776,
+      "the_need_mm": 47.17493626360419,
+      "the_shortfall_mm": 11.602756420637412,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 18.370109851519004,
+      "the_free_span_now_mm": 89.68561895649714,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 24.115600593229978,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9284676752398133
+    },
+    {
+      "the_joint": 24,
+      "the_sag_mm": 19.63642698725667,
+      "the_channel_axis_mm": 30.149115687516364,
+      "the_channel_radius_mm": 1.1476955175589438,
+      "the_profile_mm": 37.95642347288293,
+      "the_need_mm": 50.93323819233198,
+      "the_shortfall_mm": 12.976814719449045,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 19.63642698725667,
+      "the_free_span_now_mm": 95.75753877593418,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 25.70217692489151,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9301965414411433
+    },
+    {
+      "the_joint": 25,
+      "the_sag_mm": 20.971794510745607,
+      "the_channel_axis_mm": 32.8343100845685,
+      "the_channel_radius_mm": 1.2023808410739458,
+      "the_profile_mm": 40.5004722570486,
+      "the_need_mm": 55.00848543638806,
+      "the_shortfall_mm": 14.508013179339457,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 20.971794510745607,
+      "the_free_span_now_mm": 102.29270536368799,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 27.46597457880686,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.929855648836207
+    },
+    {
+      "the_joint": 26,
+      "the_sag_mm": 22.488353018772177,
+      "the_channel_axis_mm": 35.79213972976655,
+      "the_channel_radius_mm": 1.2607781946506547,
+      "the_profile_mm": 43.21503721803052,
+      "the_need_mm": 59.541270943189375,
+      "the_shortfall_mm": 16.326233725158858,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 22.488353018772177,
+      "the_free_span_now_mm": 108.98150855974588,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 28.96633772137578,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.93967787801028
+    },
+    {
+      "the_joint": 27,
+      "the_sag_mm": 23.626077789663825,
+      "the_channel_axis_mm": 39.05046428160362,
+      "the_channel_radius_mm": 1.3228984261327548,
+      "the_profile_mm": 46.11154729018597,
+      "the_need_mm": 63.999440497400194,
+      "the_shortfall_mm": 17.887893207214226,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 23.626077789663825,
+      "the_free_span_now_mm": 117.68361364904732,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 32.62413652559849,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.8992777689415055
+    },
+    {
+      "the_joint": 28,
+      "the_sag_mm": 27.227234072270875,
+      "the_channel_axis_mm": 42.67571224584341,
+      "the_channel_radius_mm": 1.3911792879141958,
+      "the_profile_mm": 49.20219743806946,
+      "the_need_mm": 71.29412560602849,
+      "the_shortfall_mm": 22.091928167959026,
+      "the_contradiction": true,
+      "the_drum_fatter_if_centred_on_the_core_mm": 27.227234072270875,
+      "the_free_span_now_mm": 128.36464029361696,
+      "the_free_span_if_the_bend_moved_to_the_gaps_mm": 32.62413652559849,
+      "the_stress_multiplier_if_the_bend_moved_to_the_gaps": 1.9835958506092224
+    }
+  ],
+  "the_control": {
+    "the_joint": 28,
+    "the_n_contradicting": 29,
+    "the_shortfall_mm": 22.091928167959026,
+    "the_closed_by_centring_on_the_core_mm": -5.135305904311849,
+    "the_closed_by_straightening_the_core_mm": -5.135305904311856,
+    "the_ok": true
+  }
 }
