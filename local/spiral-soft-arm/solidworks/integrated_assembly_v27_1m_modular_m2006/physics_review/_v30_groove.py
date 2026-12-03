@@ -251,13 +251,38 @@ def the_groove_solid(lay, spine, azimuth_deg, n_stations=25,
 
 
 def the_groove(lay, spine, n_stations=25):
-    """ALL THREE grooves, fused."""
+    """ALL THREE grooves, fused.
+
+    *** *** (2026-12-05) *** **DO NOT CALL THIS ON THE 33-UNIT POINT.**
+    *** *** THE FUSION OF **THREE FULL-LENGTH** GROOVE SOLIDS IS **THE
+    *** *** MEMORY PEAK** OF THE WHOLE CAD: *** THE FUSED SOLID TOOK
+    *** *** **15.9 GB** OF PRIVATE MEMORY, *** AND WINDOWS'S OOM KILLER
+    *** *** TOOK THE CAD AT **4.45 GB** *** WITH IT IN HAND.
+
+    *** *** AND THE FUSION IS **NOT NEEDED**: *** THE THREE GROOVES SIT
+    *** *** AT **THREE DIFFERENT AZIMUTHS**, *** AND A `cut` DOES NOT NEED
+    *** *** THE CUTTER TO BE A SINGLE SOLID: *** IT NEEDS **A** SOLID THAT
+    *** *** REMOVES **THE RIGHT MATERIAL**. *** *** SO THE CAD NOW CUTS
+    *** *** **ONE AZIMUTH AT A TIME**. *** SEE
+    *** *** [[the-oom-killer-leaves-no-trace-in-the-log]].
+    """
     import _v29_cad as cad
     out = None
     for azimuth in cad.CABLE_AZIMUTHS_DEG:
         g = the_groove_solid(lay, spine, azimuth, n_stations)
         out = g if out is None else out.fuse(g)
     return out
+
+
+def the_grooves(lay, spine, n_stations=25):
+    """THE THREE GROOVE SOLIDS, **ONE AT A TIME**, **NOT FUSED**.
+
+    *** THE MEMORY-SAFE FORM. *** SEE `the_groove`'s DOCSTRING FOR WHY
+    *** THE FUSION IS THE PEAK.
+    """
+    import _v29_cad as cad
+    return [the_groove_solid(lay, spine, azimuth, n_stations)
+            for azimuth in cad.CABLE_AZIMUTHS_DEG]
 
 
 def the_self_check(lay=None, spine=None) -> int:

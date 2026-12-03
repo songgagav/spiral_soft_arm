@@ -862,36 +862,50 @@ def main() -> int:
     print("  THE GLOBAL GROOVE (one slot along the whole spine)")
     print()
     the_groove_failures = []
+    # *** (2026-12-05) *** THE THREE GROOVES ARE CUT **ONE AT A TIME**,
+    # *** *** **NOT** FUSED. *** THE FUSION OF THREE FULL-LENGTH GROOVE
+    # *** *** SOLIDS TOOK **15.9 GB** OF PRIVATE MEMORY *** AND WINDOWS'S
+    # *** *** OOM KILLER TOOK THE CAD AT **4.45 GB** *** WITH IT IN HAND.
+    # *** *** AND THE FUSION BUYS **NOTHING**: *** THE THREE GROOVES ARE
+    # *** *** AT THREE DIFFERENT AZIMUTHS, *** AND A `cut` NEEDS **A**
+    # *** *** SOLID THAT REMOVES THE RIGHT MATERIAL, *** NOT A SINGLE ONE.
+    # *** *** SEE [[the-oom-killer-leaves-no-trace-in-the-log]].
     try:
-        _g = _groove.the_groove(lay, spine)
-        _g_v = _g.Volume()
-        print("     the groove's volume %10.1f mm^3, %d solid(s)"
-              % (_g_v, len(_g.Solids())))
+        _grooves = _groove.the_grooves(lay, spine)
     except Exception as e:
-        _g = None
-        _g_v = -1.0
+        _grooves = []
         the_groove_failures.append("the groove's build: %s" % e)
         print("     *** THE GROOVE's BUILD FAILED: %s" % e)
-    if _g is not None:
+    _g_v = 0.0
+    for _gi, _g in enumerate(_grooves):
+        _g_v += _g.Volume()
         for j, s in enumerate(solids):
             _before = s.Volume()
             try:
                 _after = s.cut(_g)
                 _v = _after.Volume()
                 if _after is None or abs(_v - _before) < 1e-9:
-                    the_groove_failures.append("the drum %d: the cut did "
-                                               "not remove anything" % j)
+                    the_groove_failures.append("the drum %d, the groove %d: the cut did "
+                                               "not remove anything"
+                                               % (j, _gi))
                     print("     *** THE GROOVE's CUT DID NOTHING ON THE "
-                          "DRUM %d" % j)
+                          "DRUM %d (the groove %d)" % (j, _gi))
                     continue
                 solids[j] = _after
             except Exception as e:
-                the_groove_failures.append("the drum %d: %s" % (j, e))
+                the_groove_failures.append("the drum %d, the groove %d: %s"
+                                            % (j, _gi, e))
                 print("     *** THE GROOVE's CUT FAILED ON THE DRUM %d: %s"
                       % (j, e))
-        print("     the groove cut from %d drums, %d failure(s)"
-              % (len(solids) - len(the_groove_failures),
-                 len(the_groove_failures)))
+        del _g
+        gc.collect()
+        _the_report_memory("after the groove %d" % _gi)
+    if _grooves:
+        print("     the groove's volume %10.1f mm^3, in %d solid(s)"
+              % (_g_v, len(_grooves)))
+    print("     the groove cut from %d drums, %d failure(s)"
+          % (len(solids) - len(the_groove_failures),
+             len(the_groove_failures)))
     print()
 
     _the_report_memory("after the groove")
@@ -933,7 +947,8 @@ def main() -> int:
             worst_j = j
     _the_report_memory("after the drum-to-drum booleans")
     if the_boolean_failures:
-        print("     *** %d of the %d BOOLEANS FAILED -- the interference "              "was NOT measured ***" % (len(the_boolean_failures),
+        print("     *** %d of the %d BOOLEANS FAILED -- the interference "
+              "was NOT measured ***" % (len(the_boolean_failures),
                                         len(the_all_vols)))
     else:
         print("     the worst drum-to-drum interference: %.6f mm3 (at %d)"
