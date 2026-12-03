@@ -1,0 +1,150 @@
+{
+  "the_nozzle_mm": 0.4,
+  "the_min_printable_dia_mm": 0.8,
+  "the_rods": [
+    {
+      "the_unit": 3,
+      "the_model_diameter_mm": 1.9338964191045849,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 4,
+      "the_model_diameter_mm": 2.046783366906036,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 5,
+      "the_model_diameter_mm": 2.16614004571543,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 6,
+      "the_model_diameter_mm": 2.292353204727421,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 8,
+      "the_model_diameter_mm": 2.567020189975434,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 10,
+      "the_model_diameter_mm": 2.8744010562214455,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 12,
+      "the_model_diameter_mm": 3.2185980866150454,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 15,
+      "the_model_diameter_mm": 3.814300378652829,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 20,
+      "the_model_diameter_mm": 5.067230846768993,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 25,
+      "the_model_diameter_mm": 6.747232027800451,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 30,
+      "the_model_diameter_mm": 9.016725019733203,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 35,
+      "the_model_diameter_mm": 12.1106194260166,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 39,
+      "the_model_diameter_mm": 15.405422723150194,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    },
+    {
+      "the_unit": 41,
+      "the_model_diameter_mm": 17.406192268341137,
+      "the_printable": true,
+      "the_length_mm": 30.0,
+      "the_measured_diameter_mm": null,
+      "the_diameter_error": null,
+      "the_stiffness_error": null
+    }
+  ],
+  "the_printable_count": 14,
+  "the_unprintable_count": 0,
+  "the_solid_names": [
+    "c1_core_rod_unit_03",
+    "c1_core_rod_unit_04",
+    "c1_core_rod_unit_05",
+    "c1_core_rod_unit_06",
+    "c1_core_rod_unit_08",
+    "c1_core_rod_unit_10",
+    "c1_core_rod_unit_12",
+    "c1_core_rod_unit_15",
+    "c1_core_rod_unit_20",
+    "c1_core_rod_unit_25",
+    "c1_core_rod_unit_30",
+    "c1_core_rod_unit_35",
+    "c1_core_rod_unit_39",
+    "c1_core_rod_unit_41"
+  ]
+}

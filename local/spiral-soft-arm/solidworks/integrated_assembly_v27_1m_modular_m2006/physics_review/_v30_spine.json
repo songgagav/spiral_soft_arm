@@ -1,0 +1,53 @@
+{
+  "the_arc_len": 1018.7499779371243,
+  "the_axial": 999.9999999996116,
+  "the_turn_deg": 1229.9999999999998,
+  "the_worst_joint_error": 1.2434497875801753e-14,
+  "the_self_check": [
+    {
+      "the_check": "every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)",
+      "the_expect": "the worst error < 1e-9 deg",
+      "the_got": "the worst error 3.553e-14 deg (at the joint 15)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the arc's axial advance is the drum plus the gap",
+      "the_expect": "the worst error < 1e-9 mm",
+      "the_got": "the worst error 1.421e-14 mm (at the unit 40)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the departure is 0 at the bond and the sag at the far face",
+      "the_expect": "the worst error < 1e-9 mm",
+      "the_got": "the worst error 1.243e-14 mm (at the unit 37)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the spine's axial extent is the arm's material length",
+      "the_expect": "the difference < 1e-9 mm",
+      "the_got": "the spine 1000.000000 mm, the layout 1000.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the total turn is 1230 deg",
+      "the_expect": "1230 deg +/- 0.01",
+      "the_got": "1230.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the turn check must FAIL when it is asked for 30.001 deg -- a comparison that accepts anything is not a comparison",
+      "the_expect": "the worst error >= 1e-9",
+      "the_got": "the worst error 1.000e-03 mm (at the joint 15)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the departure at the SPAN's END must DIFFER from the sag at the drum's root-ward face -- if the two were interchangeable, the sag's pairing would not be a check (this is the pairing that gave -14.0007 mm when it was wrong)",
+      "the_expect": "the difference > 1e-6 mm",
+      "the_got": "the worst difference 6.603315 mm (at the unit 39)",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 7,
+  "the_n_failures": 0
+}

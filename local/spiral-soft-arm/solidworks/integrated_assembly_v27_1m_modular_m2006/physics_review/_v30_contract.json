@@ -1,0 +1,91 @@
+{
+  "the_self_check": [
+    {
+      "the_check": "the CONTRACT says the total curl is 1230 deg -- 1230.0000 -- and the artefact `_v30_core.json`'s `the_total_curl_deg` must agree",
+      "the_expect": "1230.0000 +/- 0.0000",
+      "the_got": "1230.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the core's worst stress is 18.48 MPa -- 18.4751 -- and the artefact `_v30_core.json`'s `the_worst_stress_mpa` must agree",
+      "the_expect": "18.4751 +/- 0.0010",
+      "the_got": "18.475061",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the stress margin is 1.89x -- 1.8944 -- and the artefact `_v30_core.json`'s `the_margin` must agree",
+      "the_expect": "1.8944 +/- 0.0010",
+      "the_got": "1.894446",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the core rod is 332.80 g -- 332.8000 -- and the artefact `_v30_core.json`'s `the_rod_mass_g` must agree",
+      "the_expect": "332.8000 +/- 0.0100",
+      "the_got": "332.801079",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the straight bond is 19.76 g -- 19.7570 -- and the artefact `_v30_core.json`'s `the_bond_mass_g` must agree",
+      "the_expect": "19.7570 +/- 0.0010",
+      "the_got": "19.756920",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the bond is 5.94 % of the rod -- 5.9366 -- and the artefact `_v30_core.json`'s `the_bond_share_pct` must agree",
+      "the_expect": "5.9366 +/- 0.0010",
+      "the_got": "5.936555",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the drums are 616760.5 mm^3 -- 616760.4656 -- and the artefact `_v30_cad.json`'s `the_total_volume` must agree",
+      "the_expect": "616760.4656 +/- 0.0100",
+      "the_got": "616760.465600",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the drums never touch -- 0.0000 -- and the artefact `_v30_cad.json`'s `the_worst_interference` must agree",
+      "the_expect": "0.0000 +/- 0.0000",
+      "the_got": "0.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the arm is 1000 mm long -- 1000.0000 -- and the artefact `_v30_layout.json`'s `the_span` must agree",
+      "the_expect": "1000.0000 +/- 0.0000",
+      "the_got": "1000.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_cad.json` must be FRESH -- the contract's numbers must be read from the artefacts, and a stale artefact is history",
+      "the_expect": "the artefact is newer than its producer",
+      "the_got": "the producer _v30_cad.py is not there, so nothing to be stale",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_core.json` must be FRESH -- the contract's numbers must be read from the artefacts, and a stale artefact is history",
+      "the_expect": "the artefact is newer than its producer",
+      "the_got": "the producer _v30_core.py is not there, so nothing to be stale",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_layout.json` must be FRESH -- the contract's numbers must be read from the artefacts, and a stale artefact is history",
+      "the_expect": "the artefact is newer than its producer",
+      "the_got": "the producer _v30_layout.py is not there, so nothing to be stale",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must REJECT a claim the artefact disagrees with -- a contract checked against a stale artefact is a contract checked against history",
+      "the_expect": "the checker rejects the perturbed claim",
+      "the_got": "the checker rejected it (the artefact says 20.0000, the contract claims 18.4751)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must ACCEPT the unperturbed claim -- a checker that rejects everything is just as useless as one that accepts everything",
+      "the_expect": "the checker accepts it",
+      "the_got": "the checker accepted it",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 14,
+  "the_n_failures": 0
+}

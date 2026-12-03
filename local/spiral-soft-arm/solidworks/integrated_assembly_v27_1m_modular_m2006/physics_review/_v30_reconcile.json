@@ -1,0 +1,123 @@
+{
+  "the_ok": true,
+  "the_n_checks": 3,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_name": "the measured STL's span",
+      "the_expect": "the STL's 20 drums over its own x",
+      "the_got": "226.327 mm"
+    },
+    {
+      "the_name": "the author's 42 units extrapolate to the design tool's 45 cm",
+      "the_expect": "within 10 % of 450 mm",
+      "the_got": "475.287 mm"
+    },
+    {
+      "the_name": "the reach is set by the cell, not the unit count",
+      "the_expect": "the reach varies little with n",
+      "the_got": "13.2 .. 154.1 mm"
+    }
+  ],
+  "the_stl_span_mm": 226.32708740234375,
+  "the_rows": [
+    {
+      "the_n": 24,
+      "the_length": 148.59720740813597,
+      "the_mean_cell_mm": 6.178493325451302,
+      "the_curl_radius_mm": 6.6195419511028435,
+      "the_arc_rad": 21.467549799530254,
+      "the_turns": 3.416666666666667,
+      "the_reach_mm": 13.239083902205687,
+      "the_packed_disc_mm": 27.98535381817544,
+      "the_packed_disc_radius_mm": 13.99267690908772
+    },
+    {
+      "the_n": 30,
+      "the_length": 212.57877692596458,
+      "the_mean_cell_mm": 7.077914384674222,
+      "the_curl_radius_mm": 9.561385396671765,
+      "the_arc_rad": 21.467549799530254,
+      "the_turns": 3.416666666666667,
+      "the_reach_mm": 19.12277079334353,
+      "the_packed_disc_mm": 38.210357160560825,
+      "the_packed_disc_radius_mm": 19.105178580280413
+    },
+    {
+      "the_n": 36,
+      "the_length": 295.99439859414747,
+      "the_mean_cell_mm": 8.216595244396261,
+      "the_curl_radius_mm": 13.396071570317813,
+      "the_arc_rad": 21.467549799530257,
+      "the_turns": 3.4166666666666674,
+      "the_reach_mm": 26.792143140635627,
+      "the_packed_disc_mm": 51.53587815671645,
+      "the_packed_disc_radius_mm": 25.767939078358225
+    },
+    {
+      "the_n": 42,
+      "the_length": 404.484645062691,
+      "the_mean_cell_mm": 9.626618565078536,
+      "the_curl_radius_mm": 18.38548715870949,
+      "the_arc_rad": 21.46754979953025,
+      "the_turns": 3.416666666666666,
+      "the_reach_mm": 36.77097431741898,
+      "the_packed_disc_mm": 68.86930279092883,
+      "the_packed_disc_radius_mm": 34.434651395464414
+    },
+    {
+      "the_n": 48,
+      "the_length": 545.4750682171,
+      "the_mean_cell_mm": 11.36105195634285,
+      "the_curl_radius_mm": 24.87332960372581,
+      "the_arc_rad": 21.467549799530254,
+      "the_turns": 3.416666666666667,
+      "the_reach_mm": 49.74665920745162,
+      "the_packed_disc_mm": 91.40195228610077,
+      "the_packed_disc_radius_mm": 45.70097614305038
+    },
+    {
+      "the_n": 54,
+      "the_length": 728.6470497925233,
+      "the_mean_cell_mm": 13.491098668932485,
+      "the_curl_radius_mm": 33.30739819544137,
+      "the_arc_rad": 21.467549799530254,
+      "the_turns": 3.416666666666667,
+      "the_reach_mm": 66.61479639088274,
+      "the_packed_disc_mm": 120.68604338708361,
+      "the_packed_disc_radius_mm": 60.34302169354181
+    },
+    {
+      "the_n": 60,
+      "the_length": 966.5926387890412,
+      "the_mean_cell_mm": 16.107970224847396,
+      "the_curl_radius_mm": 44.2700844828967,
+      "the_arc_rad": 21.46754979953025,
+      "the_turns": 3.416666666666666,
+      "the_reach_mm": 88.5401689657934,
+      "the_packed_disc_mm": 158.7402162674922,
+      "the_packed_disc_radius_mm": 79.3701081337461
+    },
+    {
+      "the_n": 72,
+      "the_length": 1677.1661387824354,
+      "the_mean_cell_mm": 23.292658074076943,
+      "the_curl_radius_mm": 77.03621226935039,
+      "the_arc_rad": 21.467549799530254,
+      "the_turns": 3.416666666666667,
+      "the_reach_mm": 154.07242453870077,
+      "the_packed_disc_mm": 272.43941705388977,
+      "the_packed_disc_radius_mm": 136.21970852694488
+    }
+  ],
+  "the_author_42": {
+    "the_length": 404.484645062691,
+    "the_mean_cell_mm": 9.626618565078536,
+    "the_curl_radius_mm": 18.38548715870949,
+    "the_arc_rad": 21.46754979953025,
+    "the_turns": 3.416666666666666,
+    "the_reach_mm": 36.77097431741898,
+    "the_packed_disc_mm": 68.86930279092883,
+    "the_packed_disc_radius_mm": 34.434651395464414
+  }
+}

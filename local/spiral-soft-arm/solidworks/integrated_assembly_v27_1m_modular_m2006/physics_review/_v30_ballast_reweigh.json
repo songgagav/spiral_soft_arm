@@ -1,0 +1,317 @@
+{
+  "the_baseline": {
+    "the_file": "_v29_ballast.json",
+    "the_net_A_g": 376.4105405487735,
+    "the_net_B_g": -158.12695945122596,
+    "the_dry_g": 7343.314805161339
+  },
+  "the_arms": {
+    "V29": {
+      "the_name": "the V29 (TPU 95A, 42 barrel drums)",
+      "the_mass_g": 1197.8148051613389,
+      "the_displaced_mm3": 2601874.570353723,
+      "the_material_mm3": 989929.591042429,
+      "the_source": "_v29_ballast.json (the old model's own arm)"
+    },
+    "V30": {
+      "the_name": "the V30 (TPU 85A, 41 truncated drums on the curved spine)",
+      "the_mass_g": 1079.08124247101,
+      "the_displaced_mm3": 2272428.677752867,
+      "the_material_mm3": 891802.6797281075,
+      "the_core_mass_g": 332.8010790947709,
+      "the_drums_mass_g": 746.2801633762391,
+      "the_core_quote_that_was_wrong_g": 274.0,
+      "the_drums_material_mm3": 616760.4656001977,
+      "the_bond_volume_mm3": 16328.033333236132,
+      "the_bond_mass_g": 19.756920333215717,
+      "the_area_factor": 0.6395403084010909,
+      "the_source": "_v30_cad.json + _v30_core.json + _v30_feasibility.json"
+    }
+  },
+  "the_motors": {
+    "M2006": {
+      "the_motor_mass_g": 630.0,
+      "the_motor_solid_mm3": 90900.40006892323,
+      "the_seat_mass_g": 30.36,
+      "the_seat_volume_mm3": 22000.0
+    },
+    "M3508": {
+      "the_motor_mass_g": 1110.0,
+      "the_motor_solid_mm3": 263407.19999999995,
+      "the_seat_mass_g": 74.52,
+      "the_seat_volume_mm3": 54000.0
+    }
+  },
+  "the_bay_change": {
+    "the_ups_out_g": -350.0,
+    "the_ups_uncertainty_g": 150.0,
+    "the_module_in_g": 20.0,
+    "the_capacitor_in_g": 90.0,
+    "the_capacitor_uncertainty_g": 30.0,
+    "the_old_boards_out_g": -45.0,
+    "the_mass_g": -285.0,
+    "the_displaced_l_case_A": 0.029525637508093706,
+    "the_displaced_l_case_B": -0.02297436249190629,
+    "the_uncertainty_g": 180.0,
+    "the_displacement_note": "*** THE TWO CASES DIFFER ON DISPLACEMENT, NOT JUST ON MASS. In case A (flooded) the UPS's cavity is water, so only its own material displaces; in case B (sealed) its whole envelope leaves the trapped air. ***"
+  },
+  "the_cells": {
+    "the_baseline_count": 4,
+    "the_mass_g_each": 70.0,
+    "the_8_cell_delta_g": 280.0
+  },
+  "the_results": {
+    "V29 + M2006 + 4 cells": {
+      "A": {
+        "the_dry_g": 7058.314805161339,
+        "the_displaced_l": 6.826505407861816,
+        "the_buoyancy_g": 6997.168043058362,
+        "the_net_g": 61.146762102976936
+      },
+      "B": {
+        "the_dry_g": 7058.314805161339,
+        "the_displaced_l": 7.295505407861817,
+        "the_buoyancy_g": 7477.893043058361,
+        "the_net_g": -419.5782378970225
+      }
+    },
+    "V29 + M2006 + 8 cells": {
+      "A": {
+        "the_dry_g": 7338.314805161339,
+        "the_displaced_l": 6.928939233954712,
+        "the_buoyancy_g": 7102.16271480358,
+        "the_net_g": 236.15209035775933
+      },
+      "B": {
+        "the_dry_g": 7338.314805161339,
+        "the_displaced_l": 7.3979392339547125,
+        "the_buoyancy_g": 7582.887714803579,
+        "the_net_g": -244.57290964224012
+      }
+    },
+    "V29 + M3508 + 4 cells": {
+      "A": {
+        "the_dry_g": 7582.474805161339,
+        "the_displaced_l": 7.031012207792893,
+        "the_buoyancy_g": 7206.787512987715,
+        "the_net_g": 375.687292173624
+      },
+      "B": {
+        "the_dry_g": 7582.474805161339,
+        "the_displaced_l": 7.500012207792893,
+        "the_buoyancy_g": 7687.512512987714,
+        "the_net_g": -105.03770782637548
+      }
+    },
+    "V29 + M3508 + 8 cells": {
+      "A": {
+        "the_dry_g": 7862.474805161339,
+        "the_displaced_l": 7.133446033885789,
+        "the_buoyancy_g": 7311.782184732933,
+        "the_net_g": 550.6926204284055
+      },
+      "B": {
+        "the_dry_g": 7862.474805161339,
+        "the_displaced_l": 7.602446033885789,
+        "the_buoyancy_g": 7792.507184732933,
+        "the_net_g": 69.96762042840601
+      }
+    },
+    "V30 + M2006 + 4 cells": {
+      "A": {
+        "the_dry_g": 6939.58124247101,
+        "the_displaced_l": 6.49705951526096,
+        "the_buoyancy_g": 6659.486003142484,
+        "the_net_g": 280.0952393285261
+      },
+      "B": {
+        "the_dry_g": 6939.58124247101,
+        "the_displaced_l": 6.966059515260961,
+        "the_buoyancy_g": 7140.2110031424845,
+        "the_net_g": -200.6297606714743
+      }
+    },
+    "V30 + M2006 + 8 cells": {
+      "A": {
+        "the_dry_g": 7219.58124247101,
+        "the_displaced_l": 6.599493341353856,
+        "the_buoyancy_g": 6764.480674887702,
+        "the_net_g": 455.1005675833085
+      },
+      "B": {
+        "the_dry_g": 7219.58124247101,
+        "the_displaced_l": 7.068493341353856,
+        "the_buoyancy_g": 7245.205674887702,
+        "the_net_g": -25.62443241669189
+      }
+    },
+    "V30 + M3508 + 4 cells": {
+      "A": {
+        "the_dry_g": 7463.74124247101,
+        "the_displaced_l": 6.701566315192037,
+        "the_buoyancy_g": 6869.105473071837,
+        "the_net_g": 594.6357693991731
+      },
+      "B": {
+        "the_dry_g": 7463.74124247101,
+        "the_displaced_l": 7.170566315192037,
+        "the_buoyancy_g": 7349.830473071837,
+        "the_net_g": 113.91076939917275
+      }
+    },
+    "V30 + M3508 + 8 cells": {
+      "A": {
+        "the_dry_g": 7743.74124247101,
+        "the_displaced_l": 6.8040001412849325,
+        "the_buoyancy_g": 6974.1001448170555,
+        "the_net_g": 769.6410976539546
+      },
+      "B": {
+        "the_dry_g": 7743.74124247101,
+        "the_displaced_l": 7.273000141284933,
+        "the_buoyancy_g": 7454.825144817056,
+        "the_net_g": 288.91609765395424
+      }
+    }
+  },
+  "the_current_design": {
+    "A": {
+      "the_dry_g": 7463.74124247101,
+      "the_displaced_l": 6.701566315192037,
+      "the_buoyancy_g": 6869.105473071837,
+      "the_net_g": 594.6357693991731
+    },
+    "B": {
+      "the_dry_g": 7463.74124247101,
+      "the_displaced_l": 7.170566315192037,
+      "the_buoyancy_g": 7349.830473071837,
+      "the_net_g": 113.91076939917275
+    }
+  },
+  "the_uncertainty": {
+    "the_arm_g": 107.908124247101,
+    "the_bay_g": 180.0,
+    "the_density_g": 17.836053594562156,
+    "the_total_g": 305.74417784166315
+  },
+  "the_self_check": [
+    {
+      "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case A net (376.4 g) EXACTLY -- otherwise it is a different model",
+      "the_expect": "within 0.001 g of 376.4 g",
+      "the_got": "376.411 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case B net (-158.1 g) EXACTLY -- otherwise it is a different model",
+      "the_expect": "within 0.001 g of -158.1 g",
+      "the_got": "-158.127 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the REGRESSION must BREAK when the arm's mass is perturbed by the 610.3 g that the old model was out by -- a regression that cannot fail is not a regression",
+      "the_expect": "the regression breaks in BOTH cases",
+      "the_got": "it broke in 2 of the 2 cases: ['A', 'B']",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the V30's record must CARRY the core's mass -- if the key is missing, the core's checks below are skipped and the module would report one fewer check with nothing to show for it",
+      "the_expect": "the_core_mass_g present",
+      "the_got": "present",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the V30's core rod's mass must be the MEASURED value, read from _v30_core.json, not a stale quote",
+      "the_expect": "332.8 g",
+      "the_got": "332.8 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the core rod's volume must INCLUDE the straight bond (the segment that carries the shear)",
+      "the_expect": "the bond 16328.0 mm3 of the rod 275042.2 mm3",
+      "the_got": "the bond must be 0 < 2750.4 mm3 < 68760.6 mm3",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the cartridges' capacity must cover the worst case (the machine sinking in case A)",
+      "the_expect": "0.684 kg <= 11.640 kg",
+      "the_got": "0.684 kg",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the cartridge's shot step must cover the model's uncertainty",
+      "the_expect": "the step >= the uncertainty",
+      "the_got": "1012 g step vs 306 g uncertainty",
+      "the_pass": true,
+      "the_kind": "pos"
+    }
+  ],
+  "the_regression": [
+    {
+      "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case A net (376.4 g) EXACTLY -- otherwise it is a different model",
+      "the_expect": "within 0.001 g of 376.4 g",
+      "the_got": "376.411 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the REGRESSION: with no deltas, the ladder must reproduce the old model's case B net (-158.1 g) EXACTLY -- otherwise it is a different model",
+      "the_expect": "within 0.001 g of -158.1 g",
+      "the_got": "-158.127 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the REGRESSION must BREAK when the arm's mass is perturbed by the 610.3 g that the old model was out by -- a regression that cannot fail is not a regression",
+      "the_expect": "the regression breaks in BOTH cases",
+      "the_got": "it broke in 2 of the 2 cases: ['A', 'B']",
+      "the_pass": true,
+      "the_kind": "neg"
+    },
+    {
+      "the_check": "the V30's record must CARRY the core's mass -- if the key is missing, the core's checks below are skipped and the module would report one fewer check with nothing to show for it",
+      "the_expect": "the_core_mass_g present",
+      "the_got": "present",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the V30's core rod's mass must be the MEASURED value, read from _v30_core.json, not a stale quote",
+      "the_expect": "332.8 g",
+      "the_got": "332.8 g",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the core rod's volume must INCLUDE the straight bond (the segment that carries the shear)",
+      "the_expect": "the bond 16328.0 mm3 of the rod 275042.2 mm3",
+      "the_got": "the bond must be 0 < 2750.4 mm3 < 68760.6 mm3",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the cartridges' capacity must cover the worst case (the machine sinking in case A)",
+      "the_expect": "0.684 kg <= 11.640 kg",
+      "the_got": "0.684 kg",
+      "the_pass": true,
+      "the_kind": "pos"
+    },
+    {
+      "the_check": "the cartridge's shot step must cover the model's uncertainty",
+      "the_expect": "the step >= the uncertainty",
+      "the_got": "1012 g step vs 306 g uncertainty",
+      "the_pass": true,
+      "the_kind": "pos"
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 8,
+  "the_n_failures": 0,
+  "the_double_count_note": "*** THE FIRST VERSION REBUILT THE BUDGET FROM SCRATCH AND WAS 610.3 g HIGH IN BOTH CASES -- A CONSTANT, WHICH IS A MASS DOUBLE-COUNT. THE M-01 BASELINE'S 5.2955 kg LINE ALREADY CONTAINS THE MOTORS, THE CELLS AND THE UPS. SO THE MODEL IS A LADDER ON THE REPRODUCED BASELINE, NOT A REBUILD. ***"
+}

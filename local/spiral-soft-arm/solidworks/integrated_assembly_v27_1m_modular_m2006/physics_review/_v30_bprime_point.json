@@ -1,0 +1,96 @@
+{
+  "the_ok": false,
+  "the_n_checks": 7,
+  "the_n_failures": 7,
+  "the_self_check": [
+    {
+      "the_name": "the design point re-solved for topology (B')",
+      "the_expect": "at least one point has the core's margin >= 1.5 and the bore fits in the drum",
+      "the_got": "0 of 7 points hold"
+    }
+  ],
+  "the_rows": [
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 0.0,
+      "the_base_dia": 105.0,
+      "the_worst_stress_mpa": 35.65742051205676,
+      "the_worst_joint": 10,
+      "the_core_margin": 0.5771589673190558,
+      "the_worst_bore_fit_mm": 6.925250051986467,
+      "the_worst_joint_wedge_mm": 8.805984786783755,
+      "the_min_gap_mm": 4.85265959027776,
+      "the_max_drum_mm": 118.7653775894878,
+      "the_ok": false
+    },
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 0.25,
+      "the_base_dia": 105.0,
+      "the_worst_stress_mpa": 25.275048992301368,
+      "the_worst_joint": 10,
+      "the_core_margin": 0.8142417451403772,
+      "the_worst_bore_fit_mm": 6.804698532108206,
+      "the_worst_joint_wedge_mm": 8.36838558142985,
+      "the_min_gap_mm": 7.740095131766772,
+      "the_max_drum_mm": 96.49162183065664,
+      "the_ok": false
+    },
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 0.5,
+      "the_base_dia": 105.0,
+      "the_ok": false,
+      "the_error": "no solution for p: the span 1800.0 mm is outside the layout's range [1945.5, 68510.1] mm over p in (0, 1) (the base's 105 mm diameter sets the floor)"
+    },
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 0.75,
+      "the_base_dia": 105.0,
+      "the_ok": false,
+      "the_error": "no solution for p: the span 1800.0 mm is outside the layout's range [2254.5, 79438.4] mm over p in (0, 1) (the base's 105 mm diameter sets the floor)"
+    },
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 1.0,
+      "the_base_dia": 105.0,
+      "the_ok": false,
+      "the_error": "no solution for p: the span 1800.0 mm is outside the layout's range [2563.6, 90367.2] mm over p in (0, 1) (the base's 105 mm diameter sets the floor)"
+    },
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 1.5,
+      "the_base_dia": 105.0,
+      "the_ok": false,
+      "the_error": "no solution for p: the span 1800.0 mm is outside the layout's range [3181.6, 112226.1] mm over p in (0, 1) (the base's 105 mm diameter sets the floor)"
+    },
+    {
+      "the_n_units": 30,
+      "the_dtheta": 42.41379310344828,
+      "the_tip_dia": 16.0,
+      "the_length": 1800.0,
+      "the_gap_k": 2.0,
+      "the_base_dia": 105.0,
+      "the_ok": false,
+      "the_error": "no solution for p: the span 1800.0 mm is outside the layout's range [3799.7, 134085.7] mm over p in (0, 1) (the base's 105 mm diameter sets the floor)"
+    }
+  ]
+}

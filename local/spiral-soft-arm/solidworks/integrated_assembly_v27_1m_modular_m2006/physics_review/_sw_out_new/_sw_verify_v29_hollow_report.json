@@ -1,0 +1,85 @@
+{
+  "generated": "2026-11-23 13:25:10",
+  "solidworks_exe": "D:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\SLDWORKS.exe",
+  "output_folder": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\_sw_out_new",
+  "targets": [
+    "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m模块化总装.step"
+  ],
+  "results": [
+    {
+      "file": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m模块化总装.step",
+      "name": "SpiRobs_v29_1m模块化总装.step",
+      "stem": "SpiRobs_v29_1m模块化总装",
+      "status": "OK",
+      "exported": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\_sw_out_new\\SpiRobs_v29_1m模块化总装_from_sw.step",
+      "export_method": "SaveAs3",
+      "frame_title": "SOLIDWORKS Design Premium 2026 SP0.0 - [SpiRobs_v29_1m模块化总装 *]",
+      "com_title": "SpiRobs_v29_1m模块化总装",
+      "solidworks": {
+        "revision": "34.0.0",
+        "pid": 35508,
+        "volume_mm3": 3229559.6411141106,
+        "com_mm": [
+          -0.035264332249165184,
+          0.23882038738957836,
+          73.28918760148856
+        ],
+        "n_parts": null,
+        "doc_type": 2
+      },
+      "occ": {
+        "original": {
+          "n_solids": 159,
+          "volume_mm3": 3229559.516612284,
+          "bbox_mm": [
+            332.0000002000528,
+            287.52043425641375,
+            1236.132516681
+          ],
+          "centre_mm": [
+            -2.1884716261411086e-12,
+            6.153300091682468e-12,
+            382.0662582405
+          ]
+        },
+        "from_solidworks": {
+          "n_solids": 159,
+          "volume_mm3": 3229557.134683987,
+          "bbox_mm": [
+            332.0000002000528,
+            287.52043425641375,
+            1236.132516681
+          ],
+          "centre_mm": [
+            -2.1742607714259066e-12,
+            6.139089236967266e-12,
+            382.0662582405
+          ]
+        },
+        "volume_delta_mm3": -2.3819282967597246,
+        "volume_delta_percent": -7.37539681342767e-05,
+        "solid_count_delta": 0,
+        "bbox_delta_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "verdict": "MATCH"
+      },
+      "dialogs": [],
+      "export_attempts": [
+        "Extension.SaveAs raised: (-2147352571, '类型不匹配。', None, 4)",
+        "SaveAs3 -> called",
+        "SaveAs3 produced the file"
+      ],
+      "errors": [],
+      "size_bytes": 480021217,
+      "mtime": "2026-11-23 10:57:05",
+      "md5_head": "31d6da577d008c0dcc5992ea47f66884",
+      "restored_closed": [],
+      "import_wait": "the volume settled at 3229559.6411 mm^3",
+      "export_bytes": 300295347,
+      "label": "the whole assembly"
+    }
+  ]
+}

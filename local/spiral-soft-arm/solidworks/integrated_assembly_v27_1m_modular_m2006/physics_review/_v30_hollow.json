@@ -1,0 +1,348 @@
+{
+  "the_finding": {
+    "the_solid_volume_mm3": 1453361.7374393155,
+    "the_hollowed_volume_mm3": 616760.4656001966,
+    "the_saving_mm3": 836601.2718391189,
+    "the_saving_g": 1012.2875389253338,
+    "the_saving_pct": 57.563182674199915,
+    "the_arm_g": 1079.0812424710089,
+    "the_core_g": 332.8010790947709
+  },
+  "the_per_drum": [
+    {
+      "the_unit": 0,
+      "the_solid": 20.68200535079101,
+      "the_hollowed": 20.68200535079101,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 1,
+      "the_solid": 26.87089349668243,
+      "the_hollowed": 26.87089349668243,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 2,
+      "the_solid": 34.64253384097053,
+      "the_hollowed": 34.64253384097053,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 3,
+      "the_solid": 44.45218505969198,
+      "the_hollowed": 44.45218505969198,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 4,
+      "the_solid": 56.86211090047514,
+      "the_hollowed": 56.86211090047514,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 5,
+      "the_solid": 72.5755941463731,
+      "the_hollowed": 72.5755941463731,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 6,
+      "the_solid": 92.4746734335265,
+      "the_hollowed": 92.4746734335265,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 7,
+      "the_solid": 117.3853134414127,
+      "the_hollowed": 117.3853134414127,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 8,
+      "the_solid": 142.02786804868492,
+      "the_hollowed": 142.02786804868492,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 9,
+      "the_solid": 172.91294427404603,
+      "the_hollowed": 172.91294427404603,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 10,
+      "the_solid": 211.83067215855448,
+      "the_hollowed": 211.83067215855448,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 11,
+      "the_solid": 260.23897423423296,
+      "the_hollowed": 260.23897423423296,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 12,
+      "the_solid": 321.3035105138368,
+      "the_hollowed": 321.3035105138368,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 13,
+      "the_solid": 400.0656590999199,
+      "the_hollowed": 400.0656590999199,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 14,
+      "the_solid": 501.42363940964964,
+      "the_hollowed": 501.42363940964964,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 15,
+      "the_solid": 629.561190266603,
+      "the_hollowed": 629.561190266603,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 16,
+      "the_solid": 791.4599889320708,
+      "the_hollowed": 791.4599889320708,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 17,
+      "the_solid": 996.1338451322536,
+      "the_hollowed": 996.1338451322536,
+      "the_pct": 0.0,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 18,
+      "the_solid": 1255.579135135541,
+      "the_hollowed": 1204.3933645131121,
+      "the_pct": 4.076666232344117,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 19,
+      "the_solid": 1584.0105726224347,
+      "the_hollowed": 1432.9920368139635,
+      "the_pct": 9.533934837218283,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 20,
+      "the_solid": 1999.732629269565,
+      "the_hollowed": 1706.4956783238702,
+      "the_pct": 14.663807883797164,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 21,
+      "the_solid": 2526.563546402264,
+      "the_hollowed": 2034.0211991156655,
+      "the_pct": 19.494556073523704,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 22,
+      "the_solid": 3195.25563861104,
+      "the_hollowed": 2426.165929413099,
+      "the_pct": 24.06973951956658,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 23,
+      "the_solid": 4042.75553531631,
+      "the_hollowed": 2891.2081921116805,
+      "the_pct": 28.484219071498494,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 24,
+      "the_solid": 5117.461040025482,
+      "the_hollowed": 3448.528089161118,
+      "the_pct": 32.6125189388067,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 25,
+      "the_solid": 6481.3767936031445,
+      "the_hollowed": 4128.557929988391,
+      "the_pct": 36.30122022741974,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 26,
+      "the_solid": 8213.172017471426,
+      "the_hollowed": 4961.808778219085,
+      "the_pct": 39.58718059643578,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 27,
+      "the_solid": 10409.54989673792,
+      "the_hollowed": 5982.777403629629,
+      "the_pct": 42.526070166545104,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 28,
+      "the_solid": 13195.118415078492,
+      "the_hollowed": 7236.41356154633,
+      "the_pct": 45.15840378304568,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 29,
+      "the_solid": 16726.775839039674,
+      "the_hollowed": 8777.77147669791,
+      "the_pct": 47.522633404275574,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 30,
+      "the_solid": 21204.079561582465,
+      "the_hollowed": 10676.591031191949,
+      "the_pct": 49.6484108155499,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 31,
+      "the_solid": 26879.929070213137,
+      "the_hollowed": 13020.5704003234,
+      "the_pct": 51.5602501542607,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 32,
+      "the_solid": 34074.53278728165,
+      "the_hollowed": 15919.762841036467,
+      "the_pct": 53.27958584078214,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 33,
+      "the_solid": 43196.78899732396,
+      "the_hollowed": 19515.10503457367,
+      "the_pct": 54.82278778688242,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 34,
+      "the_solid": 54765.397381329436,
+      "the_hollowed": 23984.25789363723,
+      "the_pct": 56.2054526389433,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 35,
+      "the_solid": 69430.4618625258,
+      "the_hollowed": 29541.18270040411,
+      "the_pct": 57.45212993268509,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 36,
+      "the_solid": 88018.52700400593,
+      "the_hollowed": 36471.478398870175,
+      "the_pct": 58.56386190465302,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 37,
+      "the_solid": 111693.4808790668,
+      "the_hollowed": 45167.02357720778,
+      "the_pct": 59.56162954030309,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 38,
+      "the_solid": 141089.10842692826,
+      "the_hollowed": 55807.960664899634,
+      "the_pct": 60.444883884284195,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 39,
+      "the_solid": 182315.5050885191,
+      "the_hollowed": 70736.45506596379,
+      "the_pct": 61.2010755576607,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 40,
+      "the_solid": 209978.72939894377,
+      "the_hollowed": 79866.37001368741,
+      "the_pct": 61.964542674249955,
+      "the_solids": 1
+    },
+    {
+      "the_unit": 41,
+      "the_solid": 391074.9423205422,
+      "the_hollowed": 164929.67073712734,
+      "the_pct": 57.82658184171162,
+      "the_solids": 1
+    }
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the CAD's total must BE the drums' volume (the sum of the 42 drum volumes) -- it is NOT the arm's volume, so the core must NOT be subtracted from it",
+      "the_expect": "the CAD's total 616760.5 == the drums' sum 616760.5",
+      "the_got": "the difference 0.000000000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the drums' mass must be the CAD's total, and the arm must be the drums PLUS the core -- the core must not cancel itself out",
+      "the_expect": "the arm 1079.1 g = the drums 746.3 g + the core 332.8 g",
+      "the_got": "the arm 1079.1 g",
+      "the_pass": true
+    },
+    {
+      "the_check": "the cavity must remove a REAL fraction of the root drum -- a cavity that removed nothing would be a silent no-op",
+      "the_expect": "the root's hollowed volume < 80 % of its solid",
+      "the_got": "42.2 % of the solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the saving must RISE with the drum's size -- the tip's drums are 2.5 mm in radius and cannot be hollowed, the root's are 60 mm and lose more than half",
+      "the_expect": "the tip's mean 0.0 % < the root's mean 46.0 %",
+      "the_got": "the tip's mean 0.0 %, the root's mean 46.0 %",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: EVERY drum must still be ONE SOLID -- the defect the V30's section was repaired for (the bore splitting the drum into three) must not come back",
+      "the_expect": "0 split",
+      "the_got": "0 split",
+      "the_pass": true
+    },
+    {
+      "the_check": "EVERY drum must be BUILT and MEASURED -- a failed cut is not a 0 % saving and must not be counted as one",
+      "the_expect": "0 failed",
+      "the_got": "0 failed",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 6,
+  "the_n_failures": 0
+}

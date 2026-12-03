@@ -1,0 +1,306 @@
+{
+  "the_rows": [
+    {
+      "j": 0,
+      "the_sag": 4.285422448631537,
+      "r_core": 1.365051751922627,
+      "r_bore": 5.750474200554164,
+      "r_face": 7.250474200554164,
+      "the_volume": 1075.5062441246848
+    },
+    {
+      "j": 1,
+      "the_sag": 4.472982088033114,
+      "r_core": 1.6802369850489658,
+      "r_bore": 6.25321907308208,
+      "r_face": 7.75321907308208,
+      "the_volume": 1239.744406954844
+    },
+    {
+      "j": 2,
+      "the_sag": 4.708516625767216,
+      "r_core": 1.9276488614198686,
+      "r_bore": 6.736165487187084,
+      "r_face": 8.236165487187083,
+      "the_volume": 1440.1909500799243
+    },
+    {
+      "j": 3,
+      "the_sag": 4.98050641032402,
+      "r_core": 2.1497172029579357,
+      "r_bore": 7.2302236132819555,
+      "r_face": 8.730223613281956,
+      "the_volume": 1680.1094859737843
+    },
+    {
+      "j": 4,
+      "the_sag": 5.283736930316399,
+      "r_core": 2.36109944860489,
+      "r_bore": 7.744836378921288,
+      "r_face": 9.244836378921288,
+      "the_volume": 1965.109627531791
+    },
+    {
+      "j": 5,
+      "the_sag": 5.616645223310745,
+      "r_core": 2.5689471990781088,
+      "r_bore": 8.285592422388854,
+      "r_face": 9.785592422388854,
+      "the_volume": 2304.8886251356503
+    },
+    {
+      "j": 6,
+      "the_sag": 5.9790718017950395,
+      "r_core": 2.777471113350999,
+      "r_bore": 8.856542915146038,
+      "r_face": 10.356542915146038,
+      "the_volume": 2710.173776777861
+    },
+    {
+      "j": 7,
+      "the_sag": 6.371604095416979,
+      "r_core": 2.989499197364171,
+      "r_bore": 9.46110329278115,
+      "r_face": 10.96110329278115,
+      "the_volume": 3192.960417714405
+    },
+    {
+      "j": 8,
+      "the_sag": 6.795296252364136,
+      "r_core": 3.2071331700082335,
+      "r_bore": 10.102429422372369,
+      "r_face": 11.602429422372369,
+      "the_volume": 3770.1939879240754
+    },
+    {
+      "j": 9,
+      "the_sag": 7.2515357741270225,
+      "r_core": 3.432066876738874,
+      "r_bore": 10.783602650865896,
+      "r_face": 12.283602650865896,
+      "the_volume": 4461.690193732153
+    },
+    {
+      "j": 10,
+      "the_sag": 7.741975077295948,
+      "r_core": 3.6657574074544907,
+      "r_bore": 11.50773248475044,
+      "r_face": 13.00773248475044,
+      "the_volume": 5290.622104134736
+    },
+    {
+      "j": 11,
+      "the_sag": 8.268495349440801,
+      "r_core": 3.909524764545982,
+      "r_bore": 12.278020113986782,
+      "r_face": 13.778020113986782,
+      "the_volume": 6285.98218369516
+    },
+    {
+      "j": 12,
+      "the_sag": 8.833187959877645,
+      "r_core": 4.1646139827188415,
+      "r_bore": 13.097801942596485,
+      "r_face": 14.597801942596485,
+      "the_volume": 7482.45993074359
+    },
+    {
+      "j": 13,
+      "the_sag": 9.438346156276433,
+      "r_core": 4.43223626894899,
+      "r_bore": 13.970582425225421,
+      "r_face": 15.470582425225421,
+      "the_volume": 8921.86414034917
+    },
+    {
+      "j": 14,
+      "the_sag": 10.086463209372486,
+      "r_core": 4.7135978557071025,
+      "r_bore": 14.900061065079589,
+      "r_face": 16.40006106507959,
+      "the_volume": 9896.986359014207
+    },
+    {
+      "j": 15,
+      "the_sag": 10.78023486664178,
+      "r_core": 5.009921402746446,
+      "r_bore": 15.890156269388227,
+      "r_face": 17.39015626938823,
+      "the_volume": 11222.89738018636
+    },
+    {
+      "j": 16,
+      "the_sag": 11.522564885918813,
+      "r_core": 5.322462771933475,
+      "r_bore": 16.94502765785229,
+      "r_face": 18.44502765785229,
+      "the_volume": 12735.60428438196
+    },
+    {
+      "j": 17,
+      "the_sag": 12.316572850982826,
+      "r_core": 5.652524902777628,
+      "r_bore": 18.069097753760456,
+      "r_face": 19.569097753760456,
+      "the_volume": 14457.466561081263
+    },
+    {
+      "j": 18,
+      "the_sag": 13.165604129418865,
+      "r_core": 6.001469857894386,
+      "r_bore": 19.267073987313253,
+      "r_face": 20.767073987313253,
+      "the_volume": 16409.858566376533
+    },
+    {
+      "j": 19,
+      "the_sag": 14.073240025002606,
+      "r_core": 6.370729880995255,
+      "r_bore": 20.543969905997862,
+      "r_face": 22.043969905997862,
+      "the_volume": 18615.138710893927
+    },
+    {
+      "j": 20,
+      "the_sag": 15.043316972105268,
+      "r_core": 6.761817289771022,
+      "r_bore": 21.90513426187629,
+      "r_face": 23.40513426187629,
+      "the_volume": 21098.697662839164
+    },
+    {
+      "j": 21,
+      "the_sag": 16.07990625126167,
+      "r_core": 7.17633710088133,
+      "r_bore": 23.356243352143,
+      "r_face": 24.856243352143,
+      "the_volume": 23902.79464275953
+    },
+    {
+      "j": 22,
+      "the_sag": 17.187514036098747,
+      "r_core": 7.615983718786848,
+      "r_bore": 24.903497754885596,
+      "r_face": 26.403497754885596,
+      "the_volume": 27158.86333363255
+    },
+    {
+      "j": 23,
+      "the_sag": 18.370109851519004,
+      "r_core": 8.082622452126081,
+      "r_bore": 26.552732303645087,
+      "r_face": 28.052732303645087,
+      "the_volume": 31038.7442310983
+    },
+    {
+      "j": 24,
+      "the_sag": 19.63642698725667,
+      "r_core": 8.577922261160996,
+      "r_bore": 28.314349248417667,
+      "r_face": 29.814349248417667,
+      "the_volume": 35677.60453950903
+    },
+    {
+      "j": 25,
+      "the_sag": 20.971794510745607,
+      "r_core": 9.105368653086252,
+      "r_bore": 30.17716316383186,
+      "r_face": 31.67716316383186,
+      "the_volume": 41043.452626270984
+    },
+    {
+      "j": 26,
+      "the_sag": 22.488353018772177,
+      "r_core": 9.659701250748446,
+      "r_bore": 32.24805426952062,
+      "r_face": 33.74805426952062,
+      "the_volume": 47027.56779681769
+    },
+    {
+      "j": 27,
+      "the_sag": 23.626077789663825,
+      "r_core": 10.283566694197152,
+      "r_bore": 34.009644483860974,
+      "r_face": 35.509644483860974,
+      "the_volume": 54396.78634541902
+    },
+    {
+      "j": 28,
+      "the_sag": 27.227234072270875,
+      "r_core": 10.977065749888455,
+      "r_bore": 38.30429982215933,
+      "r_face": 39.80429982215933,
+      "the_volume": 61712.44158214516
+    },
+    {
+      "j": 29,
+      "the_sag": 0.0,
+      "r_core": 11.247540663323184,
+      "r_bore": 11.347540663323183,
+      "r_face": 12.847540663323183,
+      "the_volume": 217393.56395603128
+    }
+  ],
+  "the_total_volume": 695543.092157013,
+  "the_worst_interference": 0.0,
+  "the_n_hollowed": 26,
+  "the_n_solid_by_design": 4,
+  "the_solid_failed": [],
+  "the_self_check": [
+    {
+      "the_check": "every drum must be ONE SOLID -- the bore split the concave section into three pieces on 33 of the 42 drums, and the repair never reached this file",
+      "the_expect": "0 split drums",
+      "the_got": "3 split drums (up to 2 pieces)",
+      "the_pass": false
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the split-drum check must CATCH a drum that has been cut in two -- 33 of the 42 drums were once shipped in three pieces, and a check that cannot fail is indistinguishable from a check that does not work",
+      "the_expect": "the cut drum is counted as split",
+      "the_got": "the cut drum has 3 piece(s)",
+      "the_pass": true
+    },
+    {
+      "the_check": "every drum must have a CABLE CHANNEL -- the V30 is a three-cable arm, so solid TPU where the cable runs is a defect",
+      "the_expect": "0 drums without a channel",
+      "the_got": "0 drums without a channel",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the channel check must CATCH a drum whose channel has been filled in -- a check that cannot fail is indistinguishable from a check that does not work",
+      "the_expect": "the filled drum is reported",
+      "the_got": "reported: yes",
+      "the_pass": true
+    },
+    {
+      "the_check": "the drums must NEVER touch -- the worst drum-to-drum interference must be 0",
+      "the_expect": "0 mm^3",
+      "the_got": "0.000000 mm^3 (at the drum -1)",
+      "the_pass": true
+    },
+    {
+      "the_check": "NO DRUM MAY SILENTLY FAIL TO HOLLOW -- a drum that degrades to solid is HEAVIER, so the mass would be overstated and nothing would have said so",
+      "the_expect": "0 silent failures",
+      "the_got": "26 hollowed, 4 solid by design (r < 10 mm)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CAVITY's PLAN must agree with the CUT -- the plan says what the drum should be and the cut is what happened; if they disagree, the hollowed count (which the mass depends on) is wrong",
+      "the_expect": "the same drums hollowed, and the same ones solid by design",
+      "the_got": "the plan hollowed 26, the cut hollowed 26; the plan by design 4, the cut by design 4",
+      "the_pass": true
+    }
+  ],
+  "the_design": {
+    "the_n_units": 30,
+    "the_dtheta": 42.41379310344828,
+    "the_e": 190.0,
+    "the_total_curl": 1230.0,
+    "the_tip_dia_mm": 16.0,
+    "the_length_mm": 1800.0,
+    "the_gap_drum_k": 0.0,
+    "the_base_dia_mm": 120.0
+  },
+  "the_ok": false,
+  "the_n_checks": 7,
+  "the_n_failures": 1
+}

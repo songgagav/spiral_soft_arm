@@ -1,0 +1,110 @@
+{
+  "the_p": 0.46509791017640967,
+  "the_span": 999.9999999996116,
+  "the_root_bore": 14.017298075497958,
+  "the_root_sag": 0.0,
+  "the_fits": true,
+  "the_sags": [
+    0.36670522887616047,
+    0.35552968935681234,
+    0.360861706165068,
+    0.37674414234838316,
+    0.40102603258633,
+    0.43275956926520137,
+    0.4715291035980356,
+    0.5172090131861092,
+    0.569858510521162,
+    0.6296699663073251,
+    0.6969413015940467,
+    0.772060512540193,
+    0.8554969580318594,
+    0.9477967738037943,
+    1.0495810153316496,
+    1.1615457376865086,
+    1.284463539327208,
+    1.4191862765278145,
+    1.566648763120845,
+    1.7278733389130196,
+    1.9039752360362883,
+    2.0961687045728215,
+    2.305773882137161,
+    2.5342244097733193,
+    2.7830758104751654,
+    3.0540146579933283,
+    3.348868573944697,
+    3.6696170969833415,
+    4.018403492880758,
+    4.397547488162625,
+    4.809559437171831,
+    5.257153587484828,
+    5.743273703208924,
+    6.2710595860119325,
+    6.844141423963951,
+    7.465180394467277,
+    8.143809670450977,
+    8.854459693660173,
+    9.760423825455462,
+    10.029967623339564,
+    14.100671183616928,
+    0.0
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the span's geometry is the law's, at every joint",
+      "the_expect": "the length is 1000 mm",
+      "the_got": "1000.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore holds the core's departure, at every unit",
+      "the_expect": "the worst slack >= 0",
+      "the_got": "the worst slack 0.100000 mm (at the unit 15)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore holds the core's TRUE ENVELOPE, at every unit",
+      "the_expect": "the worst slack >= 0",
+      "the_got": "the worst slack 0.100000 mm (at the unit 41)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core fits in every drum",
+      "the_expect": "0 tight units",
+      "the_got": "0 tight unit(s)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL (the clearance cut by 0.30) fires",
+      "the_expect": "the root's slack < 0",
+      "the_got": "the root's slack -0.200000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "every span turns exactly 30 deg",
+      "the_expect": "the worst error < 1e-9 deg",
+      "the_got": "the worst error 0.00e+00 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CACHE must rebuild the layout with the SAME bore law that solved it -- a solved layout and a reloaded one must answer identically",
+      "the_expect": "the biggest disagreement < 1e-9 mm",
+      "the_got": "the biggest disagreement 0.00e+00 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CACHE must carry the law's VERSION, so a cache written by another law is REJECTED instead of answering with the old law's numbers forever",
+      "the_expect": "the cache carries THIS code's version",
+      "the_got": "the cache is stamped '2026-11-30-unified-bore-law', which is THIS code's version",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a cache stamped with another version must be REJECTED -- if it were accepted, the version check would be a comment",
+      "the_expect": "the mis-stamped cache is REJECTED",
+      "the_got": "the mis-stamped cache was rejected",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 9,
+  "the_n_failures": 0
+}

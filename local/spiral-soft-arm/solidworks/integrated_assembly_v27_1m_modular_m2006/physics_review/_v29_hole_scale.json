@@ -1,0 +1,343 @@
+{
+  "the_hole_scale": 0.3,
+  "the_margin": 0.8225968554622176,
+  "the_total_curl_deg": 1230.0,
+  "the_rows": [
+    {
+      "the_unit": 0,
+      "the_core_r_mm": 0.49642856201488783,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 18.2349347683459,
+      "the_wall_mm": 1.9835714379851122,
+      "the_fits": true
+    },
+    {
+      "the_unit": 1,
+      "the_core_r_mm": 0.5255310005681451,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 17.714537451207935,
+      "the_wall_mm": 2.155961072241414,
+      "the_fits": true
+    },
+    {
+      "the_unit": 2,
+      "the_core_r_mm": 0.5562870685048203,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 17.21615976314802,
+      "the_wall_mm": 2.3429366992763345,
+      "the_fits": true
+    },
+    {
+      "the_unit": 3,
+      "the_core_r_mm": 0.588797851852408,
+      "the_angle_deg": 29.285714285714267,
+      "the_stress_mpa": 16.738067644095757,
+      "the_wall_mm": 2.5457060951148103,
+      "the_fits": true
+    },
+    {
+      "the_unit": 4,
+      "the_core_r_mm": 0.62316763076637,
+      "the_angle_deg": 29.285714285714292,
+      "the_stress_mpa": 16.278985270323105,
+      "the_wall_mm": 2.765579331784994,
+      "the_fits": true
+    },
+    {
+      "the_unit": 5,
+      "the_core_r_mm": 0.6595071965220604,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 15.837759547142138,
+      "the_wall_mm": 3.0039739624964077,
+      "the_fits": true
+    },
+    {
+      "the_unit": 6,
+      "the_core_r_mm": 0.6979342995288335,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 15.413346577601924,
+      "the_wall_mm": 3.2624237610438698,
+      "the_fits": true
+    },
+    {
+      "the_unit": 7,
+      "the_core_r_mm": 0.7385741471015493,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 15.004798936473321,
+      "the_wall_mm": 3.5425881519307665,
+      "the_fits": true
+    },
+    {
+      "the_unit": 8,
+      "the_core_r_mm": 0.7815599421901936,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 14.61125467918967,
+      "the_wall_mm": 3.846262399691062,
+      "the_fits": true
+    },
+    {
+      "the_unit": 9,
+      "the_core_r_mm": 0.8270334670868669,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 14.231927813780072,
+      "the_wall_mm": 4.175388617880883,
+      "the_fits": true
+    },
+    {
+      "the_unit": 10,
+      "the_core_r_mm": 0.8751457164631542,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 13.866100014463493,
+      "the_wall_mm": 4.532067663074461,
+      "the_fits": true
+    },
+    {
+      "the_unit": 11,
+      "the_core_r_mm": 0.9260575845120189,
+      "the_angle_deg": 29.285714285714292,
+      "the_stress_mpa": 13.51311339267143,
+      "the_wall_mm": 4.918571984394719,
+      "the_fits": true
+    },
+    {
+      "the_unit": 12,
+      "the_core_r_mm": 0.9799406114260621,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 13.172364171480336,
+      "the_wall_mm": 5.337359504720375,
+      "the_fits": true
+    },
+    {
+      "the_unit": 13,
+      "the_core_r_mm": 1.036977794939819,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 12.843297134143024,
+      "the_wall_mm": 5.791088615774061,
+      "the_fits": true
+    },
+    {
+      "the_unit": 14,
+      "the_core_r_mm": 1.0973644731987475,
+      "the_angle_deg": 29.2857142857143,
+      "the_stress_mpa": 12.525400737705118,
+      "the_wall_mm": 6.282634375848035,
+      "the_fits": true
+    },
+    {
+      "the_unit": 15,
+      "the_core_r_mm": 1.1613092857923173,
+      "the_angle_deg": 29.285714285714274,
+      "the_stress_mpa": 12.218202799440425,
+      "the_wall_mm": 6.815106006007581,
+      "the_fits": true
+    },
+    {
+      "the_unit": 16,
+      "the_core_r_mm": 1.2290352204034134,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 11.921266677713621,
+      "the_wall_mm": 7.391865788272812,
+      "the_fits": true
+    },
+    {
+      "the_unit": 17,
+      "the_core_r_mm": 1.3007807531806201,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 11.634187880425575,
+      "the_wall_mm": 8.01654947756776,
+      "the_fits": true
+    },
+    {
+      "the_unit": 18,
+      "the_core_r_mm": 1.3768010916329196,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 11.356591043842284,
+      "the_wall_mm": 8.693088348195802,
+      "the_fits": true
+    },
+    {
+      "the_unit": 19,
+      "the_core_r_mm": 1.4573695295760265,
+      "the_angle_deg": 29.285714285714274,
+      "the_stress_mpa": 11.088127232703984,
+      "the_wall_mm": 9.425733005312841,
+      "the_fits": true
+    },
+    {
+      "the_unit": 20,
+      "the_core_r_mm": 1.5427789244234393,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 10.828471519332611,
+      "the_wall_mm": 10.219079102389399,
+      "the_fits": true
+    },
+    {
+      "the_unit": 21,
+      "the_core_r_mm": 1.6333433079097601,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 10.577320805234095,
+      "the_wall_mm": 11.07809511705126,
+      "the_fits": true
+    },
+    {
+      "the_unit": 22,
+      "the_core_r_mm": 1.7293996421545867,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 10.334391853609526,
+      "the_wall_mm": 12.008152350043503,
+      "the_fits": true
+    },
+    {
+      "the_unit": 23,
+      "the_core_r_mm": 1.8313097338171356,
+      "the_angle_deg": 29.285714285714274,
+      "the_stress_mpa": 10.099419505399151,
+      "the_wall_mm": 13.015057325458265,
+      "the_fits": true
+    },
+    {
+      "the_unit": 24,
+      "the_core_r_mm": 1.9394623199487147,
+      "the_angle_deg": 29.2857142857143,
+      "the_stress_mpa": 9.872155055111072,
+      "the_wall_mm": 14.105086784895144,
+      "the_fits": true
+    },
+    {
+      "the_unit": 25,
+      "the_core_r_mm": 2.0542753400159004,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 9.652364765834701,
+      "the_wall_mm": 15.285025483982333,
+      "the_fits": true
+    },
+    {
+      "the_unit": 26,
+      "the_core_r_mm": 2.1761984094351408,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 9.439828505592208,
+      "the_wall_mm": 16.56220701678393,
+      "the_fits": true
+    },
+    {
+      "the_unit": 27,
+      "the_core_r_mm": 2.305715510822868,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 9.23433848961408,
+      "the_wall_mm": 17.94455791216859,
+      "the_fits": true
+    },
+    {
+      "the_unit": 28,
+      "the_core_r_mm": 2.4433479200186383,
+      "the_angle_deg": 29.285714285714274,
+      "the_stress_mpa": 9.03569811528988,
+      "the_wall_mm": 19.44064526633885,
+      "the_fits": true
+    },
+    {
+      "the_unit": 29,
+      "the_core_r_mm": 2.5896573847776723,
+      "the_angle_deg": 29.2857142857143,
+      "the_stress_mpa": 8.84372087849532,
+      "the_wall_mm": 21.05972819755007,
+      "the_fits": true
+    },
+    {
+      "the_unit": 30,
+      "the_core_r_mm": 2.7452495748513326,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 8.658229361768118,
+      "the_wall_mm": 22.811813432721173,
+      "the_fits": true
+    },
+    {
+      "the_unit": 31,
+      "the_core_r_mm": 2.9107778229804357,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 8.479054286426416,
+      "the_wall_mm": 24.707715361302657,
+      "the_fits": true
+    },
+    {
+      "the_unit": 32,
+      "the_core_r_mm": 3.0869471771214085,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 8.306033622220161,
+      "the_wall_mm": 26.75912091957532,
+      "the_fits": true
+    },
+    {
+      "the_unit": 33,
+      "the_core_r_mm": 3.274518785018887,
+      "the_angle_deg": 29.285714285714292,
+      "the_stress_mpa": 8.139011749490697,
+      "the_wall_mm": 28.97865969866779,
+      "the_fits": true
+    },
+    {
+      "the_unit": 34,
+      "the_core_r_mm": 3.474314633045773,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 7.977838670096643,
+      "the_wall_mm": 31.37997970217327,
+      "the_fits": true
+    },
+    {
+      "the_unit": 35,
+      "the_core_r_mm": 3.6872226620749666,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 7.8223692645468,
+      "the_wall_mm": 33.977829214493646,
+      "the_fits": true
+    },
+    {
+      "the_unit": 36,
+      "the_core_r_mm": 3.914202284054712,
+      "the_angle_deg": 29.28571428571428,
+      "the_stress_mpa": 7.672462593862211,
+      "the_wall_mm": 36.78814527913214,
+      "the_fits": true
+    },
+    {
+      "the_unit": 37,
+      "the_core_r_mm": 4.156290323968225,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 7.527981245659291,
+      "the_wall_mm": 39.82814932728976,
+      "the_fits": true
+    },
+    {
+      "the_unit": 38,
+      "the_core_r_mm": 4.414607413014209,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 7.3887907247784925,
+      "the_wall_mm": 43.11645054150583,
+      "the_fits": true
+    },
+    {
+      "the_unit": 39,
+      "the_core_r_mm": 4.6903648595890095,
+      "the_angle_deg": 29.28571428571429,
+      "the_stress_mpa": 7.254758892257913,
+      "the_wall_mm": 46.673157587548516,
+      "the_fits": true
+    },
+    {
+      "the_unit": 40,
+      "the_core_r_mm": 4.984872140675386,
+      "the_angle_deg": 29.2857142857143,
+      "the_stress_mpa": 7.125754972244205,
+      "the_wall_mm": 50.519999284914235,
+      "the_fits": true
+    },
+    {
+      "the_unit": 41,
+      "the_core_r_mm": 5.299523033015666,
+      "the_angle_deg": 29.285714285714267,
+      "the_stress_mpa": 7.001734197999243,
+      "the_wall_mm": 54.68047696698448,
+      "the_fits": true
+    }
+  ]
+}

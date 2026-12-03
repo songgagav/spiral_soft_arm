@@ -1,0 +1,347 @@
+{
+ "the_arm_from_the_repo": {
+  "the_n_units_read_from_v29_arm": 42,
+  "the_length_mm": 1000.0003668852113,
+  "the_n_joints": 41,
+  "the_torque_required_nm": 0.7800049540504502,
+  "the_root_tension_N": 51.147865839373786,
+  "the_note": "*** 1.6579 N*m IS THE N=54 CEILING VALUE. THE BUDGETS USED IT ON THIS N=42 ARM. ***"
+ },
+ "the_bus": {
+  "the_holding_current_per_motor_a": 0.13684297439481583,
+  "the_holding_current_total_a": 0.41052892318444745,
+  "the_holding_w": 9.85269415642674,
+  "the_idle_w": 21.599999999999998,
+  "the_logic_w": 3.5,
+  "the_bus_w": 34.95269415642674,
+  "the_bus_i_a": 1.4563622565177807
+ },
+ "the_runtime": {
+  "the_4s1p": {
+   "the_energy_wh": 74.0,
+   "the_pack_w": 39.71897063230311,
+   "the_pack_i_a": 2.683714231912372,
+   "the_runtime_h": 1.4904716576882566,
+   "the_runtime_min": 89.4282994612954
+  },
+  "the_4s2p": {
+   "the_energy_wh": 148.0,
+   "the_pack_w": 39.71897063230311,
+   "the_pack_i_a": 2.683714231912372,
+   "the_runtime_h": 2.9809433153765132,
+   "the_runtime_min": 178.8565989225908
+  }
+ },
+ "the_efficiency_sensitivity": {
+  "the_rows": {
+   "eta_0.83": {
+    "the_efficiency": 0.83,
+    "the_runtime_h": 1.4057857680468784,
+    "the_runtime_min": 84.3471460828127,
+    "the_pack_w": 42.11167970653824
+   },
+   "eta_0.88": {
+    "the_efficiency": 0.88,
+    "the_runtime_h": 1.4904716576882566,
+    "the_runtime_min": 89.4282994612954,
+    "the_pack_w": 39.71897063230311
+   },
+   "eta_0.93": {
+    "the_efficiency": 0.93,
+    "the_runtime_h": 1.5751575473296349,
+    "the_runtime_min": 94.50945283977809,
+    "the_pack_w": 37.583542103684664
+   }
+  },
+  "the_span_min": 10.162306756965393,
+  "the_minutes_per_5_points": 5.081153378482696,
+  "the_estimate_min": 89.4282994612954,
+  "the_note": "*** THE DOCUMENT'S '8 MINUTES PER 5 POINTS' WAS COMPUTED ON THE WRONG TORQUE. The corrected value is above. ***"
+ },
+ "the_startup_cost": {
+  "the_rows": {
+   "the_start_1ms": {
+    "the_startup_ms": 1.0,
+    "the_runtime_lost_min": 0.0014904716576882567,
+    "the_runtime_remaining_min": 89.4268089896377
+   },
+   "the_start_5ms": {
+    "the_startup_ms": 5.0,
+    "the_runtime_lost_min": 0.007452358288441283,
+    "the_runtime_remaining_min": 89.42084710300695
+   },
+   "the_start_20ms": {
+    "the_startup_ms": 20.0,
+    "the_runtime_lost_min": 0.029809433153765132,
+    "the_runtime_remaining_min": 89.39849002814164
+   },
+   "the_start_100ms": {
+    "the_startup_ms": 100.0,
+    "the_runtime_lost_min": 0.14904716576882568,
+    "the_runtime_remaining_min": 89.27925229552658
+   },
+   "the_start_500ms": {
+    "the_startup_ms": 500.0,
+    "the_runtime_lost_min": 0.7452358288441283,
+    "the_runtime_remaining_min": 88.68306363245127
+   }
+  },
+  "the_input_capacitor_uf": 2200.0,
+  "the_node_transition_ms": 9.885855392250676,
+  "the_spec_startup_ms": 20.0,
+  "the_capacitor_meets_the_spec": true,
+  "the_esc_pass_criterion": "the OUTPUT must never fall below 15.0 V (the C620's lowest assumed bus-side cutoff) during the transition",
+  "the_note": "*** THE RUNTIME CLOCK STARTS WHEN THE BUS IS BACK AT 24 V, NOT WHEN THE SHORE IS CUT. A 20 ms start-up is free; a 500 ms one costs 0.75 minutes. ***"
+ },
+ "the_bypass": {
+  "the_bypass_is_needed": true,
+  "the_reason": "The module sits AFTER the OR node, so with the shore present it converts 24 V to 24 V -- its worst case. Without a true bypass the module's quiescent loss is dissipated in the SEALED bay for the whole deployment.",
+  "the_quiescent_loss_w": 0.5,
+  "the_quiescent_loss_over_the_deployment_wh": 0.7452358288441283,
+  "the_deployment_h": 1.4904716576882566,
+  "the_bay_volume_l": 8.0,
+  "the_note": "The bay is sealed and submerged. A 0.5 W loss is 0.5 W of heat into a sealed volume; the duty (how long the machine is deployed) decides whether it matters."
+ },
+ "the_15a_meaning": {
+  "the_readings": {
+   "a_output_current_rated": {
+    "the_reading": "15 A is the OUTPUT's rated current",
+    "the_module_w_at_24v": 360.0,
+    "the_holding_margin_x": 36.53822947149723,
+    "the_survives": true
+   },
+   "b_constant_power_at_9v": {
+    "the_reading": "15 A x 9 V = 135 W constant power",
+    "the_module_w": 135.0,
+    "the_output_a_at_14v8": 9.121621621621621,
+    "the_holding_margin_x": 22.219193597532097,
+    "the_survives": true
+   },
+   "c_input_current": {
+    "the_reading": "15 A is the INPUT's rated current",
+    "the_module_w_at_24v": 525.0,
+    "the_holding_margin_x": 53.284917979266794,
+    "the_survives": true
+   }
+  },
+  "the_holding_i": 0.41052892318444745,
+  "the_rated_i": 30.0,
+  "the_rated_exceeds_every_reading": true,
+  "the_conclusion": "*** ALL THREE READINGS SURVIVE THE HOLDING REGIME, BUT NONE CARRIES THE MOTORS' RATED POINT (30 A). This is the same conclusion as before, and it is why '15 A' is OFF the critical path -- the arm's real demand is far below it either way. ***"
+ },
+ "the_specification": {
+  "the_topology": {
+   "the_requirement": "BUCK-BOOST (4-switch), NOT a buck and NOT a boost",
+   "the_proof": "24 V out from a 14.8-24.0 V input: a pure buck needs V_out <= V_in (24 <= 14.8 is false); a pure boost needs V_out >= V_in (24 >= 24.0 is false at the top of the range). See v29_regulator_topology.py."
+  },
+  "the_input": {
+   "the_range_v": [
+    9.0,
+    35.0
+   ],
+   "the_requirement": "9-35 V in, and it must hold 24 V out from ANY point in 14.8-24.0 V",
+   "the_why_the_lower_bound_matters": "The battery's cut-off is 12.0 V and the module's undervoltage lockout is unconfirmed. *** IF the lockout is above 12.0 V THE WHOLE SUPPLY COLLAPSES AND NO CAPACITOR CAN SAVE IT. *** So the lockout must be <= 9 V, and it must be MEASURED."
+  },
+  "the_output": {
+   "the_voltage_v": 24.0,
+   "the_current_a": 15.0,
+   "the_module_w": 360.0
+  },
+  "the_demand_the_spec_must_cover": {
+   "the_holding_i": 0.41052892318444745,
+   "the_holding_margin_on_15a": 36.53822947149723,
+   "the_rated_i": 30.0,
+   "the_note": "*** THE MODULE MUST NOT BE SIZED FOR THE RATED POINT. It cannot be: the arm's working point is 1/3 of the rated torque, and the rated point is SHORE-POWER ONLY by design. ***"
+  },
+  "the_efficiency": {
+   "the_target": 0.88,
+   "the_minimum_acceptable": 0.83,
+   "the_requirement": ">= 88 % at 14.8 V in / 24 V out at the machine's working load; and the CURVE must be supplied, because the runtime's sensitivity is stated per 5 points of efficiency"
+  },
+  "the_startup": {
+   "the_requirement": "<= 20 ms from a 14.8 V input to a 24.0 V regulated output, at the working load",
+   "the_why": "This is the shore-cut switching delay. The ESCs see the bus fall through 24 V and it must be back up before the C620's undervoltage cutoff fires."
+  },
+  "the_bypass": {
+   "the_requirement": "a true 100 % bypass, OR a quiescent current low enough that the sealed bay does not cook",
+   "the_quiescent_target_ma": 20.0
+  },
+  "the_thermal": {
+   "the_environment": "a SEALED, SUBMERGED bay",
+   "the_requirement": "the module must dissipate its loss into the bay without the bay's temperature rising more than 10 K above the seawater"
+  },
+  "the_mechanical": {
+   "the_envelope_mm": [
+    100,
+    80,
+    39
+   ],
+   "the_source": "the repo's parameters.json -- the existing module's box. A replacement must fit this, OR the bay's layout must be redone.",
+   "the_note": "*** THE ENVELOPE IS A CONSTRAINT ON THE PURCHASE, NOT ON THE DESIGN. A module with more power usually means a bigger box, and the bay is already full (157 parts, zero overlap). ***"
+  }
+ },
+ "the_bench_protocol": {
+  "the_setup": [
+   "a bench supply able to sweep 9-36 V and sink up to 20 A",
+   "an electronic load able to sweep 1-16 A at a constant CURRENT (a constant-current load is what makes the efficiency curve meaningful)",
+   "a DMM with a 0.1 mV resolution on the CURRENT SHUNT (this is the instrument that decides the whole exercise)",
+   "an oscilloscope, 100 MHz or better, with a differential probe (the module's node is not ground-referenced)",
+   "a thermocouple on the module's case"
+  ],
+  "the_items": [
+   {
+    "the_item": "the nameplate's model and maker",
+    "the_method": "read the module's silkscreen and its label; photograph it; record the part number verbatim",
+    "the_why_it_matters": "without it, the datasheet's lockout, efficiency curve and bypass cannot be looked up"
+   },
+   {
+    "the_item": "the undervoltage lockout",
+    "the_method": "sweep the input down slowly (0.1 V/s) with a 3 A load and record the input voltage at which the output collapses",
+    "the_pass_criterion": "the lockout must be <= 9.0 V, so the battery's 12.0 V cut-off has >= 3 V of margin",
+    "the_why": "*** THIS IS THE ONE THAT KILLS THE WHOLE SUPPLY. If the lockout is above 12.0 V, the battery can drag the node below it and no capacitor can save the machine. ***"
+   },
+   {
+    "the_item": "the efficiency curve",
+    "the_method": "at each of 12, 14.8, 16.8, 24 V input, and each of 2, 5, 10, 15 A load, record the input current and voltage and the output voltage; eta = P_out / P_in",
+    "the_pass_criterion": ">= 88 % at 14.8 V in / 2 A out",
+    "the_why": "it is worth ~5.8 minutes per 5 points on the 4S1P runtime"
+   },
+   {
+    "the_item": "the start-up time",
+    "the_method": "pre-charge the input capacitor by running the module, then disconnect the input and apply 14.8 V through a series resistor sized to give the real source impedance; trigger the scope on the input's edge and measure the time to the output's 24.0 V",
+    "the_pass_criterion": "<= 20 ms",
+    "the_why": "it is the shore-cut switching delay and the start point of the runtime claim"
+   },
+   {
+    "the_item": "the bypass",
+    "the_method": "with the input at 24.0 V and the output at 24.0 V, measure the input current at NO LOAD; compare it with the quiescent current of the mode the module is actually in",
+    "the_pass_criterion": "the input current at 24->24 must be the no-load quiescent current, not the conversion loss",
+    "the_why": "the module is always in a 1:1 conversion with the shore present, which is its worst case, in a sealed bay"
+   },
+   {
+    "the_item": "the meaning of '15 A'",
+    "the_method": "run 15 A out at 24 V and read the INPUT current; if the input current tracks the input voltage (i.e. the input power is constant), it is a constant-power rating",
+    "the_pass_criterion": "not a pass/fail -- a characterisation",
+    "the_why": "it is off the critical path (the holding demand is 1/11 of it), but it decides whether a future, larger arm can use it"
+   }
+  ]
+ },
+ "the_self_check": [
+  {
+   "the_check": "the arm's unit count, read out of v29_arm.py, must be the 1 m arm (42 units)",
+   "the_expect": 42,
+   "the_got": 42,
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the N=54 ceiling torque 1.6579 N*m must NOT be this arm's torque",
+   "the_expect": "not 1.6579",
+   "the_got": "0.7800",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the arm's torque, recomputed from the root tension and the spool's radius",
+   "the_expect": "0.7800 N*m",
+   "the_got": "0.7800 N*m",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the runtime, recomputed from the pack's CURRENT instead of its power",
+   "the_expect": "1.4905 h",
+   "the_got": "1.4905 h",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the bus's power must NOT include a second (0.9) loss factor -- the motor's current already carries the drive's losses",
+   "the_expect": "34.9527 W",
+   "the_got": "34.9527 W (with a 0.9 it would be 31.4574 W)",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "a HIGHER efficiency must give a LONGER runtime",
+   "the_expect": "> 84.35 min",
+   "the_got": "94.51 min",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the document's quoted '8 min per 5 points' must be WRONG for this arm",
+   "the_expect": "!= 8.0 min",
+   "the_got": "5.08 min",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "a LONGER start-up must cost MORE runtime",
+   "the_expect": "> 0.0015 min",
+   "the_got": "0.7452 min",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the holding current, recomputed from the torque and the gearbox's reduction",
+   "the_expect": "0.1368 A",
+   "the_got": "0.1368 A",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: all three readings of '15 A' must carry the holding regime",
+   "the_expect": "all survive",
+   "the_got": "all survive",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the motors' RATED demand must EXCEED 15 A (so the holding margin is not vacuous)",
+   "the_expect": "> 15.0 A",
+   "the_got": "30.0 A",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the battery's 12.0 V cut-off must stay above the module's 9.0 V undervoltage lockout",
+   "the_expect": "> 9.0 V",
+   "the_got": "12.0 V (margin 3.0 V)",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "8 cells must give EXACTLY twice the 4-cell runtime",
+   "the_expect": "2.9809 h",
+   "the_got": "2.9809 h",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the node's transition time, recomputed from the capacitor's law, must be under the 20 ms start-up spec",
+   "the_expect": "<= 20.0 ms",
+   "the_got": "9.89 ms",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: a 100 uF capacitor must give a SHORTER transition than 2200 uF",
+   "the_expect": "< 9.89 ms",
+   "the_got": "0.45 ms",
+   "the_pass": true,
+   "the_kind": "neg"
+  }
+ ],
+ "the_constants": {
+  "the_eta_estimate": 0.88,
+  "the_eta_bracket": [
+   0.83,
+   0.88,
+   0.93
+  ],
+  "the_m3508_kt": 0.3,
+  "the_m3508_reduction": 19.0,
+  "the_usable_dod": 0.8
+ }
+}

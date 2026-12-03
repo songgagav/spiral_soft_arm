@@ -1,0 +1,314 @@
+{
+ "the_params": {
+  "the_tendon_tangent_radius": 110.0,
+  "the_motor_tangent_offset": 29.0,
+  "the_drive_plate_circumradius": 127.0,
+  "the_drive_plate_clearance_r": 82.0,
+  "the_fixed_shaft_dia": 10.0,
+  "the_wet_spool_bore_dia": 10.1,
+  "the_seal_journal_dia": 10.0,
+  "the_bearing_dims": [
+   10.0,
+   22.0,
+   6.0
+  ],
+  "the_bevel_pod_z": [
+   -38.0,
+   36.0
+  ],
+  "the_port_relief_radial": [
+   62.0,
+   80.0
+  ],
+  "the_input_socket_dia": 6.2,
+  "the_input_socket_depth": 13.0,
+  "the_input_collar_dia": 15.0,
+  "the_motor_tip_z": -37.2,
+  "the_motor_total_length": 64.8,
+  "the_gear_bore_dia": 8.0,
+  "the_gear_journal_dia": 8.0,
+  "the_gear_ratio": 1.0,
+  "the_gear_pair": "KHK SM1.25-25H x 2 per drive",
+  "the_gear_outer_dia": 33.02,
+  "the_chamber_wall_inner_r": 128.0,
+  "the_chamber_wall_outer_r": 132.0,
+  "the_source": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\parameters.json"
+ },
+ "the_motor_centres": [
+  [
+   110.0,
+   -29.0
+  ],
+  [
+   -29.885263290251256,
+   109.76279441628824
+  ],
+  [
+   -80.11473670974877,
+   -80.76279441628822
+  ]
+ ],
+ "the_motors": {
+  "M2006 P36": {
+   "the_motor": "M2006 P36",
+   "the_casing_dia_mm": 24.4,
+   "the_mount": {
+    "the_bolt_circle_dia_mm": 22.0,
+    "the_mount_holes": 4,
+    "the_mount_hole_dia_mm": 3.0
+   },
+   "the_real_interference": {
+    "the_pairs": [
+     {
+      "the_pair": [
+       1,
+       2
+      ],
+      "the_centre_distance_mm": 197.0355297909491,
+      "the_gap_mm": 172.6355297909491
+     },
+     {
+      "the_pair": [
+       2,
+       3
+      ],
+      "the_centre_distance_mm": 197.0355297909491,
+      "the_gap_mm": 172.6355297909491
+     },
+     {
+      "the_pair": [
+       3,
+       1
+      ],
+      "the_centre_distance_mm": 197.03552979094917,
+      "the_gap_mm": 172.63552979094916
+     }
+    ],
+    "the_tightest_gap_mm": 172.6355297909491,
+    "the_interferes": false
+   },
+   "the_old_wrong_calculation": {
+    "the_claimed_spacing_mm": 24.4,
+    "the_claimed_bolt_circle_mm": 22.0,
+    "the_claimed_overlap_mm": 2.3999999999999986,
+    "the_correct_spacing_on_a_bolt_circle_mm": 19.05255888325765,
+    "the_note": "the old code used the CASING DIAMETER as the centre spacing and subtracted the bolt circle from it. Both numbers are unrelated to the motors' spacing."
+   },
+   "the_chamber_wall": {
+    "the_motor_centre_radius_mm": 113.75851616472501,
+    "the_casing_outer_radius_mm": 125.95851616472501,
+    "the_wall_inner_radius_mm": 128.0,
+    "the_wall_outer_radius_mm": 132.0,
+    "the_clearance_mm": 2.0414838352749882,
+    "the_clears": true,
+    "the_note": "the motors STAND on the drive plate (the plate is z -108..-102, the motor z -102..-54.2), so the plate's hexagonal outline is NOT the radial constraint -- the chamber's wall is. The M3508's casing would reach r 125.96 mm against a wall at r 128.0 mm: it goes -2.04 mm THROUGH the wall."
+   },
+   "the_gear": {
+    "the_motor_output_dia_mm": 6.0,
+    "the_gear_bore_dia_mm": 8.0,
+    "the_gear_journal_dia_mm": 8.0,
+    "the_gear_ratio": 1.0,
+    "the_output_fits_the_gear_bore": true,
+    "the_step_mm": 2.0,
+    "the_note": "the motor's output drives the bevel PAIR, whose bore is Ø8.0. The M2006's Ø6 enters it with a 2.0 mm step; the M3508's Ø10 CANNOT enter it at all. **The gear, not the wet side, is the blocker.**"
+   },
+   "the_wet_side": {
+    "the_fixed_shaft_dia_mm": 10.0,
+    "the_seal_journal_dia_mm": 10.0,
+    "the_bearing_dims": [
+     10.0,
+     22.0,
+     6.0
+    ],
+    "the_wet_spool_bore_dia_mm": 10.1,
+    "the_note": "the wet side is the GEAR's output: the fixed Ø10 shaft, the seal's Ø10 journal, the Ø10 bearing bore and the spool's Ø10.1 bore. **None of them depends on the motor.** The earlier analysis's claim that the dry/wet boundary does not move is CORRECT -- but it had never been checked against the torque chain."
+   },
+   "the_axial": {
+    "the_total_length_mm": 64.8,
+    "the_motor_back_z_mm": -102.0,
+    "the_bevel_pod_z": [
+     -38.0,
+     36.0
+    ],
+    "the_length_growth_mm": 0.0
+   },
+   "the_input": {
+    "the_m2006_socket_dia_mm": 6.2,
+    "the_m2006_socket_depth_mm": 13.0,
+    "the_m2006_collar_dia_mm": 15.0,
+    "the_m3508_input_shaft_dia_mm": 8.0,
+    "the_m3508_enters_the_existing_socket": false
+   },
+   "the_esc": {
+    "the_esc": "C610",
+    "the_current_a": 10.0,
+    "the_motor_mass_g": 210.0
+   }
+  },
+  "M3508 P19": {
+   "the_motor": "M3508 P19",
+   "the_casing_dia_mm": 42.0,
+   "the_mount": {
+    "the_bolt_circle_dia_mm": 35.0,
+    "the_mount_holes": 4,
+    "the_mount_hole_dia_mm": 4.0
+   },
+   "the_real_interference": {
+    "the_pairs": [
+     {
+      "the_pair": [
+       1,
+       2
+      ],
+      "the_centre_distance_mm": 197.0355297909491,
+      "the_gap_mm": 155.0355297909491
+     },
+     {
+      "the_pair": [
+       2,
+       3
+      ],
+      "the_centre_distance_mm": 197.0355297909491,
+      "the_gap_mm": 155.0355297909491
+     },
+     {
+      "the_pair": [
+       3,
+       1
+      ],
+      "the_centre_distance_mm": 197.03552979094917,
+      "the_gap_mm": 155.03552979094917
+     }
+    ],
+    "the_tightest_gap_mm": 155.0355297909491,
+    "the_interferes": false
+   },
+   "the_old_wrong_calculation": {
+    "the_claimed_spacing_mm": 42.0,
+    "the_claimed_bolt_circle_mm": 35.0,
+    "the_claimed_overlap_mm": 7.0,
+    "the_correct_spacing_on_a_bolt_circle_mm": 30.31088913245535,
+    "the_note": "the old code used the CASING DIAMETER as the centre spacing and subtracted the bolt circle from it. Both numbers are unrelated to the motors' spacing."
+   },
+   "the_chamber_wall": {
+    "the_motor_centre_radius_mm": 113.75851616472501,
+    "the_casing_outer_radius_mm": 134.758516164725,
+    "the_wall_inner_radius_mm": 128.0,
+    "the_wall_outer_radius_mm": 132.0,
+    "the_clearance_mm": -6.758516164724995,
+    "the_clears": false,
+    "the_note": "the motors STAND on the drive plate (the plate is z -108..-102, the motor z -102..-54.2), so the plate's hexagonal outline is NOT the radial constraint -- the chamber's wall is. The M3508's casing would reach r 134.76 mm against a wall at r 128.0 mm: it goes 6.76 mm THROUGH the wall."
+   },
+   "the_gear": {
+    "the_motor_output_dia_mm": 10.0,
+    "the_gear_bore_dia_mm": 8.0,
+    "the_gear_journal_dia_mm": 8.0,
+    "the_gear_ratio": 1.0,
+    "the_output_fits_the_gear_bore": false,
+    "the_step_mm": -2.0,
+    "the_note": "the motor's output drives the bevel PAIR, whose bore is Ø8.0. The M2006's Ø6 enters it with a -2.0 mm step; the M3508's Ø10 CANNOT enter it at all. **The gear, not the wet side, is the blocker.**"
+   },
+   "the_wet_side": {
+    "the_fixed_shaft_dia_mm": 10.0,
+    "the_seal_journal_dia_mm": 10.0,
+    "the_bearing_dims": [
+     10.0,
+     22.0,
+     6.0
+    ],
+    "the_wet_spool_bore_dia_mm": 10.1,
+    "the_note": "the wet side is the GEAR's output: the fixed Ø10 shaft, the seal's Ø10 journal, the Ø10 bearing bore and the spool's Ø10.1 bore. **None of them depends on the motor.** The earlier analysis's claim that the dry/wet boundary does not move is CORRECT -- but it had never been checked against the torque chain."
+   },
+   "the_axial": {
+    "the_total_length_mm": 98.4,
+    "the_motor_back_z_mm": -135.60000000000002,
+    "the_bevel_pod_z": [
+     -38.0,
+     36.0
+    ],
+    "the_length_growth_mm": 33.60000000000001
+   },
+   "the_input": {
+    "the_m2006_socket_dia_mm": 6.2,
+    "the_m2006_socket_depth_mm": 13.0,
+    "the_m2006_collar_dia_mm": 15.0,
+    "the_m3508_input_shaft_dia_mm": 8.0,
+    "the_m3508_enters_the_existing_socket": false
+   },
+   "the_esc": {
+    "the_esc": "C620",
+    "the_current_a": 20.0,
+    "the_motor_mass_g": 370.0
+   }
+  }
+ },
+ "the_self_check": [
+  {
+   "the_check": "the OLD calculation must claim an interference the REAL geometry does not have, and the old number must be the bolt-circle subtraction it was",
+   "the_expect": "the old claims 7.0 (= 42 - 35), the real +155.0",
+   "the_got": "old 7.0, real +155.0",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: the interference test must still DETECT one (ask it about a Ø300 casing)",
+   "the_expect": "detected",
+   "the_got": "the tightest gap -103.0 mm",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: the M2006's three casings must NOT interfere (the machine was built with them)",
+   "the_expect": "no interference",
+   "the_got": "the tightest gap +172.6 mm",
+   "pass": true
+  },
+  {
+   "the_check": "the M3508's three Ø42 casings must NOT interfere -- the correction of the '7.0 mm' claim",
+   "the_expect": "no interference",
+   "the_got": "the tightest gap +155.0 mm",
+   "pass": true
+  },
+  {
+   "the_check": "the three motor centres must lie on ONE circle (the old '37 mm centre radius' was wrong by a factor of 3)",
+   "the_expect": "the radii are equal",
+   "the_got": "113.759, 113.759, 113.759 mm",
+   "pass": true
+  },
+  {
+   "the_check": "the wall test must FIRE: the M3508's casing must reach the chamber's wall",
+   "the_expect": "the M3508 does not clear",
+   "the_got": "the clearance -6.76 mm",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: the M2006's casing must CLEAR the chamber's wall (the machine was built with it)",
+   "the_expect": "it clears",
+   "the_got": "the clearance +2.04 mm",
+   "pass": true
+  },
+  {
+   "the_check": "the gear's bore must reject the M3508's Ø10 and accept the M2006's Ø6",
+   "the_expect": "M3508 rejected, M2006 accepted",
+   "the_got": "M3508 fits=False, M2006 fits=True",
+   "pass": true
+  },
+  {
+   "the_check": "the wet side must be identical for both motors (it is the GEAR's output)",
+   "the_expect": "the same fixed shaft",
+   "the_got": "Ø10 for both",
+   "pass": true
+  },
+  {
+   "the_check": "the machine's geometry must be READ from parameters.json",
+   "the_expect": "a parameters.json",
+   "the_got": "parameters.json",
+   "pass": true
+  },
+  {
+   "the_check": "the motor centres must come from the machine's own placement formula",
+   "the_expect": "motor 1's x = the tendon tangent radius",
+   "the_got": "110.0 vs 110.0",
+   "pass": true
+  }
+ ],
+ "the_all_pass": true
+}

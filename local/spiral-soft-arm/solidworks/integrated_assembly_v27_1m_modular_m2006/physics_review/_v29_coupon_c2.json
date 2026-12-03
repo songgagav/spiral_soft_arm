@@ -1,0 +1,38 @@
+{
+  "the_coupon": {
+    "the_unit": 20,
+    "the_drums": 3,
+    "the_gap_mm": 1.3322129238758862,
+    "the_core_radius_mm": 2.5336154233844965,
+    "the_core_diameter_mm": 5.067230846768993,
+    "the_moment_arm_mm": 7.614829560385993,
+    "the_model_stiffness_nm_per_rad": 198.81459151825644,
+    "the_model_tension_for_30deg_n": 13.670572120429474,
+    "the_drum_outer_radius_mm": 11.781858026812838,
+    "the_core_length_mm": 16.50083284910042,
+    "the_measure": "hang a known mass from the tendon and measure the middle drum's rotation against the outer two",
+    "the_weights": [
+      {
+        "the_mass_g": 50,
+        "the_tension_n": 0.49050000000000005,
+        "the_angle_deg": 1.076399719804683
+      },
+      {
+        "the_mass_g": 100,
+        "the_tension_n": 0.9810000000000001,
+        "the_angle_deg": 2.152799439609366
+      },
+      {
+        "the_mass_g": 200,
+        "the_tension_n": 1.9620000000000002,
+        "the_angle_deg": 4.305598879218732
+      }
+    ]
+  },
+  "the_solid_names": [
+    "c2_core",
+    "c2_drum_1",
+    "c2_drum_2",
+    "c2_drum_3"
+  ]
+}

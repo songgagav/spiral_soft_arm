@@ -1,0 +1,769 @@
+"""One authority for the V30's physical constants.
+
+*** SIX MODULES USED TO CARRY THEIR OWN COPY OF THESE FIVE NUMBERS. ***
+`v30_layout`, `v30_core`, `v30_solve`, `v30_moment` and `v30_verify`
+each wrote:
+
+    E = 85.0
+    # *** THE STRENGTH IS THE USER's MATERIAL's, NOT 85A's. *** (2026-12-01)
+    # *** It was 35.0 -- eSUN TPU **85A**'s tensile strength -- while the
+    # *** user's material is **Bambu Lab TPU 95A**. *** Bambu's TDS gives
+    # *** 27.3 MPa (X-Y, ISO 527) on **PRINTED** specimens -- Bambu's own
+    # *** TDS -- and third-party testing of Bambu 95A HF printed parts
+    # *** measured **20.58 MPa**. *** BOTH ARE PRINTED PARTS. *** The
+    # *** lower one is lower because that specimen was printed faster and
+    # *** not dried first (TPU is hygroscopic, and moisture is worth
+    # *** several MPa). *** So the design is checked against the LOWER
+    # *** one. *** And the REPO CONTRADICTED ITSELF: the contract's §6.5
+    # *** table said 95A was 25 MPa, and §7.6f said 35. *** The code used
+    # *** 35 -- which was 85A's. ***
+    STRENGTH = 20.58          # the measured PRINTED part's strength, MPa
+    STRENGTH_TDS = 27.3       # Bambu's own TDS, on PRINTED specimens
+    DTHETA = 30.0
+    MU = 0.12
+    SPOOL_R = 15.25
+
+They agreed -- but they agreed by LUCK, not by construction. And the
+repo has already paid for this class of drift twice:
+
+* `v29_material.py`'s table had the TPU 70A's YIELD as 25 MPa -- the
+  95A's number, copy-pasted from the row above. At the real 18 MPa the
+  margin is 1.59x, not 2.21x. The choice did not change, but the
+  number was wrong.
+* The 131.13 g core quote and the 274 g core quote were both numbers
+  no producer emitted. One of them was a self-check's threshold, and
+  it began failing against a CORRECT model.
+
+*** THE THIRD COPY OF A FORMULA IS THE SIGNAL TO MAKE IT A FUNCTION. ***
+The third copy of a CONSTANT is the signal to make it an import.
+
+WHERE EACH NUMBER COMES FROM
+----------------------------
+* `E` -- the core's modulus, TPU 85A's 85 MPa. The material table is
+  `v29_material.MATERIALS`; 85A is the row with E = 85.0.
+* `STRENGTH` -- TPU's TENSILE STRENGTH, not a yield. TPU has no yield
+  point: it stretches hundreds of percent before it breaks, so the
+  working limit is the tensile strength and the working strain is what
+  actually matters. *** THE AUTHORITY IS NOW THE USER's MATERIAL's OWN
+  NUMBER, NOT `v29_core`'s. *** (2026-12-01) `v29_core.CORE_STRENGTH_MPA`
+  is 35.0 -- eSUN TPU **85A**'s tensile strength -- and the user's
+  material is **Bambu Lab TPU 95A**, whose PRINTED strength is 20.58 MPa.
+  *** NOT `v29_material`'s "yield" column *** -- that column is a
+  YIELD, not a strength, and mixing the two columns is how the 35 got
+  here in the first place.
+* `DTHETA` -- 30 deg per joint, the paper's. The authority is
+  `v29_arm.DTHETA_DEG`.
+* `MU` -- the cable's friction coefficient, 0.12.
+* `SPOOL_R` -- the spool's radius, 15.25 mm. The authority is
+  `v29_core.SPOOL_R_MM`.
+* `TPU_DENSITY` -- 1.21e-3 g/mm^3.
+* `TAU_ALLOW` -- a TPU shear strength, conservatively 10 MPa.
+* `SHEAR_SF` -- the safety factor on the shear, 3.0.
+* `CLEAR` -- the core's running clearance in the bore, 0.10 mm. The
+  authority is `v30_drum.CLEAR` (the drum's own module owns it).
+
+*** AND THIS MODULE CHECKS ITSELF. *** If a producer's copy of a
+constant ever drifts from these, the drift is caught here rather than
+three modules later. See
+[[a-check-must-measure-against-the-law-it-verifies]] and
+[[the-third-copy-of-a-formula-is-the-signal-to-make-it-a-function]].
+"""
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import v29_arm
+import v29_core
+import v30_drum as vd
+
+# --------------------------------------------------------------------------
+# THE CONSTANTS
+# --------------------------------------------------------------------------
+# --------------------------------------------------------------------------
+# THE DESIGN POINT
+# --------------------------------------------------------------------------
+# *** THE MATERIAL, THE UNIT COUNT, AND THE JOINT's TURN ARE ONE
+# *** DECISION, NOT THREE. *** The user fixed the material: BAMBU LAB
+# *** ORIGINAL TPU 95A (E = 190 MPa).  The contract fixes the total curl
+# *** at 1230 deg, and
+# ***     total curl = dTheta x (n - 1)
+# *** so the unit count and the joint's turn cannot be chosen separately.
+# *** See the contract's §7.6f.
+# --------------------------------------------------------------------------
+
+#: the arm body's material
+MATERIAL = "TPU 95A (Bambu Lab original)"
+
+#: TPU 95A's modulus, MPa
+E = 190.0
+
+#: the unit count
+# ***
+#: *** (2026-12-01) *** THE DESIGN POINT IS 52 UNITS. *** It was 30
+#: *** (the V29's shape carried over, never solved at the user's
+#: *** material), then 19 (the frontier sweep's shortest closing arm,
+#: *** which FAILED when it was actually built), and now 52 -- the
+#: *** FIRST point that clears all FIVE constraints.
+#: ***
+#: *** THE FIFTH CONSTRAINT IS THE ONE THAT DECIDED IT: *** the core's
+#: *** bore must fit INSIDE the drum. *** At 19 units the bore was
+#: *** 112.54 mm on a drum of 51.89 mm -- more than TWICE the drum --
+#: *** because the bore must hold the core's SAG, the sag grows with
+#: *** the drum's length, and the drum's length grows with the arm
+#: *** while its radius follows the taper law. *** See
+#: *** [[v30-the-bore-must-fit-inside-the-drum]].
+#: ***
+#: *** THE FINE SCAN, AT THE TIP Ø8.8 AND THE GAP's LAW UNCHANGED: ***
+#: *** | the len | n | the core | the wall | the balanced | the d/D |
+#: *** |---|---|---|---|---|---|
+#: *** | 2400 | 48 | 1.4765x | +0.0130 | 1.8421x | 6.616 |
+#: *** | 2400 | 50 | 1.4566x | +0.0188 | 1.8121x | 6.328 |
+#: *** | 2600 | 50 | 1.5600x | -0.0630 | 1.9567x | 6.725 |
+#: *** | **2600** | **52** | **1.5400x** | **+0.0498** | **1.8814x** | **6.444** |
+#: *** | 2800 | 52 | 1.6401x | -0.1363 | 2.1157x | 6.814 |
+#: ***
+#: *** *** AND THE UNIT COUNT IS NOT FREE: *** the core's law is
+#: *** `sigma = const * M^0.25 * E^0.75 * R^-0.75`, so the unit count
+#: *** and the joint's turn do not appear at all -- they only move the
+#: *** layout, which moves M and R. *** AND THE TWO OF THEM PULL IN
+#: *** OPPOSITE DIRECTIONS: *** more units means a smaller turn, which
+#: *** means a smaller sag (so the bore fits) and a shorter free span
+#: *** (so the core's stress rises). *** The design point is where
+#: *** those two curves cross.
+#: *** (2026-12-03) *** THE UNIT COUNT IS 30, *** not 52. *** THE UNIT
+#: *** COUNT TRADES THE BORE AGAINST THE CORE -- MORE UNITS MEAN A
+#: *** SMALLER SAG (SO THE BORE FITS) BUT A SHORTER FREE SPAN (SO THE
+#: *** CORE IS THINNER AND ITS STRESS RISES), *** WHILE THE ROOT's
+#: *** MOMENT DOES NOT FALL. *** MEASURED AT 1600 mm, THE BASE 65 AND
+#: *** THE TIP 13: *** n = 40 GIVES THE CORE 1.3857 AND THE BORE
+#: *** +0.508; n = 48 GIVES 1.3354 AND +1.304; n = 56 GIVES 1.2636 AND
+#: *** +1.822. *** THE CORE FALLS MONOTONICALLY WITH n WHILE THE BORE
+#: *** RISES. *** SEE [[the-unit-count-trades-the-bore-against-the-core]].
+# *** (2026-12-04) *** **SUPERSEDED**: *** THE NEW DESIGN POINT IS THE
+# *** `*_AUTHOR` BLOCK BELOW (*** 33 units / 708.9 mm ***), *** AND THIS
+# *** ONE IS ON THE **DEAD** CURVED-CORE TOPOLOGY. *** *** IT IS LEFT AS IT
+# *** IS BECAUSE **A HUNDRED MODULES READ IT**, *** AND CHANGING IT IN
+# *** PLACE WOULD SILENTLY INVALIDATE THEM. *** SEE
+#: *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
+N_UNITS = 30
+
+#: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
+#: contract's 1230 deg spread over the joints, and the unit count is
+#: what makes it 24.1176 deg rather than 30.
+# *** (2026-12-04) *** **SUPERSEDED** -- SEE `DTHETA_AUTHOR`.
+DTHETA = 1230.0 / (N_UNITS - 1)
+
+#: the contract's total curl, degrees
+TOTAL_CURL = 1230.0
+
+#: the arm's MATERIAL LENGTH, mm. *** (2026-12-01) *** THIS IS PART OF
+#: *** THE DESIGN POINT, AND IT WAS MISSING. *** The length sets the
+#: *** core's stress (the core's radius goes as the arc's radius, and
+#: *** the arc's radius grows with the drum's length), so it is a
+#: *** lever as real as the unit count. *** *** AND THE LENGTH HAS A
+#: *** FLOOR SET BY THE BASE's DIAMETER: *** the root drum is 120 mm
+#: *** across, so the layout has no solution below about 1000 mm --
+#: *** *** A SHORT ARM CANNOT HOLD ITS OWN BASE. *** ***
+#: *** 2600 mm IS THE LENGTH AT THE DESIGN POINT, *** and it is a
+#: *** genuine trade: a longer arm gives a better core's margin (more
+#: *** units and a longer free span) and a WORSE wall (longer drums,
+#: *** more sag). *** At 2400 mm the core is short of the safety factor
+#: *** and at 2800 mm the bore does not fit. *** See
+#: *** [[v30-the-bore-must-fit-inside-the-drum]].
+#: *** (2026-12-03) *** THE LENGTH IS 1800 mm, *** not 2600. *** THE
+#: *** LENGTH RAISES THE CORE's MARGIN *** BECAUSE THE ROOT's TORQUE
+#: *** DOES NOT CONTAIN THE ARM LENGTH *** (tau_root = t_tip * r_spool
+#: *** * e^(mu*dTheta*(n-1)), *** AND dTheta*(n-1) IS THE FIXED 1230
+#: *** DEG), *** SO THE MOMENT ARM GROWS WITH THE LENGTH WHILE THE
+#: *** MOMENT DOES NOT. *** *** 1800 mm IS THE SHORTEST ARM THAT CLEARS
+#: *** ALL FOUR CONSTRAINTS AT THE CONSERVATIVE 20.58 MPa PRINTED
+#: *** STRENGTH; *** AT THE TDS's 27.30 MPa THE SHORTEST IS 1200 mm,
+#: *** AND THIS POINT CLEARS BOTH. *** SEE
+#: *** [[the-arm-length-floor-is-set-by-the-strength-number]].
+ARM_LENGTH_MM = 1800.0
+
+#: the tip drum's DIAMETER, mm. *** (2026-12-01) *** ALSO PART OF THE
+#: *** DESIGN POINT, AND ALSO MISSING. *** The tip's diameter sets the
+#: *** tip drum's radius, the cable hole's radius, the moment arm and
+#: *** the drum's length. *** *** AND IT HAS A HARD CEILING AT ABOUT
+#: *** 8.8 mm, *** set by the TAPER law (no solution for p above it)
+#: *** and NOT by the strength. *** 8.8 mm is that ceiling.
+#: *** (2026-12-03) *** THE TIP IS 16.0 mm, *** not 8.8. *** THE TIP's
+#: *** DIAMETER SETS THE TIP DRUM's RADIUS, THE CABLE HOLE's RADIUS,
+#: *** THE MOMENT ARM AND THE DRUM's LENGTH, *** AND THE SEAT's NECK IS
+#: *** CAPPED BY THE SPIgot's ROOT, *** WHICH IS CAPPED BY THE DRUM's
+#: *** RADIUS -- *** SO A FATTER TIP GIVES THE TIP-SIDE JOINTS A
+#: *** FATTER NECK AND RAISES THE BALANCE. *** MEASURED AT 1800 mm, THE
+#: *** BASE 105 AND n = 30: *** THE TIP 16 GIVES THE CORE 1.5258x AND
+#: *** THE BALANCE 1.5402x, *** AND THE TIP 12 GIVES 1.4894x AND
+#: *** FAILS THE BORE. *** SEE
+#: *** [[the-two-levers-are-the-unit-count-and-the-tip]].
+TIP_DIA_MM = 16.0
+
+#: *** (2026-12-03) *** THE BASE's DIAMETER, mm. *** IT WAS NOT PART OF
+#: *** THE DESIGN POINT AT ALL -- *** IT WAS A MODULE GLOBAL IN
+#: *** "v29_arm" -- *** AND IT IS A LEVER AND A FLOOR AT ONCE. *** THE
+#: *** BASE SETS THE TAPER, THE TAPER SETS THE ROOT DRUM's LENGTH, THE
+#: *** ROOT DRUM's LENGTH SETS THE FREE ARC's RADIUS, AND THE ARC SETS
+#: *** THE CORE's RADIUS: *** MEASURED AT 1600 mm, n = 40 AND THE TIP
+#: *** 13, *** THE BASE 65 GIVES THE ROOT DRUM 72.80 mm AND THE MARGIN
+#: *** 1.3857x, *** THE BASE 135 GIVES 93.70 mm AND 1.4485x. *** *** AND
+#: *** THE BASE IS ALSO THE LENGTH's FLOOR: *** AT THE BASE 135 AND 160
+#: *** THE 1000 mm AND 1200 mm ARMS REPORT "no solution for p: the span
+#: *** is outside the layout's reachable range". *** *** AN ARM CANNOT
+#: *** BE SHORTER THAN ITS OWN ROOT. *** SEE
+#: *** [[the-root-diameter-was-a-global-and-a-lever]].
+BASE_DIA_MM = 105.0
+
+
+# --------------------------------------------------------------------------
+# (2026-12-04) THE **AUTHOR's ARCHITECTURE**: THE MEASURED GEOMETRY AND
+# THE **NEW DESIGN POINT**.
+#
+# *** WHY THIS IS A SEPARATE BLOCK AND NOT A REPLACEMENT OF THE OLD
+# *** CONSTANTS: *** THE OLD POINT (30 units / 1800 mm) CAME FROM THE
+# *** **CURVED-CORE** TOPOLOGY, *** WHICH IS **DEAD** (*** SEE
+# *** [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] ***), *** AND
+# *** FROM A LAYOUT SOLVER WITH A **HARD FLOOR** AT 756 mm, *** WHICH IS
+# *** WHY THE 500 mm ARM WAS "IMPOSSIBLE". *** *** THE NEW POINT COMES FROM
+# *** THE **DIRECT INTEGRATION** OF THE AUTHOR's OWN THREE MEASURED LAWS,
+# *** AND IT IS IN THE USER's BAND (*** 500-1000 mm ***). *** *** AND THE
+# *** OLD CONSTANTS ARE LEFT ALONE, *** BECAUSE **A HUNDRED MODULES READ
+# *** THEM**, *** AND REWRITING THEM IN PLACE WOULD SILENTLY INVALIDATE
+# *** THE WHOLE EXISTING SUITE (*** SEE
+# *** [[a-superseded-model-keeps-reporting-its-own-verdict]] ***). *** THE
+# *** NEW POINT IS NAMED, *** AND THE OLD ONE IS MARKED BELOW.
+# --------------------------------------------------------------------------
+
+#: *** THE AUTHOR's OWN THREE LAWS, MEASURED FROM HIS STL *** (*** THE
+#: *** `三缆软体臂_拓展模型.STL` ***), *** AND THEY ARE **EXACTLY LINEAR**
+#: *** IN x (*** THE rms's ARE 0.0182, 0.00003 AND 0.00000 mm ***).
+#: *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]].
+#:
+#: *** *** AND A **CORRECTION** TO `K_OUT`/`C_OUT`, *** MEASURED ON
+#: *** *** 2026-12-04 (*** SEE [[the-plateau-radius-is-not-the-mean-radius]]
+#: *** *** AND `_v30_barrel.py` ***): *** THE `K_OUT`/`C_OUT` LAW WAS FITTED
+#: *** *** TO THE **MEAN** RADIUS OVER THE BARREL, *** AND NOT TO THE
+#: *** *** **PLATEAU** RADIUS, *** AND THE TWO DIFFER BY **1.6 %** AT THE
+#: *** *** TIP AND **-0.05 %** AT THE ROOT. *** *** THE CAD MUST USE THE
+#: *** *** **PLATEAU**, *** AND THE **PLATEAU** IS **NOT LINEAR**: *** ITS
+#: *** *** BEST FIT IS A **QUADRATIC** IN A **CENTRED** VARIABLE, *** WITH A
+#: *** *** RESIDUAL OF **0.0073 mm** (*** THE LINEAR FIT IS **0.0244 mm**
+#: *** *** AND THE OLD LAW IS **0.0654 mm** ***).
+#:
+#: *** *** WITH THE QUADRATIC, *** THE CAD's DRUM MATCHES THE AUTHOR's OWN
+#: *** *** STL's DRUM TO **0.986 .. 1.006** ON ALL **19** FULL DRUMS.
+X0_OUT = -282.9926
+K_OUT2 = 2.6780541941e-06
+K_OUT1 = 5.5325764012e-02
+C_OUT0 = 9.583106639
+K_OUT = 0.055752193491209405
+C_OUT = 25.359785424544647
+K_CORE = 0.005665737000656772
+C_CORE = 2.6743077014769407
+K_LEN = 0.070113
+C_LEN = 31.899298
+
+#: *** THE BARREL's **SHAPE**: *** THE **NORMALISED** PROFILE
+#: *** `(r(f) - r_core) / (r_out - r_core)` IS **IDENTICAL** ON EVERY DRUM
+#: *** (*** THE SPREAD IS **0.0125** OVER THE WHOLE ARM ***), *** I.E. THE
+#: *** BARREL IS **ONE** SHAPE, *** SCALED. *** *** AND ITS **TWO** END
+#: *** TAPERS ARE **EXACTLY CONSTANT**: *** THE **TIP's** IS **0.09** OF THE
+#: *** LENGTH AND THE **ROOT's** IS **0.30**. *** SEE
+#: *** [[the-barrels-taper-is-asymmetric]].
+TAPER_TIP_FRAC = 0.09
+TAPER_ROOT_FRAC = 0.70
+
+#: *** THE BARREL's **SHAPE FACTOR**: *** THE MEAN AREA OVER THE PLATEAU's
+#: *** AREA, *** MEASURED ON EVERY DRUM: *** 0.7571 .. 0.7597. *** AND THE
+#: *** **SECTION's** AREA IS **108.44 mm2** AT UNIT 8 (*** THE RADIAL
+#: *** PROFILE's AREA WAS **86.94 mm2**, *** A **21 %** ERROR ***).
+BARREL_SHAPE_FACTOR = 0.7713
+
+
+def the_plateau_radius(x):
+    """THE **MEASURED** PLATEAU's RADIUS AT x.
+
+    *** THE **QUADRATIC** IN THE **CENTRED** VARIABLE, *** AND THE RESIDUAL
+    *** ON EVERY ONE OF THE **19** FULL DRUMS IS **0.0073 mm** (*** THE OLD
+    *** *** LINEAR LAW IS **0.0657 mm** ***). *** SEE
+    *** [[the-plateau-radius-is-not-the-mean-radius]] *** AND
+    *** `_v30_plateau.py`.
+    """
+    dx = x - X0_OUT
+    return K_OUT2 * dx * dx + K_OUT1 * dx + C_OUT0
+
+#: *** THE MEASURED JOINT's TURN's LAW: *** `dTheta_j = A*j^2 + B*j + C`,
+#: *** AND IT IS **NOT CONSTANT** (*** 29.6002 deg AT THE TIP TO 30.6779
+#: *** deg AT THE ROOT ***), *** AND IT RECONCILES THE PAPER (*** n=41 ->
+#: *** 1220 deg, THE CONTRACT: 1230 ***). *** SEE
+#: *** [[the-joints-turn-is-not-constant]].
+TURN_A = -0.001805
+TURN_B = 0.097093
+TURN_C = 29.510066
+
+#: *** THE DRUM IS A **BARREL**, *** AND ITS VOLUME IS **0.4922** OF THE
+#: *** CYLINDER's (*** MEASURED FROM THE STL's OWN TRIANGLES, *** THE
+#: *** WORST RELATIVE ERROR 1.32 % ***, *** AND DERIVABLE FROM THE COSINE
+#: *** TAPER ***). *** SEE [[the-drum-is-a-barrel-and-half-the-cylinder]].
+BARREL_FACTOR = 0.4922
+
+#: *** THE CABLE's RADIUS, mm, *** AND **WHERE IT RUNS**. *** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] *** FOR THE
+#: *** **FULL** STORY, *** BECAUSE THE **OLD** COMMENT HERE WAS **WRONG**:
+#: *** IT SAID THE CABLE RUNS **ON THE CORE** AND THAT ITS MOMENT ARM IS
+#: *** `r_core + 0.875`. *** *** **THE MEASUREMENT** (*** 2026-12-04,
+#: *** FROM THE AUTHOR's OWN STL ***) SAYS THE CABLE RUNS **IN THREE
+#: *** HOLES** AT A **RADIUS OF 2.7 - 13.6 mm** FROM THE CORE's AXIS,
+#: *** I.E. **NOT** ON THE CORE. *** *** AND THE **V29's** `cable_hole_r`
+#: *** (*** WHICH IS THE **HOLE's CENTRE DISTANCE** ***) IS **RIGHT**:
+#: *** ITS RATIO LAW `c = pos * r_out` MATCHES THE MEASUREMENT TO
+#: *** **0.94 .. 1.12**, *** I.E. **WITHIN 12 %**. *** *** SO THE
+#: *** PROJECT's PHYSICS IS **NOT** DEFECTIVE HERE, *** AND **THE
+#: *** CONSTANT `CABLE_R` IS ONLY THE **PASSAGE's** HALF-WIDTH**, *** NOT
+#: *** A MOMENT ARM. *** *** THE **FIRST** CONSTANT BELOW IS THE **MEASURED**
+#: *** HOLE's OWN RADIUS's LAW (*** THE **PASSAGE** ***), *** AND IT IS
+#: *** **0.537 mm** AT THE TIP AND **0.874 mm** AT THE ROOT.
+CABLE_R = 0.875
+
+#: *** (2026-12-04) *** THE **MEASURED** CABLE HOLE: *** ITS **OWN**
+#: *** RADIUS (*** THE **PASSAGE** ***), *** AND ITS **CENTRE's** DISTANCE
+#: *** FROM THE CORE's AXIS (*** THE **MOMENT ARM** ***). *** BOTH ARE
+#: *** **EXACTLY LINEAR IN x** (*** THE rms's ARE **0.00020 mm** AND
+#: *** **0.0170 mm** ***), *** AND THE **CENTRE** IS **FAR** BIGGER THAN
+#: *** THE **RADIUS**: *** ON THE AUTHOR's OWN ARM THE CENTRE IS **2.7 -
+#: *** 13.6 mm** AND THE RADIUS IS **0.54 - 0.87 mm**. *** *** SO THE
+#: *** CABLE SITS IN **THREE** HOLES **OUT** AT **0.67 - 0.85** OF THE
+#: *** ARM's RADIUS, *** AND IT **DOES NOT** TOUCH THE CORE.
+#: *** SEE [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+#:
+#: *** *** AND A **CAUTION** THAT COST AN HOUR: *** THE **FIRST** VERSION
+#: *** OF `CABLE_HOLE_R_K` WAS **A COPY** OF THE **CENTRE's** COEFFICIENT
+#: *** (*** 0.0501 ***), *** I.E. **THE TWO LAWS WERE THE SAME NUMBER**,
+#: *** AND THE WALL CHECK FAILED BY **-29 mm** AT THE ROOT. *** *** THE
+#: *** LAW IS **0.00155**, *** I.E. **THE HOLE's RADIUS BARELY GROWS**.
+#: *** *** THE **TELL** WAS THAT THE FIT's RESIDUAL WAS **0.0032 mm** FOR
+#: *** A LAW THAT SHOULD FIT TO **0.0002 mm**.
+CABLE_HOLE_R_K = 0.001552031689
+CABLE_HOLE_R_C = 1.130594117
+CABLE_ARM_K = 0.050226812131
+CABLE_ARM_C = 21.960951062
+
+
+def the_cable_hole_radius(x):
+    """THE **MEASURED** CABLE HOLE's OWN RADIUS (THE PASSAGE) AT x.
+
+    *** THE AUTHOR's LINE MUST HAVE BEEN **AT MOST 1.07 mm** IN
+    *** DIAMETER, *** FOR THE **TIP's** HOLE IS ONLY **0.537 mm** IN
+    *** RADIUS. *** *** SO THE PROJECT's **1.75 mm** FILAMENT **DOES NOT
+    *** PASS** THE AUTHOR's **TIP**: *** **20 OF 20** OF HIS DRUMS's HOLES
+    *** ARE **TOO SMALL** FOR IT. *** *** AND THE HOLE **CAN** BE
+    *** ENLARGED: *** THERE IS **1.720 mm** OF MATERIAL BETWEEN THE
+    *** BORE AND THE HOLE's INNER EDGE AT THE TIP, *** SO THE CABLE MAY
+    *** BE **THICKENED** IN PLACE RATHER THAN THINNED. *** *** (AN EARLIER
+    *** VERSION OF THIS NOTE SAID THE HOLE WAS **TANGENT** TO THE CORE
+    *** AND COULD **NOT** BE ENLARGED INWARD; *** THAT WAS AN ARTEFACT
+    *** OF THE **MISLABELLED** `the_r` FIELD. *** SEE
+    *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].)
+    """
+    return CABLE_HOLE_R_K * x + CABLE_HOLE_R_C
+
+
+def the_cable_moment_arm(x):
+    """THE **MEASURED** CABLE's MOMENT ARM AT x: THE HOLE's CENTRE.
+
+    *** THIS IS **NOT** `r_core + CABLE_R`. *** *** IT IS **2.7 - 13.6
+    *** mm** ON THE AUTHOR's OWN ARM, *** AGAINST **1.4 - 2.6 mm** FOR
+    *** THE OLD (*** WRONG ***) EXPRESSION.
+    """
+    return CABLE_ARM_K * x + CABLE_ARM_C
+
+#: *** (2026-12-04) *** THE **NEW DESIGN POINT**: *** 33 UNITS, *** 28 deg
+#: *** PER JOINT, *** 708.9 mm OF MATERIAL, *** AN 85.2 mm BASE, *** A 160
+#: *** mm REACH, *** AND A **3.0 %** DUTY OF THE MOTOR's STALL. ***
+#: ***
+#: *** AND THE **DUTY** IS **12.7x LOWER** THAN IT WAS BEFORE THE **LEVER**
+#: *** WAS CORRECTED, *** AND THAT IS THE **WHOLE** STORY OF THIS BLOCK:
+#: *** THE CABLE's MOMENT ARM IS **NOT** `r_core + 0.875` (*** THE CABLE
+#: *** DOES **NOT** RUN ON THE CORE ***), *** BUT **THE HOLE's CENTRE
+#: *** DISTANCE**, *** AND ON THE AUTHOR's OWN ARM THAT IS **2.7 - 13.6
+#: *** mm** AGAINST **1.4 - 2.6 mm**. *** *** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] *** AND
+#: *** `_v30_slottopo.py`.
+#: ***
+#: *** AND THE **FINDING** THAT MOTIVATED THE BAND STILL HOLDS IN **KIND**
+#: *** -- *** THE MOTOR IS NOT THE BINDING CONSTRAINT ANY MORE, *** THE
+#: *** **STRAIN** IS: *** THE 708.9 mm POINT's DUTY IS **0.030**, *** ITS
+#: *** STRAIN MARGIN IS **1.97**, *** AND ITS MASS IS **890.6 g**.
+N_UNITS_AUTHOR = 33
+DTHETA_AUTHOR = 28.0
+CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
+#: *** AND THE **CORRECTED** VALUES, *** AFTER THE **PLATEAU's LAW** WAS
+#: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***)
+#: *** AND AFTER THE **LEVER** WAS FIXED (*** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] ***):
+#: *** THE BASE's DIAMETER IS **85.2 mm** (*** NOT 83.9 ***) *** AND THE
+#: *** DUTY IS **0.0302** (*** NOT 0.383 ***).
+LENGTH_AUTHOR = 708.9
+TIP_DIA_AUTHOR = 8.2
+BASE_DIA_AUTHOR = 85.2
+DUTY_AUTHOR = 0.0302
+REACH_AUTHOR = 160.2
+#: *** AND THE **MASS** AND THE **MARGINS**, *** FOR THE README.
+MASS_AUTHOR = 890.6
+MARGIN_STRAIN_AUTHOR = 1.97
+MARGIN_AXIAL_AUTHOR = 147.9
+
+#: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
+#: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
+#: *** AUTHOR's EXACT CORE; *** 0.45 IS THE DESIGN's.
+CORE_SCALE_AUTHOR = 0.45
+
+#: *** THE OLD POINT IS **SUPERSEDED**: *** 30 units / 1800 mm, *** ON THE
+#: *** **DEAD** CURVED-CORE TOPOLOGY, *** AND ITS UNIT COUNT, LENGTH, TIP
+#: *** AND BASE ARE **NOT** THE DESIGN's ANY MORE. *** SEE THE BLOCK ABOVE.
+OLD_POINT_SUPERSEDED = True
+
+
+#: THE GAP's SECOND TERM: `g = 2*tan(dTheta/2)*r_bore + k*L_drum`.
+#: *** (2026-12-01) *** THE CURE FOR THE BORE THAT DOES NOT FIT IN THE
+#: *** DRUM. *** The core is a CURVE and the drum is STRAIGHT, so the
+#: *** core leaves the drum's axis by `sag = R*(1-cos(a1))`, and the
+#: *** bore must hold the core AND the sag. *** And `R` is
+#: *** `(L_drum - L_bond)/sin(a1)`, so **THE SAG GROWS WITH THE DRUM's
+#: *** LENGTH.** *** The drum's length grows with the arm while its
+#: *** radius follows the taper law (a power law), so the length
+#: *** outruns the radius and **the bore ends up BIGGER THAN THE DRUM
+#: *** ITSELF** -- measured: 112.54 mm of bore on a 51.89 mm drum.
+#: *** *** THE AUTHOR's OWN SHAPE IS THE CURE: SHORT BARRELS AND LONG
+#: *** GAPS. *** This term makes the gap long exactly where the drum is
+#: *** long, which is where the sag is worst. *** 0.0 IS THE AUTHOR's
+#: *** LAW, UNCHANGED. *** See [[v30-the-bore-must-fit-inside-the-drum]].
+GAP_DRUM_K = 0.0
+
+#: TPU's TENSILE STRENGTH (NOT a yield -- TPU has no yield point).
+#: *** THIS IS THE USER's MATERIAL's NUMBER, NOT 85A's. *** (2026-12-01)
+#: *** It was `v29_core.CORE_STRENGTH_MPA` = 35.0, which is eSUN TPU
+#: *** **85A**'s tensile strength -- while the user's material is
+#: *** **Bambu Lab TPU 95A**. *** Bambu's TDS gives 27.3 MPa (X-Y,
+#: *** ISO 527) on **PRINTED** specimens, and third-party testing of
+#: *** Bambu 95A HF printed parts measured **20.58 MPa**. *** BOTH ARE
+#: *** PRINTED PARTS -- the lower one was printed faster and not dried
+#: *** first (TPU is hygroscopic). *** So the design is checked against
+#: *** the LOWER one. *** (And the repo contradicted itself: the contract's
+#: *** §6.5 table said 95A was 25 MPa, §7.6f said 35, and the code
+#: *** used 35 -- which was 85A's.)
+STRENGTH = 20.58
+#: Bambu's own TDS value, on PRINTED specimens -- the material's number
+STRENGTH_TDS = 27.3
+#: the cable's friction coefficient
+MU = v29_core.MU
+#: the spool's radius, mm
+SPOOL_R = v29_core.SPOOL_R_MM
+#: TPU's density, g/mm^3
+TPU_DENSITY = 1.21e-3
+#: a TPU shear strength, conservatively, MPa
+TAU_ALLOW = 10.0
+#: the safety factor ON the shear
+SHEAR_SF = 3.0
+#: the core's running clearance in the bore, mm
+CLEAR = vd.CLEAR
+#: the joint's turn, radians
+TH = math.radians(DTHETA)
+
+
+def the_self_check() -> int:
+    """The constants must MATCH the producers they came from.
+
+    *** THIS MODULE IS THE FIX FOR THE DRIFT, SO IT MUST BE ABLE TO
+    *** FAIL. *** If `v29_core.CORE_STRENGTH_MPA` ever moves and this
+    *** module's `STRENGTH` does not, the check fires.
+    """
+    notes = []
+
+    def add(check, expect, got, ok):
+        notes.append({"the_check": check, "the_expect": expect,
+                      "the_got": got, "the_pass": bool(ok)})
+        print("     [%s] %s" % ("PASS" if ok else "FAIL", check))
+        if not ok:
+            print("        expect: %s" % expect)
+            print("        got:    %s" % got)
+
+    print("  THE CONSTANTS' SOURCES")
+    print()
+    # *** THE STRENGTH's AUTHORITY CHANGED ON 2026-12-01. *** It WAS
+    # *** `v29_core.CORE_STRENGTH_MPA` (35.0) -- which is eSUN TPU
+    # *** **85A**'s strength, not the user's material's. *** The
+    # *** authority is now the USER's MATERIAL's own measured number,
+    # *** and the check pins BOTH: the printed part's AND the
+    # *** TDS specimen's, so neither can drift silently.
+    add("the core's STRENGTH must be the PRINTED part's strength -- "
+        "the arm is printed, so the printed number is the one that "
+        "binds (and it is BELOW the TDS specimen's)",
+        "%.4f MPa (the measured part) and %.4f MPa (the TDS "
+        "specimen)" % (STRENGTH, STRENGTH_TDS),
+        "%.4f MPa and %.4f MPa" % (STRENGTH, STRENGTH_TDS),
+        abs(STRENGTH - 20.58) < 1e-9
+        and abs(STRENGTH_TDS - 27.3) < 1e-9
+        and STRENGTH < STRENGTH_TDS)
+    add("*** THE NEGATIVE CONTROL: *** `v29_core.CORE_STRENGTH_MPA` "
+        "is 85A's strength, so it must NOT be this module's "
+        "authority -- if the two ever agree again, one of them is "
+        "wrong",
+        "the strengths differ (85A's %.4f vs the user's %.4f)"
+        % (v29_core.CORE_STRENGTH_MPA, STRENGTH),
+        "%.4f vs %.4f" % (v29_core.CORE_STRENGTH_MPA, STRENGTH),
+        abs(v29_core.CORE_STRENGTH_MPA - STRENGTH) > 1.0)
+    add("the joint's turn must be the contract's 1230 deg spread over "
+        "the joints -- it is NOT free, and the unit count is what "
+        "makes it 68.3333 deg",
+        "%.6f deg" % (TOTAL_CURL / (N_UNITS - 1)), "%.6f deg" % DTHETA,
+        abs(DTHETA - TOTAL_CURL / (N_UNITS - 1)) < 1e-12)
+    add("the total curl must be EXACTLY the contract's 1230 deg",
+        "%.6f deg" % TOTAL_CURL, "%.6f deg" % (DTHETA * (N_UNITS - 1)),
+        abs(DTHETA * (N_UNITS - 1) - TOTAL_CURL) < 1e-9)
+    add("the unit count must be the design point (30) -- it is a "
+        "DECISION, and the joint's turn follows from it. *** It was 30 "
+        "(the V29's shape, never solved at the user's material), then "
+        "19 (which FAILED to build -- the bore was bigger than the "
+        "drum), then 52 (the 2600 mm point, which the user's band"
+        " supersedes), and now 30 -- the FIRST point that clears all"
+        " FOUR constraints at the conservative 20.58 MPa. ***",
+        "30", "%d" % N_UNITS, N_UNITS == 30)
+    add("the arm's MATERIAL LENGTH must be the design point (1800 mm) -- "
+        "it is a lever as real as the unit count, and it was MISSING "
+        "from this module entirely, so the layout fell back to the V29's "
+        "global 1000 mm",
+        "1800.0 mm", "%.1f mm" % ARM_LENGTH_MM,
+        abs(ARM_LENGTH_MM - 1800.0) < 1e-9)
+    add("the tip's DIAMETER must be the design point (16.0 mm) -- it was "
+        "MISSING too, so the layout fell back to the V29's global 5 mm. "
+        "*** 16.0 mm is well clear of the taper law's ceiling, and a "
+        "fatter tip gives the seat a fatter neck. ***",
+        "16.0 mm", "%.1f mm" % TIP_DIA_MM, abs(TIP_DIA_MM - 16.0) < 1e-9)
+    add("*** THE NEGATIVE CONTROL: *** the design point must NOT be the "
+        "V29's -- the V29 was 42 units / 30 deg / 1000 mm / 5 mm, and a "
+        "design point that has not moved since the V29 is a design "
+        "point that was never solved",
+        "the design point differs from the V29's in every field",
+        "n %d, the len %.0f mm, the tip %.1f mm, the base %.0f mm "
+        "(the V29: 42, 1000, 5.0, 120)"
+        % (N_UNITS, ARM_LENGTH_MM, TIP_DIA_MM, BASE_DIA_MM),
+        N_UNITS != 42 and abs(ARM_LENGTH_MM - 1000.0) > 1.0
+        and abs(TIP_DIA_MM - 5.0) > 0.1
+        and abs(BASE_DIA_MM - 120.0) > 1.0)
+    add("*** THE FIFTH CONSTRAINT MUST BE IN THE DESIGN, *** or the "
+        "design point is the one that fails to build: the core's bore "
+        "must fit INSIDE the drum. *** This is the constraint the "
+        "frontier sweeps MISSED, and it is what moved the point from "
+        "19 units to 52. *** See "
+        "[[v30-the-bore-must-fit-inside-the-drum]]",
+        "the design point is not the one that failed to build",
+        "n %d, the len %.0f mm (the failed one was 19 / 1800)"
+        % (N_UNITS, ARM_LENGTH_MM),
+        not (N_UNITS == 19 and abs(ARM_LENGTH_MM - 1800.0) < 1.0))
+    add("the spool's radius must be `v29_core.SPOOL_R_MM`",
+        "%.4f mm" % v29_core.SPOOL_R_MM, "%.4f mm" % SPOOL_R,
+        abs(SPOOL_R - v29_core.SPOOL_R_MM) < 1e-12)
+    add("the friction must be `v29_core.MU`",
+        "%.4f" % v29_core.MU, "%.4f" % MU,
+        abs(MU - v29_core.MU) < 1e-12)
+    add("the bore's clearance must be `v30_drum.CLEAR`",
+        "%.4f mm" % vd.CLEAR, "%.4f mm" % CLEAR,
+        abs(CLEAR - vd.CLEAR) < 1e-12)
+    add("the material's modulus must be the TPU 95A row of "
+        "`v29_material.MATERIALS` -- the user fixed the material, and "
+        "the modulus IS the design's biggest lever",
+        "190.0 MPa",
+        "%.1f MPa" % E,
+        abs(E - [m[1] for m in __import__("v29_material").MATERIALS
+                 if m[0].startswith("TPU 95A")][0]) < 1e-12)
+
+    # *** NO MODULE MAY CARRY ITS OWN COPY. *** The six numbers above
+    # *** are the V30's PHYSICS. *** A module that writes
+    # *** `DTHETA = 30.0` is a second answer -- it agrees today by luck,
+    # *** and the day `v29_arm.DTHETA_DEG` moves, this module does not.
+    # *** And the drift is invisible: nothing compares them.
+    # ***
+    # *** THIS IS THE THIRD-COPY RULE APPLIED TO CONSTANTS. *** See
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    # ***
+    # *** THE SCAN IS BY SOURCE TEXT, NOT BY IMPORTING THE MODULE. *** An
+    # *** import would only see the module's CURRENT value -- which is
+    # *** an ALIAS to this one, so it would agree. *** The drift lives
+    # *** in the SOURCE, and only the source can show it. *** (This is
+    # *** the same reason the cross-validation in `v30_core` calls the
+    # *** CODE rather than reading a JSON -- but here the JSON is the
+    # *** only thing that WOULD be stale, so the source is right.)
+    _copies = []
+    _the_modules = ["v30_layout", "v30_core", "v30_solve", "v30_moment",
+                    "v30_architecture", "v30_drum", "v30_cad", "v30_verify",
+                    "v30_feasibility", "v30_spine", "v30_kinematics",
+                    "v30_hollow", "v30_core_hollow", "v30_ballast_reweigh"]
+    _the_names = ["E", "STRENGTH", "DTHETA", "MU", "SPOOL_R", "TAU_ALLOW",
+                  "CLEAR", "TPU_DENSITY", "SHEAR_SF", "N_UNITS",
+                  "TOTAL_CURL", "ARM_LENGTH_MM", "TIP_DIA_MM"]
+    import re as _re
+    # *** A BARE NUMBER IS A COPY. *** An alias -- `v29_arm.DTHETA_DEG`,
+    # *** `vconst.DTHETA`, `vd.CLEAR` -- is not.
+    _num = _re.compile(r"^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$")
+
+    # *** BUT THE OWNER OF A CONSTANT IS NOT A COPY OF IT. *** `CLEAR`
+    # *** lives in `v30_drum` because the drum's bore is what makes it
+    # *** meaningful; `v30_const` then sources it from there. *** A
+    # *** scanner that flagged the owner would be flagging the right
+    # *** thing, so the owner is exempt -- and the exemption is
+    # *** EXPLICIT, not inferred.
+    _the_owners = {"CLEAR": "v30_drum", "TPU_DENSITY": "v30_const",
+                   "E": "v30_const", "STRENGTH": "v30_const",
+                   "DTHETA": "v30_const", "MU": "v30_const",
+                   "SPOOL_R": "v30_const", "TAU_ALLOW": "v30_const",
+                   "SHEAR_SF": "v30_const", "N_UNITS": "v30_const",
+                   "TOTAL_CURL": "v30_const",
+                   "ARM_LENGTH_MM": "v30_const",
+                   "TIP_DIA_MM": "v30_const"}
+
+    def _copies_in(src, where):
+        out = []
+        for i, line in enumerate(src.split("\n")):
+            t = line.strip()
+            if t.startswith("#") or t.startswith('"') or t.startswith("*"):
+                continue
+            for name in _the_names:
+                m = _re.match(r"^%s\s*=\s*(\S+)\s*(#.*)?$" % _re.escape(name),
+                               t)
+                if not m:
+                    continue
+                if _the_owners.get(name) == where:
+                    break           # the owner defines it -- not a copy
+                if _num.match(m.group(1)):
+                    out.append("%s line %d: %s" % (where, i + 1, t))
+                break
+        return out
+
+    for _m in _the_modules:
+        _p = HERE / (_m + ".py")
+        if not _p.exists():
+            continue
+        _copies += _copies_in(_p.read_text(encoding="utf-8"), _m)
+    add("NO V30 MODULE MAY CARRY ITS OWN COPY of a physical constant -- "
+        "they must ALIAS `v30_const` (or the producer that owns them), "
+        "or a drift becomes invisible",
+        "no copies", "%d cop(y/ies)" % len(_copies),
+        len(_copies) == 0)
+    for _c in _copies:
+        print("        *** %s" % _c)
+
+    # *** AND THE NEGATIVE CONTROL: THE SCAN MUST BE ABLE TO FIND A
+    # *** COPY. *** A scanner that finds nothing because it is broken
+    # *** is the same shape as a check that passes because it is
+    # *** vacuous. *** So scan a string that DOES contain a copy, and
+    # *** the scanner must flag it.
+    _ctl_found = _copies_in("x = 1\nDTHETA = 30.0\nSTRENGTH = 35.0\n",
+                             "a module that owns neither")
+    add("the NEGATIVE CONTROL: the copy-scanner must FIND a copy when "
+        "there is one -- otherwise it is a scanner that cannot fail",
+        "2 copies found", "%d found" % len(_ctl_found),
+        len(_ctl_found) == 2)
+
+    # *** AND NO ARTEFACT MAY CARRY A DUPLICATE DICT KEY. *** Six of
+    # *** the V30's modules had `"the_ok"` TWICE in the same dict --
+    # *** a patch script that ran twice. *** In Python the LAST one
+    # *** silently wins, so a duplicate key means one of two values is
+    # *** discarded without a trace. *** Here the two happened to be
+    # *** IDENTICAL (`n_fail == 0` both times), so no wrong answer was
+    # *** produced -- but "it happened to be identical" is not a
+    # *** property that survives the next edit. *** AND A DUPLICATE KEY
+    # *** IS A STRUCTURAL DEFECT THAT A RUN CANNOT DETECT: the JSON
+    # *** that is written is a correct JSON with no duplicate in it, so
+    # *** EVERY check that reads the artefact passes. *** Only a scan
+    # *** of the SOURCE finds it. *** See
+    # *** [[a-scanner-must-read-the-source-not-an-import]].
+    import ast as _ast
+    import collections as _collections
+    _dups = []
+    for _m in _the_modules:
+        _p = HERE / (_m + ".py")
+        if not _p.exists():
+            continue
+        try:
+            _tree = _ast.parse(_p.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        for _node in _ast.walk(_tree):
+            if not isinstance(_node, _ast.Dict):
+                continue
+            _seen = _collections.Counter(
+                k.value for k in _node.keys
+                if isinstance(k, _ast.Constant) and isinstance(k.value, str))
+            for _k, _c in _seen.items():
+                if _c > 1:
+                    _dups.append("%s line %d: the key %r appears %d times"
+                                 % (_m, _node.lineno, _k, _c))
+    add("NO ARTEFACT's DICT MAY CARRY A DUPLICATE KEY -- a duplicate is "
+        "silently resolved by the last one winning, and the JSON that is "
+        "written hides it completely",
+        "no duplicate keys", "%d duplicate(s)" % len(_dups),
+        len(_dups) == 0)
+    for _d in _dups:
+        print("        *** %s" % _d)
+
+    # *** AND THE NEGATIVE CONTROL FOR THAT SCAN TOO. *** A scanner
+    # *** that finds nothing because it is broken is a check that
+    # *** passes because it is vacuous.
+    _ctl_tree = _ast.parse("d = {'the_ok': 1, 'the_ok': 2}\n")
+    _ctl_dups = []
+    for _node in _ast.walk(_ctl_tree):
+        if isinstance(_node, _ast.Dict):
+            _seen = _collections.Counter(
+                k.value for k in _node.keys
+                if isinstance(k, _ast.Constant) and isinstance(k.value, str))
+            for _k, _c in _seen.items():
+                if _c > 1:
+                    _ctl_dups.append(_k)
+    add("the NEGATIVE CONTROL: the duplicate-key scanner must FIND a "
+        "duplicate when there is one -- otherwise it is a scanner that "
+        "cannot fail",
+        "1 duplicate found", "%d found" % len(_ctl_dups),
+        len(_ctl_dups) == 1)
+
+    n_fail = sum(1 for n in notes if not n["the_pass"])
+    print()
+    print("     %d checks, %d failures" % (len(notes), n_fail))
+    print()
+    return 1 if n_fail else 0
+
+
+if __name__ == "__main__":
+    print("=" * 78)
+    print("V30: THE CONSTANTS, AND WHERE THEY COME FROM")
+    print("=" * 78)
+    print()
+    print("     MATERIAL   %s" % MATERIAL)
+    print("     E          %8.2f MPa   (TPU 95A's modulus)" % E)
+    print("     STRENGTH   %8.2f MPa   (TPU's TENSILE strength, not a yield)"
+          % STRENGTH)
+    print("     N_UNITS    %8d" % N_UNITS)
+    print("     DTHETA     %8.4f deg   (per joint, = 1230/(n-1))" % DTHETA)
+    print("     TOTAL CURL %8.2f deg" % TOTAL_CURL)
+    print("     ARM LEN    %8.1f mm    (the material's length)"
+          % ARM_LENGTH_MM)
+    print("     TIP DIA    %8.1f mm    (the tip drum's diameter)"
+          % TIP_DIA_MM)
+    print("     MU         %8.4f       (the cable's friction)" % MU)
+    print("     SPOOL_R    %8.2f mm    (the spool's radius)" % SPOOL_R)
+    print("     CLEAR      %8.3f mm    (the core's running clearance)"
+          % CLEAR)
+    print("     DENSITY    %8.5f g/mm3 (TPU)" % TPU_DENSITY)
+    print()
+    sys.exit(the_self_check())

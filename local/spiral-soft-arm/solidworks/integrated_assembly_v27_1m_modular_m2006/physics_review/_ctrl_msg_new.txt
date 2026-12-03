@@ -1,0 +1,15 @@
+    # *** (2026-12-03) *** THE "%" BINDS TIGHTER THAN THE CONDITIONAL,
+    # *** *** so THE MESSAGE WAS PARSED AS "("% ...) if ctrl_bad else
+    # *** *** 'NEVER FIRES'", *** AND THE CONTROL *DOES* FIRE WHEN
+    # *** *** "ctrl_bad" IS EMPTY -- *** so IT PRINTED "NEVER FIRES"
+    # *** *** EXACTLY WHEN IT FIRED MOST. *** A PASS THAT CARRIES THE
+    # *** *** FAILURE's WORDS IS A PASS THE READER CANNOT TRUST. ***
+    _ctrl_msg = ("the collapsed joint fired the criterion at %d of the "
+                 "%d joints" % (n - 1 - len(ctrl_bad), n - 1)
+                 if not ctrl_bad else
+                 "*** THE CRITERION NEVER FIRES AT %d OF THE %d "
+                 "JOINTS ***" % (len(ctrl_bad), n - 1))
+    say(not ctrl_bad,
+        "the criterion's NEGATIVE CONTROL fired at every joint",
+        _ctrl_msg,
+        "the criterion MUST fire on a collapsed joint")

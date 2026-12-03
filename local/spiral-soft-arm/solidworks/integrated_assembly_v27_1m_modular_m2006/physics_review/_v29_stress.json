@@ -1,0 +1,79 @@
+{
+  "the_materials": {
+    "TPU 95A (eSUN, the paper's)": {
+      "the_units": 42,
+      "the_dtheta": 30.0,
+      "the_curl": 1229.9999999999998,
+      "the_tip_r": 0.6715308015036915,
+      "the_tip_bore": 1.383061603007383,
+      "the_tip_hole_r": 1.5011070641084117,
+      "the_tip_hole_d": 1.0029521709557645,
+      "the_worst_stress": 24.55614129885159,
+      "the_worst_at": 0,
+      "the_span": 999.9999999994723,
+      "the_fits": true,
+      "the_gap_min": 0.3822810606163949,
+      "the_turns": 4.5
+    },
+    "TPU 90A": {
+      "the_units": 42,
+      "the_dtheta": 30.0,
+      "the_curl": 1229.9999999999998,
+      "the_tip_r": 0.7503544632356488,
+      "the_tip_bore": 1.5407089264712976,
+      "the_tip_hole_r": 1.5010981606484508,
+      "the_tip_hole_d": 1.0029284283958697,
+      "the_worst_stress": 17.601754114297595,
+      "the_worst_at": 0,
+      "the_span": 1000.0000000005153,
+      "the_fits": true,
+      "the_gap_min": 0.4260174989876875,
+      "the_turns": 4.5
+    },
+    "TPU 85A": {
+      "the_units": 42,
+      "the_dtheta": 30.0,
+      "the_curl": 1230.0,
+      "the_tip_r": 0.8152555375356211,
+      "the_tip_bore": 1.6705110750712422,
+      "the_tip_hole_r": 1.5010908367995155,
+      "the_tip_hole_d": 1.0029088981320413,
+      "the_worst_stress": 13.723723807193497,
+      "the_worst_at": 0,
+      "the_span": 999.9999999997574,
+      "the_fits": true,
+      "the_gap_min": 0.4620486842865832,
+      "the_turns": 4.5
+    },
+    "TPU 70A": {
+      "the_units": 42,
+      "the_dtheta": 30.0,
+      "the_curl": 1230.0,
+      "the_tip_r": 0.8694143620156549,
+      "the_tip_bore": 1.7788287240313099,
+      "the_tip_hole_r": 1.501084730036659,
+      "the_tip_hole_d": 1.0028926134310907,
+      "the_worst_stress": 11.315429529056553,
+      "the_worst_at": 0,
+      "the_span": 1000.0000000000584,
+      "the_fits": true,
+      "the_gap_min": 0.4921299420103997,
+      "the_turns": 4.5
+    },
+    "TPU 60A": {
+      "the_units": 42,
+      "the_dtheta": 30.0,
+      "the_curl": 1230.0,
+      "the_tip_r": 0.9762214894222595,
+      "the_tip_bore": 1.992442978844519,
+      "the_tip_hole_r": 1.5010726998770376,
+      "the_tip_hole_d": 1.0028605330054348,
+      "the_worst_stress": 7.992872835432363,
+      "the_worst_at": 0,
+      "the_span": 1000.000000000063,
+      "the_fits": true,
+      "the_gap_min": 0.5514907517242689,
+      "the_turns": 4.5
+    }
+  }
+}

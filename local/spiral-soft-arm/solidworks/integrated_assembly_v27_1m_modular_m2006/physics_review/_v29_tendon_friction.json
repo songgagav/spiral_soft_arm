@@ -1,0 +1,428 @@
+{
+  "mu": 0.12,
+  "the_joint_factor": 1.0648477732949493,
+  "the_tip_tension_n": 3.89077528827306,
+  "the_root_cable_tension_n": 51.147540982764944,
+  "the_profile": [
+    {
+      "the_joint": 0,
+      "the_x_mm": 2.7763817504834503,
+      "the_tension_n": 3.89077528827306,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 1.5010908367995155,
+      "the_moment_arm_mm": 1.5010908367995155
+    },
+    {
+      "the_joint": 1,
+      "the_x_mm": 6.119510400365803,
+      "the_tension_n": 4.143083402108583,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 1.6246873041333265,
+      "the_moment_arm_mm": 1.6246873041333265
+    },
+    {
+      "the_joint": 2,
+      "the_x_mm": 9.745854778070706,
+      "the_tension_n": 4.411753135310588,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 1.7586952922898758,
+      "the_moment_arm_mm": 1.7586952922898758
+    },
+    {
+      "the_joint": 3,
+      "the_x_mm": 13.678280327900147,
+      "the_tension_n": 4.69784550246249,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 1.9040303461323915,
+      "the_moment_arm_mm": 1.9040303461323915
+    },
+    {
+      "the_joint": 4,
+      "the_x_mm": 17.941498147315418,
+      "the_tension_n": 5.002490322580874,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 2.0616947246866673,
+      "the_moment_arm_mm": 2.0616947246866673
+    },
+    {
+      "the_joint": 5,
+      "the_x_mm": 22.562212818520216,
+      "the_tension_n": 5.326890680929776,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 2.2327865340963498,
+      "the_moment_arm_mm": 2.2327865340963498
+    },
+    {
+      "the_joint": 6,
+      "the_x_mm": 27.569283176548232,
+      "the_tension_n": 5.672327680173689,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 2.4185099870418636,
+      "the_moment_arm_mm": 2.4185099870418636
+    },
+    {
+      "the_joint": 7,
+      "the_x_mm": 32.99389602977011,
+      "the_tension_n": 6.040165499632258,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 2.6201869145522223,
+      "the_moment_arm_mm": 2.6201869145522223
+    },
+    {
+      "the_joint": 8,
+      "the_x_mm": 38.86975388091813,
+      "the_tension_n": 6.431856782616385,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 2.8392697027065754,
+      "the_moment_arm_mm": 2.8392697027065754
+    },
+    {
+      "the_joint": 9,
+      "the_x_mm": 45.23327777667599,
+      "the_tension_n": 6.848948373121074,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 3.0773558524854807,
+      "the_moment_arm_mm": 3.0773558524854807
+    },
+    {
+      "the_joint": 10,
+      "the_x_mm": 52.12382650473146,
+      "the_tension_n": 7.293087424530041,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 3.336204391006,
+      "the_moment_arm_mm": 3.336204391006
+    },
+    {
+      "the_joint": 11,
+      "the_x_mm": 59.58393345534366,
+      "the_tension_n": 7.766027904456211,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 3.6177543971112875,
+      "the_moment_arm_mm": 3.6177543971112875
+    },
+    {
+      "the_joint": 12,
+      "the_x_mm": 67.6595625705417,
+      "the_tension_n": 8.269637521406638,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 3.92414594456243,
+      "the_moment_arm_mm": 3.92414594456243
+    },
+    {
+      "the_joint": 13,
+      "the_x_mm": 76.4003849186861,
+      "the_tension_n": 8.805905100626221,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 4.25774381280412,
+      "the_moment_arm_mm": 4.25774381280412
+    },
+    {
+      "the_joint": 14,
+      "the_x_mm": 85.86007755597863,
+      "the_tension_n": 9.376948438248467,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 4.621164369502658,
+      "the_moment_arm_mm": 4.621164369502658
+    },
+    {
+      "the_joint": 15,
+      "the_x_mm": 96.09664647034522,
+      "the_tension_n": 9.985022664770433,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 5.017306092016164,
+      "the_moment_arm_mm": 5.017306092016164
+    },
+    {
+      "the_joint": 16,
+      "the_x_mm": 107.17277554774986,
+      "the_tension_n": 10.632529150880398,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 5.449384268088619,
+      "the_moment_arm_mm": 5.449384268088619
+    },
+    {
+      "the_joint": 17,
+      "the_x_mm": 119.15620365729407,
+      "the_tension_n": 11.322024990808627,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 5.9209705010357485,
+      "the_moment_arm_mm": 5.9209705010357485
+    },
+    {
+      "the_joint": 18,
+      "the_x_mm": 132.12013212036197,
+      "the_tension_n": 12.056233100652337,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 6.436037743464167,
+      "the_moment_arm_mm": 6.436037743464167
+    },
+    {
+      "the_joint": 19,
+      "the_x_mm": 146.14366501160578,
+      "the_tension_n": 12.838052971554504,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 6.99901169841307,
+      "the_moment_arm_mm": 6.99901169841307
+    },
+    {
+      "the_joint": 20,
+      "the_x_mm": 161.3122849368303,
+      "the_tension_n": 13.670572120202419,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 7.614829560385993,
+      "the_moment_arm_mm": 7.614829560385993
+    },
+    {
+      "the_joint": 21,
+      "the_x_mm": 177.7183671460241,
+      "the_tension_n": 14.557078281865559,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 8.289007224147303,
+      "the_moment_arm_mm": 8.289007224147303
+    },
+    {
+      "the_joint": 22,
+      "the_x_mm": 195.46173507018455,
+      "the_tension_n": 15.501072394124806,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 9.027716270008755,
+      "the_moment_arm_mm": 9.027716270008755
+    },
+    {
+      "the_joint": 23,
+      "the_x_mm": 214.65026061959028,
+      "the_tension_n": 16.506282422567608,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 9.837872244842286,
+      "the_moment_arm_mm": 9.837872244842286
+    },
+    {
+      "the_joint": 24,
+      "the_x_mm": 235.40051285028986,
+      "the_tension_n": 17.57667808304868,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 10.727236003146892,
+      "the_moment_arm_mm": 10.727236003146892
+    },
+    {
+      "the_joint": 25,
+      "the_x_mm": 257.83845889643044,
+      "the_tension_n": 18.716486518656524,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 11.704530157910346,
+      "the_moment_arm_mm": 11.704530157910346
+    },
+    {
+      "the_joint": 26,
+      "the_x_mm": 282.10022138040193,
+      "the_tension_n": 19.93020899329634,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 12.77957302343985,
+      "the_moment_arm_mm": 12.77957302343985
+    },
+    {
+      "the_joint": 27,
+      "the_x_mm": 308.3328968525161,
+      "the_tension_n": 21.22263866781458,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 13.963432819606899,
+      "the_moment_arm_mm": 13.963432819606899
+    },
+    {
+      "the_joint": 28,
+      "the_x_mm": 336.69544017913535,
+      "the_tension_n": 22.59887952886564,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 15.268605358183152,
+      "the_moment_arm_mm": 15.268605358183152
+    },
+    {
+      "the_joint": 29,
+      "the_x_mm": 367.35962019502136,
+      "the_tension_n": 24.06436654527339,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 16.70921895778288,
+      "the_moment_arm_mm": 16.70921895778288
+    },
+    {
+      "the_joint": 30,
+      "the_x_mm": 400.51105236458295,
+      "the_tension_n": 25.624887131487842,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 18.301270946799534,
+      "the_moment_arm_mm": 18.301270946799534
+    },
+    {
+      "the_joint": 31,
+      "the_x_mm": 436.3503146602509,
+      "the_tension_n": 27.286604002899228,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 20.062900828131507,
+      "the_moment_arm_mm": 20.062900828131507
+    },
+    {
+      "the_joint": 32,
+      "the_x_mm": 475.09415336717984,
+      "the_tension_n": 29.056079513268294,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 22.014706012363234,
+      "the_moment_arm_mm": 22.014706012363234
+    },
+    {
+      "the_joint": 33,
+      "the_x_mm": 516.9767860648822,
+      "the_tension_n": 30.940301570384737,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 24.180106997159733,
+      "the_moment_arm_mm": 24.180106997159733
+    },
+    {
+      "the_joint": 34,
+      "the_x_mm": 562.2513096214856,
+      "the_tension_n": 32.94671123229841,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 26.58577000300915,
+      "the_moment_arm_mm": 26.58577000300915
+    },
+    {
+      "the_joint": 35,
+      "the_x_mm": 611.1912216685824,
+      "the_tension_n": 35.083232093104655,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 29.262096396028905,
+      "the_moment_arm_mm": 29.262096396028905
+    },
+    {
+      "the_joint": 36,
+      "the_x_mm": 664.0920647078771,
+      "the_tension_n": 37.358301574332394,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 32.24378976876321,
+      "the_moment_arm_mm": 32.24378976876321
+    },
+    {
+      "the_joint": 37,
+      "the_x_mm": 721.2732027391413,
+      "the_tension_n": 39.78090424550905,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 35.570513346426395,
+      "the_moment_arm_mm": 35.570513346426395
+    },
+    {
+      "the_joint": 38,
+      "the_x_mm": 783.0797410969205,
+      "the_tension_n": 42.36060730548991,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 39.287652481714886,
+      "the_moment_arm_mm": 39.287652481714886
+    },
+    {
+      "the_joint": 39,
+      "the_x_mm": 849.8846010135144,
+      "the_tension_n": 45.10759836467269,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 43.44719944586448,
+      "the_moment_arm_mm": 43.44719944586448
+    },
+    {
+      "the_joint": 40,
+      "the_x_mm": 922.0907675306352,
+      "the_tension_n": 48.03272567730461,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 48.108780627290834,
+      "the_moment_arm_mm": 48.108780627290834
+    },
+    {
+      "the_joint": 41,
+      "the_x_mm": 1000.1325163813153,
+      "the_tension_n": 51.147540982764944,
+      "the_turn_deg": 30.0,
+      "the_contact_radius_mm": 53.34083866224739,
+      "the_moment_arm_mm": 53.34083866224739
+    }
+  ],
+  "the_closure_deg": [
+    29.999999999999996,
+    29.999999999880792,
+    29.999999999787192,
+    29.999999999716007,
+    29.99999999966209,
+    29.999999999621384,
+    29.999999999590585,
+    29.99999999956738,
+    29.999999999549804,
+    29.999999999536605,
+    29.999999999526764,
+    29.999999999519417,
+    29.999999999514014,
+    29.99999999951009,
+    29.99999999950722,
+    29.99999999950516,
+    29.99999999950375,
+    29.999999999502812,
+    29.999999999502272,
+    29.999999999501867,
+    29.999999999501725,
+    29.99999999950179,
+    29.999999999501934,
+    29.99999999950203,
+    29.999999999502297,
+    29.999999999502528,
+    29.999999999502666,
+    29.99999999950301,
+    29.999999999503245,
+    29.99999999950348,
+    29.99999999950373,
+    29.999999999503984,
+    29.999999999504098,
+    29.99999999950437,
+    29.99999999950441,
+    29.99999999950466,
+    29.99999999950488,
+    29.999999999504904,
+    29.99999999950508,
+    29.999999999505174,
+    29.999999999505395,
+    29.999999999505448
+  ],
+  "the_guide": {
+    "the_guide_turn_deg": 90.0,
+    "the_guide_factor": 1.2074317210305021,
+    "the_tension_at_the_guide_n": 51.147540982764944,
+    "the_tension_at_the_tip_n": 42.360607305489914,
+    "the_arm_root_radius_mm": 60.00000000000014,
+    "the_inlet_radius_mm": 55.0,
+    "the_radial_offset_mm": 5.000000000000142
+  },
+  "the_spool": {
+    "the_core_radius_mm": 15.0,
+    "the_effective_radius_mm": 15.25,
+    "the_groove_depth_mm": 0.25,
+    "the_cable_dia_mm": 0.5,
+    "the_one_layer_groove": true,
+    "the_groove_width_mm": 4.7250000000000005,
+    "the_slot_width_mm": 1.5750000000000002,
+    "the_cable_count": 3,
+    "the_travel_mm": 251.48265856043542,
+    "the_wraps_needed": 2.6683138807856435,
+    "the_width_needed_mm": 1.400864787412463,
+    "the_capacity_mm": 282.74333882308133,
+    "the_capacity_margin": 1.1243055105333772
+  },
+  "the_motor": {
+    "the_demand_nm": 0.7799999999871654,
+    "the_usable_continuous_nm": 0.78,
+    "the_usable_stall_nm": 1.5883999999999998,
+    "the_continuous_margin": 1.0000000000164546,
+    "the_stall_margin": 2.0364102564437645,
+    "the_motor_no_load_rpm": 8000.0,
+    "the_cable_speed_mm_s": 12775.810124598493,
+    "the_tip_speed_mm_s": 1257.5509187360835,
+    "the_tip_speed_m_s": 1.2575509187360836
+  },
+  "the_failures": [
+    "the continuous margin is only 1.0",
+    "the stall margin is only 2.0",
+    "the spool's capacity margin is only 1.12"
+  ]
+}
