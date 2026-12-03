@@ -1,0 +1,30 @@
+{
+  "the_ok": true,
+  "the_n_checks": 3,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_name": "the drum's aspect is constant",
+      "the_expect": "L/r_out varies by under 1 %",
+      "the_got": "1.2548 .. 1.2614"
+    },
+    {
+      "the_name": "the taper's power law fits",
+      "the_expect": "the residual in ln r is under 0.005",
+      "the_got": "0.026604"
+    },
+    {
+      "the_name": "the axial turn matches the measurement",
+      "the_expect": "about 0.43 deg per unit",
+      "the_got": "0.0934 deg"
+    }
+  ],
+  "the_taper": {
+    "the_s0": 100.0,
+    "the_p": 1.2169036008367522,
+    "the_b": 1.3915313048819404,
+    "the_r0": 4.021002722084438,
+    "the_resid": 0.026604492530830193
+  },
+  "the_axial_turn_deg": 0.0933782364707915
+}
