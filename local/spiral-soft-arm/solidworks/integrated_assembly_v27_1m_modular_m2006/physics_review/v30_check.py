@@ -110,6 +110,32 @@ def the_numbers(val):
     return []
 
 
+#: THE WORDS THAT MEAN "THE MEASUREMENT SAYS IT FAILED".
+_FAILURE_WORDS = (
+    "failed", "failure", "did not", "didn't", "not measured",
+    "too small", "too big", "too large", "too tight", "mismatch",
+    "wrong", "refuted", "cannot", "no longer", "is void",
+)
+
+
+def _the_prose_reports_a_failure(got):
+    """DOES THE **PROSE** REPORT A **FAILURE**?
+
+    *** (2026-12-05) *** THIS IS THE GUARD AGAINST THE **FALSE PASS**.
+
+    *** TWO OF THE PROJECT'S ARTEFACTS SAID, IN PROSE, THAT SOMETHING
+    *** **FAILED**, *** AND THEIR VERDICT SAID **PASS** — *** BECAUSE THE
+    *** NUMBERS IN THE PROSE WERE **COUNTS** AND THE THRESHOLD WAS A
+    *** **RADIUS**. *** *** AND A VERDICT THAT CONTRADICTS ITS OWN
+    *** PROSE IS **NOT** A VERDICT. ***
+
+    *** AND THE GUARD IS **IN THE CHECK**, *** NOT IN THE SCANNER: *** A
+    *** SCANNER THAT ONLY **FINDS** THE FALSE PASSES LEAVES THEM IN THE
+    *** ARTEFACTS, *** AND THE ARTEFACT IS WHAT A READER READS. ***
+    """
+    s = str(got).lower()
+    return any(w in s for w in _FAILURE_WORDS)
+
 def the_measured(check, expect, got, threshold, op):
     """ONE **MEASURED** ENTRY: *** THE CHECK **IS** THE COMPARISON.
 
@@ -125,7 +151,24 @@ def the_measured(check, expect, got, threshold, op):
     *** [[a-check-that-cannot-fail-is-not-a-check]] IS ABOUT.
     """
     nums = the_numbers(got)
-    if threshold is None:
+    # *** *** (2026-12-05) *** THE **PROSE** MUST NOT SAY THAT
+    # *** *** SOMETHING **FAILED** WHILE THE VERDICT SAYS **PASS**. ***
+    # *** *** THIS IS NOT COSMETIC: *** IT IS HOW **TWO** OF THE
+    # *** *** PROJECT'S FALSE PASSES HAPPENED. *** *** "9 OF 20 DRUMS
+    # *** *** ARE TOO SMALL" CARRIES THE NUMBERS **9** AND **20**, *** AND
+    # *** *** THE CHECK WAS `min(9, 20) > 0.875` — *** WHICH IS **TRUE**.
+    # *** *** SO A PART THAT **FAILS** READ AS A **PASS**. *** *** AND A
+    # *** *** COUNT WAS COMPARED AGAINST A **RADIUS**, *** WHICH IS NOT
+    # *** *** THE SAME QUANTITY. ***
+    # *** *** AND A **CHECK THAT CANNOT FAIL** IS NOT A CHECK, *** SO THE
+    # *** *** GUARD IS: *** IF THE PROSE REPORTS A **FAILURE**, *** THE
+    # *** *** VERDICT **MUST** BE **FALSE**. *** *** AND IT IS **NOT**
+    # *** *** A SUGGESTION: *** IT IS THE VERDICT.
+    if _the_prose_reports_a_failure(got):
+        ok = False
+        how = "the prose reports a failure, so the check cannot pass"
+        nums = []
+    elif threshold is None:
         ok = bool(nums) and all(math.isfinite(n) for n in nums)
         how = "the measurement is finite"
     else:

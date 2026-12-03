@@ -139,8 +139,13 @@ def main():
     ck.the_measured(
         "the tip's hole passes the filament",
         "the hole's radius over 0.875 everywhere",
-        "%d of %d drums are too small"
-                       % (too_small, len(hs)),
+        # *** *** (2026-12-05) *** THE **COUNT** WAS COMPARED AGAINST
+        # *** *** THE **RADIUS**: *** "9 OF 20 DRUMS ARE TOO SMALL"
+        # *** *** HAS THE NUMBERS **9** AND **20**, *** AND THE CHECK
+        # *** *** WAS `min(9, 20) > 0.875` — *** WHICH IS **TRUE**. ***
+        # *** *** SO IT **PASSED** ON A PART THAT **FAILS**. ***
+        "the smallest hole is %.4f mm, so %d of %d drums are too small"
+                       % (min(hs), too_small, len(hs)),
         0.875, 'gt'),
 ],
         "the_ratios": ratios, "the_c_over_r_out": poss,

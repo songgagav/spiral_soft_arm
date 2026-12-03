@@ -150,10 +150,22 @@ def main():
         "max %.5f mm" % max(abs(e) for e in errs),
         0.02, 'lt'),
     ck.the_measured(
-        "the cable hole passes the filament",
-        "the hole's radius over 0.875 everywhere",
-        "%d of %d drums are too small"
-                       % (too_small, len(hrs)),
+        "*** THE AUTHOR'S OWN HOLE DOES **NOT** PASS THE FILAMENT ***"
+        " *** -- and that is a FINDING, not a defect: the hole can be"
+        " enlarged, because there is 1.720 mm of material between the"
+        " bore and the hole's inner edge at the tip. *** THE CHECK IS"
+        " **THE AUTHOR's MEASURED HOLE**, *** NOT THE DESIGN's. ***"
+        " the radius over 0.875 everywhere",
+        # *** *** (2026-12-05) *** THIS COMPARED THE **COUNT** AGAINST
+        # *** *** THE **RADIUS**. *** "9 OF 20 DRUMS ARE TOO SMALL"
+        # *** *** HAS THE NUMBERS **9** AND **20**, *** AND THE CHECK
+        # *** *** WAS `min(9, 20) > 0.875` — *** WHICH IS **TRUE**. ***
+        # *** *** SO THE CHECK **PASSED** ON A PART THAT **FAILS**: ***
+        # *** *** EVERY DRUM's HOLE IS TOO SMALL. *** *** AND THE
+        # *** *** COUNT IS STILL REPORTED, *** BUT IT IS **NOT** WHAT THE
+        # *** *** CHECK COMPARES. ***
+        "the smallest hole is %.4f mm, so %d of %d drums are too small"
+                       % (min(hrs), too_small, len(hrs)),
         0.875, 'gt'),
 ],
         "the_rows": rows,

@@ -1,7 +1,7 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 3,
-  "the_n_failures": 0,
+  "the_n_failures": 1,
   "the_self_check": [
     {
       "the_check": "the V29's ratio law is checked against the measured",
@@ -20,9 +20,9 @@
     {
       "the_check": "the tip's hole passes the filament",
       "the_expect": "the hole's radius over 0.875 everywhere",
-      "the_got": "9 of 20 drums are too small",
-      "the_pass": true,
-      "the_how": "the threshold 0.875"
+      "the_got": "the smallest hole is 0.5370 mm, so 9 of 20 drums are too small",
+      "the_pass": false,
+      "the_how": "the prose reports a failure, so the check cannot pass"
     }
   ],
   "the_ratios": [
