@@ -75,8 +75,9 @@ sys.path.insert(0, str(HERE))
 
 import v30_layout as vl
 import v30_drum as vd
-import v29_arm
+import v29_arm
 import v30_check as ck
+import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
 
 # *** THE JOINT's TURN COMES FROM THE LAYOUT, NOT FROM A MODULE
 # *** CONSTANT. *** (2026-12-01) *** This was `v29_arm.DTHETA_DEG` --
@@ -415,11 +416,20 @@ def main() -> int:
           % (sp.axial, want))
 
     # 5. THE TOTAL TURN
-    good = abs(math.degrees(the_turn(lay)) * (lay.unit_count - 1) - 1230.0) < 0.01
-    add('the total turn is 1230 deg',
-        '1230 deg +/- 0.01', '%.4f deg' % (math.degrees(the_turn(lay)) * (lay.unit_count - 1)), good)
-    print("     [%s] the total turn is 1230 deg: %.4f"
-          % ("PASS" if good else "FAIL",
+    # *** *** (2026-12-05) *** THE 1230 deg WAS A **STALE CONTRACT
+    # *** *** LITERAL**: *** IT IS THE **DEAD** POINT's CURL, *** AND THE
+    # *** *** LIVE POINT IS **THE AUTHOR's OWN 896 deg** (*** 28 deg x 32
+    # *** *** JOINTS ***), *** WHICH IS A **MEASUREMENT** -- *** THE
+    # *** *** GAP's PIVOT CLEARANCE, *** MEASURED FROM HIS OWN STL. ***
+    # *** *** AND THE CHECK NOW READS THE **CONSTANT**, *** SO IT CANNOT
+    # *** *** BE STALE AGAIN. *** SEE
+    # *** *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
+    _want_curl = vconst.TOTAL_CURL
+    good = abs(math.degrees(the_turn(lay)) * (lay.unit_count - 1) - _want_curl) < 0.01
+    add('the total turn must be the DESIGN POINT\'s curl',
+        '%.4f deg +/- 0.01' % _want_curl, '%.4f deg' % (math.degrees(the_turn(lay)) * (lay.unit_count - 1)), good)
+    print("     [%s] the total turn is %.4f deg: %.4f"
+          % ("PASS" if good else "FAIL", _want_curl,
              math.degrees(the_turn(lay)) * (lay.unit_count - 1)))
 
     # ---- THE NEGATIVE CONTROLS ------------------------------------------

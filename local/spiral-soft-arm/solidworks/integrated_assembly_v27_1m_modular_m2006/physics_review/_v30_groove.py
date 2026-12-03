@@ -240,15 +240,34 @@ def the_groove_solid(lay, spine, azimuth_deg, n_stations=25,
         # *** spanned the circle by the tangent's perpendicular and the
         # *** radial, which are PARALLEL in the arc's plane (both are
         # *** perpendicular to the tangent), so the circle was a LINE.
-        _e1 = (0.0, 0.0, 1.0)
-        _e2 = (tan[1] * rad_a[0] - tan[0] * rad_a[1],
-               tan[0] * rad_a[1] - tan[1] * rad_a[0],
-               0.0)
-        _l2 = math.sqrt(_e2[0] ** 2 + _e2[1] ** 2 + _e2[2] ** 2)
-        if _l2 < 1e-12:
-            _e2 = (1.0, 0.0, 0.0)
-        else:
-            _e2 = (_e2[0] / _l2, _e2[1] / _l2, _e2[2] / _l2)
+        #
+        # *** *** (2026-12-05) *** AND THE **SECOND** VERSION WAS
+        # *** *** **ALSO WRONG** -- *** AND IT IS THE ONE THAT WAS LIVE.
+        # *** *** IT SPANNED THE CIRCLE BY **z** AND **tangent x radial**,
+        # *** *** AND "tangent x radial" IS **IN THE PLANE** *** AND
+        # *** *** **PARALLEL TO THE TANGENT** (*** measured: the dot with
+        # *** *** the tangent is **0.7071** at the tip and 0.2924 at the
+        # *** *** unit 1 ***), *** so THE SECTION's PLANE WAS **TILTED
+        # *** *** 45 DEG** AWAY FROM THE PATH's NORMAL, *** THE LOFT
+        # *** *** SHEARED, *** AND THE SOLID CAME OUT **INVERTED** --
+        # *** *** **measured: the groove 0's VOLUME IS -103.2 mm3** *** A
+        # *** *** NEGATIVE VOLUME IS NOT A GROOVE, *** IT IS A BROKEN
+        # *** *** SOLID, *** AND AN INVERTED SOLID **CUTS NOTHING** --
+        # *** *** *** MEASURED: *** 27 OF THE 33 DRUMS' GROOVE CUTS
+        # *** *** REMOVED **NOTHING**. *** SEE
+        # *** *** [[a-failed-occt-boolean-is-not-zero]].
+        #
+        # *** *** AND THE CORRECT BASIS IS THE **CHANNEL's OWN AXIS**,
+        # *** *** *** WHICH IS **IN THE PLANE**: *** the channel's axis
+        # *** *** is at a FIXED RADIUS FROM THE SPINE's CENTRELINE, *** so
+        # *** *** its DIRECTION IS **RADIAL**, *** AND THE ROPE RUNS
+        # *** *** ALONG **z**. *** *** SO THE SECTION IS SPANNED BY
+        # *** *** **rad_a** AND **z** -- *** AND THOSE TWO ARE BOTH
+        # *** *** PERPENDICULAR TO THE TANGENT, *** so THE SECTION's PLANE
+        # *** *** IS THE TANGENT's NORMAL PLANE, *** EXACTLY AS
+        # *** *** `the_section`'s OWN DOCSTRING SAYS.
+        _e1 = (rad_a[0], rad_a[1], 0.0)
+        _e2 = (0.0, 0.0, 1.0)
         secs.append(the_section((centre[0], centre[1], 0.0),
                                 _e1, _e2, r_h, n_pts))
     return cq.Solid.makeLoft(secs, ruled=True)
@@ -305,7 +324,7 @@ def _the_groove_signature(lay, azimuth_deg, n_stations):
     """
     import hashlib
     parts = [
-        "v30.groove.2",
+        "v30.groove.3",
         "%d" % lay.unit_count,
         "%d" % n_stations,
         "%.6f" % azimuth_deg,
@@ -345,6 +364,22 @@ def the_groove_cached(lay, spine, azimuth_deg, n_stations=25):
         except Exception:
             pass
     solid = the_groove_solid(lay, spine, azimuth_deg, n_stations)
+    # *** AND THE **BUILD** MUST BE CHECKED TOO. *** (2026-12-05)
+    # *** THE CACHE's CHECK ONLY PROTECTS A **CACHED** SOLID, *** AND
+    # *** THE FIRST BUILD OF THE BROKEN GROOVE WAS **NEGATIVE** -- ***
+    # *** *** MEASURED: -103.2 mm3 *** -- *** AND IT WAS **CACHED** AND
+    # *** *** REUSED. *** *** SO THE SOLID IS CHECKED **AS BUILT**,
+    # *** *** AND AN INVERTED SOLID IS **REJECTED OUT LOUD** RATHER
+    # *** *** THAN SERVED SILENTLY. *** *** SEE
+    # *** *** [[a-failed-occt-boolean-is-not-zero]] *** AND
+    # *** *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
+    _v = solid.Volume()
+    if _v <= 1.0:
+        raise ValueError(
+            "the groove at the azimuth %.1f deg came out INVERTED: its volume "
+            "is %.4f mm3, so it is not a solid and it would cut NOTHING. "
+            "See [[a-failed-occt-boolean-is-not-zero]]."
+            % (azimuth_deg, _v))
     try:
         cq.exporters.export(
             cq.Workplane("XY").newObject([solid]), str(path),

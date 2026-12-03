@@ -499,6 +499,23 @@ CLEAR = vd.CLEAR
 #: *** WHOLE V30 CHAIN (*** `v30_cad` / `v30_verify` / `v30_solve` ***) MUST
 #: *** NOW BUILD.
 #:
+#: *** (2026-12-05) *** AND `#: *** THE **LIVE** TOTAL CURL, *** AND IT IS **NOT** THE DEAD 1230 deg.
+#: *** *** IT IS THE AUTHORs OWN **896 deg** (*** 28 deg x 32 joints ***),
+#: *** *** *** AND THAT IS A **MEASUREMENT** -- *** THE GAPs PIVOT
+#: *** *** CLEARANCE, *** MEASURED FROM HIS OWN STL. ***
+#: *** (2026-12-05) *** AND `TOTAL_CURL = TOTAL_CURL` WAS A **NO-OP**.
+#: *** *** IT WAS A **SELF-ASSIGNMENT**, *** SO `TOTAL_CURL` KEPT THE
+#: *** *** **DEAD** 1230 deg AND NEVER BECAME THE AUTHORs **896 deg**
+#: *** *** -- *** AND THREE CHECKS WERE STILL ASKING FOR 1230 deg, ***
+#: *** *** AND THEY **FAILED**, *** WHICH IS HOW IT WAS FOUND. ***
+#: *** *** SEE [[a-superseded-model-keeps-reporting-its-own-verdict]].
+TOTAL_CURL = CURL_AUTHOR
+#: *** *** IT WAS A **SELF-ASSIGNMENT**, *** SO `TOTAL_CURL` KEPT THE
+#: *** *** **DEAD** 1230 deg AND NEVER BECAME THE AUTHORs **896 deg**
+#: *** *** -- *** AND THREE CHECKS WERE STILL ASKING FOR 1230 deg, ***
+#: *** *** AND THEY **FAILED**, *** WHICH IS HOW IT WAS FOUND. ***
+#: *** *** SEE [[a-superseded-model-keeps-reporting-its-own-verdict]].
+
 #: *** AND THE `*_DEAD` NAMES ARE **KEPT**, *** NOT DELETED: *** A HUNDRED
 #: *** MODULES READ THE OLD NUMBERS, *** AND CHANGING THEM IN PLACE WOULD
 #: *** SILENTLY INVALIDATE THEM. *** SEE

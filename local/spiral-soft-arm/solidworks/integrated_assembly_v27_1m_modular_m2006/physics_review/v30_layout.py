@@ -1433,6 +1433,8 @@ def the_layout_from_cache(path, design=None):
                 return radii[i - 1] + t * (radii[i] - radii[i - 1])
         return radii[-1]
 
+    # *** THE NODES, BUILT ONCE, *** FROM THE CACHES OWN ARRAYS. ***
+    _the_nodes = the_bore_nodes(radii, sags, angles, mids)
     def bore_law(x):
         """THE BORE LAW -- *** THE SAME ONE THE SOLVE USED. ***
 
@@ -1455,7 +1457,32 @@ def the_layout_from_cache(path, design=None):
         #*** SO THE LAW IS NOW CALLED FROM ONE PLACE. *** `the_bore_at`
         #*** is the SAME function the holder uses.
         """
-        return the_bore_at(x, mids, radii, sags, angles, spans)
+        # *** *** (2026-12-05) *** AND THIS WAS THE **SIXTH** COPY, AND
+        # *** *** THE ONE THAT WAS **LIVE**. *** The cache rebuilt the
+        # *** *** law with `the_bore_at` -- the **DISCRETE** law, which
+        # *** *** finds the unit by its **MID** -- while the holders
+        # *** *** `__call__` uses `the_bore_at_continuous`, which
+        # *** *** interpolates the COREs CURVE between the mids.
+        # *** ***
+        # *** *** SO THE TWO DISAGREED BY **3.6580 mm** NEAR THE ROOT
+        # *** *** (measured at the x 655.73 mm: the layout says 9.9244
+        # *** *** mm and the fresh holder says 13.5824 mm), *** AND THE
+        # *** *** CHECK THAT GUARDS THIS -- "the CACHE must rebuild the
+        # *** *** layout with the SAME bore law that solved it" --
+        # *** *** CAUGHT IT.
+        # *** ***
+        # *** *** AND THE DISCRETE LAW IS ALSO **WRONG ON ITS OWN**:
+        # *** *** it finds the unit by its mid, *** so a position
+        # *** *** inside a unit but PAST its mid gets the NEXT
+        # *** *** units bore -- *** which IS THE DEFECT THAT SPLIT
+        # *** *** THE DRUM 50 (see `the_bore_at`s own docstring).
+        # *** ***
+        # *** *** SO THE CACHE NOW REBUILDS **THE NODES** AND CALLS
+        # *** *** **THE SAME FUNCTION** THE HOLDER CALLS. *** THERE IS
+        # *** *** ONE LAW, *** AND THE CACHE CANNOT DRIFT FROM IT.
+        # *** *** SEE [[v30-the-bore-law-has-three-copies-that-disagree]]
+        # *** *** AND [[a-stale-cache-hides-the-fix-it-was-built-by]].
+        return the_bore_at_continuous(x, _the_nodes)
 
     # *** THE DESIGN POINT, NOT `v29_arm`'s GLOBALS. *** (2026-12-01)
     # *** The cache rebuild used `v29_arm.DTHETA_DEG` -- the V29's

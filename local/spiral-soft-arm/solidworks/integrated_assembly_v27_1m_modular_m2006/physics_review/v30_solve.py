@@ -70,7 +70,7 @@ import v29_arm
 import v29_core
 import v30_drum as vd
 import v30_layout as vl
-import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
+import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
 import v30_check as ck
 
 E = vconst.E
@@ -381,12 +381,18 @@ def main() -> int:
           % ("PASS" if _worst_left >= 0.0 else "FAIL",
              _worst_left, _worst_j))
 
-    # (2) THE TOTAL CURL MUST BE EXACTLY 1230 DEG.
-    add("the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
-        "1230.0000 deg", "%.4f deg" % total,
-        abs(total - 1230.0) < 1e-9)
-    print("     [%s] the total curl is exactly 1230 deg: %.4f"
-          % ("PASS" if abs(total - 1230.0) < 1e-9 else "FAIL", total))
+    # (2) THE TOTAL CURL MUST BE EXACTLY THE DESIGN POINT's CURL.
+    # *** *** (2026-12-05) *** IT WAS **1230 deg**, *** THE **DEAD**
+    # *** *** POINT's CURL, *** AND THE LIVE POINT IS **THE AUTHOR's OWN
+    # *** *** 896 deg** (*** 28 deg x 32 JOINTS ***). *** SEE
+    # *** *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
+    add("the total curl must be EXACTLY the DESIGN POINT's curl -- and it is "
+        "DERIVED FROM THE LAYOUT, not a literal",
+        "%.4f deg" % vconst.TOTAL_CURL, "%.4f deg" % total,
+        abs(total - vconst.TOTAL_CURL) < 1e-9)
+    print("     [%s] the total curl is exactly %.4f deg: %.4f"
+          % ("PASS" if abs(total - vconst.TOTAL_CURL) < 1e-9 else "FAIL",
+             vconst.TOTAL_CURL, total))
 
     # (3) THE CORE's STRESS MUST BE UNDER TPU's STRENGTH. The core is
     #     the load path; this is its own margin.
