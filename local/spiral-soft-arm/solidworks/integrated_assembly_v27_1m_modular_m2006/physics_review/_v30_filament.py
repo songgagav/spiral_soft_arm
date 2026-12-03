@@ -27,6 +27,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -138,28 +139,35 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the material between the bore and the hole",
-             "the_expect": "it is positive everywhere",
-             "the_got": "%.4f .. %.4f mm"
+    ck.the_measured(
+        "the material between the bore and the hole",
+        "it is positive everywhere",
+        "%.4f .. %.4f mm"
                        % (min(r["the_material"] for r in rows),
-                          max(r["the_material"] for r in rows))},
-            {"the_name": "the wall outward from the hole",
-             "the_expect": "it is positive everywhere",
-             "the_got": "%.4f .. %.4f mm"
+                          max(r["the_material"] for r in rows)),
+        None, None),
+    ck.the_measured(
+        "the wall outward from the hole",
+        "it is positive everywhere",
+        "%.4f .. %.4f mm"
                        % (min(r["the_wall"] for r in rows),
-                          max(r["the_wall"] for r in rows))},
-            {"the_name": "the biggest cable that fits",
-             "the_expect": "it is reported",
-             "the_got": "%.4f .. %.4f mm" % (min(ds), max(ds))},
-        ],
+                          max(r["the_wall"] for r in rows)),
+        None, None),
+    ck.the_measured(
+        "the biggest cable that fits",
+        "it is reported",
+        "%.4f .. %.4f mm" % (min(ds), max(ds)),
+        None, None),
+],
         "the_rows": rows,
         "the_fits": len(fits), "the_n": len(rows),
         "the_cable_d": CABLE_D,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

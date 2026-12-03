@@ -4,19 +4,25 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the material between the bore and the hole",
+      "the_check": "the material between the bore and the hole",
       "the_expect": "it is positive everywhere",
-      "the_got": "1.7203 .. 11.0215 mm"
+      "the_got": "1.7203 .. 11.0215 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the wall outward from the hole",
+      "the_check": "the wall outward from the hole",
       "the_expect": "it is positive everywhere",
-      "the_got": "0.8049 .. 1.7779 mm"
+      "the_got": "0.8049 .. 1.7779 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the biggest cable that fits",
+      "the_check": "the biggest cable that fits",
       "the_expect": "it is reported",
-      "the_got": "2.6835 .. 5.3036 mm"
+      "the_got": "2.6835 .. 5.3036 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_rows": [
@@ -283,5 +289,6 @@
   ],
   "the_fits": 20,
   "the_n": 20,
-  "the_cable_d": 1.75
+  "the_cable_d": 1.75,
+  "the_n_rows": null
 }
