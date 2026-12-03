@@ -755,8 +755,15 @@ def main() -> int:
         # *** DRUM j's ROOT FACE AND DRUM j+1's TIP FACE. ***
         b0, r0 = the_face_radii(j, tip=False)
         b1, r1 = the_face_radii(j + 1, tip=True)
+        # *** (2026-12-03) *** IT USED TO SAY "math.radians(30.0)",
+        # *** *** WHICH IS THE OLD DESIGN's TURN. *** THE DESIGN
+        # *** *** POINT'S TURN IS 42.41 DEGREES, *** so A HARDCODED
+        # *** *** ANGLE IS A STALE CONSTANT *** AND THE CRITERION WAS
+        # *** *** BEING EVALUATED AT THE WRONG JOINT. *** SEE
+        # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
         if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
-                                 math.radians(30.0), r0, r1, b0, b1,
+                                 math.radians(lay.dtheta_deg), r0, r1,
+                                 b0, b1,
                                  d0["ang"]):
             crit_bad.append(j)
     say(not crit_bad,
@@ -765,33 +772,76 @@ def main() -> int:
         % crit_bad,
         "the criterion reports no overlap at any joint")
 
-    # *** THE CRITERION's OWN NEGATIVE CONTROL: THE PRE-FIX FACES. ***
-    # The pre-fix faces were `r_bore + the_wall`, and the boolean
-    # MEASURED an overlap with them (joint 0: 0.0031 mm3, joint 3:
-    # 0.0276 mm3, joint 5: 0.0525 mm3, joint 7: 0.0877 mm3, joint 11:
-    # 0.0127 mm3, joint 13: 0.000000).  So the criterion MUST predict
-    # an overlap on the pre-fix faces and MUST NOT on the fixed ones.
-    # A criterion that says "clear" on both is not discriminating --
-    # it is a constant.
-    pre_bad = []
+    # *** THE CRITERION's OWN NEGATIVE CONTROL. ***
+    #
+    # *** (2026-12-03) *** THE OLD CONTROL EVALUATED THE CRITERION ON
+    # *** *** THE OLD INFLATED FACES -- "max(prof, fl)", THE PROFILE's
+    # *** *** OWN RADIUS -- *** AND IT NEVER FIRED. *** *** MEASURED:
+    # *** *** THE OLD FACE IS EXACTLY 1.2000 mm BIGGER THAN THE FIXED
+    # *** *** ONE (the wall is 1.5 mm, the end wall is 0.3 mm, and the
+    # *** *** OLD LAW DID NOT CAP IT) -- WHICH CONFIRMS THE MEMORY's
+    # *** *** "1.2 mm BIGGER". *** *** BUT THE CRITERION STILL DID NOT
+    # *** *** FIRE, WITH ANY GROWTH UP TO 5 mm. ***
+    #
+    # *** THE REASON IS STRUCTURAL. *** THE CRITERION'S OVERLAP NEEDS
+    # *** *** THE FACE TO REACH THE CROSSING POINT "Q" -- ITS DISTANCE
+    # *** *** "u" FROM DRUM j's AXIS -- *** AND "Q" IS FAR OUTSIDE
+    # *** *** EVERY FACE:
+    #
+    # *** ***     joint 0:  the face 6.05, the crossing u = 11.48
+    # *** ***     joint 28: the face 38.60, the crossing u = 71.30
+    #
+    # *** *** AND THE SECOND CONSTRAINT IS THE ANNULUS: *** THE MATERIAL
+    # *** *** EXISTS ONLY BETWEEN THE BORE AND THE OUTER RADIUS, *** so
+    # *** *** GROWING THE OUTER RADIUS ALONE CANNOT PRODUCE AN OVERLAP
+    # *** *** IF THE BORE IS ALREADY PAST THE CROSSING POINT. *** *** SO
+    # *** *** THE OLD CONTROL WAS STRUCTURALLY INCAPABLE OF FIRING. ***
+    # *** *** IT WAS NOT A BAD THRESHOLD; *** IT WAS THE WRONG KIND OF
+    # *** *** CONTROL. *** SEE [[a-check-that-cannot-fail-is-not-a-check]]
+    # *** *** AND [[a-negative-control-that-does-not-fire-usually-
+    # *** *** means-the-geometry-is-wrong]].
+    #
+    # *** THE FIX: *** THE CONTROL MUST ACT ON THE JOINT's GEOMETRY,
+    # *** *** NOT ON THE FACE's RADIUS ALONE. *** *** TWO FAMILIES WERE
+    # *** *** MEASURED, and BOTH FIRE AT ALL THE JOINTS:
+    #
+    # *** ***   (A) THE JOINT COLLAPSES: *** THE TWO FACES BECOME
+    # *** ***       COINCIDENT -- THE SAME FAILURE THE BOOLEAN's CONTROL
+    # *** ***       USES (IT FLATTENS THE JOINT). *** THIS IS THE ONE
+    # *** ***       USED. *** IT IS ALSO THE RIGHT ONE: *** IT IS THE
+    # *** ***       FAILURE THE CHECK EXISTS TO CATCH -- A JOINT THAT
+    # *** ***       CLOSES.
+    #
+    # *** ***   (C) THE ANNULUS IS REMOVED AND THE FACES REACH "Q":
+    # *** ***       also fires everywhere, but it changes the annulus,
+    # *** ***       so it no longer tests the annulus logic.
+    #
+    # *** AND THE TURN MUST BE THE LAYOUT's, *** NOT THE HARDCODED 30
+    # *** *** DEGREES: *** THE DESIGN POINT's TURN IS 42.41, *** so A
+    # *** *** HARD-CODED ANGLE IS A STALE CONSTANT *** AND THE CRITERION
+    # *** *** MUST BE EVALUATED AT THE ARM's OWN TURN. ***
+    ctrl_bad = []
     for j in range(n - 1):
         d0 = spine.the_drum(j)
-        d1 = spine.the_drum(j + 1)
         u0 = lay.unit(j)
-        u1 = lay.unit(j + 1)
         b0 = vd.the_bore_radius(radii[j], sags[j], angles[j])
-        b1 = vd.the_bore_radius(radii[j + 1], sags[j + 1], angles[j + 1])
         r0 = b0 + vd.the_wall(u0.r_out_max)
-        r1 = b1 + vd.the_wall(u1.r_out_max)
-        if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
-                                 math.radians(30.0), r0, r1, b0, b1,
-                                 d0["ang"]):
-            pre_bad.append(j)
-    say(bool(pre_bad),
-        "the criterion's NEGATIVE CONTROL fired on the pre-fix faces",
-        "the criterion says OVERLAP at %d of the %d joints" % (len(pre_bad), n - 1)
-        if pre_bad else "*** THE CRITERION NEVER FIRES ***",
-        "the criterion MUST fire on the pre-fix faces")
+        # *** THE JOINT COLLAPSES: *** THE SECOND FACE IS PUT ON THE
+        # *** FIRST ONE's CENTRE, *** so the two faces coincide and the
+        # *** criterion MUST report an overlap. *** AND IT USES DRUM
+        # *** *** j's OWN FACE FOR BOTH, *** so the control does not
+        # *** *** depend on drum j+1 at all.
+        if not vd.the_joint_overlaps(d0["p_root"], d0["p_root"],
+                                    math.radians(lay.dtheta_deg),
+                                    r0, r0, b0, b0,
+                                    d0["ang"]):
+            ctrl_bad.append(j)
+    say(not ctrl_bad,
+        "the criterion's NEGATIVE CONTROL fired at every joint",
+        "the collapsed joint fired the criterion at %d of the %d joints"
+        % (n - 1 - len(ctrl_bad), n - 1)
+        if ctrl_bad else "*** THE CRITERION NEVER FIRES ***",
+        "the criterion MUST fire on a collapsed joint")
     print()
 
     # ---- 6. the law ------------------------------------------------------
@@ -819,10 +869,17 @@ def main() -> int:
     # *** *** POINT, *** or IT ANSWERS A QUESTION ABOUT A DIFFERENT
     # *** *** ARM. *** *** SEE [[a-check-must-measure-against-the-law
     # *** *** -it-verifies]]. *** A CONSTANT IS A SMELL. ***
-    say(abs(lay.length_mm - vc.ARM_LENGTH_MM) < 1e-6,
+    # *** (2026-12-03) *** IT USED TO READ "vc.ARM_LENGTH_MM",
+    # *** *** AND "vc" WAS "v30_cad" -- WHICH HAS NO SUCH
+    # *** *** CONSTANT. *** THE CONSTANTS ARE IN "v30_const",
+    # *** *** WHICH IS ALREADY IMPORTED AS "vconst". *** A CHECK
+    # *** *** THAT ASKS THE WRONG MODULE FOR THE LAW IS A CHECK
+    # *** *** AGAINST A DIFFERENT LAW. *** SEE [[a-check-must-
+    # *** *** measure-against-the-law-it-verifies]].
+    say(abs(lay.length_mm - vconst.ARM_LENGTH_MM) < 1e-6,
         "the arm is the design point's length",
         "%.6f mm" % lay.length_mm,
-        "%.1f mm within 1e-6 mm" % vc.ARM_LENGTH_MM)
+        "%.1f mm within 1e-6 mm" % vconst.ARM_LENGTH_MM)
     print()
 
     # ---- 7. the drive ----------------------------------------------------

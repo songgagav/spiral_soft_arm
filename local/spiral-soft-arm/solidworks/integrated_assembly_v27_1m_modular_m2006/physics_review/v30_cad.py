@@ -965,7 +965,12 @@ def main() -> int:
     # check is fed a drum whose channel is solid, and it must report
     # that drum as missing its channel. *** WITHOUT THIS, A CHECK THAT
     # ALWAYS PASSES IS INDISTINGUISHABLE FROM A CHECK THAT WORKS. ***
-    j_nc = 41
+    # *** (2026-12-03) *** IT USED TO BE 41, *** WHICH WAS THE OLD
+    # *** *** 42 UNIT DESIGN's LAST JOINT. *** THE DESIGN POINT IS
+    # *** *** 30 UNITS, *** so THE INDEX CRASHED. *** THE INDEX MUST
+    # *** *** BE DERIVED FROM THE DRUM COUNT. *** SEE
+    # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    j_nc = len(solids) - 2
     d_nc = spine.the_drum(j_nc)
     ang_nc = math.degrees(d_nc["ang"])
     filled = solids[j_nc]
