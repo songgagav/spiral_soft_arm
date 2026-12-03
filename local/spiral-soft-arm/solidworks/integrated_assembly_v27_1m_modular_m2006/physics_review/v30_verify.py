@@ -140,6 +140,26 @@ def the_arc_envelope(R, a1, r_core, nt=600, np=180):
     return worst
 
 
+def the_sampled_indices(n):
+    """THE DRUMS THE CHECKS SAMPLE, DERIVED FROM THE UNIT COUNT.
+
+    *** (2026-12-03) *** THIS USED TO BE THE HARD-CODED LIST
+    *** (0, 10, 20, 30, 40, n-1), IN FOUR PLACES. *** *** IT FIT THE
+    *** OLD 52 UNIT COUNT *** AND CRASHED WITH AN INDEXERROR AT 30
+    *** UNITS. *** *** THE DESIGN's UNIT COUNT IS A PARAMETER, *** so
+    *** THE INDICES MUST BE DERIVED FROM IT. ***
+
+    *** AND ONE LIST IN FOUR PLACES IS FOUR COPIES OF A CONSTANT, ***
+    *** WHICH IS THE SIGNAL TO MAKE IT AN IMPORT. ***
+
+    *** AND THEY NEVER REPEAT: *** A CHECK THAT SAMPLES THE SAME
+    *** DRUM THREE TIMES IS ONE CHECK WEARING THREE HATS.
+    """
+    _frac = (0.0, 0.25, 0.5, 0.75, 1.0)
+    return sorted(set(min(n - 1, int(round(f * (n - 1))))
+                      for f in _frac))
+
+
 def main() -> int:
     print("=" * 78)
     print("V30's VERIFICATION SUITE")
@@ -187,7 +207,7 @@ def main() -> int:
           % ("drum", "the sag", "the far", "the bond", "the x", "verdict"))
     print()
     arc_ok = True
-    for j in (0, 10, 20, 30, 40, n - 1):
+    for j in the_sampled_indices(n):
         u = lay.unit(j)
         # *** THE SAG MUST COME FROM THE LAYOUT, NOT FROM A PARALLEL
         #     RECOMPUTATION. *** The root drum has NO span -- it is the
@@ -281,7 +301,7 @@ def main() -> int:
     print()
     inter_ok = True
     ctrl_ok = True
-    for j in (0, 10, 20, 30, 40, n - 1):
+    for j in the_sampled_indices(n):
         u = lay.unit(j)
         # *** THE ROOT DRUM HAS NO SPAN. *** It is the rigid root
         # assembly: its sag is 0 and its angle is 0, so its bore is
@@ -392,7 +412,7 @@ def main() -> int:
           % ("drum", "r_out", "r_bore", "solids", "the volume"))
     print()
     one_ok = True
-    for j in (0, 10, 20, 30, 40, n - 1):
+    for j in the_sampled_indices(n):
         u = lay.unit(j)
         rb = vd.the_bore_radius(radii[j], sags[j], angles[j])
         rf = rb + vd.the_wall(u.r_out_max)
@@ -420,7 +440,7 @@ def main() -> int:
              "the tilted"))
     print()
     law_ok = True
-    for j in (0, 10, 20, 30, 40, n - 1):
+    for j in the_sampled_indices(n):
         u = lay.unit(j)
         if j >= n - 1:
             R, a1, sag = 0.0, 0.0, 0.0
