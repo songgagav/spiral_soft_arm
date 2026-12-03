@@ -158,7 +158,12 @@ def the_stations(n_units, theta_deg, x0=MEASURED_X0):
         out.append({
             "the_i": i, "the_x": x,
             "the_len": K_LEN * x + C_LEN,
-            "the_r_out": K_OUT * x + C_OUT,
+            # *** THE **MEASURED** **PLATEAU**'s RADIUS, *** NOT THE OLD
+            # *** *** MEAN**-RADIUS LAW. *** (SEE
+            # *** [[the-plateau-radius-is-not-the-mean-radius]] *** AND
+            # *** `_v30_plateau.py`: *** THE OLD LAW'S RESIDUAL IS
+            # *** **0.0657 mm** AND THE PLATEAU's IS **0.0073 mm** ***.)
+            "the_r_out": vc.the_plateau_radius(x),
             "the_r_core": K_CORE * x + C_CORE,
         })
     return out
@@ -452,7 +457,8 @@ def the_calibration():
         xm = 0.5 * (min(xs) + max(xs))
         meas = vol(c)
         mod = (BARREL_FACTOR * math.pi
-               * ((K_OUT * xm + C_OUT) ** 2 - (K_CORE * xm + C_CORE) ** 2)
+               * ((vc.the_plateau_radius(xm)) ** 2
+                  - (K_CORE * xm + C_CORE) ** 2)
                * (K_LEN * xm + C_LEN))
         rows.append({"the_i": i, "the_x": xm, "the_measured": meas,
                      "the_model": mod,

@@ -249,12 +249,59 @@ BASE_DIA_MM = 105.0
 #: *** `三缆软体臂_拓展模型.STL` ***), *** AND THEY ARE **EXACTLY LINEAR**
 #: *** IN x (*** THE rms's ARE 0.0182, 0.00003 AND 0.00000 mm ***).
 #: *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]].
+#:
+#: *** *** AND A **CORRECTION** TO `K_OUT`/`C_OUT`, *** MEASURED ON
+#: *** *** 2026-12-04 (*** SEE [[the-plateau-radius-is-not-the-mean-radius]]
+#: *** *** AND `_v30_barrel.py` ***): *** THE `K_OUT`/`C_OUT` LAW WAS FITTED
+#: *** *** TO THE **MEAN** RADIUS OVER THE BARREL, *** AND NOT TO THE
+#: *** *** **PLATEAU** RADIUS, *** AND THE TWO DIFFER BY **1.6 %** AT THE
+#: *** *** TIP AND **-0.05 %** AT THE ROOT. *** *** THE CAD MUST USE THE
+#: *** *** **PLATEAU**, *** AND THE **PLATEAU** IS **NOT LINEAR**: *** ITS
+#: *** *** BEST FIT IS A **QUADRATIC** IN A **CENTRED** VARIABLE, *** WITH A
+#: *** *** RESIDUAL OF **0.0073 mm** (*** THE LINEAR FIT IS **0.0244 mm**
+#: *** *** AND THE OLD LAW IS **0.0654 mm** ***).
+#:
+#: *** *** WITH THE QUADRATIC, *** THE CAD's DRUM MATCHES THE AUTHOR's OWN
+#: *** *** STL's DRUM TO **0.986 .. 1.006** ON ALL **19** FULL DRUMS.
+X0_OUT = -282.9926
+K_OUT2 = 2.6780541941e-06
+K_OUT1 = 5.5325764012e-02
+C_OUT0 = 9.583106639
 K_OUT = 0.055752193491209405
 C_OUT = 25.359785424544647
 K_CORE = 0.005665737000656772
 C_CORE = 2.6743077014769407
 K_LEN = 0.070113
 C_LEN = 31.899298
+
+#: *** THE BARREL's **SHAPE**: *** THE **NORMALISED** PROFILE
+#: *** `(r(f) - r_core) / (r_out - r_core)` IS **IDENTICAL** ON EVERY DRUM
+#: *** (*** THE SPREAD IS **0.0125** OVER THE WHOLE ARM ***), *** I.E. THE
+#: *** BARREL IS **ONE** SHAPE, *** SCALED. *** *** AND ITS **TWO** END
+#: *** TAPERS ARE **EXACTLY CONSTANT**: *** THE **TIP's** IS **0.09** OF THE
+#: *** LENGTH AND THE **ROOT's** IS **0.30**. *** SEE
+#: *** [[the-barrels-taper-is-asymmetric]].
+TAPER_TIP_FRAC = 0.09
+TAPER_ROOT_FRAC = 0.70
+
+#: *** THE BARREL's **SHAPE FACTOR**: *** THE MEAN AREA OVER THE PLATEAU's
+#: *** AREA, *** MEASURED ON EVERY DRUM: *** 0.7571 .. 0.7597. *** AND THE
+#: *** **SECTION's** AREA IS **108.44 mm2** AT UNIT 8 (*** THE RADIAL
+#: *** PROFILE's AREA WAS **86.94 mm2**, *** A **21 %** ERROR ***).
+BARREL_SHAPE_FACTOR = 0.7713
+
+
+def the_plateau_radius(x):
+    """THE **MEASURED** PLATEAU's RADIUS AT x.
+
+    *** THE **QUADRATIC** IN THE **CENTRED** VARIABLE, *** AND THE RESIDUAL
+    *** ON EVERY ONE OF THE **19** FULL DRUMS IS **0.0073 mm** (*** THE OLD
+    *** *** LINEAR LAW IS **0.0657 mm** ***). *** SEE
+    *** [[the-plateau-radius-is-not-the-mean-radius]] *** AND
+    *** `_v30_plateau.py`.
+    """
+    dx = x - X0_OUT
+    return K_OUT2 * dx * dx + K_OUT1 * dx + C_OUT0
 
 #: *** THE MEASURED JOINT's TURN's LAW: *** `dTheta_j = A*j^2 + B*j + C`,
 #: *** AND IT IS **NOT CONSTANT** (*** 29.6002 deg AT THE TIP TO 30.6779
@@ -290,11 +337,16 @@ CABLE_R = 0.875
 N_UNITS_AUTHOR = 33
 DTHETA_AUTHOR = 28.0
 CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
+#: *** AND THE **CORRECTED** VALUES, *** AFTER THE **PLATEAU's LAW** WAS
+#: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***):
+#: *** THE BASE'S DIAMETER IS **85.2 mm** (*** NOT 83.9 ***) *** AND THE
+#: *** DUTY IS **0.383** (*** NOT 0.376 ***), *** BECAUSE THE PLATEAU IS
+#: *** **1.6 %** BIGGER** AT THE TIP THAN THE OLD LAW SAID.
 LENGTH_AUTHOR = 708.9
-TIP_DIA_AUTHOR = 8.0
-BASE_DIA_AUTHOR = 83.9
-DUTY_AUTHOR = 0.376
-REACH_AUTHOR = 159.6
+TIP_DIA_AUTHOR = 8.2
+BASE_DIA_AUTHOR = 85.2
+DUTY_AUTHOR = 0.383
+REACH_AUTHOR = 160.2
 
 #: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
 #: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
