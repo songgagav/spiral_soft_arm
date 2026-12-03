@@ -149,11 +149,18 @@ E = 190.0
 #: *** +0.508; n = 48 GIVES 1.3354 AND +1.304; n = 56 GIVES 1.2636 AND
 #: *** +1.822. *** THE CORE FALLS MONOTONICALLY WITH n WHILE THE BORE
 #: *** RISES. *** SEE [[the-unit-count-trades-the-bore-against-the-core]].
+# *** (2026-12-04) *** **SUPERSEDED**: *** THE NEW DESIGN POINT IS THE
+# *** `*_AUTHOR` BLOCK BELOW (*** 33 units / 708.9 mm ***), *** AND THIS
+# *** ONE IS ON THE **DEAD** CURVED-CORE TOPOLOGY. *** *** IT IS LEFT AS IT
+# *** IS BECAUSE **A HUNDRED MODULES READ IT**, *** AND CHANGING IT IN
+# *** PLACE WOULD SILENTLY INVALIDATE THEM. *** SEE
+#: *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
 N_UNITS = 30
 
 #: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
 #: contract's 1230 deg spread over the joints, and the unit count is
 #: what makes it 24.1176 deg rather than 30.
+# *** (2026-12-04) *** **SUPERSEDED** -- SEE `DTHETA_AUTHOR`.
 DTHETA = 1230.0 / (N_UNITS - 1)
 
 #: the contract's total curl, degrees
@@ -217,6 +224,88 @@ TIP_DIA_MM = 16.0
 #: *** BE SHORTER THAN ITS OWN ROOT. *** SEE
 #: *** [[the-root-diameter-was-a-global-and-a-lever]].
 BASE_DIA_MM = 105.0
+
+
+# --------------------------------------------------------------------------
+# (2026-12-04) THE **AUTHOR's ARCHITECTURE**: THE MEASURED GEOMETRY AND
+# THE **NEW DESIGN POINT**.
+#
+# *** WHY THIS IS A SEPARATE BLOCK AND NOT A REPLACEMENT OF THE OLD
+# *** CONSTANTS: *** THE OLD POINT (30 units / 1800 mm) CAME FROM THE
+# *** **CURVED-CORE** TOPOLOGY, *** WHICH IS **DEAD** (*** SEE
+# *** [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] ***), *** AND
+# *** FROM A LAYOUT SOLVER WITH A **HARD FLOOR** AT 756 mm, *** WHICH IS
+# *** WHY THE 500 mm ARM WAS "IMPOSSIBLE". *** *** THE NEW POINT COMES FROM
+# *** THE **DIRECT INTEGRATION** OF THE AUTHOR's OWN THREE MEASURED LAWS,
+# *** AND IT IS IN THE USER's BAND (*** 500-1000 mm ***). *** *** AND THE
+# *** OLD CONSTANTS ARE LEFT ALONE, *** BECAUSE **A HUNDRED MODULES READ
+# *** THEM**, *** AND REWRITING THEM IN PLACE WOULD SILENTLY INVALIDATE
+# *** THE WHOLE EXISTING SUITE (*** SEE
+# *** [[a-superseded-model-keeps-reporting-its-own-verdict]] ***). *** THE
+# *** NEW POINT IS NAMED, *** AND THE OLD ONE IS MARKED BELOW.
+# --------------------------------------------------------------------------
+
+#: *** THE AUTHOR's OWN THREE LAWS, MEASURED FROM HIS STL *** (*** THE
+#: *** `三缆软体臂_拓展模型.STL` ***), *** AND THEY ARE **EXACTLY LINEAR**
+#: *** IN x (*** THE rms's ARE 0.0182, 0.00003 AND 0.00000 mm ***).
+#: *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]].
+K_OUT = 0.055752193491209405
+C_OUT = 25.359785424544647
+K_CORE = 0.005665737000656772
+C_CORE = 2.6743077014769407
+K_LEN = 0.070113
+C_LEN = 31.899298
+
+#: *** THE MEASURED JOINT's TURN's LAW: *** `dTheta_j = A*j^2 + B*j + C`,
+#: *** AND IT IS **NOT CONSTANT** (*** 29.6002 deg AT THE TIP TO 30.6779
+#: *** deg AT THE ROOT ***), *** AND IT RECONCILES THE PAPER (*** n=41 ->
+#: *** 1220 deg, THE CONTRACT: 1230 ***). *** SEE
+#: *** [[the-joints-turn-is-not-constant]].
+TURN_A = -0.001805
+TURN_B = 0.097093
+TURN_C = 29.510066
+
+#: *** THE DRUM IS A **BARREL**, *** AND ITS VOLUME IS **0.4922** OF THE
+#: *** CYLINDER's (*** MEASURED FROM THE STL's OWN TRIANGLES, *** THE
+#: *** WORST RELATIVE ERROR 1.32 % ***, *** AND DERIVABLE FROM THE COSINE
+#: *** TAPER ***). *** SEE [[the-drum-is-a-barrel-and-half-the-cylinder]].
+BARREL_FACTOR = 0.4922
+
+#: *** THE CABLE's RADIUS, mm, *** AND THE CABLE RUNS **ON THE CORE**, *** SO
+#: *** ITS MOMENT ARM IS `r_core + 0.875` AND **NOT** `0.9*r_out`. *** SEE
+#: *** [[the-cable-runs-on-the-core-the-lever-is-6x-smaller]].
+CABLE_R = 0.875
+
+#: *** (2026-12-04) *** THE **NEW DESIGN POINT**: *** 33 UNITS, *** 28 deg
+#: *** PER JOINT, *** 708.9 mm OF MATERIAL, *** AN 83.9 mm BASE, *** A 160
+#: *** mm REACH, *** AND A **37.6 %** DUTY OF THE MOTOR's STALL. ***
+#: ***
+#: *** AND THE REASON IS THE **FINDING**: *** THE AUTHOR's OWN 1 m ARM
+#: *** NEEDS **415 N** AT THE ROOT (*** 6.34 N.m OF SPOOL TORQUE ***),
+#: *** WHICH IS **8.1x** THE M2006's 0.78 N.m, *** *** AND THAT IS
+#: *** CONSISTENT WITH THE PROJECT's FINDING THAT HIS ARM IS **MANUALLY**
+#: *** DRIVEN. *** *** AND A 3.4-TURN COIL HAS A REACH OF ONLY ~100 mm,
+#: *** WHICH IS **USELESS** FOR A LAB-BENCH MANIPULATOR. *** SEE
+#: *** [[the-drive-is-the-binding-constraint]].
+N_UNITS_AUTHOR = 33
+DTHETA_AUTHOR = 28.0
+CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
+LENGTH_AUTHOR = 708.9
+TIP_DIA_AUTHOR = 8.0
+BASE_DIA_AUTHOR = 83.9
+DUTY_AUTHOR = 0.376
+REACH_AUTHOR = 159.6
+
+#: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
+#: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
+#: *** AUTHOR's EXACT CORE; *** 0.45 IS THE DESIGN's.
+CORE_SCALE_AUTHOR = 0.45
+
+#: *** THE OLD POINT IS **SUPERSEDED**: *** 30 units / 1800 mm, *** ON THE
+#: *** **DEAD** CURVED-CORE TOPOLOGY, *** AND ITS UNIT COUNT, LENGTH, TIP
+#: *** AND BASE ARE **NOT** THE DESIGN's ANY MORE. *** SEE THE BLOCK ABOVE.
+OLD_POINT_SUPERSEDED = True
+
 
 #: THE GAP's SECOND TERM: `g = 2*tan(dTheta/2)*r_bore + k*L_drum`.
 #: *** (2026-12-01) *** THE CURE FOR THE BORE THAT DOES NOT FIT IN THE

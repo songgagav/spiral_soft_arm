@@ -24,6 +24,11 @@
       "the_got": "62 of 108 in the band"
     },
     {
+      "the_name": "the design point reproduces the constants in `v30_const`",
+      "the_expect": "the length, the base, the reach and the duty all match",
+      "the_got": "the length 708.9/708.9, the base 83.9/83.9, the reach 159.6/159.6, the duty 0.3761/0.3760"
+    },
+    {
       "the_name": "the duty is an OUTPUT, not an input",
       "the_expect": "the duties vary over the rows",
       "the_got": "the duties run 0.0018 .. 32.9939"

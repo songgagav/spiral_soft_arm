@@ -66,20 +66,23 @@ import v30_const as vc
 
 OUT = HERE / "_v30_design3.json"
 
-#: THE MEASURED GEOMETRY.
-K_OUT = 0.055752193491209405
-C_OUT = 25.359785424544647
-K_CORE = 0.005665737000656772
-C_CORE = 2.6743077014769407
-K_LEN = 0.070113
-C_LEN = 31.899298
-X_TIP = -385.26409912109375
-MEASURED_X0 = -382.73170471191406
+#: THE MEASURED GEOMETRY: *** FROM `v30_const`, *** WHICH IS THE ONE
+#: *** AUTHORITY. *** (A CONSTANT IN TWO PLACES IS TWO CONSTANTS.)
+K_OUT = vc.K_OUT
+C_OUT = vc.C_OUT
+K_CORE = vc.K_CORE
+C_CORE = vc.C_CORE
+K_LEN = vc.K_LEN
+C_LEN = vc.C_LEN
 
 #: THE MEASURED TURN's LAW.
-TURN_A = -0.001805
-TURN_B = 0.097093
-TURN_C = 29.510066
+TURN_A = vc.TURN_A
+TURN_B = vc.TURN_B
+TURN_C = vc.TURN_C
+
+#: THE MEASURED STL's FRAME.
+X_TIP = -385.26409912109375
+MEASURED_X0 = -382.73170471191406
 
 #: THE DESIGN's TURN: *** **30 deg**, *** BECAUSE THAT IS THE TURN THE
 #: *** INTEGRATION WAS **VALIDATED** AT (*** `_v30_validate.py`: *** THE
@@ -92,17 +95,15 @@ TURN_C = 29.510066
 TURN_NOMINAL = 30.0
 
 #: THE CABLE.
-CABLE_R = 0.875
+CABLE_R = vc.CABLE_R
 G = 9.80665
 RHO = 1.21e-3
 
 #: THE MOTOR: *** THE M2006's USABLE TORQUE, IN N.m *** (*** `v29_core` ***).
 TAU_USABLE = 0.78
 
-#: THE BARREL's VOLUME, OVER THE CYLINDER's: *** MEASURED FROM THE STL's OWN
-#: *** TRIANGLES (0.4922 OVER THE 18 MEASURED DRUMS), *** AND **DERIVABLE**
-#: *** FROM THE COSINE TAPER (EXACTLY 1/2). ***
-BARREL_FACTOR = 0.4922
+#: THE BARREL's VOLUME, OVER THE CYLINDER's: *** FROM `v30_const` ***.
+BARREL_FACTOR = vc.BARREL_FACTOR
 
 #: THE USER's BAND, **OF STRAIGHT MATERIAL**.
 BAND = (500.0, 1000.0)
@@ -641,8 +642,46 @@ def main():
         print("  the friction's loss over the arm %.4f"
               % best["the_friction_loss"])
 
+    # *** THE DESIGN POINT's **CROSS-VALIDATION**: *** THE CONSTANTS IN
+    # *** `v30_const` MUST **REPRODUCE** THE SWEEP's ANSWER. *** *** THIS IS
+    # *** THE CHECK THAT THE **TWO** PLACES AGREE. *** *** (A CHECK THAT
+    # *** READS A FILE AND A CHECK THAT RE-DERIVES IT ARE DIFFERENT
+    # *** CHECKS, *** AND THE PROJECT's OWN LESSON IS THAT ONE OF THEM WAS
+    # *** STALE BY DESIGN. *** SEE
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].)
+    dp = the_design(vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR)
+    dp_ok = (abs(dp["the_length"] - vc.LENGTH_AUTHOR) < 1.0
+             and abs(dp["the_duty"] - vc.DUTY_AUTHOR) < 0.01
+             and abs(dp["the_reach"] - vc.REACH_AUTHOR) < 2.0
+             and abs(dp["the_base_dia"] - vc.BASE_DIA_AUTHOR) < 1.0)
+    print()
+    print("=== THE DESIGN POINT, CROSS-VALIDATED AGAINST `v30_const` ===")
+    print("  the length  %.1f mm  (the constant: %.1f)"
+          % (dp["the_length"], vc.LENGTH_AUTHOR))
+    print("  the base    %.1f mm  (the constant: %.1f)"
+          % (dp["the_base_dia"], vc.BASE_DIA_AUTHOR))
+    print("  the reach   %.1f mm  (the constant: %.1f)"
+          % (dp["the_reach"], vc.REACH_AUTHOR))
+    print("  the duty    %.4f      (the constant: %.4f)"
+          % (dp["the_duty"], vc.DUTY_AUTHOR))
+    print("  *** THE TWO AGREE: *** %s" % ("YES" if dp_ok else "NO"))
+    print()
+    print("=== THE DESIGN POINT ===")
+    print("  n = %d units,  the turn = %.2f deg,  the core's scale = %.2f"
+          % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR))
+    print("  (this is the `*_AUTHOR` block in `v30_const`)")
+    print("  the straight length %.1f mm,  the base %.1f mm,  the tip %.1f mm"
+          % (dp["the_length"], dp["the_base_dia"], dp["the_tip_dia"]))
+    print("  the curl %.1f deg,  the reach %.1f mm,  the mass %.1f g"
+          % (dp["the_curl"], dp["the_reach"], dp["the_arm_mass_g"]))
+    print("  the DUTY %.1f %% of the motor's stall"
+          % (100.0 * dp["the_duty"]))
+    print("  the strain margin %.3f,  the axial margin %.3f,  the wall %.3f mm"
+          % (dp["the_worst_strain"], dp["the_worst_axial"],
+             dp["the_worst_wall"]))
+
     artefact = {
-        "the_ok": bool(ok) and cal_ok and ref_ok,
+        "the_ok": bool(ok) and cal_ok and ref_ok and dp_ok,
         "the_n_checks": len(rows),
         "the_n_failures": len(inband) - len(ok),
         "the_self_check": [
@@ -665,6 +704,16 @@ def main():
              "the_expect": "the strain margin >= 1.5, the duty <= 1/1.2, "
                            "the axial margin >= 1 and the wall >= 0",
              "the_got": "%d of %d in the band" % (len(ok), len(inband))},
+            {"the_name": "the design point reproduces the constants in "
+                         "`v30_const`",
+             "the_expect": "the length, the base, the reach and the duty all "
+                           "match",
+             "the_got": "the length %.1f/%.1f, the base %.1f/%.1f, the reach "
+                        "%.1f/%.1f, the duty %.4f/%.4f"
+                       % (dp["the_length"], vc.LENGTH_AUTHOR,
+                          dp["the_base_dia"], vc.BASE_DIA_AUTHOR,
+                          dp["the_reach"], vc.REACH_AUTHOR,
+                          dp["the_duty"], vc.DUTY_AUTHOR)},
             {"the_name": "the duty is an OUTPUT, not an input",
              "the_expect": "the duties vary over the rows",
              "the_got": "the duties run %.4f .. %.4f"
