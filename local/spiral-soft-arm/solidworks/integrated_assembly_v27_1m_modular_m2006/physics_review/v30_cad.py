@@ -379,7 +379,16 @@ def build_v30_drum_at(lay, j, r_face, r_bore, spine):
     solid TPU where they must run. *** THE CHANNEL IS NOW CUT, IN THE
     DRUM's OWN FRAME, AT THE MOMENT ARM. ***
     """
-    solid = build_the_drum(lay, j, r_face, r_bore)
+    # *** (2026-12-05) *** THIS USES THE **CACHED** DRUM. *** IT USED TO
+    # *** CALL `build_the_drum` DIRECTLY, *** SO **EVERY** RUN REBUILT
+    # *** **ALL 33** DRUMS FROM SCRATCH: *** 25 MINUTES, *** AND A
+    # *** MEMORY PEAK **FAR** ABOVE WHAT THE **CACHED** PATH NEEDS. *** THE
+    # *** CACHE IS **KEYED ON THE GEOMETRY SIGNATURE**, *** WHICH INCLUDES
+    # *** THE UNIT COUNT, *** THE LENGTH, *** THE POSITION, *** THE RADII
+    # *** **AND A VERSION STRING**, *** SO A STALE DRUM CANNOT COME BACK.
+    # *** SEE [[v29-the-drums-are-cached-on-a-geometry-signature]] *** AND
+    # *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
+    solid = build_the_drum_cached(lay, j, r_face, r_bore)
     # *** PLACE IT ON THE SPINE. *** The drum's axis is the core's
     # tangent at its bond, and the bond is at the drum's TIP-WARD
     # face -- so the drum's tip-ward face is the anchor, and the

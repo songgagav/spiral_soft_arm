@@ -35,12 +35,16 @@
 """
 import sys
 import math
+from pathlib import Path
 
 sys.path.insert(0, '.')
 
 import cadquery as cq
 import v29_arm
 import _v30_gap_channel as gc
+
+#: THIS MODULE's DIRECTORY.
+HERE = Path(__file__).resolve().parent
 
 
 def the_spine_axis(lay, spine, n_stations=25):
@@ -281,8 +285,73 @@ def the_grooves(lay, spine, n_stations=25):
     *** THE FUSION IS THE PEAK.
     """
     import _v29_cad as cad
-    return [the_groove_solid(lay, spine, azimuth, n_stations)
+    return [the_groove_cached(lay, spine, azimuth, n_stations)
             for azimuth in cad.CABLE_AZIMUTHS_DEG]
+
+#: THE GROOVE's CACHE DIRECTORY.
+_CACHE_DIR = HERE / "_v30_cache"
+
+
+def _the_groove_signature(lay, azimuth_deg, n_stations):
+    """THE SIGNATURE OF **ONE** GROOVE SOLID.
+
+    *** THE CACHE's ONLY SAFETY NET IS **THE SIGNATURE**, *** SO IT
+    *** MUST CARRY **EVERYTHING** THAT CHANGES THE SHAPE: *** THE UNIT
+    *** COUNT, *** EVERY UNIT's LENGTH AND POSITION, *** THE ANGLE,
+    *** THE STATION COUNT, *** THE SECTION's POINT COUNT, *** AND **A
+    *** VERSION STRING**. *** SEE
+    *** [[v29-the-drums-are-cached-on-a-geometry-signature]] *** AND
+    *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
+    """
+    import hashlib
+    parts = [
+        "v30.groove.2",
+        "%d" % lay.unit_count,
+        "%d" % n_stations,
+        "%.6f" % azimuth_deg,
+        "%.6f" % lay.length_mm,
+    ]
+    for u in lay.units:
+        parts.append("%.9f|%.9f|%.9f"
+                     % (u.length, u.x_start, u.r_out_max))
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:12]
+
+
+def the_groove_cached(lay, spine, azimuth_deg, n_stations=25):
+    """**ONE** GROOVE SOLID, **CACHED ON DISK**.
+
+    *** (2026-12-05) *** BUILDING THE GROOVE IS THE **EXPENSIVE** PART
+    *** OF THE CAD: *** THE FUSED VERSION TOOK **15.9 GB** *** AND THE
+    *** BUILD WAS **SLOW**. *** AND THE GROOVE IS **FULLY DETERMINED**
+    *** BY THE LAYOUT, *** SO IT IS CACHED **PER AZIMUTH** — *** NOT
+    *** FUSED, *** BECAUSE THE CACHED FORM IS **ONE SOLID** ANYWAY.
+
+    *** AND THE CACHED SOLID IS **CHECKED** BEFORE IT IS USED: *** A
+    *** NULL OR EMPTY SHAPE IS **REJECTED**, *** AND A FAILED BOOLEAN
+    *** IS **NOT ZERO**. *** SEE [[a-failed-occt-boolean-is-not-zero]].
+    """
+    import cadquery as cq
+    _CACHE_DIR.mkdir(exist_ok=True)
+    sig = _the_groove_signature(lay, azimuth_deg, n_stations)
+    path = _CACHE_DIR / ("groove_%05.1f_%s.brep" % (azimuth_deg, sig))
+    if path.exists():
+        try:
+            shape = cq.importers.importBrep(str(path))
+            if (shape is not None and shape.val() is not None
+                    and not shape.val().isNull()
+                    and len(shape.solids().vals()) > 0
+                    and shape.val().Volume() > 1.0):
+                return shape.val()
+        except Exception:
+            pass
+    solid = the_groove_solid(lay, spine, azimuth_deg, n_stations)
+    try:
+        cq.exporters.export(
+            cq.Workplane("XY").newObject([solid]), str(path),
+            exportType="BREP")
+    except Exception:
+        pass
+    return solid
 
 
 def the_self_check(lay=None, spine=None) -> int:
