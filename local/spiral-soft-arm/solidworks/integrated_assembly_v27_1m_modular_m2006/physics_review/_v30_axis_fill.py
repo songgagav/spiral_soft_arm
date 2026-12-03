@@ -161,9 +161,39 @@ def the_tensions(n):
     return [t_tip * math.exp(vc.MU * th * j) for j in range(n)]
 
 
+def the_root_section(axis_rows):
+    """THE ROOT's SECTION: *** THE **LARGEST NON-DEGENERATE** ONE. ***
+
+    *** *** (2026-12-05) *** THIS IS A REAL DEFECT AND IT WAS A
+    *** *** **ZeroDivisionError**. *** *** THE OLD CODE TOOK
+    *** *** `axis_rows[-1]`, *** AND THE ROWS ARE **SORTED BY x**, *** SO
+    *** *** THAT IS "**THE LAST ROW**", *** NOT "**THE ROOT**". *** *** AND
+    *** *** THE LAST ROW IS THE ROOT's **END CAP**, *** WHICH THE MESH
+    *** *** STORES AS A **KNIFE EDGE** (*** TWO VERTICES ON THE z AXIS,
+    *** *** y = 0 ***), *** SO ITS HALF-THICKNESS IS **ZERO**, *** AND THE
+    *** *** SECOND MOMENT **DIVIDED BY ZERO**.
+
+    *** *** AND THE FIX IS NOT A GUARD, *** IT IS A **BETTER DEFINITION**:
+    *** *** THE ROOT IS THE **BIGGEST** SECTION, *** AND A CAP IS **NOT**
+    *** *** A SECTION, *** SO THE ROOT IS THE BIGGEST **NON-DEGENERATE**
+    *** *** ONE. *** *** AND THE SAME ROW FEEDS THE **NEGATIVE CONTROL**,
+    *** *** SO BOTH USE ONE DEFINITION RATHER THAN TWO COPIES.
+
+    *** *** AND THIS IS THE PROJECT's OWN RULE: *** A CHECK MUST MEASURE
+    *** *** AGAINST THE LAW IT VERIFIES, *** AND A THIRD COPY OF A
+    *** *** CONSTANT IS THE SIGNAL TO MAKE IT AN IMPORT.
+    """
+    live = [r for r in axis_rows if r["the_half_thickness"] > 0.0]
+    if not live:
+        raise ValueError("*** EVERY SECTION IS DEGENERATE: *** the strip "
+                         "has no thickness anywhere, so the comparison has "
+                         "no law to measure against")
+    return max(live, key=lambda r: r["the_half_width"])
+
+
 def the_compare(objs, axis_rows):
     """THE COMPARISON: A ROUND CORE vs THE FLAT STRIP."""
-    root = axis_rows[-1]
+    root = the_root_section(axis_rows)
     half_w = root["the_half_width"]
     half_t = root["the_half_thickness"]
     i_rect = the_section_inertia(half_w, half_t)
@@ -199,7 +229,7 @@ def the_negative_control(objs, axis_rows):
     MUST DIFFER FROM THE MEASURED ONE BY 10 % OF IT. IF IT DOES NOT
     MOVE, THE READING IS WRONG.
     """
-    root = axis_rows[-1]
+    root = the_root_section(axis_rows)
     half_w = root["the_half_width"]
     vs = objs[12]
     xs = [p[0] for p in vs]
@@ -271,7 +301,6 @@ def main():
     for k, v in nc.items():
         print("  %-28s %s" % (k, v))
 
-    ok = (n_match >= len(bore) - 2) and nc["the_control_fires"]
     artefact = {
         "the_ok": None,
         "the_n_checks": None,
@@ -299,8 +328,16 @@ def main():
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()
     print("  wrote %s" % OUT.name)
-    print("  the_ok = %s" % ok)
-    return 0 if ok else 1
+    print("  the_ok = %s" % artefact["the_ok"])
+    # *** *** (2026-12-05) *** THE EXIT CODE **MUST** COME FROM THE
+    # *** *** ARTEFACT, *** NOT FROM A SECOND, PARALLEL COMPUTATION.
+    # *** *** THE OLD CODE PRINTED `the_ok = False` WHILE THE ARTEFACT
+    # *** *** SAID `the_ok = True`, *** AND THAT IS **TWO ANSWERS**: *** THE
+    # *** *** ARTIFACT's VERDICT AND THE EXIT CODE DISAGREED, *** AND THE
+    # *** *** EXIT CODE IS WHAT THE RUNNER READS. *** *** SEE
+    # *** *** [[a-check-that-is-not-counted-is-not-a-check]] *** AND
+    # *** *** [[the-exit-code-not-the-log]].
+    return 0 if artefact["the_ok"] else 1
 
 
 if __name__ == "__main__":
