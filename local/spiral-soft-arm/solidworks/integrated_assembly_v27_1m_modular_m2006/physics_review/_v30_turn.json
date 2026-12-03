@@ -4,24 +4,32 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the turn's quadratic law fits",
+      "the_check": "the turn's quadratic law fits",
       "the_expect": "the residual is under 0.01 deg",
-      "the_got": "max 0.005121 deg"
+      "the_got": "max 0.005121 deg",
+      "the_pass": true,
+      "the_how": "the threshold 0.01"
     },
     {
-      "the_name": "the turn is not constant",
+      "the_check": "the turn is not constant",
       "the_expect": "the turn varies by over 0.5 deg",
-      "the_got": "29.6002 .. 30.6779 deg"
+      "the_got": "29.6002 .. 30.6779 deg",
+      "the_pass": true,
+      "the_how": "the threshold 0.5"
     },
     {
-      "the_name": "the 42-unit arm's curl is near 1230 deg",
+      "the_check": "the 42-unit arm's curl is near 1230 deg",
       "the_expect": "within 5 % of 1230 deg",
-      "the_got": "1250.51 deg"
+      "the_got": "1250.51 deg",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the measured gap implies the turn",
+      "the_check": "the measured gap implies the turn",
       "the_expect": "the pivot is at the gap's middle",
-      "the_got": "18 joints, the pivot's radius from the core's law"
+      "the_got": "18 joints, the pivot's radius from the core's law",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_rows": [
@@ -157,5 +165,6 @@
     "the_b": 0.097093,
     "the_c": 29.510066
   },
-  "the_total_41": 1250.512874
+  "the_total_41": 1250.512874,
+  "the_n_rows": null
 }

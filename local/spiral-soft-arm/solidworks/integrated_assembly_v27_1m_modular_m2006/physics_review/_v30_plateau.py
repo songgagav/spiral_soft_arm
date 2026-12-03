@@ -31,6 +31,7 @@ import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
 import v30_const as vconst
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -170,25 +171,30 @@ def main():
 
     ok = (max(abs(r["the_r_out"] - f2(r["the_x"])) for r in full) < 0.02)
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 2,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the quadratic plateau law fits every full drum",
-             "the_expect": "the residual under 0.02 mm",
-             "the_got": "max %.5f mm"
+    ck.the_measured(
+        "the quadratic plateau law fits every full drum",
+        "the residual under 0.02 mm",
+        "max %.5f mm"
                        % max(abs(r["the_r_out"] - f2(r["the_x"]))
-                             for r in full)},
-            {"the_name": "the shape factor is measured on every drum",
-             "the_expect": "it is reported",
-             "the_got": "%.4f .. %.4f" % (min(factors), max(factors))},
-        ],
+                             for r in full),
+        0.02, 'lt'),
+    ck.the_measured(
+        "the shape factor is measured on every drum",
+        "it is reported",
+        "%.4f .. %.4f" % (min(factors), max(factors)),
+        None, None),
+],
         "the_x0": x0,
         "the_c2": c2[2], "the_c1": c2[1], "the_c0": c2[0],
         "the_c1_linear": c1[1], "the_c0_linear": c1[0],
         "the_rows": rows,
         "the_shape_factors": factors,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

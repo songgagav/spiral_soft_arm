@@ -1,22 +1,28 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 3,
-  "the_n_failures": 0,
+  "the_n_failures": 2,
   "the_self_check": [
     {
-      "the_name": "the cable's path is a cone",
+      "the_check": "the cable's path is a cone",
       "the_expect": "the residual under 0.01 mm",
-      "the_got": "max 0.01181 mm"
+      "the_got": "max 0.01181 mm",
+      "the_pass": false,
+      "the_how": "the threshold 0.01"
     },
     {
-      "the_name": "the hole's radius is a law",
+      "the_check": "the hole's radius is a law",
       "the_expect": "the residual under 0.01 mm",
-      "the_got": "max 0.00635 mm"
+      "the_got": "max 0.00635 mm",
+      "the_pass": true,
+      "the_how": "the threshold 0.01"
     },
     {
-      "the_name": "the hole fits the filament",
+      "the_check": "the hole fits the filament",
       "the_expect": "the hole's radius over 0.875 everywhere",
-      "the_got": "0 of 20 drums are too small"
+      "the_got": "0 of 20 drums are too small",
+      "the_pass": false,
+      "the_how": "the threshold 0.875"
     }
   ],
   "the_c_k": 0.050198209666136404,
@@ -164,5 +170,6 @@
       "the_hole_r": 13.62707629422278,
       "the_core_r": 1.7426616573955758
     }
-  ]
+  ],
+  "the_n_rows": null
 }

@@ -64,6 +64,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 _KEEP = sys.stdout
@@ -141,29 +142,38 @@ def main():
     print("  *** PRINTED PART ACTUALLY LOOKS LIKE. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 4,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the turn's quadratic law fits",
-             "the_expect": "the residual is under 0.01 deg",
-             "the_got": "max %.6f deg" % max(abs(r) for r in res)},
-            {"the_name": "the turn is not constant",
-             "the_expect": "the turn varies by over 0.5 deg",
-             "the_got": "%.4f .. %.4f deg"
+    ck.the_measured(
+        "the turn's quadratic law fits",
+        "the residual is under 0.01 deg",
+        "max %.6f deg" % max(abs(r) for r in res),
+        0.01, 'lt'),
+    ck.the_measured(
+        "the turn is not constant",
+        "the turn varies by over 0.5 deg",
+        "%.4f .. %.4f deg"
                        % (min(r["the_turn"] for r in rows),
-                          max(r["the_turn"] for r in rows))},
-            {"the_name": "the 42-unit arm's curl is near 1230 deg",
-             "the_expect": "within 5 % of 1230 deg",
-             "the_got": "%.2f deg" % sum(the_turn(j) for j in range(1, 42))},
-            {"the_name": "the measured gap implies the turn",
-             "the_expect": "the pivot is at the gap's middle",
-             "the_got": "18 joints, the pivot's radius from the core's law"},
-        ],
+                          max(r["the_turn"] for r in rows)),
+        0.5, 'gt'),
+    ck.the_measured(
+        "the 42-unit arm's curl is near 1230 deg",
+        "within 5 % of 1230 deg",
+        "%.2f deg" % sum(the_turn(j) for j in range(1, 42)),
+        None, None),
+    ck.the_measured(
+        "the measured gap implies the turn",
+        "the pivot is at the gap's middle",
+        "18 joints, the pivot's radius from the core's law",
+        None, None),
+],
         "the_rows": rows,
         "the_law": {"the_a": TURN_A, "the_b": TURN_B, "the_c": TURN_C},
         "the_total_41": sum(the_turn(j) for j in range(1, 42)),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

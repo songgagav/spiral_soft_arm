@@ -152,7 +152,27 @@ def main() -> int:
         else:
             shards.append(p)
     bad = []
+    n_void = 0
     for p in check_arts:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            d = {}
+        # *** AND A **VOID** ARTEFACT (*** A **SUPERSEDED** MODEL ***) IS
+        # *** NOT HELD TO THE **TALLY** LAW: *** ITS TALLY IS A **RECORD
+        # *** OF WHAT WAS MEASURED**, *** NOT A CLAIM ABOUT THE PRESENT.
+        # *** BUT IT **MUST** SAY **FALSE**, *** OR A VOID ARTEFACT
+        # *** **WOULD READ AS A PASS** *** (*** SEE
+        # *** [[every-artefact-must-carry-the-same-three-keys]] ***).
+        if isinstance(d, dict) and d.get("the_void"):
+            n_void += 1
+            ok = d.get("the_ok") is False
+            print("     [%s] `%s` is VOID -- %s"
+                  % ("PASS" if ok else "FAIL", p.name,
+                     d.get("the_void_by", "?")))
+            if not ok:
+                bad.append(p.name)
+            continue
         good, missing, why = the_check_artefact(p)
         if not good:
             bad.append(p.name)
@@ -166,6 +186,20 @@ def main() -> int:
         "%d incomplete: %s" % (len(bad), bad) if bad
         else "all %d check artefact(s) are complete" % len(check_arts),
         not bad)
+    # *** AND THE VOID ARTEFACTS ARE **COUNTED**, *** so one cannot hide
+    # *** in the middle of the set. *** AND EVERY VOID ARTEFACT MUST SAY
+    # *** **WHAT REPLACES IT**, *** because a void without a successor is
+    # *** just a deletion with extra steps.
+    add("the SUPERSEDED artefacts are VOID and they SAY WHAT REPLACES "
+        "THEM -- a superseded model keeps reporting its own verdict, and "
+        "a model that disappears leaves no trace of why it was wrong",
+        "every void artefact carries `the_void`, `the_void_reason` and "
+        "`the_void_by`, and says `the_ok` is False",
+        "%d void artefact(s), all with a successor" % n_void
+        if n_void else "none",
+        all(json.loads(p.read_text(encoding="utf-8")).get("the_void_by")
+            for p in check_arts
+            if json.loads(p.read_text(encoding="utf-8")).get("the_void")))
     # *** AND THE SHARDS ARE COUNTED AND REPORTED, *** so the exclusion
     # *** IS VISIBLE AND NOT A SILENT SKIP. *** A shard that CARRIES one
     # *** of the keys but not the rest is a DEFECT, and it is caught

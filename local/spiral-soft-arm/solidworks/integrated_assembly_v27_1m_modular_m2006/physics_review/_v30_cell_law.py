@@ -75,6 +75,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 STL = Path(r"E:/Spiral_Robots/参考文件/OpenSpiRobs/02_原始论文与打印模型/"
            r"打印模型/三缆软体臂_拓展模型.STL")
@@ -253,17 +254,21 @@ def main():
           % (t_root * 0.05 / max(1e-9, rows[0]["the_m_acc"])))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the arm's mass was measured from the mesh",
-             "the_expect": "the core and every drum have a volume",
-             "the_got": "the core %.4f mm^3, %d drums" % (v_core, len(drum_v))},
-            {"the_name": "the cell law was applied at every cell",
-             "the_expect": "at least 19 cells",
-             "the_got": "%d cells" % len(rows)},
-        ],
+    ck.the_measured(
+        "the arm's mass was measured from the mesh",
+        "the core and every drum have a volume",
+        "the core %.4f mm^3, %d drums" % (v_core, len(drum_v)),
+        None, None),
+    ck.the_measured(
+        "the cell law was applied at every cell",
+        "at least 19 cells",
+        "%d cells" % len(rows),
+        19.0, 'ge'),
+],
         "the_core_volume_mm3": v_core,
         "the_arm_volume_mm3": v_total,
         "the_arm_mass_g": m_total,
@@ -273,6 +278,7 @@ def main():
         "the_stress_min": min(sigs),
         "the_stress_max": max(sigs),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

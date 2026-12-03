@@ -39,6 +39,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
@@ -157,26 +158,35 @@ def main():
     print("  *** AND THE BASE's GROWS WITH THE UNIT COUNT. ***")
 
     artefact = {
-        "the_ok": bool(ok_len and ok_base),
-        "the_n_checks": 4,
-        "the_n_failures": 0 if (ok_len and ok_base) else 2,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the author's 42 units give a 1-m straight arm",
-             "the_expect": "within 60 mm of 1000 mm",
-             "the_got": "%.3f mm" % a["the_length"]},
-            {"the_name": "the author's 42 units give a 120 mm base",
-             "the_expect": "within 15 mm of 120 mm",
-             "the_got": "%.3f mm" % a["the_base_dia"]},
-            {"the_name": "the tip's diameter is the measured one",
-             "the_expect": "within 10 %% of %.0f mm" % PAPER_TIP,
-             "the_got": "%.3f mm" % a["the_tip_dia"]},
-            {"the_name": "the turn is 30 deg",
-             "the_expect": "the paper's 1230 deg over 41 joints",
-             "the_got": "%.1f deg" % 30.0},
-        ],
+    ck.the_measured(
+        "the author's 42 units give a 1-m straight arm",
+        "within 60 mm of 1000 mm",
+        "%.3f mm" % a["the_length"],
+        None, None),
+    ck.the_measured(
+        "the author's 42 units give a 120 mm base",
+        "within 15 mm of 120 mm",
+        "%.3f mm" % a["the_base_dia"],
+        None, None),
+    ck.the_measured(
+        "the tip's diameter is the measured one",
+        "within 10 %% of %.0f mm" % PAPER_TIP,
+        "%.3f mm" % a["the_tip_dia"],
+        None, None),
+    ck.the_measured(
+        "the turn is 30 deg",
+        "the paper's 1230 deg over 41 joints",
+        "%.1f deg" % 30.0,
+        41.0, 'gt'),
+],
         "the_arm": a,
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

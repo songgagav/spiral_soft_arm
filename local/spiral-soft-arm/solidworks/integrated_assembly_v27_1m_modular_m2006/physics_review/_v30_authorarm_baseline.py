@@ -28,6 +28,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import v30_const as vconst
 import v29_arm as arm
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -127,25 +128,32 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the moment arm's law is the measured one",
-             "the_expect": "it matches the measurement at the tip",
-             "the_got": "%.4f mm" % the_moment_arm(out_rows[0]["the_x"])},
-            {"the_name": "the hole's radius is the measured one",
-             "the_expect": "it matches the measurement at the tip",
-             "the_got": "%.4f mm" % the_hole_radius(out_rows[0]["the_x"])},
-            {"the_name": "the total length is reported",
-             "the_expect": "it is over 600 mm",
-             "the_got": "%.4f mm" % total},
-        ],
+    ck.the_measured(
+        "the moment arm's law is the measured one",
+        "it matches the measurement at the tip",
+        "%.4f mm" % the_moment_arm(out_rows[0]["the_x"]),
+        None, None),
+    ck.the_measured(
+        "the hole's radius is the measured one",
+        "it matches the measurement at the tip",
+        "%.4f mm" % the_hole_radius(out_rows[0]["the_x"]),
+        None, None),
+    ck.the_measured(
+        "the total length is reported",
+        "it is over 600 mm",
+        "%.4f mm" % total,
+        600.0, 'gt'),
+],
         "the_c_k": C_K, "the_c_c": C_C,
         "the_hr_k": HR_K, "the_hr_c": HR_C,
         "the_rows": out_rows, "the_gaps": gaps,
         "the_total_length": total,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

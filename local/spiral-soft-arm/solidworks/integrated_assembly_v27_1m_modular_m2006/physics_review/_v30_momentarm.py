@@ -24,6 +24,7 @@
 import sys, math, json
 sys.path.insert(0, '.')
 import _v30_section as sec
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -97,20 +98,26 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the hole is tangent to the core's axis",
-             "the_expect": "the inner edge's gap under 0.05 mm",
-             "the_got": "%.4f .. %.4f mm" % (min(gaps), max(gaps))},
-            {"the_name": "the moment arm's law is exact",
-             "the_expect": "the residual under 0.02 mm",
-             "the_got": "max %.5f mm" % max(abs(e) for e in errs)},
-            {"the_name": "the arm is the hole's centre, not r_core + 0.875",
-             "the_expect": "the ratio is above 1.5",
-             "the_got": "%.4f .. %.4f" % (min(ratios), max(ratios))},
-        ],
+    ck.the_measured(
+        "the hole is tangent to the core's axis",
+        "the inner edge's gap under 0.05 mm",
+        "%.4f .. %.4f mm" % (min(gaps), max(gaps)),
+        0.05, 'lt'),
+    ck.the_measured(
+        "the moment arm's law is exact",
+        "the residual under 0.02 mm",
+        "max %.5f mm" % max(abs(e) for e in errs),
+        0.02, 'lt'),
+    ck.the_measured(
+        "the arm is the hole's centre, not r_core + 0.875",
+        "the ratio is above 1.5",
+        "%.4f .. %.4f" % (min(ratios), max(ratios)),
+        1.5, 'gt'),
+],
         "the_c_k": k, "the_c_c": c,
         "the_tangent_gaps": gaps,
         "the_rows": [{"the_unit": r["the_unit"], "the_x": r["the_x"],
@@ -118,6 +125,7 @@ def main():
                       "the_hole_r": r["the_cables"][0]["the_r"],
                       "the_core_r": r["the_bore"]["the_r"]} for r in rows],
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

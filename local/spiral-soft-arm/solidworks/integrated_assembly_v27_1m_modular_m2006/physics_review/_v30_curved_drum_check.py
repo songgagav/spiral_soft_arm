@@ -58,6 +58,7 @@ import v30_layout as vl
 import v30_drum as vd
 import v30_spine as vs
 import _v30_curved_drum as cd
+import v30_check as ck
 
 OUT = HERE / "_v30_curved_drum.json"
 
@@ -379,32 +380,39 @@ def main():
     taper = the_end_taper()
     n_taper = sum(1 for t in taper if not t["the_ok"])
     artefact = {
-        "the_ok": n_fail == 0 and n_taper == 0,
-        "the_n_checks": len(rows) + 1 + len(taper),
-        "the_n_failures": n_fail + n_taper,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the curved drum is ONE solid, holds the core, "
+    ck.the_measured(
+        "the curved drum is ONE solid, holds the core, "
                          "keeps the channel inside the section, and the "
                          "channel is clear of the bore",
-             "the_expect": "every sampled drum passes all four",
-             "the_got": "%d of %d pass" % (sum(1 for r in rows if r["the_ok"]),
-                                           len(rows))},
-            {"the_name": "the NEGATIVE CONTROL: a core 0.30 mm fatter "
+        "every sampled drum passes all four",
+        "%d of %d pass" % (sum(1 for r in rows if r["the_ok"]),
+                                           len(rows)),
+        None, None),
+    ck.the_measured(
+        "the NEGATIVE CONTROL: a core 0.30 mm fatter "
                          "must collide with the bore",
-             "the_expect": "the collision is > 0 mm3",
-             "the_got": ("%.6f mm3" % ctrl["the_collision_mm3"])
+        "the collision is > 0 mm3",
+        ("%.6f mm3" % ctrl["the_collision_mm3"])
                         if ctrl["the_collision_mm3"] is not None
-                        else "the boolean FAILED"},
-            {"the_name": "the END TAPER: the channel must fit inside the "
+                        else "the boolean FAILED",
+        None, None),
+    ck.the_measured(
+        "the END TAPER: the channel must fit inside the "
                          "section at BOTH end faces of EVERY drum",
-             "the_expect": "0 drums with the channel outside a face",
-             "the_got": "%d of %d drums have it outside" % (n_taper,
-                                                            len(taper))},
-        ],
+        "0 drums with the channel outside a face",
+        "%d of %d drums have it outside" % (n_taper,
+                                                            len(taper)),
+        None, None),
+],
         "the_rows": rows,
         "the_control": ctrl,
         "the_end_taper": taper,
     }
+    ck.the_tally(artefact)
     OUT.write_text(json.dumps(artefact, indent=2, ensure_ascii=False),
                    encoding="utf-8")
     print("  wrote %s" % OUT.name)

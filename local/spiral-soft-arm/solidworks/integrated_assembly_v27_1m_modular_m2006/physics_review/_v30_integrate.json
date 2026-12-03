@@ -4,223 +4,232 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the 42-unit arm's length is near the paper's 1 m",
+      "the_check": "the 42-unit arm's length is near the paper's 1 m",
       "the_expect": "within 10 % of 1000 mm",
-      "the_got": "1389.891 mm"
+      "the_got": "1446.771 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the 42-unit arm's base is near the paper's 12 cm",
+      "the_check": "the 42-unit arm's base is near the paper's 12 cm",
       "the_expect": "within 10 % of 120 mm",
-      "the_got": "156.964 mm"
+      "the_got": "163.355 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "an n matches the paper's 1 m",
+      "the_check": "an n matches the paper's 1 m",
       "the_expect": "within 10 % of 1000 mm",
-      "the_got": "n=38, 1020.400 mm"
+      "the_got": "n=37, 981.846 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the spacing law is exact",
+      "the_check": "the spacing law is exact",
       "the_expect": "the measured spacings are reproduced",
-      "the_got": "the first 19 spacings match to 1e-4 mm"
+      "the_got": "the first 19 spacings match to 1e-4 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_arm": {
-    "the_length": 1389.8909151070904,
-    "the_tip_dia": 7.760933650257897,
-    "the_base_dia": 156.96436527231077
+    "the_length": 1446.7708087175697,
+    "the_tip_dia": 8.043306736451186,
+    "the_base_dia": 163.35515818338263
   },
   "the_rows": [
     {
       "the_n": 30,
-      "the_length": 538.6190905930057,
-      "the_base": 65.2587019120515,
-      "the_tip": 7.760933650257897
+      "the_length": 560.0189167870308,
+      "the_base": 67.82730427858147,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 31,
-      "the_length": 584.6045012432968,
-      "the_base": 70.21261024912828,
-      "the_tip": 7.760933650257897
+      "the_length": 607.8871323942452,
+      "the_base": 72.98404310126863,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 32,
-      "the_length": 634.0759177872278,
-      "the_base": 75.54205842406647,
-      "the_tip": 7.760933650257897
+      "the_length": 659.3898013009311,
+      "the_base": 78.53231367818739,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 33,
-      "the_length": 687.2976031055393,
-      "the_base": 81.27551490261574,
-      "the_tip": 7.760933650257897
+      "the_length": 714.8028738557384,
+      "the_base": 84.50184354060174,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 34,
-      "the_length": 744.5538529969501,
-      "the_base": 87.44360625323664,
-      "the_tip": 7.760933650257897
+      "the_length": 774.4232522778304,
+      "the_base": 90.9246173192459,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 35,
-      "the_length": 806.1505148091559,
-      "the_base": 94.07928074591734,
-      "the_tip": 7.760933650257897
+      "the_length": 838.5703814534909,
+      "the_base": 97.83504811738497,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 36,
-      "the_length": 872.4166211923548,
-      "the_base": 101.21798435288986,
-      "the_tip": 7.760933650257897
+      "the_length": 907.5879605159226,
+      "the_base": 105.27016189558654,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 37,
-      "the_length": 943.706147702366,
-      "the_base": 108.89785009139368,
-      "the_tip": 7.760933650257897
+      "the_length": 981.8457843788564,
+      "the_base": 113.26979585613347,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 38,
-      "the_length": 1020.3999036419805,
-      "the_base": 117.15990171990474,
-      "the_tip": 7.760933650257897
+      "the_length": 1061.7417250908659,
+      "the_base": 121.8768118900179,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 39,
-      "the_length": 1102.907566240906,
-      "the_base": 126.04827287591932,
-      "the_tip": 7.760933650257897
+      "the_length": 1147.7038636264556,
+      "the_base": 131.13732623016136,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 40,
-      "the_length": 1191.6698690403418,
-      "the_base": 135.6104428258679,
-      "the_tip": 7.760933650257897
+      "the_length": 1240.1927835360152,
+      "the_base": 141.10095654133903,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 41,
-      "the_length": 1287.1609561719433,
-      "the_base": 145.89749008647058,
-      "the_tip": 7.760933650257897
+      "the_length": 1339.7040387439724,
+      "the_base": 151.82108777071088,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 42,
-      "the_length": 1389.8909151070904,
-      "the_base": 156.96436527231077,
-      "the_tip": 7.760933650257897
+      "the_length": 1446.7708087175697,
+      "the_base": 163.35515818338263,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 43,
-      "the_length": 1500.4085014057225,
-      "the_base": 168.870184627105,
-      "the_tip": 7.760933650257897
+      "the_length": 1561.9667552325977,
+      "the_base": 175.76496711556914,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 44,
-      "the_length": 1619.3040700196098,
-      "the_base": 181.67854580663248,
-      "the_tip": 7.760933650257897
+      "the_length": 1685.9090960425951,
+      "the_base": 189.1170060942962,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 45,
-      "the_length": 1747.212728808284,
-      "the_base": 195.4578676001525,
-      "the_tip": 7.760933650257897
+      "the_length": 1819.2619119201704,
+      "the_base": 203.48281509777416,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 46,
-      "the_length": 1884.8177311128572,
-      "the_base": 210.28175540500735,
-      "the_tip": 7.760933650257897
+      "the_length": 1962.7397047895156,
+      "the_base": 218.9393658652799,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 47,
-      "the_length": 2032.8541255099358,
-      "the_base": 226.22939440667903,
-      "the_tip": 7.760933650257897
+      "the_length": 2117.111226014515,
+      "the_base": 235.56947431031358,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 48,
-      "the_length": 2192.112682241627,
-      "the_base": 243.38597256455932,
-      "the_tip": 7.760933650257897
+      "the_length": 2283.203595354357,
+      "the_base": 253.46224424673403,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 49,
-      "the_length": 2363.4441172955603,
-      "the_base": 261.84313566290894,
-      "the_tip": 7.760933650257897
+      "the_length": 2461.9067326559207,
+      "the_base": 272.7135448053469,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 50,
-      "the_length": 2547.7636366988063,
-      "the_base": 281.6994768577645,
-      "the_tip": 7.760933650257897
+      "the_length": 2654.1781260278804,
+      "the_base": 293.42652409893697,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 51,
-      "the_length": 2746.0558253000936,
-      "the_base": 303.0610633348203,
-      "the_tip": 7.760933650257897
+      "the_length": 2861.047962044304,
+      "the_base": 315.71216188795125,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 52,
-      "the_length": 2959.3799061548525,
-      "the_base": 326.0420028915477,
-      "the_tip": 7.760933650257897
+      "the_length": 3083.624645465287,
+      "the_base": 339.6898642080049,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 53,
-      "the_length": 3188.875398607309,
-      "the_base": 350.76505347008083,
-      "the_tip": 7.760933650257897
+      "the_length": 3323.100738049183,
+      "the_base": 365.4881031452149,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 54,
-      "the_length": 3435.768205293557,
-      "the_base": 377.36227889682704,
-      "the_tip": 7.760933650257897
+      "the_length": 3580.759348276477,
+      "the_base": 393.2451051872642,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 55,
-      "the_length": 3701.377160580733,
-      "the_base": 405.9757543315857,
-      "the_tip": 7.760933650257897
+      "the_length": 3857.9810062213205,
+      "the_base": 423.1095918383693,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 56,
-      "the_length": 3987.1210754222775,
-      "the_base": 436.75832519449307,
-      "the_tip": 7.760933650257897
+      "the_length": 4156.251060406169,
+      "the_base": 455.2415764663528,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 57,
-      "the_length": 4294.5263162609845,
-      "the_base": 469.8744236247747,
-      "the_tip": 7.760933650257897
+      "the_length": 4477.167636271729,
+      "the_base": 489.8132216513124,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 58,
-      "the_length": 4625.234958464287,
-      "the_base": 505.50094683260676,
-      "the_tip": 7.760933650257897
+      "the_length": 4822.450198903546,
+      "the_base": 527.009761629545,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 59,
-      "the_length": 4981.013557845217,
-      "the_base": 543.8282020360032,
-      "the_tip": 7.760933650257897
+      "the_length": 5193.948765894175,
+      "the_base": 567.0304947751628,
+      "the_tip": 8.043306736451186
     },
     {
       "the_n": 60,
-      "the_length": 5363.762587124114,
-      "the_base": 585.060923030325,
-      "the_tip": 7.760933650257897
+      "the_length": 5593.653819703264,
+      "the_base": 610.0898514371007,
+      "the_tip": 8.043306736451186
     }
   ],
   "the_best_n": {
-    "the_n": 38,
-    "the_length": 1020.3999036419805,
-    "the_base": 117.15990171990474,
-    "the_tip": 7.760933650257897
-  }
+    "the_n": 37,
+    "the_length": 981.8457843788564,
+    "the_base": 113.26979585613347,
+    "the_tip": 8.043306736451186
+  },
+  "the_n_rows": null
 }

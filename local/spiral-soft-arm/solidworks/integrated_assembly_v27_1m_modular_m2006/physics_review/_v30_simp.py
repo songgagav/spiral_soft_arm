@@ -17,6 +17,7 @@ import sys, math, json
 sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_poly as po
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -183,17 +184,21 @@ def main():
                  / abs(po.the_polygon_area(hp))))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 2,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the simplified outer's area matches the true one",
-             "the_expect": "within 0.1 %",
-             "the_got": "%.5f" % (abs(a - true_area) / true_area)},
-            {"the_name": "the simplification is worth it",
-             "the_expect": "under 120 points",
-             "the_got": "%d points" % n},
-        ],
+    ck.the_measured(
+        "the simplified outer's area matches the true one",
+        "within 0.1 %",
+        "%.5f" % (abs(a - true_area) / true_area),
+        None, None),
+    ck.the_measured(
+        "the simplification is worth it",
+        "under 120 points",
+        "%d points" % n,
+        120.0, 'lt'),
+],
         "the_eps": eps,
         "the_outer": [[p[0], p[1]] for p in simp],
         "the_holes": [{"the_pts": [[p[0], p[1]] for p in h["the_pts"]],
@@ -203,6 +208,7 @@ def main():
         "the_axis": ref["the_axis"],
         "the_area": a, "the_true_area": true_area,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

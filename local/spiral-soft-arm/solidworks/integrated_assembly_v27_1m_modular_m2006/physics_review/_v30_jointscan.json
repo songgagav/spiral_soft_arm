@@ -4,14 +4,18 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the joint is scanned",
+      "the_check": "the joint is scanned",
       "the_expect": "the stations span the joint",
-      "the_got": "38 stations over 8.4657 mm"
+      "the_got": "38 stations over 8.4657 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the hole's radius is measured about itself",
+      "the_check": "the hole's radius is measured about itself",
       "the_expect": "the hole is smaller than the core's bore",
-      "the_got": "the hole 0.5370, the bore 1.7426"
+      "the_got": "the hole 0.5370, the bore 1.7426",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_joint_rows": [
@@ -401,5 +405,6 @@
     0.028315551642544907,
     0.03770634358195569,
     0.050686011097958485
-  ]
+  ],
+  "the_n_rows": null
 }

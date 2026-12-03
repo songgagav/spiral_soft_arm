@@ -1,17 +1,21 @@
 {
   "the_ok": true,
-  "the_n_checks": 3,
+  "the_n_checks": 2,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the core's centreline was measured",
+      "the_check": "the core's centreline was measured",
       "the_expect": "at least 20 stations",
-      "the_got": "41 stations"
+      "the_got": "41 stations",
+      "the_pass": true,
+      "the_how": "the threshold 20"
     },
     {
-      "the_name": "the units' axes were measured",
+      "the_check": "the units' axes were measured",
       "the_expect": "at least 19 turns",
-      "the_got": "20 units, 19 turns"
+      "the_got": "20 units, 19 turns",
+      "the_pass": true,
+      "the_how": "the threshold 19"
     }
   ],
   "the_centreline": [
@@ -246,5 +250,6 @@
   ],
   "the_mean_turn_deg": 0.4328951297414938,
   "the_is_straight": true,
-  "the_is_curled": false
+  "the_is_curled": false,
+  "the_n_rows": null
 }

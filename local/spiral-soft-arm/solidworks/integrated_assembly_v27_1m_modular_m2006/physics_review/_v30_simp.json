@@ -4,14 +4,18 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the simplified outer's area matches the true one",
+      "the_check": "the simplified outer's area matches the true one",
       "the_expect": "within 0.1 %",
-      "the_got": "0.00098"
+      "the_got": "0.00098",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the simplification is worth it",
+      "the_check": "the simplification is worth it",
       "the_expect": "under 120 points",
-      "the_got": "51 points"
+      "the_got": "51 points",
+      "the_pass": true,
+      "the_how": "the threshold 120"
     }
   ],
   "the_eps": 0.05,
@@ -862,5 +866,6 @@
     963.609460455485
   ],
   "the_area": 108.54992622315932,
-  "the_true_area": 108.44409187936525
+  "the_true_area": 108.44409187936525,
+  "the_n_rows": null
 }

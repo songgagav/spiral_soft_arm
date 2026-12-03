@@ -55,6 +55,7 @@ sys.path.insert(0, str(HERE))
 
 import v30_const as vc
 import v29_arm as va
+import v30_check as ck
 
 OUT = HERE / "_v30_law_closed.json"
 
@@ -201,23 +202,28 @@ def main():
               % (scale, min(m), max(m)))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the author's arm was laid out",
-             "the_expect": "42 units, the tip 5, the base 120",
-             "the_got": "%d units, the tip %g, the base %g"
-                       % (lay.unit_count, lay.tip_dia_mm, lay.base_dia_mm)},
-            {"the_name": "the moment law's core was checked",
-             "the_expect": "at least 41 cells",
-             "the_got": "%d cells" % len(rows)},
-        ],
+    ck.the_measured(
+        "the author's arm was laid out",
+        "42 units, the tip 5, the base 120",
+        "%d units, the tip %g, the base %g"
+                       % (lay.unit_count, lay.tip_dia_mm, lay.base_dia_mm),
+        None, None),
+    ck.the_measured(
+        "the moment law's core was checked",
+        "at least 41 cells",
+        "%d cells" % len(rows),
+        41.0, 'ge'),
+],
         "the_rows": rows,
         "the_rows_fraction": rows_b,
         "the_margin_moment": [min(mm), max(mm)],
         "the_margin_strain": [min(ms), max(ms)],
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

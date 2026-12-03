@@ -24,6 +24,7 @@ import _v30_poly as po
 import v30_authorarm as aa
 import _v30_design3 as dz
 import v30_const as vconst
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -103,16 +104,19 @@ def main():
 
     ok = (min(ratios) > 0.97 and max(ratios) < 1.03)
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 1,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the CAD's drum matches the STL's drum",
-             "the_expect": "every volume's ratio within 3 %",
-             "the_got": "%.4f .. %.4f" % (min(ratios), max(ratios))},
-        ],
+    ck.the_measured(
+        "the CAD's drum matches the STL's drum",
+        "every volume's ratio within 3 %",
+        "%.4f .. %.4f" % (min(ratios), max(ratios)),
+        None, None),
+],
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

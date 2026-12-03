@@ -1,33 +1,39 @@
 {
   "the_ok": false,
-  "the_n_checks": 37,
-  "the_n_failures": 13,
+  "the_n_checks": 3,
+  "the_n_failures": 1,
   "the_self_check": [
     {
-      "the_name": "the curved drum is ONE solid, holds the core, keeps the channel inside the section, and the channel is clear of the bore",
+      "the_check": "the curved drum is ONE solid, holds the core, keeps the channel inside the section, and the channel is clear of the bore",
       "the_expect": "every sampled drum passes all four",
-      "the_got": "4 of 6 pass"
+      "the_got": "2 of 6 pass",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the NEGATIVE CONTROL: a core 0.30 mm fatter must collide with the bore",
+      "the_check": "the NEGATIVE CONTROL: a core 0.30 mm fatter must collide with the bore",
       "the_expect": "the collision is > 0 mm3",
-      "the_got": "35855.141591 mm3"
+      "the_got": "the boolean FAILED",
+      "the_pass": false,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the END TAPER: the channel must fit inside the section at BOTH end faces of EVERY drum",
+      "the_check": "the END TAPER: the channel must fit inside the section at BOTH end faces of EVERY drum",
       "the_expect": "0 drums with the channel outside a face",
-      "the_got": "11 of 30 drums have it outside"
+      "the_got": "11 of 30 drums have it outside",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_rows": [
     {
       "the_joint": 0,
       "the_n_solids": 1,
-      "the_core_in_the_bore_mm3": 0.0,
+      "the_core_in_the_bore_mm3": null,
       "the_channel_outside_mm3": 0.0,
       "the_channel_volume_mm3": 10.072488117189696,
       "the_channel_in_the_bore_mm3": 0.0,
-      "the_ok": true
+      "the_ok": false
     },
     {
       "the_joint": 6,
@@ -41,11 +47,11 @@
     {
       "the_joint": 12,
       "the_n_solids": 1,
-      "the_core_in_the_bore_mm3": 0.0,
+      "the_core_in_the_bore_mm3": null,
       "the_channel_outside_mm3": 0.0,
       "the_channel_volume_mm3": 40.1315683186267,
       "the_channel_in_the_bore_mm3": 0.0,
-      "the_ok": true
+      "the_ok": false
     },
     {
       "the_joint": 17,
@@ -77,8 +83,8 @@
   ],
   "the_control": {
     "the_joint": 28,
-    "the_collision_mm3": 35855.14159059571,
-    "the_ok": true
+    "the_collision_mm3": null,
+    "the_ok": false
   },
   "the_end_taper": [
     {
@@ -261,5 +267,6 @@
       "the_short_root_mm": 37.88427874525683,
       "the_ok": false
     }
-  ]
+  ],
+  "the_n_rows": null
 }

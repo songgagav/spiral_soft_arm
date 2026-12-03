@@ -47,6 +47,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 OUT = HERE / "_v30_design2.json"
 
@@ -324,26 +325,40 @@ def main():
                                                         b["the_arm_mass_g"]))
 
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": len(rows),
-        "the_n_failures": sum(1 for d in inband if not (
-            d["the_worst_strain"] >= 1.5 and d["the_worst_moment"] >= 1.5
-            and d["the_worst_wall"] >= 0.0)),
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "a design point holds in the band",
-             "the_expect": "the strain margin >= 1.5, the moment margin >= 1.5 "
+    ck.the_measured(
+        "a design point holds in the band",
+        "the strain margin >= 1.5, the moment margin >= 1.5 "
                            "and the wall >= 0, with the length in 500-1000 mm",
-             "the_got": "%d of %d in the band" % (len(ok), len(inband))},
-            {"the_name": "the moment margin is not 1 by construction",
-             "the_expect": "the margins differ from 1.0000",
-             "the_got": "the margins run %.3f .. %.3f"
+        "%d of %d in the band" % (len(ok), len(inband)),
+        None, None),
+    ck.the_measured(
+        "the moment margin is not 1 by construction",
+        "the margins differ from 1.0000",
+        "the margins run %.3f .. %.3f"
                        % (min(d["the_worst_moment"] for d in rows),
-                          max(d["the_worst_moment"] for d in rows))},
-        ],
+                          max(d["the_worst_moment"] for d in rows)),
+        None, None),
+],
         "the_rows": rows,
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
+    ck.the_tally(artefact)
+    # *** THIS MODEL IS **SUPERSEDED**, *** AND IT SAYS SO. ***
+    # *** (A SUPERSEDED MODEL **KEEPS REPORTING ITS OWN VERDICT**,
+    # *** AND A MODEL THAT **DISAPPEARS** LEAVES NO **TRACE** THAT IT
+    # *** EVER EXISTED OR WHY IT WAS WRONG *** -- *** SEE
+    # *** [[v30-a-superseded-model-keeps-reporting-its-own-verdict]]
+    # *** ***.) *** AND A VOID ARTEFACT **MUST NOT** READ AS A **PASS**.
+    artefact["the_void"] = True
+    artefact["the_void_reason"] = "THE SWEEP ON THE **OLD** LEVER (the cable's moment arm was `r_core + 0.875`), WHICH THE TOPOLOGICAL MEASUREMENT REFUTED: THE CABLE RUNS **IN THREE HOLES** AT 2.7-13.6 mm, NOT ON THE CORE. AND THE CORE WAS SIZED **FROM** THE MOMENT LAW, SO EVERY ROW'S MARGIN WAS 1.0000 BY CONSTRUCTION."
+    artefact["the_void_by"] = '_v30_design3.json'
+    artefact["the_was_ok"] = artefact["the_ok"]
+    artefact["the_ok"] = False
     print()
     print("  wrote %s" % OUT.name)
     return 0

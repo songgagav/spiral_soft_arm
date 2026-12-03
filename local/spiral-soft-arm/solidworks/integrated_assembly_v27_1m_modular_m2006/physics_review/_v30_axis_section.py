@@ -60,6 +60,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 ROOT = HERE
 for _b in HERE.parents:
@@ -371,18 +372,22 @@ def main():
 
     ok = nc["the_control_fires"]
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 3,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the section is a quadrilateral, not a disc",
-             "the_expect": nc["the_expect"], "the_got": nc["the_got"]},
-        ],
+    ck.the_measured(
+        "the section is a quadrilateral, not a disc",
+        nc["the_expect"],
+        nc["the_got"],
+        None, None),
+],
         "the_profile": poly,
         "the_taper_angle_deg": prof["the_taper_angle_deg"],
         "the_rows": rows,
         "the_negative_control": nc,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

@@ -24,6 +24,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -165,20 +166,26 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the section is self-similar under the affine map",
-             "the_expect": "the area's ratio within 3 %",
-             "the_got": "%.4f .. %.4f" % (min(errs), max(errs))},
-            {"the_name": "the cable hole's azimuth does not rotate",
-             "the_expect": "the spread under 5 deg",
-             "the_got": "%.3f .. %.3f deg" % (min(azs), max(azs))},
-            {"the_name": "every drum has a bore and three cable holes",
-             "the_expect": "1 bore and 3 holes on every drum",
-             "the_got": "%d drums" % len(rows)},
-        ],
+    ck.the_measured(
+        "the section is self-similar under the affine map",
+        "the area's ratio within 3 %",
+        "%.4f .. %.4f" % (min(errs), max(errs)),
+        None, None),
+    ck.the_measured(
+        "the cable hole's azimuth does not rotate",
+        "the spread under 5 deg",
+        "%.3f .. %.3f deg" % (min(azs), max(azs)),
+        5.0, 'lt'),
+    ck.the_measured(
+        "every drum has a bore and three cable holes",
+        "1 bore and 3 holes on every drum",
+        "%d drums" % len(rows),
+        None, None),
+],
         "the_rows": [{"the_unit": r["the_unit"], "the_x": r["the_x"],
                       "the_r_out": r["the_r_out"],
                       "the_r_min": r["the_r_min"],
@@ -195,6 +202,7 @@ def main():
             "the_area": ref["the_area"],
         },
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

@@ -1,12 +1,14 @@
 {
   "the_ok": true,
-  "the_n_checks": 30,
+  "the_n_checks": 1,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the NEGATIVE CONTROL: relaxing one of the three demands must close the contradiction",
+      "the_check": "the NEGATIVE CONTROL: relaxing one of the three demands must close the contradiction",
       "the_expect": "both relaxations close it",
-      "the_got": "-5.1353 mm and -5.1353 mm"
+      "the_got": "-5.1353 mm and -5.1353 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_rows": [
@@ -424,5 +426,6 @@
     "the_closed_by_centring_on_the_core_mm": -5.135305904311849,
     "the_closed_by_straightening_the_core_mm": -5.135305904311856,
     "the_ok": true
-  }
+  },
+  "the_n_rows": null
 }

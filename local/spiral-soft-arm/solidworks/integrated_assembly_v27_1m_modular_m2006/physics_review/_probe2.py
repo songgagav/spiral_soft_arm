@@ -95,8 +95,11 @@ if __name__ == "__main__":
                       flush=True)
     print("THE FULL CHAIN: %.0f s" % (time.time() - t0), flush=True)
     with open("_v30_probe.json", "w", encoding="utf-8") as f:
-        json.dump({"the_rows": rows, "the_ok": True, "the_n_checks": 1,
-                   "the_n_failures": 0, "the_self_check": []}, f,
+        json.dump({"the_rows": rows, "the_ok": False, "the_n_checks": 0,
+                   "the_n_failures": 0, "the_self_check": [],
+                   "the_void": True,
+                   "the_void_reason": "THE **FIRST** PROBE OF THE **OLD** BRANCH: the cable's moment arm was `r_core + 0.875`, WHICH THE TOPOLOGICAL MEASUREMENT REFUTED.",
+                   "the_void_by": "_v30_design3.json"}, f,
                   indent=1, default=float)
     feas = [r for r in rows if r.get("the_ok")]
     print(flush=True)

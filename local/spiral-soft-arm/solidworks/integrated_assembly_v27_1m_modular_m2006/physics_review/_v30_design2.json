@@ -20763,5 +20763,9 @@
       "the_arm_mass_g": 23387.7595810313,
       "the_core_mass_g": 822.8000702841123
     }
-  ]
+  ],
+  "the_void": true,
+  "the_void_reason": "THE SWEEP ON THE **OLD** LEVER (the cable's moment arm was `r_core + 0.875`), WHICH THE TOPOLOGICAL MEASUREMENT REFUTED: THE CABLE RUNS **IN THREE HOLES** AT 2.7-13.6 mm, NOT ON THE CORE. AND THE CORE WAS SIZED **FROM** THE MOMENT LAW, SO EVERY ROW'S MARGIN WAS 1.0000 BY CONSTRUCTION.",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": false
 }

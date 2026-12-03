@@ -4,9 +4,11 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the cable's path is measured along the drum",
+      "the_check": "the cable's path is measured along the drum",
       "the_expect": "every station is measured",
-      "the_got": "13 stations"
+      "the_got": "13 stations",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_unit": 8,
@@ -117,5 +119,6 @@
     }
   ],
   "the_k": 0.45988415446199205,
-  "the_c": 5.370586892029508
+  "the_c": 5.370586892029508,
+  "the_n_rows": null
 }

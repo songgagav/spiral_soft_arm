@@ -1,27 +1,35 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 4,
-  "the_n_failures": 0,
+  "the_n_failures": 1,
   "the_self_check": [
     {
-      "the_name": "the core's axis is straight",
+      "the_check": "the core's axis is straight",
       "the_expect": "the deviation is under 0.001 mm",
-      "the_got": "1046.694460 mm"
+      "the_got": "1046.694460 mm",
+      "the_pass": false,
+      "the_how": "the threshold 0.001"
     },
     {
-      "the_name": "the section is simply connected",
+      "the_check": "the section is simply connected",
       "the_expect": "the winding number is 1",
-      "the_got": "1.00000"
+      "the_got": "1.00000",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the slot's floor is the core's radius",
+      "the_check": "the slot's floor is the core's radius",
       "the_expect": "within 5 %",
-      "the_got": "0.78630 vs 0.78556 (0.094 %)"
+      "the_got": "0.78630 vs 0.78556 (0.094 %)",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the section does not rotate",
+      "the_check": "the section does not rotate",
       "the_expect": "under 0.05 deg per unit",
-      "the_got": "0.00000 .. 0.00000 deg"
+      "the_got": "0.00000 .. 0.00000 deg",
+      "the_pass": true,
+      "the_how": "the threshold 0.05"
     }
   ],
   "the_core_axis": {
@@ -2186,5 +2194,6 @@
         -0.19029552066806832
       ]
     ]
-  }
+  },
+  "the_n_rows": null
 }

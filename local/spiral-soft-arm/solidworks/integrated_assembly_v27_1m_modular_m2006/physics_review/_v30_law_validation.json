@@ -1,17 +1,21 @@
 {
   "the_ok": true,
-  "the_n_checks": 3,
+  "the_n_checks": 2,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the drum has a bore of the core's size",
+      "the_check": "the drum has a bore of the core's size",
       "the_expect": "the drum's section has two radii",
-      "the_got": "22 of 24 drum sections have a bore"
+      "the_got": "22 of 24 drum sections have a bore",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the drum's bore IS the core's size",
+      "the_check": "the drum's bore IS the core's size",
       "the_expect": "the bore's radius is within 2 % of the core's",
-      "the_got": "22 of 24 drum sections have a bore of the core's size"
+      "the_got": "22 of 24 drum sections have a bore of the core's size",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_bore_rows": [
@@ -442,5 +446,6 @@
       "the_ratio": 2.6837622784463875,
       "the_arc_over_gap": 1.0471975511965979
     }
-  ]
+  ],
+  "the_n_rows": null
 }

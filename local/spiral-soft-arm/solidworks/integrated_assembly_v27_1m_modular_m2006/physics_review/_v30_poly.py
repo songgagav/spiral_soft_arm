@@ -27,6 +27,7 @@ import sys, math, json
 sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_area as ar
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -136,20 +137,24 @@ def main():
     print("  the core's axis at this x: (%.5f, %.5f)" % (ay, az))
 
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 2,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the area's integral equals the STL's volume",
-             "the_expect": "within 3 % on every drum",
-             "the_got": "%.4f .. %.4f"
+    ck.the_measured(
+        "the area's integral equals the STL's volume",
+        "within 3 % on every drum",
+        "%.4f .. %.4f"
                        % (min(r["the_ratio"] for r in rows),
-                          max(r["the_ratio"] for r in rows))},
-            {"the_name": "the outer boundary has a hole for the core and "
+                          max(r["the_ratio"] for r in rows)),
+        None, None),
+    ck.the_measured(
+        "the outer boundary has a hole for the core and "
                          "three for the cables",
-             "the_expect": "4 holes at unit 8",
-             "the_got": "%d holes" % len(holes)},
-        ],
+        "4 holes at unit 8",
+        "%d holes" % len(holes),
+        None, None),
+],
         "the_rows": rows,
         "the_reference": {
             "the_unit": ui,
@@ -161,6 +166,7 @@ def main():
             "the_area": abs(the_polygon_area(outer)),
         },
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

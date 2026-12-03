@@ -38,6 +38,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 STL = Path(r"E:/Spiral_Robots/参考文件/OpenSpiRobs/02_原始论文与打印模型/"
            r"打印模型/三缆软体臂_拓展模型.STL")
@@ -274,26 +275,31 @@ def main():
 
     ok = True
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 4,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the core's radius law is linear",
-             "the_expect": "r_core(x) is a straight line",
-             "the_got": "r_core(x) = %.6f*x + %.6f, rms %.6f mm"
-                       % (k, c0, rms)},
-            {"the_name": "the gap follows the author's law",
-             "the_expect": "g = 2*r_bore*tan(dTheta/2)",
-             "the_got": "the ratio is %.6f .. %.6f"
+    ck.the_measured(
+        "the core's radius law is linear",
+        "r_core(x) is a straight line",
+        "r_core(x) = %.6f*x + %.6f, rms %.6f mm"
+                       % (k, c0, rms),
+        None, None),
+    ck.the_measured(
+        "the gap follows the author's law",
+        "g = 2*r_bore*tan(dTheta/2)",
+        "the ratio is %.6f .. %.6f"
                        % (min(r["the_ratio"] for r in law_rows),
-                          max(r["the_ratio"] for r in law_rows))},
-        ],
+                          max(r["the_ratio"] for r in law_rows)),
+        None, None),
+],
         "the_core_law": {"the_k": k, "the_c": c0, "the_rms": rms},
         "the_core_rows": core_rows,
         "the_unit_law": {"the_k": kk, "the_c": cc, "the_rms": rrms},
         "the_units": unit_rows,
         "the_gap_rows": law_rows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

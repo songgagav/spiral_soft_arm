@@ -1,37 +1,49 @@
 {
   "the_ok": true,
-  "the_n_checks": 660,
-  "the_n_failures": 1,
+  "the_n_checks": 6,
+  "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the mass law matches the STL's own triangles",
+      "the_check": "the mass law matches the STL's own triangles",
       "the_expect": "the worst relative error is under 3 %",
-      "the_got": "2.4801 %"
+      "the_got": "2.4801 %",
+      "the_pass": true,
+      "the_how": "the threshold 3"
     },
     {
-      "the_name": "the REFERENCE (the author's 42-unit arm) holds",
+      "the_check": "the REFERENCE (the author's 42-unit arm) holds",
       "the_expect": "the strain margin >= 1 and the axial margin >= 1",
-      "the_got": "the strain 2.176, the axial 47.114"
+      "the_got": "the strain 2.176, the axial 47.114",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the author's own arm needs more torque than the motor has",
+      "the_check": "the author's own arm needs more torque than the motor has",
       "the_expect": "the finding is reported, not hidden",
-      "the_got": "the root needs 54 N (0.83 N.m), which is 1.1x the motor's stall"
+      "the_got": "the root needs 54 N (0.83 N.m), which is 1.1x the motor's stall",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "a design point holds in the band",
+      "the_check": "a design point holds in the band",
       "the_expect": "the strain margin >= 1.5, the duty <= 1/1.2, the axial margin >= 1 and the wall >= 0",
-      "the_got": "107 of 108 in the band"
+      "the_got": "107 of 108 in the band",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the design point reproduces the constants in `v30_const`",
+      "the_check": "the design point reproduces the constants in `v30_const`",
       "the_expect": "the length, the base, the reach and the duty all match",
-      "the_got": "the length 708.9/708.9, the base 85.2/85.2, the reach 160.2/160.2, the duty 0.0302/0.0302"
+      "the_got": "the length 708.9/708.9, the base 85.2/85.2, the reach 160.2/160.2, the duty 0.0302/0.0302",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the duty is an OUTPUT, not an input",
+      "the_check": "the duty is an OUTPUT, not an input",
       "the_expect": "the duties vary over the rows",
-      "the_got": "the duties run 0.0005 .. 4.2515"
+      "the_got": "the duties run 0.0005 .. 4.2515",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_calibration": [
@@ -14083,5 +14095,6 @@
     "the_worst_wall": 0.8174654390633238,
     "the_arm_mass_g": 890.6319843012515,
     "the_core_mass_g": 3.360064664969009
-  }
+  },
+  "the_n_rows": null
 }

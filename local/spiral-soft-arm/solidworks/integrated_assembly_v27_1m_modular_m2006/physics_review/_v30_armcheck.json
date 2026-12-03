@@ -4,19 +4,25 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the V29's ratio law is checked against the measured",
+      "the_check": "the V29's ratio law is checked against the measured",
       "the_expect": "the ratio is within 15 %",
-      "the_got": "0.9412 .. 1.1182"
+      "the_got": "0.9412 .. 1.1182",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the core's bore is bigger than the cable's hole",
+      "the_check": "the core's bore is bigger than the cable's hole",
       "the_expect": "every drum",
-      "the_got": "the ratio 0.8553 .. 2.0392"
+      "the_got": "the ratio 0.8553 .. 2.0392",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the tip's hole passes the filament",
+      "the_check": "the tip's hole passes the filament",
       "the_expect": "the hole's radius over 0.875 everywhere",
-      "the_got": "9 of 20 drums are too small"
+      "the_got": "9 of 20 drums are too small",
+      "the_pass": true,
+      "the_how": "the threshold 0.875"
     }
   ],
   "the_ratios": [
@@ -86,5 +92,6 @@
     1.7426450425136155
   ],
   "the_too_small": 9,
-  "the_n_holes": 20
+  "the_n_holes": 20,
+  "the_n_rows": null
 }

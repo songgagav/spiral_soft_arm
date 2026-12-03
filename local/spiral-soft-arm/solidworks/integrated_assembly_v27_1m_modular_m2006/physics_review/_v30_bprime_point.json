@@ -92,5 +92,9 @@
       "the_ok": false,
       "the_error": "no solution for p: the span 1800.0 mm is outside the layout's range [3799.7, 134085.7] mm over p in (0, 1) (the base's 105 mm diameter sets the floor)"
     }
-  ]
+  ],
+  "the_void": true,
+  "the_void_reason": "THE **B' TOPOLOGY's** DESIGN POINT, WHICH THE SAME MEASUREMENTS OVERTURNED. IT IS KEPT AS THE RECORD OF THE **EXPLORED AND REJECTED** BRANCH.",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": false
 }

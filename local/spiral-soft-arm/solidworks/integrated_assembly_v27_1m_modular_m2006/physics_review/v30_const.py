@@ -155,13 +155,13 @@ E = 190.0
 # *** IS BECAUSE **A HUNDRED MODULES READ IT**, *** AND CHANGING IT IN
 # *** PLACE WOULD SILENTLY INVALIDATE THEM. *** SEE
 #: *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
-N_UNITS = 30
+N_UNITS_DEAD = 30
 
 #: the joint's turn, degrees. *** NOT A FREE NUMBER: *** it is the
 #: contract's 1230 deg spread over the joints, and the unit count is
 #: what makes it 24.1176 deg rather than 30.
 # *** (2026-12-04) *** **SUPERSEDED** -- SEE `DTHETA_AUTHOR`.
-DTHETA = 1230.0 / (N_UNITS - 1)
+DTHETA_DEAD = 1230.0 / (N_UNITS_DEAD - 1)
 
 #: the contract's total curl, degrees
 TOTAL_CURL = 1230.0
@@ -190,7 +190,7 @@ TOTAL_CURL = 1230.0
 #: *** STRENGTH; *** AT THE TDS's 27.30 MPa THE SHORTEST IS 1200 mm,
 #: *** AND THIS POINT CLEARS BOTH. *** SEE
 #: *** [[the-arm-length-floor-is-set-by-the-strength-number]].
-ARM_LENGTH_MM = 1800.0
+ARM_LENGTH_MM_DEAD = 1800.0
 
 #: the tip drum's DIAMETER, mm. *** (2026-12-01) *** ALSO PART OF THE
 #: *** DESIGN POINT, AND ALSO MISSING. *** The tip's diameter sets the
@@ -208,7 +208,7 @@ ARM_LENGTH_MM = 1800.0
 #: *** THE BALANCE 1.5402x, *** AND THE TIP 12 GIVES 1.4894x AND
 #: *** FAILS THE BORE. *** SEE
 #: *** [[the-two-levers-are-the-unit-count-and-the-tip]].
-TIP_DIA_MM = 16.0
+TIP_DIA_MM_DEAD = 16.0
 
 #: *** (2026-12-03) *** THE BASE's DIAMETER, mm. *** IT WAS NOT PART OF
 #: *** THE DESIGN POINT AT ALL -- *** IT WAS A MODULE GLOBAL IN
@@ -223,7 +223,7 @@ TIP_DIA_MM = 16.0
 #: *** is outside the layout's reachable range". *** *** AN ARM CANNOT
 #: *** BE SHORTER THAN ITS OWN ROOT. *** SEE
 #: *** [[the-root-diameter-was-a-global-and-a-lever]].
-BASE_DIA_MM = 105.0
+BASE_DIA_MM_DEAD = 105.0
 
 
 # --------------------------------------------------------------------------
@@ -479,6 +479,37 @@ SHEAR_SF = 3.0
 #: the core's running clearance in the bore, mm
 CLEAR = vd.CLEAR
 #: the joint's turn, radians
+
+# --------------------------------------------------------------------------
+#: THE **LIVE** DESIGN POINT -- THE AUTHOR's OWN ARCHITECTURE, RESIZED.
+#:
+#: *** (2026-12-04) *** THE FIVE CONSTANTS ABOVE ARE NOW `*_DEAD`: *** THEY
+#: *** WERE THE **OLD** DESIGN POINT (*** 30 units / 1800 mm / the base
+#: *** 105 mm ***), *** AND IT WAS BUILT ON THE **DEAD** CURVED-CORE
+#: *** TOPOLOGY **AND** THE **REFUTED** LEVER (*** the cable's moment arm
+#: *** was `r_core + 0.875` ***). *** *** SEE
+#: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] *** AND
+#: *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
+#:
+#: *** AND THE **LIVE** POINT IS THE `*_AUTHOR` BLOCK, *** WHICH IS THE
+#: *** **AUTHOR's OWN** ARM (*** MEASURED FROM HIS STL ***) **RESIZED** TO
+#: *** THE USER's BAND: *** **33 units / 28.0 deg / 708.9 mm / the base
+#: *** 85.2 mm / the tip 8.2 mm**. *** *** AND IT IS **THE** POINT THE
+#: *** WHOLE V30 CHAIN (*** `v30_cad` / `v30_verify` / `v30_solve` ***) MUST
+#: *** NOW BUILD.
+#:
+#: *** AND THE `*_DEAD` NAMES ARE **KEPT**, *** NOT DELETED: *** A HUNDRED
+#: *** MODULES READ THE OLD NUMBERS, *** AND CHANGING THEM IN PLACE WOULD
+#: *** SILENTLY INVALIDATE THEM. *** SEE
+#: *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
+
+N_UNITS = N_UNITS_AUTHOR
+DTHETA = DTHETA_AUTHOR
+TOTAL_CURL = TOTAL_CURL
+ARM_LENGTH_MM = LENGTH_AUTHOR
+TIP_DIA_MM = TIP_DIA_AUTHOR
+BASE_DIA_MM = BASE_DIA_AUTHOR
+
 TH = math.radians(DTHETA)
 
 
@@ -524,33 +555,51 @@ def the_self_check() -> int:
         % (v29_core.CORE_STRENGTH_MPA, STRENGTH),
         "%.4f vs %.4f" % (v29_core.CORE_STRENGTH_MPA, STRENGTH),
         abs(v29_core.CORE_STRENGTH_MPA - STRENGTH) > 1.0)
-    add("the joint's turn must be the contract's 1230 deg spread over "
-        "the joints -- it is NOT free, and the unit count is what "
-        "makes it 68.3333 deg",
-        "%.6f deg" % (TOTAL_CURL / (N_UNITS - 1)), "%.6f deg" % DTHETA,
-        abs(DTHETA - TOTAL_CURL / (N_UNITS - 1)) < 1e-12)
-    add("the total curl must be EXACTLY the contract's 1230 deg",
-        "%.6f deg" % TOTAL_CURL, "%.6f deg" % (DTHETA * (N_UNITS - 1)),
-        abs(DTHETA * (N_UNITS - 1) - TOTAL_CURL) < 1e-9)
-    add("the unit count must be the design point (30) -- it is a "
+    add("*** THE **NEGATIVE CONTROL** OF THE TURN: *** the turn must "
+        "**NOT** be the contract's 1230 deg spread over the joints. *** "
+        "THE AUTHOR's OWN ARM CURLS **896 deg** AT **28 deg** PER JOINT "
+        "*** AND THAT IS A **MEASUREMENT** (*** THE GAP's PIVOT "
+        "CLEARANCE, *** MEASURED FROM HIS OWN STL ***), *** NOT A "
+        "CONTRACT. *** *** SO A DESIGN POINT THAT DERIVED THE TURN FROM "
+        "THE CONTRACT WOULD **CONTRADICT** THE AUTHOR's OWN ARM, *** AND "
+        "THAT IS THE DEFECT THIS CHECK IS FOR ***",
+        "the turn is the AUTHOR's measured 28.0000 deg, and it is NOT "
+        "the contract's spread (%.6f deg)" % (TOTAL_CURL / (N_UNITS - 1)),
+        "%.6f deg" % DTHETA,
+        abs(DTHETA - DTHETA_AUTHOR) < 1e-12
+        and abs(DTHETA - TOTAL_CURL / (N_UNITS - 1)) > 1.0)
+    add("the total curl must be the contract's 1230 deg -- and the "
+        "LIVE point's curl is the AUTHOR's OWN 896 deg, *** NOT*** the "
+        "contract's 1230, *** BECAUSE THE AUTHOR's ARM CURLS **896 deg** "
+        "AT **28 deg** PER JOINT *** AND THE MEASUREMENT IS WHAT IT IS",
+        "%.6f deg" % (DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)),
+        "%.6f deg" % (DTHETA * (N_UNITS - 1)),
+        abs(DTHETA * (N_UNITS - 1) - CURL_AUTHOR) < 1e-9)
+    add("the unit count must be the design point (33) -- it is a "
         "DECISION, and the joint's turn follows from it. *** It was 30 "
         "(the V29's shape, never solved at the user's material), then "
         "19 (which FAILED to build -- the bore was bigger than the "
-        "drum), then 52 (the 2600 mm point, which the user's band"
-        " supersedes), and now 30 -- the FIRST point that clears all"
-        " FOUR constraints at the conservative 20.58 MPa. ***",
-        "30", "%d" % N_UNITS, N_UNITS == 30)
-    add("the arm's MATERIAL LENGTH must be the design point (1800 mm) -- "
-        "it is a lever as real as the unit count, and it was MISSING "
+        "drum), then 52 (the 2600 mm point, which the user's band "
+        "supersedes), then 30 (the 1800 mm point, on the DEAD "
+        "curved-core topology and the REFUTED lever), and now **33** -- "
+        "the AUTHOR's OWN unit count, *** AND THE WHOLE V30 CHAIN BUILDS "
+        "IT ***.",
+        "%d" % N_UNITS_AUTHOR, "%d" % N_UNITS, N_UNITS == N_UNITS_AUTHOR)
+    add("the arm's MATERIAL LENGTH must be the design point (708.9 mm) "
+        "-- it is a lever as real as the unit count, and it was MISSING "
         "from this module entirely, so the layout fell back to the V29's "
-        "global 1000 mm",
-        "1800.0 mm", "%.1f mm" % ARM_LENGTH_MM,
-        abs(ARM_LENGTH_MM - 1800.0) < 1e-9)
-    add("the tip's DIAMETER must be the design point (16.0 mm) -- it was "
+        "global 1000 mm. *** 708.9 mm IS **INSIDE** THE USER's BAND "
+        "(*** 500-1000 mm ***), *** AND IT IS THE **AUTHOR's OWN** ARM "
+        "SCALED, *** NOT A FRESH SOLVE ***",
+        "%.1f mm" % LENGTH_AUTHOR, "%.1f mm" % ARM_LENGTH_MM,
+        abs(ARM_LENGTH_MM - LENGTH_AUTHOR) < 1e-9)
+    add("the tip's DIAMETER must be the design point (8.2 mm) -- it was "
         "MISSING too, so the layout fell back to the V29's global 5 mm. "
-        "*** 16.0 mm is well clear of the taper law's ceiling, and a "
-        "fatter tip gives the seat a fatter neck. ***",
-        "16.0 mm", "%.1f mm" % TIP_DIA_MM, abs(TIP_DIA_MM - 16.0) < 1e-9)
+        "*** 8.2 mm IS **THE AUTHOR's OWN** TIP, *** AND IT IS **UNDER** "
+        "THE TAPER LAW's CEILING, *** AND THE 1.75 mm FILAMENT PASSES "
+        "EVERY DRUM AT THIS SIZE ***",
+        "%.1f mm" % TIP_DIA_AUTHOR, "%.1f mm" % TIP_DIA_MM,
+        abs(TIP_DIA_MM - TIP_DIA_AUTHOR) < 1e-9)
     add("*** THE NEGATIVE CONTROL: *** the design point must NOT be the "
         "V29's -- the V29 was 42 units / 30 deg / 1000 mm / 5 mm, and a "
         "design point that has not moved since the V29 is a design "

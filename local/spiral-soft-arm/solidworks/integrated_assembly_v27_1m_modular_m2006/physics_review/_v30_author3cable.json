@@ -1,17 +1,21 @@
 {
   "the_ok": true,
-  "the_n_checks": 4,
+  "the_n_checks": 2,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the core's radius law is linear",
+      "the_check": "the core's radius law is linear",
       "the_expect": "r_core(x) is a straight line",
-      "the_got": "r_core(x) = 0.005666*x + 2.674308, rms 0.022847 mm"
+      "the_got": "r_core(x) = 0.005666*x + 2.674308, rms 0.022847 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the gap follows the author's law",
+      "the_check": "the gap follows the author's law",
       "the_expect": "g = 2*r_bore*tan(dTheta/2)",
-      "the_got": "the ratio is 0.987537 .. 1.026515"
+      "the_got": "the ratio is 0.987537 .. 1.026515",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_core_law": {
@@ -539,5 +543,6 @@
       "the_law": 0.905673745154973,
       "the_ratio": 1.026514796275692
     }
-  ]
+  ],
+  "the_n_rows": null
 }

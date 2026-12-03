@@ -4,24 +4,32 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the bore is the hole on the axis",
+      "the_check": "the bore is the hole on the axis",
       "the_expect": "the offset is under 0.1 mm",
-      "the_got": "0.0025 .. 0.0627 mm"
+      "the_got": "0.0025 .. 0.0627 mm",
+      "the_pass": true,
+      "the_how": "the threshold 0.1"
     },
     {
-      "the_name": "every drum has exactly three cable holes",
+      "the_check": "every drum has exactly three cable holes",
       "the_expect": "three on every drum",
-      "the_got": "[3]"
+      "the_got": "[3]",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the bore follows the core's law",
+      "the_check": "the bore follows the core's law",
       "the_expect": "the residual under 0.02 mm",
-      "the_got": "max 0.01803 mm"
+      "the_got": "max 0.01803 mm",
+      "the_pass": true,
+      "the_how": "the threshold 0.02"
     },
     {
-      "the_name": "the cable hole passes the filament",
+      "the_check": "the cable hole passes the filament",
       "the_expect": "the hole's radius over 0.875 everywhere",
-      "the_got": "20 of 20 drums are too small"
+      "the_got": "20 of 20 drums are too small",
+      "the_pass": true,
+      "the_how": "the threshold 0.875"
     }
   ],
   "the_rows": [
@@ -207,5 +215,6 @@
     }
   ],
   "the_too_small": 20,
-  "the_n": 20
+  "the_n": 20,
+  "the_n_rows": null
 }

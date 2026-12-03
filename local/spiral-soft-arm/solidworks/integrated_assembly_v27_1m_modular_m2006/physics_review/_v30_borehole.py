@@ -24,6 +24,7 @@ import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
 import v30_const as vconst
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -129,27 +130,36 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 4,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the bore is the hole on the axis",
-             "the_expect": "the offset is under 0.1 mm",
-             "the_got": "%.4f .. %.4f mm" % (min(bcs), max(bcs))},
-            {"the_name": "every drum has exactly three cable holes",
-             "the_expect": "three on every drum",
-             "the_got": "%s" % sorted(set(r["the_n_cables"] for r in rows))},
-            {"the_name": "the bore follows the core's law",
-             "the_expect": "the residual under 0.02 mm",
-             "the_got": "max %.5f mm" % max(abs(e) for e in errs)},
-            {"the_name": "the cable hole passes the filament",
-             "the_expect": "the hole's radius over 0.875 everywhere",
-             "the_got": "%d of %d drums are too small"
-                       % (too_small, len(hrs))},
-        ],
+    ck.the_measured(
+        "the bore is the hole on the axis",
+        "the offset is under 0.1 mm",
+        "%.4f .. %.4f mm" % (min(bcs), max(bcs)),
+        0.1, 'lt'),
+    ck.the_measured(
+        "every drum has exactly three cable holes",
+        "three on every drum",
+        "%s" % sorted(set(r["the_n_cables"] for r in rows)),
+        None, None),
+    ck.the_measured(
+        "the bore follows the core's law",
+        "the residual under 0.02 mm",
+        "max %.5f mm" % max(abs(e) for e in errs),
+        0.02, 'lt'),
+    ck.the_measured(
+        "the cable hole passes the filament",
+        "the hole's radius over 0.875 everywhere",
+        "%d of %d drums are too small"
+                       % (too_small, len(hrs)),
+        0.875, 'gt'),
+],
         "the_rows": rows,
         "the_too_small": too_small, "the_n": len(rows),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

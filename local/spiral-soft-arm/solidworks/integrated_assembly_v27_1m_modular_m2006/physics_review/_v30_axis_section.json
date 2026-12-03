@@ -1,12 +1,14 @@
 {
   "the_ok": true,
-  "the_n_checks": 3,
+  "the_n_checks": 1,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the section is a quadrilateral, not a disc",
+      "the_check": "the section is a quadrilateral, not a disc",
       "the_expect": "a quadrilateral and a disc of the same area have different second moments, by more than 5 %",
-      "the_got": "the disc's I is 0.0009 times the quad's"
+      "the_got": "the disc's I is 0.0009 times the quad's",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_profile": [
@@ -116,5 +118,6 @@
     "the_control_fires": true,
     "the_expect": "a quadrilateral and a disc of the same area have different second moments, by more than 5 %",
     "the_got": "the disc's I is 0.0009 times the quad's"
-  }
+  },
+  "the_n_rows": null
 }

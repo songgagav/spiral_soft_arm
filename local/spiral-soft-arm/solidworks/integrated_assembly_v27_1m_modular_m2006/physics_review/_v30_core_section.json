@@ -1,17 +1,21 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 2,
-  "the_n_failures": 0,
+  "the_n_failures": 1,
   "the_self_check": [
     {
-      "the_name": "the core's axis is straight",
+      "the_check": "the core's axis is straight",
       "the_expect": "the deviation is under 0.01 mm",
-      "the_got": "3.781007 mm"
+      "the_got": "3.781007 mm",
+      "the_pass": false,
+      "the_how": "the threshold 0.01"
     },
     {
-      "the_name": "both sections were cut",
+      "the_check": "both sections were cut",
       "the_expect": "a core and a drum section on every unit",
-      "the_got": "20 units"
+      "the_got": "20 units",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_core_axis": {
@@ -242,5 +246,6 @@
       "the_n_core_pts": 144,
       "the_n_drum_pts": 2268
     }
-  ]
+  ],
+  "the_n_rows": null
 }

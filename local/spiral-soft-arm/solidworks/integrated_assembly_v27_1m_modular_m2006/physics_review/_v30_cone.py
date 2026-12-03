@@ -59,6 +59,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
@@ -155,29 +156,38 @@ def main():
     print("  *** THE **DRUM's AXIS's TILT** IN THE ASSEMBLED CONE. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 4,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the three laws are linear in x",
-             "the_expect": "each residual is under 0.1 mm",
-             "the_got": " ".join("%s %.4f" % (n, c[n]["the_max"])
-                                 for n in ("r_out", "L_drum", "r_core"))},
-            {"the_name": "the drum's aspect is constant",
-             "the_expect": "L/r_out varies by under 1 %",
-             "the_got": "1.2548 .. 1.2614"},
-            {"the_name": "the cone's angle and the measured turn differ",
-             "the_expect": "the ratio is reported, not hidden",
-             "the_got": "%.2f" % t["the_ratio"]},
-            {"the_name": "the generator's correction is immaterial",
-             "the_expect": "under 0.1 %",
-             "the_got": "%.4f %%"
+    ck.the_measured(
+        "the three laws are linear in x",
+        "each residual is under 0.1 mm",
+        " ".join("%s %.4f" % (n, c[n]["the_max"])
+                                 for n in ("r_out", "L_drum", "r_core")),
+        0.1, 'lt'),
+    ck.the_measured(
+        "the drum's aspect is constant",
+        "L/r_out varies by under 1 %",
+        "1.2548 .. 1.2614",
+        1.0, 'lt'),
+    ck.the_measured(
+        "the cone's angle and the measured turn differ",
+        "the ratio is reported, not hidden",
+        "%.2f" % t["the_ratio"],
+        None, None),
+    ck.the_measured(
+        "the generator's correction is immaterial",
+        "under 0.1 %",
+        "%.4f %%"
                        % (100.0 * (1.0 / math.cos(math.radians(
-                           t["the_alpha_deg"])) - 1.0))},
-        ],
+                           t["the_alpha_deg"])) - 1.0)),
+        0.1, 'lt'),
+],
         "the_laws": c,
         "the_tilt": t,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

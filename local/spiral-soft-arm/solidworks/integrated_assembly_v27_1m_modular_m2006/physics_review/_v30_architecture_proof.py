@@ -87,6 +87,7 @@ sys.path.insert(0, str(HERE))
 import v29_arm
 import v30_layout as vl
 import v30_spine as vs
+import v30_check as ck
 
 OUT = HERE / "_v30_architecture.json"
 
@@ -246,20 +247,23 @@ def main():
     rows = the_rows(lay, spine)
     ctrl = the_negative_control(lay, spine)
     artefact = {
-        "the_ok": n_fail == 0,
-        "the_n_checks": len(rows) + 1,
-        "the_n_failures": n_fail,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the NEGATIVE CONTROL: relaxing one of the three "
+    ck.the_measured(
+        "the NEGATIVE CONTROL: relaxing one of the three "
                          "demands must close the contradiction",
-             "the_expect": "both relaxations close it",
-             "the_got": ("%+.4f mm and %+.4f mm"
+        "both relaxations close it",
+        "%+.4f mm and %+.4f mm"
                          % (ctrl["the_closed_by_centring_on_the_core_mm"],
-                            ctrl["the_closed_by_straightening_the_core_mm"]))},
-        ],
+                            ctrl["the_closed_by_straightening_the_core_mm"]),
+        None, None),
+],
         "the_rows": rows,
         "the_control": ctrl,
     }
+    ck.the_tally(artefact)
     OUT.write_text(json.dumps(artefact, indent=2, ensure_ascii=False),
                    encoding="utf-8")
     print("  wrote %s" % OUT.name)

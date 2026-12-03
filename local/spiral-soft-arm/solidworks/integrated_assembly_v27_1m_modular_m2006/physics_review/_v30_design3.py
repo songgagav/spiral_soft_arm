@@ -63,6 +63,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 OUT = HERE / "_v30_design3.json"
 
@@ -713,50 +714,63 @@ def main():
              dp["the_worst_wall"]))
 
     artefact = {
-        "the_ok": bool(ok) and cal_ok and ref_ok and dp_ok,
-        "the_n_checks": len(rows),
-        "the_n_failures": len(inband) - len(ok),
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the mass law matches the STL's own triangles",
-             "the_expect": "the worst relative error is under 3 %",
-             "the_got": "%.4f %%" % (100.0 * max_rel)},
-            {"the_name": "the REFERENCE (the author's 42-unit arm) holds",
-             "the_expect": "the strain margin >= 1 and the axial margin >= 1",
-             "the_got": "the strain %.3f, the axial %.3f"
-                       % (ref["the_worst_strain"], ref["the_worst_axial"])},
-            {"the_name": "the author's own arm needs more torque than the "
+    ck.the_measured(
+        "the mass law matches the STL's own triangles",
+        "the worst relative error is under 3 %",
+        "%.4f %%" % (100.0 * max_rel),
+        3.0, 'lt'),
+    ck.the_measured(
+        "the REFERENCE (the author's 42-unit arm) holds",
+        "the strain margin >= 1 and the axial margin >= 1",
+        "the strain %.3f, the axial %.3f"
+                       % (ref["the_worst_strain"], ref["the_worst_axial"]),
+        None, None),
+    ck.the_measured(
+        "the author's own arm needs more torque than the "
                          "motor has",
-             "the_expect": "the finding is reported, not hidden",
-             "the_got": "the root needs %.0f N (%.2f N.m), which is %.1fx the "
+        "the finding is reported, not hidden",
+        "the root needs %.0f N (%.2f N.m), which is %.1fx the "
                         "motor's stall"
                        % (ref["the_t_root_needed"],
                           ref["the_t_root_needed"] * vc.SPOOL_R / 1000.0,
-                          ref["the_duty"])},
-            {"the_name": "a design point holds in the band",
-             "the_expect": "the strain margin >= 1.5, the duty <= 1/1.2, "
+                          ref["the_duty"]),
+        None, None),
+    ck.the_measured(
+        "a design point holds in the band",
+        "the strain margin >= 1.5, the duty <= 1/1.2, "
                            "the axial margin >= 1 and the wall >= 0",
-             "the_got": "%d of %d in the band" % (len(ok), len(inband))},
-            {"the_name": "the design point reproduces the constants in "
+        "%d of %d in the band" % (len(ok), len(inband)),
+        None, None),
+    ck.the_measured(
+        "the design point reproduces the constants in "
                          "`v30_const`",
-             "the_expect": "the length, the base, the reach and the duty all "
+        "the length, the base, the reach and the duty all "
                            "match",
-             "the_got": "the length %.1f/%.1f, the base %.1f/%.1f, the reach "
+        "the length %.1f/%.1f, the base %.1f/%.1f, the reach "
                         "%.1f/%.1f, the duty %.4f/%.4f"
                        % (dp["the_length"], vc.LENGTH_AUTHOR,
                           dp["the_base_dia"], vc.BASE_DIA_AUTHOR,
                           dp["the_reach"], vc.REACH_AUTHOR,
-                          dp["the_duty"], vc.DUTY_AUTHOR)},
-            {"the_name": "the duty is an OUTPUT, not an input",
-             "the_expect": "the duties vary over the rows",
-             "the_got": "the duties run %.4f .. %.4f"
+                          dp["the_duty"], vc.DUTY_AUTHOR),
+        None, None),
+    ck.the_measured(
+        "the duty is an OUTPUT, not an input",
+        "the duties vary over the rows",
+        "the duties run %.4f .. %.4f"
                        % (min(d["the_duty"] for d in rows),
-                          max(d["the_duty"] for d in rows))},
-        ],
+                          max(d["the_duty"] for d in rows)),
+        None, None),
+],
         "the_calibration": cal,
         "the_reference": {k: v for k, v in ref.items() if k != "the_rows"},
         "the_rows": rows,
         "the_best": best,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

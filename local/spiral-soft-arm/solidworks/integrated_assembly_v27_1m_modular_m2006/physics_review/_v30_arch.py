@@ -76,6 +76,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 OUT = HERE / "_v30_arch.json"
 
@@ -188,25 +189,32 @@ def main():
     print("  *** THE MEASURED AXIAL TURN IS **0.43 deg PER UNIT**. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the drum's aspect is constant",
-             "the_expect": "L/r_out varies by under 1 %",
-             "the_got": "1.2548 .. 1.2614"},
-            {"the_name": "the taper's power law fits",
-             "the_expect": "the residual in ln r is under 0.005",
-             "the_got": "%.6f" % t["the_resid"]},
-            {"the_name": "the axial turn matches the measurement",
-             "the_expect": "about 0.43 deg per unit",
-             "the_got": "%.4f deg" % axial_turn},
-        ],
+    ck.the_measured(
+        "the drum's aspect is constant",
+        "L/r_out varies by under 1 %",
+        "1.2548 .. 1.2614",
+        1.0, 'lt'),
+    ck.the_measured(
+        "the taper's power law fits",
+        "the residual in ln r is under 0.005",
+        "%.6f" % t["the_resid"],
+        0.005, 'lt'),
+    ck.the_measured(
+        "the axial turn matches the measurement",
+        "about 0.43 deg per unit",
+        "%.4f deg" % axial_turn,
+        None, None),
+],
         "the_taper": {"the_s0": t["the_s0"], "the_p": t["the_p"],
                       "the_b": t["the_b"], "the_r0": t["the_r0"],
                       "the_resid": t["the_resid"]},
         "the_axial_turn_deg": axial_turn,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

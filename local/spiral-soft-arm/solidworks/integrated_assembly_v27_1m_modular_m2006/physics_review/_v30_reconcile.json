@@ -4,19 +4,25 @@
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the measured STL's span",
+      "the_check": "the measured STL's span",
       "the_expect": "the STL's 20 drums over its own x",
-      "the_got": "226.327 mm"
+      "the_got": "226.327 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the author's 42 units extrapolate to the design tool's 45 cm",
+      "the_check": "the author's 42 units extrapolate to the design tool's 45 cm",
       "the_expect": "within 10 % of 450 mm",
-      "the_got": "475.287 mm"
+      "the_got": "475.287 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the reach is set by the cell, not the unit count",
+      "the_check": "the reach is set by the cell, not the unit count",
       "the_expect": "the reach varies little with n",
-      "the_got": "13.2 .. 154.1 mm"
+      "the_got": "13.2 .. 154.1 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_stl_span_mm": 226.32708740234375,
@@ -119,5 +125,6 @@
     "the_reach_mm": 36.77097431741898,
     "the_packed_disc_mm": 68.86930279092883,
     "the_packed_disc_radius_mm": 34.434651395464414
-  }
+  },
+  "the_n_rows": null
 }

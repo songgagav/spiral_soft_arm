@@ -22,6 +22,7 @@
 import sys, math, json
 sys.path.insert(0, '.')
 import _v30_section as sec
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 d = json.load(open('_v30_section.json', encoding='utf-8'))
@@ -106,23 +107,30 @@ def main():
               % (r["the_L"], r["the_f_tip"], r["the_f_root"]))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the slice finds a section at every station",
-             "the_expect": "no empty slice",
-             "the_got": "%d drums, all sliced" % len(rows)},
-            {"the_name": "the barrel is asymmetric",
-             "the_expect": "the root's taper is longer than the tip's",
-             "the_got": "the tip %.4f .. %.4f, the root %.4f .. %.4f"
-                       % (min(f1s), max(f1s), min(f2s), max(f2s))},
-            {"the_name": "the tapers are a small fraction of the drum",
-             "the_expect": "both under 0.30",
-             "the_got": "the max %.4f" % max(max(f1s), max(f2s))},
-        ],
+    ck.the_measured(
+        "the slice finds a section at every station",
+        "no empty slice",
+        "%d drums, all sliced" % len(rows),
+        None, None),
+    ck.the_measured(
+        "the barrel is asymmetric",
+        "the root's taper is longer than the tip's",
+        "the tip %.4f .. %.4f, the root %.4f .. %.4f"
+                       % (min(f1s), max(f1s), min(f2s), max(f2s)),
+        None, None),
+    ck.the_measured(
+        "the tapers are a small fraction of the drum",
+        "both under 0.30",
+        "the max %.4f" % max(max(f1s), max(f2s)),
+        0.3, 'lt'),
+],
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
     with open('_v30_taper.json', 'w', encoding='utf-8') as fh:
         json.dump(artefact, fh, indent=2)
     print()

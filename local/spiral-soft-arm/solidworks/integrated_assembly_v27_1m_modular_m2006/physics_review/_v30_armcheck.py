@@ -30,6 +30,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import v30_const as vconst
 import v29_arm as arm
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -119,27 +120,34 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the V29's ratio law is checked against the measured",
-             "the_expect": "the ratio is within 15 %",
-             "the_got": "%.4f .. %.4f" % (min(ratios), max(ratios))},
-            {"the_name": "the core's bore is bigger than the cable's hole",
-             "the_expect": "every drum",
-             "the_got": "the ratio %.4f .. %.4f"
+    ck.the_measured(
+        "the V29's ratio law is checked against the measured",
+        "the ratio is within 15 %",
+        "%.4f .. %.4f" % (min(ratios), max(ratios)),
+        None, None),
+    ck.the_measured(
+        "the core's bore is bigger than the cable's hole",
+        "every drum",
+        "the ratio %.4f .. %.4f"
                        % (min(h / b for b, h in brs),
-                          max(h / b for b, h in brs))},
-            {"the_name": "the tip's hole passes the filament",
-             "the_expect": "the hole's radius over 0.875 everywhere",
-             "the_got": "%d of %d drums are too small"
-                       % (too_small, len(hs))},
-        ],
+                          max(h / b for b, h in brs)),
+        None, None),
+    ck.the_measured(
+        "the tip's hole passes the filament",
+        "the hole's radius over 0.875 everywhere",
+        "%d of %d drums are too small"
+                       % (too_small, len(hs)),
+        0.875, 'gt'),
+],
         "the_ratios": ratios, "the_c_over_r_out": poss,
         "the_hole_r": hs,
         "the_too_small": too_small, "the_n_holes": len(hs),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

@@ -80,6 +80,7 @@ sys.path.insert(0, str(HERE))
 
 import v30_const as vc
 import v30_layout as vl
+import v30_check as ck
 
 OUT = HERE / "_v30_design_point.json"
 
@@ -312,17 +313,31 @@ def main():
                      b["the_worst_margin_moment"], b["the_core_mass_g"]))
 
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": len(rows),
-        "the_n_failures": sum(1 for r in rows if not r.get("the_ok")),
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the re-based design point",
-             "the_expect": "at least one point has the strain margin >= 1.5, "
+    ck.the_measured(
+        "the re-based design point",
+        "at least one point has the strain margin >= 1.5, "
                            "the moment margin >= 1.5, and the wall >= 0",
-             "the_got": "%d of %d points hold" % (len(ok), len(rows))},
-        ],
+        "%d of %d points hold" % (len(ok), len(rows)),
+        None, None),
+],
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
+    # *** THIS MODEL IS **SUPERSEDED**, *** AND IT SAYS SO. ***
+    # *** (A SUPERSEDED MODEL **KEEPS REPORTING ITS OWN VERDICT**,
+    # *** AND A MODEL THAT **DISAPPEARS** LEAVES NO **TRACE** THAT IT
+    # *** EVER EXISTED OR WHY IT WAS WRONG *** -- *** SEE
+    # *** [[v30-a-superseded-model-keeps-reporting-its-own-verdict]]
+    # *** ***.) *** AND A VOID ARTEFACT **MUST NOT** READ AS A **PASS**.
+    artefact["the_void"] = True
+    artefact["the_void_reason"] = 'THE DESIGN POINT ON THE **OLD** LEVER, AND IT COUNTED **THE ROWS THAT FAILED** AS **THE CHECKS** (576 checks, 550 failures, ONE entry).'
+    artefact["the_void_by"] = '_v30_design3.json'
+    artefact["the_was_ok"] = artefact["the_ok"]
+    artefact["the_ok"] = False
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

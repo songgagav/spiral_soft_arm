@@ -49,6 +49,7 @@ import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
@@ -435,26 +436,34 @@ def main():
     print("  *** THE SECTION DOES **NOT** ROTATE. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 4,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the core's axis is straight",
-             "the_expect": "the deviation is under 0.001 mm",
-             "the_got": "%.6f mm" % dev},
-            {"the_name": "the section is simply connected",
-             "the_expect": "the winding number is 1",
-             "the_got": "%.5f" % ref["the_winding"]},
-            {"the_name": "the slot's floor is the core's radius",
-             "the_expect": "within 5 %",
-             "the_got": "%.5f vs %.5f (%.3f %%)"
+    ck.the_measured(
+        "the core's axis is straight",
+        "the deviation is under 0.001 mm",
+        "%.6f mm" % dev,
+        0.001, 'lt'),
+    ck.the_measured(
+        "the section is simply connected",
+        "the winding number is 1",
+        "%.5f" % ref["the_winding"],
+        None, None),
+    ck.the_measured(
+        "the slot's floor is the core's radius",
+        "within 5 %",
+        "%.5f vs %.5f (%.3f %%)"
                        % (ref["the_slot_floor"], ref["the_r_core"],
                           100.0 * (ref["the_slot_floor"] - ref["the_r_core"])
-                          / ref["the_r_core"])},
-            {"the_name": "the section does not rotate",
-             "the_expect": "under 0.05 deg per unit",
-             "the_got": "%.5f .. %.5f deg" % (min(shifts), max(shifts))},
-        ],
+                          / ref["the_r_core"]),
+        None, None),
+    ck.the_measured(
+        "the section does not rotate",
+        "under 0.05 deg per unit",
+        "%.5f .. %.5f deg" % (min(shifts), max(shifts)),
+        0.05, 'lt'),
+],
         "the_core_axis": {
             "the_y0": cy0, "the_ky": ky,
             "the_z0": cz0, "the_kz": kz,
@@ -473,6 +482,7 @@ def main():
             "the_polygon": poly,
         },
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

@@ -22,6 +22,7 @@ import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
@@ -198,22 +199,27 @@ def main():
         print("    " + " ".join(row))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 2,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the core's axis is straight",
-             "the_expect": "the deviation is under 0.01 mm",
-             "the_got": "%.6f mm" % dev},
-            {"the_name": "both sections were cut",
-             "the_expect": "a core and a drum section on every unit",
-             "the_got": "%d units" % len(rows)},
-        ],
+    ck.the_measured(
+        "the core's axis is straight",
+        "the deviation is under 0.01 mm",
+        "%.6f mm" % dev,
+        0.01, 'lt'),
+    ck.the_measured(
+        "both sections were cut",
+        "a core and a drum section on every unit",
+        "%d units" % len(rows),
+        None, None),
+],
         "the_core_axis": {"the_y0": cy0, "the_ky": ky,
                           "the_z0": cz0, "the_kz": kz,
                           "the_deviation_mm": dev},
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

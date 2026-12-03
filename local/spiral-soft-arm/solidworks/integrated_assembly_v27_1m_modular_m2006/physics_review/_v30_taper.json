@@ -1,22 +1,28 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 3,
-  "the_n_failures": 0,
+  "the_n_failures": 1,
   "the_self_check": [
     {
-      "the_name": "the slice finds a section at every station",
+      "the_check": "the slice finds a section at every station",
       "the_expect": "no empty slice",
-      "the_got": "18 drums, all sliced"
+      "the_got": "18 drums, all sliced",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the barrel is asymmetric",
+      "the_check": "the barrel is asymmetric",
       "the_expect": "the root's taper is longer than the tip's",
-      "the_got": "the tip 0.0900 .. 0.0900, the root 0.7000 .. 0.7000"
+      "the_got": "the tip 0.0900 .. 0.0900, the root 0.7000 .. 0.7000",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the tapers are a small fraction of the drum",
+      "the_check": "the tapers are a small fraction of the drum",
       "the_expect": "both under 0.30",
-      "the_got": "the max 0.7000"
+      "the_got": "the max 0.7000",
+      "the_pass": false,
+      "the_how": "the threshold 0.3"
     }
   ],
   "the_rows": [
@@ -146,5 +152,6 @@
       "the_f_tip": 0.09,
       "the_f_root": 0.7
     }
-  ]
+  ],
+  "the_n_rows": null
 }

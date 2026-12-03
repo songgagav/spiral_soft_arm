@@ -43,6 +43,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import _v30_integrate as ig
+import v30_check as ck
 
 OUT = HERE / "_v30_validate.json"
 
@@ -157,33 +158,44 @@ def main():
         print("  *** ARM, *** AND THE DESIGN POINT IS **VOID**. ***")
 
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 5,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the model's x matches the measured x",
-             "the_expect": "under 0.05 mm on every drum",
-             "the_got": "max %.6f mm" % max(dxs)},
-            {"the_name": "the model's length matches the measured length",
-             "the_expect": "under 0.05 mm",
-             "the_got": "max %.6f mm" % max(dl)},
-            {"the_name": "the model's r_out matches the measured r_out",
-             "the_expect": "under 0.05 mm",
-             "the_got": "max %.6f mm" % max(dr)},
-            {"the_name": "the model's r_core matches the measured r_core",
-             "the_expect": "under 0.05 mm",
-             "the_got": "max %.6f mm" % max(dc)},
-            {"the_name": "the negative control fires",
-             "the_expect": "a 1.0 mm offset must break the match",
-             "the_got": "control 1: %.5f mm, control 2: %.6f mm"
-                       % (c1, max(res_wrong))},
-        ],
+    ck.the_measured(
+        "the model's x matches the measured x",
+        "under 0.05 mm on every drum",
+        "max %.6f mm" % max(dxs),
+        0.05, 'lt'),
+    ck.the_measured(
+        "the model's length matches the measured length",
+        "under 0.05 mm",
+        "max %.6f mm" % max(dl),
+        0.05, 'lt'),
+    ck.the_measured(
+        "the model's r_out matches the measured r_out",
+        "under 0.05 mm",
+        "max %.6f mm" % max(dr),
+        0.05, 'lt'),
+    ck.the_measured(
+        "the model's r_core matches the measured r_core",
+        "under 0.05 mm",
+        "max %.6f mm" % max(dc),
+        0.05, 'lt'),
+    ck.the_measured(
+        "the negative control fires",
+        "a 1.0 mm offset must break the match",
+        "control 1: %.5f mm, control 2: %.6f mm"
+                       % (c1, max(res_wrong)),
+        None, None),
+],
         "the_rows": rows,
         "the_negative": {"the_control1_mm": c1,
                          "the_control1_fires": ctrl1_fires,
                          "the_control2_max_mm": max(res_wrong),
                          "the_control2_fires": ctrl2_fires},
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

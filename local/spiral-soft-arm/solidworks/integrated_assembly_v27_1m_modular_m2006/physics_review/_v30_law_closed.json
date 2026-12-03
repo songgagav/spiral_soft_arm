@@ -1,17 +1,21 @@
 {
   "the_ok": true,
-  "the_n_checks": 3,
+  "the_n_checks": 2,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the author's arm was laid out",
+      "the_check": "the author's arm was laid out",
       "the_expect": "42 units, the tip 5, the base 120",
-      "the_got": "42 units, the tip 5, the base 120"
+      "the_got": "42 units, the tip 5, the base 120",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the moment law's core was checked",
+      "the_check": "the moment law's core was checked",
       "the_expect": "at least 41 cells",
-      "the_got": "41 cells"
+      "the_got": "41 cells",
+      "the_pass": true,
+      "the_how": "the threshold 41"
     }
   ],
   "the_rows": [
@@ -1091,5 +1095,6 @@
   "the_margin_strain": [
     0.754914333985772,
     1.973841583961252
-  ]
+  ],
+  "the_n_rows": null
 }

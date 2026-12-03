@@ -48,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 STL = Path(r"E:/Spiral_Robots/参考文件/OpenSpiRobs/02_原始论文与打印模型/"
            r"打印模型/三缆软体臂_拓展模型.STL")
@@ -292,22 +293,27 @@ def main():
 
     ok = (n_bore >= len(rows) - 2)
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 3,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the drum has a bore of the core's size",
-             "the_expect": "the drum's section has two radii",
-             "the_got": "%d of %d drum sections have a bore"
-                       % (n_bore, len(rows))},
-            {"the_name": "the drum's bore IS the core's size",
-             "the_expect": "the bore's radius is within 2 % of the core's",
-             "the_got": "%d of %d drum sections have a bore of the core's "
-                       "size" % (n_bore, len(rows))},
-        ],
+    ck.the_measured(
+        "the drum has a bore of the core's size",
+        "the drum's section has two radii",
+        "%d of %d drum sections have a bore"
+                       % (n_bore, len(rows)),
+        None, None),
+    ck.the_measured(
+        "the drum's bore IS the core's size",
+        "the bore's radius is within 2 % of the core's",
+        "%d of %d drum sections have a bore of the core's "
+                       "size" % (n_bore, len(rows)),
+        None, None),
+],
         "the_bore_rows": rows,
         "the_validation": vrows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

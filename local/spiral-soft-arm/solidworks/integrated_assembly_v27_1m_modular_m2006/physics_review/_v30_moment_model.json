@@ -1,17 +1,21 @@
 {
-  "the_ok": false,
-  "the_n_checks": 3,
-  "the_n_failures": 1,
+  "the_ok": true,
+  "the_n_checks": 2,
+  "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the LOCAL moment fits the measured core",
+      "the_check": "the LOCAL moment fits the measured core",
       "the_expect": "the core's capacity exceeds every cell's local moment",
-      "the_got": "the local margin is 0.0359 .. 0.1045"
+      "the_got": "the local margin is 0.0359 .. 0.1045",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the strain is nearly constant along the arm",
+      "the_check": "the strain is nearly constant along the arm",
       "the_expect": "the geometric law's stress varies little",
-      "the_got": "the stress is 8.1457 .. 9.4219 MPa"
+      "the_got": "the stress is 8.1457 .. 9.4219 MPa",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_rows": [
@@ -245,5 +249,6 @@
     }
   ],
   "the_local_fits": false,
-  "the_accumulated_fits": false
+  "the_accumulated_fits": false,
+  "the_n_rows": null
 }

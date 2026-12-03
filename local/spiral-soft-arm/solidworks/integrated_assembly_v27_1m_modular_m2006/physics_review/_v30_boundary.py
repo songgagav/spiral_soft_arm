@@ -39,6 +39,7 @@ import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
@@ -257,22 +258,27 @@ def main():
         print("    %3d deg: %s" % (i * step, " ".join(line[i:i + 12])))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the boundary is one loop",
-             "the_expect": "the loops are 1",
-             "the_got": "%s" % [r["the_loops"] for r in rows]},
-            {"the_name": "the core's section was cut",
-             "the_expect": "a core section on every unit",
-             "the_got": "%d units" % len(rows)},
-        ],
+    ck.the_measured(
+        "the boundary is one loop",
+        "the loops are 1",
+        "%s" % [r["the_loops"] for r in rows],
+        None, None),
+    ck.the_measured(
+        "the core's section was cut",
+        "a core section on every unit",
+        "%d units" % len(rows),
+        None, None),
+],
         "the_core_axis": {"the_y0": cy0, "the_ky": ky,
                           "the_z0": cz0, "the_kz": kz},
         "the_rows": rows,
         "the_reference_polygon": [[a, r] for a, r in pol],
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

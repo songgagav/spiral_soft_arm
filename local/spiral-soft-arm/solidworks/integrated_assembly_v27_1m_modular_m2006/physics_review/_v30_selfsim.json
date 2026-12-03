@@ -1,22 +1,28 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 3,
-  "the_n_failures": 0,
+  "the_n_failures": 1,
   "the_self_check": [
     {
-      "the_name": "the section is self-similar under the affine map",
+      "the_check": "the section is self-similar under the affine map",
       "the_expect": "the area's ratio within 3 %",
-      "the_got": "0.9638 .. 1.0197"
+      "the_got": "0.9638 .. 1.0197",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the cable hole's azimuth does not rotate",
+      "the_check": "the cable hole's azimuth does not rotate",
       "the_expect": "the spread under 5 deg",
-      "the_got": "0.023 .. 120.193 deg"
+      "the_got": "0.023 .. 120.193 deg",
+      "the_pass": false,
+      "the_how": "the threshold 5"
     },
     {
-      "the_name": "every drum has a bore and three cable holes",
+      "the_check": "every drum has a bore and three cable holes",
       "the_expect": "1 bore and 3 holes on every drum",
-      "the_got": "20 drums"
+      "the_got": "20 drums",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     }
   ],
   "the_rows": [
@@ -5811,5 +5817,6 @@
       963.609460455485
     ],
     "the_area": 108.44409187933343
-  }
+  },
+  "the_n_rows": null
 }

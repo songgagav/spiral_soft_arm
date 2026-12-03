@@ -19,6 +19,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -132,22 +133,27 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 2,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the joint is scanned",
-             "the_expect": "the stations span the joint",
-             "the_got": "%d stations over %.4f mm"
-                       % (len(rows), rows[-1]["the_x"] - rows[0]["the_x"])},
-            {"the_name": "the hole's radius is measured about itself",
-             "the_expect": "the hole is smaller than the core's bore",
-             "the_got": "the hole %.4f, the bore %.4f"
-                       % (min(hs), max(hs))},
-        ],
+    ck.the_measured(
+        "the joint is scanned",
+        "the stations span the joint",
+        "%d stations over %.4f mm"
+                       % (len(rows), rows[-1]["the_x"] - rows[0]["the_x"]),
+        None, None),
+    ck.the_measured(
+        "the hole's radius is measured about itself",
+        "the hole is smaller than the core's bore",
+        "the hole %.4f, the bore %.4f"
+                       % (min(hs), max(hs)),
+        None, None),
+],
         "the_joint_rows": rows,
         "the_hole_r": hs, "the_c": cc,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

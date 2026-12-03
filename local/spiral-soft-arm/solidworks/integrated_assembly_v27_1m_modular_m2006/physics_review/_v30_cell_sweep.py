@@ -63,6 +63,7 @@ sys.path.insert(0, str(HERE))
 
 import v30_const as vc
 import v30_layout as vl
+import v30_check as ck
 
 OUT = HERE / "_v30_cell_sweep.json"
 
@@ -298,17 +299,20 @@ def main():
                                         b["the_base_dia"], b["the_margin"]))
 
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": len(rows),
-        "the_n_failures": sum(1 for r in rows if not r.get("the_ok")),
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the re-based design point",
-             "the_expect": "at least one point has the margin >= 1.5 and the "
+    ck.the_measured(
+        "the re-based design point",
+        "at least one point has the margin >= 1.5 and the "
                            "core fits inside the drum",
-             "the_got": "%d of %d points hold" % (len(ok), len(rows))},
-        ],
+        "%d of %d points hold" % (len(ok), len(rows)),
+        None, None),
+],
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

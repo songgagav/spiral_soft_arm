@@ -118,6 +118,7 @@ sys.path.insert(0, str(HERE))
 
 import v30_const as vc
 import v30_authorlay as al
+import v30_check as ck
 
 OUT = HERE / "_v30_reconcile.json"
 
@@ -227,25 +228,32 @@ def main():
     print("  ***   - THE **CELL's LENGTH**: *** THE REACH AND THE STIFFNESS. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the measured STL's span",
-             "the_expect": "the STL's 20 drums over its own x",
-             "the_got": "%.3f mm" % STL_SPAN},
-            {"the_name": "the author's 42 units extrapolate to the design "
+    ck.the_measured(
+        "the measured STL's span",
+        "the STL's 20 drums over its own x",
+        "%.3f mm" % STL_SPAN,
+        None, None),
+    ck.the_measured(
+        "the author's 42 units extrapolate to the design "
                           "tool's 45 cm",
-             "the_expect": "within 10 % of 450 mm",
-             "the_got": "%.3f mm" % (STL_SPAN * 42.0 / STL_UNITS)},
-            {"the_name": "the reach is set by the cell, not the unit count",
-             "the_expect": "the reach varies little with n",
-             "the_got": "%.1f .. %.1f mm" % (min(reaches), max(reaches))},
-        ],
+        "within 10 % of 450 mm",
+        "%.3f mm" % (STL_SPAN * 42.0 / STL_UNITS),
+        None, None),
+    ck.the_measured(
+        "the reach is set by the cell, not the unit count",
+        "the reach varies little with n",
+        "%.1f .. %.1f mm" % (min(reaches), max(reaches)),
+        None, None),
+],
         "the_stl_span_mm": STL_SPAN,
         "the_rows": rows,
         "the_author_42": {"the_length": lay42.length_mm, **c42},
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

@@ -46,6 +46,7 @@ import v30_const as vc
 import v30_spine as vs
 import _v30_topology_bprime as bp
 import v29_arm
+import v30_check as ck
 
 
 def the_row(n_units, dtheta_deg, tip_dia, length_mm, gap_k, base_dia):
@@ -161,17 +162,31 @@ def main():
     else:
         print("  NO POINT HOLDS IN THIS SWEEP.")
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": len(rows),
-        "the_n_failures": sum(1 for r in rows if not r.get("the_ok")),
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the design point re-solved for topology (B')",
-             "the_expect": "at least one point has the core's margin >= 1.5 "
+    ck.the_measured(
+        "the design point re-solved for topology (B')",
+        "at least one point has the core's margin >= 1.5 "
                            "and the bore fits in the drum",
-             "the_got": "%d of %d points hold" % (len(ok), len(rows))},
-        ],
+        "%d of %d points hold" % (len(ok), len(rows)),
+        None, None),
+],
         "the_rows": rows,
     }
+    ck.the_tally(artefact)
+    # *** THIS MODEL IS **SUPERSEDED**, *** AND IT SAYS SO. ***
+    # *** (A SUPERSEDED MODEL **KEEPS REPORTING ITS OWN VERDICT**,
+    # *** AND A MODEL THAT **DISAPPEARS** LEAVES NO **TRACE** THAT IT
+    # *** EVER EXISTED OR WHY IT WAS WRONG *** -- *** SEE
+    # *** [[v30-a-superseded-model-keeps-reporting-its-own-verdict]]
+    # *** ***.) *** AND A VOID ARTEFACT **MUST NOT** READ AS A **PASS**.
+    artefact["the_void"] = True
+    artefact["the_void_reason"] = "THE **B' TOPOLOGY's** DESIGN POINT, WHICH THE SAME MEASUREMENTS OVERTURNED. IT IS KEPT AS THE RECORD OF THE **EXPLORED AND REJECTED** BRANCH."
+    artefact["the_void_by"] = '_v30_design3.json'
+    artefact["the_was_ok"] = artefact["the_ok"]
+    artefact["the_ok"] = False
     with open("_v30_bprime_point.json", "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote _v30_bprime_point.json")

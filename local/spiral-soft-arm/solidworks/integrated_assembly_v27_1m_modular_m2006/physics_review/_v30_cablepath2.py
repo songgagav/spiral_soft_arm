@@ -25,6 +25,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -129,26 +130,33 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the drum is scanned along its length",
-             "the_expect": "the stations cover the drum",
-             "the_got": "%d stations over %.4f mm"
-                       % (len(rows), rows[-1]["the_x"] - rows[0]["the_x"])},
-            {"the_name": "the joint is scanned across it",
-             "the_expect": "the stations cover the joint",
-             "the_got": "%d stations over %.4f mm"
-                       % (len(jrows), jrows[-1]["the_x"] - jrows[0]["the_x"])},
-            {"the_name": "the bore is the hole on the axis",
-             "the_expect": "the bore's radius is near the core's law",
-             "the_got": "%.4f .. %.4f mm"
+    ck.the_measured(
+        "the drum is scanned along its length",
+        "the stations cover the drum",
+        "%d stations over %.4f mm"
+                       % (len(rows), rows[-1]["the_x"] - rows[0]["the_x"]),
+        None, None),
+    ck.the_measured(
+        "the joint is scanned across it",
+        "the stations cover the joint",
+        "%d stations over %.4f mm"
+                       % (len(jrows), jrows[-1]["the_x"] - jrows[0]["the_x"]),
+        None, None),
+    ck.the_measured(
+        "the bore is the hole on the axis",
+        "the bore's radius is near the core's law",
+        "%.4f .. %.4f mm"
                        % (min(r["the_bore_r"] for r in rows),
-                          max(r["the_bore_r"] for r in rows))},
-        ],
+                          max(r["the_bore_r"] for r in rows)),
+        None, None),
+],
         "the_rows": rows, "the_joint_rows": jrows,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

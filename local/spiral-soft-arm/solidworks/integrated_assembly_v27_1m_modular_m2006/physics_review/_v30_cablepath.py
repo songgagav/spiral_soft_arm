@@ -23,6 +23,7 @@ sys.path.insert(0, '.')
 import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -133,17 +134,20 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 1,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the cable's path is measured along the drum",
-             "the_expect": "every station is measured",
-             "the_got": "%d stations" % len(rows)},
-        ],
+    ck.the_measured(
+        "the cable's path is measured along the drum",
+        "every station is measured",
+        "%d stations" % len(rows),
+        None, None),
+],
         "the_unit": ui, "the_rows": rows,
         "the_k": k, "the_c": c,
     }
+    ck.the_tally(artefact)
     with open(HERE / "_v30_cablepath.json", "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote _v30_cablepath.json")

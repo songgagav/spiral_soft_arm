@@ -21,6 +21,7 @@
 import sys, math, json
 sys.path.insert(0, '.')
 import _v30_section as sec
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -109,21 +110,27 @@ def main():
     print("  *** IS **WRONG BY 2x TO 5x**. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the cable's path is a cone",
-             "the_expect": "the residual under 0.01 mm",
-             "the_got": "max %.5f mm" % max(abs(e) for e in errs)},
-            {"the_name": "the hole's radius is a law",
-             "the_expect": "the residual under 0.01 mm",
-             "the_got": "max %.5f mm" % max(abs(e) for e in errs_h)},
-            {"the_name": "the hole fits the filament",
-             "the_expect": "the hole's radius over 0.875 everywhere",
-             "the_got": "%d of %d drums are too small"
-                       % (len(small), len(hrs))},
-        ],
+    ck.the_measured(
+        "the cable's path is a cone",
+        "the residual under 0.01 mm",
+        "max %.5f mm" % max(abs(e) for e in errs),
+        0.01, 'lt'),
+    ck.the_measured(
+        "the hole's radius is a law",
+        "the residual under 0.01 mm",
+        "max %.5f mm" % max(abs(e) for e in errs_h),
+        0.01, 'lt'),
+    ck.the_measured(
+        "the hole fits the filament",
+        "the hole's radius over 0.875 everywhere",
+        "%d of %d drums are too small"
+                       % (len(small), len(hrs)),
+        0.875, 'gt'),
+],
         "the_c_k": k, "the_c_c": c,
         "the_hole_k": kh, "the_hole_c": ch,
         "the_rows": [{"the_unit": r["the_unit"], "the_x": r["the_x"],
@@ -131,6 +138,7 @@ def main():
                       "the_hole_r": r["the_cables"][0]["the_r"],
                       "the_core_r": r["the_bore"]["the_r"]} for r in rows],
     }
+    ck.the_tally(artefact)
     with open(HERE / "_v30_cablelaw.json", "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

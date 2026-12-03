@@ -46,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 NS = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
 THREE_MF = None
@@ -272,23 +273,28 @@ def main():
 
     ok = (n_match >= len(bore) - 2) and nc["the_control_fires"]
     artefact = {
-        "the_ok": bool(ok),
-        "the_n_checks": 4,
-        "the_n_failures": 0 if ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the drum's bore IS the elastic strip's envelope",
-             "the_expect": "the bore's end-plane radius equals the strip's "
+    ck.the_measured(
+        "the drum's bore IS the elastic strip's envelope",
+        "the bore's end-plane radius equals the strip's "
                            "half-width at every drum",
-             "the_got": "%d of %d drum end faces match" % (n_match, len(bore))},
-            {"the_name": "the negative control fires",
-             "the_expect": nc["the_expect"],
-             "the_got": nc["the_got"]},
-        ],
+        "%d of %d drum end faces match" % (n_match, len(bore)),
+        None, None),
+    ck.the_measured(
+        "the negative control fires",
+        nc["the_expect"],
+        nc["the_got"],
+        None, None),
+],
         "the_axis_strip": rows,
         "the_bore_is_the_strip": bore,
         "the_compare": cmp_rows,
         "the_negative_control": nc,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

@@ -1,17 +1,21 @@
 {
   "the_ok": true,
-  "the_n_checks": 3,
+  "the_n_checks": 2,
   "the_n_failures": 0,
   "the_self_check": [
     {
-      "the_name": "the arm's mass was measured from the mesh",
+      "the_check": "the arm's mass was measured from the mesh",
       "the_expect": "the core and every drum have a volume",
-      "the_got": "the core 1107.8498 mm^3, 20 drums"
+      "the_got": "the core 1107.8498 mm^3, 20 drums",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the cell law was applied at every cell",
+      "the_check": "the cell law was applied at every cell",
       "the_expect": "at least 19 cells",
-      "the_got": "19 cells"
+      "the_got": "19 cells",
+      "the_pass": true,
+      "the_how": "the threshold 19"
     }
   ],
   "the_core_volume_mm3": 1107.8498175716015,
@@ -212,5 +216,6 @@
   "the_ratio_min": 1.136390762451948,
   "the_ratio_max": 5.42224007673053,
   "the_stress_min": 8.145671168896133,
-  "the_stress_max": 9.421929451680626
+  "the_stress_max": 9.421929451680626,
+  "the_n_rows": null
 }

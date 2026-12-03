@@ -1,22 +1,28 @@
 {
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 3,
-  "the_n_failures": 0,
+  "the_n_failures": 1,
   "the_self_check": [
     {
-      "the_name": "the moment arm's law is the measured one",
+      "the_check": "the moment arm's law is the measured one",
       "the_expect": "it matches the measurement at the tip",
-      "the_got": "2.7437 mm"
+      "the_got": "2.7437 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the hole's radius is the measured one",
+      "the_check": "the hole's radius is the measured one",
       "the_expect": "it matches the measurement at the tip",
-      "the_got": "2.7486 mm"
+      "the_got": "2.7486 mm",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
     },
     {
-      "the_name": "the total length is reported",
+      "the_check": "the total length is reported",
       "the_expect": "it is over 600 mm",
-      "the_got": "232.2219 mm"
+      "the_got": "232.2219 mm",
+      "the_pass": false,
+      "the_how": "the threshold 600"
     }
   ],
   "the_c_k": 0.0501982097,
@@ -226,5 +232,6 @@
     0.8158220117712189,
     0.8649412749694791
   ],
-  "the_total_length": 232.2218617403668
+  "the_total_length": 232.2218617403668,
+  "the_n_rows": null
 }

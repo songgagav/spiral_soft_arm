@@ -50,6 +50,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 STL = Path(r"E:/Spiral_Robots/参考文件/OpenSpiRobs/02_原始论文与打印模型/"
            r"打印模型/三缆软体臂_拓展模型.STL")
@@ -260,17 +261,21 @@ def main():
         print("  *** MIXED: *** SEE THE NUMBERS ABOVE. ***")
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 3,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the core's centreline was measured",
-             "the_expect": "at least 20 stations",
-             "the_got": "%d stations" % len(cl)},
-            {"the_name": "the units' axes were measured",
-             "the_expect": "at least 19 turns",
-             "the_got": "%d units, %d turns" % (len(axes), len(turns))},
-        ],
+    ck.the_measured(
+        "the core's centreline was measured",
+        "at least 20 stations",
+        "%d stations" % len(cl),
+        20.0, 'ge'),
+    ck.the_measured(
+        "the units' axes were measured",
+        "at least 19 turns",
+        "%d units, %d turns" % (len(axes), len(turns)),
+        19.0, 'ge'),
+],
         "the_centreline": cl,
         "the_max_deviation_mm": max(devs) if devs else None,
         "the_rms_deviation_mm": (math.sqrt(sum(d * d for d in devs) / len(devs))
@@ -280,6 +285,7 @@ def main():
         "the_is_straight": bool(straight),
         "the_is_curled": bool(curled),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

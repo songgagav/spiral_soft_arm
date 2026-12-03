@@ -23,6 +23,7 @@ import _v30_section as sec
 import _v30_area as ar
 import _v30_poly as po
 import v30_const as vconst
+import v30_check as ck
 _KEEP = sec.sys.stdout
 
 HERE = sec.HERE
@@ -119,22 +120,27 @@ def main():
     print()
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 2,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the material between the bore and the slot",
-             "the_expect": "it is measured on every drum",
-             "the_got": "%.4f .. %.4f mm" % (min(gaps), max(gaps))},
-            {"the_name": "the cable hole's own radius",
-             "the_expect": "it is measured on every drum",
-             "the_got": "%.4f .. %.4f mm"
+    ck.the_measured(
+        "the material between the bore and the slot",
+        "it is measured on every drum",
+        "%.4f .. %.4f mm" % (min(gaps), max(gaps)),
+        None, None),
+    ck.the_measured(
+        "the cable hole's own radius",
+        "it is measured on every drum",
+        "%.4f .. %.4f mm"
                        % (min(r["the_hole_r"] for r in rows),
-                          max(r["the_hole_r"] for r in rows))},
-        ],
+                          max(r["the_hole_r"] for r in rows)),
+        None, None),
+],
         "the_rows": rows,
         "the_slot_reaches_the_core": bool(min(gaps) <= 0.05),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print("  wrote %s" % OUT.name)

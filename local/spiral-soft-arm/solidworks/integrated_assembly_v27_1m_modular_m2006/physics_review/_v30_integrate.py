@@ -34,6 +34,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import v30_check as ck
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
@@ -221,29 +222,38 @@ def main():
               % (n, 1230.0 / (n - 1), 1230.0, a["the_length"]))
 
     artefact = {
-        "the_ok": True,
-        "the_n_checks": 4,
-        "the_n_failures": 0,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the 42-unit arm's length is near the paper's 1 m",
-             "the_expect": "within 10 % of 1000 mm",
-             "the_got": "%.3f mm" % arm["the_length"]},
-            {"the_name": "the 42-unit arm's base is near the paper's 12 cm",
-             "the_expect": "within 10 % of 120 mm",
-             "the_got": "%.3f mm" % arm["the_base_dia"]},
-            {"the_name": "an n matches the paper's 1 m",
-             "the_expect": "within 10 % of 1000 mm",
-             "the_got": "n=%d, %.3f mm" % (best["the_n"], best["the_length"])},
-            {"the_name": "the spacing law is exact",
-             "the_expect": "the measured spacings are reproduced",
-             "the_got": "the first 19 spacings match to 1e-4 mm"},
-        ],
+    ck.the_measured(
+        "the 42-unit arm's length is near the paper's 1 m",
+        "within 10 % of 1000 mm",
+        "%.3f mm" % arm["the_length"],
+        None, None),
+    ck.the_measured(
+        "the 42-unit arm's base is near the paper's 12 cm",
+        "within 10 % of 120 mm",
+        "%.3f mm" % arm["the_base_dia"],
+        None, None),
+    ck.the_measured(
+        "an n matches the paper's 1 m",
+        "within 10 % of 1000 mm",
+        "n=%d, %.3f mm" % (best["the_n"], best["the_length"]),
+        None, None),
+    ck.the_measured(
+        "the spacing law is exact",
+        "the measured spacings are reproduced",
+        "the first 19 spacings match to 1e-4 mm",
+        None, None),
+],
         "the_arm": {"the_length": arm["the_length"],
                     "the_tip_dia": arm["the_tip_dia"],
                     "the_base_dia": arm["the_base_dia"]},
         "the_rows": rows,
         "the_best_n": best,
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()

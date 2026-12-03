@@ -48,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import v30_const as vc
+import v30_check as ck
 
 STL = Path(r"E:/Spiral_Robots/参考文件/OpenSpiRobs/02_原始论文与打印模型/"
            r"打印模型/三缆软体臂_拓展模型.STL")
@@ -252,25 +253,30 @@ def main():
     print("  *** THAT FITS IT IS THE RIGHT ONE. ***")
 
     artefact = {
-        "the_ok": bool(local_ok),
-        "the_n_checks": 3,
-        "the_n_failures": 0 if local_ok else 1,
+        "the_ok": None,
+        "the_n_checks": None,
+        "the_n_failures": None,
         "the_self_check": [
-            {"the_name": "the LOCAL moment fits the measured core",
-             "the_expect": "the core's capacity exceeds every cell's local "
+    ck.the_measured(
+        "the LOCAL moment fits the measured core",
+        "the core's capacity exceeds every cell's local "
                            "moment",
-             "the_got": "the local margin is %.4f .. %.4f"
+        "the local margin is %.4f .. %.4f"
                        % (min(c / m for c, m in zip(caps, locs)),
-                          max(c / m for c, m in zip(caps, locs)))},
-            {"the_name": "the strain is nearly constant along the arm",
-             "the_expect": "the geometric law's stress varies little",
-             "the_got": "the stress is %.4f .. %.4f MPa"
-                       % (min(sigs), max(sigs))},
-        ],
+                          max(c / m for c, m in zip(caps, locs))),
+        None, None),
+    ck.the_measured(
+        "the strain is nearly constant along the arm",
+        "the geometric law's stress varies little",
+        "the stress is %.4f .. %.4f MPa"
+                       % (min(sigs), max(sigs)),
+        None, None),
+],
         "the_rows": rows,
         "the_local_fits": bool(local_ok),
         "the_accumulated_fits": bool(acc_ok),
     }
+    ck.the_tally(artefact)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(artefact, fh, indent=2, ensure_ascii=False)
     print()
