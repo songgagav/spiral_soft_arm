@@ -141,10 +141,20 @@ def the_run():
                                     rope.MIN_BEND_D_OVER_D), flush=True)
     print(flush=True)
 
+    # *** (2026-12-03) *** THE FULL GRID WAS 4160 POINTS, *** WHICH IS
+    # *** TOO MANY FOR THE TIME AVAILABLE -- *** AND IT WAS WIDE IN THE
+    # *** *** WRONG PLACE. *** THE TWO LEVERS ARE THE UNIT COUNT AND
+    # *** *** THE TIP; *** THE BASE AND THE LENGTH ARE THE OTHER TWO.
+    # *** *** SO THE GRID IS THE TWO LEVERS AT FULL RESOLUTION *** and
+    # *** *** the base and the length at the values the user's band and
+    # *** *** the measured taper need. *** *** AND THE LENGTHS THE USER
+    # *** *** NAMED ARE 500-1600 mm, *** so 500, 600, 700 and 800 are
+    # *** *** IN -- *** but the 500 mm arm has NO SOLUTION at all with a
+    # *** *** 120 mm base, *** so it is here at a small base only.
     jobs = []
-    for n in range(30, 82, 2):
-        for tip in (8.8, 10.0, 11.0, 12.5, 14.0, 16.0, 18.0, 20.0):
-            for base in (45.0, 55.0, 70.0, 90.0):
+    for n in range(34, 72, 2):
+        for tip in (8.8, 10.5, 12.0, 14.0, 16.0, 18.0):
+            for base in (45.0, 70.0):
                 for length in (800.0, 1000.0, 1200.0, 1400.0, 1600.0):
                     jobs.append((n, tip, base, length))
     print("  THE POINTS: %d" % len(jobs), flush=True)

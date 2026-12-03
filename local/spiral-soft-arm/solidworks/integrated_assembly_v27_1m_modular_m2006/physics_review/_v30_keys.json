@@ -1,10 +1,16 @@
 {
   "the_self_check": [
     {
-      "the_check": "EVERY V30 artefact must carry `the_ok`, `the_n_checks`, `the_n_failures` and `the_self_check`, and its tally must agree with the list -- a missing key reads as a silent PASS",
+      "the_check": "EVERY V30 CHECK ARTEFACT must carry `the_ok`, `the_n_checks`, `the_n_failures` and `the_self_check`, and its tally must agree with the list -- a missing key reads as a silent PASS",
       "the_expect": "0 artefact(s) incomplete",
       "the_got": "1 incomplete: ['_v30_verify.json']",
       "the_pass": false
+    },
+    {
+      "the_check": "the DATA SHARDS are excluded from the convention BY CONTENT, not by a hand-listed set of names -- a shard carries none of the four keys, so it has no verdict to carry",
+      "the_expect": "59 shard(s) excluded, and none of them carries any of the four keys",
+      "the_got": "59 shard(s) excluded: _v30_band_partial.json, _v30_bisect0.json, _v30_bisect1.json, _v30_bisect4.json, _v30_bisect7.json, _v30_candidates.json ...",
+      "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the checker must REJECT an artefact whose checks are filed under the WRONG key -- the ballast's seven checks were once invisible this way",
@@ -26,6 +32,6 @@
     }
   ],
   "the_ok": false,
-  "the_n_checks": 4,
+  "the_n_checks": 5,
   "the_n_failures": 1
 }

@@ -1,7 +1,7 @@
 {
   "the_ok": false,
-  "the_n_checks": 7,
-  "the_n_failures": 3,
+  "the_n_checks": 37,
+  "the_n_failures": 13,
   "the_self_check": [
     {
       "the_name": "the curved drum is ONE solid, holds the core, keeps the channel inside the section, and the channel is clear of the bore",
@@ -11,7 +11,12 @@
     {
       "the_name": "the NEGATIVE CONTROL: a core 0.30 mm fatter must collide with the bore",
       "the_expect": "the collision is > 0 mm3",
-      "the_got": "the boolean FAILED"
+      "the_got": "35855.141591 mm3"
+    },
+    {
+      "the_name": "the END TAPER: the channel must fit inside the section at BOTH end faces of EVERY drum",
+      "the_expect": "0 drums with the channel outside a face",
+      "the_got": "11 of 30 drums have it outside"
     }
   ],
   "the_rows": [
@@ -65,14 +70,196 @@
       "the_n_solids": 1,
       "the_core_in_the_bore_mm3": 0.0,
       "the_channel_outside_mm3": null,
-      "the_channel_volume_mm3": null,
-      "the_channel_in_the_bore_mm3": null,
+      "the_channel_volume_mm3": 0.0,
+      "the_channel_in_the_bore_mm3": 47907.3622631349,
       "the_ok": false
     }
   ],
   "the_control": {
     "the_joint": 28,
-    "the_collision_mm3": null,
-    "the_ok": false
-  }
+    "the_collision_mm3": 35855.14159059571,
+    "the_ok": true
+  },
+  "the_end_taper": [
+    {
+      "the_joint": 0,
+      "the_short_tip_mm": -0.681110186143461,
+      "the_short_root_mm": -0.7844588082719097,
+      "the_ok": true
+    },
+    {
+      "the_joint": 1,
+      "the_short_tip_mm": -0.8172981024262533,
+      "the_short_root_mm": -0.9058848531442951,
+      "the_ok": true
+    },
+    {
+      "the_joint": 2,
+      "the_short_tip_mm": -0.9275772413431715,
+      "the_short_root_mm": -0.9897409731698863,
+      "the_ok": true
+    },
+    {
+      "the_joint": 3,
+      "the_short_tip_mm": -1.006825883116611,
+      "the_short_root_mm": -1.05634121584833,
+      "the_ok": true
+    },
+    {
+      "the_joint": 4,
+      "the_short_tip_mm": -1.070350984951789,
+      "the_short_root_mm": -1.110857364357492,
+      "the_ok": true
+    },
+    {
+      "the_joint": 5,
+      "the_short_tip_mm": -1.122381015805229,
+      "the_short_root_mm": -1.155200739612991,
+      "the_ok": true
+    },
+    {
+      "the_joint": 6,
+      "the_short_tip_mm": -1.164402673746288,
+      "the_short_root_mm": -1.1897690046668732,
+      "the_ok": true
+    },
+    {
+      "the_joint": 7,
+      "the_short_tip_mm": -1.1965879963930348,
+      "the_short_root_mm": -1.2141143275049515,
+      "the_ok": true
+    },
+    {
+      "the_joint": 8,
+      "the_short_tip_mm": -1.2183410976811757,
+      "the_short_root_mm": -1.2272073490757354,
+      "the_ok": true
+    },
+    {
+      "the_joint": 9,
+      "the_short_tip_mm": -1.2285171158357553,
+      "the_short_root_mm": -1.2275458636856982,
+      "the_ok": true
+    },
+    {
+      "the_joint": 10,
+      "the_short_tip_mm": -1.225510647778293,
+      "the_short_root_mm": -1.2131916346072043,
+      "the_ok": true
+    },
+    {
+      "the_joint": 11,
+      "the_short_tip_mm": -1.2072820847823689,
+      "the_short_root_mm": -1.1817687703510522,
+      "the_ok": true
+    },
+    {
+      "the_joint": 12,
+      "the_short_tip_mm": -1.171349733968892,
+      "the_short_root_mm": -1.1304382686295007,
+      "the_ok": true
+    },
+    {
+      "the_joint": 13,
+      "the_short_tip_mm": -1.1147600386807284,
+      "the_short_root_mm": -1.0558553913538375,
+      "the_ok": true
+    },
+    {
+      "the_joint": 14,
+      "the_short_tip_mm": -1.0340415077443872,
+      "the_short_root_mm": -0.9541128158109249,
+      "the_ok": true
+    },
+    {
+      "the_joint": 15,
+      "the_short_tip_mm": -0.9251447669513375,
+      "the_short_root_mm": -0.820670595275022,
+      "the_ok": true
+    },
+    {
+      "the_joint": 16,
+      "the_short_tip_mm": -0.7833694736827006,
+      "the_short_root_mm": -0.6502728551534211,
+      "the_ok": true
+    },
+    {
+      "the_joint": 17,
+      "the_short_tip_mm": -0.6032778230783045,
+      "the_short_root_mm": -0.4368505384566781,
+      "the_ok": true
+    },
+    {
+      "the_joint": 18,
+      "the_short_tip_mm": -0.3785939122748232,
+      "the_short_root_mm": -0.1734085462537287,
+      "the_ok": true
+    },
+    {
+      "the_joint": 19,
+      "the_short_tip_mm": -0.10208677154066592,
+      "the_short_root_mm": 0.14810231383079042,
+      "the_ok": false
+    },
+    {
+      "the_joint": 20,
+      "the_short_tip_mm": 0.234560278186013,
+      "the_short_root_mm": 0.5369419224624679,
+      "the_ok": false
+    },
+    {
+      "the_joint": 21,
+      "the_short_tip_mm": 0.6409199269703372,
+      "the_short_root_mm": 1.0037078402841253,
+      "the_ok": false
+    },
+    {
+      "the_joint": 22,
+      "the_short_tip_mm": 1.127905579990518,
+      "the_short_root_mm": 1.5607605357322392,
+      "the_ok": false
+    },
+    {
+      "the_joint": 23,
+      "the_short_tip_mm": 1.7084577664910618,
+      "the_short_root_mm": 2.2212102207282776,
+      "the_ok": false
+    },
+    {
+      "the_joint": 24,
+      "the_short_tip_mm": 2.395177411360386,
+      "the_short_root_mm": 3.0057700447933904,
+      "the_ok": false
+    },
+    {
+      "the_joint": 25,
+      "the_short_tip_mm": 3.2144321009119032,
+      "the_short_root_mm": 3.90784188688108,
+      "the_ok": false
+    },
+    {
+      "the_joint": 26,
+      "the_short_tip_mm": 4.132902851227016,
+      "the_short_root_mm": 5.081466433518685,
+      "the_ok": false
+    },
+    {
+      "the_joint": 27,
+      "the_short_tip_mm": 5.449407535707692,
+      "the_short_root_mm": 5.848200780970622,
+      "the_ok": false
+    },
+    {
+      "the_joint": 28,
+      "the_short_tip_mm": 5.702816285040342,
+      "the_short_root_mm": 16.514762807806907,
+      "the_ok": false
+    },
+    {
+      "the_joint": 29,
+      "the_short_tip_mm": 23.203563628963572,
+      "the_short_root_mm": 37.88427874525683,
+      "the_ok": false
+    }
+  ]
 }

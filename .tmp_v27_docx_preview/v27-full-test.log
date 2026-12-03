@@ -1,0 +1,136 @@
+test_arm_bounds_and_diameters (test_arm_module.V27ArmCadTests.test_arm_bounds_and_diameters) ... ok
+test_arm_result_names_four_print_segments (test_arm_module.V27ArmCadTests.test_arm_result_names_four_print_segments) ... ok
+test_each_dovetail_has_positive_lock (test_arm_module.V27ArmCadTests.test_each_dovetail_has_positive_lock) ... ok
+test_paper_spiral_unit_profile_is_used (test_arm_module.V27ArmCadTests.test_paper_spiral_unit_profile_is_used) ... ok
+test_three_internal_dovetails_exist (test_arm_module.V27ArmCadTests.test_three_internal_dovetails_exist) ... ok
+test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) ... 
+  test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) (channel='tendon_01') ... FAIL
+  test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) (channel='tendon_02') ... FAIL
+  test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) (channel='tendon_03') ... FAIL
+test_tip_tendon_anchors_are_delivered (test_arm_module.V27ArmCadTests.test_tip_tendon_anchors_are_delivered) ... ok
+test_42_units_span_nominal_one_meter (test_arm_module.V27ArmSegmentationTests.test_42_units_span_nominal_one_meter) ... ok
+test_connector_projection_is_included_in_height_limit (test_arm_module.V27ArmSegmentationTests.test_connector_projection_is_included_in_height_limit) ... ok
+test_four_ranges_cover_each_unit_once (test_arm_module.V27ArmSegmentationTests.test_four_ranges_cover_each_unit_once) ... ok
+test_no_segment_exceeds_print_height (test_arm_module.V27ArmSegmentationTests.test_no_segment_exceeds_print_height) ... ok
+test_segmentation_rejects_impossible_height (test_arm_module.V27ArmSegmentationTests.test_segmentation_rejects_impossible_height) ... ok
+test_alignment_uses_actual_arm_entry_direction (test_drive_and_base.V27DriveAndBaseTests.test_alignment_uses_actual_arm_entry_direction) ... ok
+test_bearing_outer_races_have_fixed_housings (test_drive_and_base.V27DriveAndBaseTests.test_bearing_outer_races_have_fixed_housings) ... ok
+test_c610_not_part_of_removable_plate (test_drive_and_base.V27DriveAndBaseTests.test_c610_not_part_of_removable_plate) ... ok
+test_drive_plate_register_and_dowels_have_fixed_mates (test_drive_and_base.V27DriveAndBaseTests.test_drive_plate_register_and_dowels_have_fixed_mates) ... ok
+test_each_spool_tangent_hits_matching_root_inlet (test_drive_and_base.V27DriveAndBaseTests.test_each_spool_tangent_hits_matching_root_inlet) ... ok
+test_motor_removal_does_not_remove_or_unseat_shafts (test_drive_and_base.V27DriveAndBaseTests.test_motor_removal_does_not_remove_or_unseat_shafts) ... ok
+test_plan_and_side_alignment_both_pass (test_drive_and_base.V27DriveAndBaseTests.test_plan_and_side_alignment_both_pass) ... ok
+test_root_fastener_axes_are_open_through_fixed_base (test_drive_and_base.V27DriveAndBaseTests.test_root_fastener_axes_are_open_through_fixed_base) ... ok
+test_rotating_spools_clear_stationary_seals_and_labyrinths (test_drive_and_base.V27DriveAndBaseTests.test_rotating_spools_clear_stationary_seals_and_labyrinths) ... ok
+test_spool_axis_is_perpendicular_to_tendon_direction (test_drive_and_base.V27DriveAndBaseTests.test_spool_axis_is_perpendicular_to_tendon_direction) ... ok
+test_spools_shafts_bearings_and_seals_belong_to_fixed_base (test_drive_and_base.V27DriveAndBaseTests.test_spools_shafts_bearings_and_seals_belong_to_fixed_base) ... ok
+test_three_motors_share_one_removable_plate (test_drive_and_base.V27DriveAndBaseTests.test_three_motors_share_one_removable_plate) ... ok
+test_three_v26_coordinate_deltas_are_recorded (test_drive_and_base.V27DriveAndBaseTests.test_three_v26_coordinate_deltas_are_recorded) ... ok
+test_top_plate_envelope_is_250_mm (test_drive_and_base.V27DriveAndBaseTests.test_top_plate_envelope_is_250_mm) ... ok
+test_wet_spools_clear_root_flange (test_drive_and_base.V27DriveAndBaseTests.test_wet_spools_clear_root_flange) ... ok
+test_capacity_below_required_travel_is_not_qualified (test_engineering_audit.V27EngineeringBoundaryTests.test_capacity_below_required_travel_is_not_qualified) ... ok
+test_nonpositive_efficiency_is_rejected (test_engineering_audit.V27EngineeringBoundaryTests.test_nonpositive_efficiency_is_rejected) ... ok
+test_report_never_claims_hardware_validation (test_engineering_audit.V27EngineeringBoundaryTests.test_report_never_claims_hardware_validation) ... ok
+test_seal_and_tendon_friction_are_never_omitted (test_engineering_audit.V27EngineeringBoundaryTests.test_seal_and_tendon_friction_are_never_omitted) ... ok
+test_unknown_displacement_uses_worst_case_one_kg_weight (test_engineering_audit.V27EngineeringBoundaryTests.test_unknown_displacement_uses_worst_case_one_kg_weight) ... ok
+test_force_equals_torque_over_effective_radius_after_losses (test_engineering_audit.V27EngineeringFormulaTests.test_force_equals_torque_over_effective_radius_after_losses) ... ok
+test_path_difference_from_sampled_centerlines (test_engineering_audit.V27EngineeringFormulaTests.test_path_difference_from_sampled_centerlines) ... ok
+test_root_moment_from_force_and_lever_arm (test_engineering_audit.V27EngineeringFormulaTests.test_root_moment_from_force_and_lever_arm) ... ok
+test_spool_capacity_includes_twenty_percent_margin (test_engineering_audit.V27EngineeringFormulaTests.test_spool_capacity_includes_twenty_percent_margin) ... ok
+test_all_sources_exist (test_parameters.V27ParameterContractTests.test_all_sources_exist) ... ok
+test_candidate_identity_and_version_boundary (test_parameters.V27ParameterContractTests.test_candidate_identity_and_version_boundary) ... ok
+test_modular_interface_contract (test_parameters.V27ParameterContractTests.test_modular_interface_contract) ... ok
+test_paper_geometry_contract (test_parameters.V27ParameterContractTests.test_paper_geometry_contract) ... ok
+test_water_and_payload_contract (test_parameters.V27ParameterContractTests.test_water_and_payload_contract) ... ok
+test_arm_capture_sleeve_transfers_load_without_gap (test_root_quick_change.V27RootQuickChangeTests.test_arm_capture_sleeve_transfers_load_without_gap) ... ok
+test_flange_envelope_within_180 (test_root_quick_change.V27RootQuickChangeTests.test_flange_envelope_within_180) ... ok
+test_register_sets_centering_not_screws (test_root_quick_change.V27RootQuickChangeTests.test_register_sets_centering_not_screws) ... ok
+test_six_m5_holes_on_160_pcd (test_root_quick_change.V27RootQuickChangeTests.test_six_m5_holes_on_160_pcd) ... ok
+test_terminal_blocks_clear_the_tpu_root (test_root_quick_change.V27RootQuickChangeTests.test_terminal_blocks_clear_the_tpu_root) ... ok
+test_terminal_entry_direction_comes_from_actual_channel (test_root_quick_change.V27RootQuickChangeTests.test_terminal_entry_direction_comes_from_actual_channel) ... ok
+test_terminal_secondary_retention_exists (test_root_quick_change.V27RootQuickChangeTests.test_terminal_secondary_retention_exists) ... ok
+test_three_tendon_terminals_are_keyed (test_root_quick_change.V27RootQuickChangeTests.test_three_tendon_terminals_are_keyed) ... FAIL
+test_tool_clearance_for_all_fasteners (test_root_quick_change.V27RootQuickChangeTests.test_tool_clearance_for_all_fasteners) ... ok
+test_two_dowels_are_asymmetric (test_root_quick_change.V27RootQuickChangeTests.test_two_dowels_are_asymmetric) ... ok
+test_all_service_fasteners_have_tool_envelopes (test_v27_integration.V27IntegrationTests.test_all_service_fasteners_have_tool_envelopes) ... ok
+test_arm_can_translate_out_after_fasteners_and_terminals_removed (test_v27_integration.V27IntegrationTests.test_arm_can_translate_out_after_fasteners_and_terminals_removed) ... ok
+test_audit_contains_alignment_load_and_source_sections (test_v27_integration.V27IntegrationTests.test_audit_contains_alignment_load_and_source_sections) ... ok
+test_clean_checkout_electronics_selection_avoids_ignored_dependencies (test_v27_integration.V27IntegrationTests.test_clean_checkout_electronics_selection_avoids_ignored_dependencies) ... ok
+test_drive_plate_can_translate_out_after_couplings_released (test_v27_integration.V27IntegrationTests.test_drive_plate_can_translate_out_after_couplings_released) ... ok
+test_export_creates_four_named_step_outputs (test_v27_integration.V27IntegrationTests.test_export_creates_four_named_step_outputs) ... ok
+test_export_preflight_rejects_forbidden_collision (test_v27_integration.V27IntegrationTests.test_export_preflight_rejects_forbidden_collision) ... ok
+test_fixed_and_removable_ownership_survives_integration (test_v27_integration.V27IntegrationTests.test_fixed_and_removable_ownership_survives_integration) ... ok
+test_fixed_shafts_remain_supported_in_drive_removed_state (test_v27_integration.V27IntegrationTests.test_fixed_shafts_remain_supported_in_drive_removed_state) ... ok
+test_four_review_images_are_nonempty (test_v27_integration.V27IntegrationTests.test_four_review_images_are_nonempty) ... FAIL
+test_full_step_readback_has_valid_solids_and_bounds (test_v27_integration.V27IntegrationTests.test_full_step_readback_has_valid_solids_and_bounds) ... ok
+test_no_component_name_uses_m3508 (test_v27_integration.V27IntegrationTests.test_no_component_name_uses_m3508) ... ok
+test_no_forbidden_solid_intersections (test_v27_integration.V27IntegrationTests.test_no_forbidden_solid_intersections) ... ok
+test_required_three_module_components_exist (test_v27_integration.V27IntegrationTests.test_required_three_module_components_exist) ... ok
+test_same_group_and_rotating_pairs_are_audited (test_v27_integration.V27IntegrationTests.test_same_group_and_rotating_pairs_are_audited) ... ok
+test_status_is_candidate_not_release (test_v27_integration.V27IntegrationTests.test_status_is_candidate_not_release) ... ok
+test_v25_electronics_are_selected_without_m3508_drive (test_v27_integration.V27IntegrationTests.test_v25_electronics_are_selected_without_m3508_drive) ... ok
+test_v26_outputs_are_not_modified (test_v27_integration.V27IntegrationTests.test_v26_outputs_are_not_modified) ... ok
+test_polar_center_uses_standard_xy_rotation (test_v27_integration.V27PlacementHelperTests.test_polar_center_uses_standard_xy_rotation) ... ok
+test_step_headers_use_frozen_timestamp (test_v27_integration.V27StepDeterminismTests.test_step_headers_use_frozen_timestamp) ... ok
+test_delivery_manifest_is_complete_and_hashes_match (test_v27_integration.V27ZZDeliveryTests.test_delivery_manifest_is_complete_and_hashes_match) ... FAIL
+test_readme_lists_arm_and_drive_swap_sequences (test_v27_integration.V27ZZDeliveryTests.test_readme_lists_arm_and_drive_swap_sequences) ... ok
+test_readme_lists_unverified_physical_gates (test_v27_integration.V27ZZDeliveryTests.test_readme_lists_unverified_physical_gates) ... ok
+test_root_readme_links_v27_without_replacing_v26 (test_v27_integration.V27ZZDeliveryTests.test_root_readme_links_v27_without_replacing_v26) ... ok
+
+======================================================================
+FAIL: test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) (channel='tendon_01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\test_arm_module.py", line 123, in test_three_tendon_channels_are_continuous
+    self.assertEqual(len(hits), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) (channel='tendon_02')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\test_arm_module.py", line 123, in test_three_tendon_channels_are_continuous
+    self.assertEqual(len(hits), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_three_tendon_channels_are_continuous (test_arm_module.V27ArmCadTests.test_three_tendon_channels_are_continuous) (channel='tendon_03')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\test_arm_module.py", line 123, in test_three_tendon_channels_are_continuous
+    self.assertEqual(len(hits), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_three_tendon_terminals_are_keyed (test_root_quick_change.V27RootQuickChangeTests.test_three_tendon_terminals_are_keyed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\test_root_quick_change.py", line 95, in test_three_tendon_terminals_are_keyed
+    self.assertAlmostEqual(terminal.axis_direction[0], expected[0], places=7)
+AssertionError: -1.0 != 1.0 within 7 places (2.0 difference)
+
+======================================================================
+FAIL: test_four_review_images_are_nonempty (test_v27_integration.V27IntegrationTests.test_four_review_images_are_nonempty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\test_v27_integration.py", line 286, in test_four_review_images_are_nonempty
+    self.assertGreaterEqual(image.height, 800)
+AssertionError: 715 not greater than or equal to 800
+
+======================================================================
+FAIL: test_delivery_manifest_is_complete_and_hashes_match (test_v27_integration.V27ZZDeliveryTests.test_delivery_manifest_is_complete_and_hashes_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\test_v27_integration.py", line 68, in test_delivery_manifest_is_complete_and_hashes_match
+    self.assertEqual(set(paths), expected)
+AssertionError: Items in the first set but not the second:
+'local/spiral-soft-arm/solidworks/electronics_enclosure_v25_power_input_and_m28/parameters.json'
+'local/spiral-soft-arm/solidworks/electronics_enclosure_v24_selected_hardware/parameters.json'
+'local/spiral-soft-arm/solidworks/electronics_enclosure_v25_power_input_and_m28/generate_power_input.py'
+'local/spiral-soft-arm/solidworks/integrated_assembly_v26_arm_and_v25_electronics/parameters.json'
+'v27_electronics_snapshot/v25_M28_service_clearance.step'
+
+----------------------------------------------------------------------
+Ran 75 tests in 139.931s
+
+FAILED (failures=6)
