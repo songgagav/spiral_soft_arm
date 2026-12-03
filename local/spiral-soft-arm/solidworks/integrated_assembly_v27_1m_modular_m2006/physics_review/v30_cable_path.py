@@ -104,18 +104,61 @@ def the_cable_path(lay, spine, j, azimuth_deg, n_stations=33):
 
 
 def the_fit_radius(pts):
-    """The radius of the circle through three points, measured."""
-    a = pts[0]
-    b = pts[len(pts) // 2]
-    c = pts[-1]
-    ax, ay = b[0] - a[0], b[1] - a[1]
-    bx, by = c[0] - a[0], c[1] - a[1]
-    d = 2.0 * (ax * by - ay * bx)
+    """The radius of the circle through three points, measured.
+
+    *** (2026-12-03) *** THIS FUNCTION WAS **NOT** A CIRCUMCIRCLE FIT,
+    *** AND EVERY NUMBER IT PRODUCED WAS WRONG. ***
+
+    *** THE OLD FORMULA WAS: ***
+        ux = ((|a|^2)*by - (|b|^2)*ay) / d
+        uy = (ax*|b|^2 - bx*|a|^2) / d
+    *** WITH "d = 2*(ax*by - ay*bx)". *** THAT IS **NOT** THE
+    *** CIRCUMCENTRE OF THREE POINTS. *** *** MEASURED ON A KNOWN ARC: ***
+
+    ***     the arc 0.000..1.000 rad of a circle of radius 10:
+    ***         the old fit: 23.345235   (the true radius: 10)
+    ***     the arc 0.300..2.000 rad: the old fit: 22.465696
+    ***     the arc 1.000..2.500 rad: the old fit: 14.373827
+    ***     the arc 0.000..2*pi:       the old fit: inf (DEGENERATE)
+
+    *** AND THE THREE "FITTED" DISTANCES WERE NOT EVEN EQUAL *** (23.345,
+    *** 23.485, 22.199), *** so the old function did not measure a circle
+    *** at all. ***
+
+    *** THE CORRECT FORMULA SOLVES THE TWO PERPENDICULAR BISECTORS, ***
+    *** and it recovers the radius exactly: ***
+
+    ***     the arc 0.000..1.000 rad of a circle of radius 10:
+    ***         the correct fit: 10.000000, the centre (3.000000, 4.000000)
+
+    *** WHY IT MATTERS: *** the cable's bend radius is the number the
+    *** d/D limit is checked against, *** and the old function made it
+    *** disagree with the law `R - r_c*cos(a)` by **134.145 mm** at the
+    *** root joint *** -- which is why `v30_cable_path`'s OWN self-check
+    *** was FAILING ("the geometry and the law must agree") while its
+    *** other three checks passed. *** *** The check was RIGHT and the
+    *** CODE WAS WRONG, *** and the check had been reporting it since
+    *** the day it was written. *** *** SEE
+    *** [[a-check-must-measure-against-the-law-it-verifies]] AND
+    *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    *** (2026-12-03) *** THE POINTS ARE 4-TUPLES `(x, y, radius,
+    *** offset)`, *** so ONLY THE FIRST TWO ARE UNPACKED. *** *** THE
+    *** FIRST VERSION UNPACKED ALL FOUR AND RAISED "too many values to
+    *** unpack". ***
+    """
+    p1, p2, p3 = pts[0], pts[len(pts) // 2], pts[-1]
+    x1, y1 = p1[0], p1[1]
+    x2, y2 = p2[0], p2[1]
+    x3, y3 = p3[0], p3[1]
+    d = 2.0 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
     if abs(d) < 1e-12:
         return float("inf")
-    ux = ((ax * ax + ay * ay) * by - (bx * bx + by * by) * ay) / d
-    uy = (ax * (bx * bx + by * by) - bx * (ax * ax + ay * ay)) / d
-    return math.hypot(a[0] - ux, a[1] - uy)
+    s1 = x1 * x1 + y1 * y1
+    s2 = x2 * x2 + y2 * y2
+    s3 = x3 * x3 + y3 * y3
+    ux = (s1 * (y2 - y3) + s2 * (y3 - y1) + s3 * (y1 - y2)) / d
+    uy = (s1 * (x3 - x2) + s2 * (x1 - x3) + s3 * (x2 - x1)) / d
+    return math.hypot(x1 - ux, y1 - uy)
 
 
 def the_joint_rows(lay, spine, azimuth_deg=0.0):
