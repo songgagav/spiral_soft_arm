@@ -146,19 +146,47 @@ def the_true_section():
     """
     with open(POLY_JSON, encoding="utf-8") as fh:
         d = json.load(fh)
+    # *** (2026-12-04) *** THE POINTS ARE **ALREADY** IN THE **CORE's
+    # *** FRAME. *** *** THE PREVIOUS VERSION **SUBTRACTED** THE AXIS
+    # *** **AGAIN**, *** WHICH MOVED EVERYTHING **966 mm** AWAY AND MADE
+    # *** ALL **FOUR** HOLES LOOK LIKE CABLES (*** AND GAVE THEM ALL THE
+    # *** SAME AZIMUTH ***). *** *** THE TELL: *** THE OUTER's POINTS ARE
+    # *** WITHIN **7.3 mm** OF THE ORIGIN, *** NOT OF THE AXIS. ***
     ay, az = d["the_axis"]
-    outer = [(p[0] - ay, p[1] - az) for p in d["the_outer"]]
+    outer = [(p[0], p[1]) for p in d["the_outer"]]
     holes = []
     for h in d["the_holes"]:
-        holes.append([(p[0] - ay, p[1] - az) for p in h["the_pts"]])
-    # *** THE BORE IS THE **SMALLEST** HOLE, *** AND THE **THREE** CABLE
-    # *** HOLES ARE THE REST. *** (THE BORE IS THE **CORE's** OWN.)
-    holes.sort(key=lambda h: abs(po.the_polygon_area(h)))
-    bore = holes[0]
-    cables = holes[1:]
+        holes.append([(p[0], p[1]) for p in h["the_pts"]])
+    # *** THE BORE IS THE HOLE **ON** THE AXIS (*** ITS CENTRE's DISTANCE
+    # *** IS **UNDER 0.1 mm** ***), *** AND THE **THREE** CABLE HOLES ARE
+    # *** THE REST. *** (THE BORE IS THE **CORE's** OWN.)
+    #: *** *** AND **NOT** "THE SMALLEST HOLE": *** THE BORE IS **BIGGER**
+    #: *** *** THAN THE CABLE HOLE (*** 0.82 mm AGAINST 0.62 mm AT UNIT
+    #: *** *** 8 ***), *** SO THE "SMALLEST" RULE **SWAPPED** THEM. *** SEE
+    #: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+    #: *** *** AND THE THRESHOLD MUST NOT BE **TOO TIGHT**, *** AND THE
+    #: *** *** DISTANCE MUST BE TAKEN FROM **THE AXIS**, *** NOT FROM THE
+    #: *** *** ORIGIN: *** THE SECTION's ORIGIN IS **966 mm** AWAY FROM
+    #: *** *** THE CORE's AXIS, *** SO THE DISTANCE FROM THE ORIGIN
+    #: *** *** MEASURED **966 mm** FOR THE BORE, *** AND THE CLASSIFIER
+    #: *** *** FOUND **FOUR** "CABLES" AND **ZERO** BORES. *** *** AND THE
+    #: *** *** **ROBUST** RULE IS **THE ONE **NEAREST** THE AXIS**, *** AND
+    #: *** *** THE CABLE HOLES ARE ALL **MORE THAN 5 mm** OUT, *** SO THE
+    #: *** *** SEPARATION IS **30x**.
+    def the_dist(h):
+        n = len(h)
+        cy = sum(p[0] for p in h) / n
+        cz = sum(p[1] for p in h) / n
+        return math.hypot(cy, cz)
+
+    def the_is_bore(h):
+        return the_dist(h) < 2.0
+
+    cables = sorted((h for h in holes if not the_is_bore(h)), key=the_dist)
+    bore = min(holes, key=the_dist)
     return {"the_outer": outer, "the_bore": bore, "the_cables": cables,
             "the_r_out": d["the_r_out"], "the_r_bore": d["the_r_in"],
-            "the_area": d["the_area"]}
+            "the_area": d["the_area"], "the_axis": (0.0, 0.0)}
 
 
 def the_scaled_boundary(secn, r_out, r_core):
@@ -306,32 +334,107 @@ def build_barrel_drum(station, r_core_j, r_core_j1, secn):
 def build_barrel_drum_cut(station, r_core_j, r_core_j1, secn):
     """THE AUTHOR's DRUM, WITH THE **THREE CABLE HOLES** CUT THROUGH.
 
-    *** AND THE HOLES ARE **SCALED WITH THE DRUM** (*** THE SAME AFFINE MAP
-    *** *** AS THE OUTER ***), *** WHICH IS **MEASURED**: *** THE CABLE
-    *** *** HOLE's RADIUS RUNS **0.537 mm** AT THE TIP TO **0.874 mm** AT THE
-    *** *** ROOT (*** AND THE FILAMENT IS **1.75 mm** IN DIAMETER, *** SO
-    *** *** THE HOLE IS **TOO SMALL FOR THE CABLE** *** -- *** A REAL FINDING
-    *** *** AND THE AUTHOR's OWN HOLE IS FOR A **THINNER** LINE ***).
+    *** AND THE HOLES ARE **THE MEASURED ONES**: *** THE HOLE's **CENTRE**
+    *** IS AT `vconst.the_cable_moment_arm(x)` (*** **2.7 - 13.6 mm** ON
+    *** THE AUTHOR's OWN ARM ***), *** AND ITS **OWN** RADIUS IS AT
+    *** `vconst.the_cable_hole_radius(x)` (*** **0.54 - 0.87 mm** ***), *** AND
+    *** BOTH ARE **EXACTLY LINEAR IN x** (*** SEE
+    *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] ***). *** ***
+
+    *** AND THE **AXIS** OF EACH HOLE **SWEEPS** WITH THE ARM, *** SO THE
+    *** CUTTER IS A **LOFT** ALONG THE HOLE's OWN PATH, *** NOT A
+    *** STRAIGHT CYLINDER.
+
+    *** AND THE FILAMENT IS **1.75 mm** IN DIAMETER, *** WHILE THE
+    *** MEASURED HOLE IS **0.54 - 0.87 mm** IN RADIUS, *** SO **NONE** OF
+    *** THE AUTHOR's **20** HOLES PASSES THE PROJECT's LINE. *** *** AND
+    *** THERE IS **1.720 mm** OF MATERIAL BETWEEN THE BORE AND THE HOLE's
+    *** INNER EDGE AT THE TIP, *** SO THE HOLE **CAN** BE ENLARGED, *** AND
+    *** THE CABLE MAY BE **THICKENED** IN PLACE. *** (AN EARLIER VERSION
+    *** OF THIS NOTE SAID THE HOLE WAS TANGENT TO THE CORE AND COULD NOT
+    *** BE ENLARGED INWARD; *** THAT WAS AN ARTEFACT OF THE MISLABELLED
+    *** `the_r` FIELD.)
     """
     solid = build_barrel_drum(station, r_core_j, r_core_j1, secn)
     length = station["the_len"]
     x0 = station["the_x"] - 0.5 * length
     cutters = []
     n_st = N_STATIONS
+    #: *** THE **TAPER's** FRACTIONS, *** THE SAME TWO THE OUTER's PROFILE
+    #: *** USES (*** SEE `the_barrel_radius` ***). *** *** THE AUTHOR's
+    #: *** CABLE HOLE **EXISTS ONLY IN THE PLATEAU**: *** IN THE TIP's AND
+    #: *** THE ROOT's TAPER THE DRUM HAS **ONE** HOLE (*** THE BORE ***),
+    #: *** I.E. **THE CABLE's CHANNEL **MERGES** WITH THE CORE's BORE.
+    #: *** *** THAT IS HOW THE CABLE CROSSES A **0.4 mm** GAP WHILE THE
+    #: *** BARREL's RADIUS COLLAPSES TO **1.3 mm**. *** *** IT WAS
+    #: *** MEASURED IN `_v30_cablepath2.py`.
     for ci in range(len(secn["the_cables"])):
         wires = []
         for k in range(n_st):
             xl = length * k / (n_st - 1)
             x = x0 + xl
+            f = xl / max(1e-9, length)
             r_core = (r_core_j + (r_core_j1 - r_core_j)
                       * (xl / max(1e-9, length)))
-            r_out = the_barrel_radius(station["the_r_out"], r_core, xl, length)
-            _o, _b, cabs = the_scaled_boundary(secn, r_out, r_core)
-            wires.append(cad._wire(cabs[ci], x))
+            # *** THE HOLE's OWN CENTRE AND RADIUS, AT THIS x. ***
+            c_here = vconst.the_cable_moment_arm(x)
+            r_here = vconst.the_cable_hole_radius(x)
+            # *** THE HOLE's **AZIMUTH**: *** THE **AUTHOR's OWN** THREE
+            # *** LOBES, *** FROM THE MEASURED SECTION. *** THE LOOP IS IN
+            # *** THE **CORE's FRAME**, *** SO THE AZIMUTH IS `atan2(cz,cy)`.
+            az = the_cable_azimuth(secn["the_cables"][ci])
+            # *** IN THE **TAPER**, *** THE HOLE **MERGES** WITH THE BORE:
+            # *** ITS CENTRE MOVES **IN** TO THE AXIS AND ITS RADIUS
+            # *** **GROWS** TO MEET IT. *** (A TANGENT CIRCLE ON THE AXIS
+            # *** WOULD CUT A **KEYHOLE**, *** WHICH IS **NOT** WHAT THE
+            # *** AUTHOR's DRUM HAS *** -- *** HIS DRUM HAS **ONE** HOLE
+            # *** THERE ***.)
+            if f < TAPER_TIP_FRAC or f > TAPER_ROOT_FRAC:
+                # *** **NO** CUTTER HERE: *** THE HOLE DOES **NOT** EXIST
+                # *** IN THE TAPER ***.
+                continue
+            # *** A **TRUE CIRCLE**: *** THE FIRST VERSION WROTE
+            # *** `rr*cos(az + r*sin(a)/c)`, *** WHICH IS **NOT** A CIRCLE
+            # *** BUT A **SPIRAL** (*** AND IT PRODUCED A **NULL** BOOLEAN
+            # *** ***). *** THE CIRCLE IS IN THE **(y, z)** PLANE, *** AND
+            # *** THE AXIS IS ALONG **x**, *** SO A POINT ON IT IS
+            # *** `(c*cos(az) + r*cos(a), c*sin(az) + r*sin(a))`.
+            pts = []
+            for j in range(24):
+                a = 2.0 * math.pi * j / 24.0
+                pts.append((c_here * math.cos(az) + r_here * math.cos(a),
+                            c_here * math.sin(az) + r_here * math.sin(a)))
+            wires.append(cad._wire(pts, x))
+        if len(wires) < 2:
+            continue
         cutters.append(cad.cq.Solid.makeLoft(wires, ruled=True))
     for c in cutters:
-        solid = solid.cut(cad.cq.Workplane(obj=c))
+        # *** THE CUTTER IS A **SOLID**, *** AND `cut` TAKES A **SOLID**
+        # *** (*** NOT A WORKPLANE ***), *** SO **NOT** WRAP IT. *** THE
+        # *** FIRST ATTEMPT DID, *** AND IT RAISED `AttributeError:
+        # *** 'Workplane' object has no attribute 'wrapped'`.
+        # *** *** AND A **FAILED** OCC BOOLEAN RETURNS A **NULL** SHAPE,
+        # *** NOT AN ERROR (*** SEE [[a-failed-occt-boolean-is-not-zero]]
+        # *** ***), *** SO THE NULL MUST BE **CHECKED**, *** OR THE
+        # *** DRUM COMES BACK **SOLID** AND THE VOLUME READS **TOO BIG**.
+        out = solid.cut(c)
+        if out is None or not out.isValid():
+            raise RuntimeError("the cable hole's cut failed on drum %d"
+                               % station.get("the_unit", "?"))
+        solid = out
     return solid
+
+
+def the_cable_azimuth(cable_loop):
+    """THE HOLE's **AZIMUTH** IN THE **CORE's FRAME**, FROM ITS LOOP.
+
+    *** THE LOOP IS IN THE **CORE's FRAME** (*** CENTRED ON THE AXIS
+    *** ***), *** SO THE AZIMUTH IS `atan2(cz, cy)`.
+    """
+    n = len(cable_loop)
+    cy = sum(p[0] for p in cable_loop) / n
+    cz = sum(p[1] for p in cable_loop) / n
+    return math.atan2(cz, cy)
 
 
 def build_the_arm(n_units=None, theta_deg=None, scale=None):
@@ -347,7 +450,12 @@ def build_the_arm(n_units=None, theta_deg=None, scale=None):
     for j in range(len(st) - 1):
         s = dict(st[j])
         s["the_len"] = st[j]["the_len"]
-        solids.append(build_barrel_drum(s, r_core[j], r_core[j + 1], secn))
+        # *** (2026-12-04) *** THE **THREE CABLE HOLES** ARE **CUT** NOW,
+        # *** NOT JUST MEASURED. *** *** AND THEY ARE CUT AT THE
+        # *** **MEASURED** CENTRE AND RADIUS, *** NOT AT THE **SCALED**
+        # *** SECTION's. *** SEE
+        # *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+        solids.append(build_barrel_drum_cut(s, r_core[j], r_core[j + 1], secn))
     return solids, st, r_core, secn
 
 

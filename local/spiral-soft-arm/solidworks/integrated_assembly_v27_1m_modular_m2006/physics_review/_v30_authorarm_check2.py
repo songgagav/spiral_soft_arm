@@ -66,7 +66,13 @@ def main():
         station = {"the_x": xm, "the_len": L,
                    "the_r_out": vconst.the_plateau_radius(xm)}
         r_core = dz.K_CORE * xm + dz.C_CORE
-        cad_solid = aa.build_barrel_drum(station, r_core, r_core, secn)
+        # *** (2026-12-04) *** THE **CUT** DRUM, *** WITH THE **THREE**
+        # *** CABLE HOLES ***, *** IS THE **SHARPER** TEST: *** THE
+        # *** AUTHOR's STL's DRUMS **HAVE** THE HOLES, *** SO THE
+        # *** UN-CUT CAD's DRUM WAS **ALREADY** **OVER** ITS VOLUME BY
+        # *** THE HOLE's VOLUME. *** *** AND THE HOLES ARE CUT AT THE
+        # *** **MEASURED** CENTRE AND RADIUS.
+        cad_solid = aa.build_barrel_drum_cut(station, r_core, r_core, secn)
         v_cad = cad_solid.Volume()
         v_stl = the_stl_volume(tris, comp)
         a_cad = v_cad / L

@@ -367,9 +367,14 @@ def the_cable_hole_radius(x):
     *** DIAMETER, *** FOR THE **TIP's** HOLE IS ONLY **0.537 mm** IN
     *** RADIUS. *** *** SO THE PROJECT's **1.75 mm** FILAMENT **DOES NOT
     *** PASS** THE AUTHOR's **TIP**: *** **20 OF 20** OF HIS DRUMS's HOLES
-    *** ARE **TOO SMALL** FOR IT. *** *** THE **FIX** IS TO **THIN** THE
-    *** CABLE, *** NOT TO **ENLARGE** THE HOLE, *** FOR THE HOLE IS
-    *** **TANGENT** TO THE CORE AND THERE IS **NO ROOM** INWARD.
+    *** ARE **TOO SMALL** FOR IT. *** *** AND THE HOLE **CAN** BE
+    *** ENLARGED: *** THERE IS **1.720 mm** OF MATERIAL BETWEEN THE
+    *** BORE AND THE HOLE's INNER EDGE AT THE TIP, *** SO THE CABLE MAY
+    *** BE **THICKENED** IN PLACE RATHER THAN THINNED. *** *** (AN EARLIER
+    *** VERSION OF THIS NOTE SAID THE HOLE WAS **TANGENT** TO THE CORE
+    *** AND COULD **NOT** BE ENLARGED INWARD; *** THAT WAS AN ARTEFACT
+    *** OF THE **MISLABELLED** `the_r` FIELD. *** SEE
+    *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].)
     """
     return CABLE_HOLE_R_K * x + CABLE_HOLE_R_C
 
