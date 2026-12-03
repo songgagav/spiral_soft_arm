@@ -1047,7 +1047,7 @@ class the_bore_law_cached:
 # *** caches are ignored and re-solved. *** They are cheap to re-solve
 # *** now -- the solver is about 1500x faster than when they were
 # *** written. *** See [[the-solver-was-a-nested-fixed-point]].
-THE_CACHE_VERSION = "2026-12-03-the-design-point-moved-to-30-units-1800mm"
+THE_CACHE_VERSION = "2026-12-03-the-stamps-base-must-match-the-layouts"
 
 
 def the_design_stamp(n_units=None, dtheta_deg=None, tip_dia_mm=None,
@@ -1082,7 +1082,18 @@ def the_design_stamp(n_units=None, dtheta_deg=None, tip_dia_mm=None,
                           else float(length_mm)),
         "the_gap_drum_k": (vconst.GAP_DRUM_K if gap_drum_k is None
                            else float(gap_drum_k)),
-        "the_base_dia_mm": (v29_arm.BASE_DIA_MM if base_dia_mm is None
+        # *** (2026-12-03) *** IT USED TO READ "v29_arm.BASE_DIA_MM",
+        # *** *** WHICH IS THE V29's 120 mm, *** WHILE THE LAYOUT NOW
+        # *** *** READS "vconst.BASE_DIA_MM" (105 mm). *** *** SO THE
+        # *** *** STAMP SAID 120 WHILE THE GEOMETRY USED 105 -- *** AND
+        # *** *** THE STAMP IS THE CACHE's KEY, *** so THE CACHE WAS
+        # *** *** KEYED ON A NUMBER THE LAYOUT NEVER USED. *** *** THE
+        # *** *** STAMP IS A PROMISE ABOUT WHICH DESIGN THE ARTEFACT
+        # *** *** IS, *** AND HERE THE PROMISE WAS FALSE. *** *** SEE
+        # *** *** [[a-cache-is-blind-to-a-global]] AND
+        # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-
+        # *** *** make-it-an-import]].
+        "the_base_dia_mm": (vconst.BASE_DIA_MM if base_dia_mm is None
                             else float(base_dia_mm)),
     }
 
