@@ -118,6 +118,19 @@ _FAILURE_WORDS = (
 )
 
 
+#: THE PROSE THAT SAYS "**ZERO** FAILURES", *** WHICH IS **SUCCESS**. ***
+_ZERO_FAILURE_PROSE = (
+    "0 failures", "0 failed", "no failures", "none failed",
+    "0 failure",
+)
+
+
+#: THE MARKERS THAT END THE **MEASUREMENT**. *** AFTER ONE OF THESE THE
+#: PROSE IS **CONTEXT** AND NOT A **VERDICT**. ***
+_CONTEXT_MARKERS = (
+    " (the ", " -- the ", "; the ", ", the ",
+)
+
 def _the_prose_reports_a_failure(got):
     """DOES THE **PROSE** REPORT A **FAILURE**?
 
@@ -134,7 +147,36 @@ def _the_prose_reports_a_failure(got):
     *** ARTEFACTS, *** AND THE ARTEFACT IS WHAT A READER READS. ***
     """
     s = str(got).lower()
-    return any(w in s for w in _FAILURE_WORDS)
+    for z in _ZERO_FAILURE_PROSE:
+        if z in s:
+            return False
+    # *** ONLY THE **LEADING** PART COUNTS: *** THE REST IS **CONTEXT**.
+    lead = s
+    for m in _CONTEXT_MARKERS:
+        i = lead.find(m)
+        if i >= 0:
+            lead = lead[:i]
+    return any(w in lead for w in _FAILURE_WORDS)
+
+def the_guarded(check, expect, got, ok):
+    """ONE **CHECKED** ENTRY: *** THE VERDICT IS **GUARDED**. ***
+
+    *** (2026-12-05) *** THIS IS THE **SHARED** FORM OF THE GUARD, *** AND
+    *** IT IS FOR THE PRODUCERS THAT STILL BUILD THEIR OWN `add()`. ***
+    *** *** AND THE GUARD IS **THE SAME** ONE `the_measured` USES: *** IF
+    *** *** THE **PROSE** REPORTS A **FAILURE**, *** THE VERDICT **MUST**
+    *** *** BE **FALSE**. *** *** SEE [[a-check-that-cannot-fail-is-not-a-check]]
+    *** *** AND THE FALSE-PASS SCANNER `_v30_false_pass.py`.
+
+    *** AND IT IS **NOT** OPTIONAL FOR THE PRODUCERS THAT PASS A VERDICT
+    *** IN: *** THE **OLDER** PRODUCERS COMPUTED `ok` BY HAND, *** AND A
+    *** *** HAND-COMPUTED VERDICT **AGREES WITH THE PROSE** ONLY BY
+    *** *** COINCIDENCE. ***
+    """
+    if ok and _the_prose_reports_a_failure(got):
+        ok = False
+    return {"the_check": check, "the_expect": expect, "the_got": got,
+            "the_pass": bool(ok)}
 
 def the_measured(check, expect, got, threshold, op):
     """ONE **MEASURED** ENTRY: *** THE CHECK **IS** THE COMPARISON.

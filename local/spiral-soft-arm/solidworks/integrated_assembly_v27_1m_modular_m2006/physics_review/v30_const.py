@@ -85,6 +85,7 @@ sys.path.insert(0, str(HERE))
 import v29_arm
 import v29_core
 import v30_drum as vd
+import v30_check as ck
 
 # --------------------------------------------------------------------------
 # THE CONSTANTS
@@ -523,8 +524,7 @@ def the_self_check() -> int:
     notes = []
 
     def add(check, expect, got, ok):
-        notes.append({"the_check": check, "the_expect": expect,
-                      "the_got": got, "the_pass": bool(ok)})
+        notes.append(ck.the_guarded(check, expect, got, ok))
         print("     [%s] %s" % ("PASS" if ok else "FAIL", check))
         if not ok:
             print("        expect: %s" % expect)

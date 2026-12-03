@@ -126,7 +126,8 @@ sys.path.insert(0, str(HERE))
 
 import v29_arm
 import v30_drum as vd
-import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
+import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
+import v30_check as ck
 
 E = vconst.E
 STRENGTH = vconst.STRENGTH
@@ -1577,11 +1578,12 @@ def main() -> int:
         *** This was found in `v30_spine.py` on 2026-11-30.
         """
         nonlocal ok
-        the_notes.append({"the_check": the_check,
-                          "the_expect": the_expect,
-                          "the_got": the_got,
-                          "the_pass": bool(the_verdict)})
-        ok = ok and bool(the_verdict)
+        # *** *** (2026-12-05) *** THE VERDICT IS **GUARDED**: *** IF THE
+        # *** *** PROSE REPORTS A FAILURE, *** IT **MUST** BE FALSE. ***
+        # *** *** SEE [[a-check-that-cannot-fail-is-not-a-check]].
+        _e = ck.the_guarded(the_check, the_expect, the_got, the_verdict)
+        the_notes.append(_e)
+        ok = ok and bool(_e["the_pass"])
         return the_verdict
     n = lay.unit_count
     lengths = [u.length for u in lay.units]

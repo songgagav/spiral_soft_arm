@@ -66,7 +66,8 @@ import v30_drum as vd
 import v30_layout as vl
 import v30_const as vconst
 import _v29_cad as cad
-import _v30_groove as _groove
+import _v30_groove as _groove
+import v30_check as ck
 
 # *** THE JOINT's TURN IS NOT A COPY. *** (2026-12-01) This aliased
 # *** `v29_arm.DTHETA_DEG` -- the V29's design (42 units / 30 deg /
@@ -971,7 +972,11 @@ def main() -> int:
     checks = []
 
     def add(name, expect, got, ok):
-        checks.append((name, expect, got, bool(ok)))
+        # *** *** (2026-12-05) *** THE VERDICT IS **GUARDED**: *** IF THE
+        # *** *** PROSE REPORTS A FAILURE, *** IT **MUST** BE FALSE. ***
+        # *** *** SEE [[a-check-that-cannot-fail-is-not-a-check]].
+        _e = ck.the_guarded(name, expect, got, ok)
+        checks.append((name, expect, got, _e["the_pass"]))
 
     # (1) EVERY DRUM MUST BE ONE SOLID. *** THIS IS THE CHECK THAT WAS
     # MISSING, AND ITS ABSENCE IS WHY 33 OF THE 42 DRUMS WERE SHIPPED

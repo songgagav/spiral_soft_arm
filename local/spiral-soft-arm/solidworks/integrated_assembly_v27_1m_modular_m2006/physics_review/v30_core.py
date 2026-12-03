@@ -83,7 +83,8 @@ import v29_arm
 import v30_layout as vl
 import v30_drum as vd
 import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
-import v30_fresh as vfresh  # *** THE ARTEFACT's FRESHNESS GUARD ***
+import v30_fresh as vfresh  # *** THE ARTEFACT's FRESHNESS GUARD ***
+import v30_check as ck
 
 
 E = vconst.E
@@ -373,8 +374,7 @@ def main() -> int:
     notes = []
 
     def add(check, expect, got, ok):
-        notes.append({"the_check": check, "the_expect": expect,
-                      "the_got": got, "the_pass": bool(ok)})
+        notes.append(ck.the_guarded(check, expect, got, ok))
         print("     [%s] %s" % ("PASS" if ok else "FAIL", check))
         if not ok:
             print("        expect: %s" % expect)

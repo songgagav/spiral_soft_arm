@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import sys
+import v30_check as ck
 from pathlib import Path
 
 try:
@@ -101,8 +102,7 @@ def main() -> int:
 
     def add(check, expect, got, verdict):
         nonlocal ok
-        notes.append({"the_check": check, "the_expect": expect,
-                      "the_got": got, "the_pass": bool(verdict)})
+        notes.append(ck.the_guarded(check, expect, got, verdict))
         print("     [%s] %s" % ("PASS" if verdict else "FAIL", check))
         if not verdict:
             print("        expect: %s" % expect)

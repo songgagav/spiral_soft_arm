@@ -75,7 +75,8 @@ sys.path.insert(0, str(HERE))
 
 import v30_layout as vl
 import v30_drum as vd
-import v29_arm
+import v29_arm
+import v30_check as ck
 
 # *** THE JOINT's TURN COMES FROM THE LAYOUT, NOT FROM A MODULE
 # *** CONSTANT. *** (2026-12-01) *** This was `v29_arm.DTHETA_DEG` --
@@ -312,11 +313,12 @@ def main() -> int:
         *** [[a-check-that-is-not-counted-is-not-a-check]].
         """
         nonlocal ok
-        the_notes.append({"the_check": the_check,
-                          "the_expect": the_expect,
-                          "the_got": the_got,
-                          "the_pass": bool(the_verdict)})
-        ok = ok and bool(the_verdict)
+        # *** *** (2026-12-05) *** THE VERDICT IS **GUARDED**: *** IF THE
+        # *** *** PROSE REPORTS A FAILURE, *** IT **MUST** BE FALSE. ***
+        # *** *** SEE [[a-check-that-cannot-fail-is-not-a-check]].
+        _e = ck.the_guarded(the_check, the_expect, the_got, the_verdict)
+        the_notes.append(_e)
+        ok = ok and bool(_e["the_pass"])
         return the_verdict
 
     # 1. the angle between consecutive drums' axes -- DERIVED, not
