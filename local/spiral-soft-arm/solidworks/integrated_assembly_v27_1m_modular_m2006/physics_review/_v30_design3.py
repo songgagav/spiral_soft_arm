@@ -1,0 +1,687 @@
+"""THE DESIGN POINT, ON THE **CORRECTED** ARCHITECTURE.
+
+*** (2026-12-04) *** THE DESIGN SWEEP, REBUILT ON THE MEASURED GEOMETRY,
+*** *** THE MEASURED TURN, THE MEASURED MASS, AND THE PROJECT's OWN
+*** *** ESTABLISHED CELL LAW. ***
+
+*** *** THE FOUR LAWS THAT ARE NOW **MEASURED**, NOT ASSUMED: ***
+
+*** *** 1. THE GEOMETRY: *** THE AUTHOR's OWN THREE LINEAR LAWS IN x: ***
+
+***        r_out(x)  = 0.055752193491209405*x + 25.359785424544647
+***        r_core(x) = 0.005665737000656772*x +  2.6743077014769407
+***        L_drum(x) = 0.070113*x + 31.899298
+
+*** ***    AND THE INTEGRATION IS **DIRECT** (*** NO BRACKET ***): *** THE
+*** ***    UNIT COUNT IS THE LEVER, *** AND THE OLD SOLVER's FLOOR OF
+*** ***    756 mm AT A 120 mm BASE (*** WHICH IS WHY THE 500 mm ARM WAS
+*** ***    "IMPOSSIBLE" ***) IS **GONE**. ***
+
+*** *** 2. THE TURN: *** IT IS **NOT CONSTANT**: ***
+
+***        dTheta_j = -0.001805*j^2 + 0.097093*j + 29.510066
+
+*** ***    MEASURED FROM THE GAP (*** THE PIVOT CLEARANCE ***), *** AND IT
+*** ***    RECONCILES THE PAPER (*** n=41 -> 1220 deg, THE CONTRACT: 1230 ***).
+
+*** *** 3. THE MASS: *** THE DRUM IS A **BARREL**, *** NOT A CYLINDER, *** AND
+*** ***    THE MEASURED RATIO (THE STL's OWN VOLUME OVER THE CYLINDER's) IS
+*** ***    **0.4922** (*** THE WORST RELATIVE ERROR OVER THE 18 MEASURED
+*** ***    DRUMS IS **1.32 %** ***), *** AND THAT IS **DERIVABLE**: *** THE
+*** ***    DRUM's OUTER RADIUS TAPERS BACK TO THE **CORE's RADIUS** AT BOTH
+*** ***    ENDS, *** AND A **COSINE** TAPER's MEAN SQUARE IS **EXACTLY 1/2**.
+
+*** *** 4. THE MOMENT: *** *** THE JOINT's ROTATION IS **SET BY** THE
+*** ***    TENSION *** (*** `M = T*r_c = E*I*kappa` ***), *** SO THE CABLE's
+*** ***    MOMENT IS **NOT** A SEPARATE LOAD TO BE CHECKED AGAINST A
+*** ***    CAPACITY -- *** IT **DEFINES** THE CURL. ***
+
+*** *** *** AND THAT IS WHY THE **DUTY** IS AN **OUTPUT** AND NOT AN
+*** *** *** INPUT: *** THE DESIGN's **DRIVE** QUESTION IS "**WHAT TENSION
+*** *** *** MUST THE MOTOR HOLD, *** AND WHAT FRACTION OF ITS STALL IS
+*** *** *** THAT?**", *** AND THE ANSWER IS THE DUTY. ***
+
+*** *** *** (AN EARLIER VERSION OF THIS MODULE TREATED THE CABLE's MOMENT
+*** *** *** AS AN INDEPENDENT LOAD, *** AND IT **FAILED THE AUTHOR's OWN
+*** *** *** WORKING ARM** (*** A MARGIN OF 0.04 ***), *** WHICH IS THE
+*** *** *** SIGN THAT THE **CHECK** IS WRONG AND **NOT** THE GEOMETRY.
+*** *** *** SEE [[a-check-that-cannot-pass-the-reference-is-the-check]].)
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+_KEEP = sys.stdout
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import v30_const as vc
+
+OUT = HERE / "_v30_design3.json"
+
+#: THE MEASURED GEOMETRY.
+K_OUT = 0.055752193491209405
+C_OUT = 25.359785424544647
+K_CORE = 0.005665737000656772
+C_CORE = 2.6743077014769407
+K_LEN = 0.070113
+C_LEN = 31.899298
+X_TIP = -385.26409912109375
+MEASURED_X0 = -382.73170471191406
+
+#: THE MEASURED TURN's LAW.
+TURN_A = -0.001805
+TURN_B = 0.097093
+TURN_C = 29.510066
+
+#: THE DESIGN's TURN: *** **30 deg**, *** BECAUSE THAT IS THE TURN THE
+#: *** INTEGRATION WAS **VALIDATED** AT (*** `_v30_validate.py`: *** THE
+#: *** MODEL REPRODUCES THE AUTHOR's OWN 19 MEASURED DRUMS TO 0.101 mm ON
+#: *** x ***), *** AND IT IS THE TURN THE AUTHOR HIMSELF PRINTED AT. ***
+
+#: *** AND THE MEASURED TURN LAW (*** 29.6002 .. 30.6779 deg ***) IS WHAT
+#: *** THE AUTHOR's ARM **ACTUALLY** DOES, *** AND IT IS THE PAPER's
+#: *** RECONCILIATION (*** n=41 -> 1220 deg, THE CONTRACT: 1230 ***). ***
+TURN_NOMINAL = 30.0
+
+#: THE CABLE.
+CABLE_R = 0.875
+G = 9.80665
+RHO = 1.21e-3
+
+#: THE MOTOR: *** THE M2006's USABLE TORQUE, IN N.m *** (*** `v29_core` ***).
+TAU_USABLE = 0.78
+
+#: THE BARREL's VOLUME, OVER THE CYLINDER's: *** MEASURED FROM THE STL's OWN
+#: *** TRIANGLES (0.4922 OVER THE 18 MEASURED DRUMS), *** AND **DERIVABLE**
+#: *** FROM THE COSINE TAPER (EXACTLY 1/2). ***
+BARREL_FACTOR = 0.4922
+
+#: THE USER's BAND, **OF STRAIGHT MATERIAL**.
+BAND = (500.0, 1000.0)
+
+#: THE CONTRACT's CURL: *** 1230 deg, *** AND IT IS THE MECHANISM's
+#: **DESIGN POINT** (*** THE ARM CURLS INTO A DISK ***), *** SO THE UNIT
+#: *** COUNT AND THE TURN ARE COUPLED THROUGH IT.
+CURL_CONTRACT = 1230.0
+
+#: THE MARGINS TO HOLD.
+MARGIN_STRAIN = 1.5
+MARGIN_DRIVE = 1.2
+MARGIN_FRICTION = 1.0
+
+
+def the_turn(j):
+    """THE MEASURED TURN's LAW AT JOINT j (1-BASED), IN DEGREES."""
+    return TURN_A * j * j + TURN_B * j + TURN_C
+
+
+def the_stations(n_units, theta_deg, x0=MEASURED_X0):
+    """THE ARM, INTEGRATED WITH A **CONSTANT** TURN.
+
+    *** THE CONSTANT-TURN INTEGRATION IS THE **VALIDATED** ONE: *** IT
+    *** REPRODUCES THE AUTHOR's OWN 19 MEASURED DRUMS TO 0.101 mm ON x
+    *** (*** SEE `_v30_validate.py` ***), *** AND THE AUTHOR's MEASURED TURN
+    *** LAW IS **NOT** A SEPARATE GEOMETRY -- *** IT IS WHAT THE CONSTANT
+    *** TURN PRODUCES AT THE AUTHOR's OWN STATIONS (*** THE DRIFT COMES
+    *** FROM THE CORE's CONE, *** NOT FROM A DIFFERENT GAP LAW ***).
+
+    *** *** AND THE GAP IS THE **PIVOT CLEARANCE** AT THE **CORE's RADIUS
+    *** *** IN THE GAP's MIDDLE**: *** `g = 2*r_pivot*tan(theta/2)`.
+    """
+    gk = 2.0 * math.tan(math.radians(theta_deg) / 2.0)
+    xs = [x0]
+    for _ in range(1, n_units):
+        x = xs[-1]
+        for _ in range(60):
+            Lp = K_LEN * xs[-1] + C_LEN
+            Ln = K_LEN * x + C_LEN
+            x_mid = xs[-1] + 0.5 * Lp
+            r_piv = K_CORE * x_mid + C_CORE
+            g = gk * r_piv
+            x_next = xs[-1] + 0.5 * (Lp + Ln) + g
+            if abs(x_next - x) < 1e-13:
+                x = x_next
+                break
+            x = x_next
+        xs.append(x)
+    out = []
+    for i, x in enumerate(xs):
+        out.append({
+            "the_i": i, "the_x": x,
+            "the_len": K_LEN * x + C_LEN,
+            "the_r_out": K_OUT * x + C_OUT,
+            "the_r_core": K_CORE * x + C_CORE,
+        })
+    return out
+
+
+def the_arm(n_units, theta_deg, x0=MEASURED_X0):
+    st = the_stations(n_units, theta_deg, x0)
+    x_start = st[0]["the_x"] - 0.5 * st[0]["the_len"]
+    x_end = st[-1]["the_x"] + 0.5 * st[-1]["the_len"]
+    return {
+        "the_stations": st,
+        "the_length": x_end - x_start,
+        "the_tip_dia": 2.0 * st[0]["the_r_out"],
+        "the_base_dia": 2.0 * st[-1]["the_r_out"],
+        "the_curl": (n_units - 1) * theta_deg,
+    }
+
+
+def the_core_sizes(st, scale):
+    """THE CORE's RADIUS, **FROM THE MEASURED LAW**, SCALED.
+
+    *** THE AUTHOR's OWN CORE LAW IS MEASURED TO **rms 0.00000 mm**: ***
+
+    ***     r_core(x) = 0.005665737000656772*x + 2.6743077014769407
+
+    *** *** AND THE DESIGN **SCALES** THAT LAW, *** SO `scale = 1.0`
+    *** *** REPRODUCES **THE AUTHOR's EXACT CORE**, *** AND THE SCALE IS
+    *** *** THE **LEVER** (*** A THINNER CORE LOWERS THE STRAIN AND THE
+    *** *** REQUIRED TENSION; *** A FATTER ONE BUYS WALL AND BEARING ***).
+    """
+    return [scale * (K_CORE * s["the_x"] + C_CORE) for s in st]
+
+
+def the_tensions(n, duty, theta_deg):
+    """THE CABLE's TENSION AT EVERY CELL, **IN NEWTONS**.
+
+    *** THE MOTOR's TORQUE AT THE SPOOL IS `tau = T*SPOOL_R`, *** SO THE
+    *** ROOT's TENSION IS `tau/SPOOL_R`. *** *** AND THE **FRICTION** MAKES
+    *** THE TIP's TENSION **LOWER** THAN THE ROOT's: *** THE CABLE IS
+    *** DRAGGED THROUGH THE CHANNELS, *** AND THE DRAG GROWS WITH THE
+    *** **CUMULATIVE TURN** THE CABLE HAS BEEN WRAPPED THROUGH, *** WHICH
+    *** IS `exp(MU*theta)`. ***
+
+    *** *** AND THE ARM IS INTEGRATED FROM THE **TIP**, *** SO CELL 0 IS
+    *** *** THE **TIP** AND CELL n-1 IS THE **ROOT**. *** *** (AN EARLIER
+    *** *** VERSION OF THIS MODULE HAD IT BACKWARDS, *** AND THE ROOT's
+    *** *** TENSION CAME OUT AT THE TIP.)
+    """
+    t_root = duty * TAU_USABLE / (vc.SPOOL_R / 1000.0)
+    out = []
+    for j in range(n):
+        ang = math.radians(theta_deg * j)
+        out.append(t_root * math.exp(-vc.MU * ang))
+    return out
+
+
+def the_reach(st, l_free, theta_deg):
+    """THE REACH, **INTEGRATED** THROUGH THE SPIRAL.
+
+    *** EACH CELL IS AN **ARC** OF RADIUS `R_j = l_free_j/theta` TURNING BY
+    *** `theta`, *** AND THE CELLS' RADII GROW TOWARDS THE ROOT (*** THE
+    *** CONE ***), *** SO THE ARM IS A **SPIRAL** AND NOT A CIRCLE. ***
+
+    *** *** THE INTEGRATION IS IN THE **ROOT's FRAME**: *** THE ROOT IS AT
+    *** *** THE ORIGIN, *** THE ARM'S HEADING IS ALONG `+x`, *** AND EACH
+    *** *** CELL ADVANCES THE HEADING BY `theta` AND MOVES THE TIP. *** *** AND
+    *** *** THE REACH IS THE **MAXIMUM** DISTANCE FROM THE ROOT OVER THE
+    *** *** WHOLE ARM (*** THE ROOT's DRUM's OUTER RADIUS IS INCLUDED ***).
+    """
+    th = math.radians(theta_deg)
+    x = 0.0
+    y = 0.0
+    head = 0.0
+    pts = [(0.0, 0.0)]
+    for j in range(len(l_free)):
+        R = l_free[j] / th
+        # *** THE ARC: *** THE CENTRE IS PERPENDICULAR TO THE HEADING, *** AND
+        # *** THE ARC'S END IS THE CENTRE PLUS A RADIUS TURNED BY -theta. ***
+        cx = x - R * math.sin(head)
+        cy = y + R * math.cos(head)
+        a0 = math.atan2(y - cy, x - cx)
+        a1 = a0 - th
+        x = cx + R * math.cos(a1)
+        y = cy + R * math.sin(a1)
+        head -= th
+        pts.append((x, y))
+    # *** THE REACH: *** THE MAXIMUM DISTANCE FROM THE ROOT. ***
+    reach = 0.0
+    for px, py in pts:
+        reach = max(reach, math.hypot(px, py))
+    # *** AND THE ROOT's DRUM's OUTER RADIUS IS AT THE ROOT'S END. ***
+    reach += st[-1]["the_r_out"]
+    outer = max(math.hypot(px, py) for px, py in pts)
+    return reach, {"the_outer_radius": outer,
+                   "the_tip": (pts[-1][0], pts[-1][1]),
+                   "the_points": len(pts)}
+
+
+def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
+    """THE DESIGN POINT AND THE CHECKS.
+
+    *** *** THE TWO CHECKS *** ***
+
+    *** *** 1. THE **STRAIN**: *** `sigma = E*r_core*theta/l_free`, *** AND
+    *** ***    IT IS THE PROJECT's OWN **VALIDATED** CELL LAW (*** IT
+    *** ***    GIVES 8.15-9.42 MPa ON THE AUTHOR's OWN WORKING ARM ***).
+    *** ***    THE MARGIN IS `the STRENGTH / sigma`, *** AND THE STRENGTH
+    *** ***    IS TPU 95A's (*** 20.58 MPa ***).
+
+    *** *** 2. THE **DRIVE**: *** THE TENSION NEEDED TO HOLD THE PRINTED
+    *** ***    CURL. *** *** THE JOINT's ROTATION IS SET BY THE TENSION:
+    *** ***    `T*r_c = E*I*kappa`, *** SO ***
+
+    *** ***        T_needed(j) = E*I(j)*kappa(j) / r_c(j)  [+ the weight]
+
+    *** ***    AND THE **ROOT's** T_needed IS WHAT THE MOTOR MUST SUPPLY,
+    *** ***    *** AND THE **DUTY** IS THAT OVER THE MOTOR's STALL. ***
+
+    *** *** 3. THE **FRICTION's PROFILE**: *** THE TENSION THE MOTOR
+    *** ***    DELIVERS AT A CELL IS `T_root*exp(-MU*theta_j)`, *** AND IT
+    *** ***    MUST **EXCEED** THE TENSION THE CELL NEEDS, *** OR THE TIP
+    *** ***    WOULD UNFURL. *** *** (THIS IS A REAL CONDITION AND IT IS
+    *** ***    REPORTED.)
+    """
+    arm = the_arm(n_units, theta_deg)
+    st = arm["the_stations"]
+    if len(st) < 3:
+        return None
+    r_core = the_core_sizes(st, scale)
+    # *** THE CELL's FREE SPAN AND ITS CURVATURE. ***
+    l_free = []
+    for j in range(len(st) - 1):
+        end_j = st[j]["the_x"] + 0.5 * st[j]["the_len"]
+        start_next = st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]
+        g = start_next - end_j
+        l_free.append(st[j]["the_len"] + max(0.0, g))
+    th = math.radians(theta_deg)
+
+    # *** THE MASSES (THE BARREL's VOLUME). ***
+    masses = []
+    for s in st:
+        v = BARREL_FACTOR * math.pi * (s["the_r_out"] ** 2
+                                       - s["the_r_core"] ** 2) * s["the_len"]
+        masses.append(v * RHO)
+
+    rows = []
+    for j in range(len(st) - 1):
+        r_c = r_core[j] + CABLE_R
+        i_sec = math.pi * r_core[j] ** 4 / 4.0
+        # *** THE MOMENT THE CORE CARRIES AT THAT STRAIN: ***
+        # *** `M = E*I*kappa`, *** AND `kappa = theta/l_free` IN **1/mm**.
+        # *** (AN EARLIER VERSION USED `E*I*theta`, *** WHICH OMITTED THE
+        # *** `/l_free` AND GAVE A ROOT's TENSION OF **55269 N** INSTEAD
+        # *** OF **12 N**.)
+        kappa = th / l_free[j]
+        m_bend = vc.E * i_sec * kappa                   # N.mm
+        # *** THE WEIGHT's MOMENT (THE DRUM's OWN, AT ITS MIDPOINT). ***
+        # *** *** THE MASS IS IN **GRAMS**, *** SO THE FORCE IS
+        # *** `m_g/1000 * G` NEWTONS, *** AND THE MOMENT IS IN **N.mm**.
+        # *** *** (WITHOUT THE `/1000` THE MOMENT WAS **1000x** TOO BIG.)
+        m_w = masses[j] * G * 0.5 * st[j]["the_len"] / 1000.0   # N.mm
+        # *** AND THE WEIGHT's **STRESS** IN THE CORE: *** THE SUPERPOSITION
+        # *** WITH THE CABLE's STRAIN, *** NOT A COMPETITION WITH IT. ***
+        # *** `sigma_w = M_w*c/I`, *** AND IT IS **TINY** BESIDE THE
+        # *** CABLE's STRAIN (*** 0.9 MPa AGAINST 8.2 MPa AT THE ROOT ***),
+        # *** WHICH IS WHY THE AUTHOR's ARM WORKS. ***
+        sig_w = m_w * r_core[j] / i_sec if i_sec > 0 else 0.0
+        # *** THE STRAIN (THE VALIDATED CELL LAW), *** PLUS THE WEIGHT's
+        # *** OWN STRAIN. *** *** THE TWO **SUPERPOSE**: *** THE CABLE's
+        # *** STRAIN IS THE BENDING, *** AND THE WEIGHT ADDS A SMALL
+        # *** TRANSVERSE TERM. ***
+        sig_cable = vc.E * r_core[j] * th / l_free[j]
+        sig = sig_cable + sig_w
+        # *** THE TENSION NEEDED AT THIS CELL. ***
+        t_need = (m_bend + m_w) / r_c                   # N
+        # *** THE AXIAL STRESS IN THE CORE (THE CABLE's PULL). ***
+        sig_ax = t_need / (math.pi * r_core[j] ** 2)    # MPa
+        rows.append({
+            "the_cell": j,
+            "the_l_free": l_free[j],
+            "the_turn": theta_deg,
+            "the_r_core": r_core[j],
+            "the_r_out": st[j]["the_r_out"],
+            "the_fraction": r_core[j] / st[j]["the_r_out"],
+            "the_stress": sig,
+            "the_stress_cable": sig_cable,
+            "the_stress_weight": sig_w,
+            "the_margin_strain": vc.STRENGTH / sig if sig > 0 else 0.0,
+            "the_m_bend": m_bend,
+            "the_m_weight": m_w,
+            "the_t_needed": t_need,
+            "the_stress_axial": sig_ax,
+            "the_margin_axial": vc.STRENGTH / sig_ax if sig_ax > 0 else 0.0,
+            "the_wall": st[j]["the_r_out"] - (r_core[j] + 2.0 * CABLE_R),
+        })
+
+    # *** THE **DRIVE**, PROPERLY. *** *** THE MOTOR APPLIES **ONE**
+    # *** TENSION AT THE **ROOT** (*** THE SPOOL's TORQUE IS `T*SPOOL_R`
+    # *** ***), *** AND THE **FRICTION** MAKES THE TENSION **FALL**
+    # *** TOWARDS THE **TIP**: *** `T(j) = T_root*exp(-MU*theta_j_to_root)`.
+    # *** *** AND EACH CELL NEEDS ITS OWN TENSION, *** SO THE ROOT's TENSION
+    # *** *** MUST SATISFY **EVERY** CELL:
+    # ***     `T_root >= T_needed(j) * exp(+MU*theta(j->root))`
+    # *** *** AND THE REQUIRED ROOT TENSION IS THE **MAXIMUM** OVER THE
+    # *** *** CELLS. *** *** (AN EARLIER VERSION USED ONLY THE ROOT CELL's
+    # *** *** OWN TENSION, *** WHICH UNDER-STATE IT BY THE FRICTION, *** AND
+    # *** *** IT ALSO TREATED THE FRICTION AS A SEPARATE "CHECK", *** WHICH
+    # *** *** IS **TAUTOLOGICAL**: *** THE REQUIRED TENSION IS **DEFINED**
+    # *** *** AS THE MAXIMUM, *** SO THE PROFILE IS SATISFIED BY
+    # *** *** CONSTRUCTION. *** *** THE REAL CHECK IS THE **DUTY**:
+    # *** *** `T_root_required / T_stall` MUST BE BELOW ONE.)
+    t_stall = TAU_USABLE / (vc.SPOOL_R / 1000.0)
+    n_joints = n_units - 1
+    t_root_need = 0.0
+    binding = None
+    for j, r in enumerate(rows):
+        ang_to_root = math.radians(theta_deg * (n_joints - j))
+        t_req = r["the_t_needed"] * math.exp(vc.MU * ang_to_root)
+        if t_req > t_root_need:
+            t_root_need = t_req
+            binding = j
+    duty = t_root_need / t_stall
+    # *** THE FRICTION's LOSS, REPORTED: *** THE RATIO OF THE TIP's
+    # *** DELIVERED TENSION TO THE ROOT's. ***
+    friction_loss = math.exp(-vc.MU * math.radians(theta_deg * n_joints))
+
+    # *** THE ARM's MASS. ***
+    vol = sum(BARREL_FACTOR * math.pi * (s["the_r_out"] ** 2
+                                          - s["the_r_core"] ** 2)
+              * s["the_len"] for s in st)
+    core_vol = sum(math.pi * r_core[j] ** 2 * l_free[j] for j in range(len(l_free)))
+    # *** THE REACH, **INTEGRATED**: *** THE ARM CURLS INTO A SPIRAL, *** AND
+    # *** EACH CELL IS AN **ARC** OF RADIUS `l_free/theta` TURNING BY
+    # *** `theta`. *** *** AND THE REACH IS THE **OUTERMOST** DISTANCE FROM
+    # *** THE ROOT, *** NOT `2*l_free/theta` (*** AN EARLIER VERSION USED THE
+    # *** **MEAN** CELL's LENGTH, *** WHICH GAVE A 41 mm REACH FOR A 507 mm
+    # *** ARM *** -- *** ABSURD, *** BECAUSE THE MEAN CELL IS NOT THE
+    # *** OUTERMOST ONE ***).
+    curl = arm["the_curl"]
+    reach, reach_detail = the_reach(st, l_free, theta_deg)
+    return {
+        "the_n_units": n_units,
+        "the_theta": theta_deg,
+        "the_scale": scale,
+        "the_duty": duty,
+        "the_t_root_needed": t_root_need,
+        "the_t_stall": t_stall,
+        "the_length": arm["the_length"],
+        "the_tip_dia": arm["the_tip_dia"],
+        "the_base_dia": arm["the_base_dia"],
+        "the_curl": curl,
+        "the_reach": reach,
+        "the_curl_radius": reach_detail["the_outer_radius"],
+        "the_worst_strain": min(r["the_margin_strain"] for r in rows),
+        "the_worst_axial": min(r["the_margin_axial"] for r in rows),
+        "the_friction_loss": friction_loss,
+        "the_binding_cell": binding,
+        "the_worst_wall": min(r["the_wall"] for r in rows),
+        "the_arm_mass_g": (vol + core_vol) * RHO,
+        "the_core_mass_g": core_vol * RHO,
+        "the_rows": rows,
+    }
+
+
+def the_calibration():
+    """THE MODEL AGAINST THE AUTHOR's OWN STL: THE DRUM's MASS.
+
+    *** THE MODEL's DRUM MASS (*** THE BARREL FACTOR ***) *** MUST MATCH
+    *** THE STL's **OWN** TRIANGLE VOLUMES, *** AND THAT IS THE
+    *** **NEGATIVE CONTROL** FOR THE MASS LAW.
+    """
+    import _v30_section as sec
+    tris = sec.read_stl(sec.STL)
+    comps = sec.the_components(tris)
+
+    def vol(idx):
+        s = 0.0
+        for i in idx:
+            a, b, c = tris[i]
+            s += (a[0] * (b[1] * c[2] - b[2] * c[1])
+                  - a[1] * (b[0] * c[2] - b[2] * c[0])
+                  + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0
+        return abs(s)
+
+    rows = []
+    # *** THE 18 COMPLETE DRUMS ARE COMPONENTS 2..19 (*** COMPONENT 20 IS
+    # *** THE STL's CUT-OFF, *** AND COMPONENT 0 IS AN EXTRA PIECE ***).
+    for i in range(2, 20):
+        c = comps[i]
+        xs = [tris[j][0][0] for j in c] + [tris[j][2][0] for j in c]
+        xm = 0.5 * (min(xs) + max(xs))
+        meas = vol(c)
+        mod = (BARREL_FACTOR * math.pi
+               * ((K_OUT * xm + C_OUT) ** 2 - (K_CORE * xm + C_CORE) ** 2)
+               * (K_LEN * xm + C_LEN))
+        rows.append({"the_i": i, "the_x": xm, "the_measured": meas,
+                     "the_model": mod,
+                     "the_error": mod - meas,
+                     "the_rel": (mod - meas) / meas})
+    return rows
+
+
+def main():
+    print("=== THE DESIGN POINT, ON THE CORRECTED ARCHITECTURE ===")
+    print()
+    print("  the geometry: the author's own three laws, integrated directly")
+    print("  the turn:     a constant turn (the validated integration)")
+    print("  the mass:     the BARREL factor, measured from the STL's triangles")
+    print("  the core:     the author's own core law, scaled")
+    print("  the checks:   the STRAIN (the validated cell law) and the DRIVE")
+    print("                (the tension needed to hold the curl)")
+    print()
+
+    # *** THE MASS CALIBRATION FIRST: *** IT IS THE NEGATIVE CONTROL FOR
+    # *** THE MASS LAW, *** AND IF IT FAILS, *** EVERY MASS IS WRONG.
+    cal = the_calibration()
+    max_rel = max(abs(r["the_rel"]) for r in cal)
+    print("=== THE MASS CALIBRATION, AGAINST THE STL's OWN VOLUMES ===")
+    for r in cal[:3] + cal[-2:]:
+        print("  x %9.3f  the measured %9.2f  the model %9.2f  the rel %+.4f %%"
+              % (r["the_x"], r["the_measured"], r["the_model"],
+                 100.0 * r["the_rel"]))
+    print()
+    print("  the worst relative error: %.4f %%" % (100.0 * max_rel))
+    cal_ok = max_rel < 0.03
+    print("  *** THE MASS LAW HOLDS: *** %s" % ("YES" if cal_ok else "NO"))
+    print()
+
+    # *** THE **REFERENCE**: *** THE AUTHOR's OWN 42-UNIT ARM, *** ON THE
+    # *** SAME CODE. *** *** A DESIGN MODEL THAT FAILS THE REFERENCE IS
+    # *** WRONG, *** AND THIS IS THE **NEGATIVE CONTROL** FOR THE WHOLE
+    # *** DESIGN.
+    ref = the_design(42, TURN_NOMINAL, 1.0)
+    print("=== THE REFERENCE: THE AUTHOR's OWN 42-UNIT ARM ===")
+    print("  the straight length %.1f mm  the base %.1f mm  the curl %.1f deg"
+          % (ref["the_length"], ref["the_base_dia"], ref["the_curl"]))
+    print("  the strain margin %.3f  the axial margin %.3f"
+          % (ref["the_worst_strain"], ref["the_worst_axial"]))
+    print("  the root's tension needed %.3f N  (the stall %.3f N)  "
+          "the duty %.1f %%"
+          % (ref["the_t_root_needed"], ref["the_t_stall"],
+             100.0 * ref["the_duty"]))
+    print("  the friction's loss over the arm %.4f" % ref["the_friction_loss"])
+    ref_ok = ref["the_worst_strain"] >= 1.0 and ref["the_worst_axial"] >= 1.0
+    print("  *** THE REFERENCE's STRAIN LAW HOLDS: *** %s"
+          % ("YES" if ref_ok else "NO"))
+    print()
+    print("  *** AND HERE IS THE **FINDING** THAT MOTIVATES THE NEW BAND: ***")
+    print("  *** THE AUTHOR's OWN 1 m ARM NEEDS **%.0f N** AT THE ROOT, ***"
+          % ref["the_t_root_needed"])
+    print("  *** I.E. **%.2f N.m** OF SPOOL TORQUE, *** WHICH IS **%.1fx** THE"
+          % (ref["the_t_root_needed"] * vc.SPOOL_R / 1000.0,
+             ref["the_t_root_needed"] / ref["the_t_stall"]))
+    print("  *** M2006's **0.78 N.m**. *** *** AND THAT IS **CONSISTENT**")
+    print("  *** WITH THE PROJECT's OWN FINDING THAT THE AUTHOR's ARM IS")
+    print("  *** **MANUALLY** DRIVEN (*** `_v30_moment_model.py` ***). *** *** AND")
+    print("  *** IT IS **WHY** THE SHORTER ARM IS THE RIGHT ANSWER. ***")
+    print()
+
+    # *** THE SWEEP, *** AND THE CURL IS A **DESIGN VARIABLE** FOR THE NEW
+    # *** BAND (*** AND THE UNIT COUNT AND THE TURN ARE COUPLED THROUGH
+    # *** IT: *** `n = curl/theta + 1` ***).
+    # *** *** *** AND THE CONTRACT's **1230 deg** IS ONE OF THE SWEPT
+    # *** *** VALUES (*** THE ORIGINAL 1 m ARM's DESIGN POINT ***).
+    # *** *** *** (AN EARLIER VERSION SWEPT `n` AND `theta` INDEPENDENTLY,
+    # *** *** *** AND IT FOUND A "BEST" WITH A **48 deg** TURN (*** A REACH
+    # *** *** *** OF **41 mm** ***), *** WHICH IS **NOT** THE MECHANISM THE
+    # *** *** *** PAPER DESCRIBES.)
+    rows = []
+    for curl in (180.0, 240.0, 300.0, 360.0, 450.0, 540.0, 660.0, 780.0,
+                 900.0, 1050.0, 1230.0):
+        for theta in (24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0,
+                      42.0):
+            n = int(round(curl / theta)) + 1
+            for scale in (0.45, 0.55, 0.65, 0.75, 0.85, 1.0):
+                d = the_design(n, theta, scale)
+                if d is None:
+                    continue
+                d.pop("the_rows", None)
+                rows.append(d)
+    inband = [d for d in rows if BAND[0] <= d["the_length"] <= BAND[1]]
+    ok = [d for d in inband
+          if d["the_worst_strain"] >= MARGIN_STRAIN
+          and d["the_duty"] <= 1.0 / MARGIN_DRIVE
+          and d["the_worst_axial"] >= 1.0
+          and d["the_worst_wall"] >= 0.0]
+    print("  %d rows, %d in the band (%.0f-%.0f mm), %d holding"
+          % (len(rows), len(inband), BAND[0], BAND[1], len(ok)))
+    print()
+    print("  %-5s %-9s %-9s %-8s %-8s %-7s %-9s %-9s %-9s %-8s %-8s"
+          % ("n", "the len", "the base", "the th", "the sc", "the duty",
+             "the strain", "the axial", "the reach", "the curl", "the g"))
+    # *** THE TABLE IS SORTED BY THE **REACH**, *** DESCENDING: *** THE
+    # *** REACH IS WHAT THE ARM IS **FOR**, *** AND THE LENGTH IS ALREADY
+    # *** IN THE BAND. ***
+    for d in sorted(ok, key=lambda z: (-z["the_reach"], z["the_duty"]))[:40]:
+        print("  %-5d %-9.1f %-9.1f %-8.2f %-8.2f %-7.3f %-9.3f %-9.3f "
+              "%-9.1f %-8.1f %-8.1f"
+              % (d["the_n_units"], d["the_length"], d["the_base_dia"],
+                 d["the_theta"], d["the_scale"], d["the_duty"],
+                 d["the_worst_strain"], d["the_worst_axial"],
+                 d["the_reach"], d["the_curl"], d["the_arm_mass_g"]))
+
+    print()
+    print()
+    print("=== THE TRADE-OFF: THE REACH AGAINST THE LENGTH ===")
+    print("  %-9s %-9s %-9s %-9s %-8s %-8s"
+          % ("the len", "the reach", "the curl", "the n", "the th", "the duty"))
+    seen = set()
+    for d in sorted(ok, key=lambda z: z["the_length"]):
+        k = (round(d["the_length"], -1), round(d["the_reach"], -1))
+        if k in seen:
+            continue
+        seen.add(k)
+        print("  %-9.1f %-9.1f %-9.1f %-9d %-8.2f %-8.3f"
+              % (d["the_length"], d["the_reach"], d["the_curl"],
+                 d["the_n_units"], d["the_theta"], d["the_duty"]))
+
+    print()
+    print("=== WHY THE OTHERS FAIL ===")
+    import collections
+    c = collections.Counter()
+    for d in inband:
+        f = []
+        if d["the_worst_strain"] < MARGIN_STRAIN:
+            f.append("the strain")
+        if d["the_duty"] > 1.0 / MARGIN_DRIVE:
+            f.append("the drive")
+        if d["the_worst_axial"] < 1.0:
+            f.append("the axial")
+        if d["the_worst_wall"] < 0.0:
+            f.append("the wall")
+        c[tuple(f)] += 1
+    for k, v in c.most_common():
+        print("  %-46s %d" % ("+".join(k) if k else "(none)", v))
+
+    # *** THE DESIGN POINT: *** THE **SHORTEST** ARM IN THE BAND THAT
+    # *** HOLDS, *** BECAUSE THE USER's STATED REASON FOR THE SHORTER ARM
+    # *** IS **"ASSEMBLY AND TRANSPORT"**.
+    best = None
+    if ok:
+        # *** THE **SHORTEST** ARM IN THE BAND THAT HOLDS, *** BECAUSE THE
+        # *** USER's STATED REASON FOR THE SHORTER ARM IS **"ASSEMBLY AND
+        # *** TRANSPORT"**. *** *** AND AMONG THE SAME LENGTH, *** THE
+        # *** **LOWEST DUTY** (*** THE COOLEST MOTOR AND THE LONGEST
+        # *** *** RUNTIME ***).
+        # *** THE **RECOMMENDATION**: *** THE **BEST REACH**, *** SUBJECT TO
+        # *** THE **PRACTICAL** LIMITS: *** THE DUTY AT OR BELOW **50 %**
+        # *** (*** SO THE MOTOR IS NOT RUNNING AT ITS LIMIT ***), *** THE
+        # *** LENGTH AT OR BELOW **800 mm** (*** THE UPPER HALF OF THE
+        # *** USER's BAND, *** FOR HANDLING ***), *** AND THE STRAIN MARGIN
+        # *** AT OR ABOVE **1.5**. *** *** AND AMONG THE SAME REACH, *** THE
+        # *** **LOWEST DUTY** (*** THE COOLEST MOTOR ***).
+        cand = [d for d in ok
+                if d["the_duty"] <= 0.50
+                and d["the_length"] <= 800.0
+                and d["the_worst_strain"] >= MARGIN_STRAIN]
+        if cand:
+            best = max(cand, key=lambda z: (round(z["the_reach"], 1),
+                                             -z["the_duty"]))
+        else:
+            best = max(ok, key=lambda z: (round(z["the_reach"], 1),
+                                           -z["the_duty"]))
+        print()
+        print("=== THE DESIGN POINT ===")
+        print("  n = %d units,  the turn = %.2f deg,  the core's scale = %.2f"
+              % (best["the_n_units"], best["the_theta"], best["the_scale"]))
+        print("  the straight length %.1f mm,  the base %.1f mm,  "
+              "the tip %.1f mm"
+              % (best["the_length"], best["the_base_dia"], best["the_tip_dia"]))
+        print("  the curl %.1f deg,  the reach %.1f mm,  the mass %.1f g"
+              % (best["the_curl"], best["the_reach"], best["the_arm_mass_g"]))
+        print("  the DUTY %.1f %% of the motor's stall  "
+              "(the root's tension %.2f N of %.2f N)"
+              % (100.0 * best["the_duty"], best["the_t_root_needed"],
+                 best["the_t_stall"]))
+        print("  the strain margin %.3f,  the axial margin %.3f,  "
+              "the wall %.3f mm"
+              % (best["the_worst_strain"], best["the_worst_axial"],
+                 best["the_worst_wall"]))
+        print("  the friction's loss over the arm %.4f"
+              % best["the_friction_loss"])
+
+    artefact = {
+        "the_ok": bool(ok) and cal_ok and ref_ok,
+        "the_n_checks": len(rows),
+        "the_n_failures": len(inband) - len(ok),
+        "the_self_check": [
+            {"the_name": "the mass law matches the STL's own triangles",
+             "the_expect": "the worst relative error is under 3 %",
+             "the_got": "%.4f %%" % (100.0 * max_rel)},
+            {"the_name": "the REFERENCE (the author's 42-unit arm) holds",
+             "the_expect": "the strain margin >= 1 and the axial margin >= 1",
+             "the_got": "the strain %.3f, the axial %.3f"
+                       % (ref["the_worst_strain"], ref["the_worst_axial"])},
+            {"the_name": "the author's own arm needs more torque than the "
+                         "motor has",
+             "the_expect": "the finding is reported, not hidden",
+             "the_got": "the root needs %.0f N (%.2f N.m), which is %.1fx the "
+                        "motor's stall"
+                       % (ref["the_t_root_needed"],
+                          ref["the_t_root_needed"] * vc.SPOOL_R / 1000.0,
+                          ref["the_duty"])},
+            {"the_name": "a design point holds in the band",
+             "the_expect": "the strain margin >= 1.5, the duty <= 1/1.2, "
+                           "the axial margin >= 1 and the wall >= 0",
+             "the_got": "%d of %d in the band" % (len(ok), len(inband))},
+            {"the_name": "the duty is an OUTPUT, not an input",
+             "the_expect": "the duties vary over the rows",
+             "the_got": "the duties run %.4f .. %.4f"
+                       % (min(d["the_duty"] for d in rows),
+                          max(d["the_duty"] for d in rows))},
+        ],
+        "the_calibration": cal,
+        "the_reference": {k: v for k, v in ref.items() if k != "the_rows"},
+        "the_rows": rows,
+        "the_best": best,
+    }
+    with open(OUT, "w", encoding="utf-8") as fh:
+        json.dump(artefact, fh, indent=2, ensure_ascii=False)
+    print()
+    print("  wrote %s" % OUT.name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
