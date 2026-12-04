@@ -331,6 +331,126 @@ def build_barrel_drum(station, r_core_j, r_core_j1, secn):
     return cad.cq.Solid.makeLoft(wires, ruled=True)
 
 
+def the_root_face_polygon(scale):
+    """THE **AUTHOR's ROOT FACE**, SCALED. *** ONE PLACE, *** AND THE
+    *** CHECKING MODULE IMPORTS IT, *** SO THERE IS **ONE** SHAPE.
+
+    *** AND IT IS **THE AUTHOR's EXACT POLYGON**, *** MEASURED FROM HIS
+    *** *** OWN STL** (*** THE COMPONENT AT x -172.80 .. -158.94 ***, *** THE
+    *** *** ROOT FACE AT x -158.94 ***): *** EIGHT POINTS IN THE FACE's OWN
+    *** *** CENTRE's FRAME ***:
+    ***
+    ***     (-6.2578, -4.6343)   (-7.2178, -4.6343)   (-7.2178, -4.3343)
+    ***     (-7.2178,  5.7928)   ( 7.8222,  5.7928)   ( 8.7822,  5.7928)
+    ***     ( 8.7822,  5.4928)   ( 8.7822, -4.6343)
+    ***
+    *** *** WHICH IS A **FLAT SLOT**: *** **16.0 x 10.43 mm**, *** WITH A
+    *** *** **0.96 x 0.30 mm** NOTCH **AT ONE CORNER**. *** *** AND IT IS
+    *** *** **NOT ROUND**, *** AND IT IS **NOT** THE DRUM's THREE-LOBE: *** IT
+    *** *** IS A **CLAMPING FACE**, *** FLAT **BECAUSE THE BASE's FLANGE IS
+    *** *** FLAT**. *** *** SEE
+    *** *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]]
+    *** *** AND [[v29-root-flange-on-the-measured-section]].
+    """
+    pts = [(-6.2578, -4.6343), (-7.2178, -4.6343), (-7.2178, -4.3343),
+           (-7.2178, 5.7928), (7.8222, 5.7928), (8.7822, 5.7928),
+           (8.7822, 5.4928), (8.7822, -4.6343)]
+    return [(p[0] * scale, p[1] * scale) for p in pts]
+
+
+def build_the_root_block(station, r_core_j, r_core_j1, secn,
+                         face_scale, l_block):
+    """THE **ROOT BLOCK**, **IN THE AUTHOR's FORM**: *** A **TRUNCATED DRUM**
+    PLUS A **SOLID FLAT SLOT** ON TOP.
+
+    *** (2026-12-05) *** THE **FIRST** VERSIONS OF THIS FUNCTION WERE
+    *** WRONG IN **FOUR** WAYS, *** AND EVERY ONE OF THEM WAS FOUND BY A
+    *** MEASUREMENT, *** NOT BY AN ARGUMENT. *** *** SEE
+    *** *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]].
+    ***
+    *** *** (1) *** IT WAS **A SEPARATE FLANGE FUSED ONTO** THE DRUM, *** AND
+    *** *** THE FUSE **CUT A HOLE** IN THE ROOT FACE: *** THE UNION's ROOT
+    *** *** FACE WAS **338.95 mm2 WITH TWO WIRES** (*** THE OUTER THREE-LOBE
+    *** *** PLUS **THE CORE's HOLE** ***), *** WHEREAS THE FLANGE **ALONE** WAS
+    *** *** **473.15 mm2 WITH ONE WIRE**. *** *** (2) *** THE FLANGE WAS
+    *** *** **ALMOST ENTIRELY BURIED** IN THE DRUM's TAPER (*** IT STOOD
+    *** *** **27.3 mm** INSIDE A **41.3 mm** DRUM ***). *** *** (3) *** THE
+    *** *** SECTION WAS **THE DRUM's THREE-LOBE WITH ITS BORE AND ITS THREE
+    *** *** CABLE HOLES**, *** AND **THE ROOT FACE MUST BE SOLID**; *** AND
+    *** *** (4) *** THE SECTION WAS **SCALED FROM THE DRUM's BOUNDARY**,
+    *** *** *** WHOSE SCALING **PINS THE BORE TO THE CORE** -- *** SO ITS
+    *** *** "OUTER" POLYGON CARRIES **THE HOLE's SEMANTICS**, *** AND AT A
+    *** *** SMALL SCALE ITS AREA **COLLAPSES** (*** 135 mm2 AT r_out
+    *** *** **6.60**, *** WHERE THE SCALE FACTOR IS **0.004** ***), *** WHICH
+    *** *** MADE **THE NEGATIVE CONTROL PASS** ON A BLOCK THAT SHOULD HAVE
+    *** *** FAILED. *** *** SEE
+    *** *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
+    ***
+    *** *** AND THE **AUTHOR's OWN ROOT BLOCK** SETTLES ALL FOUR. *** IT WAS
+    *** *** **MEASURED** FROM HIS STL: *** THE ROOT FACE AT x -158.94 IS
+    *** *** **SOLID** (*** ONE LOOP ***), *** ITS AREA IS **166.83 mm2**, *** ITS
+    *** *** RADIUS IS **7.787 .. 10.521**, *** AND IT IS **A FLAT SLOT**,
+    *** *** **16.0 x 10.43 mm**, *** WITH A **0.96 x 0.30 mm** NOTCH. *** ***
+    *** AND **3 mm** INBOARD THE FACE BECOMES A **NECK** (*** r 3.546 ..
+    *** *** 9.130 ***), *** AND **5 mm** INBOARD IT IS **THE DRUM** (*** r
+    *** *** 7.462 .. 16.280, *** WITH THE THREE CABLE HOLES ***). *** *** AND
+    *** *** THE AUTHOR's **CORE** IS A **SEPARATE THIN ROD** (*** r **1.78**
+    *** *** AT THE ROOT ***) THAT RUNS **PAST** THE ROOT BLOCK. *** *** SEE
+    *** *** [[the-authors-arm-is-a-straight-barrel-sleeve-arm]].
+    ***
+    *** *** SO OURS IS **THE SAME MOVE**:
+    ***
+    *** *** *** (A) *** THE DRUM IS **TRUNCATED** AT `x_cut = x_face -
+    *** *** *** l_block`, *** SO ITS ROOT TAPER **STOPS** THERE INSTEAD OF
+    *** *** *** RUNNING ON TO **A KNIFE EDGE**; *** AND
+    *** *** *** (B) *** A **SOLID FLAT SLOT** (*** THE AUTHOR's SHAPE ***) RUNS
+    *** *** *** FROM `x_cut` TO `x_face`; *** AND
+    *** *** *** (C) *** THE CORE's ROD **ENDS AT `x_cut`**, *** SO IT IS
+    *** *** *** **BURIED** IN THE SLOT AND **NO COPLANAR END FACES** ARE
+    *** *** *** CREATED; *** AND
+    *** *** *** (D) *** THE WHOLE THING IS **ONE LOFT** -- *** THE DRUM's
+    *** *** *** PROFILE AND THE SLOT IN **A SINGLE** `makeLoft` -- *** SO
+    *** *** *** THERE IS **NO BOOLEAN** AND **NO COPLANAR FACE** TO GO
+    *** *** *** WRONG. *** *** THE FIRST VERSION USED A `fuse`, *** AND THE
+    *** *** FUSE **DID** GO WRONG. *** *** SEE
+    *** *** [[a-failed-occt-boolean-is-not-zero]].
+    """
+    n_st = N_STATIONS
+    length = station["the_len"]
+    x_face = station["the_x"] + 0.5 * length
+    x_cut = x_face - l_block
+    x_start = station["the_x"] - 0.5 * length
+    r_core_end = r_core_j1
+
+    # ---- THE STATIONS ------------------------------------------------
+    # *** THE DRUM's OWN STATIONS, *** FROM `x_start` TO `x_cut`, *** WITH
+    # *** THE **NATURAL** PROFILE (*** SEE `the_barrel_radius` ***). *** AND
+    # *** THEN THE **SLOT's** STATIONS, *** FROM `x_cut` TO `x_face`, *** AT
+    # *** THE **AUTHOR's FLAT SLOT** SHAPE.
+    wires = []
+    n_drum = max(4, int(round(n_st * 0.80)))
+    for k in range(n_drum):
+        x = x_start + (x_cut - x_start) * k / (n_drum - 1)
+        xl = x - x_start
+        r_core = (r_core_j + (r_core_j1 - r_core_j)
+                  * (xl / max(1e-9, length)))
+        r_out = the_barrel_radius(station["the_r_out"], r_core, xl, length)
+        outer, _bore, _cables = the_scaled_boundary(secn, r_out, r_core)
+        wires.append(cad._wire(outer, x))
+    # --- THE SLOT: **SOLID**, **THE AUTHOR's FLAT SHAPE** ---
+    # *** AND THE SECTION IS **THE SLOT's** OWN POLYGON: *** NO BORE, *** NO
+    # *** CABLE HOLES. *** *** AND THE LOFT TAKES ONE WIRE PER STATION, *** SO
+    # *** THE SLOT IS **SOLID** -- *** WHICH IS EXACTLY WHAT THE ROOT FACE
+    # *** MUST BE. *** *** SEE
+    # *** [[the-section-must-be-a-boundary-not-a-radial-profile]].
+    slot = the_root_face_polygon(face_scale)
+    n_slot = max(2, n_st - n_drum)
+    for k in range(n_slot):
+        x = x_cut + (x_face - x_cut) * k / (n_slot - 1)
+        wires.append(cad._wire(slot, x))
+    return cad.cq.Solid.makeLoft(wires, ruled=True)
+
+
 def build_barrel_drum_cut(station, r_core_j, r_core_j1, secn):
     """THE AUTHOR's DRUM, WITH THE **THREE CABLE HOLES** CUT THROUGH.
 

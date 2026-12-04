@@ -413,7 +413,27 @@ def the_cable_moment_arm(x):
 #: *** WAS **0.4553 mm** -- *** **1.1** LINE WIDTHS -- *** AND COULD NOT
 #: *** CARRY ANYTHING. *** *** SEE [[v30-the-core-is-too-thin-to-print]].
 N_UNITS_AUTHOR = 33
-DTHETA_AUTHOR = 28.0
+#: *** (2026-12-05) *** THE TURN IS NOW **20 deg**, *** NOT **28 deg**. ***
+#: *** THE OLD 28 deg POINT **FAILS** UNDER THE **ACCUMULATED** MOMENT: *** THE
+#: *** CORE IS **ONE CONTINUOUS BEAM**, *** SO ITS MOMENT AT A JOINT IS THE
+#: *** SUM OF EVERY DRUM's TIP-WARD WEIGHT, *** AND THAT IS **5.31x** THE
+#: *** **LOCAL** MOMENT THE OLD ROWS CARRIED, *** PUTTING THE CORE AT
+#: *** **39.54 MPa** AGAINST TPU 95A's **20.58** (*** A MARGIN OF **0.52x**
+#: *** ***). *** *** AND THE ACCUMULATED LAW IS **NOT** A MATTER OF
+#: *** PREFERENCE: *** THE **AUTHOR's OWN ARM** HAS **DISCRETE DRUMS** AND A
+#: *** **SEPARATE CORE**, *** SO AT EVERY **GAP** **ONLY THE CORE** CARRIES
+#: *** THE MOMENT -- *** THE **SAME** SITUATION AS OURS -- *** AND MEASURED
+#: *** FROM HIS OWN MESH THE ACCUMULATED LAW GIVES **0.0385 .. 7.0730
+#: *** MPa**, *** **INSIDE** THE MATERIAL. *** *** SEE
+#: *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]]
+#: *** AND [[the-cell-law-is-the-law-that-fits-the-author]].
+#: *** AND THE **UNIT COUNT** STAYS **33** -- *** THE AUTHOR's OWN *** -- AND
+#: *** THE **SCALE** RISES TO **1.50** (*** BELOW ***), *** BECAUSE **A
+#: *** FATTER CORE IS **STIFFER** (`I ~ r^4`) *** AND ITS STRESS AT A GENTLE
+#: *** BEND IS **LOWER**. *** *** THE COST IS THE **DRIVE**: *** A STIFFER
+#: *** CORE NEEDS MORE TENSION FOR THE **SAME** TURN, *** AND THE DUTY GOES
+#: *** FROM **0.143** TO **0.819**. *** *** SEE `v30_solve_acc.py`.
+DTHETA_AUTHOR = 20.0
 CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** AND THE **CORRECTED** VALUES, *** AFTER THE **PLATEAU's LAW** WAS
 #: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***)
@@ -424,21 +444,21 @@ CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** NOT **0.0302** EITHER: *** THAT WAS THE **SCALE 0.45** NUMBER, *** AND
 #: *** THE CORE's SCALE IS NOW **0.85**. *** *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
-LENGTH_AUTHOR = 708.9
+LENGTH_AUTHOR = 686.8
 TIP_DIA_AUTHOR = 8.2
-BASE_DIA_AUTHOR = 85.2
+BASE_DIA_AUTHOR = 82.7
 #: *** (2026-12-05) *** THE DUTY IS **0.1430**, *** NOT **0.0302**: *** THE
 #: *** CORE's SCALE WENT FROM **0.45** TO **0.85** (*** BELOW ***), *** AND
 #: *** A **FOUR** TIMES FATTER CORE NEEDS **FOUR** TIMES THE TENSION FOR
 #: *** THE **SAME** STRAIN, *** SO THE ROOT's TENSION WENT FROM
 #: *** **1.5459 N** TO **7.3116 N**. *** *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
-DUTY_AUTHOR = 0.1430
-REACH_AUTHOR = 160.2
+DUTY_AUTHOR = 0.8190
+REACH_AUTHOR = 182.4
 #: *** AND THE **MASS** AND THE **MARGINS**, *** FOR THE README.
-MASS_AUTHOR = 899.3
-MARGIN_STRAIN_AUTHOR = 2.72
-MARGIN_AXIAL_AUTHOR = 69.3
+MASS_AUTHOR = 855.7
+MARGIN_STRAIN_AUTHOR = 2.14
+MARGIN_AXIAL_AUTHOR = 30.9
 
 #: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
 #: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
@@ -456,12 +476,47 @@ MARGIN_AXIAL_AUTHOR = 69.3
 #: *** THE **33** UNITS, THE **708.9 mm**, THE **28 deg**, THE **896 deg**
 #: *** OF CURL AND THE **160.2 mm** OF REACH. *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
-CORE_SCALE_AUTHOR = 0.85
+#: *** (2026-12-05) *** AND THE SCALE IS NOW **1.50**, *** NOT **0.85**.
+#: *** THE OLD 0.85 POINT **FAILS** THE ACCUMULATED-MOMENT CHECKS: *** THE
+#: *** CORE AT THE GAPS IS **39.54 MPa**, *** THE ROOT's END FACE IS
+#: *** **43.98 MPa**, *** AND THE SPLICE AT THE CUT 27 IS **25.69 MPa**,
+#: *** AGAINST TPU 95A's **20.58**. *** *** AND THE SCALE IS THE **ONLY**
+#: *** LEVER THAT RAISES THE CORE's STRENGTH, *** BECAUSE THE CORE IS A
+#: *** BEAM (`I ~ r^4`) *** AND A **FATTER** ONE IS **STIFFER**. *** *** SEE
+#: *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]].
+CORE_SCALE_AUTHOR = 1.50
 
 #: *** THE CORE's MINIMUM DIAMETER, *** FOR THE PRINTABILITY CHECK.
 #: *** THE **TIP** IS THE WORST (*** THE CORE's LAW GROWS TOWARDS THE
 #: *** ROOT ***), *** AND IT MUST CLEAR **TWO** LINE WIDTHS.
-CORE_MIN_DIA_AUTHOR = 0.8599
+CORE_MIN_DIA_AUTHOR = 1.5176
+
+#: (2026-12-05) *** THE **ROOT BLOCK's** SCALE AND LENGTH. *** AND THEY
+#: *** LIVE **HERE**, *** NOT IN THE MODULE THAT CHECKS THEM, *** BECAUSE
+#: *** **THE EXPORT** BUILDS THE ROOT BLOCK TOO -- *** AND **TWO COPIES** OF
+#: *** A CONSTANT **DRIFT**. *** *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#:
+#: *** AND WHY A ROOT BLOCK EXISTS AT ALL: *** THE ROOT DRUM's OUTER
+#: *** RADIUS FALLS TO **THE CORE's OWN** RADIUS, *** SO ITS ROOT END IS **A
+#: *** KNIFE EDGE** (*** AND AT THE **NEW** DESIGN POINT THE OUTER RADIUS IS
+#: *** **BELOW** THE CORE's ***), *** AND **A KNIFE EDGE CANNOT BE CLAMPED**:
+#: *** THE BASE MUST REACT **3007.96 N.mm** AND THERE IS NOTHING TO HOLD IT
+#: *** WITH. *** *** AND **THE AUTHOR** SOLVED THIS **ALREADY**: *** HIS ROOT
+#: *** BLOCK (*** MEASURED FROM HIS OWN STL ***) IS A **SOLID FLAT SLOT**,
+#: *** **16.0 x 10.43 mm** WITH A **0.96 x 0.30 mm** NOTCH, *** A AREA OF
+#: *** **166.83 mm2**, *** A SECTION MODULUS OF **497.0 mm3**, *** AND IT
+#: *** CARRIES **10630 N.mm**. *** *** SEE
+#: *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]].
+#:
+#: *** AND THE **SCALE** IS **THE LEVER**: *** THE FACE's SECTION MODULUS
+#: *** GROWS AS `scale^3`, *** AND THE SCALE MUST ALSO BE **BIG ENOUGH FOR
+#: *** THE CORE** (*** r **6.574** AT THE ROOT ***) **TO BE BURIED** IN IT.
+#: *** AT **1.3** THE FACE IS **22.8 x 15.1 mm**, *** Z = **1091.9 mm3**
+#: *** (*** **2.20x** THE AUTHOR's ***), *** THE STRESS IS **2.75 MPa** (*** A
+#: *** MARGIN OF **7.5x** ***), *** AND THE CORE IS COVERED BY **3.55 mm**.
+ROOT_BLOCK_SCALE = 1.30
+ROOT_BLOCK_L = 8.0
 
 #: *** (2026-12-05) *** THE **NOZZLE** AND THE **PERIMETER** FLOOR. *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
@@ -554,6 +609,16 @@ CLEAR = vd.CLEAR
 #: *** *** AND THEY **FAILED**, *** WHICH IS HOW IT WAS FOUND. ***
 #: *** *** SEE [[a-superseded-model-keeps-reporting-its-own-verdict]].
 TOTAL_CURL = CURL_AUTHOR
+#: *** (2026-12-05) *** AND **THE CONTRACT's OWN CURL** GETS **ITS OWN
+#: *** NAME**, *** BECAUSE `TOTAL_CURL` IS **REASSIGNED** ABOVE TO THE
+#: *** LIVE POINT's VALUE, *** AND **A NEGATIVE CONTROL** THAT COMPARES
+#: *** AGAINST **THE SAME NAME** IT IS TRYING TO **DISAGREE** WITH **CAN
+#: *** NEVER FIRE**. *** *** THE FIRST VERSION OF THE TURN's NEGATIVE
+#: *** CONTROL USED `TOTAL_CURL/(N_UNITS-1)`, *** AND AFTER THE REASSIGNMENT
+#: *** IT COMPARED **640/32** AGAINST **640/32** -- *** AND IT FAILED, *** AND
+#: *** THAT IS HOW IT WAS FOUND. *** *** SEE
+#: *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
+CONTRACT_CURL = 1230.0
 #: *** *** IT WAS A **SELF-ASSIGNMENT**, *** SO `TOTAL_CURL` KEPT THE
 #: *** *** **DEAD** 1230 deg AND NEVER BECAME THE AUTHORs **896 deg**
 #: *** *** -- *** AND THREE CHECKS WERE STILL ASKING FOR 1230 deg, ***
@@ -618,21 +683,23 @@ def the_self_check() -> int:
         abs(v29_core.CORE_STRENGTH_MPA - STRENGTH) > 1.0)
     add("*** THE **NEGATIVE CONTROL** OF THE TURN: *** the turn must "
         "**NOT** be the contract's 1230 deg spread over the joints. *** "
-        "THE AUTHOR's OWN ARM CURLS **896 deg** AT **28 deg** PER JOINT "
-        "*** AND THAT IS A **MEASUREMENT** (*** THE GAP's PIVOT "
-        "CLEARANCE, *** MEASURED FROM HIS OWN STL ***), *** NOT A "
-        "CONTRACT. *** *** SO A DESIGN POINT THAT DERIVED THE TURN FROM "
-        "THE CONTRACT WOULD **CONTRADICT** THE AUTHOR's OWN ARM, *** AND "
-        "THAT IS THE DEFECT THIS CHECK IS FOR ***",
-        "the turn is the AUTHOR's measured 28.0000 deg, and it is NOT "
-        "the contract's spread (%.6f deg)" % (TOTAL_CURL / (N_UNITS - 1)),
+        "(*** 2026-12-05 ***) *** AND IT MUST NOT BE **28 deg** EITHER: *** "
+        "*** THE **28 deg** POINT **FAILED** THE ACCUMULATED-MOMENT "
+        "CHECKS, *** AND THE **20 deg** POINT IS **THE SOLVE** UNDER THE "
+        "*** ACCUMULATED LAW. *** *** SEE "
+        "*** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]] "
+        "*** ) ***",
+        "the turn is the SOLVED 20.0000 deg, and it is NOT the "
+        "contract's spread (%.6f deg) and NOT the failed 28 deg"
+        % (CONTRACT_CURL / (N_UNITS - 1)),
         "%.6f deg" % DTHETA,
         abs(DTHETA - DTHETA_AUTHOR) < 1e-12
-        and abs(DTHETA - TOTAL_CURL / (N_UNITS - 1)) > 1.0)
-    add("the total curl must be the contract's 1230 deg -- and the "
-        "LIVE point's curl is the AUTHOR's OWN 896 deg, *** NOT*** the "
-        "contract's 1230, *** BECAUSE THE AUTHOR's ARM CURLS **896 deg** "
-        "AT **28 deg** PER JOINT *** AND THE MEASUREMENT IS WHAT IT IS",
+        and abs(DTHETA - CONTRACT_CURL / (N_UNITS - 1)) > 1.0
+        and abs(DTHETA - 28.0) > 1e-9)
+    add("the total curl must be the design point's own -- and the LIVE "
+        "point's curl is the SOLVED 640 deg, *** NOT*** the contract's "
+        "1230, *** BECAUSE THE CONTRACT's 1230 IS **THE DEAD** NUMBER "
+        "*** AND THE LIVE POINT IS **SOLVED UNDER THE ACCUMULATED LAW**",
         "%.6f deg" % (DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)),
         "%.6f deg" % (DTHETA * (N_UNITS - 1)),
         abs(DTHETA * (N_UNITS - 1) - CURL_AUTHOR) < 1e-9)

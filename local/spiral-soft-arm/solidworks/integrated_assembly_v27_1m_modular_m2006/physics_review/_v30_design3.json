@@ -34,7 +34,7 @@
     {
       "the_check": "the design point reproduces the constants in `v30_const`",
       "the_expect": "the length, the base, the reach and the duty all match",
-      "the_got": "the length 708.9/708.9, the base 85.2/85.2, the reach 160.2/160.2, the duty 0.1430/0.1430",
+      "the_got": "the length 686.8/686.8, the base 82.7/82.7, the reach 182.4/182.4, the duty 0.8190/0.8190",
       "the_pass": true,
       "the_how": "the measurement is finite"
     },

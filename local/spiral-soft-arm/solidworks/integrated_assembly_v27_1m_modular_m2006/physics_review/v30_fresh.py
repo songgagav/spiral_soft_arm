@@ -78,6 +78,69 @@ def the_artefact_name(producer: str, artefact: str = None):
     return "_v30_%s.json" % producer
 
 
+#: THE **DEPENDENCY SET** OF EACH PRODUCER. *** AND IT EXISTS BECAUSE THE
+#: FRESHNESS CHECK WAS **BLIND TO A GLOBAL**: *** IT COMPARED THE
+#: ARTEFACT's TIME AGAINST **THE PRODUCER's** TIME, *** AND THE **DESIGN
+#: POINT** LIVES IN `v30_const.py`, *** WHICH THE PRODUCER **IMPORTS** BUT
+#: *** DOES NOT **OWN**. *** *** SO MOVING THE DESIGN POINT (*** 2026-12-05
+#: ***) FROM THE SCALE 0.85 TO THE SCALE 1.50 LEFT **EVERY** LIVE
+#: ARTEFACT **STALE** *** AND **NOT ONE** CHECK NOTICED: *** THE
+#: ARTEFACTS KEPT REPORTING THE OLD POINT's NUMBERS AS IF THEY WERE
+#: CURRENT. *** *** SEE [[a-cache-is-blind-to-a-global]] *** AND
+#: [[the-root-diameter-was-a-global-and-a-lever]].
+#:
+#: *** AND THE RULE IS: *** THE ARTEFACT MUST BE NEWER THAN **EVERY**
+#: *** FILE THE PRODUCER **READS**, *** NOT JUST THE PRODUCER ITSELF. *** ***
+#: AND THE LIST IS **EXPLICIT** -- *** NOT SCANNED -- *** BECAUSE A SCAN
+#: *** WOULD FOLLOW **IMPORTS** AND WOULD PULL IN THE **WHOLE REPO**. *** ***
+#: *** AND IT IS **ONE LIST**, *** NOT ONE PER CALLER, *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+THE_DEPENDENCIES = {
+    # *** THE **SEGMENTATION** AND THE **EXPORT**: *** THEY READ THE
+    # *** DESIGN POINT (*** THE CONSTANTS ***), *** THE LAYOUT (*** THE
+    # *** DESIGN MODULE ***) AND THE **ARM's GEOMETRY** (*** THE AUTHOR's ARM
+    # *** MODULE ***). *** AND THE AUTHOR's ARM MODULE IS **THE ONE** THAT
+    # *** OWNS THE **DRUM's** GEOMETRY, *** SO **ANY** CHANGE TO IT CHANGES
+    # *** **THE WHOLE ARM**.
+    "author_export": ["v30_const.py", "_v30_design3.py",
+                      "v30_authorarm.py"],
+    "author_artefact": ["v30_const.py", "_v30_design3.py",
+                        "v30_authorarm.py", "v30_author_export.py"],
+    "cablehole": ["v30_const.py", "_v30_design3.py", "v30_authorarm.py"],
+    # *** THE **ROOT LOAD** READS **THE AUTHOR's** STL (*** NOT THE AUTHOR's
+    # *** ARM MODULE ***), *** PLUS THE CONSTANTS AND THE LAYOUT. *** *** AND
+    # *** THIS IS **THE POINT** OF THE LIST: *** IT MUST NAME **WHAT IS
+    # *** ACTUALLY READ**, *** NOT WHAT IS **RELATED**. *** *** A LIST THAT
+    # *** IS TOO LOOSE IS **A LIST THAT BLOCKS THE WORK**; *** AND A LIST
+    # *** THAT IS TOO TIGHT IS **A LIST THAT MISSES A STALE NUMBER**. *** ***
+    # *** SEE [[a-constraint-that-lives-only-in-a-prose-note-is-not-enforced]].
+    "root_load": ["v30_const.py", "_v30_design3.py"],
+    # *** THE **SOLVER** READS ONLY THE CONSTANTS AND THE LAYOUT.
+    "solve_acc": ["v30_const.py", "_v30_design3.py"],
+    # *** THE **ROOT BLOCK** READS THE ROOT LOAD's ARTEFACT, *** THE
+    # *** CONSTANTS, THE LAYOUT AND THE AUTHOR's ARM (*** FOR THE BLOCK's
+    # *** OWN SHAPE ***).
+    "rootblock": ["v30_const.py", "_v30_design3.py", "v30_authorarm.py",
+                  "v30_root_load.py"],
+    # *** THE **DESIGN** ITSELF.
+    "design3": ["v30_const.py"],
+}
+
+
+def the_dependencies(producer: str):
+    """THE FILES THE PRODUCER **READS**, FOR THE FRESHNESS CHECK.
+
+    *** AND IF THE PRODUCER HAS **NO** LISTED DEPENDENCIES, *** THE LIST
+    *** IS **JUST** THE PRODUCER ITSELF -- *** SO A NEW PRODUCER IS NOT
+    *** SILENTLY UNCHECKED. *** *** SEE
+    *** [[a-constraint-that-lives-only-in-a-prose-note-is-not-enforced]].
+    """
+    key = producer[:-3] if producer.endswith(".py") else producer
+    if key.startswith("_"):
+        key = key[1:]
+    return THE_DEPENDENCIES.get(key, [])
+
+
 def the_freshness(producer: str, artefact: str = None, base=None):
     # the producer is given WITHOUT the v30_ prefix, e.g. "core"
     """Is `artefact` (default `_<producer>.json`) as new as `producer.py`?
@@ -119,6 +182,22 @@ def the_freshness(producer: str, artefact: str = None, base=None):
                 "the artefact %s was written %.1f s BEFORE the producer "
                 "%s was edited -- it is STALE"
                 % (art.name, s_m - a_m, src.name))
+    # *** AND THE **DEPENDENCIES**: *** THE ARTEFACT MUST ALSO BE NEWER
+    # *** THAN **EVERY FILE THE PRODUCER READS**. *** *** THIS IS THE
+    # *** PART THAT WAS **BLIND TO THE GLOBAL** -- *** THE DESIGN POINT
+    # *** LIVES IN `v30_const.py`, *** AND NOBODY WAS WATCHING IT. *** *** SEE
+    # *** [[a-cache-is-blind-to-a-global]].
+    for dep in the_dependencies(producer):
+        dep_path = base / dep
+        if not dep_path.exists():
+            continue
+        d_m = dep_path.stat().st_mtime
+        if a_m + 1e-6 < d_m:
+            return (False, a_m, d_m,
+                    "the artefact %s was written %.1f s BEFORE the "
+                    "DEPENDENCY %s was edited -- it is STALE, and the "
+                    "dependency is a global the producer only reads"
+                    % (art.name, d_m - a_m, dep))
     return (True, a_m, s_m,
             "the artefact %s is newer than its producer %s"
             % (art.name, src.name))

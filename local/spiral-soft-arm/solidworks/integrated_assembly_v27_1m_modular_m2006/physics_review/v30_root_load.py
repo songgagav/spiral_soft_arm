@@ -119,6 +119,35 @@ def the_root_loads(st, masses):
             "the_m_weight": m_weight}
 
 
+def the_old_point_stress():
+    """THE **OLD** DESIGN POINT's WORST CORE STRESS UNDER THE **ACCUMULATED**
+    LAW.
+
+    *** THE OLD POINT IS **33 UNITS, 28 deg, THE SCALE 0.85** -- *** IT IS
+    *** **SUPERSEDED**, *** BUT IT IS **NOT DELETED**: *** IT IS **THE
+    *** CONTROL** THAT PROVES THIS CHECK CAN FAIL. *** *** AND IT IS
+    *** **COMPUTED HERE**, *** NOT READ FROM A FILE, *** SO IT CANNOT GO
+    *** STALE. *** *** SEE
+    *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** AND
+    *** [[a-superseded-artefact-is-void-not-deleted]].
+    """
+    import _v30_design3 as dz
+
+    st = dz.the_stations(33, 28.0)
+    rc = dz.the_core_sizes(st, 0.85)
+    masses = [BARREL_FACTOR * math.pi
+              * (s["the_r_out"] ** 2 - s["the_r_core"] ** 2)
+              * s["the_len"] * RHO for s in st]
+    worst = 0.0
+    for j, (xm, _lf) in enumerate(the_gap_midpoints(st)):
+        m_acc = the_accumulated_moment(st, masses, xm, j)
+        r = rc[j]
+        sig = 4.0 * m_acc / (math.pi * r ** 3) if r > 0 else 1e9
+        if sig > worst:
+            worst = sig
+    return worst
+
+
 def _the_verdict(check, ok, good, bad):
     """ONE ENTRY, WITH **THE PROSE THAT MATCHES THE VERDICT**.
 
@@ -252,29 +281,37 @@ def main() -> int:
           % ("PASS" if vconst.STRENGTH / worst_sig >= 1.0 else "FAIL",
              worst_sig, vconst.STRENGTH, vconst.STRENGTH / worst_sig))
 
-    # ---- 2) THE NEGATIVE CONTROL: THE LOCAL MOMENT MUST BE REJECTED ---
+    # ---- 2) THE NEGATIVE CONTROL: **THE OLD POINT** MUST BE REJECTED --
     # *** THE CHECK MUST NOT PASS **BY ACCIDENT**. *** *** IF THE CHECK
-    # *** ACCEPTED THE **LOCAL** MOMENT, *** IT WOULD BE A CHECK THAT
-    # *** CANNOT FAIL. *** *** SEE
+    # *** ACCEPTED **ANY** ARM, *** IT WOULD BE A CHECK THAT CANNOT FAIL.
+    # *** *** AND THE CONTROL IS **THE OLD DESIGN POINT** (*** 33 UNITS,
+    # *** 28 deg, THE SCALE 0.85 ***), *** WHICH IS **A REAL ARM** THAT
+    # *** **FAILS** THE ACCUMULATED LAW -- *** SO THE CHECK MUST REJECT
+    # *** IT. *** *** SEE
     # *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
-    j = worst_gap
-    xm, _lf = gaps[j]
-    m_local = rows[j]["the_m_bend"] + rows[j]["the_m_weight"]
-    m_acc = the_accumulated_moment(st, masses, xm, j)
-    ratio = m_acc / m_local if m_local > 0 else 0.0
+    # ***
+    # *** *** AND THE FIRST VERSION OF THIS CONTROL COMPARED THE
+    # *** *** ACCUMULATED MOMENT AGAINST **THE LOCAL** ONE, *** WHICH
+    # *** *** BOUND THE CONTROL TO A **PARAMETER's** PROPERTY RATHER THAN
+    # *** *** TO **THE CHECK's ABILITY**: *** AT THE **NEW** POINT THE
+    # *** *** ACCUMULATED MOMENT IS **0.85x** THE LOCAL ONE (*** THE CORE
+    # *** *** IS FATTER, *** SO `E*I*kappa` IS BIGGER ***), *** AND THE
+    # *** *** CONTROL FIRED **FOR THE WRONG REASON**. *** *** SEE
+    # *** [[a-negative-control-that-does-not-fire-usually-means-the-
+    # *** *** geometry-is-wrong]].
+    old_sig = the_old_point_stress()
     notes.append(_the_verdict(
-        "the NEGATIVE CONTROL: the LOCAL moment must be REJECTED by the "
-        "accumulated check -- a check that accepts a different quantity is a "
-        "check that cannot fail",
-        ratio > 1.0,
-        "at the worst gap the accumulated moment is %.2fx the local one, and "
-        "the local one sits under the limit only because it is a different "
-        "quantity" % ratio,
-        "at the worst gap the accumulated moment is %.2fx the local one, and "
-        "the local one is not a different quantity" % ratio))
-    print("  [%s] the NEGATIVE CONTROL fired: the accumulated moment is "
-          "%.2fx the local one at the worst gap"
-          % ("PASS" if ratio > 1.0 else "FAIL", ratio))
+        "the NEGATIVE CONTROL: the OLD design point (33 units, 28 deg, the "
+        "scale 0.85) must be REJECTED by this check -- a check that accepts "
+        "a failing arm is a check that cannot fail",
+        old_sig > vconst.STRENGTH,
+        "the old point gives %.4f MPa at its worst gap, and the check "
+        "noticed" % old_sig,
+        "the old point gives %.4f MPa at its worst gap, and the check was "
+        "blind to it" % old_sig))
+    print("  [%s] the NEGATIVE CONTROL fired: the old point gives %.4f MPa "
+          "at its worst gap"
+          % ("PASS" if old_sig > vconst.STRENGTH else "FAIL", old_sig))
 
     # ---- 3) AND A MASSLESS ARM MUST GIVE ZERO ------------------------
     # *** THE SUMMATION MUST **NOT INVENT** MOMENT. *** *** A FAKE ARM

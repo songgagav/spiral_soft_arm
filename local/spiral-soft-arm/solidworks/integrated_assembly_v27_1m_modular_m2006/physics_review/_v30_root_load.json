@@ -1,18 +1,18 @@
 {
-  "the_ok": false,
+  "the_ok": true,
   "the_n_checks": 8,
-  "the_n_failures": 3,
+  "the_n_failures": 0,
   "the_self_check": [
     {
       "the_check": "the CORE at every gap must carry the ACCUMULATED moment under the material's strength -- the core is ONE continuous beam, so its moment at a joint is the sum of everything tipward, and the author's own arm proves this law (0.04-7.07 MPa on a working arm)",
-      "the_expect": "the worst core stress at a gap is 38.8696 MPa, a margin of 0.529x",
-      "the_got": "the worst core stress at a gap is 38.8696 MPa, a margin of only 0.529x, so the core is OVERSTRESSED",
-      "the_pass": false
+      "the_expect": "the worst core stress at a gap is 6.9263 MPa, a margin of 2.971x",
+      "the_got": "the worst core stress at a gap is 6.9263 MPa, a margin of 2.971x",
+      "the_pass": true
     },
     {
-      "the_check": "the NEGATIVE CONTROL: the LOCAL moment must be REJECTED by the accumulated check -- a check that accepts a different quantity is a check that cannot fail",
-      "the_expect": "at the worst gap the accumulated moment is 5.31x the local one, and the local one sits under the limit only because it is a different quantity",
-      "the_got": "at the worst gap the accumulated moment is 5.31x the local one, and the local one sits under the limit only because it is a different quantity",
+      "the_check": "the NEGATIVE CONTROL: the OLD design point (33 units, 28 deg, the scale 0.85) must be REJECTED by this check -- a check that accepts a failing arm is a check that cannot fail",
+      "the_expect": "the old point gives 38.8696 MPa at its worst gap, and the check noticed",
+      "the_got": "the old point gives 38.8696 MPa at its worst gap, and the check noticed",
       "the_pass": true
     },
     {
@@ -23,15 +23,15 @@
     },
     {
       "the_check": "the ROOT's LOADS must be the ones the BASE reacts -- the arm's whole weight moment plus the root cable's moment about the core, and NOT the last joint's local row",
-      "the_expect": "the base reacts 1943.0851 N.mm (the weight 1673.3637 plus the cable 269.7214), which is 8.23x the design's own root row",
-      "the_got": "the base reacts 1943.0851 N.mm (the weight 1673.3637 plus the cable 269.7214), which is 8.23x the design's own root row",
+      "the_expect": "the base reacts 3007.9640 N.mm (the weight 1507.4351 plus the cable 1500.5289), which is 2.25x the design's own root row",
+      "the_got": "the base reacts 3007.9640 N.mm (the weight 1507.4351 plus the cable 1500.5289), which is 2.25x the design's own root row",
       "the_pass": true
     },
     {
       "the_check": "the ROOT's END FACE must carry the base's moment -- and the root drum's outer radius falls to the core's own radius, so the CORE is the only section there",
-      "the_expect": "the root's core end is a disc of r 3.8315 (Z 44.1786), and it carries 43.9825 MPa of the 1943.0851 N.mm",
-      "the_got": "the root's core end carries 43.9825 MPa of the 1943.0851 N.mm, over the 20.58",
-      "the_pass": false
+      "the_expect": "the root's core end is a disc of r 6.5740 (Z 223.1425), and it carries 13.4800 MPa of the 3007.9640 N.mm",
+      "the_got": "the root's core end is a disc of r 6.5740 (Z 223.1425), and it carries 13.4800 MPa of the 3007.9640 N.mm",
+      "the_pass": true
     },
     {
       "the_check": "the ANCHOR: the author's own arm must pass the same accumulated law at its gaps -- so the law is calibrated on a WORKING arm and not on an opinion",
@@ -41,248 +41,248 @@
     },
     {
       "the_check": "the SPLICE at the cut 19 must carry the ACCUMULATED moment on its disc -- the export's own report used the LOCAL moment, and the core is one continuous beam",
-      "the_expect": "the splice at the cut 19 carries 12.6131 MPa of 20.58",
-      "the_got": "the splice at the cut 19 carries 12.6131 MPa of 20.58",
+      "the_expect": "the splice at the cut 19 carries 2.2706 MPa of 20.58",
+      "the_got": "the splice at the cut 19 carries 2.2706 MPa of 20.58",
       "the_pass": true
     },
     {
       "the_check": "the SPLICE at the cut 27 must carry the ACCUMULATED moment on its disc -- the export's own report used the LOCAL moment, and the core is one continuous beam",
-      "the_expect": "the splice at the cut 27 carries 25.2347 MPa of 20.58",
-      "the_got": "the splice at the cut 27 carries 25.2347 MPa, over the 20.58",
-      "the_pass": false
+      "the_expect": "the splice at the cut 27 carries 4.5177 MPa of 20.58",
+      "the_got": "the splice at the cut 27 carries 4.5177 MPa of 20.58",
+      "the_pass": true
     }
   ],
   "the_n_units": 33,
-  "the_theta": 28.0,
-  "the_scale": 0.85,
+  "the_theta": 20.0,
+  "the_scale": 1.5,
   "the_core_rows": [
     {
       "the_gap": 0,
-      "the_x": -380.06958966054805,
-      "the_m_acc": 0.004078377335014886,
-      "the_r_core": 0.42997294265127645,
-      "the_stress": 0.06532420631839993
+      "the_x": -380.10756468408215,
+      "the_m_acc": 0.004020199355367212,
+      "the_r_core": 0.7587757811493114,
+      "the_stress": 0.011717024196552725
     },
     {
       "the_gap": 1,
-      "the_x": -374.35043222681014,
-      "the_m_acc": 0.018288029410200534,
-      "the_r_core": 0.45654531126052705,
-      "the_stress": 0.24469515444209536
+      "the_x": -374.4723193658979,
+      "the_m_acc": 0.018003175474657854,
+      "the_r_core": 0.8049992768791394,
+      "the_stress": 0.043941285943212664
     },
     {
       "the_gap": 2,
-      "the_x": -368.19838747713794,
-      "the_m_acc": 0.04669585317770107,
-      "the_r_core": 0.4851289623809773,
-      "the_stress": 0.5207350669432398
+      "the_x": -368.41553833694957,
+      "the_m_acc": 0.0458914601164816,
+      "the_r_core": 0.8546804488992241,
+      "the_stress": 0.09359026695632798
     },
     {
       "the_gap": 3,
-      "the_x": -361.58068984589215,
-      "the_m_acc": 0.0947892929788867,
-      "the_r_core": 0.5158761314945053,
-      "the_stress": 0.8790895130325327
+      "the_x": -361.90568927780566,
+      "the_m_acc": 0.09298494180204347,
+      "the_r_core": 0.9080779432755857,
+      "the_stress": 0.1581078238275126
     },
     {
       "the_gap": 4,
-      "the_x": -354.4620937171936,
-      "the_m_acc": 0.16996019634413348,
-      "the_r_core": 0.5489505769007985,
-      "the_stress": 1.3081501799595514
+      "the_x": -354.90888114320546,
+      "the_m_acc": 0.16639666276580398,
+      "the_r_core": 0.9654697536886108,
+      "the_stress": 0.23541748315697872
     },
     {
       "the_gap": 5,
-      "the_x": -346.80468570806073,
-      "the_m_acc": 0.2821529190961817,
-      "the_r_core": 0.5845284518880796,
-      "the_stress": 1.798778552081209
+      "the_x": -347.38868772126375,
+      "the_m_acc": 0.27566119173031556,
+      "the_r_core": 1.0271546687010784,
+      "the_stress": 0.3238755880627297
     },
     {
       "the_gap": 6,
-      "the_x": -338.56768274311617,
-      "the_m_acc": 0.4447325066903653,
-      "the_r_core": 0.6227992429190837,
-      "the_stress": 2.3440386325675693
+      "the_x": -339.3059579942971,
+      "the_m_acc": 0.4335467223037426,
+      "the_r_core": 1.0934538272868095,
+      "the_stress": 0.42222571398620035
     },
     {
       "the_gap": 7,
-      "the_x": -329.70721484541724,
-      "the_m_acc": 0.6756477991646753,
-      "the_r_core": 0.6639667788290382,
-      "the_stress": 2.938944835176949
+      "the_x": -330.61861231398854,
+      "the_m_acc": 0.6571392379837078,
+      "the_r_core": 1.1647123907182004,
+      "the_stress": 0.5295554369782982
     },
     {
       "the_gap": 8,
-      "the_x": -320.1760914865605,
-      "the_m_acc": 0.998989826433907,
-      "the_r_core": 0.7082503164105961,
-      "the_stress": 3.5802293825587364
+      "the_x": -321.28142332975415,
+      "the_m_acc": 0.9692900709889758,
+      "the_r_core": 1.2413013395166916,
+      "the_stress": 0.64525623614045
     },
     {
       "the_gap": 9,
-      "the_x": -309.9235502516518,
-      "the_m_acc": 1.4470801069682768,
-      "the_r_core": 0.7558857081675039,
-      "the_stress": 4.2661320081858225
+      "the_x": -311.2457805297994,
+      "the_m_acc": 1.4005489236056765,
+      "the_r_core": 1.3236194048213012,
+      "the_stress": 0.7689870501659269
     },
     {
       "the_gap": 10,
-      "the_x": -298.89498648053814,
-      "the_m_acc": 2.0632694310799513,
-      "the_r_core": 0.8071266584564221,
-      "the_stress": 4.996213483444611
+      "the_x": -300.45943716903656,
+      "the_m_acc": 1.991745543320911,
+      "the_r_core": 1.4120951442301632,
+      "the_stress": 0.9006417887111792
     },
     {
       "the_gap": 11,
-      "the_x": -287.0316624453819,
-      "the_m_acc": 2.905689427214872,
-      "the_r_core": 0.862246074707064,
-      "the_stress": 5.771193474339281
+      "the_x": -288.8662382663417,
+      "the_m_acc": 2.79743826553982,
+      "the_r_core": 1.5071891729221427,
+      "the_stress": 1.0403209223923686
     },
     {
       "the_gap": 12,
-      "the_x": -274.2703945156683,
-      "the_m_acc": 4.052282092697221,
-      "the_r_core": 0.9215375209171981,
-      "the_stress": 6.59281245613211
+      "the_x": -276.4058282550718,
+      "the_m_acc": 3.8905212770953215,
+      "the_r_core": 1.609396561674017,
+      "the_stress": 1.1883071381730328
     },
     {
       "the_gap": 13,
-      "the_x": -260.5432166444964,
-      "the_m_acc": 5.6075438082186535,
-      "the_r_core": 0.985316781163777,
-      "the_stress": 7.463716853715025
+      "the_x": -263.0133367648357,
+      "the_m_acc": 5.368381035356497,
+      "the_r_core": 1.7192494142575763,
+      "the_stress": 1.3450449460034877
     },
     {
       "the_gap": 14,
-      "the_x": -245.7770183838963,
-      "the_m_acc": 7.7115699597111975,
-      "the_r_core": 1.0539235414573989,
-      "the_stress": 8.387366201252428
+      "the_x": -248.61904089866226,
+      "the_m_acc": 7.36112428675333,
+      "the_r_core": 1.8373196376348844,
+      "the_stress": 1.5111240532252979
     },
     {
       "the_gap": 15,
-      "the_x": -229.89315550125286,
-      "the_m_acc": 10.552187375187803,
-      "the_r_core": 1.1277231988975929,
-      "the_stress": 9.367960896217689
+      "the_x": -233.14800224734086,
+      "the_m_acc": 10.042576952257503,
+      "the_r_core": 1.9642219193736636,
+      "the_stress": 1.6872662806072585
     },
     {
       "the_gap": 16,
-      "the_x": -212.8070311229957,
-      "the_m_acc": 14.381232149092106,
-      "the_r_core": 1.207108807764425,
-      "the_stress": 10.410389030956878
+      "the_x": -216.51967675118647,
+      "the_m_acc": 13.644990074196881,
+      "the_r_core": 2.100616927783579,
+      "the_stress": 1.8743157731505928
     },
     {
       "the_gap": 17,
-      "the_x": -194.4276451747403,
-      "the_m_acc": 19.536394066878152,
-      "the_r_core": 1.2925031729112377,
-      "the_stress": 11.520190792398134
+      "the_x": -198.6474953781252,
+      "the_m_acc": 18.47870658398324,
+      "the_r_core": 2.247214751433711,
+      "the_stress": 2.073232255537516
     },
     {
       "the_gap": 18,
-      "the_x": -174.65710971821534,
-      "the_m_acc": 26.47053811530391,
-      "the_r_core": 1.3843611016078579,
-      "the_stress": 12.703539003823394
+      "the_x": -179.43841343505943,
+      "the_m_acc": 24.958468449901343,
+      "the_r_core": 2.4047785959577515,
+      "the_stress": 2.2850870923355395
     },
     {
       "the_gap": 19,
-      "the_x": -153.39012760367882,
-      "the_m_acc": 35.79107212770733,
-      "the_r_core": 1.483171825827502,
-      "the_stress": 13.967234521765434
+      "the_x": -158.79242616617515,
+      "the_m_acc": 33.63861490143493,
+      "the_r_core": 2.5741287573929323,
+      "the_stress": 2.511061933416857
     },
     {
       "the_gap": 20,
-      "the_x": -130.51343166114452,
-      "the_m_acc": 48.31281640777916,
-      "the_r_core": 1.589461607878399,
-      "the_stress": 15.318715379875563
+      "the_x": -136.6020481163378,
+      "the_m_acc": 45.26018881497421,
+      "the_r_core": 2.7561468927383554,
+      "the_stress": 2.752449752712777
     },
     {
       "the_gap": 21,
-      "the_x": -105.90518144357146,
-      "the_m_acc": 65.12902581630269,
-      "the_r_core": 1.7037965432576212,
-      "the_stress": 16.766078777409273
+      "the_x": -112.75175354908205,
+      "the_m_acc": 60.81399716949505,
+      "the_r_core": 2.9517806099657538,
+      "the_stress": 3.0106581211836425
     },
     {
       "the_gap": 22,
-      "the_x": -79.43431430909317,
-      "the_m_acc": 87.70682490763497,
-      "the_r_core": 1.8267855756550275,
-      "the_stress": 18.31811523347127
+      "the_x": -87.11737500594413,
+      "the_m_acc": 81.62505322660296,
+      "the_r_core": 3.1620484013788377,
+      "the_stress": 3.2872145910737975
     },
     {
       "the_gap": 23,
-      "the_x": -50.959847386173934,
-      "the_m_acc": 118.01548782291202,
-      "the_r_core": 1.9590837401651107,
-      "the_stress": 19.984354462947376
+      "the_x": -59.565456875966106,
+      "the_m_acc": 109.4656847072462,
+      "the_r_core": 3.388044946004859,
+      "the_stress": 3.583774106954148
     },
     {
       "the_gap": 24,
-      "the_x": -20.330126703984405,
-      "the_m_acc": 158.6989238006738,
-      "the_r_core": 2.101395651979991,
-      "the_stress": 21.77512277225639
+      "the_x": -29.95256060997811,
+      "the_m_acc": 146.70708819372743,
+      "the_r_core": 3.6309468086232863,
+      "the_stress": 3.902128398973682
     },
     {
       "the_gap": 25,
-      "the_x": 12.617980511108138,
-      "the_m_acc": 213.30768322084475,
-      "the_r_core": 2.254479259144192,
-      "the_stress": 23.701612020979265
+      "the_x": 1.8754820374782133,
+      "the_m_acc": 196.5224672467483,
+      "the_r_core": 3.8920185651014085,
+      "the_stress": 4.244217354755768
     },
     {
       "the_gap": 26,
-      "the_x": 48.059954674733845,
-      "the_m_acc": 286.6111398300326,
-      "the_r_core": 2.4191498793582387,
-      "the_stress": 25.775960449188787
+      "the_x": 36.08437162629603,
+      "the_m_acc": 263.15941009281437,
+      "the_r_core": 4.172619385926076,
+      "the_stress": 4.612142408407752
     },
     {
       "the_gap": 27,
-      "the_x": 86.1845584468047,
-      "the_m_acc": 385.01772305397697,
-      "the_r_core": 2.5962845423309595,
-      "the_stress": 28.011345931602527
+      "the_x": 72.85220368754449,
+      "the_m_acc": 352.3052474624151,
+      "the_r_core": 4.474210112206251,
+      "the_stress": 5.008182028352871
     },
     {
       "the_gap": 28,
-      "the_x": 127.19484207454684,
-      "the_m_acc": 517.140836655389,
-      "the_r_core": 2.7868266608076757,
-      "the_stress": 30.42209249155188
+      "the_x": 112.37039590989798,
+      "the_m_acc": 471.57733051953505,
+      "the_r_core": 4.798360860984841,
+      "the_stress": 5.434809430562486
     },
     {
       "the_gap": 29,
-      "the_x": 171.30922483070105,
-      "the_m_acc": 694.5613124914561,
-      "the_r_core": 2.9917910551520293,
-      "the_stress": 33.02379119443627
+      "the_x": 154.8446846827959,
+      "the_m_acc": 631.1812252621446,
+      "the_r_core": 5.146759199454003,
+      "the_stress": 5.894712690886669
     },
     {
       "the_gap": 30,
-      "the_x": 218.7626583065919,
-      "the_m_acc": 932.8551435608696,
-      "the_r_core": 3.212269358242175,
-      "the_stress": 35.83343684718319
+      "the_x": 200.49619618445433,
+      "the_m_acc": 844.7947396307443,
+      "the_r_core": 5.521218930629827,
+      "the_stress": 6.390817480364328
     },
     {
       "the_gap": 31,
-      "the_x": 269.8078777557217,
-      "the_m_acc": 1252.9794980452066,
-      "the_r_core": 3.4494358294676157,
-      "the_stress": 38.86958226372711
+      "the_x": 249.56259759094138,
+      "the_m_acc": 1130.7558482500967,
+      "the_r_core": 5.923689536225673,
+      "the_stress": 6.926312701631438
     }
   ],
-  "the_worst_core_stress": 38.86958226372711,
-  "the_worst_core_margin": 0.5294628550511886,
+  "the_worst_core_stress": 6.926312701631438,
+  "the_worst_core_margin": 2.9712779203792725,
   "the_author_anchor": {
     "the_n_gaps": 19,
     "the_min": 0.03854218099239001,
@@ -310,19 +310,19 @@
     ]
   },
   "the_root_loads": {
-    "the_x_root": 323.5928523892791,
-    "the_mass_g": 887.2719196362824,
-    "the_weight_n": 8.701165170701149,
-    "the_cog_x": 131.2779509061481,
-    "the_m_weight": 1673.363722591842,
-    "the_t_root": 7.311593726618855,
-    "the_cable_arm": 36.88954421610544,
-    "the_m_cable": 269.72136006830544,
-    "the_m_base": 1943.0850826601472,
-    "the_design_root_row": 236.01278614471283,
-    "the_ratio": 8.23296531683979
+    "the_x_root": 301.52655004997473,
+    "the_mass_g": 821.3719967380454,
+    "the_weight_n": 8.054907691811152,
+    "the_cog_x": 114.38162388828084,
+    "the_m_weight": 1507.4351052232582,
+    "the_t_root": 41.89225882467316,
+    "the_cable_arm": 35.818762068442894,
+    "the_m_cable": 1500.5288513505952,
+    "the_m_base": 3007.9639565738535,
+    "the_design_root_row": 1336.2676737707523,
+    "the_ratio": 2.2510190253168503
   },
-  "the_root_core_r": 3.8315447436459027,
-  "the_root_drum_outer_r": 3.704553608791824,
-  "the_root_face_stress": 43.9825324539102
+  "the_root_core_r": 6.574016749163204,
+  "the_root_drum_outer_r": 6.356266325884877,
+  "the_root_face_stress": 13.480013522869143
 }

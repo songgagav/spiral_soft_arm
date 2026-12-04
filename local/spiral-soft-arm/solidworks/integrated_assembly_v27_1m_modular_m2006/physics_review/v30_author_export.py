@@ -479,7 +479,26 @@ def build_the_segments(st, r_core, segs):
             x_end = st[j]["the_x"] + 0.5 * st[j]["the_len"]
             r_c0 = r_core[j]
             r_c1 = aa._the_core_radius(x_end, r_core, st, sc_)
-        drums.append(aa.build_barrel_drum_cut(d, r_c0, r_c1, secn))
+        # *** (2026-12-05) *** AND THE **ROOT DRUM** IS **THE ROOT BLOCK**:
+        # *** *** THE ROOT DRUM's OUTER RADIUS FALLS TO **THE CORE's OWN**
+        # *** *** RADIUS, *** SO ITS ROOT END IS **A KNIFE EDGE** (*** AND AT
+        # *** *** THE **NEW** DESIGN POINT THE OUTER RADIUS IS **BELOW** THE
+        # *** *** CORE's ***), *** AND **A KNIFE EDGE CANNOT BE CLAMPED**:
+        # *** *** THE BASE MUST REACT **3007.96 N.mm** AND THERE IS NOTHING
+        # *** *** TO HOLD IT WITH. *** *** AND **THE AUTHOR** SOLVED THIS
+        # *** *** **ALREADY**: *** HIS ROOT BLOCK IS A **SOLID CAP** (*** ONE
+        # *** *** WIRE, *** NO HOLE ***) AT ITS ROOT END. *** *** SO OURS IS
+        # *** *** **THE SAME MOVE**: *** THE ROOT TAPER IS **TRUNCATED** AT A
+        # *** *** RADIUS `r_block`, *** AND THE ROOT END IS A FLAT, SOLID,
+        # *** *** CLAMPABLE FACE. *** *** AND IT IS **NOT A NEW PART** -- *** IT
+        # *** *** IS **THE ROOT DRUM**, *** WITH ITS TAPER STOPPED SHORT. *** ***
+        # *** *** SEE [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]].
+        if j == len(st) - 1:
+            drums.append(aa.build_the_root_block(d, r_c0, r_c1, secn,
+                                                  vconst.ROOT_BLOCK_SCALE,
+                                                  vconst.ROOT_BLOCK_L))
+        else:
+            drums.append(aa.build_barrel_drum_cut(d, r_c0, r_c1, secn))
 
     # ---- THE SPLICES ----
     splices = the_splice_solids(st, r_core, segs)
@@ -506,6 +525,20 @@ def build_the_segments(st, r_core, segs):
             cut = sg["the_last"]
             x_hi = (st[cut]["the_x"] + 0.5 * st[cut]["the_len"]
                     + st[cut + 1]["the_x"] - 0.5 * st[cut + 1]["the_len"]) / 2.0
+        # *** (2026-12-05) *** AND THE **LAST** SEGMENT's CORE **ENDS AT
+        # *** THE ROOT BLOCK's TRUNCATION**, *** NOT AT THE ROOT FACE: *** THE
+        # *** ROOT BLOCK's FLANGE IS **SOLID**, *** SO THE CORE's END MUST BE
+        # *** *** BURIED** IN IT, *** OR **TWO COPLANAR END FACES** APPEAR AT
+        # *** *** THE ROOT (*** ONE SOLID AND ONE CORE ***), *** AND THE
+        # *** *** UNION THEN SHOWS **THE CORE's HOLE** IN THE ROOT FACE. *** ***
+        # *** *** AND THAT IS **EXACTLY WHAT THE FIRST VERSION DID**: *** THE
+        # *** *** FUSE **CUT A HOLE** IN THE ROOT FACE, *** AND THE FACE WAS
+        # *** *** **338.95 mm2 WITH TWO WIRES** INSTEAD OF **473.15 mm2 WITH
+        # *** *** ONE**. *** *** SEE
+        # *** *** [[a-failed-occt-boolean-is-not-zero]] *** AND
+        # *** *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]].
+        if i == len(segs) - 1:
+            x_hi -= vconst.ROOT_BLOCK_L
         core = aa.build_the_core_rod_range(st, r_core, scale, x_lo, x_hi)
         body = None
         for j in range(first, last + 1):
