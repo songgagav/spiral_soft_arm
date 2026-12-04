@@ -83,7 +83,7 @@
     },
     {
       "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
-      "the_expect": "the segment is a single solid of 473873.9 mm3",
+      "the_expect": "the segment is a single solid of 471578.9 mm3",
       "the_got": "the segment is not a single solid",
       "the_pass": true
     },

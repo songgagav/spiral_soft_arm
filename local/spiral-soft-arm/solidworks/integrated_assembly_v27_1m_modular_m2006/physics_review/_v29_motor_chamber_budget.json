@@ -1,0 +1,341 @@
+{
+ "the_params": {
+  "the_cover_circumradius": 162.0,
+  "the_cover_panel_thickness": 2.4,
+  "the_cover_z_bounds": [
+   -236.0,
+   64.0
+  ],
+  "the_cover_split_z": -80.0,
+  "the_cover_profile_stations": [
+   [
+    -236.0,
+    162.0
+   ],
+   [
+    -80.0,
+    162.0
+   ],
+   [
+    37.0,
+    162.0
+   ],
+   [
+    56.0,
+    133.148148
+   ],
+   [
+    64.0,
+    121.0
+   ]
+  ]
+ },
+ "the_motor_centres": [
+  [
+   110.0,
+   -29.0
+  ],
+  [
+   -29.885263290251256,
+   109.76279441628824
+  ],
+  [
+   -80.11473670974877,
+   -80.76279441628822
+  ]
+ ],
+ "the_measured": {
+  "the_drive_module": {
+   "the_solid_count": 18,
+   "the_solids": [
+    {
+     "the_label": "",
+     "the_r_max_mm": 127.0,
+     "the_z_min_mm": -108.0,
+     "the_z_max_mm": -98.0,
+     "the_volume_mm3": 132707.11
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 122.2,
+     "the_z_min_mm": -102.0,
+     "the_z_max_mm": -37.2,
+     "the_volume_mm3": 22771.83
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 118.0,
+     "the_z_min_mm": -47.6,
+     "the_z_max_mm": -44.8,
+     "the_volume_mm3": 98.52
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 106.0,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 106.0,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 106.0,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 121.963,
+     "the_z_min_mm": -102.0,
+     "the_z_max_mm": -37.2,
+     "the_volume_mm3": 22771.83
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 117.391,
+     "the_z_min_mm": -47.6,
+     "the_z_max_mm": -44.8,
+     "the_volume_mm3": 98.52
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 109.799,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 107.299,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 104.799,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 92.963,
+     "the_z_min_mm": -102.0,
+     "the_z_max_mm": -37.2,
+     "the_volume_mm3": 22771.83
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 88.391,
+     "the_z_min_mm": -47.6,
+     "the_z_max_mm": -44.8,
+     "the_volume_mm3": 98.52
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 84.177,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 79.847,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 80.799,
+     "the_z_min_mm": -105.0,
+     "the_z_max_mm": -101.0,
+     "the_volume_mm3": 128.0
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 89.067,
+     "the_z_min_mm": -106.0,
+     "the_z_max_mm": -98.0,
+     "the_volume_mm3": 226.19
+    },
+    {
+     "the_label": "",
+     "the_r_max_mm": 85.845,
+     "the_z_min_mm": -106.0,
+     "the_z_max_mm": -98.0,
+     "the_volume_mm3": 226.19
+    }
+   ]
+  },
+  "the_assembly": {
+   "the_solid_count": 160,
+   "the_bbox_x_mm": [
+    -166.0,
+    166.0
+   ],
+   "the_bbox_y_mm": [
+    -143.76,
+    143.76
+   ],
+   "the_bbox_z_mm": [
+    -316.5,
+    1000.0
+   ],
+   "the_max_radius_mm": 166.0,
+   "the_max_radius_part": "",
+   "the_max_radius_z_mm": [
+    -236.0,
+    -80.0
+   ]
+  }
+ },
+ "the_options": [
+  {
+   "the_option": "A. THE CHAMBER AS IT IS",
+   "the_wall_inner_r": 128.0,
+   "the_wall_outer_r": 132.0,
+   "the_m2006_clearance_mm": 2.0414838352749882,
+   "the_m3508_clearance_mm": -6.758516164724995,
+   "the_cover_gap_mm": 5.896115413079059,
+   "the_works_for_the_m3508": false,
+   "the_cost": "nothing changes; the M3508 goes 6.76 mm through the wall"
+  },
+  {
+   "the_option": "B. GROW THE CHAMBER, 4 mm WALL, 2 mm of clearance",
+   "the_wall_inner_r": 136.758516164725,
+   "the_wall_outer_r": 140.758516164725,
+   "the_m2006_clearance_mm": 10.799999999999983,
+   "the_m3508_clearance_mm": 2.0,
+   "the_cover_gap_mm": -2.8624007516459358,
+   "the_works_for_the_m3508": false,
+   "the_cost": "the chamber's outer wall would be 2.86 mm past the cover's inner face -- the COVER has to grow"
+  },
+  {
+   "the_option": "B. GROW THE CHAMBER, 4 mm WALL, 3 mm of clearance",
+   "the_wall_inner_r": 137.758516164725,
+   "the_wall_outer_r": 141.758516164725,
+   "the_m2006_clearance_mm": 11.799999999999983,
+   "the_m3508_clearance_mm": 3.0,
+   "the_cover_gap_mm": -3.8624007516459358,
+   "the_works_for_the_m3508": false,
+   "the_cost": "the chamber's outer wall would be 3.86 mm past the cover's inner face -- the COVER has to grow"
+  },
+  {
+   "the_option": "B. GROW THE CHAMBER, 4 mm WALL, 5 mm of clearance",
+   "the_wall_inner_r": 139.758516164725,
+   "the_wall_outer_r": 143.758516164725,
+   "the_m2006_clearance_mm": 13.799999999999983,
+   "the_m3508_clearance_mm": 5.0,
+   "the_cover_gap_mm": -5.862400751645936,
+   "the_works_for_the_m3508": false,
+   "the_cost": "the chamber's outer wall would be 5.86 mm past the cover's inner face -- the COVER has to grow"
+  },
+  {
+   "the_option": "C. GROW THE CHAMBER AND THE COVER, 3 mm of clearance",
+   "the_wall_inner_r": 137.758516164725,
+   "the_wall_outer_r": 141.758516164725,
+   "the_new_cover_circumradius": 168.4,
+   "the_m2006_clearance_mm": 11.799999999999983,
+   "the_m3508_clearance_mm": 3.0,
+   "the_cover_gap_mm": 1.6801618325744698,
+   "the_works_for_the_m3508": true,
+   "the_cost": {
+    "the_cover_growth_mm": 6.400000000000006,
+    "the_added_mass_g": 38.15424000000007,
+    "the_added_buoyancy_g": 1689.3398202948702,
+    "the_added_net_weight_g": -1651.1855802948703,
+    "the_drag_area_ratio": 1.039506172839506
+   }
+  },
+  {
+   "the_option": "C. GROW THE CHAMBER AND THE COVER, 5 mm of clearance",
+   "the_wall_inner_r": 139.758516164725,
+   "the_wall_outer_r": 143.758516164725,
+   "the_new_cover_circumradius": 170.8,
+   "the_m2006_clearance_mm": 13.799999999999983,
+   "the_m3508_clearance_mm": 5.0,
+   "the_cover_gap_mm": 1.7586228016571397,
+   "the_works_for_the_m3508": true,
+   "the_cost": {
+    "the_cover_growth_mm": 8.800000000000011,
+    "the_added_mass_g": 52.46208000000013,
+    "the_added_buoyancy_g": 2339.715199052469,
+    "the_added_net_weight_g": -2287.2531190524714,
+    "the_drag_area_ratio": 1.0543209876543211
+   }
+  },
+  {
+   "the_option": "D. THE REPO'S v23/v25 THREE-M3508 CHAMBER",
+   "the_wall_inner_r": null,
+   "the_wall_outer_r": null,
+   "the_works_for_the_m3508": true,
+   "the_cost": "a different canister and a different dry chamber, already designed and audited: 14,878 component pairs, 959 bbox intersections, 9 expected contacts, and a measured motor-to-shell clearance of 9.0751 mm on the OFFICIAL M3508 STEP. **But it is the B32 chassis, not this one -- adopting it means adopting its canister too.**"
+  }
+ ],
+ "the_self_check": [
+  {
+   "the_check": "NEGATIVE CONTROL: the boolean collision test must report NO hit for the M2006 and a hit for the M3508 -- if it could not tell them apart it would prove nothing",
+   "the_expect": "the M2006 clear, the M3508 hits",
+   "the_got": "the M2006 18703.7860 mm3, the M3508 49228.6 mm3",
+   "pass": false
+  },
+  {
+   "the_check": "the cover's inner face must be the APOTHEM minus the panel thickness, not the circumradius",
+   "the_expect": "137.896 mm",
+   "the_got": "137.896 mm",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: the apothem must be strictly less than the circumradius (otherwise the cover would be a circle)",
+   "the_expect": "140.30 < 162.00",
+   "the_got": "140.30 < 162.00",
+   "pass": true
+  },
+  {
+   "the_check": "the exported STEP must contain the drive plate at r = 127.0 -- so the measurement is of the real thing",
+   "the_expect": "a solid at r 127.0",
+   "the_got": "found",
+   "pass": true
+  },
+  {
+   "the_check": "the exported STEP must contain the chamber's outer wall at r = 132.0",
+   "the_expect": "a solid at r 132.0",
+   "the_got": "NOT FOUND",
+   "pass": false
+  },
+  {
+   "the_check": "at least one option must fit the M3508 -- if none did, the swap would be impossible and that must be said",
+   "the_expect": "at least one",
+   "the_got": "3 of 7 work: ['C.', 'C.', 'D.']",
+   "pass": true
+  },
+  {
+   "the_check": "the M3508 must NOT fit the chamber as it is -- the premise of the whole question",
+   "the_expect": "it does not fit",
+   "the_got": "the clearance -6.76 mm",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: the M2006 must clear the chamber as it is (the machine was built with it)",
+   "the_expect": "it clears",
+   "the_got": "the clearance +2.04 mm",
+   "pass": true
+  },
+  {
+   "the_check": "growing the cover must cost drag and buoyancy -- if it were free, the trade-off would be a fiction",
+   "the_expect": "the drag area grows",
+   "the_got": "the drag area x1.0395, the net weight -1651 g",
+   "pass": true
+  }
+ ],
+ "the_all_pass": false
+}

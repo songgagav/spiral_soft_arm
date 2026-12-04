@@ -1,0 +1,4 @@
+{
+    "fatal":  "使用“5”个参数调用“OpenDoc6”时发生异常:“OpenDoc6 failed: COMException: 找不到元素。 (异常来自 HRESULT:0x8002802B (TYPE_E_ELEMENTNOTFOUND))”",
+    "compiled":  true
+}

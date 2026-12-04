@@ -1,0 +1,13 @@
+THE 500-1600 mm BAND: TWO STAGES, CHEAP FIRST
+====================================================================================================================================
+  the strength 20.58 MPa (the printed TPU 95A), the safety 1.50, the rope d/D >= 6.0
+
+  THE POINTS: 2592
+  ... the screen 400 of 2592, 10 s
+  ... the screen 800 of 2592, 16 s
+  ... the screen 1200 of 2592, 25 s
+  ... the screen 1600 of 2592, 34 s
+  ... the screen 2000 of 2592, 46 s
+  ... the screen 2400 of 2592, 61 s
+  THE SCREEN: 69 s, 2592 points, 2249 ALIVE
+  THE CANDIDATES: 386

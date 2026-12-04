@@ -1,0 +1,5 @@
+  n=48 the len  1200 the tip  6.0 k 0.00: the core 0.6589x, the bal 0.9080x, the d/D  3.081, the wall   0.6169, the reach  118.9  fail
+  n=48 the len  1200 the tip  6.0 k 0.10: the core 0.5741x, the bal 0.8469x, the d/D  2.836, the wall   0.7116, the reach  109.3  fail
+  n=48 the len  1200 the tip  6.0 k 0.20: the core 0.5034x, the bal 0.7929x, the d/D  2.615, the wall   0.7095, the reach  101.0  fail
+  n=48 the len  1200 the tip  6.0 k 0.30: the core 0.4762x, the bal 0.7487x, the d/D  2.423, the wall   0.8005, the reach   94.7  fail
+  n=48 the len  1200 the tip  6.0 k 0.40: the core 0.4520x, the bal 0.7095x, the d/D  2.226, the wall   0.9189, the reach   89.0  fail

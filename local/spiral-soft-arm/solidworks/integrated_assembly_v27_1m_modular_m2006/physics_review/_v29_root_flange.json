@@ -1,0 +1,37 @@
+{
+  "the_root_outer_radius_mm": 60.00000000000017,
+  "the_root_bore_radius_mm": 6.320292905424565,
+  "the_span_across_the_vertices_mm": 115.8626680306979,
+  "the_span_across_the_flats_mm": 103.5513913039475,
+  "the_flat_radius_mm": 28.486016141269797,
+  "the_flat_directions_deg": [
+    59.99999999999999,
+    180.0,
+    300.0
+  ],
+  "the_flange_outer_radius_mm": 90.0,
+  "the_flange_thickness_mm": 8.0,
+  "the_nominal_flat_clearance_mm": 0.4,
+  "the_measured_flat_clearances_mm": {
+    "60.0": 0.4005090396937767,
+    "180.0": 0.40103567215239977,
+    "300.0": 0.40155276041217647
+  },
+  "the_register_outer_diameter_mm": 130.0,
+  "the_register_bore_diameter_mm": 13.64058581084913,
+  "the_flange_volume_mm3": 143108.69348867744,
+  "the_flange_bbox_mm": [
+    180.0,
+    180.0,
+    8.0
+  ],
+  "the_flange_is_valid": true,
+  "the_overlap_mm3": 0.0,
+  "the_minimum_distance_mm": 7.1842538296806975,
+  "the_bore_flat_span_mm": 57.77513780336394,
+  "the_drum_corner_mm": 60.00000000000017,
+  "the_captured": true,
+  "the_flat_span_mm": 56.972032282539594,
+  "the_dowel_at_18": 0.0,
+  "the_dowel_at_153": 0.0
+}

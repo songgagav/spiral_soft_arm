@@ -1,0 +1,1166 @@
+{
+  "the_canister's_wall": [
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 28.522,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        238.18,
+        241.82
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 1.125,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        269.43,
+        270.57
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 11.182,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        67.65,
+        68.0
+      ],
+      "the azimuths_deg": [
+        208.72,
+        211.28
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 11.182,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        298.72,
+        301.28
+      ]
+    },
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 28.522,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        328.18,
+        331.82
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 0.686,
+      "z_mm": [
+        -230.0,
+        -225.0
+      ],
+      "r_mm": [
+        67.85,
+        68.0
+      ],
+      "the azimuths_deg": [
+        179.43,
+        180.57
+      ]
+    },
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 28.522,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        67.22,
+        68.0
+      ],
+      "the azimuths_deg": [
+        148.18,
+        151.82
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 11.182,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        118.72,
+        121.28
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 1.125,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        0.57,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 11.182,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        28.72,
+        31.28
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 1.125,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        89.43,
+        90.57
+      ]
+    },
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 28.522,
+      "z_mm": [
+        -230.0,
+        -221.8
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        58.18,
+        61.82
+      ]
+    },
+    {
+      "the area_mm2": 31.44,
+      "the volume_mm3": 314.386,
+      "z_mm": [
+        -81.0,
+        -71.0
+      ],
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        360.0,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 31.44,
+      "the volume_mm3": 314.37,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        115.52,
+        115.78
+      ]
+    },
+    {
+      "the area_mm2": 31.44,
+      "the volume_mm3": 314.37,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        235.52,
+        235.78
+      ]
+    },
+    {
+      "the area_mm2": 6.1,
+      "the volume_mm3": 93.914,
+      "z_mm": [
+        -209.2,
+        -194.3
+      ],
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        270.0,
+        270.0
+      ]
+    }
+  ],
+  "the_canister's_top_wall": [],
+  "the_canister's_bottom": [
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 13.913,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        238.18,
+        241.82
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 0.549,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        269.43,
+        270.57
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 5.455,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        67.65,
+        68.0
+      ],
+      "the azimuths_deg": [
+        208.72,
+        211.28
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 5.455,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        298.72,
+        301.28
+      ]
+    },
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 13.913,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        328.18,
+        331.82
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 0.549,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        67.85,
+        68.0
+      ],
+      "the azimuths_deg": [
+        179.43,
+        180.57
+      ]
+    },
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 13.913,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        67.22,
+        68.0
+      ],
+      "the azimuths_deg": [
+        148.18,
+        151.82
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 5.455,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        118.72,
+        121.28
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 0.549,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        0.57,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 1.36,
+      "the volume_mm3": 5.455,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        28.72,
+        31.28
+      ]
+    },
+    {
+      "the area_mm2": 0.14,
+      "the volume_mm3": 0.549,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        89.43,
+        90.57
+      ]
+    },
+    {
+      "the area_mm2": 3.48,
+      "the volume_mm3": 13.913,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        68.0,
+        68.0
+      ],
+      "the azimuths_deg": [
+        58.18,
+        61.82
+      ]
+    },
+    {
+      "the area_mm2": 2647.9,
+      "the volume_mm3": 10591.614,
+      "z_mm": [
+        -230.0,
+        -226.0
+      ],
+      "r_mm": [
+        13.9,
+        63.0
+      ],
+      "the azimuths_deg": [
+        20.73,
+        360.0
+      ]
+    }
+  ],
+  "the_root_receiver's_underside": [
+    {
+      "the area_mm2": 23.76,
+      "the volume_mm3": 23.758,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        81.41,
+        81.41
+      ],
+      "the azimuths_deg": [
+        301.68,
+        301.68
+      ]
+    },
+    {
+      "the area_mm2": 23.76,
+      "the volume_mm3": 23.758,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        77.25,
+        77.25
+      ],
+      "the azimuths_deg": [
+        180.0,
+        180.0
+      ]
+    },
+    {
+      "the area_mm2": 23.76,
+      "the volume_mm3": 23.758,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        81.41,
+        81.41
+      ],
+      "the azimuths_deg": [
+        58.32,
+        58.32
+      ]
+    },
+    {
+      "the area_mm2": 23.76,
+      "the volume_mm3": 23.758,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        78.66,
+        78.66
+      ],
+      "the azimuths_deg": [
+        241.73,
+        241.73
+      ]
+    },
+    {
+      "the area_mm2": 23.76,
+      "the volume_mm3": 23.758,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        78.66,
+        78.66
+      ],
+      "the azimuths_deg": [
+        118.27,
+        118.27
+      ]
+    },
+    {
+      "the area_mm2": 30.19,
+      "the volume_mm3": 30.191,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        69.25,
+        72.0
+      ],
+      "the azimuths_deg": [
+        150.53,
+        155.47
+      ]
+    },
+    {
+      "the area_mm2": 30.19,
+      "the volume_mm3": 30.191,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        72.0,
+        74.95
+      ],
+      "the azimuths_deg": [
+        15.53,
+        20.47
+      ]
+    },
+    {
+      "the area_mm2": 23.76,
+      "the volume_mm3": 23.758,
+      "z_mm": [
+        -8.0,
+        -7.0
+      ],
+      "r_mm": [
+        82.75,
+        82.75
+      ],
+      "the azimuths_deg": [
+        360.0,
+        360.0
+      ]
+    }
+  ],
+  "the_top_plate": [
+    {
+      "the area_mm2": 1317.77,
+      "the volume_mm3": 10542.165,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        105.97,
+        125.0
+      ],
+      "the azimuths_deg": [
+        242.26,
+        300.0
+      ]
+    },
+    {
+      "the area_mm2": 6.24,
+      "the volume_mm3": 49.907,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        122.38,
+        125.0
+      ],
+      "the azimuths_deg": [
+        240.0,
+        242.2
+      ]
+    },
+    {
+      "the area_mm2": 6.24,
+      "the volume_mm3": 49.907,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        122.38,
+        125.0
+      ],
+      "the azimuths_deg": [
+        237.8,
+        240.0
+      ]
+    },
+    {
+      "the area_mm2": 621.95,
+      "the volume_mm3": 4975.612,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        108.39,
+        125.0
+      ],
+      "the azimuths_deg": [
+        180.0,
+        209.74
+      ]
+    },
+    {
+      "the area_mm2": 1317.77,
+      "the volume_mm3": 10542.165,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        105.97,
+        125.0
+      ],
+      "the azimuths_deg": [
+        122.26,
+        180.0
+      ]
+    },
+    {
+      "the area_mm2": 621.95,
+      "the volume_mm3": 4975.612,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        108.39,
+        125.0
+      ],
+      "the azimuths_deg": [
+        300.0,
+        329.74
+      ]
+    },
+    {
+      "the area_mm2": 6.24,
+      "the volume_mm3": 49.907,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        122.38,
+        125.0
+      ],
+      "the azimuths_deg": [
+        357.8,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 6.24,
+      "the volume_mm3": 49.907,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        122.38,
+        125.0
+      ],
+      "the azimuths_deg": [
+        2.15,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 1317.77,
+      "the volume_mm3": 10542.165,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        105.97,
+        125.0
+      ],
+      "the azimuths_deg": [
+        2.26,
+        60.0
+      ]
+    },
+    {
+      "the area_mm2": 6.24,
+      "the volume_mm3": 49.907,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        122.38,
+        125.0
+      ],
+      "the azimuths_deg": [
+        120.0,
+        122.2
+      ]
+    },
+    {
+      "the area_mm2": 6.24,
+      "the volume_mm3": 49.907,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        122.38,
+        125.0
+      ],
+      "the azimuths_deg": [
+        117.8,
+        120.0
+      ]
+    },
+    {
+      "the area_mm2": 621.95,
+      "the volume_mm3": 4975.612,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        108.39,
+        125.0
+      ],
+      "the azimuths_deg": [
+        60.0,
+        89.74
+      ]
+    },
+    {
+      "the area_mm2": 8.04,
+      "the volume_mm3": 64.34,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        98.62,
+        98.62
+      ],
+      "the azimuths_deg": [
+        210.46,
+        210.46
+      ]
+    },
+    {
+      "the area_mm2": 8.04,
+      "the volume_mm3": 64.34,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        101.39,
+        101.39
+      ],
+      "the azimuths_deg": [
+        330.45,
+        330.45
+      ]
+    },
+    {
+      "the area_mm2": 11.52,
+      "the volume_mm3": 47.236,
+      "z_mm": [
+        -4.1,
+        0.0
+      ],
+      "r_mm": [
+        95.8,
+        104.39
+      ],
+      "the azimuths_deg": [
+        162.43,
+        167.57
+      ]
+    },
+    {
+      "the area_mm2": 8.04,
+      "the volume_mm3": 64.34,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        100.01,
+        100.01
+      ],
+      "the azimuths_deg": [
+        89.08,
+        89.08
+      ]
+    },
+    {
+      "the area_mm2": 11.52,
+      "the volume_mm3": 47.236,
+      "z_mm": [
+        -4.1,
+        0.0
+      ],
+      "r_mm": [
+        95.8,
+        104.39
+      ],
+      "the azimuths_deg": [
+        42.43,
+        47.57
+      ]
+    },
+    {
+      "the area_mm2": 8.04,
+      "the volume_mm3": 64.34,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        100.01,
+        100.01
+      ],
+      "the azimuths_deg": [
+        270.92,
+        270.92
+      ]
+    },
+    {
+      "the area_mm2": 8.04,
+      "the volume_mm3": 64.34,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        98.62,
+        98.62
+      ],
+      "the azimuths_deg": [
+        149.54,
+        149.54
+      ]
+    },
+    {
+      "the area_mm2": 8.04,
+      "the volume_mm3": 64.34,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        101.39,
+        101.39
+      ],
+      "the azimuths_deg": [
+        29.55,
+        29.55
+      ]
+    },
+    {
+      "the area_mm2": 16.62,
+      "the volume_mm3": 99.714,
+      "z_mm": [
+        -6.0,
+        0.0
+      ],
+      "r_mm": [
+        97.7,
+        98.3
+      ],
+      "the azimuths_deg": [
+        180.0,
+        180.0
+      ]
+    },
+    {
+      "the area_mm2": 16.62,
+      "the volume_mm3": 99.714,
+      "z_mm": [
+        -6.0,
+        0.0
+      ],
+      "r_mm": [
+        100.86,
+        101.17
+      ],
+      "the azimuths_deg": [
+        58.87,
+        59.16
+      ]
+    },
+    {
+      "the area_mm2": 16.62,
+      "the volume_mm3": 99.714,
+      "z_mm": [
+        -6.0,
+        0.0
+      ],
+      "r_mm": [
+        100.86,
+        101.17
+      ],
+      "the azimuths_deg": [
+        300.84,
+        301.13
+      ]
+    },
+    {
+      "the area_mm2": 399.7,
+      "the volume_mm3": 3197.623,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        107.95,
+        125.0
+      ],
+      "the azimuths_deg": [
+        206.6,
+        234.72
+      ]
+    },
+    {
+      "the area_mm2": 399.7,
+      "the volume_mm3": 3197.623,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        97.88,
+        125.0
+      ],
+      "the azimuths_deg": [
+        326.6,
+        354.72
+      ]
+    },
+    {
+      "the area_mm2": 399.7,
+      "the volume_mm3": 3197.623,
+      "z_mm": [
+        -8.0,
+        0.0
+      ],
+      "r_mm": [
+        107.95,
+        125.0
+      ],
+      "the azimuths_deg": [
+        86.6,
+        114.72
+      ]
+    },
+    {
+      "the area_mm2": 15.96,
+      "the volume_mm3": 83.365,
+      "z_mm": [
+        -8.0,
+        -2.78
+      ],
+      "r_mm": [
+        116.28,
+        125.0
+      ],
+      "the azimuths_deg": [
+        224.5,
+        227.54
+      ]
+    },
+    {
+      "the area_mm2": 15.96,
+      "the volume_mm3": 83.365,
+      "z_mm": [
+        -8.0,
+        -2.78
+      ],
+      "r_mm": [
+        116.28,
+        125.0
+      ],
+      "the azimuths_deg": [
+        344.5,
+        347.54
+      ]
+    },
+    {
+      "the area_mm2": 15.96,
+      "the volume_mm3": 83.365,
+      "z_mm": [
+        -8.0,
+        -2.78
+      ],
+      "r_mm": [
+        116.28,
+        125.0
+      ],
+      "the azimuths_deg": [
+        104.5,
+        107.54
+      ]
+    }
+  ],
+  "the_chamber's_inner_wall": [
+    {
+      "the area_mm2": 5.33,
+      "the volume_mm3": 79.932,
+      "z_mm": [
+        -83.5,
+        -68.5
+      ],
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the azimuths_deg": [
+        360.0,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 5.33,
+      "the volume_mm3": 79.938,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the azimuths_deg": [
+        113.71,
+        114.42
+      ]
+    },
+    {
+      "the area_mm2": 5.33,
+      "the volume_mm3": 79.937,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the azimuths_deg": [
+        233.71,
+        234.42
+      ]
+    },
+    {
+      "the area_mm2": 27.51,
+      "the volume_mm3": 275.064,
+      "z_mm": [
+        -81.0,
+        -71.0
+      ],
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the azimuths_deg": [
+        360.0,
+        360.0
+      ]
+    },
+    {
+      "the area_mm2": 27.51,
+      "the volume_mm3": 275.05,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the azimuths_deg": [
+        115.81,
+        116.02
+      ]
+    },
+    {
+      "the area_mm2": 27.51,
+      "the volume_mm3": 275.05,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the azimuths_deg": [
+        235.81,
+        236.02
+      ]
+    }
+  ],
+  "the_chamber's_outer_wall": []
+}

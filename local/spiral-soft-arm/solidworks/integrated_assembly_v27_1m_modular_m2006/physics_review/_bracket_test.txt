@@ -1,0 +1,6 @@
+THE BRACKET's REWRITE: THE NEW vs THE OLD
+============================================================================================
+
+
+  THE CASES: 168, THE FAILURES: 0
+  *** THE REWRITE IS VERIFIED ***

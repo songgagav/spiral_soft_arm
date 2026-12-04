@@ -1,0 +1,63 @@
+== registry classes for STEP extensions ==
+  HKLM:\SOFTWARE\Classes\.step -> 
+  HKLM:\SOFTWARE\Classes\.stp -> 
+  HKLM:\SOFTWARE\Classes\.igs : absent
+== SolidWorks translator registry keys ==
+  HKLM:\SOFTWARE\SolidWorks\SOLIDWORKS 2026\Translators : False
+  HKLM:\SOFTWARE\SolidWorks\SOLIDWORKS 2026\Import : False
+  HKLM:\SOFTWARE\SolidWorks\SOLIDWORKS 2026\FileConverters : False
+== search registry for '3D Interconnect' ==
+   Addins
+   Applications
+   Auto Dimension Sketch
+   Color Schemes
+   Colors
+   Crosshatch
+   Default Lighting
+   DetailText
+   Dimensions
+   DimensionText
+   Document Templates
+   Drawings
+   Edges
+   Export Settings
+   ExtReferences
+   Feature Colors
+   General
+   IgesSettings
+   ImportSettings
+   LineFont
+   LineFontWeight
+   MacroFeatures
+   Material
+   Menu Customizations
+   Page
+   Performance
+   Planes
+   Regeneration
+   Routing
+   Search
+   SectionText
+   Setup
+   Simplified Interface
+   Solidworks Toolbox Browser
+   SurfaceFinishText
+   SW Event Log
+   Text
+   User Defined Macros
+   User Interface
+   WeldSymbolText
+== VC++ runtime / mfc ==
+  C:\Windows\System32\mfc140u.dll  14.51.36247.0
+  C:\Windows\System32\vcruntime140.dll  14.51.36247.0
+  C:\Windows\System32\msvcp140.dll  14.51.36247.0
+  C:\Windows\System32\mfc140.dll  14.51.36247.0
+== dll sizes/dates of translator dlls ==
+  sldstepu.dll 2685824 bytes 2025/9/18 23:01:52 v34.0.0.5070
+  sldimporttabu.dll 126336 bytes 2025/9/18 23:00:02 v34.0.0.5070
+  sldHoopsExImportu.dll 621440 bytes 2025/9/18 22:59:56 v34.0.0.5070
+== other import-related dlls present? ==
+  sldstepu.dll
+  sldHoopsExImportu.dll
+  sldimporttabu.dll
+  sld*u.dll count: 197

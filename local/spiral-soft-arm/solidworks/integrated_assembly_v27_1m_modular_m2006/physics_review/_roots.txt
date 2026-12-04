@@ -1,0 +1,40 @@
+WHICH FIXED POINT IS THE RIGHT ONE?
+============================================================================================
+
+ROOT ONE: THE CACHED LAYOUT (the original solver)
+--------------------------------------------------------------------------------------------
+  (the cache was used)
+  p = 0.251715435943
+  the span           2600.000000  (the error 1.642e-10)
+  the core's residual  9.687e-01 mm
+  the core                1.9268  (the worst 10.6809 MPa)
+  the wall              -61.7974  (the unit 22)
+  the d/D                16.3289
+  the reach             760.8968
+
+ROOT TWO: THE BISECTION's ANSWER
+--------------------------------------------------------------------------------------------
+  (311.4 s)
+  p = 0.251715435943
+  the span           2600.000000  (the error 1.642e-10)
+  the core's residual  9.687e-01 mm
+  the core                1.9268  (the worst 10.6809 MPa)
+  the wall              -61.7974  (the unit 22)
+  the d/D                16.3289
+  the reach             760.8968
+
+THE TWO ROOTS COMPARED
+--------------------------------------------------------------------------------------------
+                     ROOT ONE (the old) ROOT TWO (the new)
+  p                    0.251715435943   0.251715435943
+  the span's error          1.642e-10        1.642e-10
+  the core's residual        9.687e-01        9.687e-01
+  the core's margin            1.9268           1.9268
+  the wall                   -61.7974         -61.7974
+  the d/D                     16.3289          16.3289
+  the reach                     760.9            760.9
+
+  *** THE ROOT WITH THE SMALLER RESIDUAL IS THE ONE THE SOLVER CONVERGED TO, ***
+  *** and the one with the SMALLER RESIDUAL is the RIGHT ONE: *** the
+  *** solver's job is to find a FIXED POINT, and a fixed point's residual
+  *** is how you tell it apart from a merely feasible point. ***

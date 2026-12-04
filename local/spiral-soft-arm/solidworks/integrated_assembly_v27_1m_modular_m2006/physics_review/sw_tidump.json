@@ -1,0 +1,7 @@
+{
+    "attrs_isldworks":  "SolidWorks.Interop.sldworks.ISldWorks attrs: GuidAttribute TypeLibTypeAttribute ComImportAttribute \n",
+    "ti0":  "EX: COMException: 找不到成员。 (异常来自 HRESULT:0x80020003 (DISP_E_MEMBERNOTFOUND))\n",
+    "compiled":  true,
+    "ti1":  "EX: COMException: 找不到成员。 (异常来自 HRESULT:0x80020003 (DISP_E_MEMBERNOTFOUND))\n",
+    "attrs_sldworksclass":  "SolidWorks.Interop.sldworks.SldWorksClass attrs: ComSourceInterfacesAttribute TypeLibTypeAttribute GuidAttribute ClassInterfaceAttribute ComImportAttribute \n"
+}

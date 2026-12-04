@@ -1,0 +1,2 @@
+  n=47 the len  1200 the tip  6.0 k 0.00: the core 0.6701x, the bal 0.9079x, the d/D  3.136, the wall   0.5971, the reach  120.9  fail
+  n=47 the len  1200 the tip  6.0 k 0.10: the core 0.5870x, the bal 0.8476x, the d/D  2.886, the wall   0.6937, the reach  111.0  fail

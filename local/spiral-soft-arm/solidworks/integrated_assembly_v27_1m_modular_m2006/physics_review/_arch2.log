@@ -1,0 +1,103 @@
+==============================================================================
+THE ELECTRICAL ARCHITECTURE, THE REQUIREMENT MATRIX, AND THE BAY
+==============================================================================
+
+  THE ARCHITECTURE
+  ----------------
+    shore_input     24.0 V   after F_MAIN, the reverse-polarity and the surge protection
+    pd_input_stage  20.0 V   *** THE PD1002's INPUT STAGE, WHICH HAS TWO INPUTS: the shor
+    charge_node     16.8 V   the PD1002's 4S CC/CV output. IT FEEDS THE PACK ONLY -- IT N
+    or_node         24.0 V   *** THE VOLTAGE IS max(SHORE, BATTERY), NOT A CHOICE. The sh
+    logic_bus       24.0 V   the OR node's output, regulated to 24 V by the buck-boost, t
+    motor_bus       24.0 V   *** THE SEPARATION POINT. The motor bus is fed DIRECTLY from
+    pack            14.8 V   
+
+    the edges:
+      shore_input    -> or_node       via ideal diode D1
+      battery_4s1p   -> or_node       via BMS -> F_BAT -> ideal diode D2
+      or_node        -> logic_bus     via the buck-boost (9-35 V -> 24 V)
+      or_node        -> motor_bus     via the shore relay K1 (a HARD interlock)
+      battery_4s1p   -> motor_bus     via the backup path: the buck-boost's second output, current-limited
+      charge_node    -> pack          via the BMS's charge port
+      shore_24v      -> shore_input   via F_MAIN, the reverse-polarity and the surge protection
+      shore_24v      -> pd_input_stage  via the PD1002's input stage (with the anti-backfeed isolation)
+      type_c_pd      -> pd_input_stage  via the M12 Type-C socket
+      pd_input_stage -> charge_node   via the PD1002's 4S CC/CV stage
+      battery_4s1p   -> pack          via the pack's own terminals
+
+    *** THE DELETED: the UPS (100x50x15). Its switching job is
+        done better by the OR, and it was the least-documented part. ***
+
+  THE REQUIREMENT MATRIX
+  -----------------------
+    the module                   the volts  the amps the source
+    M3508 P19 (x3, with the C620     24.0      30.0 the motor bus
+    C620 ESC (x3)                    24.0      60.0 the motor bus, through F1/F2/F3
+    the buck-boost (24 V, 15 A)      24.0       0.0 the OR node
+    the 24->5 V buck                  5.0       0.5 the logic bus (24 V)
+    the RoboMaster C board           24.0      0.15 the logic bus (24 V) DIRECTLY
+    the PD1002 (the CHARGE-AND-D     16.8       4.0 the shore 24 V AND the M12 Type-C PD -- TWO INDEPENDENT INPUTS, and the Type-C is NOT fed from the 24 V rail
+    the 4S40A BMS                    16.8       2.7 the pack (the cells)
+    the dual-channel ideal diode     24.0      30.0 the shore (D1) and the pack (D2)
+    the switching capacitor          35.0       0.0 the OR node
+
+    the logic bus's demand   : 34.95 W = 1.46 A at 24 V
+    the motor bus at holding  : 9.9 W
+    the motor bus at rated    : 720.0 W
+    *** THE TWO BUSES ARE SEPARATE: True ***
+
+  THE ARCHITECTURE's CHECKS
+  -------------------------
+    [PASS] 1   the OR node's two inputs must both be one-way (two ideal diodes), so there is no un-controlled parallel feed
+    [PASS] 2   the motor bus must be fed by the shore, and the battery's path to it must be the current-limited one
+    [PASS] 3   the NEGATIVE CONTROL: the motor bus and the logic bus must be DIFFERENT nodes (if they were one, the 15 A module would have to carry 30 A)
+    [PASS] 4   every logic-side module must have a source that can carry it
+    [PASS] 5   the NEGATIVE CONTROL: the motors' RATED point must be marked as NOT carried by the battery's path (the shore cable's own limit is ~15 A, so 30 A is out of reach)
+    [PASS] 6   the logic bus's demand must fit the 15 A buck-boost
+    [PASS] 7   the NEGATIVE CONTROL: the motors' rated demand must EXCEED the buck-boost's rating (so check 6 is not vacuous)
+    [PASS] 8   the logic bus's demand must be the power budget's OWN bus power (holding + electronics + motor idle), not a transcribed constant
+    [PASS] 9   the motor bus's holding demand must come from the FIXED N=42 torque (0.7800 N*m), not the N=54 ceiling's 1.6579 N*m
+    [PASS] 10  the NEGATIVE CONTROL: the logic bus's CURRENT must be the bus's power over 24 V -- NOT the pack's draw (which would overstate it by the boost's efficiency factor)
+    [PASS] 11  the NEGATIVE CONTROL: the pack's draw must be LARGER than the bus's demand (the boost loses some), so the two cannot be the same number by accident
+    [PASS] 12  every edge's endpoints must exist as nodes
+    [PASS] 13  the NEGATIVE CONTROL: every node must have a path from a source (otherwise a module is unpowered)
+    [PASS] 14  the charge path must NEVER feed the bus (it is a separate channel)
+    [PASS] 15  the Type-C must be an INDEPENDENT input to the PD1002 -- it is NOT fed from the 24 V rail, and it goes straight to the PD stage
+    [PASS] 16  the NEGATIVE CONTROL: the Type-C must NOT reach the OR node -- if it did, it would be feeding the motor bus directly
+    [PASS] 17  the Type-C must reach the pack THROUGH the PD1002's charge stage (it is the PD board that charges, not the bus)
+    [PASS] 18  the NEGATIVE CONTROL: the Type-C's ONLY edge must be into the PD stage (no bypass path to the pack)
+    [PASS] 19  with the 24 V shore present, the pack must be charged BY THE PD1002 WHILE the load runs off the shore -- so the shore must reach BOTH the PD stage and the OR node
+
+  THE NEW BAY
+  ----------
+    DELETED: the UPS, [100, 50, 15]
+    ADDED  : the_ideal_diode_module   [24.5, 16.0, 10.0]  aabb [-35.0, -10.5, -9.0, 7.0, -215.0, -205.0]
+    ADDED  : the_switching_capacitor  [35, 35, 50]  aabb [5.0, 40.0, -17.0, 18.0, -93.0, -43.0]
+    [PASS] 1   the NEGATIVE CONTROL: the boolean test must find a planted overlap and not report the separated pair
+           expect 1 overlap, a/b only / got 1 overlaps, [['a', 'b']]
+    [PASS] 2   the NEW bay (the UPS deleted, the two diode boards and the capacitor added) must have NO volume overlap
+           expect no overlaps / got none
+    [PASS] 3   the NEGATIVE CONTROL: the UPS's slot must be too narrow for a cell (so the space could never have held one)
+           expect < 21.55 mm / got 15.0 mm wide
+    [PASS] 4   every part of the NEW bay must be INSIDE the dry cavity (r = 63)
+           expect all inside / got all inside
+    [PASS] 5   the NEGATIVE CONTROL: the capacitor's AXIS must be far enough from the cavity's axis for its RADIUS to fit (a cylinder's extent is its radius, not its diagonal)
+           expect centre r + 17.5 <= 63.0 / got centre r = 22.5, so it reaches 40.0
+    [PASS] 6   the NEGATIVE CONTROL: the capacitor's position must come from a search that found MANY candidates (a search that finds almost nothing is usually a filter artefact, not a geometric fact)
+           expect > 100 candidates / got 912 candidates
+    [PASS] 7   the NEGATIVE CONTROL: the ideal diode module's position must also come from a search with many candidates
+           expect > 100 candidates / got 32698 candidates
+    [PASS] 8   the capacitor's voltage rating must be 35 V (the OR node reaches 24.0 V with the shore present)
+           expect 35 V / got 35 V
+    [PASS] 9   the ideal diode module must be modelled at the DEVICE's real size, not at a placeholder's -- the old check was about two boards not sharing a z band, which is vacuous for one module
+           expect 24.5 x 16.0 x 10.0 / got 24.5 x 16.0 x 10.0
+    [PASS] 10  the NEGATIVE CONTROL: the UPS must NOT be among the new bay's parts (it is deleted)
+           expect no 'ups' in the parts / got no 'ups' in the parts
+    [PASS] 11  the cell count must be unchanged at 4 (this change is about the power path)
+           expect 4 / got 4
+    [PASS] 12  the new parts must be SMALLER than the UPS they replace (so the bay's free volume grows)
+           expect < 75000 mm^3 / got 50986 mm^3
+
+  19 architecture checks, 12 bay checks, 0 failures
+
+  wrote _v29_bay_electrical_architecture.json

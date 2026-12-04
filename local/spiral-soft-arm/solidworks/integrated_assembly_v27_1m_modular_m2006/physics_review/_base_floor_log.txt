@@ -1,0 +1,40 @@
+THE 500 mm ARM: IS THE FLOOR A LAW OR A PARAMETER?
+========================================================================================================
+
+PART ONE: THE BASE's DIAMETER AGAINST THE 500 mm ARM
+
+  the base's diameter is `v29_arm.BASE_DIA_MM` -- the root assembly's
+  MOUNTING INTERFACE, and a MODULE CONSTANT.  It is not the core's law,
+  not the seat's and not the rope's.
+
+  the base the len    n   the turn   the core   the wall    the d/D the root r
+
+    60.0  500   16   NO SOLUTION
+    60.0  500   20   NO SOLUTION
+    60.0  500   24   NO SOLUTION
+    60.0  500   30   NO SOLUTION
+
+    80.0  500   16   NO SOLUTION
+    80.0  500   20   NO SOLUTION
+    80.0  500   24   NO SOLUTION
+    80.0  500   30   NO SOLUTION
+
+   100.0  500   16   NO SOLUTION
+   100.0  500   20   NO SOLUTION
+   100.0  500   24   NO SOLUTION
+   100.0  500   30   NO SOLUTION
+
+   120.0  500   16   NO SOLUTION
+   120.0  500   20   NO SOLUTION
+   120.0  500   24   NO SOLUTION
+   120.0  500   30   NO SOLUTION
+
+PART TWO: THE WHOLE BAND, 500-1600 mm, AT THE 120 mm BASE
+
+  the len    n   the turn   the core   the wall    the d/D the root r
+
+
+
+
+
+

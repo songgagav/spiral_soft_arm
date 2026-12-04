@@ -84,8 +84,14 @@ import v30_coremoment as cm  # noqa: E402
 #: THE **MARGINS**. *** AND THEY ARE **THE PROJECT's OWN** (*** THE STRENGTH
 #: **1.5** AND THE DRIVE **1.2** ***), *** NOT **NEW** NUMBERS CHOSEN HERE.
 #: *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
-MARGIN_STRENGTH = 1.5
-MARGIN_DRIVE = 1.2
+MARGIN_STRENGTH = vconst.MARGIN_STRENGTH
+MARGIN_DRIVE = vconst.MARGIN_DRIVE
+#: (2026-12-05) *** AND THE **ROBUSTNESS FLOOR** ON EVERY MARGIN, *** WHICH IS
+#: *** WHAT THE **BEST** ROW MUST CLEAR *** ON TOP OF **PASSING**: *** A ROW
+#: *** THAT PASSES **AT THE LIMIT** IS **A ROW THAT FAILS THE MOMENT THE ARM
+#: *** IS BUILT**. *** *** SEE
+#: *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+MARGIN_ROBUST = vconst.MARGIN_ROBUST
 
 #: THE **M3508's** USABLE TORQUE, IN N.m (*** `v29_core` ***). *** *** THE
 #: SWAP IS **DECIDED** (*** SEE [[v29-m3508-swap-verdict]] ***), *** SO THE
@@ -102,7 +108,7 @@ MARGIN_DRIVE = 1.2
 #: *** STILL **REPORTED**, *** BECAUSE IT IS **A FACT ABOUT THE OLD MOTOR**
 #: *** AND NOT A CONSTRAINT. *** *** SEE
 #: *** [[the-drive-must-be-sized-for-the-worst-orientation]].
-TAU_M3508 = 2.5000
+TAU_M3508 = vconst.TAU_M3508
 
 
 #: THE LAW IS **THE LEAF MODULE's**: *** . *** *** SEE
@@ -197,6 +203,35 @@ def the_evaluate(st, rc, scale, theta_deg, n_units, rows):
     # ---- AND THE WALL: THE CORE MUST FIT INSIDE THE DRUM -------------
     worst_wall = min(s["the_r_out"] - rc[j] for j, s in enumerate(st))
 
+    # ---- (6) THE CORE's REAL END MUST CARRY THE CABLE's MOMENT -------
+    # *** (2026-12-05) *** AND **THIS IS A CONSTRAINT THE SWEEP WAS NOT
+    # *** ENFORCING**, *** AND IT IS **THE TIGHTEST ONE** ON THE ARM:
+    # *** THE CORE's ROD **ENDS `ROOT_BLOCK_L` (8 mm) INSIDE THE ROOT
+    # *** FACE**, *** BURIED IN THE SOLID SLOT, *** SO THE SECTION THAT
+    # *** CARRIES **THE CABLE's** MOMENT ABOUT THE CORE's AXIS IS **THE
+    # *** CORE's END DISC**, *** NOT THE ROOT FACE. *** *** AND AT THE LIVE
+    # *** POINT IT CARRIES **12.96 MPa** AGAINST A **13.72** LIMIT (*** THE
+    # *** STRENGTH OVER THE 1.5 MARGIN ***), *** A MARGIN OF **1.058x**.
+    # ***
+    # *** *** AND THE ARM's WEIGHT's MOMENT ABOUT THE ROOT IS **NOT** IN
+    # *** THIS: *** IT REACTS **AT THE BASE**, *** THROUGH THE ROOT BLOCK,
+    # *** WHICH IS CHECKED **THERE** (*** `v30_rootblock.py` ***) AT
+    # *** **3.95 MPa**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
+    s_root = st[-1]
+    x_face = s_root["the_x"] + 0.5 * s_root["the_len"]
+    x_cut = x_face - vconst.ROOT_BLOCK_L
+    # *** THE CORE's LAW: `r(x) = scale*(K_CORE*x + C_CORE)`, *** EVALUATED
+    # *** FROM **THE CORE's OWN FIRST STATION** -- *** NOT FROM THE DRUM's
+    # *** BORE, *** WHICH IS **A DIFFERENT QUANTITY** (*** AND USING IT
+    # *** UNDERSTATED THE CORE's END BY **A FACTOR OF TWO** ***). *** SEE
+    # *** [[the-core-r-discrepancy-was-a-bad-comparison]].
+    r_core_cut = rc[0] + scale * vconst.K_CORE * (x_cut - st[0]["the_x"])
+    z_cut = math.pi * r_core_cut ** 3 / 4.0
+    c_root = vconst.the_cable_moment_arm(s_root["the_x"])
+    sig_cut = (t_root * c_root) / z_cut if z_cut > 0 else 1e9
+    core_end_ok = sig_cut <= vconst.STRENGTH / MARGIN_STRENGTH
+
     # ---- THE ROOT's END FACE -----------------------------------------
     # *** THE SOLID ROOT BLOCK CARRIES IT, *** AND IT IS CHECKED **THERE**
     # *** (*** `v30_rootblock.py` ***), *** NOT HERE: *** THE ROOT's FACE
@@ -208,7 +243,8 @@ def the_evaluate(st, rc, scale, theta_deg, n_units, rows):
           and worst_share <= 1.0
           and duty_m3508 <= 1.0 / MARGIN_DRIVE
           and min_dia_ok
-          and worst_wall > 0.0)
+          and worst_wall > 0.0
+          and core_end_ok)
 
     return {"the_n_units": n_units, "the_theta": theta_deg,
             "the_scale": scale,
@@ -223,6 +259,8 @@ def the_evaluate(st, rc, scale, theta_deg, n_units, rows):
             "the_core_min_dia": core_min_dia,
             "the_min_dia_ok": min_dia_ok,
             "the_worst_wall": worst_wall,
+            "the_core_end_stress": sig_cut,
+            "the_core_end_ok": core_end_ok,
             "the_ok": ok}
 
 
@@ -325,9 +363,33 @@ def main() -> int:
                     rows.append(r)
 
     ok_rows = [r for r in rows if r["the_ok"]]
+    # *** (2026-12-05) *** AND THE **BEST** IS **NOT** SIMPLY THE LARGEST
+    # *** REACH AMONG THE PASSING ROWS: *** **PASSING IS NOT ENOUGH**. *** A
+    # *** ROW THAT PASSES **AT THE LIMIT** IS **A ROW THAT FAILS THE MOMENT
+    # *** THE ARM IS BUILT**. *** *** AND THE EXAMPLE IS **MEASURED**:
+    # *** THE 36/14/1.70 ROW REACHES **304.2 mm** -- *** **47 mm MORE** --
+    # *** BUT ITS WEIGHT's SHARE IS **0.995**, *** I.E. **THE CABLE IS
+    # *** ALREADY CARRYING **99.5 %** OF THE CELL's MOMENT BUDGET**, *** AND
+    # *** THE AUTHOR's OWN WORKING ARM RUNS AT **0.839**. *** *** SO THE
+    # *** SELECTION CARRIES **A ROBUSTNESS FLOOR** ON **EVERY** MARGIN, *** AND
+    # *** THE **REACH** IS MAXIMISED **AMONG THE SURVIVORS**.
+    # ***
+    # *** *** AND THE FLOOR IS **1.4x**, *** WHICH IS **THE SAME** FLOOR THE
+    # *** PROJECT's OWN MARGINS USE (*** THE STRENGTH's IS **1.5x** AND THE
+    # *** DRIVE's IS **1.2x** ***), *** AND IT IS **A CONSTANT** *** AND NOT
+    # *** A LITERAL IN TWO PLACES. *** *** SEE
+    # *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+    robust = [r for r in ok_rows
+              if r["the_worst_share"] * MARGIN_ROBUST <= 1.0
+              and r["the_duty_m3508"] * MARGIN_ROBUST <= 1.0
+              and r["the_core_end_stress"] * MARGIN_ROBUST
+              <= vconst.STRENGTH
+              and r["the_worst_core"] * MARGIN_ROBUST <= vconst.STRENGTH]
     # *** THE BEST IS THE ONE WITH THE **LARGEST REACH**, *** AND THEN THE
     # *** **SMALLEST** MASS. *** *** THE REACH IS WHAT THE ARM IS FOR.
     ok_rows.sort(key=lambda z: (-z["the_reach"], z["the_mass_g"]))
+    robust.sort(key=lambda z: (-z["the_reach"], z["the_mass_g"]))
+    best = robust[0] if robust else (ok_rows[0] if ok_rows else None)
 
     print("  %-5s %-7s %-7s %-9s %-9s %-9s %-9s %-8s %s"
           % ("n", "theta", "scale", "the core", "the share", "the duty",
@@ -375,7 +437,13 @@ def main() -> int:
     print()
 
     notes = []
-    best = ok_rows[0] if ok_rows else None
+    # *** (2026-12-05) *** AND `the_best` IS **ALREADY CHosen**, *** ABOVE:
+    # *** THE **ROBUST** ROW WITH THE **LARGEST REACH**. *** *** AND THIS
+    # *** USED TO BE **A SECOND ASSIGNMENT** THAT OVERWROTE IT WITH THE
+    # *** **FIRST PASSING** ROW -- *** AND **THAT IS EXACTLY THE PATTERN
+    # *** THIS PROJECT KEEPS RE-LEARNING**: *** A SECOND PLACE THAT
+    # *** ASSIGNS THE SAME THING *** SILENTLY WINS. *** *** SEE
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     notes.append(ck.the_guarded(
         "there must be a design point that satisfies ALL the constraints at "
         "once under the ONE law -- the core's stress, the weight's share of "

@@ -103,7 +103,7 @@ THE_DEPENDENCIES = {
     # *** OWNS THE **DRUM's** GEOMETRY, *** SO **ANY** CHANGE TO IT CHANGES
     # *** **THE WHOLE ARM**.
     "author_export": ["v30_const.py", "_v30_design3.py",
-                      "v30_authorarm.py"],
+                      "v30_authorarm.py", "v30_coremoment.py"],
     "author_artefact": ["v30_const.py", "_v30_design3.py",
                         "v30_authorarm.py", "v30_author_export.py"],
     "cablehole": ["v30_const.py", "_v30_design3.py", "v30_authorarm.py"],
@@ -114,16 +114,22 @@ THE_DEPENDENCIES = {
     # *** IS TOO LOOSE IS **A LIST THAT BLOCKS THE WORK**; *** AND A LIST
     # *** THAT IS TOO TIGHT IS **A LIST THAT MISSES A STALE NUMBER**. *** ***
     # *** SEE [[a-constraint-that-lives-only-in-a-prose-note-is-not-enforced]].
-    "root_load": ["v30_const.py", "_v30_design3.py"],
+    "root_load": ["v30_const.py", "_v30_design3.py", "v30_coremoment.py"],
     # *** THE **SOLVER** READS ONLY THE CONSTANTS AND THE LAYOUT.
-    "solve_acc": ["v30_const.py", "_v30_design3.py"],
+    "solve_acc": ["v30_const.py", "_v30_design3.py", "v30_coremoment.py"],
+    # *** (2026-12-05) *** AND THE **ONE LAW** (*** `v30_coremoment` ***) IS
+    # *** **THE LEAF** THAT EVERYBODY READS, *** SO IT IS **A DEPENDENCY** OF
+    # *** EVERYBODY WHO READS A NUMBER FROM IT. *** *** A LEAF THAT IS NOT
+    # *** WATCHED IS A LEAF THAT CAN CHANGE SILENTLY. *** *** SEE
+    # *** [[the-freshness-check-must-see-the-globals-it-reads]].
+    "equilibrium": ["v30_const.py", "_v30_design3.py", "v30_coremoment.py"],
     # *** THE **ROOT BLOCK** READS THE ROOT LOAD's ARTEFACT, *** THE
     # *** CONSTANTS, THE LAYOUT AND THE AUTHOR's ARM (*** FOR THE BLOCK's
     # *** OWN SHAPE ***).
     "rootblock": ["v30_const.py", "_v30_design3.py", "v30_authorarm.py",
                   "v30_root_load.py"],
     # *** THE **DESIGN** ITSELF.
-    "design3": ["v30_const.py"],
+    "design3": ["v30_const.py", "v30_coremoment.py"],
 }
 
 
@@ -139,6 +145,22 @@ def the_dependencies(producer: str):
     if key.startswith("_"):
         key = key[1:]
     return THE_DEPENDENCIES.get(key, [])
+
+
+def the_producer_candidates(producer: str):
+    """THE FILE NAMES THE PRODUCER **MAY** HAVE, *** IN ORDER**.
+
+    *** AND THE ORDER MATTERS: *** THE **EXPLICIT** NAME COMES FIRST, *** SO
+    *** A CALLER THAT NAMES THE FILE DIRECTLY (*** `_v29_cad.py` ***) GETS
+    *** **THAT** FILE. *** *** AND **ONE** NAME PER FAMILY IS TRIED, *** NOT
+    *** **EVERY** COMBINATION. *** *** SEE
+    *** [[the-freshness-check-must-see-the-globals-it-reads]].
+    """
+    if producer.endswith(".py"):
+        return [producer]
+    if producer.startswith("_"):
+        return [producer + ".py", "v30_%s.py" % producer[1:]]
+    return ["v30_%s.py" % producer, "_v30_%s.py" % producer]
 
 
 def the_freshness(producer: str, artefact: str = None, base=None):
@@ -163,18 +185,29 @@ def the_freshness(producer: str, artefact: str = None, base=None):
     *** it, the control would have to write into the repo.
     """
     base = Path(base) if base is not None else HERE
-    if producer.startswith("_") or producer.endswith(".py"):
-        src = base / producer
-    else:
-        src = base / ("v30_%s.py" % producer)
+    # *** AND THE PRODUCER's FILE NAME IS **RESOLVED, NOT ASSUMED**: *** THE
+    # *** V30's PRODUCERS ARE `v30_<name>.py` *** AND THE V29's ARE
+    # *** `_v29_<name>.py` *** AND THE **SHARED** DESIGN MODULE IS
+    # *** `_v30_design3.py` *** (*** IT MAKES `_v30_design3.json` ***), *** AND
+    # *** **NO** NAME FAMILY FITS THEM ALL. *** *** SO **EVERY** CANDIDATE IS
+    # *** TRIED, *** AND THE FIRST **THAT EXISTS** WINS. *** *** THE FIRST
+    # *** VERSION RESOLVED **ONLY** `v30_<name>.py`, *** SO `_v30_design3.json`
+    # *** WAS **NEVER** CHECKED, *** AND IT WENT STALE **UNNOTICED**. *** ***
+    # *** SEE [[the-freshness-check-must-see-the-globals-it-reads]].
+    src = None
+    for cand in the_producer_candidates(producer):
+        p = base / cand
+        if p.exists():
+            src = p
+            break
     art = base / the_artefact_name(producer, artefact)
     if not art.exists():
         return (False, None, None,
                 "the artefact %s is not there" % art.name)
-    if not src.exists():
+    if src is None:
         return (True, art.stat().st_mtime, None,
                 "the producer %s is not there, so nothing to be stale"
-                % src.name)
+                % art.name)
     a_m = art.stat().st_mtime
     s_m = src.stat().st_mtime
     if a_m + 1e-6 < s_m:

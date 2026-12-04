@@ -1,0 +1,1300 @@
+{
+  "candidate_id": "V27-1M-M2006",
+  "status": "physical_plausibility_estimate_not_physical_release",
+  "hardware_validated": false,
+  "qualified": false,
+  "section_model": {
+    "wall_thickness_mm": 2.4,
+    "sample_count": 126,
+    "note": "hollow circular section; wall from 0.55*R tendon channel outward",
+    "sections": [
+      {
+        "z_mm": 1.349,
+        "outer_radius_mm": 50.008,
+        "inner_radius_mm": 25.105,
+        "area_mm2": 5876.642,
+        "bending_inertia_mm4": 4600049.648
+      },
+      {
+        "z_mm": 4.046,
+        "outer_radius_mm": 30.025,
+        "inner_radius_mm": 14.114,
+        "area_mm2": 2206.349,
+        "bending_inertia_mm4": 607131.283
+      },
+      {
+        "z_mm": 6.743,
+        "outer_radius_mm": 10.042,
+        "inner_radius_mm": 3.123,
+        "area_mm2": 286.144,
+        "bending_inertia_mm4": 7911.0
+      },
+      {
+        "z_mm": 20.738,
+        "outer_radius_mm": 29.437,
+        "inner_radius_mm": 13.79,
+        "area_mm2": 2124.793,
+        "bending_inertia_mm4": 561304.153
+      },
+      {
+        "z_mm": 46.032,
+        "outer_radius_mm": 55.627,
+        "inner_radius_mm": 28.195,
+        "area_mm2": 7223.932,
+        "bending_inertia_mm4": 7024145.598
+      },
+      {
+        "z_mm": 71.325,
+        "outer_radius_mm": 55.627,
+        "inner_radius_mm": 28.195,
+        "area_mm2": 7223.932,
+        "bending_inertia_mm4": 7024145.598
+      },
+      {
+        "z_mm": 95.697,
+        "outer_radius_mm": 27.293,
+        "inner_radius_mm": 12.611,
+        "area_mm2": 1840.558,
+        "bending_inertia_mm4": 415943.509
+      },
+      {
+        "z_mm": 119.147,
+        "outer_radius_mm": 51.574,
+        "inner_radius_mm": 25.965,
+        "area_mm2": 6238.026,
+        "bending_inertia_mm4": 5199447.309
+      },
+      {
+        "z_mm": 142.597,
+        "outer_radius_mm": 51.574,
+        "inner_radius_mm": 25.965,
+        "area_mm2": 6238.026,
+        "bending_inertia_mm4": 5199447.309
+      },
+      {
+        "z_mm": 165.193,
+        "outer_radius_mm": 25.306,
+        "inner_radius_mm": 11.518,
+        "area_mm2": 1595.026,
+        "bending_inertia_mm4": 308257.977
+      },
+      {
+        "z_mm": 186.934,
+        "outer_radius_mm": 47.815,
+        "inner_radius_mm": 23.898,
+        "area_mm2": 5388.31,
+        "bending_inertia_mm4": 3849150.172
+      },
+      {
+        "z_mm": 208.675,
+        "outer_radius_mm": 47.815,
+        "inner_radius_mm": 23.898,
+        "area_mm2": 5388.31,
+        "bending_inertia_mm4": 3849150.172
+      },
+      {
+        "z_mm": 229.624,
+        "outer_radius_mm": 23.463,
+        "inner_radius_mm": 10.505,
+        "area_mm2": 1382.849,
+        "bending_inertia_mm4": 228472.903
+      },
+      {
+        "z_mm": 249.78,
+        "outer_radius_mm": 44.33,
+        "inner_radius_mm": 21.982,
+        "area_mm2": 4655.823,
+        "bending_inertia_mm4": 2849818.349
+      },
+      {
+        "z_mm": 269.937,
+        "outer_radius_mm": 44.33,
+        "inner_radius_mm": 21.982,
+        "area_mm2": 4655.823,
+        "bending_inertia_mm4": 2849818.349
+      },
+      {
+        "z_mm": 289.359,
+        "outer_radius_mm": 21.755,
+        "inner_radius_mm": 9.565,
+        "area_mm2": 1199.425,
+        "bending_inertia_mm4": 169352.305
+      },
+      {
+        "z_mm": 308.047,
+        "outer_radius_mm": 41.1,
+        "inner_radius_mm": 20.205,
+        "area_mm2": 4024.254,
+        "bending_inertia_mm4": 2110155.681
+      },
+      {
+        "z_mm": 326.735,
+        "outer_radius_mm": 41.1,
+        "inner_radius_mm": 20.205,
+        "area_mm2": 4024.254,
+        "bending_inertia_mm4": 2110155.681
+      },
+      {
+        "z_mm": 344.742,
+        "outer_radius_mm": 20.171,
+        "inner_radius_mm": 8.694,
+        "area_mm2": 1040.792,
+        "bending_inertia_mm4": 125538.876
+      },
+      {
+        "z_mm": 362.068,
+        "outer_radius_mm": 38.105,
+        "inner_radius_mm": 18.558,
+        "area_mm2": 3479.573,
+        "bending_inertia_mm4": 1562632.281
+      },
+      {
+        "z_mm": 379.394,
+        "outer_radius_mm": 38.105,
+        "inner_radius_mm": 18.558,
+        "area_mm2": 3479.573,
+        "bending_inertia_mm4": 1562632.281
+      },
+      {
+        "z_mm": 396.088,
+        "outer_radius_mm": 18.703,
+        "inner_radius_mm": 7.887,
+        "area_mm2": 903.539,
+        "bending_inertia_mm4": 93065.717
+      },
+      {
+        "z_mm": 412.151,
+        "outer_radius_mm": 35.328,
+        "inner_radius_mm": 17.03,
+        "area_mm2": 3009.71,
+        "bending_inertia_mm4": 1157293.752
+      },
+      {
+        "z_mm": 428.215,
+        "outer_radius_mm": 35.328,
+        "inner_radius_mm": 17.03,
+        "area_mm2": 3009.71,
+        "bending_inertia_mm4": 1157293.752
+      },
+      {
+        "z_mm": 443.693,
+        "outer_radius_mm": 17.342,
+        "inner_radius_mm": 7.138,
+        "area_mm2": 784.729,
+        "bending_inertia_mm4": 68995.09
+      },
+      {
+        "z_mm": 458.585,
+        "outer_radius_mm": 32.753,
+        "inner_radius_mm": 15.614,
+        "area_mm2": 2604.278,
+        "bending_inertia_mm4": 857183.87
+      },
+      {
+        "z_mm": 473.478,
+        "outer_radius_mm": 32.753,
+        "inner_radius_mm": 15.614,
+        "area_mm2": 2604.278,
+        "bending_inertia_mm4": 857183.87
+      },
+      {
+        "z_mm": 487.828,
+        "outer_radius_mm": 16.08,
+        "inner_radius_mm": 6.444,
+        "area_mm2": 681.833,
+        "bending_inertia_mm4": 51151.12
+      },
+      {
+        "z_mm": 501.635,
+        "outer_radius_mm": 30.366,
+        "inner_radius_mm": 14.301,
+        "area_mm2": 2254.343,
+        "bending_inertia_mm4": 634960.046
+      },
+      {
+        "z_mm": 515.442,
+        "outer_radius_mm": 30.366,
+        "inner_radius_mm": 14.301,
+        "area_mm2": 2254.343,
+        "bending_inertia_mm4": 634960.046
+      },
+      {
+        "z_mm": 528.747,
+        "outer_radius_mm": 14.91,
+        "inner_radius_mm": 5.8,
+        "area_mm2": 592.671,
+        "bending_inertia_mm4": 37921.988
+      },
+      {
+        "z_mm": 541.548,
+        "outer_radius_mm": 28.153,
+        "inner_radius_mm": 13.084,
+        "area_mm2": 1952.216,
+        "bending_inertia_mm4": 470390.598
+      },
+      {
+        "z_mm": 554.349,
+        "outer_radius_mm": 28.153,
+        "inner_radius_mm": 13.084,
+        "area_mm2": 1952.216,
+        "bending_inertia_mm4": 470390.598
+      },
+      {
+        "z_mm": 566.683,
+        "outer_radius_mm": 13.825,
+        "inner_radius_mm": 5.204,
+        "area_mm2": 515.367,
+        "bending_inertia_mm4": 28113.544
+      },
+      {
+        "z_mm": 578.552,
+        "outer_radius_mm": 26.102,
+        "inner_radius_mm": 11.956,
+        "area_mm2": 1691.279,
+        "bending_inertia_mm4": 348503.981
+      },
+      {
+        "z_mm": 590.42,
+        "outer_radius_mm": 26.102,
+        "inner_radius_mm": 11.956,
+        "area_mm2": 1691.279,
+        "bending_inertia_mm4": 348503.981
+      },
+      {
+        "z_mm": 601.856,
+        "outer_radius_mm": 12.819,
+        "inner_radius_mm": 4.65,
+        "area_mm2": 448.305,
+        "bending_inertia_mm4": 20840.941
+      },
+      {
+        "z_mm": 612.859,
+        "outer_radius_mm": 24.199,
+        "inner_radius_mm": 10.91,
+        "area_mm2": 1465.84,
+        "bending_inertia_mm4": 258220.044
+      },
+      {
+        "z_mm": 623.862,
+        "outer_radius_mm": 24.199,
+        "inner_radius_mm": 10.91,
+        "area_mm2": 1465.84,
+        "bending_inertia_mm4": 258220.044
+      },
+      {
+        "z_mm": 634.464,
+        "outer_radius_mm": 11.887,
+        "inner_radius_mm": 4.138,
+        "area_mm2": 390.09,
+        "bending_inertia_mm4": 15448.433
+      },
+      {
+        "z_mm": 644.666,
+        "outer_radius_mm": 22.436,
+        "inner_radius_mm": 9.94,
+        "area_mm2": 1270.995,
+        "bending_inertia_mm4": 191337.705
+      },
+      {
+        "z_mm": 654.867,
+        "outer_radius_mm": 22.436,
+        "inner_radius_mm": 9.94,
+        "area_mm2": 1270.995,
+        "bending_inertia_mm4": 191337.705
+      },
+      {
+        "z_mm": 664.697,
+        "outer_radius_mm": 11.022,
+        "inner_radius_mm": 3.662,
+        "area_mm2": 339.522,
+        "bending_inertia_mm4": 11449.979
+      },
+      {
+        "z_mm": 674.155,
+        "outer_radius_mm": 20.801,
+        "inner_radius_mm": 9.04,
+        "area_mm2": 1102.526,
+        "bending_inertia_mm4": 141786.172
+      },
+      {
+        "z_mm": 683.613,
+        "outer_radius_mm": 20.801,
+        "inner_radius_mm": 9.04,
+        "area_mm2": 1102.526,
+        "bending_inertia_mm4": 141786.172
+      },
+      {
+        "z_mm": 692.726,
+        "outer_radius_mm": 10.22,
+        "inner_radius_mm": 3.221,
+        "area_mm2": 295.566,
+        "bending_inertia_mm4": 8485.279
+      },
+      {
+        "z_mm": 701.495,
+        "outer_radius_mm": 19.285,
+        "inner_radius_mm": 8.207,
+        "area_mm2": 956.801,
+        "bending_inertia_mm4": 105071.07
+      },
+      {
+        "z_mm": 710.264,
+        "outer_radius_mm": 19.285,
+        "inner_radius_mm": 8.207,
+        "area_mm2": 956.801,
+        "bending_inertia_mm4": 105071.07
+      },
+      {
+        "z_mm": 718.713,
+        "outer_radius_mm": 9.477,
+        "inner_radius_mm": 2.813,
+        "area_mm2": 257.328,
+        "bending_inertia_mm4": 6287.202
+      },
+      {
+        "z_mm": 726.843,
+        "outer_radius_mm": 17.88,
+        "inner_radius_mm": 7.434,
+        "area_mm2": 830.692,
+        "bending_inertia_mm4": 77864.684
+      },
+      {
+        "z_mm": 734.972,
+        "outer_radius_mm": 17.88,
+        "inner_radius_mm": 7.434,
+        "area_mm2": 830.692,
+        "bending_inertia_mm4": 77864.684
+      },
+      {
+        "z_mm": 742.806,
+        "outer_radius_mm": 8.788,
+        "inner_radius_mm": 2.434,
+        "area_mm2": 224.038,
+        "bending_inertia_mm4": 4657.669
+      },
+      {
+        "z_mm": 750.343,
+        "outer_radius_mm": 16.577,
+        "inner_radius_mm": 6.717,
+        "area_mm2": 721.507,
+        "bending_inertia_mm4": 57702.812
+      },
+      {
+        "z_mm": 757.88,
+        "outer_radius_mm": 16.577,
+        "inner_radius_mm": 6.717,
+        "area_mm2": 721.507,
+        "bending_inertia_mm4": 57702.812
+      },
+      {
+        "z_mm": 765.143,
+        "outer_radius_mm": 8.15,
+        "inner_radius_mm": 2.082,
+        "area_mm2": 195.033,
+        "bending_inertia_mm4": 3449.786
+      },
+      {
+        "z_mm": 772.131,
+        "outer_radius_mm": 15.369,
+        "inner_radius_mm": 6.053,
+        "area_mm2": 626.925,
+        "bending_inertia_mm4": 42760.458
+      },
+      {
+        "z_mm": 779.119,
+        "outer_radius_mm": 15.369,
+        "inner_radius_mm": 6.053,
+        "area_mm2": 626.925,
+        "bending_inertia_mm4": 42760.458
+      },
+      {
+        "z_mm": 785.852,
+        "outer_radius_mm": 7.557,
+        "inner_radius_mm": 1.757,
+        "area_mm2": 169.739,
+        "bending_inertia_mm4": 2554.605
+      },
+      {
+        "z_mm": 792.331,
+        "outer_radius_mm": 14.249,
+        "inner_radius_mm": 5.437,
+        "area_mm2": 544.95,
+        "bending_inertia_mm4": 31685.854
+      },
+      {
+        "z_mm": 798.809,
+        "outer_radius_mm": 14.249,
+        "inner_radius_mm": 5.437,
+        "area_mm2": 544.95,
+        "bending_inertia_mm4": 31685.854
+      },
+      {
+        "z_mm": 805.052,
+        "outer_radius_mm": 7.008,
+        "inner_radius_mm": 1.455,
+        "area_mm2": 147.661,
+        "bending_inertia_mm4": 1891.313
+      },
+      {
+        "z_mm": 811.059,
+        "outer_radius_mm": 13.21,
+        "inner_radius_mm": 4.866,
+        "area_mm2": 473.86,
+        "bending_inertia_mm4": 23477.613
+      },
+      {
+        "z_mm": 817.065,
+        "outer_radius_mm": 13.21,
+        "inner_radius_mm": 4.866,
+        "area_mm2": 473.86,
+        "bending_inertia_mm4": 23477.613
+      },
+      {
+        "z_mm": 822.853,
+        "outer_radius_mm": 6.499,
+        "inner_radius_mm": 1.175,
+        "area_mm2": 128.373,
+        "bending_inertia_mm4": 1399.964
+      },
+      {
+        "z_mm": 828.422,
+        "outer_radius_mm": 12.247,
+        "inner_radius_mm": 4.336,
+        "area_mm2": 412.172,
+        "bending_inertia_mm4": 17393.816
+      },
+      {
+        "z_mm": 833.99,
+        "outer_radius_mm": 12.247,
+        "inner_radius_mm": 4.336,
+        "area_mm2": 412.172,
+        "bending_inertia_mm4": 17393.816
+      },
+      {
+        "z_mm": 839.356,
+        "outer_radius_mm": 6.027,
+        "inner_radius_mm": 0.915,
+        "area_mm2": 111.504,
+        "bending_inertia_mm4": 1036.087
+      },
+      {
+        "z_mm": 844.519,
+        "outer_radius_mm": 11.355,
+        "inner_radius_mm": 3.845,
+        "area_mm2": 358.607,
+        "bending_inertia_mm4": 12884.71
+      },
+      {
+        "z_mm": 849.682,
+        "outer_radius_mm": 11.355,
+        "inner_radius_mm": 3.845,
+        "area_mm2": 358.607,
+        "bending_inertia_mm4": 12884.71
+      },
+      {
+        "z_mm": 854.657,
+        "outer_radius_mm": 5.59,
+        "inner_radius_mm": 0.674,
+        "area_mm2": 96.737,
+        "bending_inertia_mm4": 766.69
+      },
+      {
+        "z_mm": 859.444,
+        "outer_radius_mm": 10.527,
+        "inner_radius_mm": 3.39,
+        "area_mm2": 312.066,
+        "bending_inertia_mm4": 9542.882
+      },
+      {
+        "z_mm": 864.231,
+        "outer_radius_mm": 10.527,
+        "inner_radius_mm": 3.39,
+        "area_mm2": 312.066,
+        "bending_inertia_mm4": 9542.882
+      },
+      {
+        "z_mm": 868.843,
+        "outer_radius_mm": 5.184,
+        "inner_radius_mm": 0.451,
+        "area_mm2": 83.795,
+        "bending_inertia_mm4": 567.301
+      },
+      {
+        "z_mm": 873.281,
+        "outer_radius_mm": 9.76,
+        "inner_radius_mm": 2.968,
+        "area_mm2": 271.597,
+        "bending_inertia_mm4": 7066.366
+      },
+      {
+        "z_mm": 877.719,
+        "outer_radius_mm": 9.76,
+        "inner_radius_mm": 2.968,
+        "area_mm2": 271.597,
+        "bending_inertia_mm4": 7066.366
+      },
+      {
+        "z_mm": 881.995,
+        "outer_radius_mm": 4.808,
+        "inner_radius_mm": 0.244,
+        "area_mm2": 72.441,
+        "bending_inertia_mm4": 419.766
+      },
+      {
+        "z_mm": 886.109,
+        "outer_radius_mm": 9.049,
+        "inner_radius_mm": 2.577,
+        "area_mm2": 236.382,
+        "bending_inertia_mm4": 5231.328
+      },
+      {
+        "z_mm": 890.224,
+        "outer_radius_mm": 9.049,
+        "inner_radius_mm": 2.577,
+        "area_mm2": 236.382,
+        "bending_inertia_mm4": 5231.328
+      },
+      {
+        "z_mm": 894.188,
+        "outer_radius_mm": 4.459,
+        "inner_radius_mm": 0.053,
+        "area_mm2": 62.468,
+        "bending_inertia_mm4": 310.621
+      },
+      {
+        "z_mm": 898.003,
+        "outer_radius_mm": 8.389,
+        "inner_radius_mm": 2.214,
+        "area_mm2": 205.713,
+        "bending_inertia_mm4": 3871.832
+      },
+      {
+        "z_mm": 901.818,
+        "outer_radius_mm": 8.389,
+        "inner_radius_mm": 2.214,
+        "area_mm2": 205.713,
+        "bending_inertia_mm4": 3871.832
+      },
+      {
+        "z_mm": 905.493,
+        "outer_radius_mm": 4.136,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 53.739,
+        "bending_inertia_mm4": 229.881
+      },
+      {
+        "z_mm": 909.03,
+        "outer_radius_mm": 7.778,
+        "inner_radius_mm": 1.878,
+        "area_mm2": 178.983,
+        "bending_inertia_mm4": 2864.85
+      },
+      {
+        "z_mm": 912.566,
+        "outer_radius_mm": 7.778,
+        "inner_radius_mm": 1.878,
+        "area_mm2": 178.983,
+        "bending_inertia_mm4": 2864.85
+      },
+      {
+        "z_mm": 915.974,
+        "outer_radius_mm": 3.837,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 46.233,
+        "bending_inertia_mm4": 170.15
+      },
+      {
+        "z_mm": 919.253,
+        "outer_radius_mm": 7.211,
+        "inner_radius_mm": 1.566,
+        "area_mm2": 155.663,
+        "bending_inertia_mm4": 2119.162
+      },
+      {
+        "z_mm": 922.532,
+        "outer_radius_mm": 7.211,
+        "inner_radius_mm": 1.566,
+        "area_mm2": 155.663,
+        "bending_inertia_mm4": 2119.162
+      },
+      {
+        "z_mm": 925.691,
+        "outer_radius_mm": 3.559,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 39.777,
+        "bending_inertia_mm4": 125.957
+      },
+      {
+        "z_mm": 928.731,
+        "outer_radius_mm": 6.686,
+        "inner_radius_mm": 1.277,
+        "area_mm2": 135.301,
+        "bending_inertia_mm4": 1567.127
+      },
+      {
+        "z_mm": 931.771,
+        "outer_radius_mm": 6.686,
+        "inner_radius_mm": 1.277,
+        "area_mm2": 135.301,
+        "bending_inertia_mm4": 1567.127
+      },
+      {
+        "z_mm": 934.701,
+        "outer_radius_mm": 3.301,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 34.225,
+        "bending_inertia_mm4": 93.256
+      },
+      {
+        "z_mm": 937.519,
+        "outer_radius_mm": 6.198,
+        "inner_radius_mm": 1.009,
+        "area_mm2": 117.505,
+        "bending_inertia_mm4": 1158.588
+      },
+      {
+        "z_mm": 940.337,
+        "outer_radius_mm": 6.198,
+        "inner_radius_mm": 1.009,
+        "area_mm2": 117.505,
+        "bending_inertia_mm4": 1158.588
+      },
+      {
+        "z_mm": 943.053,
+        "outer_radius_mm": 3.062,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 29.45,
+        "bending_inertia_mm4": 69.056
+      },
+      {
+        "z_mm": 945.666,
+        "outer_radius_mm": 5.747,
+        "inner_radius_mm": 0.761,
+        "area_mm2": 101.934,
+        "bending_inertia_mm4": 856.352
+      },
+      {
+        "z_mm": 948.279,
+        "outer_radius_mm": 5.747,
+        "inner_radius_mm": 0.761,
+        "area_mm2": 101.934,
+        "bending_inertia_mm4": 856.352
+      },
+      {
+        "z_mm": 950.797,
+        "outer_radius_mm": 2.841,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 25.344,
+        "bending_inertia_mm4": 51.145
+      },
+      {
+        "z_mm": 953.219,
+        "outer_radius_mm": 5.328,
+        "inner_radius_mm": 0.53,
+        "area_mm2": 88.297,
+        "bending_inertia_mm4": 632.84
+      },
+      {
+        "z_mm": 955.642,
+        "outer_radius_mm": 5.328,
+        "inner_radius_mm": 0.53,
+        "area_mm2": 88.297,
+        "bending_inertia_mm4": 632.84
+      },
+      {
+        "z_mm": 957.976,
+        "outer_radius_mm": 2.635,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 21.812,
+        "bending_inertia_mm4": 37.887
+      },
+      {
+        "z_mm": 960.222,
+        "outer_radius_mm": 4.94,
+        "inner_radius_mm": 0.317,
+        "area_mm2": 76.341,
+        "bending_inertia_mm4": 467.607
+      },
+      {
+        "z_mm": 962.468,
+        "outer_radius_mm": 4.94,
+        "inner_radius_mm": 0.317,
+        "area_mm2": 76.341,
+        "bending_inertia_mm4": 467.607
+      },
+      {
+        "z_mm": 964.633,
+        "outer_radius_mm": 2.445,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 18.774,
+        "bending_inertia_mm4": 28.071
+      },
+      {
+        "z_mm": 966.715,
+        "outer_radius_mm": 4.58,
+        "inner_radius_mm": 0.119,
+        "area_mm2": 65.846,
+        "bending_inertia_mm4": 345.493
+      },
+      {
+        "z_mm": 968.797,
+        "outer_radius_mm": 4.58,
+        "inner_radius_mm": 0.119,
+        "area_mm2": 65.846,
+        "bending_inertia_mm4": 345.493
+      },
+      {
+        "z_mm": 970.804,
+        "outer_radius_mm": 2.269,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 16.161,
+        "bending_inertia_mm4": 20.803
+      },
+      {
+        "z_mm": 972.734,
+        "outer_radius_mm": 4.246,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 56.629,
+        "bending_inertia_mm4": 255.265
+      },
+      {
+        "z_mm": 974.665,
+        "outer_radius_mm": 4.246,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 56.629,
+        "bending_inertia_mm4": 255.265
+      },
+      {
+        "z_mm": 976.525,
+        "outer_radius_mm": 2.105,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 13.913,
+        "bending_inertia_mm4": 15.42
+      },
+      {
+        "z_mm": 978.315,
+        "outer_radius_mm": 3.937,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 48.675,
+        "bending_inertia_mm4": 188.6
+      },
+      {
+        "z_mm": 980.105,
+        "outer_radius_mm": 3.937,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 48.675,
+        "bending_inertia_mm4": 188.6
+      },
+      {
+        "z_mm": 981.83,
+        "outer_radius_mm": 1.953,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 11.979,
+        "bending_inertia_mm4": 11.433
+      },
+      {
+        "z_mm": 983.489,
+        "outer_radius_mm": 3.65,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 41.838,
+        "bending_inertia_mm4": 139.346
+      },
+      {
+        "z_mm": 985.149,
+        "outer_radius_mm": 3.65,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 41.838,
+        "bending_inertia_mm4": 139.346
+      },
+      {
+        "z_mm": 986.748,
+        "outer_radius_mm": 1.813,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 10.315,
+        "bending_inertia_mm4": 8.48
+      },
+      {
+        "z_mm": 988.286,
+        "outer_radius_mm": 3.384,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 35.961,
+        "bending_inertia_mm4": 102.954
+      },
+      {
+        "z_mm": 989.825,
+        "outer_radius_mm": 3.384,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 35.961,
+        "bending_inertia_mm4": 102.954
+      },
+      {
+        "z_mm": 991.307,
+        "outer_radius_mm": 1.682,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 8.883,
+        "bending_inertia_mm4": 6.291
+      },
+      {
+        "z_mm": 992.734,
+        "outer_radius_mm": 3.137,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 30.91,
+        "bending_inertia_mm4": 76.067
+      },
+      {
+        "z_mm": 994.16,
+        "outer_radius_mm": 3.137,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 30.91,
+        "bending_inertia_mm4": 76.067
+      },
+      {
+        "z_mm": 995.534,
+        "outer_radius_mm": 1.561,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 7.651,
+        "bending_inertia_mm4": 4.668
+      },
+      {
+        "z_mm": 996.857,
+        "outer_radius_mm": 2.908,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 26.567,
+        "bending_inertia_mm4": 56.201
+      },
+      {
+        "z_mm": 998.179,
+        "outer_radius_mm": 2.908,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 26.567,
+        "bending_inertia_mm4": 56.201
+      },
+      {
+        "z_mm": 999.034,
+        "outer_radius_mm": 0.491,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 0.75,
+        "bending_inertia_mm4": 0.046
+      },
+      {
+        "z_mm": 999.42,
+        "outer_radius_mm": 1.373,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 5.917,
+        "bending_inertia_mm4": 2.793
+      },
+      {
+        "z_mm": 999.807,
+        "outer_radius_mm": 2.255,
+        "inner_radius_mm": 0.05,
+        "area_mm2": 15.973,
+        "bending_inertia_mm4": 20.324
+      }
+    ]
+  },
+  "stiffness": [
+    {
+      "material": "PLA",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 2000.0,
+      "density_kg_m3": 1240.0,
+      "arm_mass_kg": 2.6158330589414165,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 290744.0267773321,
+      "tip_stiffness_n_per_mm": 290.7440267773321,
+      "root_moment_for_60deg_nm": 167861.14212516844,
+      "root_force_for_60deg_n": 167861.14212516844,
+      "gravity_deflection_at_90deg_mm": 0.04233190099503943,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "PLA",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 3200.0,
+      "density_kg_m3": 1240.0,
+      "arm_mass_kg": 2.6158330589414165,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 465190.44284373126,
+      "tip_stiffness_n_per_mm": 465.19044284373126,
+      "root_moment_for_60deg_nm": 268577.82740026945,
+      "root_force_for_60deg_n": 268577.82740026945,
+      "gravity_deflection_at_90deg_mm": 0.02645743812189965,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "PETG",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 1600.0,
+      "density_kg_m3": 1270.0,
+      "arm_mass_kg": 2.679119342625483,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 232595.22142186563,
+      "tip_stiffness_n_per_mm": 232.59522142186563,
+      "root_moment_for_60deg_nm": 134288.91370013473,
+      "root_force_for_60deg_n": 134288.91370013473,
+      "gravity_deflection_at_90deg_mm": 0.054195074862600896,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "PETG",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 2200.0,
+      "density_kg_m3": 1270.0,
+      "arm_mass_kg": 2.679119342625483,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 319818.4294550653,
+      "tip_stiffness_n_per_mm": 319.81842945506526,
+      "root_moment_for_60deg_nm": 184647.25633768525,
+      "root_force_for_60deg_n": 184647.25633768525,
+      "gravity_deflection_at_90deg_mm": 0.03941459990007338,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "TPU95A",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 120.0,
+      "density_kg_m3": 1200.0,
+      "arm_mass_kg": 2.531451347362661,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 17444.64160663992,
+      "tip_stiffness_n_per_mm": 17.444641606639923,
+      "root_moment_for_60deg_nm": 10071.668527510104,
+      "root_force_for_60deg_n": 10071.668527510104,
+      "gravity_deflection_at_90deg_mm": 0.6827725966941846,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "TPU95A",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 260.0,
+      "density_kg_m3": 1200.0,
+      "arm_mass_kg": 2.531451347362661,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 37796.72348105317,
+      "tip_stiffness_n_per_mm": 37.79672348105317,
+      "root_moment_for_60deg_nm": 21821.948476271893,
+      "root_force_for_60deg_n": 21821.948476271893,
+      "gravity_deflection_at_90deg_mm": 0.3151258138588544,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "PA12",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 1100.0,
+      "density_kg_m3": 1010.0,
+      "arm_mass_kg": 2.130638217363573,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 159909.21472753264,
+      "tip_stiffness_n_per_mm": 159.90921472753263,
+      "root_moment_for_60deg_nm": 92323.62816884262,
+      "root_force_for_60deg_n": 92323.62816884262,
+      "gravity_deflection_at_90deg_mm": 0.06269093842373875,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    },
+    {
+      "material": "PA12",
+      "wall_thickness_mm": 2.4,
+      "flex_modulus_mpa": 1600.0,
+      "density_kg_m3": 1010.0,
+      "arm_mass_kg": 2.130638217363573,
+      "displaced_volume_m3": 0.002109542789468884,
+      "neutral_axis_offset_mm": 27.50458333333295,
+      "tip_stiffness_n_per_m": 232595.22142186563,
+      "tip_stiffness_n_per_mm": 232.59522142186563,
+      "root_moment_for_60deg_nm": 134288.91370013473,
+      "root_force_for_60deg_n": 134288.91370013473,
+      "gravity_deflection_at_90deg_mm": 0.043100020166320405,
+      "notes": [
+        "cantilever series-compliance model, tapered shell",
+        "wall modelled from 0.55*R outer surface inward 2.4 mm",
+        "self-weight sag uses triangular distributed load approximation"
+      ]
+    }
+  ],
+  "drive_budget": {
+    "motor_continuous_torque_nm": 1.0,
+    "drivetrain_efficiency": 0.85,
+    "seal_drag_torque_nm": 0.05,
+    "tendon_friction_efficiency": 0.7,
+    "net_spool_torque_nm": 0.7999999999999999,
+    "max_tendon_force_n": 55.999999999999986,
+    "min_tendon_force_n": 54.6341463414634,
+    "gear_torque_margin_ratio": 1.35,
+    "gear_allowable_torque_nm": 1.35,
+    "notes": [
+      "M2006 continuous maximum torque 1.0 N.m"
+    ]
+  },
+  "spool_routes": [
+    {
+      "axis_index": 1,
+      "angle_deg": 0.0,
+      "spool_center": [
+        110.0,
+        0.0,
+        12.75
+      ],
+      "spool_axis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "tangent_point": [
+        110.0,
+        0.0,
+        2.5
+      ],
+      "root_inlet": [
+        55.0,
+        0.0,
+        2.5
+      ],
+      "entry_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "straight_run_mm": 55.0,
+      "tangent_radial_offset_mm": 55.0,
+      "wrap_direction": "ccw",
+      "winding_torque_sign_per_tendon": [
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "cable leaves the underside of a horizontal tangential drum",
+        "tendon tangent radius vs core radius determines wrap"
+      ]
+    },
+    {
+      "axis_index": 2,
+      "angle_deg": 120.0,
+      "spool_center": [
+        -54.99999999999998,
+        95.26279441628826,
+        12.75
+      ],
+      "spool_axis": [
+        -0.8660254037844387,
+        -0.4999999999999998,
+        0.0
+      ],
+      "tangent_point": [
+        -54.99999999999998,
+        95.26279441628826,
+        2.5
+      ],
+      "root_inlet": [
+        -27.49999999999999,
+        47.63139720814413,
+        2.5
+      ],
+      "entry_direction": [
+        0.49999999999999983,
+        -0.8660254037844387,
+        0.0
+      ],
+      "straight_run_mm": 55.0,
+      "tangent_radial_offset_mm": 55.0,
+      "wrap_direction": "ccw",
+      "winding_torque_sign_per_tendon": [
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "cable leaves the underside of a horizontal tangential drum",
+        "tendon tangent radius vs core radius determines wrap"
+      ]
+    },
+    {
+      "axis_index": 3,
+      "angle_deg": 240.0,
+      "spool_center": [
+        -55.00000000000005,
+        -95.26279441628823,
+        12.75
+      ],
+      "spool_axis": [
+        0.8660254037844385,
+        -0.5000000000000004,
+        0.0
+      ],
+      "tangent_point": [
+        -55.00000000000005,
+        -95.26279441628823,
+        2.5
+      ],
+      "root_inlet": [
+        -27.500000000000025,
+        -47.631397208144115,
+        2.5
+      ],
+      "entry_direction": [
+        0.5000000000000003,
+        0.8660254037844384,
+        0.0
+      ],
+      "straight_run_mm": 55.00000000000001,
+      "tangent_radial_offset_mm": 55.0,
+      "wrap_direction": "ccw",
+      "winding_torque_sign_per_tendon": [
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "cable leaves the underside of a horizontal tangential drum",
+        "tendon tangent radius vs core radius determines wrap"
+      ]
+    }
+  ],
+  "bend_kinematics": [
+    {
+      "bend_angle_deg": 15.0,
+      "curvature_radius_mm": 3819.7186342054883,
+      "tip_deflection_mm": 131.65249758739583,
+      "tip_lateral_mm": 131.65249758739583,
+      "arc_length_mm": 130.89969389957471,
+      "required_tendon_travel_mm": [
+        65.82624879369791,
+        65.82624879369791,
+        65.82624879369791
+      ],
+      "tension_needed_n": [
+        1159914.4631470444,
+        1159914.4631470444,
+        1159914.4631470444
+      ],
+      "achievable_bend_deg": 0.0,
+      "notes": [
+        "tip force from series-compliance cantilever model",
+        "per-tendon share assumes 3 tendons act on one bending plane"
+      ]
+    },
+    {
+      "bend_angle_deg": 30.0,
+      "curvature_radius_mm": 1909.8593171027442,
+      "tip_deflection_mm": 267.9491924311227,
+      "tip_lateral_mm": 267.9491924311227,
+      "arc_length_mm": 261.79938779914943,
+      "required_tendon_travel_mm": [
+        133.97459621556135,
+        133.97459621556135,
+        133.97459621556135
+      ],
+      "tension_needed_n": [
+        2360746.278156329,
+        2360746.278156329,
+        2360746.278156329
+      ],
+      "achievable_bend_deg": 0.0,
+      "notes": [
+        "tip force from series-compliance cantilever model",
+        "per-tendon share assumes 3 tendons act on one bending plane"
+      ]
+    },
+    {
+      "bend_angle_deg": 45.0,
+      "curvature_radius_mm": 1273.2395447351628,
+      "tip_deflection_mm": 414.21356237309504,
+      "tip_lateral_mm": 414.21356237309504,
+      "arc_length_mm": 392.6990816987241,
+      "required_tendon_travel_mm": [
+        207.10678118654752,
+        207.10678118654752,
+        207.10678118654752
+      ],
+      "tension_needed_n": [
+        3649397.547579917,
+        3649397.547579917,
+        3649397.547579917
+      ],
+      "achievable_bend_deg": 0.0,
+      "notes": [
+        "tip force from series-compliance cantilever model",
+        "per-tendon share assumes 3 tendons act on one bending plane"
+      ]
+    },
+    {
+      "bend_angle_deg": 60.0,
+      "curvature_radius_mm": 954.9296585513721,
+      "tip_deflection_mm": 577.3502691896257,
+      "tip_lateral_mm": 577.3502691896257,
+      "arc_length_mm": 523.5987755982989,
+      "required_tendon_travel_mm": [
+        288.67513459481285,
+        288.67513459481285,
+        288.67513459481285
+      ],
+      "tension_needed_n": [
+        5086701.276520256,
+        5086701.276520256,
+        5086701.276520256
+      ],
+      "achievable_bend_deg": 0.0,
+      "notes": [
+        "tip force from series-compliance cantilever model",
+        "per-tendon share assumes 3 tendons act on one bending plane"
+      ]
+    },
+    {
+      "bend_angle_deg": 90.0,
+      "curvature_radius_mm": 636.6197723675814,
+      "tip_deflection_mm": 999.9999999999999,
+      "tip_lateral_mm": 999.9999999999999,
+      "arc_length_mm": 785.3981633974482,
+      "required_tendon_travel_mm": [
+        499.99999999999994,
+        499.99999999999994,
+        499.99999999999994
+      ],
+      "tension_needed_n": [
+        8810425.053858548,
+        8810425.053858548,
+        8810425.053858548
+      ],
+      "achievable_bend_deg": 0.0,
+      "notes": [
+        "tip force from series-compliance cantilever model",
+        "per-tendon share assumes 3 tendons act on one bending plane"
+      ]
+    }
+  ]
+}

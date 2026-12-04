@@ -1,0 +1,180 @@
+{
+  "the_ports": [
+    {
+      "the area_mm2": 31.439,
+      "z_mm": [
+        -81.0,
+        -71.0
+      ],
+      "the height_mm": 10.0,
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the centre_r_mm": 66.0,
+      "the azimuths_deg": [
+        360.0,
+        360.0,
+        360.0,
+        360.0
+      ],
+      "the width_mm": 3.144
+    },
+    {
+      "the area_mm2": 31.437,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "the height_mm": 0.0,
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the centre_r_mm": 66.0,
+      "the azimuths_deg": [
+        115.52,
+        115.78
+      ],
+      "the width_mm": 31437000000.0
+    },
+    {
+      "the area_mm2": 31.437,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "the height_mm": 0.0,
+      "r_mm": [
+        64.0,
+        68.0
+      ],
+      "the centre_r_mm": 66.0,
+      "the azimuths_deg": [
+        235.52,
+        235.78
+      ],
+      "the width_mm": 31437000000.0
+    },
+    {
+      "the area_mm2": 5.329,
+      "z_mm": [
+        -83.5,
+        -68.5
+      ],
+      "the height_mm": 15.0,
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the centre_r_mm": 70.25,
+      "the azimuths_deg": [
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0
+      ],
+      "the width_mm": 0.355
+    },
+    {
+      "the area_mm2": 5.329,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "the height_mm": 0.0,
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the centre_r_mm": 70.25,
+      "the azimuths_deg": [
+        113.71,
+        114.02,
+        114.13,
+        114.42
+      ],
+      "the width_mm": 5329000000.0
+    },
+    {
+      "the area_mm2": 5.329,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "the height_mm": 0.0,
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the centre_r_mm": 70.25,
+      "the azimuths_deg": [
+        233.71,
+        234.02,
+        234.13,
+        234.42
+      ],
+      "the width_mm": 5329000000.0
+    },
+    {
+      "the area_mm2": 27.506,
+      "z_mm": [
+        -81.0,
+        -71.0
+      ],
+      "the height_mm": 10.0,
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the centre_r_mm": 70.25,
+      "the azimuths_deg": [
+        360.0,
+        360.0,
+        360.0,
+        360.0
+      ],
+      "the width_mm": 2.751
+    },
+    {
+      "the area_mm2": 27.505,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "the height_mm": 0.0,
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the centre_r_mm": 70.25,
+      "the azimuths_deg": [
+        115.81,
+        116.02
+      ],
+      "the width_mm": 27505000000.0
+    },
+    {
+      "the area_mm2": 27.505,
+      "z_mm": [
+        -76.0,
+        -76.0
+      ],
+      "the height_mm": 0.0,
+      "r_mm": [
+        68.5,
+        72.0
+      ],
+      "the centre_r_mm": 70.25,
+      "the azimuths_deg": [
+        235.81,
+        236.02
+      ],
+      "the width_mm": 27505000000.0
+    }
+  ]
+}

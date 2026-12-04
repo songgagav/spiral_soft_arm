@@ -68,36 +68,50 @@ HERE = Path(__file__).resolve().parent
 #: *** ARCHITECTURE, *** RESIZED INTO THE USER's BAND. *** SEE
 #: *** [[v30-the-design-point-is-33-units-709mm]].
 THE_CLAIMS = [
-    ("_v30_design3.json", ("the_best", "the_n_units"), 33.0, 1e-9,
-     "the arm has 33 units"),
-    ("_v30_design3.json", ("the_best", "the_theta"), 28.0, 1e-9,
-     "the joint's turn is 28 deg"),
-    ("_v30_design3.json", ("the_best", "the_curl"), 896.0, 1e-9,
-     "the total curl is 896 deg"),
-    ("_v30_design3.json", ("the_best", "the_length"), 708.857, 0.01,
-     "the straight arm is 708.9 mm long"),
+    ("_v30_design3.json", ("the_best", "the_n_units"), 34.0, 1e-9,
+     "the arm has 34 units"),
+    ("_v30_design3.json", ("the_best", "the_theta"), 14.0, 1e-9,
+     "the joint's turn is 14 deg"),
+    ("_v30_design3.json", ("the_best", "the_curl"), 462.0, 1e-9,
+     "the total curl is 462 deg"),
+    ("_v30_design3.json", ("the_best", "the_length"), 725.921, 0.01,
+     "the straight arm is 725.92 mm long"),
     ("_v30_design3.json", ("the_best", "the_tip_dia"), 8.183, 0.01,
      "the tip is 8.18 mm in diameter"),
-    ("_v30_design3.json", ("the_best", "the_base_dia"), 85.171, 0.01,
-     "the base is 85.17 mm in diameter"),
-    ("_v30_design3.json", ("the_best", "the_reach"), 160.223, 0.01,
-     "the reach is 160.2 mm"),
-    ("_v30_design3.json", ("the_best", "the_worst_strain"), 2.7220, 0.001,
-     "the strain margin is 2.72x"),
-    ("_v30_design3.json", ("the_best", "the_duty"), 0.142951, 1e-6,
-     "the duty is 14.3 % of the motor's stall"),
-    ("_v30_design3.json", ("the_best", "the_arm_mass_g"), 899.260, 0.01,
-     "the arm is 899.26 g"),
+    ("_v30_design3.json", ("the_best", "the_base_dia"), 87.099, 0.01,
+     "the base is 87.10 mm in diameter"),
+    ("_v30_design3.json", ("the_best", "the_reach"), 256.994, 0.01,
+     "the reach is 257.0 mm"),
+    ("_v30_design3.json", ("the_best", "the_worst_strain"), 2.5280, 0.001,
+     "the strain margin is 2.53x"),
+    # *** (2026-12-05) *** AND THE DUTY IS **THE M3508's**, *** THE DECIDED
+    # *** MOTOR: *** UNDER **THE ONE LAW** THE DRIVE MUST BE SIZED FOR **THE
+    # *** WORST ORIENTATION**, *** AND ON THE **M2006** THE DUTY IS **2.14**,
+    # *** I.E. **THE M2006 CANNOT HOLD THE ARM**. *** *** SEE
+    # *** [[the-drive-must-be-sized-for-the-worst-orientation]].
+    ("_v30_design3.json", ("the_best", "the_duty_m3508"), 0.667513, 1e-6,
+     "the duty is 66.8 % of the M3508's stall"),
+    ("_v30_design3.json", ("the_best", "the_arm_mass_g"), 1022.798, 0.01,
+     "the arm is 1022.80 g"),
     # *** (2026-12-05) *** AND THE **CORE's SCALE** AND ITS **MINIMUM
     # *** DIAMETER** ARE **CONTRACT CLAIMS** NOW, *** BECAUSE THE CORE's
     # *** SCALE IS WHAT **CHOSE** THE DESIGN POINT, *** AND A CLAIM
     # *** ABOUT THE **CORE's SIZE** IS A CLAIM ABOUT **PRINTABILITY**.
     #: *** *** SEE [[v30-the-core-is-too-thin-to-print]].
-    ("_v30_design3.json", ("the_best", "the_scale"), 0.85, 1e-9,
-     "the core's scale is 0.85 of the author's own core law"),
-    ("_v30_design3.json", ("the_best", "the_core_min_dia"), 0.8599, 0.001,
-     "the core's minimum diameter is 0.86 mm, two line widths of a "
+    ("_v30_design3.json", ("the_best", "the_scale"), 1.80, 1e-9,
+     "the core's scale is 1.80 of the author's own core law"),
+    ("_v30_design3.json", ("the_best", "the_core_min_dia"), 1.8211, 0.001,
+     "the core's minimum diameter is 1.82 mm, two line widths of a "
      "0.4 mm nozzle"),
+    # *** (2026-12-05) *** AND THE **TWO NEW** CLAIMS, *** WHICH ARE **THE
+    # *** ONES THAT DECIDED THE POINT**: *** THE WEIGHT's **SHARE** OF THE
+    # *** CELL's MOMENT BUDGET (*** THE LIMIT IS **1.000** ***) *** AND THE
+    # *** CORE's **REAL END** (*** WHERE THE CABLE's MOMENT LANDS ***). *** ***
+    # *** SEE [[the-strength-budget-cannot-be-spent-twice]].
+    ("_v30_design3.json", ("the_best", "the_worst_share"), 0.679097, 1e-6,
+     "the weight's share of the cell's moment budget is 0.679, under 1.000"),
+    ("_v30_design3.json", ("the_best", "the_core_end_stress"), 9.50917, 0.001,
+     "the core's real end carries 9.51 MPa of the 20.58 the material gives"),
 ]
 
 #: *** THE DEAD BRANCH's CLAIMS, KEPT **AS HISTORY**. *** *** THESE ARE
@@ -236,25 +250,34 @@ def main() -> int:
     # *** DESIGN POINT's CORE WAS **0.4553 mm** -- *** **1.1** LINE
     # *** WIDTHS -- *** AND **NOTHING CHECKED IT**. *** *** SEE
     # *** [[v30-the-core-is-too-thin-to-print]].
+    # ***
+    # *** *** AND THE **CLAIMED VALUE** AND THE **TOLERANCE** ARE **READ
+    # *** FROM THE CLAIMS TABLE**, *** NOT TYPED AGAIN HERE: *** THE OLD
+    # *** VERSION HAD **0.8599** IN **THREE** PLACES (*** THE TABLE ***,
+    # *** THE CONTROL ***, *** AND THE CONTROL's POSITIVE HALF ***), *** AND
+    # *** WHEN THE TABLE's VALUE MOVED (*** AND IT DID, *** TO **1.8211** ***)
+    # *** THE CONTROL **KEPT THE OLD ONE** *** AND FAILED. *** *** SEE
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _fname, _path, _claimed, _tol, _what = next(
+        c for c in THE_CLAIMS if c[1] == ("the_best", "the_core_min_dia"))
     _ctl = copy.deepcopy(cache)
-    _ctl["_v30_design3.json"]["the_best"]["the_core_min_dia"] = 0.4553
-    _got = the_value(_ctl["_v30_design3.json"],
-                     ("the_best", "the_core_min_dia"))
-    _bad = abs(float(_got) - 0.8599) > 0.001
+    _ctl[_fname]["the_best"]["the_core_min_dia"] = 0.4553
+    _got = the_value(_ctl[_fname], ("the_best", "the_core_min_dia"))
+    _bad = abs(float(_got) - _claimed) > _tol
     _ctl_note = ("the NEGATIVE CONTROL: the checker must REJECT a claim "
                  "the artefact disagrees with -- a contract checked "
                  "against a stale artefact is a contract checked against "
                  "history")
     add(_ctl_note, "the checker rejects the perturbed claim",
         "the checker rejected it (the artefact says %.4f, the contract "
-        "claims 0.8599)" % _got if _bad
+        "claims %.4f)" % (_got, _claimed) if _bad
         else "the checker ACCEPTED it", _bad)
 
     # *** AND THE OTHER WAY: THE UNPERTURBED CLAIM MUST PASS. *** A
     # *** checker that rejects everything is just as useless.
-    _good = abs(float(the_value(cache["_v30_design3.json"],
+    _good = abs(float(the_value(cache[_fname],
                                 ("the_best", "the_core_min_dia")))
-                - 0.8599) <= 0.001
+                - _claimed) <= _tol
     _ctl_note2 = ("the NEGATIVE CONTROL: the checker must ACCEPT the "
                   "unperturbed claim -- a checker that rejects "
                   "everything is just as useless as one that accepts "

@@ -1,0 +1,14 @@
+OpenDocSilent(builtin bolt) -> NULL errs=2
+### clean_box.step
+  OpenDoc6_type1 -> NULL errs=2097152
+  OpenDoc6_type1_silent -> NULL errs=2097152
+  OpenDoc6_type1_readonly -> NULL errs=2097152
+  OpenDoc6_type2_silent -> NULL errs=2097152
+  OpenDoc3 -> NULL errs=2097152
+  OpenDoc2 -> NULL errs=2097152
+  OpenDocSilent -> NULL errs=2097152
+  LoadFile4_r -> NULL errs=1
+  LoadFile3 -> NULL errs=0
+  LoadFile2 -> NULL errs=0
+  LoadFile -> NULL errs=0
+  LoadFile4_import -> NULL errs=1

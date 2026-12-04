@@ -121,7 +121,15 @@ CABLE_ARM_K = vc.CABLE_ARM_K
 CABLE_ARM_C = vc.CABLE_ARM_C
 
 #: THE MOTOR: *** THE M2006's USABLE TORQUE, IN N.m *** (*** `v29_core` ***).
-TAU_USABLE = 0.78
+#: *** (2026-12-05) *** AND IT IS **AN IMPORT** NOW, *** DERIVED IN
+#: *** `v30_const` FROM `v29_risk_motor`'s LAW, *** AND NOT A LITERAL.
+TAU_USABLE = vc.TAU_M2006
+#: *** (2026-12-05) *** THE **M3508's** USABLE TORQUE, *** AND IT IS **AN
+#: *** IMPORT** *** AND NOT A LITERAL: *** IT IS **DERIVED** IN `v30_const`
+#: *** FROM `v29_risk_motor`'s LAW (*** `usable = cont*eff - seal_drag` ***).
+#: *** *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+TAU_M3508 = vc.TAU_M3508
 
 #: THE BARREL's VOLUME, OVER THE CYLINDER's: *** FROM `v30_const` ***.
 BARREL_FACTOR = vc.BARREL_FACTOR
@@ -135,8 +143,11 @@ BAND = (500.0, 1000.0)
 CURL_CONTRACT = 1230.0
 
 #: THE MARGINS TO HOLD.
-MARGIN_STRAIN = 1.5
-MARGIN_DRIVE = 1.2
+#: (2026-12-05) AND THEY ARE **IMPORTS** NOW, *** NOT COPIES: *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+MARGIN_STRAIN = vc.MARGIN_STRENGTH
+MARGIN_DRIVE = vc.MARGIN_DRIVE
+MARGIN_ROBUST = vc.MARGIN_ROBUST
 MARGIN_FRICTION = 1.0
 
 #: *** (2026-12-05) *** THE **PRINTABILITY** FLOOR ON THE CORE.
@@ -467,6 +478,26 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
             t_root_need = t_req
             binding = j
     duty = t_root_need / t_stall
+    # *** (2026-12-05) *** AND THE **M3508's** DUTY, *** WHICH IS **THE
+    # *** REFERENCE** ONE: *** THE SWAP IS **DECIDED** (*** SEE
+    # *** [[v29-m3508-swap-verdict]] ***), *** AND UNDER **THE ONE LAW** IT
+    # *** IS **NOT** OPTIONAL: *** THE DRIVE MUST BE SIZED FOR **THE WORST
+    # *** ORIENTATION**, *** WHERE THE CABLE CARRIES **THE WHOLE** MOMENT.
+    # *** *** SEE [[the-drive-must-be-sized-for-the-worst-orientation]].
+    t_stall_m3508 = TAU_M3508 / (vc.SPOOL_R / 1000.0)
+    duty_m3508 = t_root_need / t_stall_m3508
+    # *** (2026-12-05) *** AND THE **CORE's REAL END**: *** THE CORE's ROD
+    # *** **ENDS `ROOT_BLOCK_L` INSIDE THE ROOT FACE**, *** BURIED IN THE
+    # *** SOLID SLOT, *** SO **THERE IS NO CORE AT THE ROOT FACE**, *** AND
+    # *** THE SECTION THAT CARRIES **THE CABLE's** MOMENT ABOUT THE CORE's
+    # *** AXIS IS **THE CORE's END DISC**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
+    x_face = st[-1]["the_x"] + 0.5 * st[-1]["the_len"]
+    x_cut = x_face - vc.ROOT_BLOCK_L
+    r_core_cut = r_core[0] + scale * vc.K_CORE * (x_cut - st[0]["the_x"])
+    z_cut = math.pi * r_core_cut ** 3 / 4.0
+    c_root = vc.the_cable_moment_arm(st[-1]["the_x"])
+    the_core_end_stress = (t_root_need * c_root) / z_cut if z_cut > 0 else 1e9
     # *** THE FRICTION's LOSS, REPORTED: *** THE RATIO OF THE TIP's
     # *** DELIVERED TENSION TO THE ROOT's. ***
     friction_loss = math.exp(-vc.MU * math.radians(theta_deg * n_joints))
@@ -490,6 +521,15 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
         "the_theta": theta_deg,
         "the_scale": scale,
         "the_duty": duty,
+        # *** (2026-12-05) *** AND THE **WEIGHT's SHARE** OF THE CELL's
+        # *** MOMENT BUDGET (*** THE LIMIT IS **1.000** ***) *** AND THE
+        # *** CORE's **REAL END**'s STRESS (*** WHERE THE CABLE's MOMENT
+        # *** LANDS ***). *** *** SEE
+        # *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+        "the_worst_share": max(r["the_weight_share"] for r in rows),
+        "the_core_end_stress": the_core_end_stress,
+        "the_duty_m3508": duty_m3508,
+        "the_t_stall_m3508": t_stall_m3508,
         "the_t_root_needed": t_root_need,
         "the_t_stall": t_stall,
         "the_length": arm["the_length"],
@@ -622,12 +662,20 @@ def main():
     # *** *** *** OF **41 mm** ***), *** WHICH IS **NOT** THE MECHANISM THE
     # *** *** *** PAPER DESCRIBES.)
     rows = []
-    for curl in (180.0, 240.0, 300.0, 360.0, 450.0, 540.0, 660.0, 780.0,
-                 900.0, 1050.0, 1230.0):
-        for theta in (24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0,
-                      42.0):
-            n = int(round(curl / theta)) + 1
-            for scale in (0.45, 0.55, 0.65, 0.75, 0.85, 1.0):
+    # *** (2026-12-05) *** AND THE **GRID** IS **THE SOLVER's GRID**, *** NOT
+    # *** A COPY: *** THE OLD GRID HERE WAS (*** CURL 180 - 1230 deg ***,
+    # *** TURN **24 - 42 deg**, *** SCALE **0.45 - 1.00** ***), *** WHICH IS
+    # *** THE GRID OF **THE OLD LAW** (*** THE **ACCUMULATED** ONE ***), *** AND
+    # *** IT **CANNOT** EVEN **CONTAIN** THE **LIVE POINT** (*** 34 / 14 /
+    # *** 1.80 ***). *** *** SO THE CROSS-CHECK BELOW WAS **FAILING FOR A
+    # *** REASON THAT HAD NOTHING TO DO WITH THE LAW**: *** THE TWO MODULES
+    # *** WERE **NOT LOOKING AT THE SAME DESIGN SPACE**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import v30_equilibrium as _eq
+    for n in _eq.UNIT_COUNTS:
+        for theta in _eq.TURNS:
+            for scale in _eq.SCALES:
                 d = the_design(n, theta, scale)
                 if d is None:
                     continue
@@ -642,10 +690,12 @@ def main():
     # *** [[v30-the-core-is-too-thin-to-print]].
     ok = [d for d in inband
           if d["the_worst_strain"] >= MARGIN_STRAIN
-          and d["the_duty"] <= 1.0 / MARGIN_DRIVE
+          and d["the_duty_m3508"] <= 1.0 / MARGIN_DRIVE
           and d["the_worst_axial"] >= 1.0
           and d["the_worst_wall"] >= 0.0
-          and d["the_core_min_dia"] >= CORE_MIN_DIA_MM]
+          and d["the_core_min_dia"] >= CORE_MIN_DIA_MM
+          and d["the_worst_share"] <= 1.0
+          and d["the_core_end_stress"] <= vc.STRENGTH / MARGIN_STRAIN]
     print("  %d rows, %d in the band (%.0f-%.0f mm), %d holding"
           % (len(rows), len(inband), BAND[0], BAND[1], len(ok)))
     print()
@@ -709,23 +759,27 @@ def main():
         # *** TRANSPORT"**. *** *** AND AMONG THE SAME LENGTH, *** THE
         # *** **LOWEST DUTY** (*** THE COOLEST MOTOR AND THE LONGEST
         # *** *** RUNTIME ***).
-        # *** THE **RECOMMENDATION**: *** THE **BEST REACH**, *** SUBJECT TO
-        # *** THE **PRACTICAL** LIMITS: *** THE DUTY AT OR BELOW **50 %**
-        # *** (*** SO THE MOTOR IS NOT RUNNING AT ITS LIMIT ***), *** THE
-        # *** LENGTH AT OR BELOW **800 mm** (*** THE UPPER HALF OF THE
-        # *** USER's BAND, *** FOR HANDLING ***), *** AND THE STRAIN MARGIN
-        # *** AT OR ABOVE **1.5**. *** *** AND AMONG THE SAME REACH, *** THE
-        # *** **LOWEST DUTY** (*** THE COOLEST MOTOR ***).
+        # *** (2026-12-05) *** AND THE **RECOMMENDATION** IS **NOW THE
+        # *** SAME CRITERION** AS **THE SOLVER's**: *** **A ROBUSTNESS FLOOR
+        # *** ON EVERY MARGIN**, *** AND THEN **THE LARGEST REACH**. *** *** AND
+        # *** THE OLD CRITERION (*** THE **SHORTEST** ARM IN THE BAND, *** THE
+        # *** DUTY AT OR BELOW **50 %** ON THE **M2006** ***) IS **DEAD**:
+        # *** THE **M2006** CANNOT HOLD THE ARM UNDER **THE ONE LAW** (*** ITS
+        # *** DUTY IS **ABOVE ONE** ***), *** AND **"SHORTEST FIRST"** IS **A
+        # *** PREFERENCE** WHERE THE SOLVER HAS **A MEASUREMENT**. *** *** SEE
+        # *** [[the-drive-must-be-sized-for-the-worst-orientation]] *** AND
+        # *** [[the-strength-budget-cannot-be-spent-twice]].
         cand = [d for d in ok
-                if d["the_duty"] <= 0.50
-                and d["the_length"] <= 800.0
-                and d["the_worst_strain"] >= MARGIN_STRAIN]
+                if d["the_worst_share"] * MARGIN_ROBUST <= 1.0
+                and d["the_duty_m3508"] * MARGIN_ROBUST <= 1.0
+                and d["the_core_end_stress"] * MARGIN_ROBUST <= vc.STRENGTH
+                and d["the_worst_strain"] * MARGIN_ROBUST >= 1.0]
         if cand:
             best = max(cand, key=lambda z: (round(z["the_reach"], 1),
-                                             -z["the_duty"]))
+                                             -z["the_duty_m3508"]))
         else:
             best = max(ok, key=lambda z: (round(z["the_reach"], 1),
-                                           -z["the_duty"]))
+                                           -z["the_duty_m3508"]))
         print()
         print("=== THE DESIGN POINT ===")
         print("  n = %d units,  the turn = %.2f deg,  the core's scale = %.2f"
@@ -755,7 +809,7 @@ def main():
     # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].)
     dp = the_design(vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR)
     dp_ok = (abs(dp["the_length"] - vc.LENGTH_AUTHOR) < 1.0
-             and abs(dp["the_duty"] - vc.DUTY_AUTHOR) < 0.01
+             and abs(dp["the_duty_m3508"] - vc.DUTY_AUTHOR) < 0.01
              and abs(dp["the_reach"] - vc.REACH_AUTHOR) < 2.0
              and abs(dp["the_base_dia"] - vc.BASE_DIA_AUTHOR) < 1.0)
     print()
@@ -766,8 +820,10 @@ def main():
           % (dp["the_base_dia"], vc.BASE_DIA_AUTHOR))
     print("  the reach   %.1f mm  (the constant: %.1f)"
           % (dp["the_reach"], vc.REACH_AUTHOR))
-    print("  the duty    %.4f      (the constant: %.4f)"
-          % (dp["the_duty"], vc.DUTY_AUTHOR))
+    print("  the duty    %.4f      (the constant: %.4f, on the M3508)"
+          % (dp["the_duty_m3508"], vc.DUTY_AUTHOR))
+    print("  the duty on the M2006 is %.4f -- the M3508 swap is REQUIRED"
+          % dp["the_duty"])
     print("  *** THE TWO AGREE: *** %s" % ("YES" if dp_ok else "NO"))
     print()
     print("=== THE DESIGN POINT ===")
@@ -778,19 +834,24 @@ def main():
           % (dp["the_length"], dp["the_base_dia"], dp["the_tip_dia"]))
     print("  the curl %.1f deg,  the reach %.1f mm,  the mass %.1f g"
           % (dp["the_curl"], dp["the_reach"], dp["the_arm_mass_g"]))
-    print("  the DUTY %.1f %% of the motor's stall"
-          % (100.0 * dp["the_duty"]))
+    print("  the DUTY %.1f %% of the M3508's stall (%.1f %% of the M2006's)"
+          % (100.0 * dp["the_duty_m3508"], 100.0 * dp["the_duty"]))
     print("  the strain margin %.3f,  the axial margin %.3f,  the wall %.3f mm"
           % (dp["the_worst_strain"], dp["the_worst_axial"],
              dp["the_worst_wall"]))
 
-    # *** (2026-12-05) *** AND THE **ACCUMULATED-LAW** SOLVER's ARTEFACT
+    # *** (2026-12-05) *** AND THE **ONE LAW's** SOLVER's ARTEFACT
     # *** IS **READ THROUGH THE FRESHNESS GUARD**, *** SO IT **CANNOT** BE
-    # *** STALE. *** *** SEE
+    # *** STALE. *** *** AND IT IS THE **`v30_equilibrium`** SOLVER, *** NOT
+    # *** THE **`v30_solve_acc`** ONE: *** THE ACCUMULATED LAW IS
+    # *** **SUPERSEDED** (*** IT SPENT THE WHOLE STRENGTH BUDGET ON THE
+    # *** WEIGHT ALONE ***), *** AND A CROSS-CHECK AGAINST **A SUPERSEDED**
+    # *** MODEL IS **A CROSS-CHECK AGAINST HISTORY**. *** *** SEE
     # *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
-    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** AND
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
     import v30_fresh as _fresh
-    _solver = _fresh.the_load("solve_acc")
+    _solver = _fresh.the_load("equilibrium")
     _sb = _solver["the_best"]
     _live_in_rows = any(
         d["the_n_units"] == vc.N_UNITS_AUTHOR
@@ -874,8 +935,8 @@ def main():
     # *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
     # *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
     ck.the_guarded(
-        "the LIVE design point must be the point the ACCUMULATED-LAW solver "
-        "chose, and it must be in this module's own rows",
+        "the LIVE design point must be the point the ONE-LAW solver chose, "
+        "and it must be in this module's own rows",
         "the live point (%.0f units, %.1f deg, the scale %.2f) is in the "
         "rows and the solver chose it too"
         % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR),

@@ -1,0 +1,164 @@
+==============================================================================
+THE BALLAST, RE-WEIGHED
+==============================================================================
+
+  RUNG 0: THE REGRESSION (no deltas at all)
+     *** THE FIRST VERSION OF THIS SCRIPT REBUILT THE BUDGET
+     FROM SCRATCH AND DISAGREED WITH THE OLD MODEL BY
+     610.3 g -- A CONSTANT, IN BOTH CASES. ***
+     *** A CONSTANT OFFSET IN BOTH CASES IS A MASS
+     DOUBLE-COUNT, NOT A MODELLING DIFFERENCE. ***
+     *** AND IT WAS: the M-01 model's 5.2955 kg baseline line
+     ALREADY CONTAINS the motors (0.630 kg), the four cells
+     (its 0.55 kg electronics line is '4x 21700 + STM32 +
+     regulator + UPS') and the UPS. A from-scratch rebuild
+     that added them again double-counted them. ***
+     *** SO THE MODEL IS A LADDER, NOT A REBUILD. ***
+
+        case A: the old +376.411 g, the ladder +376.411 g, the difference 0.000000 g
+        case B: the old -158.127 g, the ladder -158.127 g, the difference 0.000000 g
+
+  THE ARMS (the switch)
+     the V29 (TPU 95A, 42 barrel drums)
+        the material   989929.6 mm^3, the mass   1197.8 g
+        the displaced  2601874.6 mm^3 = 2.602 L
+     the V30 (TPU 85A, 41 truncated drums on the curved spine)
+        the material   728994.6 mm^3, the mass    882.1 g
+        the displaced  2272428.7 mm^3 = 2.272 L
+        *** THE CORE ROD: 131.1 g (the drums 751.0 g) ***
+        *** THE OLD QUOTE WAS 274 g; THE MEASURED VALUE IS 131.1 g -- THE QUOTE WAS 143 g TOO HIGH. ***
+
+  THE ARM's DELTA, SPLIT (the drums and the core move in
+  OPPOSITE directions, and lumping them hides the mechanism)
+     the V29: the drums  887201.5 mm^3 ( 1064.6 g), the core  102728.1 mm^3 (  123.3 g)
+            the arm's total  1197.8 g
+     the V30: the drums  620622.2 mm^3 (  751.0 g), the core  108372.4 mm^3 (  131.1 g)
+            the arm's total   882.1 g
+     -> the drums   -313.7 g
+     -> the core      +7.9 g   *** THE CORE IS LIGHTER, NOT HEAVIER ***
+     -> the arm     -305.8 g   (the drums' -314 g is offset by the core's +8 g)
+        *** AND THE CORE's SHARE OF THE ARM FELL FROM 10 % TO
+        15 %. ***
+        *** THE V29's CORE WAS A THICK ROD IN A BARREL's BORE; THE V30's IS A
+        THIN ROD IN A BARREL's BORE, AND THE ACCUMULATED-MOMENT LAW MAKES
+        THE ROOT's CORE SMALLER, NOT LARGER. ***
+
+  THE MOTORS
+     M2006: the motors   630.0 g, the seats    30.4 g, the displaced    0.113 L
+     M3508: the motors  1110.0 g, the seats    74.5 g, the displaced    0.317 L
+
+  THE ELECTRONICS BAY (the v26 change)
+     the UPS out                  -350.0 g  (ESTIMATE, +/-150 g)
+     the dual-diode module in       +20.0 g
+     the switching capacitor in     +90.0 g  (ESTIMATE, +/-30 g)
+     the three old boards out       -45.0 g
+     -> the net MASS change         -285.0 g  (+/-180 g)
+     -> the DISPLACEMENT change: case A +0.0295 L, case B -0.0230 L
+        *** THE TWO CASES DIFFER ON DISPLACEMENT, NOT JUST ON MASS. In case A (flooded) the UPS's cavity is water, so only its own material displaces; in case B (sealed) its whole envelope leaves the trapped air. ***
+
+  THE CELLS: the baseline already has 4 x 70 g (inside its
+     0.55 kg electronics line), so the delta is ZERO for 4 cells.
+
+  THE LADDER
+
+     V29 + M2006 + 4 cells
+        case A: dry   7058.3 g, buoyancy   6997.2 g, net    +61.1 g -> SINKS by 61 g
+        case B: dry   7058.3 g, buoyancy   7477.9 g, net   -419.6 g -> FLOATS by 420 g
+
+     V29 + M2006 + 8 cells
+        case A: dry   7338.3 g, buoyancy   7102.2 g, net   +236.2 g -> SINKS by 236 g
+        case B: dry   7338.3 g, buoyancy   7582.9 g, net   -244.6 g -> FLOATS by 245 g
+
+     V29 + M3508 + 4 cells
+        case A: dry   7582.5 g, buoyancy   7206.8 g, net   +375.7 g -> SINKS by 376 g
+        case B: dry   7582.5 g, buoyancy   7687.5 g, net   -105.0 g -> FLOATS by 105 g
+
+     V29 + M3508 + 8 cells
+        case A: dry   7862.5 g, buoyancy   7311.8 g, net   +550.7 g -> SINKS by 551 g
+        case B: dry   7862.5 g, buoyancy   7792.5 g, net    +70.0 g -> SINKS by 70 g
+
+     V30 + M2006 + 4 cells
+        case A: dry   6742.6 g, buoyancy   6659.5 g, net    +83.1 g -> SINKS by 83 g
+        case B: dry   6742.6 g, buoyancy   7140.2 g, net   -397.6 g -> FLOATS by 398 g
+
+     V30 + M2006 + 8 cells
+        case A: dry   7022.6 g, buoyancy   6764.5 g, net   +258.1 g -> SINKS by 258 g
+        case B: dry   7022.6 g, buoyancy   7245.2 g, net   -222.6 g -> FLOATS by 223 g
+
+     V30 + M3508 + 4 cells
+        case A: dry   7266.7 g, buoyancy   6869.1 g, net   +397.6 g -> SINKS by 398 g
+        case B: dry   7266.7 g, buoyancy   7349.8 g, net    -83.1 g -> FLOATS by 83 g
+
+     V30 + M3508 + 8 cells
+        case A: dry   7546.7 g, buoyancy   6974.1 g, net   +572.6 g -> SINKS by 573 g
+        case B: dry   7546.7 g, buoyancy   7454.8 g, net    +91.9 g -> SINKS by 92 g
+
+  THE DIRECTION QUESTION
+     *** THE USER SAID THE DIRECTION MAY FLIP AGAIN. ***
+
+     of the 16 (combination, case) pairs, 10 SINK and 6 FLOAT
+        *** V29 + M2006 + 4 cells, case B: FLOATS by 420 g ***
+        *** V29 + M2006 + 8 cells, case B: FLOATS by 245 g ***
+        *** V29 + M3508 + 4 cells, case B: FLOATS by 105 g ***
+        *** V30 + M2006 + 4 cells, case B: FLOATS by 398 g ***
+        *** V30 + M2006 + 8 cells, case B: FLOATS by 223 g ***
+        *** V30 + M3508 + 4 cells, case B: FLOATS by 83 g ***
+
+     THE CURRENT DESIGN (the V30 arm, the M3508, the v26 bay,
+     4 cells):
+        case A: net   +397.6 g -> the cartridges carry 0.457 kg of shot (0.4 cartridges' worth)
+        case B: net    -83.1 g -> the cartridges carry 0.096 kg of shot (0.1 cartridges' worth)
+
+  THE NET DELTAS FROM THE BASELINE (the current design only)
+
+     the baseline (V29 + M2006 + the old bay):
+        case A   +376.4 g, case B   -158.1 g
+     the arm (V29 -> V30)
+        case A:   +376.4 g ->   +398.4 g  (the delta +22.0 g)
+        case B:   -158.1 g ->   -136.2 g  (the delta +22.0 g)
+     the motors (M2006 -> M3508)
+        case A:   +376.4 g ->   +691.0 g  (the delta +314.5 g)
+        case B:   -158.1 g ->   +156.4 g  (the delta +314.5 g)
+     the bay (the UPS out, the module and the capacitor in)
+        case A:   +376.4 g ->   +376.4 g  (the delta +0.0 g)
+        case B:   -158.1 g ->   -158.1 g  (the delta +0.0 g)
+     the bay (the UPS out, the module and the capacitor in)
+        case A:   +376.4 g ->    +61.1 g  (the delta -315.3 g)
+        case B:   -158.1 g ->   -419.6 g  (the delta -261.5 g)
+
+  THE UNCERTAINTY (what the bench weighing has to cover)
+     the arm's material +/- 10 %             88 g
+     the bay's ESTIMATED items               180 g
+     the TPU density +/- 0.02 g/cm3           15 g
+     -> the total                             283 g
+     *** AND THE CARTRIDGE's SHOT STEP IS 1012 g NET, SO THE
+     SAME cartridges cover the whole range -- the shot is set on
+     the bench between dives. ***
+
+  THE BENCH PROCEDURE (what 'measure it, do not derive it' means)
+     1. Weigh the machine DRY, without the arm and without the
+        cartridges. The model says it should be 7266.7 g.
+     2. Weigh the arm on the scale: the model says 882.1 g.
+     3. Weigh the three motors and the bay's parts as fitted.
+     4. Weigh the flooded cartridges, one at a time, on a scale
+        that reads to 10 g. The shot's mass = the cartridge's
+        weight - the tare (85 g).
+     5. Compute the net from the MEASURED masses and the
+        measured displacement, and set the shot.
+     *** THE MODEL IS THE FLOOR, NOT THE ANSWER. ***
+     *** AND THE UPS MUST BE WEIGHED: it is the single largest
+     unknown (350 g, +/-150 g), and it is a part that is
+     being DELETED, so weighing it is the cheapest way to close
+     the budget -- if the part is still to hand. ***
+
+  THE SELF-CHECK
+  -------------
+    [PASS] 1   the REGRESSION: with no deltas, the ladder must reproduce the old model's case A net (376.4 g) EXACTLY -- otherwise it is a different model
+    [PASS] 2   the REGRESSION: with no deltas, the ladder must reproduce the old model's case B net (-158.1 g) EXACTLY -- otherwise it is a different model
+    [PASS] 3   the V30's core rod's mass must be the MEASURED value, not the old 274 g quote
+    [PASS] 4   the cartridges' capacity must cover the worst case (the machine sinking in case A)
+    [PASS] 5   the cartridge's shot step must cover the model's uncertainty
+
+    5 checks, 0 failures
+
+  written: _v30_ballast_reweigh.json

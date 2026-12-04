@@ -1,0 +1,25 @@
+  n=23 the len  1300 the tip  7.0: the core  19.9341 MPa ( 1.0324x), the seat  12.7547 MPa, the balanced  1.5159x, the d/D  8.099
+  n=23 the len  1300 the tip  8.0: the core  19.2461 MPa ( 1.0693x), the seat  13.0817 MPa, the balanced  1.4909x, the d/D  8.900
+  n=23 the len  1300 the tip  8.8: the core  18.8051 MPa ( 1.0944x), the seat  13.3919 MPa, the balanced  1.4738x, the d/D  9.511
+  n=23 the len  1400 the tip  7.0: the core  18.6463 MPa ( 1.1037x), the seat  11.8498 MPa, the balanced  1.6836x, the d/D  8.771
+  n=23 the len  1400 the tip  8.0: the core  18.1280 MPa ( 1.1353x), the seat  12.2749 MPa, the balanced  1.6754x, the d/D  9.519
+  n=23 the len  1400 the tip  8.8: the core  17.7237 MPa ( 1.1612x), the seat  12.5804 MPa, the balanced  1.6307x, the d/D 10.172
+  n=23 the len  1500 the tip  7.0: the core  17.4887 MPa ( 1.1768x), the seat  11.2440 MPa, the balanced  1.8233x, the d/D  9.426
+  n=23 the len  1500 the tip  8.0: the core  17.0063 MPa ( 1.2101x), the seat  11.6045 MPa, the balanced  1.7662x, the d/D 10.275
+  n=23 the len  1500 the tip  8.8: the core  16.7555 MPa ( 1.2283x), the seat  11.9059 MPa, the balanced  1.7225x, the d/D 10.897
+  n=23 the len  1650 the tip  7.0: the core  15.9683 MPa ( 1.2888x), the seat  10.5659 MPa, the balanced  1.9447x, the d/D 10.483
+  n=23 the len  1650 the tip  8.0: the core  15.6069 MPa ( 1.3187x), the seat  10.8630 MPa, the balanced  1.8872x, the d/D 11.372
+  n=23 the len  1650 the tip  8.8: the core  15.3918 MPa ( 1.3371x), the seat  11.1011 MPa, the balanced  1.8449x, the d/D 12.032
+  n=23 the len  1800 the tip  7.0: the core  14.8002 MPa ( 1.3905x), the seat   9.9696 MPa, the balanced  2.0539x, the d/D 11.441
+  n=23 the len  1800 the tip  8.0: the core  14.4330 MPa ( 1.4259x), the seat  10.2629 MPa, the balanced  1.9968x, the d/D 12.451
+  n=23 the len  1800 the tip  8.8: the core  14.2128 MPa ( 1.4480x), the seat  10.4971 MPa, the balanced  1.9561x, the d/D 13.219
+  n=23 the len  2000 the tip  7.0: the core  13.5376 MPa ( 1.5202x), the seat   9.3113 MPa, the balanced  2.1972x, the d/D 12.695
+  n=23 the len  2000 the tip  8.0: the core  13.2041 MPa ( 1.5586x), the seat   9.6022 MPa, the balanced  2.1361x, the d/D 13.823
+  n=23 the len  2000 the tip  8.8: the core  13.0047 MPa ( 1.5825x), the seat   9.8347 MPa, the balanced  2.0922x, the d/D 14.678
+  n=23 the len  2200 the tip  7.0: the core  12.5137 MPa ( 1.6446x), the seat   8.7848 MPa, the balanced  2.3380x, the d/D 13.931
+  n=23 the len  2200 the tip  8.0: the core  12.2094 MPa ( 1.6856x), the seat   9.0174 MPa, the balanced  2.2727x, the d/D 15.172
+  n=23 the len  2200 the tip  8.8: the core  12.0240 MPa ( 1.7116x), the seat   9.1917 MPa, the balanced  2.2260x, the d/D 16.117
+  n=23 the len  2400 the tip  7.0: the core  11.6577 MPa ( 1.7654x), the seat   8.2718 MPa, the balanced  2.4773x, the d/D 15.160
+  n=23 the len  2400 the tip  8.0: the core  11.3779 MPa ( 1.8088x), the seat   8.5029 MPa, the balanced  2.4076x, the d/D 16.514
+  n=23 the len  2400 the tip  8.8: the core  11.2064 MPa ( 1.8364x), the seat   8.6763 MPa, the balanced  2.3579x, the d/D 17.545
+SHARD 5/6 DONE: 24 rows -> _v30_long_shard5.json

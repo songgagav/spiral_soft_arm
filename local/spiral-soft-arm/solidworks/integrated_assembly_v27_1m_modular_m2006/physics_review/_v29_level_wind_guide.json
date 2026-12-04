@@ -1,0 +1,38 @@
+{
+  "the_geometry": {
+    "the_spool_center": [
+      110.0,
+      0.0,
+      17.75
+    ],
+    "the_groove_lo_mm": -0.7875000000000001,
+    "the_groove_hi_mm": 0.7875000000000001,
+    "the_groove_width_mm": 1.5750000000000002,
+    "the_flange_lo_mm": -1.7875,
+    "the_idler_radius_mm": 4.0,
+    "the_idler_width_mm": 3.6,
+    "the_traverse_mm": 1.5750000000000002,
+    "the_rail_dia_mm": 8.0,
+    "the_cable_line_z_mm": 2.5
+  },
+  "the_drive": {
+    "the_travel_mm": 272.4568038042635,
+    "the_spool_turns": 2.8434653838994914,
+    "the_traverse_mm": 1.5750000000000002,
+    "the_cam_lead_mm_per_turn": 0.5539015909664656,
+    "the_pinion_on_the_spool_axis_mm": 0.08815617618877812,
+    "the_choice": "a spiral cam on the spool's flange, or a thread cut on the flange -- both are driven by the spool's own shaft and cannot desynchronise"
+  },
+  "the_measured_idler_radius_mm": 4.0,
+  "the_idler_top_z_mm": 2.5,
+  "the_idler_distance_to_the_spool_axis_mm": 19.25,
+  "the_cable_line_z_mm": 2.5,
+  "the_spring_arm_length_mm": 34.0,
+  "the_spring_max_deflection_mm": 1.2,
+  "the_problems": [
+    "the idler's top is at z = 2.50, but the drive plate's bottom is at z = 0.0 -- the idler would be inside the plate",
+    "the idler's centre is 19.25 mm from the spool's axis, so its surface is 15.25 mm from the axis -- inside the flange's 17.0 mm",
+    "the idler interferes with fixed_top_plate by 132.6429 mm^3"
+  ],
+  "the_ok": false
+}

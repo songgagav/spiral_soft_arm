@@ -1,0 +1,76 @@
+{
+  "the_arm_weight_n": 10.531170353976137,
+  "the_arm_volume_mm3": 887201.4855794085,
+  "the_tip": {
+    "the_unit": 0,
+    "the_x_mm": 0.13251638155792395,
+    "the_model_core_r_mm": 0.8152568320251863,
+    "the_load_beyond_n": 10.530942173904908,
+    "the_axial_stress_mpa": 5.043458613797144,
+    "the_bending_moment_nmm": 5.840444227819555,
+    "the_bending_stress_mpa": 13.723745598173682,
+    "the_required_r_axial_mm": 0.43766281899482873,
+    "the_required_r_bending_mm": 0.7518063397686549,
+    "the_required_r_mm": 0.7518063397686549
+  },
+  "the_units_over_strength": 0,
+  "the_units_over_safety": 0,
+  "the_option_b": [
+    {
+      "the_units_closed": 0,
+      "the_worst_axial_stress_mpa": 5.043458613797144,
+      "the_tip_required_r_mm": 0.43766281899482873,
+      "the_curl_after_deg": 1230.0,
+      "the_curl_lost_deg": 0
+    },
+    {
+      "the_units_closed": 1,
+      "the_worst_axial_stress_mpa": 4.500210222530617,
+      "the_tip_required_r_mm": 0.0,
+      "the_curl_after_deg": 1200.0,
+      "the_curl_lost_deg": 30.00000000000001
+    },
+    {
+      "the_units_closed": 2,
+      "the_worst_axial_stress_mpa": 4.016197619979712,
+      "the_tip_required_r_mm": 0.0,
+      "the_curl_after_deg": 1170.0,
+      "the_curl_lost_deg": 60.0
+    },
+    {
+      "the_units_closed": 3,
+      "the_worst_axial_stress_mpa": 3.584750937435167,
+      "the_tip_required_r_mm": 0.0,
+      "the_curl_after_deg": 1140.0,
+      "the_curl_lost_deg": 90.0
+    },
+    {
+      "the_units_closed": 5,
+      "the_worst_axial_stress_mpa": 2.856851928642463,
+      "the_tip_required_r_mm": 0.0,
+      "the_curl_after_deg": 1080.0,
+      "the_curl_lost_deg": 150.0
+    },
+    {
+      "the_units_closed": 8,
+      "the_worst_axial_stress_mpa": 2.0333681085540483,
+      "the_tip_required_r_mm": 0.0,
+      "the_curl_after_deg": 990.0,
+      "the_curl_lost_deg": 239.99999999999997
+    },
+    {
+      "the_units_closed": 12,
+      "the_worst_axial_stress_mpa": 1.2916278870978992,
+      "the_tip_required_r_mm": 0.0,
+      "the_curl_after_deg": 870.0,
+      "the_curl_lost_deg": 360.0
+    }
+  ],
+  "the_verdict": {
+    "the_conflict_is_real": true,
+    "the_binding_demand": "axial (the weight)",
+    "the_axial_demand_reaches_unit": null,
+    "the_option_b_costs_curl": true,
+    "the_recommendation": "the C1 coupon must measure the core's real stiffness before either is committed; and note the tip's stiffness is set by the C2 coupon"
+  }
+}

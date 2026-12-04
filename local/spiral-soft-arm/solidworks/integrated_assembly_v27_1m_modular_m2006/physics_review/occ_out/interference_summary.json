@@ -1,0 +1,1789 @@
+{
+  "ascii_1.step": {
+    "n_solids": 23,
+    "pairs_checked": 56,
+    "boolean_failures": 0,
+    "tolerance_mm3": 1.0,
+    "n_interferences": 24,
+    "total_interference_volume_mm3": 30047.28191154207,
+    "interference_volume_pct_of_model": 1.0538221462849258,
+    "by_component_pair": [
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_capture_sleeve",
+        "pairs": 1,
+        "total_common_volume_mm3": 17788.102557627702,
+        "max_common_volume_mm3": 17788.102557627702
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_register",
+        "pairs": 1,
+        "total_common_volume_mm3": 8832.545833295531,
+        "max_common_volume_mm3": 8832.545833295531
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "pairs": 3,
+        "total_common_volume_mm3": 1415.8519935058498,
+        "max_common_volume_mm3": 543.9500130348936
+      },
+      {
+        "component_i": "arm_root_backing",
+        "component_j": "arm_capture_sleeve",
+        "pairs": 1,
+        "total_common_volume_mm3": 381.7035074111668,
+        "max_common_volume_mm3": 381.7035074111668
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_root_backing",
+        "pairs": 1,
+        "total_common_volume_mm3": 381.7035074111536,
+        "max_common_volume_mm3": 381.7035074111536
+      },
+      {
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_root_flange",
+        "pairs": 1,
+        "total_common_volume_mm3": 221.34508637334966,
+        "max_common_volume_mm3": 221.34508637334966
+      },
+      {
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_capture_sleeve",
+        "pairs": 1,
+        "total_common_volume_mm3": 221.34508637334966,
+        "max_common_volume_mm3": 221.34508637334966
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 213.6283004441059,
+        "max_common_volume_mm3": 213.6283004441059
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 213.62830044410515,
+        "max_common_volume_mm3": 213.62830044410515
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 213.6283004440129,
+        "max_common_volume_mm3": 213.6283004440129
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 31.415926535913215,
+        "max_common_volume_mm3": 31.415926535913215
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 28.274333882308277,
+        "max_common_volume_mm3": 28.274333882308277
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 25.13274122871836,
+        "max_common_volume_mm3": 25.13274122871836
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.76939039624654,
+        "max_common_volume_mm3": 12.76939039624654
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.769389939739925,
+        "max_common_volume_mm3": 12.769389939739925
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.769389939733106,
+        "max_common_volume_mm3": 12.769389939733106
+      },
+      {
+        "component_i": "arm_terminal_adjustment_01",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.160354008081775,
+        "max_common_volume_mm3": 12.160354008081775
+      },
+      {
+        "component_i": "arm_terminal_adjustment_03",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.160297083335724,
+        "max_common_volume_mm3": 12.160297083335724
+      },
+      {
+        "component_i": "arm_terminal_adjustment_02",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.160297083043275,
+        "max_common_volume_mm3": 12.160297083043275
+      },
+      {
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 1.3957728128881945,
+        "max_common_volume_mm3": 1.3957728128881945
+      },
+      {
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 1.395772797642123,
+        "max_common_volume_mm3": 1.395772797642123
+      },
+      {
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 1.3957725040935884,
+        "max_common_volume_mm3": 1.3957725040935884
+      }
+    ],
+    "detail": [
+      {
+        "solid_i": 4,
+        "solid_j": 7,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_capture_sleeve",
+        "common_volume_mm3": 17788.102557627702,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 17788.102552416152
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 6,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_register",
+        "common_volume_mm3": 8832.545833295531,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 8832.545833295524
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 10,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "common_volume_mm3": 543.9500130348936,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 1430.9522131583687
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 9,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "common_volume_mm3": 471.951328432758,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 1286.9522131576746
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 8,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "common_volume_mm3": 399.9506520381983,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 1142.952213157659
+      },
+      {
+        "solid_i": 5,
+        "solid_j": 7,
+        "component_i": "arm_root_backing",
+        "component_j": "arm_capture_sleeve",
+        "common_volume_mm3": 381.7035074111668,
+        "volume_i_mm3": 25373.858464882396,
+        "volume_j_mm3": 17788.102552416152
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 5,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_root_backing",
+        "common_volume_mm3": 381.7035074111536,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 25373.858464882396
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 4,
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_root_flange",
+        "common_volume_mm3": 221.34508637334966,
+        "volume_i_mm3": 1439271.2848269641,
+        "volume_j_mm3": 134738.71043260396
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 7,
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_capture_sleeve",
+        "common_volume_mm3": 221.34508637334966,
+        "volume_i_mm3": 1439271.2848269641,
+        "volume_j_mm3": 17788.102552416152
+      },
+      {
+        "solid_i": 8,
+        "solid_j": 17,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_01",
+        "common_volume_mm3": 213.6283004441059,
+        "volume_i_mm3": 1142.952213157659,
+        "volume_j_mm3": 251.3274122871834
+      },
+      {
+        "solid_i": 9,
+        "solid_j": 19,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_02",
+        "common_volume_mm3": 213.62830044410515,
+        "volume_i_mm3": 1286.9522131576746,
+        "volume_j_mm3": 251.32741228717504
+      },
+      {
+        "solid_i": 10,
+        "solid_j": 21,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_03",
+        "common_volume_mm3": 213.6283004440129,
+        "volume_i_mm3": 1430.9522131583687,
+        "volume_j_mm3": 251.3274122870878
+      },
+      {
+        "solid_i": 10,
+        "solid_j": 22,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "common_volume_mm3": 31.415926535913215,
+        "volume_i_mm3": 1430.9522131583687,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 9,
+        "solid_j": 20,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "common_volume_mm3": 28.274333882308277,
+        "volume_i_mm3": 1286.9522131576746,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 8,
+        "solid_j": 18,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "common_volume_mm3": 25.13274122871836,
+        "volume_i_mm3": 1142.952213157659,
+        "volume_j_mm3": 37.69911184307754
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 18,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "common_volume_mm3": 12.76939039624654,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 37.69911184307754
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 20,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "common_volume_mm3": 12.769389939739925,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 22,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "common_volume_mm3": 12.769389939733106,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 17,
+        "solid_j": 18,
+        "component_i": "arm_terminal_adjustment_01",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "common_volume_mm3": 12.160354008081775,
+        "volume_i_mm3": 251.3274122871834,
+        "volume_j_mm3": 37.69911184307754
+      },
+      {
+        "solid_i": 21,
+        "solid_j": 22,
+        "component_i": "arm_terminal_adjustment_03",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "common_volume_mm3": 12.160297083335724,
+        "volume_i_mm3": 251.3274122870878,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 19,
+        "solid_j": 20,
+        "component_i": "arm_terminal_adjustment_02",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "common_volume_mm3": 12.160297083043275,
+        "volume_i_mm3": 251.32741228717504,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 3,
+        "solid_j": 15,
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_02",
+        "common_volume_mm3": 1.3957728128881945,
+        "volume_i_mm3": 66718.75321016407,
+        "volume_j_mm3": 2.5446900494077873
+      },
+      {
+        "solid_i": 3,
+        "solid_j": 16,
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_03",
+        "common_volume_mm3": 1.395772797642123,
+        "volume_i_mm3": 66718.75321016407,
+        "volume_j_mm3": 2.5446900494077873
+      },
+      {
+        "solid_i": 3,
+        "solid_j": 14,
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_01",
+        "common_volume_mm3": 1.3957725040935884,
+        "volume_i_mm3": 66718.75321016407,
+        "volume_j_mm3": 2.5446900494077873
+      }
+    ]
+  },
+  "ascii_2.step": {
+    "n_solids": 160,
+    "pairs_checked": 889,
+    "boolean_failures": 0,
+    "tolerance_mm3": 1.0,
+    "n_interferences": 60,
+    "total_interference_volume_mm3": 54803.765149667146,
+    "interference_volume_pct_of_model": 0.8536922132536701,
+    "by_component_pair": [
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_capture_sleeve",
+        "pairs": 1,
+        "total_common_volume_mm3": 17788.102557627702,
+        "max_common_volume_mm3": 17788.102557627702
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_register",
+        "pairs": 1,
+        "total_common_volume_mm3": 8832.545833295531,
+        "max_common_volume_mm3": 8832.545833295531
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 2555.938078449499,
+        "max_common_volume_mm3": 2555.938078449499
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 2555.938078444252,
+        "max_common_volume_mm3": 2555.938078444252
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 2555.93807844281,
+        "max_common_volume_mm3": 2555.93807844281
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 2148.2846496072134,
+        "max_common_volume_mm3": 2148.2846496072134
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 2148.2846496070165,
+        "max_common_volume_mm3": 2148.2846496070165
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 2148.2846496038783,
+        "max_common_volume_mm3": 2148.2846496038783
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 1805.5611936063665,
+        "max_common_volume_mm3": 1805.5611936063665
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 1805.5611936033006,
+        "max_common_volume_mm3": 1805.5611936033006
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 1805.5611935751097,
+        "max_common_volume_mm3": 1805.5611935751097
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "pairs": 3,
+        "total_common_volume_mm3": 1415.8519935058498,
+        "max_common_volume_mm3": 543.9500130348936
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 1294.0365470639395,
+        "max_common_volume_mm3": 1294.0365470639395
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 1294.0365470612915,
+        "max_common_volume_mm3": 1294.0365470612915
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 1294.0365470151407,
+        "max_common_volume_mm3": 1294.0365470151407
+      },
+      {
+        "component_i": "arm_root_backing",
+        "component_j": "arm_capture_sleeve",
+        "pairs": 1,
+        "total_common_volume_mm3": 381.7035074111668,
+        "max_common_volume_mm3": 381.7035074111668
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_root_backing",
+        "pairs": 1,
+        "total_common_volume_mm3": 381.7035074111536,
+        "max_common_volume_mm3": 381.7035074111536
+      },
+      {
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "pairs": 3,
+        "total_common_volume_mm3": 288.0000000000635,
+        "max_common_volume_mm3": 96.00000000009346
+      },
+      {
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "pairs": 3,
+        "total_common_volume_mm3": 288.0,
+        "max_common_volume_mm3": 96.0
+      },
+      {
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "pairs": 3,
+        "total_common_volume_mm3": 287.9999999999725,
+        "max_common_volume_mm3": 96.00000000005217
+      },
+      {
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_root_flange",
+        "pairs": 1,
+        "total_common_volume_mm3": 221.34508637334966,
+        "max_common_volume_mm3": 221.34508637334966
+      },
+      {
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_capture_sleeve",
+        "pairs": 1,
+        "total_common_volume_mm3": 221.34508637334966,
+        "max_common_volume_mm3": 221.34508637334966
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 213.6283004441059,
+        "max_common_volume_mm3": 213.6283004441059
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 213.62830044410515,
+        "max_common_volume_mm3": 213.62830044410515
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 213.6283004440129,
+        "max_common_volume_mm3": 213.6283004440129
+      },
+      {
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "pairs": 3,
+        "total_common_volume_mm3": 88.44496735881783,
+        "max_common_volume_mm3": 31.999999999958955
+      },
+      {
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "pairs": 3,
+        "total_common_volume_mm3": 88.44496735879778,
+        "max_common_volume_mm3": 32.000000000017394
+      },
+      {
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "pairs": 3,
+        "total_common_volume_mm3": 88.44496735876628,
+        "max_common_volume_mm3": 31.999999999999993
+      },
+      {
+        "component_i": "fixed_input_support_post_03",
+        "component_j": "fixed_bevel_pod_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 51.89911063730463,
+        "max_common_volume_mm3": 51.89911063730463
+      },
+      {
+        "component_i": "fixed_input_support_post_01",
+        "component_j": "fixed_bevel_pod_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 51.899110637304574,
+        "max_common_volume_mm3": 51.899110637304574
+      },
+      {
+        "component_i": "fixed_input_support_post_02",
+        "component_j": "fixed_bevel_pod_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 51.899110637304545,
+        "max_common_volume_mm3": 51.899110637304545
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 31.415926535913215,
+        "max_common_volume_mm3": 31.415926535913215
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 28.274333882308277,
+        "max_common_volume_mm3": 28.274333882308277
+      },
+      {
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 25.13274122871836,
+        "max_common_volume_mm3": 25.13274122871836
+      },
+      {
+        "component_i": "fixed_bevel_input_envelope_03",
+        "component_j": "fixed_bevel_output_envelope_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 19.996543396828944,
+        "max_common_volume_mm3": 19.996543396828944
+      },
+      {
+        "component_i": "fixed_bevel_input_envelope_02",
+        "component_j": "fixed_bevel_output_envelope_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 19.99654306255939,
+        "max_common_volume_mm3": 19.99654306255939
+      },
+      {
+        "component_i": "fixed_bevel_input_envelope_01",
+        "component_j": "fixed_bevel_output_envelope_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 19.996511597537754,
+        "max_common_volume_mm3": 19.996511597537754
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.76939039624654,
+        "max_common_volume_mm3": 12.76939039624654
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.769389939739925,
+        "max_common_volume_mm3": 12.769389939739925
+      },
+      {
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.769389939733106,
+        "max_common_volume_mm3": 12.769389939733106
+      },
+      {
+        "component_i": "arm_terminal_adjustment_01",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.160354008081775,
+        "max_common_volume_mm3": 12.160354008081775
+      },
+      {
+        "component_i": "arm_terminal_adjustment_03",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.160297083335724,
+        "max_common_volume_mm3": 12.160297083335724
+      },
+      {
+        "component_i": "arm_terminal_adjustment_02",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 12.160297083043275,
+        "max_common_volume_mm3": 12.160297083043275
+      },
+      {
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 1.3957728128881945,
+        "max_common_volume_mm3": 1.3957728128881945
+      },
+      {
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 1.395772797642123,
+        "max_common_volume_mm3": 1.395772797642123
+      },
+      {
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 1.3957725040935884,
+        "max_common_volume_mm3": 1.3957725040935884
+      }
+    ],
+    "detail": [
+      {
+        "solid_i": 4,
+        "solid_j": 7,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_capture_sleeve",
+        "common_volume_mm3": 17788.102557627702,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 17788.102552416152
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 6,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_register",
+        "common_volume_mm3": 8832.545833295531,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 8832.545833295524
+      },
+      {
+        "solid_i": 41,
+        "solid_j": 105,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_03",
+        "common_volume_mm3": 2555.938078449499,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 33827.63531031986
+      },
+      {
+        "solid_i": 41,
+        "solid_j": 83,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_02",
+        "common_volume_mm3": 2555.938078444252,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 33827.63531042458
+      },
+      {
+        "solid_i": 41,
+        "solid_j": 61,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_01",
+        "common_volume_mm3": 2555.93807844281,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 33827.63531041741
+      },
+      {
+        "solid_i": 41,
+        "solid_j": 103,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_03",
+        "common_volume_mm3": 2148.2846496072134,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 45410.252016833576
+      },
+      {
+        "solid_i": 41,
+        "solid_j": 81,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_02",
+        "common_volume_mm3": 2148.2846496070165,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 45410.25201686204
+      },
+      {
+        "solid_i": 41,
+        "solid_j": 59,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_01",
+        "common_volume_mm3": 2148.2846496038783,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 45410.252016833205
+      },
+      {
+        "solid_i": 43,
+        "solid_j": 81,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_02",
+        "common_volume_mm3": 1805.5611936063665,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 45410.25201686204
+      },
+      {
+        "solid_i": 43,
+        "solid_j": 59,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_01",
+        "common_volume_mm3": 1805.5611936033006,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 45410.252016833205
+      },
+      {
+        "solid_i": 43,
+        "solid_j": 103,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_03",
+        "common_volume_mm3": 1805.5611935751097,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 45410.252016833576
+      },
+      {
+        "solid_i": 43,
+        "solid_j": 61,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_01",
+        "common_volume_mm3": 1294.0365470639395,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 33827.63531041741
+      },
+      {
+        "solid_i": 43,
+        "solid_j": 83,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_02",
+        "common_volume_mm3": 1294.0365470612915,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 33827.63531042458
+      },
+      {
+        "solid_i": 43,
+        "solid_j": 105,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_03",
+        "common_volume_mm3": 1294.0365470151407,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 33827.63531031986
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 10,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "common_volume_mm3": 543.9500130348936,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 1430.9522131583687
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 9,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "common_volume_mm3": 471.951328432758,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 1286.9522131576746
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 8,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_tendon_terminals",
+        "common_volume_mm3": 399.9506520381983,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 1142.952213157659
+      },
+      {
+        "solid_i": 5,
+        "solid_j": 7,
+        "component_i": "arm_root_backing",
+        "component_j": "arm_capture_sleeve",
+        "common_volume_mm3": 381.7035074111668,
+        "volume_i_mm3": 25373.858464882396,
+        "volume_j_mm3": 17788.102552416152
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 5,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_root_backing",
+        "common_volume_mm3": 381.7035074111536,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 25373.858464882396
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 4,
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_root_flange",
+        "common_volume_mm3": 221.34508637334966,
+        "volume_i_mm3": 1439271.2848269641,
+        "volume_j_mm3": 134738.71043260396
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 7,
+        "component_i": "arm_module_arm_segment_01",
+        "component_j": "arm_capture_sleeve",
+        "common_volume_mm3": 221.34508637334966,
+        "volume_i_mm3": 1439271.2848269641,
+        "volume_j_mm3": 17788.102552416152
+      },
+      {
+        "solid_i": 8,
+        "solid_j": 17,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_01",
+        "common_volume_mm3": 213.6283004441059,
+        "volume_i_mm3": 1142.952213157659,
+        "volume_j_mm3": 251.3274122871834
+      },
+      {
+        "solid_i": 9,
+        "solid_j": 19,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_02",
+        "common_volume_mm3": 213.62830044410515,
+        "volume_i_mm3": 1286.9522131576746,
+        "volume_j_mm3": 251.32741228717504
+      },
+      {
+        "solid_i": 10,
+        "solid_j": 21,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_adjustment_03",
+        "common_volume_mm3": 213.6283004440129,
+        "volume_i_mm3": 1430.9522131583687,
+        "volume_j_mm3": 251.3274122870878
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 36,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 96.00000000009346,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.0000000001246
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 38,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 96.0000000000932,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.0000000001242
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 32,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 96.00000000005217,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.00000000007287
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 33,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 96.00000000004357,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.00000000005525
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 26,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 96.0,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 27,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 96.0,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 28,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 96.0,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 37,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 95.99999999987683,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999984735
+      },
+      {
+        "solid_i": 23,
+        "solid_j": 31,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 95.99999999987675,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999984723
+      },
+      {
+        "solid_i": 102,
+        "solid_j": 103,
+        "component_i": "fixed_input_support_post_03",
+        "component_j": "fixed_bevel_pod_03",
+        "common_volume_mm3": 51.89911063730463,
+        "volume_i_mm3": 2374.384311656687,
+        "volume_j_mm3": 45410.252016833576
+      },
+      {
+        "solid_i": 58,
+        "solid_j": 59,
+        "component_i": "fixed_input_support_post_01",
+        "component_j": "fixed_bevel_pod_01",
+        "common_volume_mm3": 51.899110637304574,
+        "volume_i_mm3": 2374.384311656684,
+        "volume_j_mm3": 45410.252016833205
+      },
+      {
+        "solid_i": 80,
+        "solid_j": 81,
+        "component_i": "fixed_input_support_post_02",
+        "component_j": "fixed_bevel_pod_02",
+        "common_volume_mm3": 51.899110637304545,
+        "volume_i_mm3": 2374.3843116566823,
+        "volume_j_mm3": 45410.25201686204
+      },
+      {
+        "solid_i": 29,
+        "solid_j": 32,
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 32.000000000017394,
+        "volume_i_mm3": 22771.82747292351,
+        "volume_j_mm3": 128.00000000007287
+      },
+      {
+        "solid_i": 24,
+        "solid_j": 27,
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 31.999999999999993,
+        "volume_i_mm3": 22771.828012008955,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 34,
+        "solid_j": 37,
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 31.999999999958955,
+        "volume_i_mm3": 22771.827327208943,
+        "volume_j_mm3": 127.99999999984735
+      },
+      {
+        "solid_i": 10,
+        "solid_j": 22,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "common_volume_mm3": 31.415926535913215,
+        "volume_i_mm3": 1430.9522131583687,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 9,
+        "solid_j": 20,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "common_volume_mm3": 28.274333882308277,
+        "volume_i_mm3": 1286.9522131576746,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 34,
+        "solid_j": 36,
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 28.222483679429693,
+        "volume_i_mm3": 22771.827327208943,
+        "volume_j_mm3": 128.0000000001246
+      },
+      {
+        "solid_i": 34,
+        "solid_j": 38,
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 28.22248367942919,
+        "volume_i_mm3": 22771.827327208943,
+        "volume_j_mm3": 128.0000000001242
+      },
+      {
+        "solid_i": 29,
+        "solid_j": 33,
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 28.222483679426585,
+        "volume_i_mm3": 22771.82747292351,
+        "volume_j_mm3": 128.00000000005525
+      },
+      {
+        "solid_i": 24,
+        "solid_j": 26,
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 28.222483679383142,
+        "volume_i_mm3": 22771.828012008955,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 24,
+        "solid_j": 28,
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 28.222483679383142,
+        "volume_i_mm3": 22771.828012008955,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 29,
+        "solid_j": 31,
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 28.222483679353793,
+        "volume_i_mm3": 22771.82747292351,
+        "volume_j_mm3": 127.99999999984723
+      },
+      {
+        "solid_i": 8,
+        "solid_j": 18,
+        "component_i": "arm_tendon_terminals",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "common_volume_mm3": 25.13274122871836,
+        "volume_i_mm3": 1142.952213157659,
+        "volume_j_mm3": 37.69911184307754
+      },
+      {
+        "solid_i": 109,
+        "solid_j": 110,
+        "component_i": "fixed_bevel_input_envelope_03",
+        "component_j": "fixed_bevel_output_envelope_03",
+        "common_volume_mm3": 19.996543396828944,
+        "volume_i_mm3": 6624.7960399752565,
+        "volume_j_mm3": 6624.8043288528925
+      },
+      {
+        "solid_i": 87,
+        "solid_j": 88,
+        "component_i": "fixed_bevel_input_envelope_02",
+        "component_j": "fixed_bevel_output_envelope_02",
+        "common_volume_mm3": 19.99654306255939,
+        "volume_i_mm3": 6624.839909527339,
+        "volume_j_mm3": 6624.804328897879
+      },
+      {
+        "solid_i": 65,
+        "solid_j": 66,
+        "component_i": "fixed_bevel_input_envelope_01",
+        "component_j": "fixed_bevel_output_envelope_01",
+        "common_volume_mm3": 19.996511597537754,
+        "volume_i_mm3": 6624.83790489693,
+        "volume_j_mm3": 6624.839204981643
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 18,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "common_volume_mm3": 12.76939039624654,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 37.69911184307754
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 20,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "common_volume_mm3": 12.769389939739925,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 4,
+        "solid_j": 22,
+        "component_i": "arm_root_flange",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "common_volume_mm3": 12.769389939733106,
+        "volume_i_mm3": 134738.71043260396,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 17,
+        "solid_j": 18,
+        "component_i": "arm_terminal_adjustment_01",
+        "component_j": "arm_terminal_secondary_retention_01",
+        "common_volume_mm3": 12.160354008081775,
+        "volume_i_mm3": 251.3274122871834,
+        "volume_j_mm3": 37.69911184307754
+      },
+      {
+        "solid_i": 21,
+        "solid_j": 22,
+        "component_i": "arm_terminal_adjustment_03",
+        "component_j": "arm_terminal_secondary_retention_03",
+        "common_volume_mm3": 12.160297083335724,
+        "volume_i_mm3": 251.3274122870878,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 19,
+        "solid_j": 20,
+        "component_i": "arm_terminal_adjustment_02",
+        "component_j": "arm_terminal_secondary_retention_02",
+        "common_volume_mm3": 12.160297083043275,
+        "volume_i_mm3": 251.32741228717504,
+        "volume_j_mm3": 37.699111843068714
+      },
+      {
+        "solid_i": 3,
+        "solid_j": 15,
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_02",
+        "common_volume_mm3": 1.3957728128881945,
+        "volume_i_mm3": 66718.75321016407,
+        "volume_j_mm3": 2.5446900494077873
+      },
+      {
+        "solid_i": 3,
+        "solid_j": 16,
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_03",
+        "common_volume_mm3": 1.395772797642123,
+        "volume_i_mm3": 66718.75321016407,
+        "volume_j_mm3": 2.5446900494077873
+      },
+      {
+        "solid_i": 3,
+        "solid_j": 14,
+        "component_i": "arm_module_arm_segment_04",
+        "component_j": "arm_tip_tendon_anchor_01",
+        "common_volume_mm3": 1.3957725040935884,
+        "volume_i_mm3": 66718.75321016407,
+        "volume_j_mm3": 2.5446900494077873
+      }
+    ]
+  },
+  "ascii_3.step": {
+    "n_solids": 18,
+    "pairs_checked": 30,
+    "boolean_failures": 0,
+    "tolerance_mm3": 1.0,
+    "n_interferences": 18,
+    "total_interference_volume_mm3": 1129.3349020764178,
+    "interference_volume_pct_of_model": 0.5565349748227661,
+    "by_component_pair": [
+      {
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "pairs": 3,
+        "total_common_volume_mm3": 288.0000000000635,
+        "max_common_volume_mm3": 96.00000000009346
+      },
+      {
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "pairs": 3,
+        "total_common_volume_mm3": 288.0,
+        "max_common_volume_mm3": 96.0
+      },
+      {
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "pairs": 3,
+        "total_common_volume_mm3": 287.9999999999725,
+        "max_common_volume_mm3": 96.00000000005217
+      },
+      {
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "pairs": 3,
+        "total_common_volume_mm3": 88.44496735881783,
+        "max_common_volume_mm3": 31.999999999958955
+      },
+      {
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "pairs": 3,
+        "total_common_volume_mm3": 88.44496735879778,
+        "max_common_volume_mm3": 32.000000000017394
+      },
+      {
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "pairs": 3,
+        "total_common_volume_mm3": 88.44496735876628,
+        "max_common_volume_mm3": 31.999999999999993
+      }
+    ],
+    "detail": [
+      {
+        "solid_i": 0,
+        "solid_j": 13,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 96.00000000009346,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.0000000001246
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 15,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 96.0000000000932,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.0000000001242
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 9,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 96.00000000005217,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.00000000007287
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 10,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 96.00000000004357,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 128.00000000005525
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 3,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 96.0,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 4,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 96.0,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 5,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 96.0,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 14,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 95.99999999987683,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999984735
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 8,
+        "component_i": "removable_motor_plate",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 95.99999999987675,
+        "volume_i_mm3": 132707.10594240547,
+        "volume_j_mm3": 127.99999999984723
+      },
+      {
+        "solid_i": 6,
+        "solid_j": 9,
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 32.000000000017394,
+        "volume_i_mm3": 22771.82747292351,
+        "volume_j_mm3": 128.00000000007287
+      },
+      {
+        "solid_i": 1,
+        "solid_j": 4,
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 31.999999999999993,
+        "volume_i_mm3": 22771.828012008955,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 11,
+        "solid_j": 14,
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 31.999999999958955,
+        "volume_i_mm3": 22771.827327208943,
+        "volume_j_mm3": 127.99999999984735
+      },
+      {
+        "solid_i": 11,
+        "solid_j": 13,
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 28.222483679429693,
+        "volume_i_mm3": 22771.827327208943,
+        "volume_j_mm3": 128.0000000001246
+      },
+      {
+        "solid_i": 11,
+        "solid_j": 15,
+        "component_i": "removable_M2006_03",
+        "component_j": "removable_motor_cradle_03",
+        "common_volume_mm3": 28.22248367942919,
+        "volume_i_mm3": 22771.827327208943,
+        "volume_j_mm3": 128.0000000001242
+      },
+      {
+        "solid_i": 6,
+        "solid_j": 10,
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 28.222483679426585,
+        "volume_i_mm3": 22771.82747292351,
+        "volume_j_mm3": 128.00000000005525
+      },
+      {
+        "solid_i": 1,
+        "solid_j": 3,
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 28.222483679383142,
+        "volume_i_mm3": 22771.828012008955,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 1,
+        "solid_j": 5,
+        "component_i": "removable_M2006_01",
+        "component_j": "removable_motor_cradle_01",
+        "common_volume_mm3": 28.222483679383142,
+        "volume_i_mm3": 22771.828012008955,
+        "volume_j_mm3": 127.99999999999997
+      },
+      {
+        "solid_i": 6,
+        "solid_j": 8,
+        "component_i": "removable_M2006_02",
+        "component_j": "removable_motor_cradle_02",
+        "common_volume_mm3": 28.222483679353793,
+        "volume_i_mm3": 22771.82747292351,
+        "volume_j_mm3": 127.99999999984723
+      }
+    ]
+  },
+  "ascii_4.step": {
+    "n_solids": 88,
+    "pairs_checked": 490,
+    "boolean_failures": 0,
+    "tolerance_mm3": 1.0,
+    "n_interferences": 18,
+    "total_interference_volume_mm3": 23627.148336048656,
+    "interference_volume_pct_of_model": 1.2763185481695014,
+    "by_component_pair": [
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 2555.938078449499,
+        "max_common_volume_mm3": 2555.938078449499
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 2555.938078444252,
+        "max_common_volume_mm3": 2555.938078444252
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 2555.93807844281,
+        "max_common_volume_mm3": 2555.93807844281
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 2148.2846496072134,
+        "max_common_volume_mm3": 2148.2846496072134
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 2148.2846496070165,
+        "max_common_volume_mm3": 2148.2846496070165
+      },
+      {
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 2148.2846496038783,
+        "max_common_volume_mm3": 2148.2846496038783
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 1805.5611936063665,
+        "max_common_volume_mm3": 1805.5611936063665
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 1805.5611936033006,
+        "max_common_volume_mm3": 1805.5611936033006
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 1805.5611935751097,
+        "max_common_volume_mm3": 1805.5611935751097
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 1294.0365470639395,
+        "max_common_volume_mm3": 1294.0365470639395
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 1294.0365470612915,
+        "max_common_volume_mm3": 1294.0365470612915
+      },
+      {
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 1294.0365470151407,
+        "max_common_volume_mm3": 1294.0365470151407
+      },
+      {
+        "component_i": "fixed_input_support_post_03",
+        "component_j": "fixed_bevel_pod_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 51.89911063730463,
+        "max_common_volume_mm3": 51.89911063730463
+      },
+      {
+        "component_i": "fixed_input_support_post_01",
+        "component_j": "fixed_bevel_pod_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 51.899110637304574,
+        "max_common_volume_mm3": 51.899110637304574
+      },
+      {
+        "component_i": "fixed_input_support_post_02",
+        "component_j": "fixed_bevel_pod_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 51.899110637304545,
+        "max_common_volume_mm3": 51.899110637304545
+      },
+      {
+        "component_i": "fixed_bevel_input_envelope_03",
+        "component_j": "fixed_bevel_output_envelope_03",
+        "pairs": 1,
+        "total_common_volume_mm3": 19.996543396828944,
+        "max_common_volume_mm3": 19.996543396828944
+      },
+      {
+        "component_i": "fixed_bevel_input_envelope_02",
+        "component_j": "fixed_bevel_output_envelope_02",
+        "pairs": 1,
+        "total_common_volume_mm3": 19.99654306255939,
+        "max_common_volume_mm3": 19.99654306255939
+      },
+      {
+        "component_i": "fixed_bevel_input_envelope_01",
+        "component_j": "fixed_bevel_output_envelope_01",
+        "pairs": 1,
+        "total_common_volume_mm3": 19.996511597537754,
+        "max_common_volume_mm3": 19.996511597537754
+      }
+    ],
+    "detail": [
+      {
+        "solid_i": 0,
+        "solid_j": 64,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_03",
+        "common_volume_mm3": 2555.938078449499,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 33827.63531031986
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 42,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_02",
+        "common_volume_mm3": 2555.938078444252,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 33827.63531042458
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 20,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_output_support_land_01",
+        "common_volume_mm3": 2555.93807844281,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 33827.63531041741
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 62,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_03",
+        "common_volume_mm3": 2148.2846496072134,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 45410.252016833576
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 40,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_02",
+        "common_volume_mm3": 2148.2846496070165,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 45410.25201686204
+      },
+      {
+        "solid_i": 0,
+        "solid_j": 18,
+        "component_i": "fixed_top_plate",
+        "component_j": "fixed_bevel_pod_01",
+        "common_volume_mm3": 2148.2846496038783,
+        "volume_i_mm3": 110429.38449211945,
+        "volume_j_mm3": 45410.252016833205
+      },
+      {
+        "solid_i": 2,
+        "solid_j": 40,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_02",
+        "common_volume_mm3": 1805.5611936063665,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 45410.25201686204
+      },
+      {
+        "solid_i": 2,
+        "solid_j": 18,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_01",
+        "common_volume_mm3": 1805.5611936033006,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 45410.252016833205
+      },
+      {
+        "solid_i": 2,
+        "solid_j": 62,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_bevel_pod_03",
+        "common_volume_mm3": 1805.5611935751097,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 45410.252016833576
+      },
+      {
+        "solid_i": 2,
+        "solid_j": 20,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_01",
+        "common_volume_mm3": 1294.0365470639395,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 33827.63531041741
+      },
+      {
+        "solid_i": 2,
+        "solid_j": 42,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_02",
+        "common_volume_mm3": 1294.0365470612915,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 33827.63531042458
+      },
+      {
+        "solid_i": 2,
+        "solid_j": 64,
+        "component_i": "fixed_common_motor_chamber",
+        "component_j": "fixed_output_support_land_03",
+        "common_volume_mm3": 1294.0365470151407,
+        "volume_i_mm3": 333260.14869281277,
+        "volume_j_mm3": 33827.63531031986
+      },
+      {
+        "solid_i": 61,
+        "solid_j": 62,
+        "component_i": "fixed_input_support_post_03",
+        "component_j": "fixed_bevel_pod_03",
+        "common_volume_mm3": 51.89911063730463,
+        "volume_i_mm3": 2374.384311656687,
+        "volume_j_mm3": 45410.252016833576
+      },
+      {
+        "solid_i": 17,
+        "solid_j": 18,
+        "component_i": "fixed_input_support_post_01",
+        "component_j": "fixed_bevel_pod_01",
+        "common_volume_mm3": 51.899110637304574,
+        "volume_i_mm3": 2374.384311656684,
+        "volume_j_mm3": 45410.252016833205
+      },
+      {
+        "solid_i": 39,
+        "solid_j": 40,
+        "component_i": "fixed_input_support_post_02",
+        "component_j": "fixed_bevel_pod_02",
+        "common_volume_mm3": 51.899110637304545,
+        "volume_i_mm3": 2374.3843116566823,
+        "volume_j_mm3": 45410.25201686204
+      },
+      {
+        "solid_i": 68,
+        "solid_j": 69,
+        "component_i": "fixed_bevel_input_envelope_03",
+        "component_j": "fixed_bevel_output_envelope_03",
+        "common_volume_mm3": 19.996543396828944,
+        "volume_i_mm3": 6624.7960399752565,
+        "volume_j_mm3": 6624.8043288528925
+      },
+      {
+        "solid_i": 46,
+        "solid_j": 47,
+        "component_i": "fixed_bevel_input_envelope_02",
+        "component_j": "fixed_bevel_output_envelope_02",
+        "common_volume_mm3": 19.99654306255939,
+        "volume_i_mm3": 6624.839909527339,
+        "volume_j_mm3": 6624.804328897879
+      },
+      {
+        "solid_i": 24,
+        "solid_j": 25,
+        "component_i": "fixed_bevel_input_envelope_01",
+        "component_j": "fixed_bevel_output_envelope_01",
+        "common_volume_mm3": 19.996511597537754,
+        "volume_i_mm3": 6624.83790489693,
+        "volume_j_mm3": 6624.839204981643
+      }
+    ]
+  },
+  "ascii_5.step": {
+    "n_solids": 13,
+    "pairs_checked": 31,
+    "boolean_failures": 0,
+    "tolerance_mm3": 1.0,
+    "n_interferences": 0,
+    "total_interference_volume_mm3": 0,
+    "interference_volume_pct_of_model": 0.0,
+    "by_component_pair": [],
+    "detail": []
+  }
+}

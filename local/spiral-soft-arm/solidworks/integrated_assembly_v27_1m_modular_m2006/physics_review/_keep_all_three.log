@@ -1,0 +1,35 @@
+==============================================================================
+KEEPING THE M3508: ALL THREE AT ONCE
+==============================================================================
+  the can's bottom is at z -135.60; the well spans z -108.0 .. -142.0
+  the well's inner edge is at r 90.759; the canister's hexagonal
+  wall is at r 76 at its vertices, so the well clears it.
+  the obstacles: 135
+
+  CONTROL 1: the M2006 in place must be clear -> PASSES (0.000 mm3)
+  CONTROL 2: a well in the wrong place must be caught -> PASSES (945.9 mm3)
+
+  THE THREE WELLS
+     the well at -14.7692 deg hits 0.0 mm3
+     the well at 105.2308 deg hits 0.0 mm3
+     the well at 225.2308 deg hits 0.0 mm3
+
+  THE HARNESS (a dressed route, not the STEP's straight rods)
+     the three harnesses hit 498.8 mm3
+        2: [(129, 106.25), (136, 149.14), (142, 13.46)]
+        0: [(129, 106.42), (150, 2.17), (151, 20.86)]
+        1: [(129, 100.52)]
+
+  THE SWEEP (all three motors, the wells and the harness together)
+     rot 180: the body       0.0   the STEP's conductors     753.7
+        the motor's solid   3: [('the new shaft -14.7692', 0.05)]
+     rot 195: the body       0.0   the STEP's conductors     753.7
+        the motor's solid   3: [('the new shaft -14.7692', 0.05)]
+     rot 285: the body       0.0   the STEP's conductors     753.7
+        the motor's solid   3: [('the new shaft -14.7692', 0.05)]
+     rot 300: the body       0.0   the STEP's conductors     734.3
+        the motor's solid   3: [('the new shaft -14.7692', 0.05)]
+
+  CONTROL 3: all three motors must be hit-free -> PASSES (0.0 mm3 at rot 180)
+
+  written: _v29_m3508_keep_all_three.json   (25.4 s)

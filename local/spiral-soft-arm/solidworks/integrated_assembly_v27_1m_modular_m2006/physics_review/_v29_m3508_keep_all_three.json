@@ -1,0 +1,61 @@
+{
+ "the_control_1_m2006_clear": true,
+ "the_control_2_bad_well_caught": true,
+ "the_control_3_all_three_clear": true,
+ "the_best_rotation_deg": 180,
+ "the_body_hit_mm3": 0.0,
+ "the_rows": [
+  {
+   "the_rotation_deg": 180,
+   "the_body_mm3": 0.0,
+   "the_step_conductors_mm3": 753.7,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 195,
+   "the_body_mm3": 0.0,
+   "the_step_conductors_mm3": 753.7,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 285,
+   "the_body_mm3": 0.0,
+   "the_step_conductors_mm3": 753.7,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 300,
+   "the_body_mm3": 0.0,
+   "the_step_conductors_mm3": 734.3,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  }
+ ]
+}

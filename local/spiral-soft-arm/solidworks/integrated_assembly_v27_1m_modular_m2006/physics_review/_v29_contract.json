@@ -1,0 +1,25 @@
+{
+  "the_spool": {
+    "the_core_radius_mm": 15.0,
+    "the_effective_radius_mm": 15.25,
+    "the_flange_radius_mm": 17.0,
+    "the_groove_depth_mm": 0.25,
+    "the_axial_ranges_mm": [
+      [
+        -3.3625000000000003,
+        -2.3625000000000003
+      ],
+      [
+        -2.3625000000000003,
+        2.3625000000000003
+      ],
+      [
+        2.3625000000000003,
+        3.3625000000000003
+      ]
+    ],
+    "the_travel_mm": 251.48265856043542
+  },
+  "the_problems": [],
+  "the_ok": true
+}

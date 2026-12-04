@@ -1,0 +1,79 @@
+==============================================================================
+V30's VERIFICATION SUITE
+==============================================================================
+
+  *** EVERY CLEARANCE CHECK BELOW HAS A NEGATIVE CONTROL.
+  *** A CHECK WHOSE CONTROL DOES NOT FIRE IS A FAILURE.
+
+  1. THE MODEL's CONSISTENCY
+
+  [PASS] the two copies of the_span_gap agree                 the worst difference 0.00e+00 mm
+
+  2. THE ARC's SELF-CHECK, ON THE SOLID
+
+     drum     the sag    the far   the bond      the x verdict
+
+     0         0.3667    -0.3667     0.0000      2.344 OK
+     10        0.6969    -0.6969     0.0000      5.238 OK
+     20        1.9040    -1.9040     0.0000     11.799 OK
+     30        4.8096    -4.8096     0.0000     26.362 OK
+     40       14.1007   -14.1007     0.0000     63.596 OK
+     41        0.0000     0.0000     0.0000     71.082 OK
+
+  [PASS] the core's arc is right on every drum                
+     *** THE CORE DEPARTS TOWARDS -y AT EVERY DRUM (the sign
+     *** is uniform, so the bore's law `r_core + sag` holds
+     *** at every drum and not inward at some). ***
+
+  3. THE CORE IN THE TRUNCATED DRUM
+
+     drum      r_core     r_bore    the sag  the intrus.    the control
+
+     0         0.8245     1.2912     0.0000     0.000000       0.033873 
+     10        2.1965     2.9934     0.0000     0.000000       0.190863 
+     20        4.1002     6.1042     0.0000     0.000000       0.723620 
+     30        7.3824    12.2919     0.0000     0.000000       3.207131 
+     40       13.2753    27.4759     0.0000     0.000000      22.371111 
+     41       13.9173    14.0173     0.0000     0.000000     740.987515 
+
+  [PASS] the core never touches the bore                      
+  [PASS] the NEGATIVE CONTROL fired on every drum             
+
+  3a. THE DRUM IS ONE PIECE
+
+     drum       r_out     r_bore   solids   the volume
+
+     0         2.5000     1.2912        1         21.2 
+     10        5.4272     2.9934        1        218.8 
+     20       11.7819     6.1042        1       2025.2 
+     30       25.5771    12.2919        1      21277.7 
+     40       55.5249    27.4759        1     211127.2 
+     41       60.0000    14.0173        1     391988.9 
+
+  [PASS] every drum is ONE solid                              
+     *** THE HUB SECTION (the author's lobes with the waist
+     *** filled in to r_face) IS WHAT MAKES THIS TRUE. ***
+
+  3b. THE BORE's LAW, AGAINST THE TRUE ENVELOPE
+
+     drum      the law the envelope  the margin  the tilted
+
+     0          1.2912      1.1339      0.1572      0.8860 
+     10         2.9934      2.7509      0.2425      2.3489 
+     20         6.1042      5.7010      0.4031      4.4275 
+     30        12.2919     11.5957      0.6962      8.0310 
+     40        27.4759     25.9567      1.5192     14.8643 
+     41        14.0173     13.9173      0.1000     13.9173 
+
+  [PASS] the bore's law clears the true envelope              
+
+  4. THE SPINE: THE TURN IS DERIVED, NOT PRESCRIBED
+
+  [PASS] every joint turns exactly 30 deg                     the worst error 3.55e-14 deg
+  [PASS] the arc's axial advance is the drum plus the gap     the worst error 1.42e-14 mm
+  [PASS] the departure is 0 at the bond and the sag at the far the worst error 1.24e-14 mm
+
+  5. THE DRUMS AGAINST EACH OTHER, IN THE CURLED STATE
+
+     joint         roll 0       roll 120       roll 240
+

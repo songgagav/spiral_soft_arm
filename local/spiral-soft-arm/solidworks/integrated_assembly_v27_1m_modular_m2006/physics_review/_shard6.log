@@ -1,0 +1,21 @@
+  n=20 the len  1000 the tip  6.0: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=20 the len  1000 the tip  7.0: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=20 the len  1000 the tip  8.0: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=20 the len  1000 the tip  8.8: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=20 the len  1050 the tip  6.0: FAILED no solution for p: the span 1050.0 mm is outside t
+  n=20 the len  1050 the tip  7.0: FAILED no solution for p: the span 1050.0 mm is outside t
+  n=20 the len  1050 the tip  8.0: FAILED no solution for p: the span 1050.0 mm is outside t
+  n=20 the len  1050 the tip  8.8: FAILED no solution for p: the span 1050.0 mm is outside t
+  n=20 the len  1100 the tip  6.0: FAILED no solution for p: the span 1100.0 mm is outside t
+  n=20 the len  1100 the tip  7.0: FAILED no solution for p: the span 1100.0 mm is outside t
+  n=20 the len  1100 the tip  8.0: FAILED no solution for p: the span 1100.0 mm is outside t
+  n=20 the len  1100 the tip  8.8: FAILED no solution for p: the span 1100.0 mm is outside t
+  n=20 the len  1200 the tip  6.0: FAILED no solution for p: the span 1200.0 mm is outside t
+  n=20 the len  1200 the tip  7.0: FAILED no solution for p: the span 1200.0 mm is outside t
+  n=20 the len  1200 the tip  8.0: FAILED no solution for p: the span 1200.0 mm is outside t
+  n=20 the len  1200 the tip  8.8: FAILED no solution for p: the span 1200.0 mm is outside t
+  n=20 the len  1300 the tip  6.0: FAILED no solution for p: the span 1300.0 mm is outside t
+  n=20 the len  1300 the tip  7.0: FAILED no solution for p: the span 1300.0 mm is outside t
+  n=20 the len  1300 the tip  8.0: FAILED no solution for p: the span 1300.0 mm is outside t
+  n=20 the len  1300 the tip  8.8: FAILED no solution for p: the span 1300.0 mm is outside t
+SHARD 6/7 DONE: 0 rows -> _v30_space_shard6.json

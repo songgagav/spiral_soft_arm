@@ -1,0 +1,107 @@
+{
+  "travel_mm": 32.0,
+  "v27_root_was": "a 120 mm CIRCLE",
+  "v29_root_is": "a flattened hexagon, 116.17 across the vertices, 103.57 across the flats",
+  "axes": [
+    {
+      "axis_index": 1,
+      "cartridge": "fixed_output_support_cartridge_01",
+      "travel_mm": 32.0,
+      "removed_for_the_service_sequence": [
+        "fixed_output_support_cartridge_screw_01_01",
+        "fixed_output_support_cartridge_screw_01_02",
+        "fixed_bearing_outer_01",
+        "fixed_oil_seal_outboard_01",
+        "fixed_labyrinth_outboard_01",
+        "fixed_cover_upper_panel_01"
+      ],
+      "case_A_everything_present": [
+        {
+          "fixed_component": "fixed_bearing_outer_01",
+          "volume_mm3": 300.4148
+        },
+        {
+          "fixed_component": "fixed_output_support_cartridge_screw_01_01",
+          "volume_mm3": 8.2368
+        },
+        {
+          "fixed_component": "fixed_output_support_cartridge_screw_01_02",
+          "volume_mm3": 8.2368
+        },
+        {
+          "fixed_component": "fixed_cover_upper_panel_01",
+          "volume_mm3": 393.0231
+        }
+      ],
+      "case_B_service_sequence_applied": []
+    },
+    {
+      "axis_index": 2,
+      "cartridge": "fixed_output_support_cartridge_02",
+      "travel_mm": 32.0,
+      "removed_for_the_service_sequence": [
+        "fixed_output_support_cartridge_screw_02_01",
+        "fixed_output_support_cartridge_screw_02_02",
+        "fixed_bearing_outer_02",
+        "fixed_oil_seal_outboard_02",
+        "fixed_labyrinth_outboard_02",
+        "fixed_cover_upper_panel_03"
+      ],
+      "case_A_everything_present": [
+        {
+          "fixed_component": "fixed_bearing_outer_02",
+          "volume_mm3": 300.4148
+        },
+        {
+          "fixed_component": "fixed_output_support_cartridge_screw_02_01",
+          "volume_mm3": 8.2368
+        },
+        {
+          "fixed_component": "fixed_output_support_cartridge_screw_02_02",
+          "volume_mm3": 8.2368
+        },
+        {
+          "fixed_component": "fixed_cover_upper_panel_03",
+          "volume_mm3": 393.0231
+        }
+      ],
+      "case_B_service_sequence_applied": []
+    },
+    {
+      "axis_index": 3,
+      "cartridge": "fixed_output_support_cartridge_03",
+      "travel_mm": 32.0,
+      "removed_for_the_service_sequence": [
+        "fixed_output_support_cartridge_screw_03_01",
+        "fixed_output_support_cartridge_screw_03_02",
+        "fixed_bearing_outer_03",
+        "fixed_oil_seal_outboard_03",
+        "fixed_labyrinth_outboard_03",
+        "fixed_cover_upper_panel_05"
+      ],
+      "case_A_everything_present": [
+        {
+          "fixed_component": "fixed_bearing_outer_03",
+          "volume_mm3": 300.4148
+        },
+        {
+          "fixed_component": "fixed_output_support_cartridge_screw_03_01",
+          "volume_mm3": 8.2368
+        },
+        {
+          "fixed_component": "fixed_output_support_cartridge_screw_03_02",
+          "volume_mm3": 8.2368
+        },
+        {
+          "fixed_component": "fixed_cover_upper_panel_05",
+          "volume_mm3": 393.0231
+        }
+      ],
+      "case_B_service_sequence_applied": []
+    }
+  ],
+  "case_A_total_mm3": 2129.7345,
+  "case_B_total_mm3": 0,
+  "the_v29_root_intrudes": false,
+  "m04_stands": true
+}

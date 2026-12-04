@@ -1,0 +1,68 @@
+==============================================================================
+KEEPING THE M3508: THE CANDIDATE LAYOUT, MEASURED
+==============================================================================
+  the M3508's mounting face (the Ø42 top face) is at the
+  OUTPUT END of the motor: the body hangs below it.
+     the mounting face .. the shaft tip = 27.30 mm
+     the mounting face .. the body's back = 71.10 mm
+  the M2006's casing is 47.80 mm and its shaft 17.00 mm,
+  and its mounting face is at its BACK.
+  the assembly: 160 solids, 134 after the M2006's installation
+  and the old drive plate are removed
+
+  CONTROL 1: the M2006 in place must be clear -> PASSES (0.000 mm3)
+  CONTROL 2: the motor's body in the M2006's band must be caught -> PASSES (15403.9 mm3)
+
+  THE CANDIDATE: the shaft tip at z -37.2, so the mounting
+  face is at z -64.50 and the body's back at z -135.60
+     rot   0: the conductors    135.9  the casing    4479.8  the other    973.4
+     rot  15: the conductors    112.6  the casing    4423.8  the other   1007.3
+     rot  30: the conductors     97.0  the casing    4276.5  the other   1014.2
+     rot  45: the conductors     88.8  the casing    4530.2  the other    812.6
+     rot  60: the conductors     86.9  the casing    4677.6  the other    746.9
+     rot  75: the conductors     97.1  the casing    4533.9  the other    874.2
+     rot  90: the conductors    116.0  the casing    4602.9  the other    867.9
+     rot 105: the conductors    120.4  the casing    4663.0  the other    845.6
+     rot 120: the conductors    157.9  the casing    4630.2  the other    846.3
+     rot 135: the conductors    191.9  the casing    4805.0  the other    702.2
+     rot 150: the conductors    220.2  the casing    4826.6  the other    684.3
+     rot 165: the conductors     95.3  the casing    4640.2  the other    816.5
+     rot 180: the conductors      0.0  the casing    4733.1  the other    776.5
+     rot 195: the conductors      0.0  the casing    4742.7  the other    773.4
+     rot 210: the conductors    209.4  the casing    4640.6  the other    818.5
+     rot 225: the conductors    549.1  the casing    4805.2  the other    711.3
+     rot 240: the conductors    563.1  the casing    4826.6  the other    700.2
+     rot 255: the conductors    145.1  the casing    4640.5  the other    832.5
+     rot 270: the conductors    404.4  the casing    4733.5  the other    785.8
+     rot 285: the conductors      0.0  the casing    4742.8  the other    775.6
+     rot 300: the conductors      0.0  the casing    4640.7  the other    816.4
+     rot 315: the conductors    114.4  the casing    4762.9  the other    718.1
+     rot 330: the conductors    225.9  the casing    4678.5  the other    741.9
+     rot 345: the conductors    174.2  the casing    4416.0  the other    925.1
+     the best rotation: 30 deg, 5387.7 mm3 in total
+        the motor's solid   1: [(43, 4.15)]
+        the motor's solid  11: [(68, 540.81)]
+        the motor's solid  12: [(43, 882.46)]
+        the motor's solid  17: [(43, 2747.71)]
+        the motor's solid   2: [(43, 1.66)]
+        the motor's solid  22: [(43, 277.73)]
+        the motor's solid   3: [(43, 123.56)]
+        the motor's solid   4: [(43, 18.08), (124, 12.07)]
+        the motor's solid   5: [(43, 21.51), (124, 12.07)]
+        the motor's solid   6: [(43, 21.2), (124, 12.07)]
+        the motor's solid   7: [(43, 646.32)]
+        the motor's solid   8: [(43, 66.27)]
+
+  THE NEW BRACKET (the drive plate, moved up to z -64.5)
+     it hits 60492.9 mm3 of the machine
+Traceback (most recent call last):
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_m3508_keep_layout.py", line 278, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_m3508_keep_layout.py", line 238, in main
+    for j, v in sorted(hb.items(), key=lambda kv: -kv[1][1])[:10]:
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_m3508_keep_layout.py", line 238, in <lambda>
+    for j, v in sorted(hb.items(), key=lambda kv: -kv[1][1])[:10]:
+                                                  ^^^^^^^^^
+TypeError: bad operand type for unary -: 'tuple'

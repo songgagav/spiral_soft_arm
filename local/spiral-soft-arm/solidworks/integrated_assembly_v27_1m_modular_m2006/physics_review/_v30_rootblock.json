@@ -17,14 +17,14 @@
     },
     {
       "the_check": "the ROOT BLOCK's SECTION must carry the base's moment -- the block exists to spread the base's moment over a clampable face",
-      "the_expect": "the face carries 2.7548 MPa of 20.58, a margin of 7.471x",
-      "the_got": "the face carries 2.7548 MPa of 20.58",
+      "the_expect": "the face carries 5.4875 MPa of 20.58, a margin of 3.750x",
+      "the_got": "the face carries 5.4875 MPa of 20.58",
       "the_pass": true
     },
     {
       "the_check": "the ROOT FACE's INNER RADIUS must exceed the core's -- otherwise the core is exposed and there is no solid face to clamp",
-      "the_expect": "the face's inner r 10.1231 mm exceeds the core's 6.5740 mm",
-      "the_got": "the face's inner r 10.1231 mm does not exceed the core's 6.5740 mm",
+      "the_expect": "the face's inner r 10.1231 mm exceeds the core's 8.2879 mm",
+      "the_got": "the face's inner r 10.1231 mm does not exceed the core's 8.2879 mm",
       "the_pass": true
     },
     {
@@ -35,8 +35,8 @@
     },
     {
       "the_check": "the NEGATIVE CONTROL: a face too small to bury the core must be REJECTED -- a check that accepts it is a check that cannot fail",
-      "the_expect": "a face at the scale 0.80 has an inner r of 6.2296 mm, under the core's 6.5740, and the check noticed",
-      "the_got": "a face at the scale 0.80 has an inner r of 6.2296 mm, under the core's 6.5740, and the check was blind to it",
+      "the_expect": "a face at the scale 0.80 has an inner r of 6.2296 mm, under the core's 8.2879, and the check noticed",
+      "the_got": "a face at the scale 0.80 has an inner r of 6.2296 mm, under the core's 8.2879, and the check was blind to it",
       "the_pass": true
     },
     {
@@ -47,15 +47,15 @@
     },
     {
       "the_check": "the ROOT BLOCK must fit the last segment's width -- it is printed with the arm, and the root drum already sets that width",
-      "the_expect": "the face is 22.83 mm across and the segment is 82.68 mm across",
-      "the_got": "the face is 22.83 mm across and the segment is only 82.68 mm across",
+      "the_expect": "the face is 22.83 mm across and the segment is 87.10 mm across",
+      "the_got": "the face is 22.83 mm across and the segment is only 87.10 mm across",
       "the_pass": true
     }
   ],
   "the_r_block": 1.3,
   "the_l_block": 8.0,
-  "the_core_r_end": 6.574016749163204,
-  "the_m_base": 3007.9639565738535,
+  "the_core_r_end": 8.287879129538128,
+  "the_m_base": 5991.849593840919,
   "the_section": {
     "the_area": 281.948784,
     "the_i": 14933.813747529995,
@@ -98,10 +98,10 @@
     "the_r_max": 13.676813629979755,
     "the_r_min": 10.1230522811897
   },
-  "the_face_area": 281.948784,
+  "the_face_area": 281.9487840000002,
   "the_face_wires": 1,
-  "the_face_stress": 2.7547793976311934,
-  "the_face_margin": 7.470652647430327,
+  "the_face_stress": 5.487507181973949,
+  "the_face_margin": 3.75033677725357,
   "the_author_face_area": 166.8334,
   "the_author_face_z": 496.9979
 }

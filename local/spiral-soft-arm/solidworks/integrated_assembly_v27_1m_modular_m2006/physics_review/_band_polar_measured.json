@@ -1,0 +1,13 @@
+{
+  "dtheta_deg": 30.2,
+  "b": 0.1480399,
+  "a": 3.361204,
+  "p": 0.5,
+  "c_factor": 1.7674600585522975,
+  "tip_bore_r_mm": 3.361204,
+  "tip_envelope_r_mm": 5.940793818646216,
+  "ratio": 0.5657836482138592,
+  "author_tip_bore_r_mm": 1.8113,
+  "author_tip_envelope_r_mm": 4.8477,
+  "author_ratio": 0.3736411081543825
+}

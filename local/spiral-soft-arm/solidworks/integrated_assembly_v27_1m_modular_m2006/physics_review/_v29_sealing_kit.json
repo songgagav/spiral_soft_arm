@@ -1,0 +1,74 @@
+{
+  "as_built": {
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_L": 0.9365,
+    "the_pockets": 5
+  },
+  "the_complete_kit": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 5313.1206,
+    "the_pockets": 24
+  },
+  "without G1 the three motor-port glands": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 5337.9486,
+    "the_pockets": 21
+  },
+  "without G2 the M28's blank": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 5313.7034,
+    "the_pockets": 24
+  },
+  "without G3 the core chimney cap": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 5323.1737,
+    "the_pockets": 23
+  },
+  "without G4 the inner slot ring": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 5313.0674,
+    "the_pockets": 21
+  },
+  "without G5 the outer slot wall": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 5301.5473,
+    "the_pockets": 21
+  },
+  "without G6 the hull floor": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_L": 1899.3186,
+    "the_pockets": 22
+  },
+  "without G7 the chamber's ceiling": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_L": 1873.1542,
+    "the_pockets": 12
+  }
+}

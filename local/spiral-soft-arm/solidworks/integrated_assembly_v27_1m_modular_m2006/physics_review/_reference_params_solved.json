@@ -1,0 +1,23 @@
+{
+  "measured_45cm": {
+    "unit_count": 24,
+    "length_mm": 464.0821,
+    "base_diameter_mm": 50.22,
+    "tip_diameter_mm": 9.6954,
+    "drum_length_ratio": 0.911774
+  },
+  "solved_45cm": {
+    "a": 8.261763887178672,
+    "b": 0.1264,
+    "dtheta_deg": 32.0,
+    "p": 0.5,
+    "score": 0.021285449157855067
+  },
+  "solved_1m": {
+    "a": 3.50641350497838,
+    "b": 0.14600000000000002,
+    "dtheta_deg": 30.0,
+    "p": 0.5,
+    "score": 0.047521882878479776
+  }
+}

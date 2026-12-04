@@ -1,0 +1,215 @@
+{
+  "candidate_id": "V27-1M-M2006",
+  "cross_sections": [
+    {
+      "z_mm": 4.0,
+      "error": "'Workplane' object has no attribute 'wrapped'"
+    },
+    {
+      "z_mm": 20.0,
+      "error": "'Workplane' object has no attribute 'wrapped'"
+    },
+    {
+      "z_mm": 60.0,
+      "error": "'Workplane' object has no attribute 'wrapped'"
+    },
+    {
+      "z_mm": 120.0,
+      "error": "'Workplane' object has no attribute 'wrapped'"
+    }
+  ],
+  "segment_volumes_mm3": {
+    "arm_segment_01": 1439271.3,
+    "arm_segment_02": 828963.7,
+    "arm_segment_03": 323511.6,
+    "arm_segment_04": 66718.8
+  },
+  "total_arm_volume_mm3": 2658465.3,
+  "total_arm_volume_litre": 2.6585,
+  "mass_by_material_kg": {
+    "PLA": 3.296,
+    "PETG": 3.376,
+    "TPU95A": 3.19,
+    "PA12": 2.685
+  },
+  "displaced_volume_litre": 2.6585,
+  "buoyancy_kg_freshwater": 2.658,
+  "buoyancy_kg_seawater": 2.725,
+  "net_buoyancy_kg": {
+    "PLA": -0.572,
+    "PETG": -0.651,
+    "TPU95A": -0.465,
+    "PA12": 0.04
+  },
+  "segment_z_ranges_mm": [
+    [
+      0.0,
+      249.78041228899622
+    ],
+    [
+      249.78041228899622,
+      501.6350641747386
+    ],
+    [
+      501.6350641747386,
+      744.3429387535533
+    ],
+    [
+      744.3429387535533,
+      1000.0
+    ]
+  ],
+  "segment_gaps_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "solid_section_stiffness": {
+    "TPU95A": {
+      "E_pa": 120000000.0,
+      "I_root_mm4": 10178760.2,
+      "EI_root_nm2": 1221.45,
+      "tip_stiffness_n_per_m": 3664.4,
+      "tip_deflection_at_78N_mm": 21.286,
+      "tip_angle_at_78N_deg": 1.829
+    },
+    "TPU95A_hi": {
+      "E_pa": 260000000.0,
+      "I_root_mm4": 10178760.2,
+      "EI_root_nm2": 2646.48,
+      "tip_stiffness_n_per_m": 7939.4,
+      "tip_deflection_at_78N_mm": 9.824,
+      "tip_angle_at_78N_deg": 0.844
+    },
+    "PA12": {
+      "E_pa": 1100000000.0,
+      "I_root_mm4": 10178760.2,
+      "EI_root_nm2": 11196.64,
+      "tip_stiffness_n_per_m": 33589.9,
+      "tip_deflection_at_78N_mm": 2.322,
+      "tip_angle_at_78N_deg": 0.2
+    },
+    "PETG": {
+      "E_pa": 1900000000.0,
+      "I_root_mm4": 10178760.2,
+      "EI_root_nm2": 19339.64,
+      "tip_stiffness_n_per_m": 58018.9,
+      "tip_deflection_at_78N_mm": 1.344,
+      "tip_angle_at_78N_deg": 0.116
+    },
+    "PLA": {
+      "E_pa": 2600000000.0,
+      "I_root_mm4": 10178760.2,
+      "EI_root_nm2": 26464.78,
+      "tip_stiffness_n_per_m": 79394.3,
+      "tip_deflection_at_78N_mm": 0.982,
+      "tip_angle_at_78N_deg": 0.084
+    }
+  },
+  "drive_reach": {
+    "max_tendon_force_n": 56.0,
+    "tendon_moment_arm_at_root_mm": 33.0,
+    "root_moment_available_nm": 1.848,
+    "required_EI_for_60deg_nm2": 32.33,
+    "tip_deflection_for_60deg_m": 0.5774,
+    "solid_arm_EI_ratio": 37.8
+  },
+  "hollow_shell_stiffness": [
+    {
+      "material": "TPU95A",
+      "wall_mm": 0.8,
+      "EI_root_nm2": 65.14,
+      "tip_stiffness_n_per_m": 195.4,
+      "tip_angle_at_78N_deg": 34.3,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "PA12",
+      "wall_mm": 0.8,
+      "EI_root_nm2": 597.15,
+      "tip_stiffness_n_per_m": 1791.5,
+      "tip_angle_at_78N_deg": 3.74,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "TPU95A",
+      "wall_mm": 1.0,
+      "EI_root_nm2": 81.43,
+      "tip_stiffness_n_per_m": 244.3,
+      "tip_angle_at_78N_deg": 27.44,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "PA12",
+      "wall_mm": 1.0,
+      "EI_root_nm2": 746.44,
+      "tip_stiffness_n_per_m": 2239.3,
+      "tip_angle_at_78N_deg": 2.99,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "TPU95A",
+      "wall_mm": 1.2,
+      "EI_root_nm2": 97.72,
+      "tip_stiffness_n_per_m": 293.1,
+      "tip_angle_at_78N_deg": 22.87,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "PA12",
+      "wall_mm": 1.2,
+      "EI_root_nm2": 895.73,
+      "tip_stiffness_n_per_m": 2687.2,
+      "tip_angle_at_78N_deg": 2.49,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "TPU95A",
+      "wall_mm": 1.5,
+      "EI_root_nm2": 122.15,
+      "tip_stiffness_n_per_m": 366.4,
+      "tip_angle_at_78N_deg": 18.29,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "PA12",
+      "wall_mm": 1.5,
+      "EI_root_nm2": 1119.66,
+      "tip_stiffness_n_per_m": 3359.0,
+      "tip_angle_at_78N_deg": 2.0,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "TPU95A",
+      "wall_mm": 2.0,
+      "EI_root_nm2": 162.86,
+      "tip_stiffness_n_per_m": 488.6,
+      "tip_angle_at_78N_deg": 13.72,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "PA12",
+      "wall_mm": 2.0,
+      "EI_root_nm2": 1492.88,
+      "tip_stiffness_n_per_m": 4478.7,
+      "tip_angle_at_78N_deg": 1.5,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "TPU95A",
+      "wall_mm": 2.4,
+      "EI_root_nm2": 195.43,
+      "tip_stiffness_n_per_m": 586.3,
+      "tip_angle_at_78N_deg": 11.43,
+      "meets_60deg_target": true
+    },
+    {
+      "material": "PA12",
+      "wall_mm": 2.4,
+      "EI_root_nm2": 1791.46,
+      "tip_stiffness_n_per_m": 5374.4,
+      "tip_angle_at_78N_deg": 1.25,
+      "meets_60deg_target": true
+    }
+  ]
+}

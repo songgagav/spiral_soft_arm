@@ -1,0 +1,79 @@
+{
+  "the_ok": true,
+  "the_n_checks": 6,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the measured core's sections must follow the measured core law -- the law is what the CAD's core is built from",
+      "the_expect": "every measured section is within 4 % of the law (the worst is 3.48 %)",
+      "the_got": "a measured section is 3.48 % from the law",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core must reach both ends of the arm -- a core that stops short leaves the arm open at its ends",
+      "the_expect": "the core runs from -385.2641 to 323.5929 and the arm from -385.2641 to 323.5929",
+      "the_got": "the core runs from -385.2641 to 323.5929 and the arm from -385.2641 to 323.5929",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core solid's volume must be the cone's volume -- the solid and the law are two things and they must be the same thing",
+      "the_expect": "the solid is 12215.5109 mm3 and the cone law gives 12215.5109 mm3",
+      "the_got": "the solid is 12215.5109 mm3 and the cone law gives 12215.5109 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "two neighbouring drums must touch -- a gap between them is an arm with no load path",
+      "the_expect": "they share 1.7341 mm3",
+      "the_got": "they share nothing",
+      "the_pass": true
+    },
+    {
+      "the_check": "every neighbouring pair of drums must touch -- one broken joint is a disconnected arm somewhere nobody looked at",
+      "the_expect": "all 32 joints carry the core",
+      "the_got": "the joints at [] carry nothing",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: without the core the drums must NOT touch -- the check has to be able to fail",
+      "the_expect": "without the core they share nothing",
+      "the_got": "without the core they share 0.000000 mm3",
+      "the_pass": true
+    }
+  ],
+  "the_design_point": "33 units / 28.00 deg / the scale 0.85",
+  "the_core_x": [
+    -385.26411970568086,
+    323.5928523892791
+  ],
+  "the_core_volume_mm3": 12215.510904047307,
+  "the_measured_sections": [
+    {
+      "the_x": -380.0615,
+      "the_area": 0.7943,
+      "the_r_measured": 0.5028255588131783,
+      "the_r_law": 0.520979198401827,
+      "the_ratio": 0.9651547707771491
+    },
+    {
+      "the_x": -374.3245,
+      "the_area": 0.90249,
+      "the_r_measured": 0.5359771349432821,
+      "the_r_law": 0.553483531574595,
+      "the_ratio": 0.9683705193874347
+    },
+    {
+      "the_x": -368.1505,
+      "the_area": 1.02664,
+      "the_r_measured": 0.5716551946337293,
+      "the_r_law": 0.5884637918166495,
+      "the_ratio": 0.9714364801765791
+    },
+    {
+      "the_x": -354.3595,
+      "the_area": 1.33283,
+      "the_r_measured": 0.6513470392980548,
+      "the_r_law": 0.6665999707927073,
+      "the_ratio": 0.9771183135869118
+    }
+  ]
+}

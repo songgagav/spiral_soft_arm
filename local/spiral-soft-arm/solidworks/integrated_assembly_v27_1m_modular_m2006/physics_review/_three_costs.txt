@@ -1,0 +1,17 @@
+THE LAYOUT's THREE COSTS
+====================================================================================
+  n = 24, the tip 4.5, the base 55, the length 500
+
+  the bare solve                    0.15 s
+  the core's stress from it       34.1865 MPa (the margin 0.6020)
+  the full layout                 1632.76 s
+  the core's stress from it       35.5781 MPa (the margin 0.5784)
+
+  THE SCREEN vs THE FULL CHAIN
+  the lengths            1.832231e+01  (446.4510 %)
+  the gaps               1.836599e+01
+  the core's radii       6.751461e-01
+  the core's stress      1.391600e+00  (4.0706 %)
+
+  *** SO THE SCREEN's TOLERANCE IS: *** the core's stress is 4.0706 % off,
+  *** and the lengths are 446.4510 % off. ***

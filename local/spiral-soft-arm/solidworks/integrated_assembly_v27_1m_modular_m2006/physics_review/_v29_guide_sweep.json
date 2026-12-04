@@ -1,0 +1,200 @@
+{
+  "the_idler_radius_mm": 4.0,
+  "the_cable_line_z_mm": 2.5,
+  "the_candidates": 70,
+  "the_feasible": [
+    {
+      "the_radius_from_the_spool_axis_mm": 28.0,
+      "the_side": "outward",
+      "the_axial_mm": 0.0,
+      "the_centre": [
+        130.33316256758894,
+        0.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 28.000000000000004,
+      "the_clearance_to_the_spool_mm": 8.750000000000004
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 30.0,
+      "the_side": "outward",
+      "the_axial_mm": -3.0,
+      "the_centre": [
+        133.00950890392926,
+        -3.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 29.999999999999996,
+      "the_clearance_to_the_spool_mm": 10.749999999999996
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 30.0,
+      "the_side": "outward",
+      "the_axial_mm": -1.8,
+      "the_centre": [
+        133.00950890392926,
+        -1.8,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 29.999999999999996,
+      "the_clearance_to_the_spool_mm": 10.749999999999996
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 30.0,
+      "the_side": "outward",
+      "the_axial_mm": 0.0,
+      "the_centre": [
+        133.00950890392926,
+        0.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 29.999999999999996,
+      "the_clearance_to_the_spool_mm": 10.749999999999996
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 30.0,
+      "the_side": "outward",
+      "the_axial_mm": 1.8,
+      "the_centre": [
+        133.00950890392926,
+        1.8,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 29.999999999999996,
+      "the_clearance_to_the_spool_mm": 10.749999999999996
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 30.0,
+      "the_side": "outward",
+      "the_axial_mm": 3.0,
+      "the_centre": [
+        133.00950890392926,
+        3.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 29.999999999999996,
+      "the_clearance_to_the_spool_mm": 10.749999999999996
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 35.0,
+      "the_side": "outward",
+      "the_axial_mm": -3.0,
+      "the_centre": [
+        139.2307629048576,
+        -3.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 35.0,
+      "the_clearance_to_the_spool_mm": 15.75
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 35.0,
+      "the_side": "outward",
+      "the_axial_mm": -1.8,
+      "the_centre": [
+        139.2307629048576,
+        -1.8,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 35.0,
+      "the_clearance_to_the_spool_mm": 15.75
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 35.0,
+      "the_side": "outward",
+      "the_axial_mm": 0.0,
+      "the_centre": [
+        139.2307629048576,
+        0.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 35.0,
+      "the_clearance_to_the_spool_mm": 15.75
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 35.0,
+      "the_side": "outward",
+      "the_axial_mm": 1.8,
+      "the_centre": [
+        139.2307629048576,
+        1.8,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 35.0,
+      "the_clearance_to_the_spool_mm": 15.75
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 35.0,
+      "the_side": "outward",
+      "the_axial_mm": 3.0,
+      "the_centre": [
+        139.2307629048576,
+        3.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 35.0,
+      "the_clearance_to_the_spool_mm": 15.75
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 40.0,
+      "the_side": "outward",
+      "the_axial_mm": -3.0,
+      "the_centre": [
+        145.06333555154157,
+        -3.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 39.999999999999986,
+      "the_clearance_to_the_spool_mm": 20.749999999999986
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 40.0,
+      "the_side": "outward",
+      "the_axial_mm": -1.8,
+      "the_centre": [
+        145.06333555154157,
+        -1.8,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 39.999999999999986,
+      "the_clearance_to_the_spool_mm": 20.749999999999986
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 40.0,
+      "the_side": "outward",
+      "the_axial_mm": 0.0,
+      "the_centre": [
+        145.06333555154157,
+        0.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 39.999999999999986,
+      "the_clearance_to_the_spool_mm": 20.749999999999986
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 40.0,
+      "the_side": "outward",
+      "the_axial_mm": 1.8,
+      "the_centre": [
+        145.06333555154157,
+        1.8,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 39.999999999999986,
+      "the_clearance_to_the_spool_mm": 20.749999999999986
+    },
+    {
+      "the_radius_from_the_spool_axis_mm": 40.0,
+      "the_side": "outward",
+      "the_axial_mm": 3.0,
+      "the_centre": [
+        145.06333555154157,
+        3.0,
+        -1.5
+      ],
+      "the_distance_to_the_spool_axis_mm": 39.999999999999986,
+      "the_clearance_to_the_spool_mm": 20.749999999999986
+    }
+  ],
+  "the_feasible_count": 16
+}

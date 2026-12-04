@@ -1,0 +1,5 @@
+  n=49 the len  2200 the tip  8.8 the k 0.00: the wall   0.2685 the core 1.3595x the bal 1.6489x the d/D  6.053  fail
+  n=47 the len  2600 the tip  8.8 the k 0.00: the wall  -0.2559 the core 1.5912x the bal 2.0192x the d/D  7.210  fail
+  n=52 the len  2800 the tip  8.8 the k 0.00: the wall  -0.1363 the core 1.6401x the bal 2.1157x the d/D  6.814  fail
+  n=50 the len  2000 the tip  8.8 the k 0.10: the wall   0.4577 the core 1.1415x the bal 1.3395x the d/D  5.127  fail
+  DONE _v30_fine3.json: 4 rows

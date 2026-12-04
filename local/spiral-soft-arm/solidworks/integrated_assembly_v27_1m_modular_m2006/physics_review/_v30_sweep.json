@@ -1,0 +1,587 @@
+[
+ {
+  "the_n": 22,
+  "the_dtheta": 58.57142857142857,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.0000000001659,
+  "the_worst_core_mpa": 27.40702584475575,
+  "the_worst_core_unit": 2,
+  "the_core_margin": 1.2770448058922506,
+  "the_worst_seat_mpa": 15.512323595390415,
+  "the_seat_margin": 2.25627062153348,
+  "the_balanced": 0.0,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 12,
+    "the_design": null,
+    "the_reason": "the ball cannot be recessed in a 2.1110 mm socket: it needs at least 2.4000 mm"
+   },
+   {
+    "the_unit": 16,
+    "the_reach_mm": 28.673150339186698,
+    "the_l_free_mm": 68.98363225991255,
+    "the_r_seat_mm": 2.2899999999999947,
+    "the_r_core_mm": 5.5181386038591915,
+    "the_sigma_core_mpa": 15.536862852320697,
+    "the_sigma_seat_mpa": 15.512323595390415,
+    "the_balanced": 2.252707018957315
+   },
+   {
+    "the_unit": 18,
+    "the_reach_mm": 37.463849672328976,
+    "the_l_free_mm": 92.62603193583749,
+    "the_r_seat_mm": 2.789999999999984,
+    "the_r_core_mm": 6.908536698107285,
+    "the_sigma_core_mpa": 14.486710946152586,
+    "the_sigma_seat_mpa": 14.464671877993437,
+    "the_balanced": 2.416007341493576
+   },
+   {
+    "the_unit": 20,
+    "the_reach_mm": 31.02825792675401,
+    "the_l_free_mm": 120.07208559274888,
+    "the_r_seat_mm": 2.2399999999999958,
+    "the_r_core_mm": 8.69249277171213,
+    "the_sigma_core_mpa": 14.061092631361873,
+    "the_sigma_seat_mpa": 14.021917600536739,
+    "the_balanced": 2.4891380006939126
+   }
+  ],
+  "the_seconds": 65.43749451637268
+ },
+ {
+  "the_n": 24,
+  "the_dtheta": 53.47826086956522,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.0000000003455,
+  "the_worst_core_mpa": 28.049873354391096,
+  "the_worst_core_unit": 3,
+  "the_core_margin": 1.2477774697161295,
+  "the_worst_seat_mpa": 14.536360771103931,
+  "the_seat_margin": 2.407755321371403,
+  "the_balanced": 1.8223111053410925,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 13,
+    "the_reach_mm": 13.809833029869722,
+    "the_l_free_mm": 33.057152398967936,
+    "the_r_seat_mm": 1.05,
+    "the_r_core_mm": 3.5801623289163236,
+    "the_sigma_core_mpa": 19.20638023739028,
+    "the_sigma_seat_mpa": 13.483701056697079,
+    "the_balanced": 1.8223111053410925
+   },
+   {
+    "the_unit": 17,
+    "the_reach_mm": 24.25408708383479,
+    "the_l_free_mm": 59.21854977301307,
+    "the_r_seat_mm": 1.8700000000000008,
+    "the_r_core_mm": 5.396655018740287,
+    "the_sigma_core_mpa": 16.161256869573396,
+    "the_sigma_seat_mpa": 13.67303476193294,
+    "the_balanced": 2.1656731455023204
+   },
+   {
+    "the_unit": 20,
+    "the_reach_mm": 34.76941718618265,
+    "the_l_free_mm": 88.69867105582173,
+    "the_r_seat_mm": 2.8499999999999828,
+    "the_r_core_mm": 7.286484873034399,
+    "the_sigma_core_mpa": 14.568310816713177,
+    "the_sigma_seat_mpa": 14.536360771103931,
+    "the_balanced": 2.402474826377744
+   },
+   {
+    "the_unit": 22,
+    "the_reach_mm": 30.13904986172497,
+    "the_l_free_mm": 111.57299172640823,
+    "the_r_seat_mm": 2.419999999999992,
+    "the_r_core_mm": 8.961931228506144,
+    "the_sigma_core_mpa": 14.244616860612737,
+    "the_sigma_seat_mpa": 14.23947747568304,
+    "the_balanced": 2.4570685433300214
+   }
+  ],
+  "the_seconds": 87.5976083278656
+ },
+ {
+  "the_n": 26,
+  "the_dtheta": 49.2,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 999.999999999816,
+  "the_worst_core_mpa": 28.96637019240015,
+  "the_worst_core_unit": 3,
+  "the_core_margin": 1.2082977524461413,
+  "the_worst_seat_mpa": 16.117453497475616,
+  "the_seat_margin": 2.171558925576044,
+  "the_balanced": 1.772309434688153,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 14,
+    "the_reach_mm": 12.175996992783016,
+    "the_l_free_mm": 29.612993901667934,
+    "the_r_seat_mm": 1.1700000000000002,
+    "the_r_core_mm": 3.584385739612878,
+    "the_sigma_core_mpa": 19.74824447411376,
+    "the_sigma_seat_mpa": 15.677521350454297,
+    "the_balanced": 1.772309434688153
+   },
+   {
+    "the_unit": 19,
+    "the_reach_mm": 23.1811580389881,
+    "the_l_free_mm": 57.96287828620574,
+    "the_r_seat_mm": 2.2899999999999947,
+    "the_r_core_mm": 5.7284890779967,
+    "the_sigma_core_mpa": 16.124498545872182,
+    "the_sigma_seat_mpa": 16.117453497475616,
+    "the_balanced": 2.170610137141901
+   },
+   {
+    "the_unit": 22,
+    "the_reach_mm": 32.4985300148949,
+    "the_l_free_mm": 84.52947786546262,
+    "the_r_seat_mm": 2.9199999999999813,
+    "the_r_core_mm": 7.620751663736408,
+    "the_sigma_core_mpa": 14.709086248555696,
+    "the_sigma_seat_mpa": 14.659366590821882,
+    "the_balanced": 2.3794815944761147
+   },
+   {
+    "the_unit": 24,
+    "the_reach_mm": 29.401964377701802,
+    "the_l_free_mm": 104.89053222597904,
+    "the_r_seat_mm": 2.5799999999999885,
+    "the_r_core_mm": 9.225922667847291,
+    "the_sigma_core_mpa": 14.350584565427052,
+    "the_sigma_seat_mpa": 14.316584805756088,
+    "the_balanced": 2.4389250375431275
+   }
+  ],
+  "the_seconds": 41.16567897796631
+ },
+ {
+  "the_n": 28,
+  "the_dtheta": 45.55555555555556,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.00000000038,
+  "the_worst_core_mpa": 29.95261726923504,
+  "the_worst_core_unit": 3,
+  "the_core_margin": 1.1685122433674346,
+  "the_worst_seat_mpa": 17.47332452121995,
+  "the_seat_margin": 2.0030532803013705,
+  "the_balanced": 1.7224262521723754,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 15,
+    "the_reach_mm": 10.89349699831547,
+    "the_l_free_mm": 26.67221378360293,
+    "the_r_seat_mm": 1.2600000000000002,
+    "the_r_core_mm": 3.587683769388972,
+    "the_sigma_core_mpa": 20.320173334479172,
+    "the_sigma_seat_mpa": 17.47332452121995,
+    "the_balanced": 1.7224262521723754
+   },
+   {
+    "the_unit": 20,
+    "the_reach_mm": 19.68586324569135,
+    "the_l_free_mm": 49.79336695794886,
+    "the_r_seat_mm": 2.189999999999997,
+    "the_r_core_mm": 5.553687081403101,
+    "the_sigma_core_mpa": 16.849314173695195,
+    "the_sigma_seat_mpa": 16.805907422743168,
+    "the_balanced": 2.0772358826711943
+   },
+   {
+    "the_unit": 23,
+    "the_reach_mm": 28.386532652807475,
+    "the_l_free_mm": 72.34825413969313,
+    "the_r_seat_mm": 2.839999999999983,
+    "the_r_core_mm": 7.262662899287604,
+    "the_sigma_core_mpa": 15.164920815149715,
+    "the_sigma_seat_mpa": 15.113961379617901,
+    "the_balanced": 2.307957979248734
+   },
+   {
+    "the_unit": 25,
+    "the_reach_mm": 37.99476216072688,
+    "the_l_free_mm": 94.60238484491839,
+    "the_r_seat_mm": 1.8000000000000007,
+    "the_r_core_mm": 8.860527651008809,
+    "the_sigma_core_mpa": 14.149132589264747,
+    "the_sigma_seat_mpa": 7.156836416304455,
+    "the_balanced": 2.4736498707033996
+   }
+  ],
+  "the_seconds": 49.63936638832092
+ },
+ {
+  "the_n": 30,
+  "the_dtheta": 42.41379310344828,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.0000000000344,
+  "the_worst_core_mpa": 30.94404191391637,
+  "the_worst_core_unit": 3,
+  "the_core_margin": 1.1310739591604404,
+  "the_worst_seat_mpa": 18.81838535097455,
+  "the_seat_margin": 1.8598832656058588,
+  "the_balanced": 1.674922183521391,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 16,
+    "the_reach_mm": 9.865739769189407,
+    "the_l_free_mm": 24.18840575546927,
+    "the_r_seat_mm": 1.3200000000000003,
+    "the_r_core_mm": 3.5937062325996756,
+    "the_sigma_core_mpa": 20.896493188964325,
+    "the_sigma_seat_mpa": 18.81838535097455,
+    "the_balanced": 1.674922183521391
+   },
+   {
+    "the_unit": 22,
+    "the_reach_mm": 19.11534065744788,
+    "the_l_free_mm": 48.77822503329732,
+    "the_r_seat_mm": 2.2999999999999945,
+    "the_r_core_mm": 5.879304383333364,
+    "the_sigma_core_mpa": 16.95266711411748,
+    "the_sigma_seat_mpa": 16.92325412692765,
+    "the_balanced": 2.06457189092408
+   },
+   {
+    "the_unit": 25,
+    "the_reach_mm": 26.765395376925895,
+    "the_l_free_mm": 69.013110634254,
+    "the_r_seat_mm": 2.9199999999999813,
+    "the_r_core_mm": 7.550164365369016,
+    "the_sigma_core_mpa": 15.387316451619865,
+    "the_sigma_seat_mpa": 15.34430669495003,
+    "the_balanced": 2.274600649830364
+   },
+   {
+    "the_unit": 27,
+    "the_reach_mm": 34.856791667701216,
+    "the_l_free_mm": 88.25151213939695,
+    "the_r_seat_mm": 2.879999999999982,
+    "the_r_core_mm": 9.034560061903221,
+    "the_sigma_core_mpa": 14.398688489515916,
+    "the_sigma_seat_mpa": 11.62099084645073,
+    "the_balanced": 2.430776943711538
+   }
+  ],
+  "the_seconds": 114.36355185508728
+ },
+ {
+  "the_n": 32,
+  "the_dtheta": 39.67741935483871,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.0000000002289,
+  "the_worst_core_mpa": 32.09465183481589,
+  "the_worst_core_unit": 4,
+  "the_core_margin": 1.0905243708558452,
+  "the_worst_seat_mpa": 20.234355799748304,
+  "the_seat_margin": 1.7297313710592837,
+  "the_balanced": 1.6898923662487504,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 18,
+    "the_reach_mm": 10.01395705643511,
+    "the_l_free_mm": 24.668997026063202,
+    "the_r_seat_mm": 1.5400000000000005,
+    "the_r_core_mm": 3.883167343609344,
+    "the_sigma_core_mpa": 20.711378250493876,
+    "the_sigma_seat_mpa": 20.234355799748304,
+    "the_balanced": 1.6898923662487504
+   },
+   {
+    "the_unit": 24,
+    "the_reach_mm": 18.58399099361869,
+    "the_l_free_mm": 47.64467154089654,
+    "the_r_seat_mm": 2.409999999999992,
+    "the_r_core_mm": 6.183029326527681,
+    "the_sigma_core_mpa": 17.075025276265805,
+    "the_sigma_seat_mpa": 17.06288416175715,
+    "the_balanced": 2.0497773463708904
+   },
+   {
+    "the_unit": 27,
+    "the_reach_mm": 25.399518228910395,
+    "the_l_free_mm": 65.9156234894499,
+    "the_r_seat_mm": 3.0099999999999794,
+    "the_r_core_mm": 7.8160635146547275,
+    "the_sigma_core_mpa": 15.601778275632666,
+    "the_sigma_seat_mpa": 15.592487430341246,
+    "the_balanced": 2.2433340213957575
+   },
+   {
+    "the_unit": 29,
+    "the_reach_mm": 32.313931136717045,
+    "the_l_free_mm": 82.74373690391009,
+    "the_r_seat_mm": 3.579999999999967,
+    "the_r_core_mm": 9.170138905537454,
+    "the_sigma_core_mpa": 14.581935389670742,
+    "the_sigma_seat_mpa": 14.576982005227212,
+    "the_balanced": 2.4002300836412016
+   }
+  ],
+  "the_seconds": 76.79214334487915
+ },
+ {
+  "the_n": 34,
+  "the_dtheta": 37.27272727272727,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 999.9999999998076,
+  "the_worst_core_mpa": 33.321891650020696,
+  "the_worst_core_unit": 4,
+  "the_core_margin": 1.0503605367787774,
+  "the_worst_seat_mpa": 20.852526060186648,
+  "the_seat_margin": 1.6784537230155951,
+  "the_balanced": 1.6411784013922217,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 19,
+    "the_reach_mm": 9.18745374601345,
+    "the_l_free_mm": 22.474159924486795,
+    "the_r_seat_mm": 1.5500000000000005,
+    "the_r_core_mm": 3.8776943901263268,
+    "the_sigma_core_mpa": 21.326139784869998,
+    "the_sigma_seat_mpa": 20.852526060186648,
+    "the_balanced": 1.6411784013922217
+   },
+   {
+    "the_unit": 25,
+    "the_reach_mm": 16.43066981683786,
+    "the_l_free_mm": 41.92854366486581,
+    "the_r_seat_mm": 2.3499999999999934,
+    "the_r_core_mm": 6.011304295240549,
+    "the_sigma_core_mpa": 17.72070822296096,
+    "the_sigma_seat_mpa": 17.678065309796676,
+    "the_balanced": 1.975090360928692
+   },
+   {
+    "the_unit": 29,
+    "the_reach_mm": 24.229440112331503,
+    "the_l_free_mm": 63.02138277688837,
+    "the_r_seat_mm": 3.0999999999999774,
+    "the_r_core_mm": 8.063712481232539,
+    "the_sigma_core_mpa": 15.815001824800056,
+    "the_sigma_seat_mpa": 15.813953420079113,
+    "the_balanced": 2.21308858435383
+   },
+   {
+    "the_unit": 32,
+    "the_reach_mm": 27.38985100993591,
+    "the_l_free_mm": 82.4738332018147,
+    "the_r_seat_mm": 3.3299999999999725,
+    "the_r_core_mm": 10.03589374959195,
+    "the_sigma_core_mpa": 15.04049102339264,
+    "the_sigma_seat_mpa": 15.0271528447078,
+    "the_balanced": 2.3270516863820547
+   }
+  ],
+  "the_seconds": 102.0086658000946
+ },
+ {
+  "the_n": 36,
+  "the_dtheta": 35.142857142857146,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.0000000000623,
+  "the_worst_core_mpa": 34.62300130064661,
+  "the_worst_core_unit": 4,
+  "the_core_margin": 1.010888677618666,
+  "the_worst_seat_mpa": 21.390403126013506,
+  "the_seat_margin": 1.6362477973795388,
+  "the_balanced": 1.5947259612997546,
+  "the_tip_tension_n": 3.8907752883370876,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 20,
+    "the_reach_mm": 8.49911419633997,
+    "the_l_free_mm": 20.569609796851008,
+    "the_r_seat_mm": 1.5600000000000005,
+    "the_r_core_mm": 3.873825000220011,
+    "the_sigma_core_mpa": 21.947344465047674,
+    "the_sigma_seat_mpa": 21.390403126013506,
+    "the_balanced": 1.5947259612997546
+   },
+   {
+    "the_unit": 27,
+    "the_reach_mm": 16.109550440400064,
+    "the_l_free_mm": 41.027789630522435,
+    "the_r_seat_mm": 2.459999999999991,
+    "the_r_core_mm": 6.283958912992783,
+    "the_sigma_core_mpa": 17.849384807133564,
+    "the_sigma_seat_mpa": 17.795890373801363,
+    "the_balanced": 1.960851893674909
+   },
+   {
+    "the_unit": 31,
+    "the_reach_mm": 23.213926360988403,
+    "the_l_free_mm": 60.30844216559361,
+    "the_r_seat_mm": 3.1899999999999755,
+    "the_r_core_mm": 8.294841700025104,
+    "the_sigma_core_mpa": 16.028689927621475,
+    "the_sigma_seat_mpa": 16.014379510397582,
+    "the_balanced": 2.183584569796074
+   },
+   {
+    "the_unit": 34,
+    "the_reach_mm": 27.035630203820233,
+    "the_l_free_mm": 78.04318061941481,
+    "the_r_seat_mm": 3.5299999999999683,
+    "the_r_core_mm": 10.198112221838699,
+    "the_sigma_core_mpa": 15.228350417853138,
+    "the_sigma_seat_mpa": 15.216201246806396,
+    "the_balanced": 2.2983448002987465
+   }
+  ],
+  "the_seconds": 58.49873065948486
+ },
+ {
+  "the_n": 38,
+  "the_dtheta": 33.24324324324324,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 1000.0000000005004,
+  "the_worst_core_mpa": 36.119496527238844,
+  "the_worst_core_unit": 5,
+  "the_core_margin": 0.969005754928101,
+  "the_worst_seat_mpa": 21.578983363872837,
+  "the_seat_margin": 1.621948513969217,
+  "the_balanced": 1.5488574399920227,
+  "the_tip_tension_n": 3.890775288337091,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 21,
+    "the_reach_mm": 7.91835692358686,
+    "the_l_free_mm": 18.899089309541367,
+    "the_r_seat_mm": 1.5500000000000005,
+    "the_r_core_mm": 3.8740312488282505,
+    "the_sigma_core_mpa": 22.59730243487113,
+    "the_sigma_seat_mpa": 21.578983363872837,
+    "the_balanced": 1.5488574399920227
+   },
+   {
+    "the_unit": 28,
+    "the_reach_mm": 14.504412000336842,
+    "the_l_free_mm": 36.54510610208171,
+    "the_r_seat_mm": 2.4299999999999917,
+    "the_r_core_mm": 6.1238321089770995,
+    "the_sigma_core_mpa": 18.4726160828594,
+    "the_sigma_seat_mpa": 18.468877555946243,
+    "the_balanced": 1.8946964438066916
+   },
+   {
+    "the_unit": 32,
+    "the_reach_mm": 20.45599376793423,
+    "the_l_free_mm": 52.72159589531787,
+    "the_r_seat_mm": 3.0899999999999777,
+    "the_r_core_mm": 7.965362072593487,
+    "the_sigma_core_mpa": 16.65525666529156,
+    "the_sigma_seat_mpa": 16.65222432205331,
+    "the_balanced": 2.101438645069797
+   },
+   {
+    "the_unit": 35,
+    "the_reach_mm": 26.976603865465883,
+    "the_l_free_mm": 69.63078184853892,
+    "the_r_seat_mm": 3.7599999999999634,
+    "the_r_core_mm": 9.728157835702175,
+    "the_sigma_core_mpa": 15.401523842157705,
+    "the_sigma_seat_mpa": 15.365083552127192,
+    "the_balanced": 2.272502406820065
+   }
+  ],
+  "the_seconds": 85.1564109325409
+ },
+ {
+  "the_n": 40,
+  "the_dtheta": 31.53846153846154,
+  "the_total_curl": 1230.0,
+  "the_span_mm": 999.9999999995836,
+  "the_worst_core_mpa": 37.84372666445153,
+  "the_worst_core_unit": 5,
+  "the_core_margin": 0.92485606162242,
+  "the_worst_seat_mpa": 21.698572495069765,
+  "the_seat_margin": 1.6130093354275963,
+  "the_balanced": 1.504570609829388,
+  "the_tip_tension_n": 3.890775288337089,
+  "the_root_tension_n": 51.14754098360656,
+  "the_motor_torque_nm": 0.78,
+  "the_motor_load": 1.0,
+  "the_seams": [
+   {
+    "the_unit": 22,
+    "the_reach_mm": 7.4226849961009425,
+    "the_l_free_mm": 17.419651263590676,
+    "the_r_seat_mm": 1.5400000000000005,
+    "the_r_core_mm": 3.874569483636947,
+    "the_sigma_core_mpa": 23.262450942045753,
+    "the_sigma_seat_mpa": 21.698572495069765,
+    "the_balanced": 1.504570609829388
+   },
+   {
+    "the_unit": 29,
+    "the_reach_mm": 13.186347506162026,
+    "the_l_free_mm": 32.77949469204867,
+    "the_r_seat_mm": 2.3999999999999924,
+    "the_r_core_mm": 5.985598003045012,
+    "the_sigma_core_mpa": 19.097510806153327,
+    "the_sigma_seat_mpa": 19.035233034678456,
+    "the_balanced": 1.8326995782467526
+   },
+   {
+    "the_unit": 34,
+    "the_reach_mm": 19.83073186097512,
+    "the_l_free_mm": 50.76260386748515,
+    "the_r_seat_mm": 3.1899999999999755,
+    "the_r_core_mm": 8.181063144141397,
+    "the_sigma_core_mpa": 16.855332592968782,
+    "the_sigma_seat_mpa": 16.823773536116317,
+    "the_balanced": 2.0764941781451576
+   },
+   {
+    "the_unit": 37,
+    "the_reach_mm": 25.6994277122041,
+    "the_l_free_mm": 66.07358037841355,
+    "the_r_seat_mm": 3.8399999999999617,
+    "the_r_core_mm": 9.89044779699673,
+    "the_sigma_core_mpa": 15.655234853161692,
+    "the_sigma_seat_mpa": 15.627130718516142,
+    "the_balanced": 2.2356739025816332
+   }
+  ],
+  "the_seconds": 122.16253209114075
+ }
+]

@@ -1,0 +1,52 @@
+{
+  "the_results": {
+    "E0  as built": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 0.9365,
+      "the_pockets": 5
+    },
+    "E1  L1 (the inner slot r125..128)": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 0.9365,
+      "the_pockets": 5
+    },
+    "E2  E1 + L4 (the wedge plugs)": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 0.9365,
+      "the_pockets": 5
+    },
+    "E3  E2 + L2 (the outer slot r132..138)": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 12.5099,
+      "the_pockets": 8
+    },
+    "E4  E3 + L5 (the hull floor)": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 12.5099,
+      "the_pockets": 8
+    },
+    "E5  E4 + L3 (the plate's radial slots filled)": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 43.6603,
+      "the_pockets": 11
+    }
+  }
+}

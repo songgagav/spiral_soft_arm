@@ -412,8 +412,19 @@ def the_cable_moment_arm(x):
 #: *** WENT FROM **0.45** TO **0.85**: *** AT **0.45** THE **TIP's CORE**
 #: *** WAS **0.4553 mm** -- *** **1.1** LINE WIDTHS -- *** AND COULD NOT
 #: *** CARRY ANYTHING. *** *** SEE [[v30-the-core-is-too-thin-to-print]].
-N_UNITS_AUTHOR = 33
-#: *** (2026-12-05) *** THE TURN IS NOW **20 deg**, *** NOT **28 deg**. ***
+N_UNITS_AUTHOR = 34
+#: *** (2026-12-05) *** AND THE **UNIT COUNT** IS NOW **34**, *** NOT **33**.
+#: *** THE DESIGN POINT MOVED WHEN THE LAW WAS CORRECTED: *** SEE
+#: *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+#: *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+#: *** *** AND THE **ORDER OF THE CHOICES** IS **NOT** ARBITRARY: *** THE
+#: *** UNIT COUNT AND THE **SCALE** WERE CHOSEN **FIRST** (*** THEY SET THE
+#: *** GEOMETRY ***), *** AND THE **TURN** WAS CHOSEN **LAST**, *** TO PUT
+#: *** THE DESIGN **INSIDE THE BAND** (*** 500 - 1000 mm ***) WITH **EVERY**
+#: *** MARGIN **AT LEAST 1.4x**. *** *** SEE
+#: *** [[the-two-levers-are-the-unit-count-and-the-tip]].
+#: *** (2026-12-05) *** AND THE **TURN IS NOW **14 deg**, *** NOT **20 deg**
+#: *** AND *** NOT **28 deg**. ***
 #: *** THE OLD 28 deg POINT **FAILS** UNDER THE **ACCUMULATED** MOMENT: *** THE
 #: *** CORE IS **ONE CONTINUOUS BEAM**, *** SO ITS MOMENT AT A JOINT IS THE
 #: *** SUM OF EVERY DRUM's TIP-WARD WEIGHT, *** AND THAT IS **5.31x** THE
@@ -433,7 +444,7 @@ N_UNITS_AUTHOR = 33
 #: *** BEND IS **LOWER**. *** *** THE COST IS THE **DRIVE**: *** A STIFFER
 #: *** CORE NEEDS MORE TENSION FOR THE **SAME** TURN, *** AND THE DUTY GOES
 #: *** FROM **0.143** TO **0.819**. *** *** SEE `v30_solve_acc.py`.
-DTHETA_AUTHOR = 20.0
+DTHETA_AUTHOR = 14.0
 CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** AND THE **CORRECTED** VALUES, *** AFTER THE **PLATEAU's LAW** WAS
 #: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***)
@@ -444,21 +455,36 @@ CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** NOT **0.0302** EITHER: *** THAT WAS THE **SCALE 0.45** NUMBER, *** AND
 #: *** THE CORE's SCALE IS NOW **0.85**. *** *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
-LENGTH_AUTHOR = 686.8
+LENGTH_AUTHOR = 725.9
 TIP_DIA_AUTHOR = 8.2
-BASE_DIA_AUTHOR = 82.7
+BASE_DIA_AUTHOR = 87.1
 #: *** (2026-12-05) *** THE DUTY IS **0.1430**, *** NOT **0.0302**: *** THE
 #: *** CORE's SCALE WENT FROM **0.45** TO **0.85** (*** BELOW ***), *** AND
 #: *** A **FOUR** TIMES FATTER CORE NEEDS **FOUR** TIMES THE TENSION FOR
 #: *** THE **SAME** STRAIN, *** SO THE ROOT's TENSION WENT FROM
 #: *** **1.5459 N** TO **7.3116 N**. *** *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
-DUTY_AUTHOR = 0.8190
-REACH_AUTHOR = 182.4
+#: *** (2026-12-05) *** THE DUTY IS **0.6680** ON THE **M3508** (*** THE
+#: *** DECIDED MOTOR ***), *** NOT **0.8190**: *** THE DUTY IS **THE ROOT's
+#: *** TENSION OVER THE MOTOR's STALL**, *** AND THE ROOT's TENSION WENT UP
+#: *** TO **109.43 N** BECAUSE THE **CORE IS STIFFER** (*** THE SCALE IS
+#: *** **1.80** ***). *** *** AND ON THE **M2006** IT IS **2.1395** -- *** SO
+#: *** THE **M3508** SWAP IS **NOT** OPTIONAL, *** IT IS **REQUIRED** BY THE
+#: *** CORRECTED LAW. *** *** SEE
+#: *** [[the-drive-must-be-sized-for-the-worst-orientation]].
+DUTY_AUTHOR = 0.6680
+REACH_AUTHOR = 257.0
 #: *** AND THE **MASS** AND THE **MARGINS**, *** FOR THE README.
-MASS_AUTHOR = 855.7
-MARGIN_STRAIN_AUTHOR = 2.14
-MARGIN_AXIAL_AUTHOR = 30.9
+MASS_AUTHOR = 1022.8
+MARGIN_STRAIN_AUTHOR = 2.53
+MARGIN_AXIAL_AUTHOR = 30.4
+#: *** (2026-12-05) *** AND THE **TWO NEW** MARGINS, *** WHICH ARE **THE
+#: *** ONES THAT DECIDED THE POINT**: *** THE WEIGHT's **SHARE** OF THE
+#: *** CELL's MOMENT BUDGET (*** THE LIMIT IS **1.000** ***) *** AND THE
+#: *** CORE's **REAL END** (*** WHERE THE CABLE's MOMENT LANDS ***). *** *** SEE
+#: *** [[the-strength-budget-cannot-be-spent-twice]].
+MARGIN_SHARE_AUTHOR = 1.47
+MARGIN_CORE_END_AUTHOR = 2.16
 
 #: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
 #: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
@@ -484,12 +510,12 @@ MARGIN_AXIAL_AUTHOR = 30.9
 #: *** LEVER THAT RAISES THE CORE's STRENGTH, *** BECAUSE THE CORE IS A
 #: *** BEAM (`I ~ r^4`) *** AND A **FATTER** ONE IS **STIFFER**. *** *** SEE
 #: *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]].
-CORE_SCALE_AUTHOR = 1.50
+CORE_SCALE_AUTHOR = 1.80
 
 #: *** THE CORE's MINIMUM DIAMETER, *** FOR THE PRINTABILITY CHECK.
 #: *** THE **TIP** IS THE WORST (*** THE CORE's LAW GROWS TOWARDS THE
 #: *** ROOT ***), *** AND IT MUST CLEAR **TWO** LINE WIDTHS.
-CORE_MIN_DIA_AUTHOR = 1.5176
+CORE_MIN_DIA_AUTHOR = 1.8211
 
 #: (2026-12-05) *** THE **ROOT BLOCK's** SCALE AND LENGTH. *** AND THEY
 #: *** LIVE **HERE**, *** NOT IN THE MODULE THAT CHECKS THEM, *** BECAUSE
@@ -579,6 +605,58 @@ TPU_DENSITY = 1.21e-3
 #: *** SECOND COPY OF `9.80665` IS A SECOND COPY THAT CAN DISAGREE. *** ***
 #: *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
 G = 9.80665
+#: (2026-12-05) THE **TWO MOTORS**, *** AND THEIR USABLE TORQUES ARE **NOT
+#: *** LITERALS HERE**: *** THEY ARE **DERIVED** FROM
+#: *** `v29_risk_motor.Motor.usable_nm`, *** WHICH IS THE LAW
+#: *** `usable = cont_nm * eff - seal_drag_nm` (*** SEE
+#: *** [[v29-m3508-swap-verdict]] ***):
+#: ***     M2006: 1.00 * 0.86 - 0.08 = 0.7800 N*m
+#: ***     M3508: 3.00 * 0.86 - 0.08 = 2.5000 N*m
+#: *** AND **BOTH** MODULES THAT NEED A STALL (*** `_v30_design3` *** AND
+#: *** `v30_equilibrium` ***) TAKE **THEIR** NUMBER FROM **HERE**. *** *** AND
+#: *** THE REASON THIS MATTERS IS **NOT** TIDINESS: *** THE **M3508** IS
+#: *** **THE REFERENCE MOTOR** OF THE **CORRECTED LAW**, *** BECAUSE UNDER
+#: *** **THE WORST ORIENTATION** THE **M2006** CANNOT HOLD THE ARM (*** ITS
+#: *** DUTY IS **ABOVE ONE** ***), *** SO IF THE NUMBER WERE A **BARE
+#: *** LITERAL** IN **TWO** PLACES, *** THE DESIGN's **VIABILITY** WOULD
+#: *** DEPEND ON **WHICH COPY** A MODULE HAPPENED TO READ. *** *** SEE
+#: *** [[the-drive-must-be-sized-for-the-worst-orientation]] *** AND
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+import v29_risk_motor as _vrm  # noqa: E402
+
+MOTOR_M2006 = _vrm.Motor("M2006 P36", 1.00, 1.94, 36.0, 0.86, 0.08,
+                         24.4, 64.8, 64.8, 6.0, "D6",
+                         "the contract's motor")
+MOTOR_M3508 = _vrm.Motor("M3508 P19", 3.00, 6.00, 19.0, 0.86, 0.08,
+                         40.0, 65.3, 65.3, 6.0, "D6",
+                         "the DECIDED motor (see v29-m3508-swap-verdict)")
+TAU_M2006 = MOTOR_M2006.usable_nm
+TAU_M3508 = MOTOR_M3508.usable_nm
+
+#: (2026-12-05) THE **MARGINS**, *** AND THEY ARE **HERE**, *** NOT IN THE
+#: MODULES THAT USE THEM: *** `_v30_design3` HAD **1.5** AND **1.2**, *** AND
+#: `v30_equilibrium` HAD **1.2** AGAIN, *** AND **A THIRD** MARGIN (*** THE
+#: **ROBUSTNESS FLOOR** ***) WAS **ABOUT TO** BE A **FOURTH** COPY. *** *** AND
+#: *** THESE ARE **THE THRESHOLDS THAT DECIDE WHETHER THE ARM IS VIABLE**,
+#: *** SO **TWO COPIES** MEAN **TWO ANSWERS** TO "IS IT STRONG ENOUGH". *** ***
+#: *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#: *** *** AND THEY ARE **HERE** BECAUSE THEY ARE **THE CONTRACT's** NUMBERS:
+#: *** THE CONTRACT QUOTES THE MARGINS, *** SO THEY MUST BE **ONE PLACE**.
+#: THE STRENGTH's MARGIN: THE CORE's STRESS MUST BE **1.5x** UNDER THE
+#: MATERIAL's.
+MARGIN_STRENGTH = 1.5
+#: THE DRIVE's MARGIN: THE MOTOR's DUTY MUST BE **1.2x** UNDER ONE.
+MARGIN_DRIVE = 1.2
+#: (2026-12-05) THE **ROBUSTNESS FLOOR**: *** EVERY MARGIN MUST CLEAR **1.4x**
+#: *** FOR A ROW TO BE **THE DESIGN POINT**. *** *** **PASSING IS NOT
+#: *** ENOUGH**: *** A ROW THAT PASSES **AT THE LIMIT** IS **A ROW THAT FAILS
+#: *** THE MOMENT THE ARM IS BUILT**. *** *** AND THE EXAMPLE IS **MEASURED**:
+#: *** THE 36/14/1.70 ROW REACHES **304.2 mm** -- **47 mm MORE** -- *** BUT
+#: *** ITS WEIGHT's SHARE IS **0.995**, *** I.E. **THE CABLE IS ALREADY
+#: *** CARRYING 99.5 %** OF THE CELL's MOMENT BUDGET, *** WHERE THE AUTHOR's
+#: *** OWN WORKING ARM RUNS AT **0.839**. *** *** SEE
+#: *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+MARGIN_ROBUST = 1.4
 #: a TPU shear strength, conservatively, MPa
 TAU_ALLOW = 10.0
 #: the safety factor ON the shear

@@ -1,0 +1,29 @@
+==============================================================================
+V30's VERIFICATION SUITE
+==============================================================================
+
+  *** EVERY CLEARANCE CHECK BELOW HAS A NEGATIVE CONTROL.
+  *** A CHECK WHOSE CONTROL DOES NOT FIRE IS A FAILURE.
+
+  1. THE MODEL's CONSISTENCY
+
+  [PASS] the two copies of the_span_gap agree                 the worst difference 0.00e+00 mm
+
+  2. THE ARC's SELF-CHECK, ON THE SOLID
+
+     drum     the sag    the far   the bond      the x verdict
+
+     0         0.3667    -0.3667     0.0000      2.344 OK
+     10        0.6969    -0.6969     0.0000      5.238 OK
+     20        1.9040    -1.9040     0.0000     11.799 OK
+     30        4.8096    -4.8096     0.0000     26.362 OK
+     40       14.1007   -14.1007     0.0000     63.596 OK
+     41       19.0462     0.0000     0.0000     71.082 *** WRONG ***
+
+  [FAIL] the core's arc is right on every drum                the checks below are VACUOUS
+     *** THE CORE DEPARTS TOWARDS -y AT EVERY DRUM (the sign
+     *** is uniform, so the bore's law `r_core + sag` holds
+     *** at every drum and not inward at some). ***
+
+  *** THE ARC IS WRONG: THE CLEARANCE CHECKS BELOW MEAN
+  *** NOTHING, AND THE SUITE STOPS HERE. ***

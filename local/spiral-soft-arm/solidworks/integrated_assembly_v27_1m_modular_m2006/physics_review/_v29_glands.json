@@ -1,0 +1,82 @@
+{
+  "the_gland": {
+    "the_parameters": {
+      "the angular width_deg": 6.0,
+      "z_mm": [
+        -84.0,
+        -69.0
+      ],
+      "r_inner_mm": 63.0,
+      "r_outer_mm": 73.0,
+      "the flange r_mm": [
+        60.0,
+        63.0
+      ],
+      "the flange thickness_mm": 3.0,
+      "the bolt diameter_mm": 4.0
+    },
+    "the_azimuths_deg": [
+      0.0,
+      115.65,
+      235.65
+    ]
+  },
+  "the_results": {
+    "K1  the three glands": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1794.0674,
+      "the_pockets": 7
+    },
+    "K2  + the M28's blank": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1793.4845,
+      "the_pockets": 7
+    },
+    "K3  + the core chimney": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1856.0061,
+      "the_pockets": 8
+    },
+    "K4  + the inner slot ring": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1856.0061,
+      "the_pockets": 8
+    },
+    "K5  + the outer slot wall": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1867.5795,
+      "the_pockets": 11
+    },
+    "K6  + the hull floor": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1873.1542,
+      "the_pockets": 12
+    },
+    "K7  + the top plate's slots filled": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1904.3047,
+      "the_pockets": 15
+    }
+  }
+}

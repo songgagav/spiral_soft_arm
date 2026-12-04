@@ -1,0 +1,434 @@
+{
+  "the_relation": "sigma_joint = theta * E / kappa",
+  "the_kappa_min_the_author": 0.5358983848622454,
+  "the_kappa_for_tpu85a": 2.543194052906023,
+  "the_total_curl_deg": 1260.0,
+  "the_worst_stress_mpa": 17.50000000000001,
+  "the_tip_core_r_mm": 0.7518047481144815,
+  "the_root_core_r_mm": 5.833361480730235,
+  "the_total_gap_mm": 260.15491273521644,
+  "the_new_arm_length_mm": 1187.5689383044387,
+  "the_material_length_mm": 927.4140255692222,
+  "the_rows": [
+    {
+      "the_unit": 0,
+      "the_tension_n": 3.890775288337091,
+      "the_moment_nmm": 5.8404071333688,
+      "the_core_r_mm": 0.7518047481144815,
+      "the_gap_mm": 1.9119853643512599,
+      "the_stress_mpa": 17.499999999999996,
+      "the_angle_deg": 29.999999999999993,
+      "the_stiffness": 11.154355979337735
+    },
+    {
+      "the_unit": 1,
+      "the_tension_n": 4.1430834021767655,
+      "the_moment_nmm": 6.7312150034821,
+      "the_core_r_mm": 0.7882340246491292,
+      "the_gap_mm": 2.004632083785845,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 12.855673689822066
+    },
+    {
+      "the_unit": 2,
+      "the_tension_n": 4.411753135383191,
+      "the_moment_nmm": 7.758929469943517,
+      "the_core_r_mm": 0.8264653013046154,
+      "the_gap_mm": 2.1018616392110823,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 14.818463738914684
+    },
+    {
+      "the_unit": 3,
+      "the_tension_n": 4.697845502539802,
+      "the_moment_nmm": 8.944840398277357,
+      "the_core_r_mm": 0.866592425258392,
+      "the_gap_mm": 2.2039127022105496,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 17.083386774647032
+    },
+    {
+      "the_unit": 4,
+      "the_tension_n": 5.0024903226632,
+      "the_moment_nmm": 10.313607908530823,
+      "the_core_r_mm": 0.9087147182204948,
+      "the_gap_mm": 2.311037867166535,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 19.697540157052135
+    },
+    {
+      "the_unit": 5,
+      "the_tension_n": 5.326890681017441,
+      "the_moment_nmm": 11.893809781179076,
+      "the_core_r_mm": 0.952937357761093,
+      "the_gap_mm": 2.423504621049991,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 22.71550342643261
+    },
+    {
+      "the_unit": 6,
+      "the_tension_n": 5.6723276802670375,
+      "the_moment_nmm": 13.718581144499836,
+      "the_core_r_mm": 0.999371796125108,
+      "the_gap_mm": 2.541596408547385,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 26.200560016253036
+    },
+    {
+      "the_unit": 7,
+      "the_tension_n": 6.04016549973166,
+      "the_moment_nmm": 15.826362604126679,
+      "the_core_r_mm": 1.0481362158376315,
+      "the_gap_mm": 2.665613790753688,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 30.226126075337785
+    },
+    {
+      "the_unit": 8,
+      "the_tension_n": 6.431856782722231,
+      "the_moment_nmm": 18.26177609533102,
+      "the_core_r_mm": 1.0993560257734956,
+      "the_gap_mm": 2.7958757067735545,
+      "the_stress_mpa": 17.499999999999996,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 34.87742322251212
+    },
+    {
+      "the_unit": 9,
+      "the_tension_n": 6.848948373233784,
+      "the_moment_nmm": 21.0766513597419,
+      "the_core_r_mm": 1.1531644017063813,
+      "the_gap_mm": 2.932720848442601,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 40.25343897272929
+    },
+    {
+      "the_unit": 10,
+      "the_tension_n": 7.293087424650059,
+      "the_moment_nmm": 24.331230290108167,
+      "the_core_r_mm": 1.2097028757431527,
+      "the_gap_mm": 3.0765091593732996,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 46.469226866135585
+    },
+    {
+      "the_unit": 11,
+      "the_tension_n": 7.7660279045840115,
+      "the_moment_nmm": 28.095581599897766,
+      "the_core_r_mm": 1.2691219794699815,
+      "the_gap_mm": 3.227623470600377,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 53.65860828798517
+    },
+    {
+      "the_unit": 12,
+      "the_tension_n": 8.269637521542727,
+      "the_moment_nmm": 32.45126454316319,
+      "the_core_r_mm": 1.331581946089105,
+      "the_gap_mm": 3.38647128625084,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 61.97734993952615
+    },
+    {
+      "the_unit": 13,
+      "the_tension_n": 8.805905100771133,
+      "the_moment_nmm": 37.49328795894853,
+      "the_core_r_mm": 1.3972534773090952,
+      "the_gap_mm": 3.5534867338947516,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 71.60690533721396
+    },
+    {
+      "the_unit": 14,
+      "the_tension_n": 9.376948438402778,
+      "the_moment_nmm": 43.332420018210506,
+      "the_core_r_mm": 1.466318581267258,
+      "the_gap_mm": 3.7291326955444872,
+      "the_stress_mpa": 17.500000000000007,
+      "the_angle_deg": 30.000000000000018,
+      "the_stiffness": 82.75882610438875
+    },
+    {
+      "the_unit": 15,
+      "the_tension_n": 9.985022664934748,
+      "the_moment_nmm": 50.09791504569658,
+      "the_core_r_mm": 1.538971488309591,
+      "the_gap_mm": 3.913903136660883,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 95.67996981744535
+    },
+    {
+      "the_unit": 16,
+      "the_tension_n": 10.632529151055367,
+      "the_moment_nmm": 57.94073708575476,
+      "the_core_r_mm": 1.615419652030462,
+      "the_gap_mm": 4.108325651991388,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 110.65865656302923
+    },
+    {
+      "the_unit": 17,
+      "the_tension_n": 11.322024990994947,
+      "the_moment_nmm": 67.03737598367061,
+      "the_core_r_mm": 1.6958848435788603,
+      "the_gap_mm": 4.312964248603218,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 128.03195711653305
+    },
+    {
+      "the_unit": 18,
+      "the_tension_n": 12.056233100850733,
+      "the_moment_nmm": 77.59437128107736,
+      "the_core_r_mm": 1.7806043478681193,
+      "the_gap_mm": 4.528422388076808,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 148.19433294589518
+    },
+    {
+      "the_unit": 19,
+      "the_tension_n": 12.838052971765768,
+      "the_moment_nmm": 89.85368293423528,
+      "the_core_r_mm": 1.8698322709778932,
+      "the_gap_mm": 4.755346311482741,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.00000000000001,
+      "the_stiffness": 171.607893527945
+    },
+    {
+      "the_unit": 20,
+      "the_tension_n": 13.67057212042738,
+      "the_moment_nmm": 104.09907669001903,
+      "the_core_r_mm": 1.9638409687065803,
+      "the_gap_mm": 4.9944286724677776,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 198.81459151822597
+    },
+    {
+      "the_unit": 21,
+      "the_tension_n": 14.55707828210511,
+      "the_moment_nmm": 120.66372704284707,
+      "the_core_r_mm": 2.0629226069141833,
+      "the_gap_mm": 5.24641250550954,
+      "the_stress_mpa": 17.499999999999996,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 230.45074332912384
+    },
+    {
+      "the_unit": 22,
+      "the_tension_n": 15.50107239437989,
+      "the_moment_nmm": 139.9392834573269,
+      "the_core_r_mm": 2.1673908649838287,
+      "the_gap_mm": 5.5120955581497135,
+      "the_stress_mpa": 17.499999999999996,
+      "the_angle_deg": 29.999999999999993,
+      "the_stiffness": 267.2643443396577
+    },
+    {
+      "the_unit": 23,
+      "the_tension_n": 16.50628242283923,
+      "the_moment_nmm": 162.38669771317814,
+      "the_core_r_mm": 2.277582794418281,
+      "the_gap_mm": 5.792335017765653,
+      "the_stress_mpa": 17.50000000000001,
+      "the_angle_deg": 30.00000000000001,
+      "the_stiffness": 310.13574760106
+    },
+    {
+      "the_unit": 24,
+      "the_tension_n": 17.57667808333792,
+      "the_moment_nmm": 188.54917395130545,
+      "the_core_r_mm": 2.393860845268776,
+      "the_gap_mm": 6.088052665172136,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 360.10239660292666
+    },
+    {
+      "the_unit": 25,
+      "the_tension_n": 18.716486518964516,
+      "the_moment_nmm": 219.06768091134262,
+      "the_core_r_mm": 2.516615073760197,
+      "the_gap_mm": 6.400240489040585,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 418.3884514646186
+    },
+    {
+      "the_unit": 26,
+      "the_tension_n": 19.9302089936243,
+      "the_moment_nmm": 254.6995612064394,
+      "the_core_r_mm": 2.6462655451222057,
+      "the_gap_mm": 6.729966796764908,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.00000000000001,
+      "the_stiffness": 486.44033003209876
+    },
+    {
+      "the_unit": 27,
+      "the_tension_n": 21.222638668163807,
+      "the_moment_nmm": 296.34088929769695,
+      "the_core_r_mm": 2.783264946254206,
+      "the_gap_mm": 7.078382858975498,
+      "the_stress_mpa": 17.5,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 565.9694084637193
+    },
+    {
+      "the_unit": 28,
+      "the_tension_n": 22.598879529237518,
+      "the_moment_nmm": 345.05337306905153,
+      "the_core_r_mm": 2.928101423438434,
+      "the_gap_mm": 7.446730126394286,
+      "the_stress_mpa": 17.500000000000007,
+      "the_angle_deg": 30.000000000000018,
+      "the_stiffness": 659.0033994536568
+    },
+    {
+      "the_unit": 29,
+      "the_tension_n": 24.06436654566938,
+      "the_moment_nmm": 402.0967696919349,
+      "the_core_r_mm": 3.0813016608673585,
+      "the_gap_mm": 7.836348059127317,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.00000000000001,
+      "the_stiffness": 767.9482619730579
+    },
+    {
+      "the_unit": 30,
+      "the_tension_n": 25.62488713190951,
+      "the_moment_nmm": 468.9680023822327,
+      "the_core_r_mm": 3.2434342162694736,
+      "the_gap_mm": 8.248682609808432,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 895.662908772769
+    },
+    {
+      "the_unit": 31,
+      "the_tension_n": 27.286604003348234,
+      "the_moment_nmm": 547.4484300556718,
+      "the_core_r_mm": 3.415113130405755,
+      "the_gap_mm": 8.685295403249187,
+      "the_stress_mpa": 17.500000000000007,
+      "the_angle_deg": 30.00000000000001,
+      "the_stiffness": 1045.5494847750942
+    },
+    {
+      "the_unit": 32,
+      "the_tension_n": 29.05607951374642,
+      "the_moment_nmm": 639.6610483669775,
+      "the_core_r_mm": 3.5970018276766287,
+      "the_gap_mm": 9.147873656439296,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 1221.662613011381
+    },
+    {
+      "the_unit": 33,
+      "the_tension_n": 30.94030157089387,
+      "the_moment_nmm": 748.1398025086031,
+      "the_core_r_mm": 3.789817325540927,
+      "the_gap_mm": 9.638240883915895,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 1428.8417723164623
+    },
+    {
+      "the_unit": 34,
+      "the_tension_n": 32.946711232840556,
+      "the_moment_nmm": 875.913687191857,
+      "the_core_r_mm": 3.994334770925104,
+      "the_gap_mm": 10.158368434732466,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 1672.8719164611862
+    },
+    {
+      "the_unit": 35,
+      "the_tension_n": 35.08323209368195,
+      "the_moment_nmm": 1026.6089194095762,
+      "the_core_r_mm": 4.211392322320702,
+      "the_gap_mm": 10.710387908580094,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 29.999999999999996,
+      "the_stiffness": 1960.6786097551592
+    },
+    {
+      "the_unit": 36,
+      "the_tension_n": 37.35830157494713,
+      "the_moment_nmm": 1204.5732221006506,
+      "the_core_r_mm": 4.441896396865792,
+      "the_gap_mm": 11.296604500133773,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 2300.5653913614
+    },
+    {
+      "the_unit": 37,
+      "the_tension_n": 39.780904246163644,
+      "the_moment_nmm": 1415.0271854210744,
+      "the_core_r_mm": 4.686827302423528,
+      "the_gap_mm": 11.919511322521094,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 2702.502854030111
+    },
+    {
+      "the_unit": 38,
+      "the_tension_n": 42.36060730618695,
+      "the_moment_nmm": 1664.2488187598653,
+      "the_core_r_mm": 4.947245275556117,
+      "the_gap_mm": 12.581804763061735,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 3178.4811124857647
+    },
+    {
+      "the_unit": 39,
+      "the_tension_n": 45.107598365414916,
+      "the_moment_nmm": 1959.7988227061323,
+      "the_core_r_mm": 5.224296947388355,
+      "the_gap_mm": 13.286400927213155,
+      "the_stress_mpa": 17.500000000000004,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 3742.940041192295
+    },
+    {
+      "the_unit": 40,
+      "the_tension_n": 48.03272567809496,
+      "the_moment_nmm": 2310.79586257831,
+      "the_core_r_mm": 5.5192222627052105,
+      "the_gap_mm": 14.036453235178415,
+      "the_stress_mpa": 17.500000000000007,
+      "the_angle_deg": 30.00000000000001,
+      "the_stiffness": 4413.2950080676555
+    },
+    {
+      "the_unit": 41,
+      "the_tension_n": 51.14754098360656,
+      "the_moment_nmm": 2728.252731577244,
+      "the_core_r_mm": 5.833361480730235,
+      "the_gap_mm": 14.835370226244205,
+      "the_stress_mpa": 17.500000000000007,
+      "the_angle_deg": 30.000000000000004,
+      "the_stiffness": 5210.578898813811
+    }
+  ]
+}

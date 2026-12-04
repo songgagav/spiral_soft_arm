@@ -1,0 +1,6 @@
+{
+    "fatal":  "找不到元素。 (异常来自 HRESULT:0x8002802B (TYPE_E_ELEMENTNOTFOUND))",
+    "cast_ok":  true,
+    "interop_loaded":  true,
+    "setprop_visible":  "使用“3”个参数调用“SetProp”时发生异常:“SetProp Visible failed: Visible”"
+}

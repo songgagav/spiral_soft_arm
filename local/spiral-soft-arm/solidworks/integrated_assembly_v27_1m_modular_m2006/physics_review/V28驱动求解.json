@@ -1,0 +1,128 @@
+{
+  "status": "v28_drive_solve",
+  "evidence_class": "analytic_model_on_measured_geometry",
+  "assumptions": {
+    "mu_wet_TPU_UHMWPE": 0.12,
+    "mu_note": "ASSUMPTION. The friction coefficient dominates the drive - the capstan ratio over 3.46 turns is x13.60 at mu = 0.12. The coupon calibration MUST replace this before the drive is committed.",
+    "core_stiffness": "the core bends as a circular arc between two rigid drum faces, k = E*I/L",
+    "E_TPU95A_mpa": 190.0,
+    "motor": "DJI M2006 P36: 1.00 N*m continuous, 1.94 N*m stall",
+    "drivetrain_efficiency": 0.86,
+    "seal_drag_nm": 0.08
+  },
+  "layout": {
+    "unit_count": 42,
+    "length_mm": 999.9999886247359,
+    "a_mm": 3.348411925710415,
+    "b": 0.14613213513929388,
+    "dtheta_deg": 30.391651,
+    "gamma": 1.080596828824017,
+    "tip_diameter_mm": 4.999999999999999,
+    "base_diameter_mm": 119.9999986349689,
+    "self_similar_R_over_gamma_j": 2.5,
+    "self_similar_L_over_gamma_j": 3.232364
+  },
+  "core": {
+    "law": "r_c = scale * (a*L)^(1/4)   (uniform curl)",
+    "scale": 0.34913839104416133,
+    "radius_root_mm": 2.808852562763718,
+    "radius_tip_mm": 0.511079614442371,
+    "tip_clearance_ok": true
+  },
+  "tension": {
+    "tip_n": 1.1761577323601151,
+    "root_n": 15.990424781955703,
+    "capstan_ratio": 13.595476475649923,
+    "total_wrap_deg": 1246.0576910000002,
+    "total_wrap_turns": 3.4612713638888892,
+    "paper_max_force_n": 100.0
+  },
+  "curl": {
+    "is_log_spiral": true,
+    "b_fit": 0.14613213513929377,
+    "max_log_residual": 1.3322676295501878e-15,
+    "outer_radius_mm": 80.68177121794643,
+    "turns": 3.505156505422262,
+    "joint_stiffness_root_nm_per_rad": 0.11973680404281725,
+    "joint_stiffness_tip_nm_per_rad": 0.00355830472500525
+  },
+  "spool": {
+    "drum_radius_mm": 6.0,
+    "wound_radius_mm": 6.25,
+    "flange_radius_mm": 8.0,
+    "groove_width_mm": 12.0,
+    "pitch_mm": 0.5,
+    "turns": 24,
+    "capacity_mm": 904.7786842338604,
+    "required_mm": 864.1331189420399,
+    "capacity_ok": true,
+    "groove_type": "single-start helical, pitch = the cable's diameter"
+  },
+  "motor": {
+    "torque_nm": 0.19620948242700365,
+    "fraction_continuous": 0.19620948242700365,
+    "fraction_stall": 0.10113890846752766,
+    "current_a": 0.6247834155636162,
+    "within_continuous": true,
+    "within_stall": true,
+    "paper_cross_check_drum_radius_mm": 10.0
+  },
+  "sweep": [
+    {
+      "scale": 0.08,
+      "tip_tension_n": 0.0032421648366099706,
+      "root_tension_mu006_n": 0.01195452453384687,
+      "root_tension_mu012_n": 0.04407877576631023,
+      "core_radius_root_mm": 0.6436078379953206,
+      "core_radius_tip_mm": 0.11710648328621676
+    },
+    {
+      "scale": 0.09,
+      "tip_tension_n": 0.005193321165282718,
+      "root_tension_mu006_n": 0.019148836783830395,
+      "root_tension_mu012_n": 0.07060567573309603,
+      "core_radius_root_mm": 0.7240588177447356,
+      "core_radius_tip_mm": 0.13174479369699382
+    },
+    {
+      "scale": 0.0987,
+      "tip_tension_n": 0.00751179546070669,
+      "root_tension_mu006_n": 0.027697525466395815,
+      "root_tension_mu012_n": 0.10212643847593167,
+      "core_radius_root_mm": 0.7940511701267268,
+      "core_radius_tip_mm": 0.14448012375436992
+    },
+    {
+      "scale": 0.11,
+      "tip_tension_n": 0.011588997893751606,
+      "root_tension_mu006_n": 0.042731004321301766,
+      "root_tension_mu012_n": 0.15755794824085645,
+      "core_radius_root_mm": 0.8849607772435658,
+      "core_radius_tip_mm": 0.16102141451854804
+    },
+    {
+      "scale": 0.13,
+      "tip_tension_n": 0.022607292455668306,
+      "root_tension_mu006_n": 0.083357708791797,
+      "root_tension_mu012_n": 0.3073569127591764,
+      "core_radius_root_mm": 1.045862736742396,
+      "core_radius_tip_mm": 0.19029803534010223
+    },
+    {
+      "scale": 0.15,
+      "tip_tension_n": 0.040071922571625916,
+      "root_tension_mu006_n": 0.14775337024560495,
+      "root_tension_mu012_n": 0.5447968806566053,
+      "core_radius_root_mm": 1.206764696241226,
+      "core_radius_tip_mm": 0.2195746561616564
+    },
+    {
+      "scale": 0.2,
+      "tip_tension_n": 0.12664706393007702,
+      "root_tension_mu006_n": 0.46697361460339354,
+      "root_tension_mu012_n": 1.721827178371494,
+      "core_radius_root_mm": 1.6090195949883015,
+      "core_radius_tip_mm": 0.2927662082155419
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+THE INNER POINT's STOP: MEASURED ON THE REAL SOLVER
+================================================================================================
+  n = 24, the tip 4.5, the base 55, the length 500
+
+  the stop 1e-09:   1849 builds,   9.43 s, p = 0.925274005146, the core  35.6074 MPa
+  the stop 1e-08:   1849 builds,   9.68 s, p = 0.925274005146, the core  35.6074 MPa
+  the stop 1e-07:   1849 builds,   9.48 s, p = 0.925274005146, the core  35.6074 MPa
+  the stop 1e-06:   1849 builds,   9.91 s, p = 0.925274005146, the core  35.6074 MPa
+  the stop 1e-05:   1849 builds,   9.37 s, p = 0.925274005146, the core  35.6074 MPa
+  the stop 1e-04:   1849 builds,   9.31 s, p = 0.925274005146, the core  35.6074 MPa
+
+  THE ANSWER's MOVEMENT, AGAINST THE 1e-9 STOP
+  the stop    the radii  the lengths     the span   the stress   the time
+  1e-09       0.000e+00    0.000e+00    0.000e+00    0.000e+00       9.43
+  1e-08       0.000e+00    0.000e+00    0.000e+00    0.000e+00       9.68
+  1e-07       0.000e+00    0.000e+00    0.000e+00    0.000e+00       9.48
+  1e-06       0.000e+00    0.000e+00    0.000e+00    0.000e+00       9.91
+  1e-05       0.000e+00    0.000e+00    0.000e+00    0.000e+00       9.37
+  1e-04       0.000e+00    0.000e+00    0.000e+00    0.000e+00       9.31
+
+  *** THE STEP's PRECISION IS 1e-6 mm. ***
+  *** SO A MOVEMENT BELOW 1e-6 mm IS INVISIBLE IN THE ARTEFACT, ***
+  *** and a movement in the STRESS below 0.01 MPa is below the
+  *** strength's own 3-figure precision. ***

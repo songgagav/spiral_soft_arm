@@ -1,0 +1,53 @@
+==============================================================================
+THE IDEAL-DIODE CANDIDATE, CHECKED AGAINST THE REQUIREMENTS
+==============================================================================
+
+  THE CANDIDATE
+     the input withstand : 5 - 30 V
+     the rated current   : 30 A
+     the peak            : 150 A @ 0.5 ms
+     the minimum I x V   : 20 mV
+     the turn-off        : 50 ns
+     the size            : 24.5 x 16.0 x 10.0 mm, 20 g
+
+  THE REQUIREMENTS
+     D1 is on the MOTOR's path: 30 A rated
+     the shore cable caps the motor bus at ~15 A
+     D2 is on the PACK's path: 1.46 A
+     the M3508's own bus limit: 30 V
+     the bay's searched slot: 30 x 16 x 3 mm
+
+  THE CHECKS
+  ---------
+    [OPEN] 1   *** THE RATED CURRENT MUST BE PER CHANNEL, NOT THE MODULE's TOTAL *** (D1 alone carries the motor's 30 A; if the 30 A is shared between the two channels, D1 gets nothing)
+            expect >= 30 A PER CHANNEL / got 30 A, per channel or total NOT STATED
+    [PASS] 2   the NEGATIVE CONTROL: IF the 30 A is per channel, does it cover the motor's 30 A rated point?
+    [PASS] 3   the NEGATIVE CONTROL: the motor's rated point must EXCEED the logic bus's demand (otherwise check 1 is satisfied by the wrong number)
+    [PASS] 4   the diode's input withstand must cover the OR node's maximum (the shore at 24 V)
+    [FAIL] 5   *** THE DIODE'S VOLTAGE RATING MUST EXCEED THE MOTOR'S OWN LIMIT BY A MARGIN *** (the candidate's 30 V and the M3508's 30 V are the SAME number -- the diode becomes the first part to fail)
+            expect > 30 V (the M3508's limit) + margin / got 30 V
+    [PASS] 6   the reverse turn-off must be fast enough to commutate the OR node (the spec's target is < 1 us)
+    [PASS] 7   the NEGATIVE CONTROL: a 5 us device must FAIL the turn-off check (so the check is not vacuous)
+    [OPEN] 8   the peak current must cover the motors' STALL current -- which is NOT in the repo and MUST be measured or fetched
+            expect the stall current (UNKNOWN) / got 150 A peak @ 0.5 ms
+    [OPEN] 9   *** THE DISSIPATION MUST BE CHECKED AT THE OPERATING CURRENT, NOT AT THE 'MINIMUM I x V' SPEC *** (if 20 mV were the drop at 30 A, that is 0.60 W per diode in a sealed bay)
+            expect the datasheet's Vf at 15 A (UNKNOWN) / got the minimum I x V = 20 mV (0.60 W if it were at 30 A)
+    [PASS] 10  *** THE DUAL-CHANNEL MODULE MUST FIT THE BAY, AND THE CAD IS THE ARBITER *** (the v26 generator models ONE module at the device's real size 24.5 x 16.0 x 10.0 and SEARCHES for it; a slot arithmetic would be the wrong question)
+    [PASS] 11  the NEGATIVE CONTROL: a device that cannot fit must find NO place -- a search that finds a place for a 200 mm cube means the search is broken, not that the bay is huge
+    [PASS] 12  the mass must be acceptable in the bay (the whole bay is trimmed, so 20 g x 2 matters)
+
+    12 checks, 3 negative controls, 1 FAILURES, 3 OPEN (the data is not in hand)
+
+  THE VERDICT: *** CONDITIONALLY ACCEPTED, WITH THREE ACTIONS AND TWO ANSWERS STILL MISSING. ***
+
+    *** 1. GET A DEVICE WITH >= 40 V (preferably 60 V) OF INPUT WITHSTAND. *** The candidate's 30 V is equal to the M3508's own limit, so the diode has no margin of its own on the motor's path. *** THIS IS THE ONE HARD ELECTRICAL REJECT. ***
+
+    *** 2. GET THE Vf CURVE AND THE THERMAL DATA. *** 'the minimum I x V drop: 20 mV' does not say the drop at 15 A. *** AND NOTE THAT ONLY D1 NEEDS THE LOW-Vf DEVICE *** -- D2 carries 2.68 A and can be a cheaper part. *** THAT IS A REAL COST SAVING AND IT IS MISSED BY SPECIFYING ONE DEVICE FOR BOTH. ***
+
+    *** 3. ~~RESOLVE THE GEOMETRY~~ -- DONE. *** The v26 bay has been rebuilt to model ONE module at the device's real size, the generator searched for its place, and the OCC boolean verified it. *** THE MODULE IS AT x -35..-7, y -10.5..7, z -215..-205, ON THE UPS's old backing wall. ***
+
+    *** THE M3508's STALL CURRENT. *** Not in the repo. It decides whether 150 A @ 0.5 ms is enough SOA.
+
+    *** THE Vf CURVE. *** It decides the dissipation in a sealed bay with a 35 K air rise.
+
+  wrote _v29_ideal_diode_selection.json

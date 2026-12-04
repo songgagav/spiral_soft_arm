@@ -1,0 +1,27 @@
+{
+  "A the full disc": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": false,
+    "the_trapped_L": 5316.362
+  },
+  "F the disc minus the three bevel pods": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": false,
+    "the_trapped_L": 5316.362
+  },
+  "G the disc minus r16 at each shaft": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_trapped_L": 1893.8985
+  },
+  "H the disc minus the top plate": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": false,
+    "the_trapped_L": 5316.362
+  },
+  "I the disc minus the root receiver": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": false,
+    "the_trapped_L": 5316.362
+  }
+}

@@ -1,0 +1,197 @@
+' ===================================================================
+' SOLIDWORKS MACRO: OPEN A STEP, MEASURE IT, EXPORT IT BACK TO STEP
+' ===================================================================
+'
+' WHY A MACRO
+' ------------
+' The COM route from Python is blocked on this machine: SolidWorks
+' never registers itself in the Running Object Table ("No user login
+' detected", and the ROT holds only OneDrive monikers), so
+' GetActiveObject("SldWorks.Application") returns nothing.
+'
+' A macro is SolidWorks' OWN automation channel and does not depend
+' on the ROT at all: `SLDWORKS.exe /m <file.swj>` runs it inside the
+' application. The journal (swxJRNL.swj) shows the exact dialect.
+'
+' WHAT IT DOES
+' ------------
+'   1. LoadFile4 the STEP (this dispatches to the STEP translator);
+'   2. count the solid bodies and total their volume with
+'      SolidWorks' own kernel;
+'   3. write those numbers to a report file;
+'   4. export the document back out to STEP, so that OCC can
+'      re-measure it -- the two-kernel cross-check.
+'
+' The paths are taken from the command line so one macro serves every
+' file.
+' ===================================================================
+
+Dim swApp As Object
+Dim swModel As Object
+Dim swPart As Object
+Dim swAssembly As Object
+Dim swBody As Object
+Dim vBodies As Variant
+Dim i As Long
+Dim nBodies As Long
+Dim dVolume As Double
+Dim dTotal As Double
+Dim sIn As String
+Dim sOut As String
+Dim sReport As String
+Dim iFile As Integer
+Dim iMode As Long
+Dim lErrors As Long
+Dim lWarnings As Long
+Dim sType As String
+Dim tStart As Date
+Dim j As Long
+
+Sub main()
+
+    ' the arguments: the input file, the output STEP, the report file
+    sIn = GetArg(1)
+    sOut = GetArg(2)
+    sReport = GetArg(3)
+    iMode = 4          ' the import mode: 4 = "solid body" for STEP
+
+    Set swApp = Application.SldWorks
+
+    iFile = FreeFile
+    On Error Resume Next
+    Open sReport For Output As #iFile
+    If Err.Number <> 0 Then
+        ' the report could not be opened: write to the SW log instead
+        Print "the report could not be opened: " & sReport
+        Exit Sub
+    End If
+    On Error GoTo 0
+
+    Print #iFile, "the macro started"
+    Print #iFile, "the input " & sIn
+
+    On Error Resume Next
+
+    lErrors = 0
+    lWarnings = 0
+    swApp.LoadFile4 sIn, "r", lErrors, lWarnings
+    Print #iFile, "LoadFile4 the error " & lErrors & " the warning " & lWarnings
+
+    ' LoadFile4 is ASYNCHRONOUS: it returns once the import has been
+    ' STARTED, while the geometry is still being built (the "Open
+    ' Progress" window is up). So the document has to be WAITED for.
+    '
+    ' The wait uses only plain VBA (DoEvents and the clock). A
+    ' `Declare Sub Sleep Lib "kernel32"` was tried and rejected: it
+    ' makes the macro fail to COMPILE, and SolidWorks then silently
+    ' ignores the macro instead of running it.
+    Set swModel = Nothing
+    tStart = Now
+    Do While swModel Is Nothing
+        If (Now - tStart) * 86400.0 > 240 Then Exit Do
+        DoEvents
+        Set swModel = swApp.ActiveDoc
+        If swModel Is Nothing Then
+            On Error Resume Next
+            Set swModel = swApp.GetFirstDocument
+            On Error GoTo 0
+        End If
+    Loop
+    Print #iFile, "the wait for the document took " & _
+        Format((Now - tStart) * 86400.0, "0.00") & " s"
+
+    If swModel Is Nothing Then
+        Print #iFile, "NO DOCUMENT"
+        Close #iFile
+        Exit Sub
+    End If
+
+    sType = swModel.GetType
+    Print #iFile, "the document type " & sType
+    Print #iFile, "the title " & swModel.GetTitle
+
+    ' the solid bodies and their volume
+    nBodies = 0
+    dTotal = 0#
+    vBodies = swModel.GetBodies2(0, False)
+    If Not IsEmpty(vBodies) Then
+        For i = LBound(vBodies) To UBound(vBodies)
+            Set swBody = vBodies(i)
+            dVolume = swBody.GetVolume
+            nBodies = nBodies + 1
+            dTotal = dTotal + dVolume
+        Next i
+    End If
+    Print #iFile, "the bodies " & nBodies
+    Print #iFile, "the volume " & Format(dTotal, "0.000000")
+
+    ' for an ASSEMBLY, GetBodies2 returns nothing: the bodies live in
+    ' the components. So walk the components and add their volumes.
+    Dim vComps As Variant
+    Dim swComp As Object
+    Dim nComps As Long
+    Dim dCompTotal As Double
+    Dim nCompBodies As Long
+    nComps = 0
+    dCompTotal = 0#
+    nCompBodies = 0
+    vComps = swModel.GetComponents(True)
+    If Not IsEmpty(vComps) Then
+        For i = LBound(vComps) To UBound(vComps)
+            Set swComp = vComps(i)
+            nComps = nComps + 1
+            vBodies = swComp.GetBodies2(0, False)
+            If Not IsEmpty(vBodies) Then
+                For j = LBound(vBodies) To UBound(vBodies)
+                    Set swBody = vBodies(j)
+                    dCompTotal = dCompTotal + swBody.GetVolume
+                    nCompBodies = nCompBodies + 1
+                Next j
+            End If
+        Next i
+    End If
+    Print #iFile, "the components " & nComps
+    Print #iFile, "the component bodies " & nCompBodies
+    Print #iFile, "the component volume " & Format(dCompTotal, "0.000000")
+
+    ' the mass properties, if the model has them
+    Dim vProps As Variant
+    vProps = swModel.GetMassProperties2(1, 0)
+    If Not IsEmpty(vProps) Then
+        Print #iFile, "the mass properties"
+        For i = LBound(vProps) To UBound(vProps)
+            Print #iFile, "  " & i & " = " & CStr(vProps(i))
+        Next i
+    End If
+
+    ' export it back to STEP
+    lErrors = 0
+    lWarnings = 0
+    On Error GoTo the_export_failed
+    swModel.Extension.SaveAs sOut, 0, 1, "", lErrors, lWarnings
+    Print #iFile, "the export the error " & lErrors & " the warning " & lWarnings
+    GoTo the_export_done
+the_export_failed:
+    Print #iFile, "the export failed: " & Err.Description
+    On Error Resume Next
+    swModel.SaveAs3 sOut, 0, 1
+    Print #iFile, "the SaveAs3 fallback was tried"
+the_export_done:
+
+    Close #iFile
+End Sub
+
+' -------------------------------------------------------------------
+' READ THE ARGUMENT: SolidWorks passes them as the macro's own
+' command line, so they are taken from the environment instead.
+' -------------------------------------------------------------------
+Function GetArg(index As Long) As String
+    Dim names As Variant
+    Dim i As Long
+    names = Array("SPIROBS_SW_IN", "SPIROBS_SW_OUT", "SPIROBS_SW_REPORT")
+    If index >= 1 And index <= 3 Then
+        GetArg = Environ(CStr(names(index - 1)))
+    Else
+        GetArg = ""
+    End If
+End Function

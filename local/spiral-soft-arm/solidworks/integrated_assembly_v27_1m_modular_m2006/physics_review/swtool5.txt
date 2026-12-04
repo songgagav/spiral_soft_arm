@@ -1,0 +1,108 @@
+revision=34.0.0
+visible=true
+native OpenDoc6 -> OK errs=0
+  title=adapter plate.sldprt type=1
+  GetMassProperties2 -> status=0 len=13
+  mp[0]=2.7539250730953868E-19  mp[1]=-6.2985595981049811E-05  mp[2]=-0.0043753274146540672  mp[3]=1.088820371258106E-05  mp[4]=0.0059457111853950251  mp[5]=0.010888203712581059  mp[6]=1.9399744904377729E-06  mp[7]=2.281676465035133E-06  mp[8]=4.1194754832026071E-06  mp[9]=-2.7478065486398442E-23  mp[10]=1.8574607520142644E-23  mp[11]=-2.5739954096976797E-10  mp[12]=1
+  ModelDoc2.GetMassProperties -> len=12
+  mp[0]=2.7539250730953868E-19  mp[1]=-6.2985595981049811E-05  mp[2]=-0.0043753274146540672  mp[3]=1.088820371258106E-05  mp[4]=0.0059457111853950251  mp[5]=0.010888203712581059  mp[6]=1.9399744904377729E-06  mp[7]=2.281676465035133E-06  mp[8]=4.1194754832026071E-06  mp[9]=-2.7478065486398442E-23  mp[10]=1.8574607520142644E-23  mp[11]=-2.5739954096976797E-10
+  Export STEP -> ok=True err=0 warn=0 exists=True size=106907
+  reopen own STEP -> NULL errs=2097152
+  SaveBMP -> ok=True exists=True
+  SaveAs3 png -> ok=0 exists=True
+--- translator / install dirs ---
+  D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\lang exists=True
+  D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\translations exists=False
+  D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api exists=True
+  D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\plugins exists=False
+--- solidworks api dir listing (dll count) ---
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\apihelp.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\apihelp.chw
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\API_GB.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\cworksapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\cworksapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\dsgnchkapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\dsgnchkapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\emodelapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\emodelapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\emodeltoolkit.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\epdmapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\fworksapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\fworksapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\obsoleteapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\pdmprowebapihelp.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\pdmworksapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\pdmworksapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\pidcollector.exe
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\routingapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\routingapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sldworksapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sldworksapiprogguide.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sldworksapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sustainabilityapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sustainabilityapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sw3dprinterapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\sw3dprinterapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swcommands.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swconst.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swcostingapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swcostingapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swdimxpertapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swdimxpertapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swdocmgrapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swdocmgrapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swhtmlcontrolapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swhtmlcontrolapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swinspectionapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swinspectionapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swmotionstudyapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swmotionstudyapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swpublishedapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swpublishedapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swscanto3dapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swscanto3dapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swutilitiesapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swutilitiesapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swvisualizeapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\swvisualizeapiVB6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\toolboxapi.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\toolboxapivb6.chm
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HelpViewer\sldworksapi\apihelpviewer.cab
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HelpViewer\sldworksapi\helpcontentsetup.msha
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HelpViewer\swconst\apienumshelpviewer.cab
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HelpViewer\swconst\helpcontentsetup.msha
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi.hxc
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi.hxt
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi_a.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi_d.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi_f.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi_k.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_sldworksapi_n.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst.hxc
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst.hxt
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst_a.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst_d.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst_f.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst_k.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\col_swconst_n.hxk
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\innovahxreg.exe
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\sldworksapi.hxs
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\HTMLHelp2x\swconst.hxs
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\redist.txt
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.cosworks.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.dsgnchk.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.fworks.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.gtswutilities.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldcostingapi.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldtoolboxconfigureaddin.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldworks.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sustainability.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sw3dprinter.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swbrowser.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swcommands.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swconst.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swdimxpert.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swdocumentmgr.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swmotionstudy.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swpublished.dll
+   D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.SWRoutingLib.dll

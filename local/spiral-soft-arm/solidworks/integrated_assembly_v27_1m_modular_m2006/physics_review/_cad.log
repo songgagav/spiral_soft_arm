@@ -1,0 +1,50 @@
+==============================================================================
+V30's CAD: THE ARM ON A CURVED SPINE
+==============================================================================
+
+  THE SPINE: 41 spans
+
+     unit             x            y  the heading      the sag
+
+     0           0.0000       0.0000       0.0000       0.3667
+     5           3.0106      13.5760     150.0000       0.4328
+     10        -10.9819      -1.5244     300.0000       0.6969
+     20        -26.3396      17.1234     600.0000       1.9040
+     30         -8.1099      67.0725     900.0000       4.8096
+     40        106.4456      87.9127    1200.0000      14.1007
+     41         56.0376     139.8796    1230.0000       0.0000
+
+  THE SPINE's SHAPE
+
+     the tip's position: x -5.5208, y 175.4203
+     the tip's heading:  1230.0000 deg
+     the arc length:     1018.7500 mm
+     the axial extent:  1000.0000 mm
+
+  BUILDING THE DRUMS (the V30's truncated barrels on the spine)
+
+     the drum  0: the volume       21.3 mm^3, r_bore  1.2912
+     the drum  7: the volume      122.6 mm^3, r_bore  2.3973
+     the drum 14: the volume      513.6 mm^3, r_bore  3.9946
+     the drum 21: the volume     2064.3 mm^3, r_bore  6.5476
+     the drum 28: the volume     7303.3 mm^3, r_bore 10.6853
+     the drum 35: the volume    29630.5 mm^3, r_bore 17.4673
+     the drum 41: the volume   165866.0 mm^3, r_bore 14.0173
+
+     the total volume   620622.2 mm^3  (750.95 g in TPU 85A)
+
+  THE DRUMS MUST NOT TOUCH (the spine's spacing)
+
+     the worst drum-to-drum interference: 0.087661 mm3 (at 7)
+
+  THE SELF-CHECK
+  -------------
+
+    [PASS] 1   every drum is one solid
+    [PASS] 2   every drum has its cable channels
+
+    [PASS] 3   the channel check catches a filled channel
+
+    3 checks, 0 failures
+
+  written: _v30_cad.json

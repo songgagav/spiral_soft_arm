@@ -1,27 +1,27 @@
 {
   "the_self_check": [
     {
-      "the_check": "the CONTRACT says the arm has 33 units -- 33.0000 -- and the artefact `_v30_design3.json`'s `the_n_units` must agree",
-      "the_expect": "33.0000 +/- 0.0000",
-      "the_got": "33.000000",
+      "the_check": "the CONTRACT says the arm has 34 units -- 34.0000 -- and the artefact `_v30_design3.json`'s `the_n_units` must agree",
+      "the_expect": "34.0000 +/- 0.0000",
+      "the_got": "34.000000",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the joint's turn is 28 deg -- 28.0000 -- and the artefact `_v30_design3.json`'s `the_theta` must agree",
-      "the_expect": "28.0000 +/- 0.0000",
-      "the_got": "28.000000",
+      "the_check": "the CONTRACT says the joint's turn is 14 deg -- 14.0000 -- and the artefact `_v30_design3.json`'s `the_theta` must agree",
+      "the_expect": "14.0000 +/- 0.0000",
+      "the_got": "14.000000",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the total curl is 896 deg -- 896.0000 -- and the artefact `_v30_design3.json`'s `the_curl` must agree",
-      "the_expect": "896.0000 +/- 0.0000",
-      "the_got": "896.000000",
+      "the_check": "the CONTRACT says the total curl is 462 deg -- 462.0000 -- and the artefact `_v30_design3.json`'s `the_curl` must agree",
+      "the_expect": "462.0000 +/- 0.0000",
+      "the_got": "462.000000",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the straight arm is 708.9 mm long -- 708.8570 -- and the artefact `_v30_design3.json`'s `the_length` must agree",
-      "the_expect": "708.8570 +/- 0.0100",
-      "the_got": "708.856972",
+      "the_check": "the CONTRACT says the straight arm is 725.92 mm long -- 725.9210 -- and the artefact `_v30_design3.json`'s `the_length` must agree",
+      "the_expect": "725.9210 +/- 0.0100",
+      "the_got": "725.920524",
       "the_pass": true
     },
     {
@@ -31,45 +31,57 @@
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the base is 85.17 mm in diameter -- 85.1710 -- and the artefact `_v30_design3.json`'s `the_base_dia` must agree",
-      "the_expect": "85.1710 +/- 0.0100",
-      "the_got": "85.171159",
+      "the_check": "the CONTRACT says the base is 87.10 mm in diameter -- 87.0990 -- and the artefact `_v30_design3.json`'s `the_base_dia` must agree",
+      "the_expect": "87.0990 +/- 0.0100",
+      "the_got": "87.099239",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the reach is 160.2 mm -- 160.2230 -- and the artefact `_v30_design3.json`'s `the_reach` must agree",
-      "the_expect": "160.2230 +/- 0.0100",
-      "the_got": "160.222661",
+      "the_check": "the CONTRACT says the reach is 257.0 mm -- 256.9940 -- and the artefact `_v30_design3.json`'s `the_reach` must agree",
+      "the_expect": "256.9940 +/- 0.0100",
+      "the_got": "256.994078",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the strain margin is 2.72x -- 2.7220 -- and the artefact `_v30_design3.json`'s `the_worst_strain` must agree",
-      "the_expect": "2.7220 +/- 0.0010",
-      "the_got": "2.721998",
+      "the_check": "the CONTRACT says the strain margin is 2.53x -- 2.5280 -- and the artefact `_v30_design3.json`'s `the_worst_strain` must agree",
+      "the_expect": "2.5280 +/- 0.0010",
+      "the_got": "2.527985",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the duty is 14.3 % of the motor's stall -- 0.1430 -- and the artefact `_v30_design3.json`'s `the_duty` must agree",
-      "the_expect": "0.1430 +/- 0.0000",
-      "the_got": "0.142951",
+      "the_check": "the CONTRACT says the duty is 66.8 % of the M3508's stall -- 0.6675 -- and the artefact `_v30_design3.json`'s `the_duty_m3508` must agree",
+      "the_expect": "0.6675 +/- 0.0000",
+      "the_got": "0.667513",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the arm is 899.26 g -- 899.2600 -- and the artefact `_v30_design3.json`'s `the_arm_mass_g` must agree",
-      "the_expect": "899.2600 +/- 0.0100",
-      "the_got": "899.260299",
+      "the_check": "the CONTRACT says the arm is 1022.80 g -- 1022.7980 -- and the artefact `_v30_design3.json`'s `the_arm_mass_g` must agree",
+      "the_expect": "1022.7980 +/- 0.0100",
+      "the_got": "1022.797884",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the core's scale is 0.85 of the author's own core law -- 0.8500 -- and the artefact `_v30_design3.json`'s `the_scale` must agree",
-      "the_expect": "0.8500 +/- 0.0000",
-      "the_got": "0.850000",
+      "the_check": "the CONTRACT says the core's scale is 1.80 of the author's own core law -- 1.8000 -- and the artefact `_v30_design3.json`'s `the_scale` must agree",
+      "the_expect": "1.8000 +/- 0.0000",
+      "the_got": "1.800000",
       "the_pass": true
     },
     {
-      "the_check": "the CONTRACT says the core's minimum diameter is 0.86 mm, two line widths of a 0.4 mm nozzle -- 0.8599 -- and the artefact `_v30_design3.json`'s `the_core_min_dia` must agree",
-      "the_expect": "0.8599 +/- 0.0010",
-      "the_got": "0.859946",
+      "the_check": "the CONTRACT says the core's minimum diameter is 1.82 mm, two line widths of a 0.4 mm nozzle -- 1.8211 -- and the artefact `_v30_design3.json`'s `the_core_min_dia` must agree",
+      "the_expect": "1.8211 +/- 0.0010",
+      "the_got": "1.821062",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the weight's share of the cell's moment budget is 0.679, under 1.000 -- 0.6791 -- and the artefact `_v30_design3.json`'s `the_worst_share` must agree",
+      "the_expect": "0.6791 +/- 0.0000",
+      "the_got": "0.679097",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the core's real end carries 9.51 MPa of the 20.58 the material gives -- 9.5092 -- and the artefact `_v30_design3.json`'s `the_core_end_stress` must agree",
+      "the_expect": "9.5092 +/- 0.0010",
+      "the_got": "9.509173",
       "the_pass": true
     },
     {
@@ -129,7 +141,7 @@
     {
       "the_check": "the NEGATIVE CONTROL: the checker must REJECT a claim the artefact disagrees with -- a contract checked against a stale artefact is a contract checked against history",
       "the_expect": "the checker rejects the perturbed claim",
-      "the_got": "the checker rejected it (the artefact says 0.4553, the contract claims 0.8599)",
+      "the_got": "the checker rejected it (the artefact says 0.4553, the contract claims 1.8211)",
       "the_pass": true
     },
     {
@@ -140,6 +152,6 @@
     }
   ],
   "the_ok": true,
-  "the_n_checks": 23,
+  "the_n_checks": 25,
   "the_n_failures": 0
 }

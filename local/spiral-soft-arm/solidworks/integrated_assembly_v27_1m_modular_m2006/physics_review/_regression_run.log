@@ -1,0 +1,113 @@
+test_every_core_fits_its_drum (test_v29_regression.V29CoreLawTests.test_every_core_fits_its_drum) ... ok
+test_every_joint_reaches_the_papers_angle (test_v29_regression.V29CoreLawTests.test_every_joint_reaches_the_papers_angle) ... ok
+test_the_pure_cone_is_not_the_mechanism (test_v29_regression.V29CoreLawTests.test_the_pure_cone_is_not_the_mechanism)
+THE LAYOUT'S OWN LAW CANNOT DELIVER THE PAPER'S SHAPE. ... ok
+test_the_span_is_the_papers (test_v29_regression.V29CoreLawTests.test_the_span_is_the_papers)
+THE COUPLING HAS TO RE-SOLVE `p` INSIDE THE LOOP. ... ok
+test_the_stress_is_within_the_material (test_v29_regression.V29CoreLawTests.test_the_stress_is_within_the_material)
+THE MARGIN IS AGAINST THE STRENGTH, NOT A YIELD. ... ok
+test_the_tip_core_is_printable (test_v29_regression.V29CoreLawTests.test_the_tip_core_is_printable)
+THE TIP'S CORE WAS 0.400 mm BEFORE. A 0.4 mm NOZZLE CANNOT ... ok
+test_the_total_curl_is_the_papers (test_v29_regression.V29CoreLawTests.test_the_total_curl_is_the_papers) ... ok
+test_the_friction_is_paid_at_every_joint (test_v29_regression.V29DriveTests.test_the_friction_is_paid_at_every_joint)
+THE TIP'S JOINTS PAY FRICTION TOO. ... ok
+test_the_motor_has_the_torque (test_v29_regression.V29DriveTests.test_the_motor_has_the_torque)
+The M2006's usable torque is 0.78 N*m. ... ok
+test_the_packed_path_takes_radians_not_degrees (test_v29_regression.V29DriveTests.test_the_packed_path_takes_radians_not_degrees)
+`packed_path` turns every joint by the angle it is given, ... ok
+test_the_tension_is_in_newtons_and_the_angle_in_radians (test_v29_regression.V29DriveTests.test_the_tension_is_in_newtons_and_the_angle_in_radians)
+`tension_for(u, phi)` computes k*phi/a with k in N*mm/rad, ... ok
+test_the_travel_is_the_change_in_the_path_length (test_v29_regression.V29DriveTests.test_the_travel_is_the_change_in_the_path_length)
+The cable's LENGTH is fixed -- it is knotted at the tip. So ... ok
+test_the_travel_is_the_open_path_minus_the_shortest_packed (test_v29_regression.V29DriveTests.test_the_travel_is_the_open_path_minus_the_shortest_packed)
+NOT the difference between the two packed states. ... ok
+test_the_arm_stands_up (test_v29_regression.V29ExportTests.test_the_arm_stands_up) ... ok
+test_the_exported_file_holds_what_the_solid_holds (test_v29_regression.V29ExportTests.test_the_exported_file_holds_what_the_solid_holds)
+READ THE FILE BACK. The solid's checks and the writer share ... ok
+test_the_rotation_preserves_the_azimuths (test_v29_regression.V29ExportTests.test_the_rotation_preserves_the_azimuths)
+The 180 deg flip about X reverses the section's azimuth, but ... ok
+test_the_joint_is_stiffer_than_the_arm (test_v29_regression.V29JointTests.test_the_joint_is_stiffer_than_the_arm) ... ok
+test_the_segments_cover_the_arm (test_v29_regression.V29JointTests.test_the_segments_cover_the_arm) ... ok
+test_the_bore_follows_the_measured_section (test_v29_regression.V29RootFlangeTests.test_the_bore_follows_the_measured_section) ... ok
+test_the_bore_is_not_a_circle (test_v29_regression.V29RootFlangeTests.test_the_bore_is_not_a_circle)
+The V27's circular bore leaves 31.5 mm of air at the flats. ... ok
+test_the_corner_and_the_flat_are_unchanged (test_v29_regression.V29SectionTests.test_the_corner_and_the_flat_are_unchanged) ... ok
+test_the_section_is_not_convex (test_v29_regression.V29SectionTests.test_the_section_is_not_convex)
+The section is a triangle with three concave edges, so the ... ok
+test_the_spikes_are_a_measuring_artefact (test_v29_regression.V29SectionTests.test_the_spikes_are_a_measuring_artefact)
+The independent check: at the vertices, where the spikes ... ==============================================================================
+THE SECTION'S SPIKES: REAL, OR A MEASURING ARTEFACT?
+==============================================================================
+
+  reading the STL ...
+    the station x = -314.751, 2500 points
+    the outer boundary: 2116 points, the split at 2.2947
+
+  THE DIRECT MEASUREMENT (the max over a +/-1.5 deg window)
+     the radius every 30 deg:
+         0 deg: 0.99961
+        30 deg: 0.83152
+        60 deg: 0.47506
+        90 deg: 0.83914
+       120 deg: 0.99971
+       150 deg: 0.81833
+       180 deg: 0.47516
+       210 deg: 0.82267
+       240 deg: 0.99914
+       270 deg: 0.80862
+       300 deg: 0.47512
+       330 deg: 0.83770
+
+  THE COMPARISON (the difference from the direct measurement)
+     the RAW binned profile: the worst 0.21554, the mean 0.01699
+     the SPIKE-FILTERED profile: the worst 0.18710, the mean 0.01628
+
+     the ten bins where the raw profile is worst:
+       233 deg: the direct 0.99969, the raw 0.78415, the filtered 0.99969
+       126 deg: the direct 0.99956, the raw 0.78468, the filtered 0.99956
+       246 deg: the direct 0.99917, the raw 0.78469, the filtered 0.99917
+       235 deg: the direct 0.99913, the raw 0.84427, the filtered 0.99971
+         4 deg: the direct 0.99923, the raw 0.84469, the filtered 0.99923
+       243 deg: the direct 0.99971, the raw 0.85520, the filtered 0.99971
+         3 deg: the direct 0.99972, the raw 0.85521, the filtered 0.99972
+       123 deg: the direct 0.99970, the raw 0.85520, the filtered 0.99970
+       116 deg: the direct 0.99945, the raw 0.85512, the filtered 0.99945
+       127 deg: the direct 0.99942, the raw 0.85595, the filtered 0.99956
+
+  THE SHAPE'S TOPOLOGY
+     the convex hull's vertices: 58
+     the hull's nearest boundary: 0.77156
+     the measured flat radius:     0.47506
+     -> the section is NOT convex: the hull bridges the
+        three concave edges. It is a TRIANGLE with concave
+        sides, not a flattened hexagon.
+
+  THE DECISIVE COMPARISON: the 21 bins at the three vertices
+     the filtered profile vs. the direct measurement: 0.00049
+     the RAW profile vs. the direct measurement:       0.21488
+
+     PASS: THE SPIKES WERE A BINNING ARTEFACT. At the
+           vertices -- where the spikes are, and where the
+           direct measurement is reliable -- the filtered
+           profile matches it to 0.00049, while the raw binning
+           is off by 0.21488.
+
+written: _v29_section_hull.json
+ok
+test_the_spikes_are_removed_and_nothing_else_moves (test_v29_regression.V29SectionTests.test_the_spikes_are_removed_and_nothing_else_moves) ... ok
+test_the_contract_does_not_demand_a_guide (test_v29_regression.V29SpoolTests.test_the_contract_does_not_demand_a_guide)
+The contract must not carry a requirement that cannot be ... ok
+test_the_contract_overlay_is_consistent (test_v29_regression.V29SpoolTests.test_the_contract_overlay_is_consistent) ... ok
+test_the_groove_holds_the_travel_in_one_layer (test_v29_regression.V29SpoolTests.test_the_groove_holds_the_travel_in_one_layer) ... ok
+test_the_groove_is_in_the_built_solid (test_v29_regression.V29SpoolTests.test_the_groove_is_in_the_built_solid) ... ok
+test_the_layers_fit_the_groove_without_a_guide (test_v29_regression.V29SpoolTests.test_the_layers_fit_the_groove_without_a_guide)
+THE GUIDE IS DROPPED, AND THIS IS WHY. ... ok
+test_the_v27_spool_has_no_groove (test_v29_regression.V29SpoolTests.test_the_v27_spool_has_no_groove)
+The V27's spool is the defect this replaces. ... ok
+test_the_v29_spool_has_a_groove_the_v27_lacks (test_v29_regression.V29SpoolTests.test_the_v29_spool_has_a_groove_the_v27_lacks)
+And the V27's own parameters are NOT edited -- the V29's ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 14.138s
+
+OK

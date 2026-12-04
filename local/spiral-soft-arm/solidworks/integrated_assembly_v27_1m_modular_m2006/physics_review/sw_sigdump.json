@@ -1,0 +1,58 @@
+{
+    "IBody2_methods":  [
+                           "IBody2.GetBodyBox() -\u003e System.Object",
+                           "IBody2.GetMassProperties(System.Double Density) -\u003e System.Object",
+                           "GetVolume: NOT FOUND",
+                           "GetSurfaceArea: NOT FOUND",
+                           "Name: NOT FOUND"
+                       ],
+    "IAssemblyDoc_methods":  [
+                                 "CheckInterference: NOT FOUND",
+                                 "InterferenceDetectionExists: NOT FOUND",
+                                 "IAssemblyDoc.GetComponents(System.Boolean ToplevelOnly) -\u003e System.Object",
+                                 "IAssemblyDoc.GetComponentCount(System.Boolean ToplevelOnly) -\u003e System.Int32"
+                             ],
+    "IMassProperty_methods":  [
+                                  "Volume: NOT FOUND",
+                                  "Mass: NOT FOUND",
+                                  "CenterOfMass: NOT FOUND",
+                                  "SurfaceArea: NOT FOUND",
+                                  "SetDensityAndMassProperties: NOT FOUND"
+                              ],
+    "IInterference_methods":  [
+                                  "Body1: NOT FOUND",
+                                  "Body2: NOT FOUND",
+                                  "Volume: NOT FOUND"
+                              ],
+    "IModelDoc2_methods":  [
+                               "IModelDoc2.GetMassProperties() -\u003e System.Object",
+                               "CreateMassProperty: NOT FOUND",
+                               "GetBodies2: NOT FOUND",
+                               "GetComponents: NOT FOUND",
+                               "GetPartBox: NOT FOUND",
+                               "IModelDoc2.SaveAs3(System.String NewName, System.Int32 SaveAsVersion, System.Int32 Options) -\u003e System.Int32",
+                               "IModelDoc2.SaveAs(System.String NewName) -\u003e System.Boolean",
+                               "GetAssembly: NOT FOUND",
+                               "IModelDoc2.GetTitle() -\u003e System.String",
+                               "Extension: NOT FOUND"
+                           ],
+    "IComponent2_methods":  [
+                                "IComponent2.GetBox(System.Boolean IncludeRefPlanes, System.Boolean IncludeSketches) -\u003e System.Object",
+                                "IComponent2.GetPathName() -\u003e System.String",
+                                "GetMassProperties: NOT FOUND",
+                                "IComponent2.GetBodies2(System.Int32 BodyType) -\u003e System.Object",
+                                "Name2: NOT FOUND"
+                            ],
+    "ISldWorks_methods":  [
+                              "ISldWorks.OpenDoc6(System.String FileName, System.Int32 Type, System.Int32 Options, System.String Configuration, ref System.Int32 Errors [out], ref System.Int32 Warnings [out]) -\u003e SolidWorks.Interop.sldworks.ModelDoc2",
+                              "ISldWorks.OpenDoc7(System.Object Specification) -\u003e SolidWorks.Interop.sldworks.ModelDoc2",
+                              "ISldWorks.LoadFile4(System.String FileName, System.String ArgString, System.Object ImportData, ref System.Int32 Errors [out]) -\u003e SolidWorks.Interop.sldworks.ModelDoc2",
+                              "ISldWorks.OpenDoc(System.String Name, System.Int32 Type) -\u003e System.Object",
+                              "ISldWorks.NewDocument(System.String TemplateName, System.Int32 PaperSize, System.Double Width, System.Double Height) -\u003e System.Object",
+                              "ISldWorks.ExitApp() -\u003e System.Void",
+                              "ISldWorks.GetImportFileData(System.String FileName) -\u003e System.Object"
+                          ],
+    "coclasses":  [
+
+                  ]
+}

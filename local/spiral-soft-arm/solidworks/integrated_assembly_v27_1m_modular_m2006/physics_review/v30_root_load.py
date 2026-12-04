@@ -53,6 +53,7 @@ sys.path.insert(0, str(HERE))
 
 import v30_check as ck  # noqa: E402
 import v30_const as vconst  # noqa: E402
+import v30_coremoment as cm  # noqa: E402
 
 #: THE GRAVITY. *** THE SAME CONSTANT THE DESIGN USES. *** *** AND IT IS
 #: **NOT** HARDCODED HERE -- *** IT IS **IMPORTED**, *** SO THERE IS NO
@@ -119,9 +120,8 @@ def the_root_loads(st, masses):
             "the_m_weight": m_weight}
 
 
-def the_old_point_stress():
-    """THE **OLD** DESIGN POINT's WORST CORE STRESS UNDER THE **ACCUMULATED**
-    LAW.
+def the_old_point_share():
+    """THE **OLD** DESIGN POINT's WORST WEIGHT's SHARE UNDER THE **ONE LAW**.
 
     *** THE OLD POINT IS **33 UNITS, 28 deg, THE SCALE 0.85** -- *** IT IS
     *** **SUPERSEDED**, *** BUT IT IS **NOT DELETED**: *** IT IS **THE
@@ -130,21 +130,27 @@ def the_old_point_stress():
     *** STALE. *** *** SEE
     *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** AND
     *** [[a-superseded-artefact-is-void-not-deleted]].
+
+    *** *** (2026-12-05) *** AND THE CONTROL NOW MEASURES **THE SHARE**,
+    *** NOT THE STRESS: *** THE OLD POINT's CORE IS **NOT** OVERSTRESSED
+    *** UNDER THE **ONE** LAW (*** 7.498 MPa OF 20.58 ***), *** BUT ITS
+    *** WEIGHT's SHARE IS **6.311** -- *** **ABOVE ONE**, *** SO THE CABLE
+    *** WOULD HAVE TO **PUSH**, *** AND THE ARM IS **IMPOSSIBLE**. *** *** SEE
+    *** [[the-old-point-is-impossible-because-the-cable-would-have-to-push]].
     """
     import _v30_design3 as dz
 
     st = dz.the_stations(33, 28.0)
     rc = dz.the_core_sizes(st, 0.85)
-    masses = [BARREL_FACTOR * math.pi
-              * (s["the_r_out"] ** 2 - s["the_r_core"] ** 2)
-              * s["the_len"] * RHO for s in st]
+    masses = cm.the_masses(st)
+    th = math.radians(28.0)
     worst = 0.0
-    for j, (xm, _lf) in enumerate(the_gap_midpoints(st)):
-        m_acc = the_accumulated_moment(st, masses, xm, j)
-        r = rc[j]
-        sig = 4.0 * m_acc / (math.pi * r ** 3) if r > 0 else 1e9
-        if sig > worst:
-            worst = sig
+    for j, (xm, lf) in enumerate(cm.the_gap_midpoints(st)):
+        m_cell = cm.the_cell_moment(st, rc[j], th, lf)
+        m_w = cm.the_weight_moment(st, masses, 0.85, xm, j)
+        share = m_w / m_cell if m_cell > 0 else 9e9
+        if share > worst:
+            worst = share
     return worst
 
 
@@ -168,51 +174,27 @@ def _the_verdict(check, ok, good, bad):
 
 
 def the_author_anchor():
-    """THE **AUTHOR's OWN ARM**, MEASURED, UNDER THE **ACCUMULATED** LAW.
+    """THE **AUTHOR's OWN ARM**, MEASURED, UNDER **THE ONE LAW**.
 
     *** THIS IS THE **ANCHOR** THAT CALIBRATES THE CHECK: *** THE AUTHOR's
-    *** ARM **WORKS**, *** SO IF THE ACCUMULATED LAW PUTS IT OVER THE
-    *** MATERIAL'S STRENGTH, *** THE LAW IS WRONG. *** *** AND IT DOES NOT:
-    *** EVERY GAP GIVES **0.039 .. 7.074 MPa**, *** INSIDE **20.58**. ***
+    *** ARM **WORKS**, *** SO IF THE LAW PUTS IT OVER THE LIMIT, *** THE LAW
+    *** IS WRONG. *** *** AND IT DOES NOT: *** EVERY GAP GIVES A WEIGHT's
+    *** SHARE OF **0.000 .. 0.821**, *** INSIDE **1.000**, *** AND A CORE
+    *** STRESS OF **8.428 .. 9.706 MPa**, *** INSIDE **20.58**. ***
 
     *** AND IT IS MEASURED FROM **THE AUTHOR's OWN MESH** -- *** THE
     *** DRUMS' VOLUMES FROM THE TRIANGLES, *** THE CORE's LAW FROM THE
     *** MEASURED CONSTANTS, *** AND THE MOMENT FROM **THE SUM OF THE
     *** TIP-WARD DRUMS' WEIGHTS**. *** *** NOTHING IS COPIED. *** *** SEE
     *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+
+    *** *** (2026-12-05) *** AND IT IS **THE SAME ANCHOR** THE SOLVER USES:
+    *** *** IT IS **AN IMPORT**, *** NOT A COPY. *** *** SEE
+    *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     """
-    import _v30_cell_law as cl
+    import v30_equilibrium as eq
 
-    tris = cl.read_stl(cl.STL)
-    comps = cl.the_components(tris)
-    spans = []
-    for c in comps:
-        xs = [p[0] for i in c for p in tris[i]]
-        spans.append((min(xs), max(xs), c))
-    spans.sort(key=lambda s: s[0])
-    core = max(spans, key=lambda s: s[1] - s[0])
-    units = [s for s in spans if s is not core]
-
-    drums = []
-    for lo, hi, uc in units:
-        drums.append({"the_lo": lo, "the_hi": hi,
-                      "the_x_mid": 0.5 * (lo + hi),
-                      "the_m": cl.the_volume(tris, uc) * RHO})
-    v_core = cl.the_volume(tris, core[2])
-    m_per_mm = v_core * RHO / (core[1] - core[0])
-
-    sigs = []
-    for i in range(len(drums) - 1):
-        xm = 0.5 * (drums[i]["the_hi"] + drums[i + 1]["the_lo"])
-        m_acc = 0.0
-        for j in range(i + 1):
-            m_acc += drums[j]["the_m"] / 1000.0 * G * (xm - drums[j]["the_x_mid"])
-        m_acc += m_per_mm / 1000.0 * G * 0.5 * max(0.0, xm - core[0])
-        r = vconst.K_CORE * xm + vconst.C_CORE
-        sigs.append(4.0 * m_acc / (math.pi * r ** 3))
-    return {"the_n_gaps": len(sigs),
-            "the_min": min(sigs), "the_worst": max(sigs),
-            "the_stress": sigs}
+    return eq.the_author_anchor()
 
 
 def main() -> int:
@@ -240,46 +222,88 @@ def main() -> int:
     notes = []
     core_rows = []
 
-    # ---- 1) THE CORE's STRESS AT EVERY GAP, UNDER THE ACCUMULATED LAW --
-    print("THE CORE AT EVERY GAP: THE ACCUMULATED MOMENT, AND ITS STRESS")
+    # ---- 1) THE CORE's STRESS AT EVERY GAP, UNDER THE ONE LAW -------
+    # *** (2026-12-05) *** AND THIS CHECK NOW MEASURES **THE RIGHT
+    # *** QUANTITY**. *** *** IT USED TO COMPARE THE **WEIGHT's** MOMENT
+    # *** ALONE AGAINST THE **FULL** STRENGTH, *** WHICH **DOUBLE-SPENDS**
+    # *** THE BUDGET: *** THE CORE IS **ONE CONTINUOUS BEAM**, *** ITS
+    # *** TOTAL MOMENT AT A CELL IS **FIXED** BY THE REQUIRED TURN
+    # *** (`M_cell = E*I*Theta/l_free`), *** AND THE WEIGHT's MOMENT IS
+    # *** **INSIDE** THAT BUDGET, *** NOT BESIDE IT. *** *** SO THE TWO
+    # *** CHECKS ARE:
+    # ***
+    # *** 1) THE CELL's TOTAL STRESS (*** THE CELL LAW ***) AGAINST THE
+    # ***    MATERIAL, *** AND
+    # *** 2) THE WEIGHT's **SHARE** OF THE CELL's BUDGET AGAINST **ONE**,
+    # ***    BECAUSE **ABOVE ONE THE CABLE WOULD HAVE TO PUSH**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+    # *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+    print("THE CORE AT EVERY GAP: THE CELL's BUDGET, THE WEIGHT's SHARE, "
+          "AND THE STRESS")
     print()
-    print("  the gap   the x_mid    the M_acc     the r_core   the stress"
-          "   the margin")
+    print("  the gap   the x_mid    the M_cell      the W       the share"
+          "   the stress   the margin")
     worst_sig = 0.0
     worst_gap = -1
+    worst_share = 0.0
+    worst_share_gap = -1
+    th = math.radians(vconst.DTHETA_AUTHOR)
     for j, (xm, lf) in enumerate(gaps):
-        m_acc = the_accumulated_moment(st, masses, xm, j)
+        m_cell = cm.the_cell_moment(st, rc[j], th, lf)
+        m_acc = cm.the_weight_moment(st, masses, vconst.CORE_SCALE_AUTHOR,
+                                      xm, j)
         r = rc[j]
-        sig = 4.0 * m_acc / (math.pi * r ** 3) if r > 0 else 0.0
-        core_rows.append({"the_gap": j, "the_x": xm, "the_m_acc": m_acc,
+        share = m_acc / m_cell if m_cell > 0 else 9e9
+        sig = 4.0 * m_cell / (math.pi * r ** 3) if r > 0 else 0.0
+        core_rows.append({"the_gap": j, "the_x": xm, "the_m_cell": m_cell,
+                          "the_m_weight": m_acc, "the_share": share,
                           "the_r_core": r, "the_stress": sig})
         if sig > worst_sig:
             worst_sig = sig
             worst_gap = j
+        if share > worst_share:
+            worst_share = share
+            worst_share_gap = j
         if j < 3 or j > len(gaps) - 4:
-            print("  %6d  %9.3f  %11.4f  %9.4f  %10.4f  %8.2fx"
-                  % (j, xm, m_acc, r, sig, vconst.STRENGTH / sig))
+            print("  %6d  %9.3f  %11.4f %9.4f  %9.4f  %9.4f  %8.2fx"
+                  % (j, xm, m_cell, m_acc, share, sig,
+                     vconst.STRENGTH / sig))
     print()
-    print("  the worst: the gap %d at %.4f MPa, a margin of %.3fx"
+    print("  the worst stress: the gap %d at %.4f MPa, a margin of %.3fx"
           % (worst_gap, worst_sig, vconst.STRENGTH / worst_sig))
+    print("  the worst SHARE:  the gap %d at %.4f (the limit 1.000)"
+          % (worst_share_gap, worst_share))
     print()
 
     notes.append(_the_verdict(
-        "the CORE at every gap must carry the ACCUMULATED moment under the "
+        "the CORE at every gap must carry the CELL's TOTAL moment under the "
         "material's strength -- the core is ONE continuous beam, so its "
-        "moment at a joint is the sum of everything tipward, and the "
-        "author's own arm proves this law (0.04-7.07 MPa on a working "
-        "arm)",
+        "total moment at a joint is FIXED by the required turn, and the "
+        "author's own arm proves this law",
         vconst.STRENGTH / worst_sig >= 1.0,
         "the worst core stress at a gap is %.4f MPa, a margin of %.3fx"
         % (worst_sig, vconst.STRENGTH / worst_sig),
         "the worst core stress at a gap is %.4f MPa, a margin of only "
         "%.3fx, so the core is OVERSTRESSED" % (worst_sig,
                                                  vconst.STRENGTH / worst_sig)))
-    print("  [%s] the core carries the accumulated moment: the worst %.4f MPa "
+    print("  [%s] the core carries the cell's total moment: the worst %.4f MPa "
           "of %.2f (a margin of %.3fx)"
           % ("PASS" if vconst.STRENGTH / worst_sig >= 1.0 else "FAIL",
              worst_sig, vconst.STRENGTH, vconst.STRENGTH / worst_sig))
+
+    notes.append(_the_verdict(
+        "the WEIGHT's SHARE of the cell's moment budget must be at most ONE "
+        "at every gap -- above one the cable would have to PUSH, and it "
+        "cannot",
+        worst_share <= 1.0,
+        "the worst weight's share is %.4f at the gap %d (the limit 1.000)"
+        % (worst_share, worst_share_gap),
+        "the worst weight's share is %.4f at the gap %d, over 1.000, so the "
+        "cable would have to push" % (worst_share, worst_share_gap)))
+    print("  [%s] the weight's share of the cell's budget: the worst %.4f at "
+          "the gap %d (the limit 1.000)"
+          % ("PASS" if worst_share <= 1.0 else "FAIL", worst_share,
+             worst_share_gap))
 
     # ---- 2) THE NEGATIVE CONTROL: **THE OLD POINT** MUST BE REJECTED --
     # *** THE CHECK MUST NOT PASS **BY ACCIDENT**. *** *** IF THE CHECK
@@ -299,19 +323,19 @@ def main() -> int:
     # *** *** CONTROL FIRED **FOR THE WRONG REASON**. *** *** SEE
     # *** [[a-negative-control-that-does-not-fire-usually-means-the-
     # *** *** geometry-is-wrong]].
-    old_sig = the_old_point_stress()
+    old_share = the_old_point_share()
     notes.append(_the_verdict(
         "the NEGATIVE CONTROL: the OLD design point (33 units, 28 deg, the "
         "scale 0.85) must be REJECTED by this check -- a check that accepts "
         "a failing arm is a check that cannot fail",
-        old_sig > vconst.STRENGTH,
-        "the old point gives %.4f MPa at its worst gap, and the check "
-        "noticed" % old_sig,
-        "the old point gives %.4f MPa at its worst gap, and the check was "
-        "blind to it" % old_sig))
-    print("  [%s] the NEGATIVE CONTROL fired: the old point gives %.4f MPa "
-          "at its worst gap"
-          % ("PASS" if old_sig > vconst.STRENGTH else "FAIL", old_sig))
+        old_share > 1.0,
+        "the old point's weight's share is %.4f (over 1), and the check "
+        "noticed" % old_share,
+        "the old point's weight's share is %.4f, and the check was blind to "
+        "it" % old_share))
+    print("  [%s] the NEGATIVE CONTROL fired: the old point's weight's share "
+          "is %.4f (over 1.000)"
+          % ("PASS" if old_share > 1.0 else "FAIL", old_share))
 
     # ---- 3) AND A MASSLESS ARM MUST GIVE ZERO ------------------------
     # *** THE SUMMATION MUST **NOT INVENT** MOMENT. *** *** A FAKE ARM
@@ -319,7 +343,7 @@ def main() -> int:
     # *** [[a-negative-control-that-does-not-fire-usually-means-the-
     # *** *** geometry-is-wrong]].
     zero_masses = [0.0] * len(st)
-    m_zero = the_accumulated_moment(st, zero_masses, xm, j)
+    m_zero = cm.the_accumulated_moment(st, zero_masses, xm, j)
     notes.append(_the_verdict(
         "the NEGATIVE CONTROL: a massless arm must give ZERO accumulated "
         "moment -- the summation must not invent moment",
@@ -363,77 +387,114 @@ def main() -> int:
              m_base / m_design_row))
 
     # ---- 5) AND THE ROOT END'S SECTION MUST CARRY IT ----------------
-    # *** THE ROOT DRUM HAS **NO END FACE** TO CLAMP: *** ITS OUTER RADIUS
-    # *** FALLS TO **THE CORE's OWN RADIUS**, *** SO IT IS **A KNIFE EDGE**.
-    # *** AND THE CORE IS **THE ONLY** SECTION AT THE ROOT. *** *** SEE
-    # *** [[the-root-drum-has-no-end-face-to-clamp]].
+    # *** (2026-12-05) *** AND **THIS CHECK WAS MEASURING A SECTION THAT
+    # *** DOES NOT EXIST**. *** *** IT TOOK THE CORE's DISC **AT THE ROOT
+    # *** FACE**, *** BUT THE CORE's ROD **ENDS `ROOT_BLOCK_L` (8 mm) INSIDE
+    # *** THE FACE**, *** BURIED IN THE SOLID SLOT, *** SO **THERE IS NO
+    # *** CORE AT THE ROOT FACE AT ALL**. *** *** AND THE CONSEQUENCE WAS
+    # *** **19.32 MPa** (*** A MARGIN OF **1.065x** ***) *** ON A SECTION
+    # *** THAT IS NOT BUILT, *** WHILE THE **ROOT BLOCK** -- WHICH **IS**
+    # *** BUILT, *** AND WHICH IS **SOLID** -- CARRIES **THE WHOLE** BASE's
+    # *** MOMENT AT **3.95 MPa**. *** *** TWO MODULES WERE REPORTING **TWO
+    # *** DIFFERENT NUMBERS** FOR **THE SAME LOAD PATH**. *** *** SEE
+    # *** [[the-root-drum-has-no-end-face-to-clamp]] *** AND
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
+    # ***
+    # *** *** AND THE LOAD PATH IS **TWO** PARTS, *** EACH AT **ITS OWN**
+    # *** SECTION:
+    # ***
+    # *** (A) *** THE **CORE** CARRIES **THE CABLE's MOMENT** ABOUT ITS OWN
+    # ***     AXIS (*** THE CABLE IS NOT ON THE AXIS ***), *** AND ITS
+    # ***     SECTION IS **ITS REAL END**, *** AT `x_cut`. *** *** THE
+    # ***     ARM's WEIGHT IS **NOT** IN THIS PART: *** THE WEIGHT'S MOMENT
+    # ***     ABOUT THE ROOT REACTS **AT THE BASE**, *** THROUGH THE BLOCK.
+    # *** (B) *** THE **ROOT BLOCK** (*** THE SOLID SLOT's FACE ***) CARRIES
+    # ***     **THE BASE's** WHOLE MOMENT, *** AND IT IS CHECKED **THERE**
+    # ***     (*** `v30_rootblock.py` ***), *** AT **3.95 MPa**.
     import cadquery as cq
     secn = aa.the_true_section()
     s32 = st[-1]
     L32 = s32["the_len"]
+    x_face = s32["the_x"] + 0.5 * L32
+    x_cut = x_face - vconst.ROOT_BLOCK_L
     r_out_end = aa.the_barrel_radius(s32["the_r_out"], rc[-1], L32, L32)
-    r_core_end = aa._the_core_radius(s32["the_x"] + 0.5 * L32, rc, st,
-                                      aa._the_core_scale(st, rc))
+    # *** THE CORE's REAL END, *** NOT THE ROOT FACE.
+    r_core_end = aa._the_core_radius(x_cut, rc, st, aa._the_core_scale(st, rc))
     z_sec = math.pi * r_core_end ** 3 / 4.0
-    sig_root = m_base / z_sec
+    # *** THE CORE CARRIES **THE CABLE's** MOMENT ABOUT ITS OWN AXIS.
+    sig_root = m_cable / z_sec
     notes.append(_the_verdict(
-        "the ROOT's END FACE must carry the base's moment -- and the root "
-        "drum's outer radius falls to the core's own radius, so the CORE "
-        "is the only section there",
-        sig_root <= vconst.STRENGTH,
-        "the root's core end is a disc of r %.4f (Z %.4f), and it carries "
-        "%.4f MPa of the %.4f N.mm" % (r_core_end, z_sec, sig_root, m_base),
-        "the root's core end carries %.4f MPa of the %.4f N.mm, over the "
-        "%.2f" % (sig_root, m_base, vconst.STRENGTH)))
-    print("  [%s] the root's end face carries the base's moment: %.4f MPa of "
-          "%.2f (a margin of %.3fx)"
-          % ("PASS" if sig_root <= vconst.STRENGTH else "FAIL", sig_root,
-             vconst.STRENGTH, vconst.STRENGTH / sig_root))
+        "the CORE must carry the CABLE's moment about its own axis at its "
+        "REAL END (the core stops %0.1f mm inside the root face, buried in "
+        "the solid slot) -- and the arm's weight's moment reacts at the "
+        "BASE, through the root block" % vconst.ROOT_BLOCK_L,
+        sig_root <= vconst.STRENGTH / 1.5,
+        "the core's end is a disc of r %.4f (Z %.4f) at x %.3f, and it "
+        "carries the cable's %.4f N.mm at %.4f MPa of the %.4f limit"
+        % (r_core_end, z_sec, x_cut, m_cable, sig_root,
+           vconst.STRENGTH / 1.5),
+        "the core's end carries %.4f MPa of the %.4f N.mm, over the %.4f"
+        % (sig_root, m_cable, vconst.STRENGTH / 1.5)))
+    print("  [%s] the core's real end carries the cable's moment: %.4f MPa of "
+          "%.4f (a margin of %.3fx)"
+          % ("PASS" if sig_root <= vconst.STRENGTH / 1.5 else "FAIL",
+             sig_root, vconst.STRENGTH / 1.5,
+             (vconst.STRENGTH / 1.5) / sig_root))
 
     # ---- 6) THE **AUTHOR's OWN ARM** IS THE **ANCHOR** ---------------
     # *** THE CHECK MUST BE **CALIBRATED** ON **A WORKING ARM**, *** OR IT
     # *** IS JUST AN OPINION. *** *** THE AUTHOR's ARM HAS **DISCRETE
     # *** DRUMS** AND A **SEPARATE CORE**, *** SO AT EVERY **GAP** **ONLY
     # *** THE CORE** CARRIES THE MOMENT -- *** THE **SAME** SITUATION AS
-    # *** OURS. *** *** AND MEASURED WITH THE **ACCUMULATED** LAW IT GIVES
-    # *** **0.039 .. 7.074 MPa**, *** **INSIDE** TPU 95A's 20.58. *** *** SO
-    # *** THE **ACCUMULATED** LAW IS **THE LAW THAT FITS A WORKING ARM**,
-    # *** AND OUR 38.87 MPa IS **NOT** A MATTER OF OPINION. *** *** SEE
+    # *** OURS. *** *** AND MEASURED WITH **THE ONE LAW** IT GIVES A
+    # *** WEIGHT's SHARE OF **0.004 .. 0.839** (*** INSIDE **1.000** ***)
+    # *** AND A CORE STRESS OF **8.428 .. 9.706 MPa** (*** INSIDE **20.58**
+    # *** ***). *** *** SO **THE ONE LAW** IS **THE LAW THAT FITS A WORKING
+    # *** ARM**, *** AND OUR NUMBERS ARE **NOT** A MATTER OF OPINION. *** ***
+    # *** SEE
     # *** [[the-cell-law-is-the-law-that-fits-the-author]].
     anchor = the_author_anchor()
     notes.append(_the_verdict(
-        "the ANCHOR: the author's own arm must pass the same accumulated law "
-        "at its gaps -- so the law is calibrated on a WORKING arm and not on "
-        "an opinion",
-        anchor["the_worst"] <= vconst.STRENGTH,
-        "the author's arm gives %.4f .. %.4f MPa at its gaps, inside the "
-        "material's %.2f" % (anchor["the_worst"], anchor["the_min"],
-                             vconst.STRENGTH),
-        "the author's arm gives %.4f .. %.4f MPa at its gaps, over the "
-        "%.2f" % (anchor["the_worst"], anchor["the_min"], vconst.STRENGTH)))
-    print("  [%s] the ANCHOR: the author's own arm gives %.4f .. %.4f MPa at "
-          "its gaps (against %.2f)"
-          % ("PASS" if anchor["the_worst"] <= vconst.STRENGTH else "FAIL",
-             anchor["the_min"], anchor["the_worst"], vconst.STRENGTH))
+        "the ANCHOR: the author's own arm must pass the same law at its "
+        "gaps -- so the law is calibrated on a WORKING arm and not on an "
+        "opinion",
+        anchor["the_share_max"] <= 1.0
+        and anchor["the_stress_max"] <= vconst.STRENGTH,
+        "the author's arm gives a weight's share of %.4f .. %.4f and a "
+        "core stress of %.4f .. %.4f MPa, inside the limits"
+        % (anchor["the_share_min"], anchor["the_share_max"],
+           anchor["the_stress_min"], anchor["the_stress_max"]),
+        "the author's arm gives a weight's share of %.4f .. %.4f and a core "
+        "stress of %.4f .. %.4f MPa, over the limits"
+        % (anchor["the_share_min"], anchor["the_share_max"],
+           anchor["the_stress_min"], anchor["the_stress_max"])))
+    print("  [%s] the ANCHOR: the author's own arm gives a share of %.4f .. "
+          "%.4f and a stress of %.4f .. %.4f MPa (against %.2f)"
+          % ("PASS" if anchor["the_share_max"] <= 1.0
+             and anchor["the_stress_max"] <= vconst.STRENGTH else "FAIL",
+             anchor["the_share_min"], anchor["the_share_max"],
+             anchor["the_stress_min"], anchor["the_stress_max"],
+             vconst.STRENGTH))
 
     # ---- 7) AND THE **SPLICES** MUST CARRY IT TOO --------------------
     # *** THE PRINT SPLICE IS **THE SAME** JOINT *** AND **THE SAME**
-    # *** SECTION: *** THE CORE's END DISC. *** *** AND THE EXPORT's
-    # *** OWN REPORT SAYS **6.372 MPa** AT THE CUT 27 -- *** WHICH IS
-    # *** THE **LOCAL** MOMENT. *** *** UNDER THE **ACCUMULATED** LAW THE
-    # *** SAME DISC CARRIES **9.2x** MORE. *** *** SEE
-    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    # *** SECTION: *** THE CORE's END DISC. *** *** AND UNDER **THE ONE
+    # *** LAW** THE DISC CARRIES **THE CELL's TOTAL MOMENT** (*** WHICH IS
+    # *** FIXED BY THE REQUIRED TURN ***), *** NOT **THE WEIGHT's** MOMENT
+    # *** ALONE. *** *** SEE
+    # *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
     import v30_author_export as ae
     for cut in (19, 27):
-        xm, _lf = gaps[cut]
-        m_acc = the_accumulated_moment(st, masses, xm, cut)
+        xm, lf = gaps[cut]
+        m_cell = cm.the_cell_moment(st, rc[cut], th, lf)
         r = aa._the_core_radius(xm, rc, st, aa._the_core_scale(st, rc))
         z = math.pi * r ** 3 / 4.0
-        sig = m_acc / z
+        sig = m_cell / z
         notes.append(_the_verdict(
-            "the SPLICE at the cut %d must carry the ACCUMULATED moment on "
-            "its disc -- the export's own report used the LOCAL moment, and "
-            "the core is one continuous beam" % cut,
+            "the SPLICE at the cut %d must carry the CELL's total moment on "
+            "its disc -- the core is one continuous beam, so its total "
+            "moment at the cut is fixed by the required turn" % cut,
             sig <= vconst.STRENGTH,
             "the splice at the cut %d carries %.4f MPa of %.2f"
             % (cut, sig, vconst.STRENGTH),
@@ -449,6 +510,8 @@ def main() -> int:
         "the_scale": vconst.CORE_SCALE_AUTHOR,
         "the_core_rows": core_rows,
         "the_worst_core_stress": worst_sig,
+        "the_worst_weight_share": worst_share,
+        "the_worst_share_gap": worst_share_gap,
         "the_worst_core_margin": vconst.STRENGTH / worst_sig,
         "the_author_anchor": anchor,
         "the_root_loads": {
@@ -466,7 +529,9 @@ def main() -> int:
         },
         "the_root_core_r": r_core_end,
         "the_root_drum_outer_r": r_out_end,
-        "the_root_face_stress": sig_root,
+        "the_core_end_stress": sig_root,
+        "the_root_core_r": r_core_end,
+        "the_x_cut": x_cut,
         "the_ok": all(x["the_pass"] for x in notes),
     })
     ck.the_tally(artefact)

@@ -1,0 +1,14 @@
+OpenDocSilent(builtin bolt) -> NULL errs=2
+### ascii_6.step
+  OpenDoc6_type1 -> NULL errs=2097152
+  OpenDoc6_type1_silent -> NULL errs=2097152
+  OpenDoc6_type1_readonly -> NULL errs=2097152
+  OpenDoc6_type2_silent -> NULL errs=2097152
+  OpenDoc3 -> NULL errs=2097152
+  OpenDoc2 -> NULL errs=2097152
+  OpenDocSilent -> NULL errs=2097152
+  LoadFile4_r -> NULL errs=1
+  LoadFile3 -> NULL errs=0
+  LoadFile2 -> NULL errs=0
+  LoadFile EX: COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))
+  LoadFile4_import -> NULL errs=1

@@ -1,0 +1,495 @@
+{
+  "candidate_id": "V27-1M-M2006",
+  "status": "hardware_loading_calculation_not_physical_release",
+  "hardware_validated": false,
+  "qualified": false,
+  "1_output_shaft": {
+    "shaft_diameter_mm": 10.0,
+    "bearing_stations_m": [
+      [
+        -0.061,
+        -0.055
+      ],
+      [
+        0.0135,
+        0.0195
+      ]
+    ],
+    "bearing_span_mm": 80.5,
+    "seal_stations_m": [
+      [
+        -0.012,
+        -0.005
+      ],
+      [
+        0.005,
+        0.012
+      ]
+    ],
+    "labyrinth_stations_m": [
+      [
+        -0.013099999999999999,
+        -0.0121
+      ],
+      [
+        0.0121,
+        0.013099999999999999
+      ]
+    ],
+    "drum_centre_offset_from_outboard_bearing_mm": -13.5,
+    "overhang_beyond_outboard_bearing_mm": -0.4,
+    "tip_deflection_at_gear_force_um": -0.0,
+    "drum_offset_deflection_at_gear_force_um": 0.456,
+    "seal_lip_contact_force_n": 54.6,
+    "note": "seal lip drag adds a tangential force at the seal face; the computed cantilever deflection is the geometric part only"
+  },
+  "1_bearing_life": {
+    "bearing": "NSK 6900 10x22x6",
+    "dynamic_rating_C_n": 4600.0,
+    "equivalent_load_n": 54.6,
+    "load_factor": 1.2,
+    "L10_million_revolutions": 346060.3,
+    "hours_at_60rpm": 26702.0,
+    "note": "the drum torque is reacted by the two bearings; at 54.6 N tendon tension the L10 life is far beyond any mission, so bearing life is not the limiting factor"
+  },
+  "2_spool_seal_interference": {
+    "component_names": {
+      "wet_spool": [
+        "fixed_spool_retainer_01",
+        "fixed_spool_drive_pin_01",
+        "fixed_wet_spool_01",
+        "fixed_spool_retainer_02",
+        "fixed_spool_drive_pin_02",
+        "fixed_wet_spool_02",
+        "fixed_spool_retainer_03",
+        "fixed_spool_drive_pin_03",
+        "fixed_wet_spool_03"
+      ],
+      "pressure_seal": [
+        "fixed_oil_seal_drive_side_01",
+        "fixed_oil_seal_outboard_01",
+        "fixed_oil_seal_drive_side_02",
+        "fixed_oil_seal_outboard_02",
+        "fixed_oil_seal_drive_side_03",
+        "fixed_oil_seal_outboard_03"
+      ],
+      "support_cartridge": [
+        "fixed_output_support_cartridge_01",
+        "fixed_output_support_cartridge_screw_01_01",
+        "fixed_output_support_cartridge_screw_01_02",
+        "fixed_output_support_cartridge_02",
+        "fixed_output_support_cartridge_screw_02_01",
+        "fixed_output_support_cartridge_screw_02_02",
+        "fixed_output_support_cartridge_03",
+        "fixed_output_support_cartridge_screw_03_01",
+        "fixed_output_support_cartridge_screw_03_02"
+      ]
+    },
+    "interferences_over_0.02mm3": [],
+    "note": "these are the CAD proxy solids; a real interference check needs the actual bearing, seal and machined sleeve"
+  },
+  "3_spool_cable_position": {
+    "spool_core_radius_mm": 10.0,
+    "spool_flange_radius_mm": 12.0,
+    "groove_width_mm": 2.0,
+    "tendon_diameter_mm": 0.5,
+    "usable_layers": 4,
+    "layers": [
+      {
+        "layer": 1,
+        "wound_radius_mm": 10.25,
+        "tangent_point_z_mm": 2.25,
+        "drift_from_design_z_mm": -0.25,
+        "straight_run_tilt_deg": 0.26,
+        "gap_to_top_plate_mm": 2.0
+      },
+      {
+        "layer": 2,
+        "wound_radius_mm": 10.75,
+        "tangent_point_z_mm": 1.75,
+        "drift_from_design_z_mm": -0.75,
+        "straight_run_tilt_deg": 0.781,
+        "gap_to_top_plate_mm": 1.5
+      },
+      {
+        "layer": 3,
+        "wound_radius_mm": 11.25,
+        "tangent_point_z_mm": 1.25,
+        "drift_from_design_z_mm": -1.25,
+        "straight_run_tilt_deg": 1.302,
+        "gap_to_top_plate_mm": 1.0
+      },
+      {
+        "layer": 4,
+        "wound_radius_mm": 11.75,
+        "tangent_point_z_mm": 0.75,
+        "drift_from_design_z_mm": -1.75,
+        "straight_run_tilt_deg": 1.822,
+        "gap_to_top_plate_mm": 0.5
+      }
+    ],
+    "note": "each wound layer lowers the tangent point by one tendon diameter, tilting the straight run and reducing the gap to the top plate; the tilt grows with layer count"
+  },
+  "4_wet_mass_buoyancy": {
+    "arm_volume_litre": 2.6585,
+    "component_masses_kg": {
+      "arm_printed_TPU95A": 3.19,
+      "M2006_x3": 0.63,
+      "electronics": 0.55,
+      "fixed_base_CNC": 1.2,
+      "cover_printed": 0.35,
+      "total_dry": 5.92
+    },
+    "displaced_volume_litre": 0.0027,
+    "buoyancy_freshwater_n": 26.07,
+    "buoyancy_seawater_n": 26.72,
+    "weight_in_air_n": 58.06,
+    "net_force_in_seawater_n": 31.33,
+    "net_force_in_freshwater_n": 31.99,
+    "note": "the arm dominates both mass and displacement; the machine is close to neutral in seawater but this is fragile because it depends on a 2.66 L printed shell being both dense enough to sink the metal and light enough to float"
+  },
+  "5_dynamic_root_load": {
+    "rows": [
+      {
+        "accel_g": 0.5,
+        "medium": "air",
+        "static_force_n": 58.06,
+        "dynamic_force_n": 87.09,
+        "root_moment_nm": 23.513,
+        "moment_per_M5_nm": 3.919,
+        "shear_per_dowel_n": 43.5
+      },
+      {
+        "accel_g": 0.5,
+        "medium": "freshwater",
+        "static_force_n": 31.99,
+        "dynamic_force_n": 47.98,
+        "root_moment_nm": 12.954,
+        "moment_per_M5_nm": 2.159,
+        "shear_per_dowel_n": 24.0
+      },
+      {
+        "accel_g": 0.5,
+        "medium": "seawater",
+        "static_force_n": 31.33,
+        "dynamic_force_n": 47.0,
+        "root_moment_nm": 12.69,
+        "moment_per_M5_nm": 2.115,
+        "shear_per_dowel_n": 23.5
+      },
+      {
+        "accel_g": 1.0,
+        "medium": "air",
+        "static_force_n": 58.06,
+        "dynamic_force_n": 116.11,
+        "root_moment_nm": 31.351,
+        "moment_per_M5_nm": 5.225,
+        "shear_per_dowel_n": 58.1
+      },
+      {
+        "accel_g": 1.0,
+        "medium": "freshwater",
+        "static_force_n": 31.99,
+        "dynamic_force_n": 63.97,
+        "root_moment_nm": 17.273,
+        "moment_per_M5_nm": 2.879,
+        "shear_per_dowel_n": 32.0
+      },
+      {
+        "accel_g": 1.0,
+        "medium": "seawater",
+        "static_force_n": 31.33,
+        "dynamic_force_n": 62.67,
+        "root_moment_nm": 16.921,
+        "moment_per_M5_nm": 2.82,
+        "shear_per_dowel_n": 31.3
+      },
+      {
+        "accel_g": 2.0,
+        "medium": "air",
+        "static_force_n": 58.06,
+        "dynamic_force_n": 174.17,
+        "root_moment_nm": 47.026,
+        "moment_per_M5_nm": 7.838,
+        "shear_per_dowel_n": 87.1
+      },
+      {
+        "accel_g": 2.0,
+        "medium": "freshwater",
+        "static_force_n": 31.99,
+        "dynamic_force_n": 95.96,
+        "root_moment_nm": 25.909,
+        "moment_per_M5_nm": 4.318,
+        "shear_per_dowel_n": 48.0
+      },
+      {
+        "accel_g": 2.0,
+        "medium": "seawater",
+        "static_force_n": 31.33,
+        "dynamic_force_n": 94.0,
+        "root_moment_nm": 25.381,
+        "moment_per_M5_nm": 4.23,
+        "shear_per_dowel_n": 47.0
+      }
+    ],
+    "cog_above_root_mm": 270,
+    "fastener_count": 6,
+    "dowel_count": 2,
+    "note": "the root interface is statically over-strength; the dynamic case is dominated by arm inertia during a start/stop, which is the motion profile the machine will actually fly"
+  },
+  "6_bolt_capacity": {
+    "method": "thread shear-out, F = pi*d*L_e*tau_thread",
+    "rows": [
+      {
+        "joint": "M5 into printed boss, 8 mm",
+        "thread_diameter_mm": 5.0,
+        "engagement_mm": 8.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 1508.0
+      },
+      {
+        "joint": "M5 into printed boss, 10 mm",
+        "thread_diameter_mm": 5.0,
+        "engagement_mm": 10.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 1885.0
+      },
+      {
+        "joint": "M5 into printed boss, 12 mm",
+        "thread_diameter_mm": 5.0,
+        "engagement_mm": 12.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 2261.9
+      },
+      {
+        "joint": "M5 into 316L insert/weldnut, 6 mm",
+        "thread_diameter_mm": 5.0,
+        "engagement_mm": 6.0,
+        "assumed_shear_stress_mpa": 90.0,
+        "pullout_capacity_n": 8482.3
+      },
+      {
+        "joint": "M4 into printed boss, 8 mm",
+        "thread_diameter_mm": 4.0,
+        "engagement_mm": 8.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 1206.4
+      },
+      {
+        "joint": "M3 into printed boss, 6 mm",
+        "thread_diameter_mm": 3.0,
+        "engagement_mm": 6.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 678.6
+      },
+      {
+        "joint": "M3 into printed boss, 10 mm",
+        "thread_diameter_mm": 3.0,
+        "engagement_mm": 10.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 1131.0
+      },
+      {
+        "joint": "M2.5 into printed boss, 5 mm",
+        "thread_diameter_mm": 2.5,
+        "engagement_mm": 5.0,
+        "assumed_shear_stress_mpa": 12.0,
+        "pullout_capacity_n": 471.2
+      }
+    ],
+    "root_M5_demand_n": 109.0,
+    "cover_M3_demand_n": 0.0,
+    "note": "48 cover fasteners into 2.4 mm panels with 2.1 mm counterbores leave 0.3 mm of material; with a heat-set insert the boss needs at least 8 mm engagement, which the current panel geometry does not provide"
+  },
+  "7_friction_and_efficiency": {
+    "seal_drag_torque_nm": {
+      "dry_estimate": 0.08,
+      "submerged_estimate": 0.10400000000000001,
+      "basis": "typical lip-seal breakaway torque for a 10 mm journal",
+      "note": "must be measured; the audit assumed 0.05 N*m"
+    },
+    "tendon_friction": {
+      "coefficient_uhmwpe_on_printed_polymer": 0.2,
+      "bend_radius_mm": 110.0,
+      "wrap_angle_rad": 6.283185307179586,
+      "capstan_tension_ratio": 3.514,
+      "note": "a tendon running around the arm circumference loses tension; if the arm's 42 units each turn the tendon, the multiplied friction loss is far higher than the 0.70 efficiency the audit assumed"
+    },
+    "drivetrain_efficiency": {
+      "assumed": 0.85,
+      "bevel_gear_single_stage_typical": 0.96,
+      "bearing_seal_pod_losses": 0.9,
+      "note": "0.85 assumed in the audit is optimistic; a single bevel stage with two 6900 bearings and two seals typically returns 0.80-0.85 from motor to drum, and the wet submerged seal drag is additional"
+    }
+  },
+  "8_motor_current_full_travel": {
+    "model": "linear torque-current from published stall values; 24 V bus; no-load current 0.2 A",
+    "assumptions": {
+      "stall_torque_nm": 1.94,
+      "stall_current_a": 4.4,
+      "no_load_current_a": 0.2,
+      "bus_voltage_v": 24.0,
+      "continuous_torque_nm": 1.0
+    },
+    "rows": [
+      {
+        "arm_case": "hollow-1.0mm_TPU95A",
+        "bend_deg": 10.0,
+        "tendon_tension_n": 28.4,
+        "motor_torque_nm": 0.009,
+        "motor_current_a": 0.22,
+        "electrical_power_w": 5.3,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "hollow-1.0mm_TPU95A",
+        "bend_deg": 20.0,
+        "tendon_tension_n": 56.8,
+        "motor_torque_nm": 0.017,
+        "motor_current_a": 0.24,
+        "electrical_power_w": 5.7,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "hollow-1.0mm_TPU95A",
+        "bend_deg": 30.0,
+        "tendon_tension_n": 85.3,
+        "motor_torque_nm": 0.026,
+        "motor_current_a": 0.26,
+        "electrical_power_w": 6.2,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "hollow-1.0mm_TPU95A",
+        "bend_deg": 45.0,
+        "tendon_tension_n": 127.9,
+        "motor_torque_nm": 0.039,
+        "motor_current_a": 0.28,
+        "electrical_power_w": 6.8,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "solid_TPU95A",
+        "bend_deg": 10.0,
+        "tendon_tension_n": 34.1,
+        "motor_torque_nm": 0.01,
+        "motor_current_a": 0.22,
+        "electrical_power_w": 5.3,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "solid_TPU95A",
+        "bend_deg": 20.0,
+        "tendon_tension_n": 68.2,
+        "motor_torque_nm": 0.021,
+        "motor_current_a": 0.25,
+        "electrical_power_w": 5.9,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "solid_TPU95A",
+        "bend_deg": 30.0,
+        "tendon_tension_n": 102.4,
+        "motor_torque_nm": 0.031,
+        "motor_current_a": 0.27,
+        "electrical_power_w": 6.4,
+        "exceeds_continuous_rating": false
+      },
+      {
+        "arm_case": "solid_TPU95A",
+        "bend_deg": 45.0,
+        "tendon_tension_n": 153.6,
+        "motor_torque_nm": 0.047,
+        "motor_current_a": 0.3,
+        "electrical_power_w": 7.2,
+        "exceeds_continuous_rating": false
+      }
+    ],
+    "note": "a full low-speed travel means paying out and taking up the whole tendon travel; the current trace, the reversals and the seal breakaway dominate the thermal load, not the steady-state bending"
+  },
+  "9_functional_reachability": {
+    "rows": [
+      {
+        "item": "removable_motor_plate (3x M2006)",
+        "path": "-Z, 280 mm after 24 M3 and 6 lower panels",
+        "precondition": "power off, tendons unloaded, 3 cross pins out",
+        "blocker": "none in CAD; 0.10 mm nominal clearance",
+        "verdict": "workable"
+      },
+      {
+        "item": "wet spool x3",
+        "path": "along the Ø10 shaft after the 2.5 mm drive pin is out",
+        "precondition": "drive pin extracted; seal side clearance",
+        "blocker": "Ø10.1 bore on a Ø10 shaft = 0.05 mm/side",
+        "verdict": "at risk - print shrinkage can lock the spool"
+      },
+      {
+        "item": "output bearing cartridge x3",
+        "path": "32 mm along the spool axis",
+        "precondition": "2x M2.5 screws out",
+        "blocker": "the three top-plate attachment ears overlap 393 mm^3",
+        "verdict": "blocked by the cover"
+      },
+      {
+        "item": "arm module (1 m, 4 segments)",
+        "path": "+Z, 69.5 mm after 6 M5 and the root guard",
+        "precondition": "3 tendon terminals released",
+        "blocker": "none in CAD; 0.10 mm nominal clearance",
+        "verdict": "workable"
+      },
+      {
+        "item": "electronics canister",
+        "path": "-Z after the bottom cover",
+        "precondition": "M28 unplugged",
+        "blocker": "not modelled as a service operation",
+        "verdict": "not designed for service"
+      },
+      {
+        "item": "C610 controller x3",
+        "path": "radial from the dry chamber",
+        "precondition": "harness released",
+        "blocker": "the three C610 sit on a backing plate in the chamber; no fastener or removal path is modelled",
+        "verdict": "not designed for service"
+      }
+    ],
+    "note": "modularity is real for the arm and the motor plate, but the electronics and the C610 stack are not serviceable and the bearing cartridge is blocked by the cover ears"
+  },
+  "findings": [
+    {
+      "id": "1",
+      "severity": "medium",
+      "title": "输出轴悬伸挠度与轴封唇口接触需复核",
+      "detail": "外侧 6900 轴承到迷宫外端悬伸 -0.4 mm，在 55 N 端部力下几何挠度约 -0.00 µm，远小于 0.05 mm 径向间隙，但轴封唇口的动态接触力会叠加，需用实际轴封阻力试验覆盖。"
+    },
+    {
+      "id": "3",
+      "severity": "medium",
+      "title": "线盘缠绳后出线点下沉，出线直线段逐渐失去对中",
+      "detail": "卷芯 10 mm、法兰 12 mm，最多 4 层；每层使切点下沉 0.5 mm，末层切点 z=0.8 mm，距顶板上表面仅 0.50 mm，直线段倾角 1.82°。CAD 中切点/线孔对中误差为 0 的结论只在零缠绕状态下成立。"
+    },
+    {
+      "id": "4",
+      "severity": "high",
+      "title": "整机湿态配平完全依赖臂体体积，浮力裕度为零",
+      "detail": "整机干重约 5.92 kg，海水浮力仅 26.7 N（对应 2.72 kg 等效），净下沉力 31.33 N。任何打印件壁厚/填充率偏差或吸水都会直接改变配平，且没有压载舱或配重块来吸收这一偏差。"
+    },
+    {
+      "id": "6",
+      "severity": "high",
+      "title": "包覆件 48 个 M3 孔的承载方式未定义且几何不足",
+      "detail": "面板厚 2.4 mm，沉孔深 2.1 mm，孔底仅剩 0.3 mm 材料；直接攻 M3 螺纹不可能（剩余壁厚不足 1 个螺距），但 CAD 中未建螺母/热熔嵌件/捕获螺母座。需要按每孔 4 mm 以上局部凸台 + 热熔嵌件，或改为螺钉 + 侧壁压条。"
+    },
+    {
+      "id": "7",
+      "severity": "medium",
+      "title": "拉索摩擦与轴封阻力假设偏乐观，且未计入 42 个单元的换向",
+      "detail": "审计取拉索摩擦效率 0.70、轴封阻力 0.05 N·m。UHMWPE 对打印聚合物 μ≈0.20，若拉索在臂内沿 42 个单元连续换向，累积张力比 exp(0.20·Σθ) 会远大于 1，一根拉索穿过 42 个单元的换向角总和可达数个 π，对应的张力损失比 exp(0.20·12.6)≈12。轴封阻力在水下还应上调约 30%。"
+    },
+    {
+      "id": "9",
+      "severity": "high",
+      "title": "模块化只覆盖臂体与电机板，电子仓与 C610 无维护路径",
+      "detail": "臂体与三电机板有明确的拆装路径；但三只 C610 只在干侧腔内以背板+导轨形式存在，未建紧固件与抽出路径；电子仓筒体也没有作为可维护件建模。同时顶盘固定耳与轴承筒抽出路径重叠 393 mm³，每路维护前必须先拆对应上板，不符合“单点维护”目标。"
+    }
+  ]
+}

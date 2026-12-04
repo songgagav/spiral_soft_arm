@@ -1,0 +1,56 @@
+{
+  "the_mass": {
+    "the_m2006_three_g": 630.0,
+    "the_m3508_three_g": 1110.0,
+    "the_motor_delta_g": 480.0,
+    "the_pod_shell_delta_cm3": 31.983926487666974,
+    "the_pod_shell_delta_g": 44.13781855298042,
+    "the_total_mass_delta_g": 524.1378185529804
+  },
+  "the_m3508_measured": {
+    "the_solid_volume_mm3": 87802.4,
+    "the_solids": 24,
+    "the_mass_g_dji": 370.0,
+    "the_m2006_step_shells": 35,
+    "the_m2006_step_solids": 0
+  },
+  "the_buoyancy": {
+    "the_motors_own_g": 269.9923799999999,
+    "the_pod_growth_g": 32.78352464985865,
+    "the_total_g": 302.77590464985855,
+    "the_rule": "a solid in the bay reduces the buoyancy by its own volume x 1.025 in BOTH cases (in case B it displaces the trapped air)"
+  },
+  "the_net": {
+    "the_change_g": 221.3619139031219,
+    "the_case_a_before_g": 376.4105405487735,
+    "the_case_a_after_g": 597.7724544518953,
+    "the_case_b_before_g": -158.12695945122596,
+    "the_case_b_after_g": 63.23495445189593,
+    "the_case_b_direction_flips": true,
+    "the_case_a_direction_flips": false
+  },
+  "the_trim": {
+    "the_resolution_kg": 0.217,
+    "the_change_kg": 0.22136191390312188,
+    "the_change_as_cartridge_steps": 1.0201009857286722,
+    "the_shot_must_be_reweighed": true
+  },
+  "the_sealing": {
+    "the_wet_side_changes": false,
+    "the_shaft_mm": 10.0,
+    "the_seal": "Trelleborg Stefa TRP000100, 10 x 22 x 7",
+    "the_seal_limit_mpa": 0.5
+  },
+  "the_electrical": {
+    "the_esc": "C610 -> C620",
+    "the_c620_mm": [
+      49.4,
+      25.8,
+      11.5
+    ],
+    "the_current_a_per_unit": 10.0,
+    "the_current_a_total": 30.0,
+    "the_shore_supply_a": 35.0,
+    "the_dry_wet_boundary_moves": false
+  }
+}
