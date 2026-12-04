@@ -8,3 +8,10 @@ __pycache__/
 MUJOCO_LOG.TXT
 tmp-*.png
 rl/tb/
+
+# Generated CAD outputs (rebuilt by the physics_review modules; they are
+# outputs, not source, and several exceed the host's file-size limit)
+local/spiral-soft-arm/solidworks/integrated_assembly_v27_1m_modular_m2006/physics_review/_v29_cache/
+local/spiral-soft-arm/solidworks/integrated_assembly_v27_1m_modular_m2006/physics_review/_v30_cache/
+local/spiral-soft-arm/solidworks/integrated_assembly_v27_1m_modular_m2006/physics_review/v29_step/
+local/spiral-soft-arm/solidworks/integrated_assembly_v27_1m_modular_m2006/physics_review/_sw_out_new/
