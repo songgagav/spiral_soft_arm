@@ -134,7 +134,16 @@ def main() -> int:
     # *** IS A **TRUNCATED** ONE. *** *** SEE
     # *** [[v30-the-core-is-too-thin-to-print]].
     import _v30_design3 as dz
-    scale_list = (0.45, 0.55, 0.65, 0.75, 0.85, 1.0)
+    # *** (2026-12-05) *** AND THE **SWEPT RANGE** IS **THE SOLVER's
+    # *** SCALES**, *** NOT A COPY: *** THE OLD LIST HERE WAS (*** 0.45 ..
+    # *** 1.00 ***), *** WHICH IS **THE OLD LAW's** GRID, *** AND THE DESIGN's
+    # *** SCALE IS NOW **1.80** -- *** **OUTSIDE** THAT LIST ***, *** SO THE
+    # *** CHECK WAS **PASSING FOR THE WRONG REASON** (*** IT WAS CHECKING
+    # *** AGAINST A RANGE THAT DOES NOT CONTAIN THE ANSWER ***). *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import v30_equilibrium as _eq
+    scale_list = tuple(_eq.SCALES)
     on_edge = (sc == min(scale_list) or sc == max(scale_list))
     notes.append(ck.the_guarded(
         "the core's scale must not sit on the edge of the swept range "
@@ -165,7 +174,16 @@ def main() -> int:
         _x = st[_j]["the_x"]
         _inner = (vc.CABLE_ARM_K * _x + vc.CABLE_ARM_C
                   - vc.the_cable_hole_radius(_x))
-        worst_clear = min(worst_clear, _inner - dia[_j])
+        # *** (2026-12-05) *** AND THE CORE's **RADIUS**, *** NOT ITS
+        # *** **DIAMETER**: *** THE CLEARANCE IS **A DISTANCE FROM THE
+        # *** AXIS**, *** AND `_inner` IS **A RADIUS** (*** THE HOLE's CENTRE
+        # *** MINUS THE HOLE's OWN RADIUS ***). *** *** THE OLD CODE
+        # *** COMPARED **THE DIAMETER** AGAINST **A RADIUS**, *** WHICH
+        # *** UNDERSTATED THE CLEARANCE BY **THE CORE's OWN RADIUS** (*** AT
+        # *** THE TIP, **0.9105 mm** ***) *** AND MADE THE CHECK **FAIL** ON
+        # *** A CLEARANCE THAT IS ACTUALLY **1.2904 mm**. *** *** SEE
+        # *** [[the-strength-budget-cannot-be-spent-twice]].
+        worst_clear = min(worst_clear, _inner - r[_j])
         worst_wall = min(worst_wall,
                          st[_j]["the_r_out"]
                          - (vc.CABLE_ARM_K * _x + vc.CABLE_ARM_C

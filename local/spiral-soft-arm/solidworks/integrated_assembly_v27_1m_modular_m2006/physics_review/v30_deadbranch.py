@@ -127,6 +127,21 @@ THE_ARTEFACTS = (
     # *** [[the-v29-cad-artefact-was-stale-and-nobody-checked]].
     "_v30_hollow.json",
     "_v30_core_hollow.json",
+    # *** (2026-12-05) *** AND THE **MOMENT MODEL's** ARTEFACT, *** WHICH
+    # *** COMPARES **THE TWO LAWS** THAT ARE **BOTH SUPERSEDED**: *** THE
+    # *** **LOCAL** LAW (*** WHICH ADDED THE WEIGHT's STRESS **ON TOP OF**
+    # *** THE CELL LAW's ***) *** AND THE **ACCUMULATED** LAW (*** WHICH
+    # *** SPENT **THE WHOLE** STRENGTH BUDGET ON THE WEIGHT ALONE ***). *** ***
+    # *** AND ITS CHECKS ARE NOW **VACUOUS**: *** "THE ACCUMULATED MODEL IS
+    # *** FATTER AT EVERY JOINT" IS **A COMPARISON OF TWO MODELS THAT NO
+    # *** LONGER EXIST**, *** AND "BOTH MODELS REACH 1230 deg" IS **A
+    # *** HARDCODED 42-UNIT ARM's NUMBER** *** IN A **34-UNIT** DESIGN. *** ***
+    # *** *** THE MODULE **STAYS** (*** IT IS **HISTORY**, *** AND IT
+    # *** **ANSWERED** THE "LOCAL OR ACCUMULATED?" QUESTION ***) *** BUT ITS
+    # *** ARTEFACT IS **VOID**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    "_v30_moment.json",
 )
 
 

@@ -1,49 +1,49 @@
 {
-  "the_arc_len": 719.5904993732627,
-  "the_axial": 708.9000000002889,
-  "the_turn_deg": 896.0,
-  "the_worst_joint_error": 1.5987211554602254e-14,
+  "the_arc_len": 729.7422209894687,
+  "the_axial": 725.8999999996955,
+  "the_turn_deg": 462.0,
+  "the_worst_joint_error": 1.7763568394002505e-14,
   "the_self_check": [
     {
       "the_check": "every joint turns exactly the LAYOUT s OWN turn (the turn is DERIVED, not prescribed)",
       "the_expect": "the worst error < 1e-9 deg",
-      "the_got": "the worst error 3.908e-14 deg (at the joint 16)",
+      "the_got": "the worst error 1.954e-14 deg (at the joint 16)",
       "the_pass": true
     },
     {
       "the_check": "the arc's axial advance is the drum plus the gap",
       "the_expect": "the worst error < 1e-9 mm",
-      "the_got": "the worst error 7.105e-15 mm (at the unit 25)",
+      "the_got": "the worst error 7.105e-15 mm (at the unit 27)",
       "the_pass": true
     },
     {
       "the_check": "the departure is 0 at the bond and the sag at the far face",
       "the_expect": "the worst error < 1e-9 mm",
-      "the_got": "the worst error 1.599e-14 mm (at the unit 31)",
+      "the_got": "the worst error 1.776e-14 mm (at the unit 31)",
       "the_pass": true
     },
     {
       "the_check": "the spine's axial extent is the arm's material length",
       "the_expect": "the difference < 1e-9 mm",
-      "the_got": "the spine 708.900000 mm, the layout 708.900000 mm",
+      "the_got": "the spine 725.900000 mm, the layout 725.900000 mm",
       "the_pass": true
     },
     {
       "the_check": "the total turn must be the DESIGN POINT's curl",
-      "the_expect": "896.0000 deg +/- 0.01",
-      "the_got": "896.0000 deg",
+      "the_expect": "462.0000 deg +/- 0.01",
+      "the_got": "462.0000 deg",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the turn check must FAIL when it is asked for 30.001 deg -- a comparison that accepts anything is not a comparison",
       "the_expect": "the worst error >= 1e-9",
-      "the_got": "the worst error 2.001e+00 mm (at the joint 4)",
+      "the_got": "the worst error 1.600e+01 mm (at the joint 4)",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the departure at the SPAN's END must DIFFER from the sag at the drum's root-ward face -- if the two were interchangeable, the sag's pairing would not be a check (this is the pairing that gave -14.0007 mm when it was wrong)",
       "the_expect": "the difference > 1e-6 mm",
-      "the_got": "the worst difference 3.652080 mm (at the unit 31)",
+      "the_got": "the worst difference 0.957637 mm (at the unit 32)",
       "the_pass": true
     }
   ],

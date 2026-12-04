@@ -50,8 +50,18 @@ def the_step_files():
         p = out / ("SpiRobs_v30_打印段%d.step" % i)
         if p.exists():
             names.append(p)
-    whole = out / "SpiRobs_v30_708mm_臂体.step"
-    if whole.exists():
+    # *** (2026-12-05) *** AND THE ARM's FILE IS FOUND **BY ITS PATTERN**,
+    # *** NOT BY A HARDCODED NAME: *** THE NAME CARRIES **THE ARM's
+    # *** LENGTH** (*** "SpiRobs_v30_725mm_臂体.step" ***), *** AND THE
+    # *** LENGTH **MOVES** WITH THE DESIGN POINT, *** SO A HARDCODED NAME
+    # *** IS **A NAME THAT LIES THE MOMENT THE DESIGN MOVES**. *** *** AND
+    # *** THE OLD NAME WAS **"708mm"** -- *** THE **SUPERSEDED** POINT's
+    # *** LENGTH. *** *** SEE
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    whole = None
+    for p in sorted(out.glob("SpiRobs_v30_*_臂体.step")):
+        whole = p
+    if whole is not None:
         names.append(whole)
     return names
 

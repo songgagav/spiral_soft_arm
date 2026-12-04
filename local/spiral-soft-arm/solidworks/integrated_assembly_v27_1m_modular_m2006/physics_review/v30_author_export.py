@@ -930,7 +930,17 @@ def main() -> int:
             cq.exporters.export(cq.Workplane("XY").newObject([b]), str(path))
             print("     wrote %s  (%.1f KB)" % (path.name, path.stat().st_size
                                                / 1024.0))
-        path = OUT_DIR / ("SpiRobs_v30_708mm_臂体.step")
+        # *** (2026-12-05) *** AND THE FILE's NAME MUST CARRY **THE ARM's
+        # *** **ACTUAL LENGTH**, *** NOT A HARDCODED ONE. *** *** IT WAS
+        # *** "708mm" -- *** THE **OLD** POINT's LENGTH -- *** AND THE
+        # *** DESIGN POINT IS NOW **725.9 mm**, *** SO THE NAME WAS **A
+        # *** LIE**. *** *** AND A NAME THAT LIES ABOUT THE PART IS **A
+        # *** CONSTRAINT THAT LIVES ONLY IN A PROSE NOTE** *** IF NOBODY
+        # *** CHECKS IT. *** *** SEE
+        # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+        _arm_len = st[-1]["the_x"] + 0.5 * st[-1]["the_len"] - (
+            st[0]["the_x"] - 0.5 * st[0]["the_len"])
+        path = OUT_DIR / ("SpiRobs_v30_%dmm_臂体.step" % round(_arm_len))
         whole = bodies[0]
         for b in bodies[1:]:
             whole = whole.fuse(b)

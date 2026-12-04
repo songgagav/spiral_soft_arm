@@ -5,26 +5,26 @@
   "the_self_check": [
     {
       "the_check": "the core's smallest diameter must clear the printability floor -- a single line of filament is a strand, not a core",
-      "the_expect": "the core's minimum diameter is 0.8599 mm, at or above the floor of 0.8000 mm",
-      "the_got": "the core's minimum diameter is 0.8599 mm, below the floor of 0.8000 mm",
+      "the_expect": "the core's minimum diameter is 1.8211 mm, at or above the floor of 0.8000 mm",
+      "the_got": "the core's minimum diameter is 1.8211 mm, below the floor of 0.8000 mm",
       "the_pass": true
     },
     {
       "the_check": "the tip must be the thinnest core -- if it is not, the floor is being measured in the wrong place",
-      "the_expect": "the tip's core is 0.8599 mm and it is the arm's thinnest",
-      "the_got": "the tip's core is 0.8599 mm, but a thinner one exists",
+      "the_expect": "the tip's core is 1.8211 mm and it is the arm's thinnest",
+      "the_got": "the tip's core is 1.8211 mm, but a thinner one exists",
       "the_pass": true
     },
     {
       "the_check": "the core's scale must not sit on the edge of the swept range -- a design point on the edge of its own search is a truncated search, not a result",
-      "the_expect": "the scale 0.85 is interior to the swept range 0.45 .. 1.00",
-      "the_got": "the scale 0.85 is on the edge of the swept range 0.45 .. 1.00",
+      "the_expect": "the scale 1.80 is interior to the swept range 0.85 .. 2.85",
+      "the_got": "the scale 1.80 is on the edge of the swept range 0.85 .. 2.85",
       "the_pass": true
     },
     {
       "the_check": "the core must still clear the cable holes -- a fatter core that reaches a cable hole is a hole that is not a hole",
-      "the_expect": "the smallest clearance between the core and a cable hole is 1.3410 mm",
-      "the_got": "the smallest clearance between the core and a cable hole is 1.3410 mm",
+      "the_expect": "the smallest clearance between the core and a cable hole is 1.2904 mm",
+      "the_got": "the smallest clearance between the core and a cable hole is 1.2904 mm",
       "the_pass": true
     },
     {
@@ -35,14 +35,14 @@
     },
     {
       "the_check": "the design artefact's core scale must be the constant's scale -- two places that disagree are two answers",
-      "the_expect": "the artefact says 0.85 and the constant says 0.85",
-      "the_got": "the artefact says 0.85 and the constant says 0.85",
+      "the_expect": "the artefact says 1.80 and the constant says 1.80",
+      "the_got": "the artefact says 1.80 and the constant says 1.80",
       "the_pass": true
     },
     {
       "the_check": "the design artefact's minimum core diameter must be the measured one",
-      "the_expect": "the artefact says 0.8599 mm and the model says 0.8599 mm",
-      "the_got": "the artefact says 0.8599 mm and the model says 0.8599 mm",
+      "the_expect": "the artefact says 1.8211 mm and the model says 1.8211 mm",
+      "the_got": "the artefact says 1.8211 mm and the model says 1.8211 mm",
       "the_pass": true
     },
     {
@@ -52,8 +52,8 @@
       "the_pass": true
     }
   ],
-  "the_design_point": "33 units / 28.00 deg / the scale 0.85",
-  "the_core_min_dia": 0.8599458853025529,
+  "the_design_point": "34 units / 14.00 deg / the scale 1.80",
+  "the_core_min_dia": 1.8210618747583476,
   "the_core_floor": 0.8,
   "the_nozzle_mm": 0.4
 }

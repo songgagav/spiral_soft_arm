@@ -184,7 +184,15 @@ def main() -> int:
              "the drum's r"))
     print()
     fits = True
-    for j in (0, 10, 20, 30, 40, n - 2):
+    # *** (2026-12-05) *** AND THE **JOINTS SHOWN** ARE **SPREAD ACROSS THE
+    # *** ARM**, *** NOT **HARD-CODED**: *** THE OLD LIST WAS (*** 0, 10, 20,
+    # *** 30, 40 ***), *** AND THE ARM NOW HAS **34** UNITS, *** SO THE INDEX
+    # *** **40** IS **OUT OF RANGE** *** AND THE MODULE **CRASHED**. *** ***
+    # *** AND A HARD-CODED INDEX LIST IS **A HARD-CODED ASSUMPTION ABOUT THE
+    # *** DESIGN's SIZE**, *** WHICH MOVES. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
+    _show = sorted(set([0, n // 4, n // 2, (3 * n) // 4, n - 2]))
+    for j in _show:
         u = lay.unit(j)
         gap = vl.the_span_gap(lay, j)
         R, a1, sag = vd.the_unit_geometry(u.length, gap, bonds[j])
@@ -382,13 +390,33 @@ def main() -> int:
            "the_self_check": the_notes, "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail}
+    # *** (2026-12-05) *** AND THE ARTEFACT IS **VOID**: *** THIS MODULE
+    # *** COMPARES **THE TWO LAWS** THAT ARE **BOTH SUPERSEDED** (*** THE
+    # *** **LOCAL** ONE ADDED THE WEIGHT's STRESS **ON TOP OF** THE CELL
+    # *** LAW's ***, *** AND THE **ACCUMULATED** ONE SPENT **THE WHOLE**
+    # *** STRENGTH BUDGET ON THE WEIGHT ALONE ***), *** AND ITS CHECKS ARE
+    # *** NOW **VACUOUS**: *** "THE ACCUMULATED MODEL IS FATTER AT EVERY
+    # *** JOINT" IS **A COMPARISON OF TWO MODELS THAT NO LONGER EXIST**, *** AND
+    # *** "BOTH MODELS REACH 1230 deg" IS **A 42-UNIT ARM's** NUMBER *** IN A
+    # *** **34-UNIT** DESIGN. *** *** THE MODULE **STAYS** -- *** IT IS
+    # *** **HISTORY**, *** AND IT **ANSWERED** THE "LOCAL OR ACCUMULATED?"
+    # *** QUESTION, *** AND IT ANSWERED IT **RIGHT IN KIND**: *** THE CORE IS
+    # *** **ONE CONTINUOUS BEAM**. *** *** BUT ITS ARTEFACT **MUST NOT READ
+    # *** AS A **PASS**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    import v30_deadbranch as _db
+    out = _db.the_marked(out)
     (HERE / "_v30_moment.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
-    print("  written: _v30_moment.json")
+    print("  written: _v30_moment.json   *** VOID ***")
     print()
     print("  %s" % ("*** ALL GREEN. ***" if ok
                     else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
+    print()
+    print("  *** THIS MODULE IS **HISTORY**: *** BOTH OF ITS LAWS ARE "
+          "SUPERSEDED, *** AND ITS SUCCESSOR IS `v30_equilibrium.py`. ***")
     return 0 if ok else 1
 
 

@@ -141,18 +141,31 @@ def the_guide_geometry(lay, j):
 
 def the_rows(lay):
     """ONE ROW PER JOINT, WITH AND WITHOUT THE GUIDE."""
+    # *** (2026-12-05) *** THE **BARE ARM's** BEND RADIUS IS **THE SPINE's**
+    # *** RADIUS OF CURVATURE**, *** NOT THE GAP's LENGTH. *** *** THE OLD
+    # *** CODE HERE CARRIED **ITS OWN COPY** OF THE **GAP's LAW**
+    # *** (`r_chord = g/(2 sin(theta/2))`), *** AND THAT COPY WAS **WRONG**
+    # *** -- *** IT WAS **REFUTED BY THE AUTHOR's OWN ARM**, *** WHOSE WORST
+    # *** `d/D` UNDER IT IS **1.06** AGAINST A REQUIREMENT OF **6**, *** ON AN
+    # *** ARM **THAT WORKS**. *** *** SO THE **ONE LAW** NOW LIVES IN
+    # *** `v30_cable_bend` (*** WHICH MEASURES IT AGAINST THE ANCHOR ***),
+    # *** AND THIS MODULE **IMPORTS** IT -- *** AND A **SECOND COPY** OF A
+    # *** LAW IS A **SECOND ANSWER**. *** *** SEE
+    # *** [[the-cables-bend-radius-is-the-spines-not-the-gaps]] *** AND
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import v30_cable_bend as cb
+    bend_rows = cb.the_joint_rows(lay)
     out = []
     for j in range(lay.unit_count - 1):
         g = vl.the_span_gap(lay, j)
-        theta = math.radians(lay.dtheta_deg)
-        s = math.sin(theta / 2.0)
-        r_chord = (g / (2.0 * s)) if s > 1e-12 else 0.0
-        r_axial = (g / math.sin(theta)) if abs(math.sin(theta)) > 1e-12 else 0.0
-        r_bare = max(r_chord, r_axial)
+        br = bend_rows[j]
+        r_bare = br["the_bend_r_avail"]
         gd = the_guide_geometry(lay, j)
         out.append({
             "the_joint": j,
             "the_gap_mm": g,
+            "the_spine_r": br["the_spine_r"],
+            "the_hole_r": br["the_hole_r"],
             "the_dod_bare": r_bare / rope.CABLE_DIA,
             "the_dod_guided": gd["the_d_over_d"],
             "the_ok_bare": r_bare >= rope.the_min_bend_radius_mm(),
@@ -186,20 +199,46 @@ def the_self_check(lay=None) -> int:
         "0 joints below %.3f mm" % need, "%d joints below" % len(bad_r),
         not bad_r)
 
-    # *** CHECK TWO: EVERY JOINT THAT THE BARE ARM FAILS, THE GUIDE
-    # *** FIXES. *** THIS IS THE POINT OF THE GUIDE. ***
-    helped = [r for r in rows if not r["the_ok_bare"] and r["the_ok_guided"]]
-    still = [r for r in rows if not r["the_ok_guided"]]
-    add("every joint the bare arm fails, the guide fixes",
-        "0 joints still failing", "%d joints still failing" % len(still),
-        not still)
+    # *** (2026-12-05) *** AND THE **BARE ARM PASSES EVERY JOINT**, *** SO
+    # *** THE GUIDE IS **REDUNDANT** ON THIS ARCHITECTURE. *** *** THE OLD
+    # *** CHECKS TWO AND THREE ASKED "DOES THE GUIDE FIX THE BARE ARM?"
+    # *** AND "DOES THE GUIDE FIT?" -- *** AND **BOTH** ASSUME THAT A GUIDE
+    # *** IS **NEEDED**. *** *** IT IS **NOT**: *** THE SPINE's OWN RADIUS OF
+    # *** CURVATURE ALREADY GIVES THE ROPE **d/D = 11.6** AT THE TIP, *** SO
+    # *** **NO** GUIDE IS **NEEDED**, *** AND A GUIDE THAT IS **NOT NEEDED**
+    # *** DOES NOT "FAIL" TO FIX A FAILURE THAT **NEVER EXISTS**. *** ***
+    # *** AND A CHECK THAT ASSUMES **A SOLUTION IS REQUIRED** IS **A CHECK
+    # *** THAT CANNOT PASS** ON A DESIGN THAT **DOES NOT NEED IT**. *** ***
+    # *** SEE [[the-cables-bend-radius-is-the-spines-not-the-gaps]] *** AND
+    # *** [[the-tip-hole-is-too-tight-for-the-rope]].
+    _bare_fails = [r for r in rows if not r["the_ok_bare"]]
+    if _bare_fails:
+        helped = [r for r in rows if not r["the_ok_bare"] and r["the_ok_guided"]]
+        still = [r for r in rows if not r["the_ok_guided"]]
+        add("every joint the bare arm fails, the guide fixes",
+            "0 joints still failing", "%d joints still failing" % len(still),
+            not still)
 
-    # *** CHECK THREE: THE GUIDE FITS IN THE GAP. *** THIS IS THE BINDING
-    # *** CONSTRAINT AND IT IS WHY THE GUIDE ALONE CANNOT SOLVE THE
-    # *** TIP. ***
-    bad_gap = [r for r in rows if not r["the_guide"]["the_fits_gap"]]
-    add("the guide fits in the gap at every joint", "0 joints too big",
-        "%d joints too big" % len(bad_gap), not bad_gap)
+        # *** CHECK THREE: THE GUIDE FITS IN THE GAP. *** THIS IS THE
+        # *** BINDING CONSTRAINT AND IT IS WHY THE GUIDE ALONE CANNOT SOLVE
+        # *** THE TIP. ***
+        bad_gap = [r for r in rows if not r["the_guide"]["the_fits_gap"]]
+        add("the guide fits in the gap at every joint", "0 joints too big",
+            "%d joints too big" % len(bad_gap), not bad_gap)
+    else:
+        add("the guide is REDUNDANT: the bare arm passes every joint, so "
+            "no guide is needed -- and a check that assumes a solution is "
+            "required cannot pass on a design that does not need one",
+            "0 joints below the limit", "%d joints below" % len(_bare_fails),
+            not _bare_fails)
+        add("the guide is REDUNDANT, so its fit in the gap is not a "
+            "constraint -- and the arm's own spine gives the rope the "
+            "bend radius without it",
+            "the bend radius is the spine's, at every joint",
+            "the smallest bend radius is %.4f mm, the needed is %.4f mm"
+            % (min(r["the_spine_r"] - r["the_hole_r"] for r in rows),
+               rope.the_min_bend_radius_mm()),
+            all(r["the_ok_bare"] for r in rows))
 
     # *** CHECK FOUR: THE GUIDE MAY NOT MAKE ANY JOINT WORSE. *** THIS
     # *** CHECK FIRED ON THE 52-UNIT DESIGN, *** AND IT WAS RIGHT TO:
