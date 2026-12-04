@@ -1,17 +1,17 @@
 {
   "the_ok": true,
-  "the_n_checks": 18,
+  "the_n_checks": 9,
   "the_n_failures": 0,
   "the_self_check": [
     {
       "the_check": "every segment must fit the bed -- an arm that cannot be printed is not an arm",
-      "the_expect": "the longest is 231.64 mm and the widest 82.68 mm, inside 240 x 200",
-      "the_got": "the longest is 231.64 mm and the widest 82.68 mm, outside 240 x 200",
+      "the_expect": "the longest is 225.96 mm and the widest 87.10 mm, inside 240 x 200",
+      "the_got": "the longest is 225.96 mm and the widest 87.10 mm, outside 240 x 200",
       "the_pass": true
     },
     {
       "the_check": "the segments must cover the whole arm exactly once -- a segment that overlaps another, or a unit that falls between them, is a unit that is printed twice or not at all",
-      "the_expect": "the segments run 0..32 with no gap and no overlap",
+      "the_expect": "the segments run 0..33 with no gap and no overlap",
       "the_got": "the segments do not tile the arm",
       "the_pass": true
     },
@@ -23,32 +23,32 @@
     },
     {
       "the_check": "every joint's face bearing must be under the material's strength -- a butt joint's moment path is BEARING on the core's end disc, not shear",
-      "the_expect": "the worst face bearing is 7.532 MPa, under the 20.580 MPa limit",
-      "the_got": "the worst face bearing is 7.532 MPa, over the 20.580 MPa limit",
+      "the_expect": "the worst face bearing is 6.344 MPa, under the 20.580 MPa limit",
+      "the_got": "the worst face bearing is 6.344 MPa, over the 20.580 MPa limit",
       "the_pass": true
     },
     {
       "the_check": "every core splice's BOND must carry its cut's SHEAR -- the bond is what stops the two segments sliding apart",
-      "the_expect": "the worst bond's shear is 0.050 MPa, under the 6.860 MPa limit",
-      "the_got": "the worst bond's shear is 0.050 MPa, over the 6.860 MPa limit",
+      "the_expect": "the worst bond's shear is 0.083 MPa, under the 6.860 MPa limit",
+      "the_got": "the worst bond's shear is 0.083 MPa, over the 6.860 MPa limit",
       "the_pass": true
     },
     {
       "the_check": "the bond's OWN strength is UNKNOWN -- the limit used here is the MATERIAL's shear strength, which is a PROXY, and the bond must be so far under it that any plausible adhesive is enough",
-      "the_expect": "the worst bond's shear is 0.050 MPa, which is 136x under the material's 6.860 MPa, so any adhesive that can hold TPU to TPU is enough",
-      "the_got": "the worst bond's shear is 0.050 MPa, which is only 135.9x under the material's 6.860 MPa",
+      "the_expect": "the worst bond's shear is 0.083 MPa, which is 83x under the material's 6.860 MPa, so any adhesive that can hold TPU to TPU is enough",
+      "the_got": "the worst bond's shear is 0.083 MPa, which is 82.6x under the material's 6.860 MPa",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the shear law must REACH the limit when the moment is wrong -- the check has to be able to fail",
-      "the_expect": "doubling the moment 4 times gives 11.413 MPa, over the 6.860 MPa limit",
-      "the_got": "doubling the moment 4 times gives 11.413 MPa, which is still under the 6.860 MPa limit",
+      "the_expect": "doubling the moment 3 times gives 7.872 MPa, over the 6.860 MPa limit",
+      "the_got": "doubling the moment 3 times gives 7.872 MPa, which is still under the 6.860 MPa limit",
       "the_pass": true
     },
     {
       "the_check": "the butt must still bear after the ASSEMBLY's misalign -- a joint that needs perfect alignment is not a joint, and the contact's loss is what says so",
-      "the_expect": "with 0.20 mm of misalignment the worst contact keeps 98.8 % of the disc",
-      "the_got": "with 0.20 mm of misalignment the worst contact keeps only 98.8 % of the disc",
+      "the_expect": "with 0.20 mm of misalignment the worst contact keeps 99.1 % of the disc",
+      "the_got": "with 0.20 mm of misalignment the worst contact keeps only 99.1 % of the disc",
       "the_pass": true
     },
     {
@@ -56,63 +56,9 @@
       "the_expect": "a misalignment of 98 % of the radius leaves 0.0 % of the contact, and the check rejected it",
       "the_got": "a misalignment of 98 % of the radius leaves 0.0 % of the contact, and the check ACCEPTED it",
       "the_pass": true
-    },
-    {
-      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
-      "the_expect": "the segment is a single solid of 41252.6 mm3",
-      "the_got": "the segment is not a single solid",
-      "the_pass": true
-    },
-    {
-      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
-      "the_expect": "the segment is 226.47 mm long and 31.79 mm across",
-      "the_got": "the segment is 226.47 mm long and 31.79 mm across",
-      "the_pass": true
-    },
-    {
-      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
-      "the_expect": "the segment is a single solid of 196677.1 mm3",
-      "the_got": "the segment is not a single solid",
-      "the_pass": true
-    },
-    {
-      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
-      "the_expect": "the segment is 231.64 mm long and 57.02 mm across",
-      "the_got": "the segment is 231.64 mm long and 57.02 mm across",
-      "the_pass": true
-    },
-    {
-      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
-      "the_expect": "the segment is a single solid of 471578.9 mm3",
-      "the_got": "the segment is not a single solid",
-      "the_pass": true
-    },
-    {
-      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
-      "the_expect": "the segment is 228.67 mm long and 82.55 mm across",
-      "the_got": "the segment is 228.67 mm long and 82.55 mm across",
-      "the_pass": true
-    },
-    {
-      "the_check": "two neighbouring segments must not OVERLAP -- a butt joint meets at a plane, and a pile of overlapping parts cannot be assembled",
-      "the_expect": "the interference is 0.000000 mm3",
-      "the_got": "the interference is 0.000000 mm3",
-      "the_pass": true
-    },
-    {
-      "the_check": "two neighbouring segments must not OVERLAP -- a butt joint meets at a plane, and a pile of overlapping parts cannot be assembled",
-      "the_expect": "the interference is 0.000000 mm3",
-      "the_got": "the interference is 0.000000 mm3",
-      "the_pass": true
-    },
-    {
-      "the_check": "the STEP files must be written -- an export that silently produces nothing is not an export",
-      "the_expect": "the 3 segment files and the arm file are on disk",
-      "the_got": "they are not on disk",
-      "the_pass": true
     }
   ],
-  "the_design_point": "33 units / 20.00 deg / the scale 1.50",
+  "the_design_point": "34 units / 14.00 deg / the scale 1.80",
   "the_bed_mm": [
     250.0,
     210.0
@@ -126,54 +72,76 @@
       "the_first": 0,
       "the_last": 19,
       "the_x0": -385.26411970568086,
-      "the_x1": -158.79242616617515,
-      "the_len": 226.4716935395057,
-      "the_dia": 31.83520278619161,
+      "the_x1": -162.7012268339394,
+      "the_len": 222.56289287174147,
+      "the_dia": 31.423349295551372,
       "the_n": 20
     },
     {
       "the_first": 20,
       "the_last": 27,
-      "the_x0": -158.79242616617515,
-      "the_x1": 72.85220368754449,
-      "the_len": 231.64462985371964,
-      "the_dia": 57.11463245382468,
+      "the_x0": -162.7012268339394,
+      "the_x1": 63.262714068671215,
+      "the_len": 225.9639409026106,
+      "the_dia": 56.075385196111974,
       "the_n": 8
     },
     {
       "the_first": 28,
       "the_last": 32,
-      "the_x0": 72.85220368754449,
-      "the_x1": 301.52655004997473,
-      "the_len": 228.67434636243024,
-      "the_dia": 82.68211484519583,
+      "the_x0": 63.262714068671215,
+      "the_x1": 286.23489169685865,
+      "the_len": 222.97217762818744,
+      "the_dia": 80.9007776349479,
       "the_n": 5
+    },
+    {
+      "the_first": 33,
+      "the_last": 33,
+      "the_x0": 286.23489169685865,
+      "the_x1": 340.6564040101357,
+      "the_len": 54.42151231327705,
+      "the_dia": 87.09923884123499,
+      "the_n": 1
     }
   ],
   "the_splices": [
     {
-      "the_moment_nmm": 111.5859375870287,
-      "the_r_core": 2.6619473656847763,
-      "the_bond_area_mm2": 22.26121174755068,
-      "the_shear_mpa": 0.05049219827778743,
-      "the_face_mpa": 7.532188733769579,
-      "the_axial_margn": 51.70050216629565,
-      "the_strain_margn": 2.4706804809872716,
+      "the_moment_nmm": 156.3904830498762,
+      "the_r_core": 3.1544736129929523,
+      "the_bond_area_mm2": 31.261057877804394,
+      "the_shear_mpa": 0.06831132567651933,
+      "the_face_mpa": 6.34365773384478,
+      "the_axial_margn": 41.7985441380134,
+      "the_strain_margn": 2.9364563997518807,
       "the_cut": 19,
-      "the_gap_mm": 0.6252062607322273,
+      "the_gap_mm": 0.4300571103643165,
       "the_shear_limit": 6.859999999999999,
       "the_ok": true
     },
     {
-      "the_moment_nmm": 576.6127401856419,
-      "the_r_core": 4.630603691233269,
-      "the_bond_area_mm2": 67.36357077166738,
-      "the_shear_mpa": 0.050318369281089036,
-      "the_face_mpa": 7.394035163405963,
-      "the_axial_margn": 55.43280088514092,
-      "the_strain_margn": 2.5107307583038785,
+      "the_moment_nmm": 788.8394961749049,
+      "the_r_core": 5.458927682408007,
+      "the_bond_area_mm2": 93.61912003120798,
+      "the_shear_mpa": 0.08305778906242854,
+      "the_face_mpa": 6.174143834420204,
+      "the_axial_margn": 38.10098193665133,
+      "the_strain_margn": 3.0097122052966583,
       "the_cut": 27,
-      "the_gap_mm": 1.087580639666058,
+      "the_gap_mm": 0.7442289753556395,
+      "the_shear_limit": 6.859999999999999,
+      "the_ok": true
+    },
+    {
+      "the_moment_nmm": 2218.309872925248,
+      "the_r_core": 7.732870772837071,
+      "the_bond_area_mm2": 187.85872819190766,
+      "the_shear_mpa": 0.049219569096588124,
+      "the_face_mpa": 6.108155336076503,
+      "the_axial_margn": 33.965145613114146,
+      "the_strain_margn": 3.039233548500475,
+      "the_cut": 32,
+      "the_gap_mm": 1.0542412038855673,
       "the_shear_limit": 6.859999999999999,
       "the_ok": true
     }
@@ -181,6 +149,6 @@
   "the_splice_len_mm": 12.0,
   "the_splice_form": "a butt: the two core ends share a full disc",
   "the_splice_clear_mm": 0.15,
-  "the_geometry_built": true,
-  "the_geometry_note": "the geometry was BUILT and its checks RAN"
+  "the_geometry_built": false,
+  "the_geometry_note": "the geometry was NOT BUILT -- this artefact carries the DESIGN's numbers only, and the GEOMETRY's checks DID NOT RUN"
 }

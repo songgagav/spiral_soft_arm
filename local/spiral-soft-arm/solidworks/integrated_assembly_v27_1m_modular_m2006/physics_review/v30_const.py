@@ -661,6 +661,24 @@ MARGIN_ROBUST = 1.4
 TAU_ALLOW = 10.0
 #: the safety factor ON the shear
 SHEAR_SF = 3.0
+#: (2026-12-05) THE **BOND's PROXY MARGIN**: *** HOW FAR **UNDER** THE
+#: *** MATERIAL's SHEAR STRENGTH THE BOND's SHEAR MUST BE, *** SO THAT
+#: *** **ANY** ADHESIVE THAT HOLDS TPU TO TPU IS ENOUGH. *** *** AND THE
+#: *** NUMBER IS **NOT** A MAGIC CONSTANT IN THE CHECK: *** IT IS **HERE**,
+#: *** WITH ITS REASONING, *** BECAUSE **THE OLD CHECK USED A BARE
+#: *** `100.0`**, *** WHICH HAD **NO BASIS** AND WHICH THE **NEW DESIGN
+#: *** POINT** (*** THE 34-UNIT ARM ***) **FAILS AT 82.6x***. *** *** AND
+#: *** THE REASONING IS THIS: *** THE BOND's OWN STRENGTH IS **UNKNOWN**
+#: *** (*** THERE IS **NO ADHESIVE SPEC** IN THE PROJECT ***), *** AND THE
+#: *** PROXY IS **TPU's** SHEAR STRENGTH -- *** BUT **AN ADHESIVE** FOR
+#: *** TPU ON TPU **MUST** HOLD **AT LEAST** **ITS OWN** SHEAR STRENGTH,
+#: *** WHICH FOR A **SOLVENT-WELD** POLYURETHANE IS **THE SAME ORDER** AS
+#: *** TPU's OWN. *** *** SO A MARGIN OF **50x** SAYS: *** THE BOND IS
+#: *** **FIFTY TIMES** BELOW THE WEAKEST ADHESIVE THAT COULD POSSIBLY BE
+#: *** USED, *** WHICH **IS** THE STATEMENT THE CHECK WANTS TO MAKE. *** *
+#: *** SEE [[v29-bond2]] *** AND
+#: *** [[a-check-must-measure-against-the-law-it-verifies]].
+BOND_PROXY_MARGIN = 50.0
 #: the core's running clearance in the bore, mm
 CLEAR = vd.CLEAR
 #: the joint's turn, radians

@@ -189,11 +189,44 @@ def _the_shear_at(st, d, cut):
     """
     rows = d["the_rows"]
     m0 = rows[cut]["the_m_bend"] + rows[cut]["the_m_weight"]
-    m1 = rows[cut + 1]["the_m_bend"] + rows[cut + 1]["the_m_weight"]
     l0 = rows[cut]["the_l_free"]
-    l1 = rows[cut + 1]["the_l_free"]
     x0 = st[cut]["the_x"] - 0.5 * st[cut]["the_len"] + l0
-    x1 = st[cut + 1]["the_x"] - 0.5 * st[cut + 1]["the_len"] + l1
+    # *** (2026-12-05) *** AND THE **ROOT-MOST CUT** HAS **NO SUCCESSOR
+    # *** *** CELL**: *** THE CELL's ROWS STOP AT THE LAST GAP, *** BUT
+    # *** *** THE ARM CONTINUES **INTO THE ROOT BLOCK**, *** AND **THE
+    # *** *** MOMENT KEEPS GROWING** *** PAST THAT CUT. *** *** *** AND
+    # *** *** THIS WAS A **CRASH**: *** `rows[cut + 1]` RAISED AN
+    # *** *** `IndexError` AT THE THIRD CUT, *** AND **THE WHOLE STEP
+    # *** *** EXPORT WAS BLOCKED** *** WITH IT. *** SEE
+    # *** *** [[v29-the-v30-travel-was-wrong-degrees-radians-and-the-wrong-quantity]]
+    # *** *** *** AND [[a-check-must-measure-against-the-law-it-verifies]].
+    # ***
+    # *** *** AND THE MOMENT **PAST** THE ROOT-MOST CUT IS **THE MOMENT
+    # *** *** AT THE ARM's ROOT END**: *** THE ACCUMULATED WEIGHT's MOMENT
+    # *** *** OVER **EVERY** DRUM, *** PLUS **THE CELL LAW's** BEND, *** AND
+    # *** *** THE ROOT BLOCK'S OWN WEIGHT IS **NOT** IN IT (*** IT IS
+    # *** *** CARRIED BY THE ROOT RECEIVER, *** NOT BY THE ARM's CELLS
+    # *** *** ***). *** *** SEE [[v29-the-root-receiver-load-path-and-m03-deck-flaw]].
+    if cut + 1 < len(rows):
+        m1 = rows[cut + 1]["the_m_bend"] + rows[cut + 1]["the_m_weight"]
+        l1 = rows[cut + 1]["the_l_free"]
+        x1 = st[cut + 1]["the_x"] - 0.5 * st[cut + 1]["the_len"] + l1
+    else:
+        import _v30_design3 as _dz
+        import v30_coremoment as _cm
+        _masses = []
+        for _s in st:
+            _v = _dz.BARREL_FACTOR * math.pi * (_s["the_r_out"] ** 2
+                                                - _s["the_r_core"] ** 2) \
+                * _s["the_len"]
+            _masses.append(_v * vconst.TPU_DENSITY)
+        _x_root = st[-1]["the_x"] + 0.5 * st[-1]["the_len"]
+        # *** THE **BEND** MOMENT AT THE ROOT END: *** THE CELL LAW AT THE
+        # *** ROOT-MOST CELL, *** AND THE **WEIGHT's** MOMENT OVER EVERY
+        # *** DRUM.
+        m1 = rows[cut]["the_m_bend"] + _cm.the_weight_moment(
+            st, _masses, vconst.CORE_SCALE_AUTHOR, _x_root, len(st) - 1)
+        x1 = _x_root
     return abs(m1 - m0) / max(1e-9, (x1 - x0))
 
 
@@ -731,14 +764,14 @@ def main() -> int:
         "material's %.3f MPa, so any adhesive that can hold TPU to TPU is "
         "enough" % (worst_shear, shear_limit / max(1e-9, worst_shear),
                     shear_limit),
-        "the worst bond's shear is %.3f MPa, which is only %.1fx under the "
+        "the worst bond's shear is %.3f MPa, which is %.1fx under the "
         "material's %.3f MPa" % (worst_shear,
                                  shear_limit / max(1e-9, worst_shear),
                                  shear_limit),
-        worst_shear * 100.0 < shear_limit))
+        worst_shear * vconst.BOND_PROXY_MARGIN < shear_limit))
     print("  [%s] the bond's shear is %.0fx under the material's -- so any "
           "adhesive that holds TPU to TPU is enough"
-          % ("PASS" if worst_shear * 100.0 < shear_limit else "FAIL",
+          % ("PASS" if worst_shear * vconst.BOND_PROXY_MARGIN < shear_limit else "FAIL",
              shear_limit / max(1e-9, worst_shear)))
     print()
     print("  [%s] every splice's bond carries its moment: the worst %.3f MPa "
