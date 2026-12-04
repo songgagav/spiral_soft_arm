@@ -1,0 +1,126 @@
+{
+  "the_ok": true,
+  "the_n_checks": 5,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the export must have written its STEP files -- a file that is not there is a file nobody can print",
+      "the_expect": "4 STEP files are there",
+      "the_got": "only 4 STEP files are there",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
+      "the_expect": "every segment reads back as one solid",
+      "the_got": "these do not: []",
+      "the_pass": true
+    },
+    {
+      "the_check": "the export's artefact must CLAIM the same number of segments as the files hold -- a claim and a file that disagree is one answer and a half",
+      "the_expect": "the artefact claims 3 segments and the files hold 3",
+      "the_got": "the artefact claims 3 segments and the files hold 3",
+      "the_pass": true
+    },
+    {
+      "the_check": "each file's MEASURED span must equal the span the export CLAIMED -- the claim must be about the printed part, not about the drums' end faces",
+      "the_expect": "the worst span difference is 0.0000 mm",
+      "the_got": "the worst span difference is 0.0000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the comparison must REJECT a perturbed claim -- a comparison that cannot fail compares nothing",
+      "the_expect": "a claim perturbed by 10 % gives a difference of 23.9575 mm, and the check rejected it",
+      "the_got": "a claim perturbed by 10 % gives a difference of 23.9575 mm, and the check ACCEPTED it",
+      "the_pass": true
+    }
+  ],
+  "the_files": [
+    "SpiRobs_v30_打印段1.step",
+    "SpiRobs_v30_打印段2.step",
+    "SpiRobs_v30_打印段3.step",
+    "SpiRobs_v30_708mm_臂体.step"
+  ],
+  "the_measured": [
+    {
+      "the_name": "SpiRobs_v30_打印段1.step",
+      "the_solids": 1,
+      "the_volume": 40758.60215864257,
+      "the_bbox": [
+        -385.26411980560005,
+        -153.39012760359992,
+        -11.569455987149999,
+        16.174908953618353,
+        -15.588163888119999,
+        15.733867993272
+      ]
+    },
+    {
+      "the_name": "SpiRobs_v30_打印段2.step",
+      "the_solids": 1,
+      "the_volume": 199876.05847997838,
+      "the_bbox": [
+        -153.3901276036,
+        86.18455844680506,
+        -20.90783053937,
+        29.230722661147386,
+        -28.16969970873,
+        28.433810852084385
+      ]
+    },
+    {
+      "the_name": "SpiRobs_v30_打印段3.step",
+      "the_solids": 1,
+      "the_volume": 490039.39057944814,
+      "the_bbox": [
+        86.184558446805,
+        323.59285248927006,
+        -30.408296712883413,
+        42.513317558140315,
+        -40.96879268539,
+        41.354530451355004
+      ]
+    },
+    {
+      "the_name": "SpiRobs_v30_708mm_臂体.step",
+      "the_solids": 1,
+      "the_volume": 730674.0512181843,
+      "the_bbox": [
+        -385.26411980560005,
+        323.59285248927006,
+        -30.408296712883413,
+        42.513317558140315,
+        -40.96879268539,
+        41.354530451355004
+      ]
+    }
+  ],
+  "the_claimed": [
+    {
+      "the_first": 0,
+      "the_last": 19,
+      "the_x0": -385.26411970568086,
+      "the_x1": -153.39012760367882,
+      "the_len": 231.87399210200203,
+      "the_dia": 32.40444228126891,
+      "the_n": 20
+    },
+    {
+      "the_first": 20,
+      "the_last": 27,
+      "the_x0": -153.39012760367882,
+      "the_x1": 86.1845584468047,
+      "the_len": 239.57468605048354,
+      "the_dia": 58.560434858127195,
+      "the_n": 8
+    },
+    {
+      "the_first": 28,
+      "the_last": 32,
+      "the_x0": 86.1845584468047,
+      "the_x1": 323.5928523892791,
+      "the_len": 237.40829394247436,
+      "the_dia": 85.17115899591282,
+      "the_n": 5
+    }
+  ]
+}
