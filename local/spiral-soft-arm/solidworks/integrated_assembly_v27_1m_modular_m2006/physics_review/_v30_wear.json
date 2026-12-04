@@ -1,0 +1,312 @@
+{
+  "the_ok": true,
+  "the_n_checks": 9,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "WEAR must be the EARLIER limit -- or the audit is auditing the wrong number",
+      "the_expect": "the wear life < the bending life (1e+05 < 2e+05)",
+      "the_got": "the wear life 1e+05, the bending life 2e+05",
+      "the_pass": true
+    },
+    {
+      "the_check": "the slide must be MEASURED at every joint, and it must NOT be the same everywhere -- an assumed slide is the error the first draft of this module made",
+      "the_expect": "a measured slide per joint, with a spread above 1",
+      "the_got": "33 joints, the slide goes 1.0361 mm -> 10.9874 mm, a spread of 10.61x",
+      "the_pass": true
+    },
+    {
+      "the_check": "the worst contact must be at the ROOT, where the cord slides furthest -- and the tip is NOT the answer",
+      "the_expect": "the worst contact is a root-side contact",
+      "the_got": "the worst contact is `the guide-to-native-channel junction`",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** a cord that does not move at all must give an INFINITE life at every contact -- or the audit is not measuring the slide",
+      "the_expect": "every contact's life is infinite under the control",
+      "the_got": "the control's life spans infinity .. infinity",
+      "the_pass": true
+    },
+    {
+      "the_check": "the counterface must BITE: at the same slide, a rough counterface must give a quarter of the life a polished one does",
+      "the_expect": "the rough life is a quarter of the polished life",
+      "the_got": "the polished life 3333, the rough life 833",
+      "the_pass": true
+    },
+    {
+      "the_check": "the worst contact's life must be stated -- an audit that reports no worst case is not an audit",
+      "the_expect": "a life in cycles, stated",
+      "the_got": "the worst contact `the guide-to-native-channel junction` survives 833 cycles",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE RANKING MUST NOT DEPEND ON THE REFERENCE SLIDE: *** the absolute lives are scaled by the one assumption, but WHICH contact wears out first is a RATIO, and the reference cancels out of it",
+      "the_expect": "the same order at the reference and at 0.01 mm and 1000 mm",
+      "the_got": "the order is: the guide-to-nativ, the root's guide, the top plate's ob, the reel's tangent, the joints' unsupp, the drums' cable h",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** AND THE BENDING LAW MUST STILL HOLD: *** the ANCHOR -- the author's own arm -- must pass it, or the wear audit is auditing a cord that cannot bend",
+      "the_expect": "the author's worst d/D >= 6.0",
+      "the_got": "the author's worst d/D is 23.70",
+      "the_pass": true
+    },
+    {
+      "the_check": "and the cord must still FIT every channel -- a cord that is too thick for its channel wears the channel, not the cord",
+      "the_expect": "the passage's radius > 0.250 mm everywhere",
+      "the_got": "the smallest passage's radius is 0.5062 mm",
+      "the_pass": true
+    }
+  ],
+  "the_rope": "UHMWPE (超高分子量聚乙烯纤维)",
+  "the_cable_dia_mm": 0.5,
+  "the_wear_cycles": 110000.0,
+  "the_bending_cycles": 240000.0,
+  "the_slides": [
+    {
+      "the_joint": 0,
+      "the_open_mm": 5.233951111774073,
+      "the_curled_mm": 6.270008230886721,
+      "the_slide_mm": 1.0360571191126482
+    },
+    {
+      "the_joint": 1,
+      "the_open_mm": 5.616079049845756,
+      "the_curled_mm": 6.707717407423442,
+      "the_slide_mm": 1.0916383575776862
+    },
+    {
+      "the_joint": 2,
+      "the_open_mm": 6.036202427542747,
+      "the_curled_mm": 7.200748469980079,
+      "the_slide_mm": 1.1645460424373315
+    },
+    {
+      "the_joint": 3,
+      "the_open_mm": 6.491357115617908,
+      "the_curled_mm": 7.739335463342568,
+      "the_slide_mm": 1.2479783477246604
+    },
+    {
+      "the_joint": 4,
+      "the_open_mm": 6.982206299368566,
+      "the_curled_mm": 8.32205810042017,
+      "the_slide_mm": 1.339851801051604
+    },
+    {
+      "the_joint": 5,
+      "the_open_mm": 7.510632160469097,
+      "the_curled_mm": 8.950224305231108,
+      "the_slide_mm": 1.4395921447620115
+    },
+    {
+      "the_joint": 6,
+      "the_open_mm": 8.079156150693466,
+      "the_curled_mm": 9.626466515892233,
+      "the_slide_mm": 1.5473103651987667
+    },
+    {
+      "the_joint": 7,
+      "the_open_mm": 8.690718625402123,
+      "the_curled_mm": 10.354184443443337,
+      "the_slide_mm": 1.6634658180412139
+    },
+    {
+      "the_joint": 8,
+      "the_open_mm": 9.348578585695023,
+      "the_curled_mm": 11.13727640918455,
+      "the_slide_mm": 1.7886978234895263
+    },
+    {
+      "the_joint": 9,
+      "the_open_mm": 10.056271186243125,
+      "the_curled_mm": 11.980011749844031,
+      "the_slide_mm": 1.9237405636009068
+    },
+    {
+      "the_joint": 10,
+      "the_open_mm": 10.817597483834183,
+      "the_curled_mm": 12.886982036698111,
+      "the_slide_mm": 2.0693845528639283
+    },
+    {
+      "the_joint": 11,
+      "the_open_mm": 11.63663218272699,
+      "the_curled_mm": 13.863095708334386,
+      "the_slide_mm": 2.2264635256073966
+    },
+    {
+      "the_joint": 12,
+      "the_open_mm": 12.517741067581968,
+      "the_curled_mm": 14.913595436918396,
+      "the_slide_mm": 2.395854369336428
+    },
+    {
+      "the_joint": 13,
+      "the_open_mm": 13.465603633259722,
+      "the_curled_mm": 16.044087139277597,
+      "the_slide_mm": 2.578483506017875
+    },
+    {
+      "the_joint": 14,
+      "the_open_mm": 14.48523873586268,
+      "the_curled_mm": 17.260575371233784,
+      "the_slide_mm": 2.7753366353711044
+    },
+    {
+      "the_joint": 15,
+      "the_open_mm": 15.582032358655665,
+      "the_curled_mm": 18.569503063757125,
+      "the_slide_mm": 2.98747070510146
+    },
+    {
+      "the_joint": 16,
+      "the_open_mm": 16.76176722567469,
+      "the_curled_mm": 19.97779523080959,
+      "the_slide_mm": 3.216028005134902
+    },
+    {
+      "the_joint": 17,
+      "the_open_mm": 18.030654296852457,
+      "the_curled_mm": 21.49290713909499,
+      "the_slide_mm": 3.462252842242531
+    },
+    {
+      "the_joint": 18,
+      "the_open_mm": 19.395366313044594,
+      "the_curled_mm": 23.12287791331336,
+      "the_slide_mm": 3.727511600268766
+    },
+    {
+      "the_joint": 19,
+      "the_open_mm": 20.863073617989922,
+      "the_curled_mm": 24.876390889359435,
+      "the_slide_mm": 4.013317271369512
+    },
+    {
+      "the_joint": 20,
+      "the_open_mm": 22.441482511521603,
+      "the_curled_mm": 26.76284234225574,
+      "the_slide_mm": 4.3213598307341385
+    },
+    {
+      "the_joint": 21,
+      "the_open_mm": 24.13887640503761,
+      "the_curled_mm": 28.79242056916443,
+      "the_slide_mm": 4.653544164126821
+    },
+    {
+      "the_joint": 22,
+      "the_open_mm": 25.96416006573578,
+      "the_curled_mm": 30.976197738821455,
+      "the_slide_mm": 5.0120376730856755
+    },
+    {
+      "the_joint": 23,
+      "the_open_mm": 27.92690725445153,
+      "the_curled_mm": 33.32623745553089,
+      "the_slide_mm": 5.399330201079355
+    },
+    {
+      "the_joint": 24,
+      "the_open_mm": 30.037412084842142,
+      "the_curled_mm": 35.85572165464752,
+      "the_slide_mm": 5.8183095698053755
+    },
+    {
+      "the_joint": 25,
+      "the_open_mm": 32.30674446232856,
+      "the_curled_mm": 38.57910127676998,
+      "the_slide_mm": 6.272356814441423
+    },
+    {
+      "the_joint": 26,
+      "the_open_mm": 34.74680994080429,
+      "the_curled_mm": 41.512276152226846,
+      "the_slide_mm": 6.765466211422556
+    },
+    {
+      "the_joint": 27,
+      "the_open_mm": 37.37041579354115,
+      "the_curled_mm": 44.672811711049896,
+      "the_slide_mm": 7.302395917508747
+    },
+    {
+      "the_joint": 28,
+      "the_open_mm": 40.191309153819624,
+      "the_curled_mm": 48.080177611376314,
+      "the_slide_mm": 7.88886845755669
+    },
+    {
+      "the_joint": 29,
+      "the_open_mm": 43.22505828676891,
+      "the_curled_mm": 51.75660675851454,
+      "the_slide_mm": 8.53154847174563
+    },
+    {
+      "the_joint": 30,
+      "the_open_mm": 46.469139631645675,
+      "the_curled_mm": 55.71378412891613,
+      "the_slide_mm": 9.244644497270457
+    },
+    {
+      "the_joint": 31,
+      "the_open_mm": 50.46852162407432,
+      "the_curled_mm": 60.35041780168588,
+      "the_slide_mm": 9.881896177611559
+    },
+    {
+      "the_joint": 32,
+      "the_open_mm": 55.08282625360193,
+      "the_curled_mm": 66.07026010110432,
+      "the_slide_mm": 10.987433847502395
+    }
+  ],
+  "the_total_slide_mm": 135.7741732302011,
+  "the_rows": [
+    {
+      "the_contact": "the reel's tangent point",
+      "the_counterface_factor": 1.0,
+      "the_slide_mm": 135.7741732302011,
+      "the_life_cycles": 3333.3333333333335,
+      "the_note": "the cord leaves a hard, smooth metal surface, and it leaves it ONCE per cycle -- the least wear"
+    },
+    {
+      "the_contact": "the top plate's oblique bore",
+      "the_counterface_factor": 2.0,
+      "the_slide_mm": 135.7741732302011,
+      "the_life_cycles": 1666.6666666666667,
+      "the_note": "printed TPU, and the axis is 33.0 mm long, and the cord SLIDES ALONG it -- a sliding contact against the 110e3 WEAR limit, not the bending limit"
+    },
+    {
+      "the_contact": "the root's guide",
+      "the_counterface_factor": 2.5,
+      "the_slide_mm": 135.7741732302011,
+      "the_life_cycles": 1333.3333333333335,
+      "the_note": "the cord's direction changes by 73.0 deg here, and a TURN adds the normal load on top of the slide's"
+    },
+    {
+      "the_contact": "the guide-to-native-channel junction",
+      "the_counterface_factor": 4.0,
+      "the_slide_mm": 135.7741732302011,
+      "the_life_cycles": 833.3333333333334,
+      "the_note": "the direction AND the section both change abruptly -- from a 4.2 mm passage to a 2.68 mm channel -- and this is the contact the v23 review flagged as PENDING"
+    },
+    {
+      "the_contact": "the drums' cable holes",
+      "the_counterface_factor": 3.0,
+      "the_slide_mm": 10.987433847502395,
+      "the_life_cycles": 13730.248079017463,
+      "the_note": "printed TPU, one per joint, and the hole's own axis is NOT the cord's path -- so the cord seeks the wall on every pass"
+    },
+    {
+      "the_contact": "the joints' unsupported gaps",
+      "the_counterface_factor": 3.5,
+      "the_slide_mm": 10.987433847502395,
+      "the_life_cycles": 11768.784067729253,
+      "the_note": "the cord is UNSUPPORTED here, so it unloads and re-seats on every pass -- the fatigue concentrates where nothing holds it"
+    }
+  ],
+  "the_worst": "the guide-to-native-channel junction",
+  "the_worst_life_cycles": 833.3333333333334
+}
