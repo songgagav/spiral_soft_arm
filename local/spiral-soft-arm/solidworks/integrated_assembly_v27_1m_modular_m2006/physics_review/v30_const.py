@@ -572,6 +572,13 @@ MU = v29_core.MU
 SPOOL_R = v29_core.SPOOL_R_MM
 #: TPU's density, g/mm^3
 TPU_DENSITY = 1.21e-3
+#: (2026-12-05) THE GRAVITY, IN m/s^2. *** AND IT IS **HERE**, *** AND NOT
+#: *** COPIED INTO A MODULE: *** THE WEIGHT's MOMENT IS **ONE OF THE TWO
+#: *** CONTRIBUTIONS** TO THE CORE's MOMENT BUDGET (*** SEE
+#: *** [[the-weight-must-fit-inside-the-cells-moment-budget]] ***), *** AND A
+#: *** SECOND COPY OF `9.80665` IS A SECOND COPY THAT CAN DISAGREE. *** ***
+#: *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+G = 9.80665
 #: a TPU shear strength, conservatively, MPa
 TAU_ALLOW = 10.0
 #: the safety factor ON the shear

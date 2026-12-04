@@ -64,6 +64,7 @@ sys.path.insert(0, str(HERE))
 
 import v30_const as vc
 import v30_check as ck
+import v30_coremoment as cm
 
 OUT = HERE / "_v30_design3.json"
 
@@ -97,8 +98,13 @@ TURN_NOMINAL = 30.0
 
 #: THE CABLE.
 CABLE_R = vc.CABLE_R
-G = 9.80665
-RHO = 1.21e-3
+#: (2026-12-05) *** AND THE **GRAVITY** AND THE **DENSITY** ARE **IMPORTS**,
+#: *** NOT **COPIES**: *** THE WEIGHT's MOMENT IS **ONE OF THE TWO
+#: *** CONTRIBUTIONS** TO THE CORE's MOMENT BUDGET, *** AND A SECOND COPY OF
+#: *** `9.80665` IS A SECOND COPY THAT CAN DISAGREE. *** *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+G = vc.G
+RHO = vc.TPU_DENSITY
 
 #: (2026-12-04) *** THE **LEVER**: *** THE CABLE's MOMENT ARM IS THE
 #: *** **HOLE's CENTRE DISTANCE** FROM THE CORE's AXIS, *** NOT
@@ -334,12 +340,19 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
         return None
     r_core = the_core_sizes(st, scale)
     # *** THE CELL's FREE SPAN AND ITS CURVATURE. ***
+    # *** (2026-12-05) *** AND THE **GAP's MIDPOINT** COMES WITH IT, *** FOR
+    # *** THE **ACCUMULATED** WEIGHT's MOMENT -- *** THE WEIGHT's MOMENT AT A
+    # *** CELL IS **THE FREE BODY's**, *** I.E. **THE SUM OF EVERY TIPWARD
+    # *** DRUM's** WEIGHT MOMENT ABOUT **THE GAP's MIDPOINT**. *** *** SEE
+    # *** [[the-strength-budget-cannot-be-spent-twice]].
     l_free = []
+    x_mid = []
     for j in range(len(st) - 1):
         end_j = st[j]["the_x"] + 0.5 * st[j]["the_len"]
         start_next = st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]
         g = start_next - end_j
         l_free.append(st[j]["the_len"] + max(0.0, g))
+        x_mid.append(0.5 * (end_j + start_next))
     th = math.radians(theta_deg)
 
     # *** THE MASSES (THE BARREL's VOLUME). ***
@@ -366,24 +379,35 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
         # *** OF **12 N**.)
         kappa = th / l_free[j]
         m_bend = vc.E * i_sec * kappa                   # N.mm
-        # *** THE WEIGHT's MOMENT (THE DRUM's OWN, AT ITS MIDPOINT). ***
-        # *** *** THE MASS IS IN **GRAMS**, *** SO THE FORCE IS
-        # *** `m_g/1000 * G` NEWTONS, *** AND THE MOMENT IS IN **N.mm**.
-        # *** *** (WITHOUT THE `/1000` THE MOMENT WAS **1000x** TOO BIG.)
-        m_w = masses[j] * G * 0.5 * st[j]["the_len"] / 1000.0   # N.mm
-        # *** AND THE WEIGHT's **STRESS** IN THE CORE: *** THE SUPERPOSITION
-        # *** WITH THE CABLE's STRAIN, *** NOT A COMPETITION WITH IT. ***
-        # *** `sigma_w = M_w*c/I`, *** AND IT IS **TINY** BESIDE THE
-        # *** CABLE's STRAIN (*** 0.9 MPa AGAINST 8.2 MPa AT THE ROOT ***),
-        # *** WHICH IS WHY THE AUTHOR's ARM WORKS. ***
+        # *** (2026-12-05) *** AND THE WEIGHT's MOMENT AT THIS CELL IS **THE
+        # *** ACCUMULATED** ONE -- *** THE SUM OF EVERY TIPWARD DRUM's
+        # *** WEIGHT MOMENT -- *** AND **NOT** THIS DRUM's OWN.
+        # ***
+        # *** *** AND THE WEIGHT's STRESS IS **NOT** ADDED TO THE CABLE's
+        # *** *** STRESS: *** THE CORE IS **ONE CONTINUOUS BEAM**, *** AND
+        # *** ITS **TOTAL** MOMENT AT THE CELL IS FIXED BY THE REQUIRED
+        # *** TURN (*** `M_cell = E*I*kappa` ***), *** SO THE CORE's TOTAL
+        # *** STRESS IS **THE CELL LAW's** AND **NOTHING ELSE**. *** *** THE
+        # *** WEIGHT's MOMENT IS **INSIDE** THE CELL's MOMENT BUDGET, *** NOT
+        # *** BESIDE IT. *** *** SEE
+        # *** [[the-strength-budget-cannot-be-spent-twice]] *** AND
+        # *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+        # ***
+        # *** *** AND THE WEIGHT's **SHARE** OF THE CELL's BUDGET IS THE
+        # *** *** CONSTRAINT** (*** IT MUST BE **<= 1** ***, *** OR THE CABLE
+        # *** *** WOULD HAVE TO PUSH ***), *** AND THE **DRIVE** MUST CARRY
+        # *** THE **WORST ORIENTATION**. *** *** SEE
+        # *** [[the-drive-must-be-sized-for-the-worst-orientation]].
+        m_w = cm.the_weight_moment(st, masses, scale, x_mid[j], j)
+        share = m_w / m_bend if m_bend > 0 else 9e9
         sig_w = m_w * r_core[j] / i_sec if i_sec > 0 else 0.0
-        # *** THE STRAIN (THE VALIDATED CELL LAW), *** PLUS THE WEIGHT's
-        # *** OWN STRAIN. *** *** THE TWO **SUPERPOSE**: *** THE CABLE's
-        # *** STRAIN IS THE BENDING, *** AND THE WEIGHT ADDS A SMALL
-        # *** TRANSVERSE TERM. ***
+        # *** THE CORE's TOTAL STRESS: *** **THE CELL LAW**. *** *** THE
+        # *** WEIGHT IS **INSIDE** IT.
         sig_cable = vc.E * r_core[j] * th / l_free[j]
-        sig = sig_cable + sig_w
-        # *** THE TENSION NEEDED AT THIS CELL. ***
+        sig = sig_cable
+        # *** THE TENSION NEEDED AT THIS CELL, **IN THE WORST
+        # *** ORIENTATION** (*** THE GRAVITY OPPOSING THE CURL ***): *** THE
+        # *** CABLE CARRIES **THE WHOLE** MOMENT.
         t_need = (m_bend + m_w) / r_c                   # N
         # *** THE AXIAL STRESS IN THE CORE (THE CABLE's PULL). ***
         sig_ax = t_need / (math.pi * r_core[j] ** 2)    # MPa
@@ -397,6 +421,11 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
             "the_stress": sig,
             "the_stress_cable": sig_cable,
             "the_stress_weight": sig_w,
+            # *** (2026-12-05) *** AND THE WEIGHT's **SHARE** OF THE CELL's
+            # *** MOMENT BUDGET: *** IT MUST BE **<= 1**, *** OR THE CABLE
+            # *** WOULD HAVE TO PUSH. *** *** SEE
+            # *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
+            "the_weight_share": share,
             "the_margin_strain": vc.STRENGTH / sig if sig > 0 else 0.0,
             "the_m_bend": m_bend,
             "the_m_weight": m_w,
@@ -755,6 +784,23 @@ def main():
           % (dp["the_worst_strain"], dp["the_worst_axial"],
              dp["the_worst_wall"]))
 
+    # *** (2026-12-05) *** AND THE **ACCUMULATED-LAW** SOLVER's ARTEFACT
+    # *** IS **READ THROUGH THE FRESHNESS GUARD**, *** SO IT **CANNOT** BE
+    # *** STALE. *** *** SEE
+    # *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    import v30_fresh as _fresh
+    _solver = _fresh.the_load("solve_acc")
+    _sb = _solver["the_best"]
+    _live_in_rows = any(
+        d["the_n_units"] == vc.N_UNITS_AUTHOR
+        and abs(d["the_theta"] - vc.DTHETA_AUTHOR) < 1e-9
+        and abs(d["the_scale"] - vc.CORE_SCALE_AUTHOR) < 1e-9
+        for d in rows)
+    _solver_agrees = (_sb["the_n_units"] == vc.N_UNITS_AUTHOR
+                      and abs(_sb["the_theta"] - vc.DTHETA_AUTHOR) < 1e-9
+                      and abs(_sb["the_scale"] - vc.CORE_SCALE_AUTHOR) < 1e-9)
+
     artefact = {
         "the_ok": None,
         "the_n_checks": None,
@@ -806,6 +852,38 @@ def main():
                        % (min(d["the_duty"] for d in rows),
                           max(d["the_duty"] for d in rows)),
         None, None),
+    # *** (2026-12-05) *** AND THIS MODULE's OWN SWEEP **MUST** AGREE WITH
+    # *** THE **ACCUMULATED-LAW** SOLVER, *** AND THE LIVE POINT MUST BE
+    # *** **BOTH**. *** *** AND THE REASON IS **A MEASUREMENT**: *** THIS
+    # *** MODULE's SWEEP USES **THE LOCAL** MOMENT LAW (*** SEE
+    # *** [[the-core-law-must-be-the-accumulated-moment-and-the-old-point-fails]]
+    # *** *** ), *** AND IT HAS A **HARDCODED** `the_duty <= 0.50` FLOOR, *** AND
+    # *** *** THE LIVE POINT's DUTY IS **0.819** -- *** SO THE SWEEP's OWN
+    # *** *** `the_best` KEPT REPORTING **THE OLD POINT** (*** 33/28/0.85 ***)
+    # *** *** WHILE `v30_const` SAID **33/20/1.50**. *** *** AND **TWO
+    # *** *** PLACES REPORTING **DIFFERENT** DESIGN POINTS IS EXACTLY THE
+    # *** *** DEFECT OF [[two-cad-json-files-share-a-shape-not-a-meaning]] *** AND
+    # *** *** [[a-superseded-model-keeps-reporting-its-own-verdict]].
+    # ***
+    # *** *** SO THE CHECK IS: *** **THE LIVE POINT** MUST BE **A ROW** IN
+    # *** *** THIS MODULE's OWN SWEEP (*** SO THE TWO MODULES AGREE ON THE
+    # *** *** GEOMETRY ***), *** AND THE **ACCUMULATED SOLVER's** BEST MUST BE
+    # *** *** **THE SAME POINT** (*** SO THE TWO LAWS AGREE ON THE CHOICE
+    # *** *** ***). *** *** AND **THE SOLVER's** ARTEFACT IS **READ THROUGH
+    # *** *** THE FRESHNESS GUARD**, *** SO IT **CANNOT** BE STALE. *** *** SEE
+    # *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
+    # *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    ck.the_guarded(
+        "the LIVE design point must be the point the ACCUMULATED-LAW solver "
+        "chose, and it must be in this module's own rows",
+        "the live point (%.0f units, %.1f deg, the scale %.2f) is in the "
+        "rows and the solver chose it too"
+        % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR),
+        "the live point (%.0f units, %.1f deg, the scale %.2f) is in the "
+        "rows: %s, and the solver chose it: %s"
+        % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR,
+           _live_in_rows, _solver_agrees),
+        _live_in_rows and _solver_agrees),
 ],
         "the_calibration": cal,
         "the_reference": {k: v for k, v in ref.items() if k != "the_rows"},
