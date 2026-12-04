@@ -188,7 +188,7 @@ def main():
     print("  *** EVERYTHING TIPWARD OF IT, *** TIMES ITS LEVER. ***")
     print()
     d = json.load(io.open(HERE / "_v30_author3cable.json", encoding="utf-8"))
-    k, c0 = 0.005666, 2.674308
+    k, c0 = vc.K_CORE, vc.C_CORE
     theta = math.radians(30.0)
 
     # *** THE MASSES AND THE LEVERS, IN THE TIP-WARD ORDER. ***
