@@ -923,6 +923,22 @@ def main() -> int:
         "the_splice_len_mm": SPLICE_LEN_MM,
         "the_splice_form": "a butt: the two core ends share a full disc",
         "the_splice_clear_mm": SPLICE_CLEAR_MM,
+        # *** (2026-12-05) *** AND THE ARTEFACT MUST SAY **WHETHER ITS
+        # *** GEOMETRY WAS BUILT**. *** *** A RUN WITH `--no-geometry` MAKES
+        # *** **THE SAME** ARTEFACT -- *** THE SEGMENTATION, THE SPLICES,
+        # *** *** AND **THE VERDICT** ARE **ALL** FROM **THE DESIGN** -- *** BUT
+        # *** *** THE **GEOMETRY CHECKS** (*** ONE SOLID, THE INTERFERENCE,
+        # *** *** THE BED ***) **DID NOT RUN**. *** *** AND AN ARTEFACT THAT
+        # *** *** DOES NOT SAY SO IS **A VERDICT THAT LOOKS LIKE IT COVERS
+        # *** *** MORE THAN IT DOES**. *** *** SEE
+        # *** *** [[every-artefact-must-carry-the-same-three-keys]] *** AND
+        # *** *** [[a-check-that-is-not-counted-is-not-a-check]].
+        "the_geometry_built": (not args.no_geometry),
+        "the_geometry_note": ("the geometry was BUILT and its checks RAN"
+                              if not args.no_geometry else
+                              "the geometry was NOT BUILT -- this artefact "
+                              "carries the DESIGN's numbers only, and the "
+                              "GEOMETRY's checks DID NOT RUN"),
         "the_ok": all(x["the_pass"] for x in notes),
     })
     ck.the_tally(artefact)

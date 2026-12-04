@@ -297,6 +297,24 @@ if __name__ == "__main__":
     for prod in ("layout", "solve", "core", "moment", "cad", "drum",
                  "hollow", "kinematics", "spine", "feasibility"):
         the_check(notes, prod)
+    # *** (2026-12-05) *** AND THE **LIVE** BRANCH's ARTEFACTS. *** *** THE
+    # *** LIST ABOVE IS **THE DEAD BRANCH's** (*** THE CURVED-CORE TOPOLOGY
+    # *** ***), *** AND THE **LIVE** BRANCH (*** THE AUTHOR's ARCHITECTURE
+    # *** ***) PRODUCES **THREE** ARTEFACTS THAT **NOBODY WAS CHECKING FOR
+    # *** *** FRESHNESS**: *** THE SEGMENTATION, *** THE READ-BACK, *** AND
+    # *** *** THE CABLE HOLE. *** *** AND A STALE ONE IS **A WRONG ANSWER
+    # *** *** THAT LOOKS RIGHT** (*** SEE
+    # *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]]
+    # *** *** ***), *** SO THE LIVE BRANCH WAS **THE ONE THAT COULD NOT GO
+    # *** *** STALE WITHOUT ANYBODY NOTICING**. *** *** AND THE AUTHOR
+    # *** *** ARM PRODUCER IS **`v30_author_export.py`**, *** SO ITS
+    # *** *** ARTEFACT IS **`_v30_author_export.json`** -- *** BUT THE
+    # *** *** SEGMENTATION WRITES **`_v30_author_segments.json`**, *** SO
+    # *** *** THE ARTEFACT's NAME IS GIVEN EXPLICITLY. *** *** SEE
+    # *** *** [[the-artefacts-must-carry-the-designs-stamp]].
+    the_check(notes, "author_export", "_v30_author_segments.json")
+    the_check(notes, "author_artefact")
+    the_check(notes, "cablehole")
     # *** AND THE V29's CAD, WHICH THE BALLAST RE-WEIGH READS. *** It is
     # *** the V29's arm's mass and volume, and the ballast's whole job
     # *** is to weigh the arms AGAINST EACH OTHER. *** So a stale
