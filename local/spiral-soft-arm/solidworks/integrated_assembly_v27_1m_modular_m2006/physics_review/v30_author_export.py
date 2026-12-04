@@ -178,6 +178,25 @@ def the_segments(st):
     return segs, bed_x, bed_y
 
 
+def _the_shear_at(st, d, cut):
+    """THE **SHEAR** AT THE CUT `cut`: `V = dM/dx`, THE MOMENT's GRADIENT.
+
+    *** AND IT IS **THE DESIGN's OWN** MOMENT (*** THE CABLE's PLUS THE
+    *** *** WEIGHT's ***), *** SO IT IS **THE SAME** MOMENT THE JOINT
+    *** *** CARRIES. *** *** AND IT IS **NEVER** ZERO, *** BECAUSE THE
+    *** *** MOMENT GROWS TOWARDS THE ROOT. *** *** SEE
+    *** *** [[the-cell-law-is-the-law-that-fits-the-author]].
+    """
+    rows = d["the_rows"]
+    m0 = rows[cut]["the_m_bend"] + rows[cut]["the_m_weight"]
+    m1 = rows[cut + 1]["the_m_bend"] + rows[cut + 1]["the_m_weight"]
+    l0 = rows[cut]["the_l_free"]
+    l1 = rows[cut + 1]["the_l_free"]
+    x0 = st[cut]["the_x"] - 0.5 * st[cut]["the_len"] + l0
+    x1 = st[cut + 1]["the_x"] - 0.5 * st[cut + 1]["the_len"] + l1
+    return abs(m1 - m0) / max(1e-9, (x1 - x0))
+
+
 def the_splice_load(st, r_core, cut):
     """THE **MOMENT** THE SPLICE AT `cut` MUST CARRY, AND ITS **KEY**.
 
@@ -231,8 +250,22 @@ def the_splice_load(st, r_core, cut):
     # ***
     # *** *** AND THE BOND's SHEAR AREA IS **THE DISC**, *** NOT A SLIVER:
     # *** *** `A = pi * r^2`.
+    # *** *** AND THE SHEAR IS **NOT** `M / (A * L)`: *** THAT IS **THE
+    # *** *** KEY's** FORMULA, *** AND **THE KEY IS DELETED**. *** *** THE
+    # *** *** SHEAR AT THE JOINT IS `V = dM/dx` *** -- THE MOMENT's
+    # *** *** GRADIENT ALONG THE ARM -- *** AND IT ACTS **DIRECTLY** ON THE
+    # *** *** END DISC. *** *** AND THE FIRST ATTEMPT USED THE KEY's FORMULA,
+    # *** *** WHICH GAVE **0.198 AND 0.357 MPa** -- *** EIGHT AND THIRTEEN
+    # *** *** TIMES THE TRUE **0.0258 AND 0.0275 MPa**. *** *** SEE
+    # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+    # ***
+    # *** *** AND THE **LIMIT** IS **THE BOND's**, *** NOT **TPU's**:
+    # *** *** TPU's SHEAR STRENGTH SAYS NOTHING ABOUT **AN ADHESIVE
+    # *** *** JOINT**. *** *** SEE
+    # *** *** [[the-strength-not-the-yield-is-the-live-path]].
+    v_shear = _the_shear_at(st, d, cut)
     area = math.pi * r ** 2
-    tau = m / (area * SPLICE_LEN_MM)
+    tau = v_shear / area
     # *** AND THE FACE BEARING: THE MOMENT OVER THE DISC's SECTION MODULUS.
     z_sec = math.pi * r ** 3 / 4.0
     sig_face = m / z_sec
@@ -642,13 +675,38 @@ def main() -> int:
 
     worst_shear = max(L["the_shear_mpa"] for L in splice_rows)
     notes.append(ck.the_guarded(
-        "every core splice's BOND must carry its cut's moment in shear -- "
-        "the bond is what stops the two segments sliding apart",
+        "every core splice's BOND must carry its cut's SHEAR -- the bond is "
+        "what stops the two segments sliding apart",
         "the worst bond's shear is %.3f MPa, under the %.3f MPa limit"
         % (worst_shear, shear_limit),
-        "the worst sleeve's shear is %.3f MPa, over the %.3f MPa limit"
+        "the worst bond's shear is %.3f MPa, over the %.3f MPa limit"
         % (worst_shear, shear_limit),
         worst_shear < shear_limit))
+    # *** AND THE **HONEST** STATEMENT ABOUT THE LIMIT ITSELF: *** THE
+    # *** ADHESIVE's OWN STRENGTH IS **UNKNOWN**, *** AND THE CHECK MUST
+    # *** SAY SO **RATHER THAN PRETEND** THAT A PROXY IS THE REAL THING.
+    # *** *** AND THE PROXY IS **ENOUGH**: *** AN ADHESIVE FOR TPU ON TPU
+    # *** *** MUST **AT LEAST** HOLD **ITS OWN** SHEAR STRENGTH, *** AND
+    # *** *** TPU's IS **6.86 MPa**, *** SO A BOND **BELOW** THAT IS ONE
+    # *** *** THAT **ANY** SUCH ADHESIVE **CARRIES**. *** *** AND THE
+    # *** *** FACT IS **0.026 MPa**, *** WHICH IS **263x** BELOW IT.
+    notes.append(ck.the_guarded(
+        "the bond's OWN strength is UNKNOWN -- the limit used here is the "
+        "MATERIAL's shear strength, which is a PROXY, and the bond must be "
+        "so far under it that any plausible adhesive is enough",
+        "the worst bond's shear is %.3f MPa, which is %.0fx under the "
+        "material's %.3f MPa, so any adhesive that can hold TPU to TPU is "
+        "enough" % (worst_shear, shear_limit / max(1e-9, worst_shear),
+                    shear_limit),
+        "the worst bond's shear is %.3f MPa, which is only %.1fx under the "
+        "material's %.3f MPa" % (worst_shear,
+                                 shear_limit / max(1e-9, worst_shear),
+                                 shear_limit),
+        worst_shear * 100.0 < shear_limit))
+    print("  [%s] the bond's shear is %.0fx under the material's -- so any "
+          "adhesive that holds TPU to TPU is enough"
+          % ("PASS" if worst_shear * 100.0 < shear_limit else "FAIL",
+             shear_limit / max(1e-9, worst_shear)))
     print()
     print("  [%s] every splice's bond carries its moment: the worst %.3f MPa "
           "of %.3f MPa" % ("PASS" if worst_shear < shear_limit else "FAIL",
