@@ -182,6 +182,60 @@ def main() -> int:
           % ("PASS" if tip_r >= fil_r else "FAIL", tip_r, fil_r,
              rope.CABLE_DIA))
 
+    # ---- AND THE **ASSEMBLY**: THE ROPE MUST BE ABLE TO GET IN AND OUT --
+    # *** *** AND THIS IS **THE CHECK THAT MATTERS FOR THE PRINT SPLICE**:
+    # *** *** THE GROOVE IS **OPEN ONLY AT THE DRUM's ENDS** (*** IN THE
+    # *** *** TAPERS THE HOLE IS **OUTSIDE THE MATERIAL** ENTIRELY ***), *** AND
+    # *** *** SO **THE ROPE ENTERS AT ONE END FACE AND LEAVES AT THE OTHER**.
+    # *** *** AND **THE SPLICE CUTS THE ARM INTO THREE**, *** SO **EACH
+    # *** *** SEGMENT NEEDS ITS OWN PIECE OF ROPE**, *** AND THE PIECES ARE
+    # *** *** JOINED **AT THE SPLICE**. *** *** THAT IS **THE ASSEMBLY
+    # *** *** CONSEQUENCE** OF THE SPLICE, *** AND IT IS **NOT** A DEFECT: *** THE
+    # *** *** ROPE IS **A CONSUMABLE**, *** AND THE SPLICE MAKES IT **THREE
+    # *** *** PIECES INSTEAD OF ONE**. *** *** SEE
+    # *** *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
+    # ***
+    # *** *** AND THE CHECK: *** AT EVERY **END FACE** OF EVERY **SEGMENT**
+    # *** *** (*** THE TWO SPLICES AND THE ARM's TWO ENDS ***), *** THE GROOVE
+    # *** *** MUST BE **OPEN** -- *** I.E. THE HOLE's CENTRE MUST LIE **OUTSIDE**
+    # *** *** THE DRUM's MATERIAL AT THAT END. *** *** A CLOSED GROOVE AT AN
+    # *** *** END FACE IS **AN ARM THAT CANNOT BE THREADED**.
+    _ends = []
+    for _cut in (19, 27):
+        _ends.append((_cut, "the splice %d" % _cut, 1.0))
+        _ends.append((_cut + 1, "the splice %d" % _cut, 0.0))
+    _ends.append((0, "the tip end", 0.0))
+    _ends.append((len(st) - 1, "the root end", 1.0))
+    _blocked = []
+    for _j, _lab, _f in _ends:
+        _s = st[_j]
+        _L = _s["the_len"]
+        _x = _s["the_x"] - 0.5 * _L + _f * _L
+        _ro = aa.the_barrel_radius(_s["the_r_out"], rc[_j], _f * _L, _L)
+        _c = vconst.the_cable_moment_arm(_x)
+        _rh = vconst.the_cable_hole_radius(_x)
+        # *** THE GROOVE IS **OPEN** WHEN THE HOLE LIES **OUTSIDE** THE
+        # *** MATERIAL: *** `c - rh >= r_out`. *** *** AND IT IS **CLOSED**
+        # *** ONLY WHEN THE HOLE LIES **ENTIRELY INSIDE**: *** `c + rh <=
+        # *** r_out`. *** *** (THE FIRST ATTEMPT OF THIS CHECK HAD THE TWO
+        # *** *** **BACKWARDS**, *** AND IT REPORTED **SIX CLOSED END
+        # *** *** FACES** WHERE EVERY ONE OF THEM IS **OPEN**.)
+        if not (_c - _rh >= _ro):
+            _blocked.append("%s (the unit %d): the groove is CLOSED, the hole "
+                            "centre %.3f and r %.3f against a drum of %.3f"
+                            % (_lab, _j, _c, _rh, _ro))
+    notes.append(ck.the_guarded(
+        "the rope must be able to get IN and OUT at every end face -- the "
+        "groove is open only at the drum's ends, so a closed groove at an "
+        "end face is an arm that cannot be threaded",
+        "every end face has an open groove",
+        "these end faces are closed: %s" % ("; ".join(_blocked)),
+        not _blocked))
+    print("  [%s] every end face has an open groove for the rope"
+          % ("PASS" if not _blocked else "FAIL"))
+    for _b in _blocked:
+        print("        %s" % _b)
+
     artefact = ck.the_artefact(notes, **{
         "the_units": list(THE_UNITS),
         "the_rows": rows,

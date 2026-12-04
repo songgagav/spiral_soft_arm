@@ -1,6 +1,6 @@
 {
   "the_ok": true,
-  "the_n_checks": 3,
+  "the_n_checks": 4,
   "the_n_failures": 0,
   "the_self_check": [
     {
@@ -19,6 +19,12 @@
       "the_check": "the tip's cable hole must pass the project's OWN rope -- the author's 0.537 mm hole passed HIS line, and ours is thinner",
       "the_expect": "the tip's hole is 0.5366 mm in radius and the rope needs 0.2500 mm",
       "the_got": "the tip's hole is only 0.5366 mm in radius and the rope needs 0.2500 mm, so the rope does not pass",
+      "the_pass": true
+    },
+    {
+      "the_check": "the rope must be able to get IN and OUT at every end face -- the groove is open only at the drum's ends, so a closed groove at an end face is an arm that cannot be threaded",
+      "the_expect": "every end face has an open groove",
+      "the_got": "these end faces are closed: ",
       "the_pass": true
     }
   ],
