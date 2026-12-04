@@ -82,7 +82,8 @@ def main() -> int:
     d = dict(s)
     d["the_len"] = s["the_len"]
     blk = aa.build_the_root_block(d, rc[-1], r_c1, secn,
-                                  vconst.ROOT_BLOCK_R, vconst.ROOT_BLOCK_L)
+                                  vconst.ROOT_BLOCK_SCALE,
+                                  vconst.ROOT_BLOCK_L)
     core = aa.build_the_core_rod_range(st, rc, sc,
                                        x_face - vconst.ROOT_BLOCK_L, x_face)
     seg = blk.fuse(core)
