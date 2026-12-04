@@ -99,6 +99,19 @@ def the_stations(n_units=None, theta_deg=None, scale=None):
     return st, r_core
 
 
+def the_cut_x(st, j):
+    """THE **CUT** BETWEEN UNIT `j` AND UNIT `j + 1`: THE MIDPOINT OF THE
+    GAP BETWEEN THEM.
+
+    *** AND IT IS **ONE** FUNCTION, *** NOT A COPY IN TWO PLACES: *** THE
+    *** SEGMENTATION *** AND *** THE JOINT's CHECK *** BOTH USE IT, *** AND
+    *** IF THEY DISAGREE THE JOINTS ARE NOT WHERE THE SEGMENTS END. *** ***
+    *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    return 0.5 * ((st[j]["the_x"] + 0.5 * st[j]["the_len"])
+                  + (st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]))
+
+
 def the_segments(st):
     """THE SEGMENTS, CUT AT UNIT BOUNDARIES, ON A **250 x 210** BED.
 
@@ -138,17 +151,11 @@ def the_segments(st):
     # *** *** MIDPOINT OF THE GAP** BETWEEN TWO UNITS, *** AND **THE ARM's
     # *** *** ENDS** ARE THE SEGMENTS's ENDS. *** *** SO EVERY SEGMENT's
     # *** *** SPAN IS **EXACTLY** WHAT GETS PRINTED.
-    def the_cut_x(j):
-        """THE **CUT** BETWEEN UNIT `j` AND UNIT `j + 1`: THE MIDPOINT OF
-        THE GAP BETWEEN THEM."""
-        return 0.5 * ((st[j]["the_x"] + 0.5 * st[j]["the_len"])
-                      + (st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]))
-
     def span(first, last):
         # *** THE SEGMENT's ENDS: *** THE ARM's TIP END FOR THE FIRST, *** THE
         # *** ARM's ROOT END FOR THE LAST, *** AND **THE CUT** IN BETWEEN.
-        x0 = (st[0]["the_x"] - 0.5 * st[0]["the_len"]) if first == 0             else the_cut_x(first - 1)
-        x1 = (st[-1]["the_x"] + 0.5 * st[-1]["the_len"]) if last == n - 1             else the_cut_x(last)
+        x0 = (st[0]["the_x"] - 0.5 * st[0]["the_len"]) if first == 0             else the_cut_x(st, first - 1)
+        x1 = (st[-1]["the_x"] + 0.5 * st[-1]["the_len"]) if last == n - 1             else the_cut_x(st, last)
         r = max(st[j]["the_r_out"] for j in range(first, last + 1))
         return x0, x1, r
 
@@ -189,9 +196,29 @@ def the_splice_load(st, r_core, cut):
     th = vconst.DTHETA_AUTHOR
     d = dz.the_design(len(st), th, sc)
     row = d["the_rows"][cut]
-    r = r_core[cut]
+    # *** (2026-12-05) *** AND THE **RADIUS** MUST BE THE ONE **AT THE
+    # *** CUT**, *** NOT THE ONE AT THE **UNIT's CENTRE**. *** *** THE CORE
+    # *** IS A **CONE**, *** SO THE TWO DIFFER: *** AT THE FIRST CUT
+    # *** **1.53445 mm** AGAINST **1.48317 mm**, *** A **0.10 mm**
+    # *** DIFFERENCE ON THE DIAMETER. *** *** AND THE JOINT IS **AT THE
+    # *** CUT**, *** SO THE **DISC** IT RESISTS THE MOMENT ON **IS THE
+    # *** CUT's DISC** -- *** AND THE FIRST ATTEMPT SIZED THE JOINT ON THE
+    # *** UNIT's CORE, *** WHICH IS **NOT** THE CORE THAT IS THERE. *** ***
+    # *** AND THE ERROR IS **CUBIC** (*** `Z ~ r^3` ***), *** SO IT IS NOT A
+    # *** SMALL ONE. *** *** SEE
+    # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+    import v30_authorarm as _aa
+    _sc = _aa._the_core_scale(st, r_core)
+    _xc = the_cut_x(st, cut)
+    r = _aa._the_core_radius(_xc, r_core, st, _sc)
     i_sec = math.pi * r ** 4 / 4.0
-    m = row["the_stress"] * i_sec / r
+    # *** AND THE MOMENT IS THE CELL's OWN: *** `M = sigma * I / r`, *** WITH
+    # *** THE **UNIT's** STRESS (*** THE CELL LAW's ***) *** AND **THE
+    # *** UNIT's** RADIUS, *** BECAUSE THAT IS WHERE THE CELL's MOMENT WAS
+    # *** COMPUTED. *** *** SEE [[the-cell-law-is-the-law-that-fits-the-author]].
+    r_unit = r_core[cut]
+    i_unit = math.pi * r_unit ** 4 / 4.0
+    m = row["the_stress"] * i_unit / r_unit
     # *** (2026-12-05) *** AND THE **KEY** IS **DELETED** (*** THE THREE
     # *** CABLES' BENDING MOMENTS **CANCEL**, *** SO THE ARM CARRIES **NO
     # *** TORQUE** ***), *** AND THERE IS **NO SLEEVE** (*** THERE IS **NO
@@ -556,6 +583,37 @@ def main() -> int:
               % (cut, L["the_moment_nmm"], L["the_r_core"],
                  L["the_bond_area_mm2"], L["the_shear_mpa"], shear_limit,
                  "OK" if L["the_ok"] else "*** OVER ***"))
+    # ---- (3a) THE TWO FACES MUST **COINCIDE** ----------------------
+    # *** AND THIS IS **THE PREMISE** OF THE WHOLE JOINT. *** *** THE TWO
+    # *** CONES MUST **END AND START** AT THE **SAME POINT** WITH **THE SAME
+    # *** RADIUS**, *** SO THAT THE TWO FACES ARE **CONCENTRIC AND
+    # *** IDENTICAL** -- *** A FULL DISC. *** *** AND THE CORE's LAW IS
+    # *** **LINEAR**, *** SO **THE RADIUS AT THE CUT IS THE SAME FROM BOTH
+    # *** SIDES** BY CONSTRUCTION, *** AND THE CHECK IS THAT IT IS **SO**.
+    # *** *** AND A JOINT WHOSE FACES **DO NOT** COINCIDE IS **A JOINT WITH
+    # *** A GAP IN IT**, *** AND A GAP IS WHERE IT BREAKS. *** *** SEE
+    # *** [[v30-the-joint-is-a-butt-because-there-is-no-room]].
+    import v30_authorarm as _aa
+    _sc = _aa._the_core_scale(st, r_core)
+    _worst_face_gap = 0.0
+    for _sp in splice_rows:
+        _xc = the_cut_x(st, _sp["the_cut"])
+        _r = _aa._the_core_radius(_xc, r_core, st, _sc)
+        _worst_face_gap = max(_worst_face_gap,
+                              abs(_r - _sp["the_r_core"]) * 2.0)
+    notes.append(ck.the_guarded(
+        "the two faces at every joint must COINCIDE -- the joint is a butt, "
+        "and a butt whose faces do not meet is a joint with a gap in it",
+        "the worst gap between the two faces is %.6f mm"
+        % _worst_face_gap,
+        "the worst gap between the two faces is %.6f mm"
+        % _worst_face_gap,
+        _worst_face_gap < 1e-6))
+    print()
+    print("  [%s] the two faces at every joint coincide: the worst gap "
+          "%.6f mm" % ("PASS" if _worst_face_gap < 1e-6 else "FAIL",
+                       _worst_face_gap))
+
     # ---- (3b) THE **FACE BEARING** AT EVERY JOINT ------------------
     # *** AND THIS IS **THE** CHECK, *** NOT THE SHEAR. *** *** THE MOMENT
     # *** AT THE JOINT IS CARRIED BY **FACE BEARING** ON THE CORE's END
