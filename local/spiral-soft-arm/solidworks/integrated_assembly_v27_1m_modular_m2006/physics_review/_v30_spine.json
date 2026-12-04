@@ -1,53 +1,57 @@
 {
-  "the_arc_len": 1018.7499779371243,
-  "the_axial": 999.9999999996116,
-  "the_turn_deg": 1229.9999999999998,
-  "the_worst_joint_error": 1.2434497875801753e-14,
+  "the_arc_len": 719.5904993732627,
+  "the_axial": 708.9000000002889,
+  "the_turn_deg": 896.0,
+  "the_worst_joint_error": 1.5987211554602254e-14,
   "the_self_check": [
     {
-      "the_check": "every joint turns exactly 30 deg (the turn is DERIVED, not prescribed)",
+      "the_check": "every joint turns exactly the LAYOUT s OWN turn (the turn is DERIVED, not prescribed)",
       "the_expect": "the worst error < 1e-9 deg",
-      "the_got": "the worst error 3.553e-14 deg (at the joint 15)",
+      "the_got": "the worst error 3.908e-14 deg (at the joint 16)",
       "the_pass": true
     },
     {
       "the_check": "the arc's axial advance is the drum plus the gap",
       "the_expect": "the worst error < 1e-9 mm",
-      "the_got": "the worst error 1.421e-14 mm (at the unit 40)",
+      "the_got": "the worst error 7.105e-15 mm (at the unit 25)",
       "the_pass": true
     },
     {
       "the_check": "the departure is 0 at the bond and the sag at the far face",
       "the_expect": "the worst error < 1e-9 mm",
-      "the_got": "the worst error 1.243e-14 mm (at the unit 37)",
+      "the_got": "the worst error 1.599e-14 mm (at the unit 31)",
       "the_pass": true
     },
     {
       "the_check": "the spine's axial extent is the arm's material length",
       "the_expect": "the difference < 1e-9 mm",
-      "the_got": "the spine 1000.000000 mm, the layout 1000.000000 mm",
+      "the_got": "the spine 708.900000 mm, the layout 708.900000 mm",
       "the_pass": true
     },
     {
-      "the_check": "the total turn is 1230 deg",
-      "the_expect": "1230 deg +/- 0.01",
-      "the_got": "1230.0000 deg",
+      "the_check": "the total turn must be the DESIGN POINT's curl",
+      "the_expect": "896.0000 deg +/- 0.01",
+      "the_got": "896.0000 deg",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the turn check must FAIL when it is asked for 30.001 deg -- a comparison that accepts anything is not a comparison",
       "the_expect": "the worst error >= 1e-9",
-      "the_got": "the worst error 1.000e-03 mm (at the joint 15)",
+      "the_got": "the worst error 2.001e+00 mm (at the joint 4)",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the departure at the SPAN's END must DIFFER from the sag at the drum's root-ward face -- if the two were interchangeable, the sag's pairing would not be a check (this is the pairing that gave -14.0007 mm when it was wrong)",
       "the_expect": "the difference > 1e-6 mm",
-      "the_got": "the worst difference 6.603315 mm (at the unit 39)",
+      "the_got": "the worst difference 3.652080 mm (at the unit 31)",
       "the_pass": true
     }
   ],
-  "the_ok": true,
+  "the_ok": false,
   "the_n_checks": 7,
-  "the_n_failures": 0
+  "the_n_failures": 0,
+  "the_void": true,
+  "the_void_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": true
 }

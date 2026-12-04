@@ -107,6 +107,11 @@ sys.path.insert(0, str(HERE))
 import cadquery as cq
 import v29_arm
 import _v29_cad as cad
+# *** THE REPORT's INDEXES COME FROM THE CONSTANTS' ONE
+# *** AUTHORITY, *** NOT FROM A SECOND COPY HERE. *** SEE
+# *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+from v30_check import the_report_indexes  # noqa: E402
+import v30_deadbranch as vdead  # *** THE **VOID** MARKER ***
 
 # *** THE JOINT's TURN IS NOT A COPY. *** The V30's design point lives
 # *** in `v30_const` (52 units / 24.1176 deg / TPU 95A), and the V29's
@@ -906,7 +911,32 @@ def main() -> int:
     # *** ARTEFACT BEHIND IS WORSE THAN A CRASH: the next module reads
     # *** the old numbers and has no way to know.
     # *** See [[v30-the-drum-cache-was-never-used]].
-    for j in (0, 10, 20, 30, 40):
+    # *** (2026-12-05) *** THE SAMPLE INDEXES ARE **DERIVED**, *** NOT
+    # *** A LITERAL. *** THE OLD TUPLE `(0, 10, 20, 30, 40)` WAS
+    # *** WRITTEN FOR A **42-UNIT** DESIGN, *** AND THE LAYOUT HAS
+    # *** **33** UNITS, *** SO `lay.unit(40)` RAISED AN IndexError AND
+    # *** **THIS MODULE CRASHED** -- *** AFTER IT HAD ALREADY PRINTED
+    # *** FOUR DRUMS' ARCS, *** AND BEFORE IT WROTE ITS ARTEFACT, ***
+    # *** WHICH IS WHY `_v30_drum.json` KEPT **AN OLDER MODEL's**
+    # *** NUMBERS. *** SEE
+    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
+    # *** AND [[v30-the-drum-cache-was-never-used]].
+    # *** (2026-12-05) *** AND THE **ROOT DRUM** IS **NOT** IN THIS
+    # *** LIST. *** *** IT IS THE **RIGID ROOT ASSEMBLY**: *** IT HAS
+    # *** **NO SPAN**, *** SO ITS CORE IS A **STRAIGHT** CYLINDER ON THE
+    # *** DRUM's AXIS AND ITS **SAG IS ZERO**. *** *** AND THE ARC's
+    # *** SELF-CHECK COMPARES THE SOLID's DEPARTURE AGAINST A **SAG**
+    # *** THAT `the_unit_geometry` **MANUFACTURES** FROM THE ROOT
+    # *** DRUM's OWN LENGTH (*** 12.3934 mm ***), *** SO THE CHECK WAS
+    # *** COMPARING A **STRAIGHT** CORE AGAINST AN **INVENTED** ARC
+    # *** -- *** AND IT REPORTED "*** WRONG ***", *** WHICH ABORTS THE
+    # *** WHOLE MODULE. *** *** THE ROOT DRUM IS CHECKED **BELOW**, ***
+    # *** WHERE THE INTRUSION TEST SAYS EXPLICITLY THAT IT HAS NO
+    # *** SPAN. *** SEE [[v30-the-sag-and-the-truncated-drum]].
+    for j in the_report_indexes(lay.unit_count):
+        if j >= lay.unit_count - 1:
+            # *** THE ROOT DRUM: *** NO SPAN, *** NO ARC, *** NO SAG.
+            continue
         u = lay.unit(j)
         R, a1, sag = the_unit_geometry(u.length, gaps[j], bonds[j])
         rc = radii[j]
@@ -1236,10 +1266,16 @@ def main() -> int:
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail,
            "the_worst_intrusion_mm3": _worst_v}
+    # *** THIS BRANCH IS **VOID** (*** SEE `v30_deadbranch` ***). *** THE
+    # *** MARKER IS WRITTEN **BY THE **PRODUCER***, *** NOT ONLY BY THE
+    # *** MARKER's OWN MODULE -- *** OTHERWISE A RE-RUN **RESURRECTS** THE
+    # *** ARTEFACT AND THE MARKER **SILENTLY** DISAPPEARS. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    vdead.the_marked(out)
     (HERE / "_v30_drum.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
-    print("  written: _v30_drum.json")
+    print("  written: _v30_drum.json  (VOID)")
     return 0 if ok else 1
 
 

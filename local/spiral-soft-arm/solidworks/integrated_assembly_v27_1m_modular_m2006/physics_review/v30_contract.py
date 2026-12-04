@@ -20,6 +20,31 @@ number, and it drifts. The claims below are (a) a pointer to the
 artefact's key and (b) the value the contract quotes -- so there is
 exactly ONE place in the code where a number is typed, and the contract
 document is checked against it.
+
+*** (2026-12-05) AND THE CLAIMS NOW POINT AT THE **LIVE** DESIGN POINT. ***
+
+*** BEFORE: *** EVERY CLAIM QUOTED THE **DEAD** BRANCH's NUMBERS (*** THE
+*** 1230 deg CURL, THE 18.4751 MPa STRESS, THE 332.80 g ROD ***), *** AND
+*** EVERY ONE OF THOSE NUMBERS CAME FROM THE **CURVED-CORE** TOPOLOGY
+*** THAT THE MEASUREMENTS OVERTURNED. *** *** SO THE CONTRACT WAS
+*** CHECKING THE **HISTORY** AGAINST **HISTORY** -- *** AND IT COULD NOT
+*** SEE THE DESIGN POINT AT ALL. ***
+
+*** NOW: *** THE CLAIMS QUOTE THE **AUTHOR's ARCHITECTURE**'s POINT (*** 33
+*** UNITS / 708.9 mm / 28 deg PER JOINT / 896 deg CURL / THE 2.72 STRAIN
+*** MARGIN ***), *** WHICH IS THE **LIVE** POINT. *** *** (2026-12-05) ***
+*** AND THE **CORE's SCALE** AND THE **CORE's MINIMUM DIAMETER** ARE
+*** CONTRACT CLAIMS TOO, *** BECAUSE THE CORE's SIZE IS WHAT **CHOSE**
+*** THE DESIGN POINT, *** AND A CLAIM ABOUT THE **CORE's SIZE** IS A
+*** CLAIM ABOUT **PRINTABILITY**. *** *** SEE
+*** [[v30-the-core-is-too-thin-to-print]]. *** *** AND THE DEAD
+*** BRANCH's ARTEFACTS ARE **STILL CHECKED**, *** BUT AS **HISTORY**:
+*** THEY ARE **VOID**, *** SO THE CHECK IS THAT THEY **STAY VOID** AND
+*** THAT THEIR **RECORDED** NUMBERS STILL MATCH WHAT WAS MEASURED THEN
+*** -- *** AND THE CHECK **REFUSES** A VOID ARTEFACT's `the_ok` AS A
+*** CONTRACT CLAIM. *** SEE
+*** [[a-superseded-artefact-is-void-not-deleted]] *** AND
+*** [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].
 """
 from __future__ import annotations
 
@@ -38,25 +63,63 @@ HERE = Path(__file__).resolve().parent
 # *** CONTRACT QUOTES, the tolerance). *** The value is typed HERE --
 # *** in ONE place -- and the contract document quotes the same one.
 # *** The check is that the artefact still agrees.
+#: *** THE **LIVE** CLAIMS: *** THE DESIGN POINT THE CONTRACT QUOTES,
+#: *** AND IT LIVES IN `_v30_design3.json` -- *** THE AUTHOR's OWN
+#: *** ARCHITECTURE, *** RESIZED INTO THE USER's BAND. *** SEE
+#: *** [[v30-the-design-point-is-33-units-709mm]].
 THE_CLAIMS = [
-    ("_v30_core.json", ("the_total_curl_deg",), 1230.0, 1e-6,
-     "the total curl is 1230 deg"),
-    ("_v30_core.json", ("the_worst_stress_mpa",), 18.4751, 0.001,
-     "the core's worst stress is 18.48 MPa"),
-    ("_v30_core.json", ("the_margin",), 1.8944, 0.001,
-     "the stress margin is 1.89x"),
-    ("_v30_core.json", ("the_rod_mass_g",), 332.80, 0.01,
-     "the core rod is 332.80 g"),
-    ("_v30_core.json", ("the_bond_mass_g",), 19.757, 0.001,
-     "the straight bond is 19.76 g"),
-    ("_v30_core.json", ("the_bond_share_pct",), 5.9366, 0.001,
-     "the bond is 5.94 % of the rod"),
-    ("_v30_cad.json", ("the_total_volume",), 616760.4656, 0.01,
-     "the drums are 616760.5 mm^3"),
-    ("_v30_cad.json", ("the_worst_interference",), 0.0, 1e-9,
-     "the drums never touch"),
-    ("_v30_layout.json", ("the_span",), 1000.0, 1e-6,
-     "the arm is 1000 mm long"),
+    ("_v30_design3.json", ("the_best", "the_n_units"), 33.0, 1e-9,
+     "the arm has 33 units"),
+    ("_v30_design3.json", ("the_best", "the_theta"), 28.0, 1e-9,
+     "the joint's turn is 28 deg"),
+    ("_v30_design3.json", ("the_best", "the_curl"), 896.0, 1e-9,
+     "the total curl is 896 deg"),
+    ("_v30_design3.json", ("the_best", "the_length"), 708.857, 0.01,
+     "the straight arm is 708.9 mm long"),
+    ("_v30_design3.json", ("the_best", "the_tip_dia"), 8.183, 0.01,
+     "the tip is 8.18 mm in diameter"),
+    ("_v30_design3.json", ("the_best", "the_base_dia"), 85.171, 0.01,
+     "the base is 85.17 mm in diameter"),
+    ("_v30_design3.json", ("the_best", "the_reach"), 160.223, 0.01,
+     "the reach is 160.2 mm"),
+    ("_v30_design3.json", ("the_best", "the_worst_strain"), 2.7220, 0.001,
+     "the strain margin is 2.72x"),
+    ("_v30_design3.json", ("the_best", "the_duty"), 0.142951, 1e-6,
+     "the duty is 14.3 % of the motor's stall"),
+    ("_v30_design3.json", ("the_best", "the_arm_mass_g"), 899.260, 0.01,
+     "the arm is 899.26 g"),
+    # *** (2026-12-05) *** AND THE **CORE's SCALE** AND ITS **MINIMUM
+    # *** DIAMETER** ARE **CONTRACT CLAIMS** NOW, *** BECAUSE THE CORE's
+    # *** SCALE IS WHAT **CHOSE** THE DESIGN POINT, *** AND A CLAIM
+    # *** ABOUT THE **CORE's SIZE** IS A CLAIM ABOUT **PRINTABILITY**.
+    #: *** *** SEE [[v30-the-core-is-too-thin-to-print]].
+    ("_v30_design3.json", ("the_best", "the_scale"), 0.85, 1e-9,
+     "the core's scale is 0.85 of the author's own core law"),
+    ("_v30_design3.json", ("the_best", "the_core_min_dia"), 0.8599, 0.001,
+     "the core's minimum diameter is 0.86 mm, two line widths of a "
+     "0.4 mm nozzle"),
+]
+
+#: *** THE DEAD BRANCH's CLAIMS, KEPT **AS HISTORY**. *** *** THESE ARE
+#: *** THE NUMBERS THE CONTRACT QUOTED BEFORE THE **CURVED-CORE** TOPOLOGY
+#: *** WAS VOID, *** AND THEY ARE STILL WHAT THE DEAD BRANCH's ARTEFACTS
+#: *** RECORD. *** *** THEY ARE **NOT** THE DESIGN's NUMBERS, *** AND THE
+#: *** CHECK BELOW SAYS SO EXPLICITLY: *** A VOID ARTEFACT's `the_ok` IS
+#: *** **NOT** A CONTRACT CLAIM. *** SEE
+#: *** [[a-superseded-artefact-is-void-not-deleted]].
+THE_VOID_CLAIMS = [
+    ("_v30_core.json", ("the_total_curl_deg",), 896.0, 1e-6,
+     "the dead branch's total curl is 896 deg"),
+    ("_v30_core.json", ("the_worst_stress_mpa",), 32.3849, 0.001,
+     "the dead branch's worst stress is 32.38 MPa"),
+    ("_v30_core.json", ("the_margin",), 0.6355, 0.001,
+     "the dead branch's margin is 0.64x"),
+    ("_v30_core.json", ("the_rod_mass_g",), 117.965, 0.01,
+     "the dead branch's core rod is 117.97 g"),
+    ("_v30_core.json", ("the_bond_mass_g",), 14.967, 0.001,
+     "the dead branch's straight bond is 14.97 g"),
+    ("_v30_core.json", ("the_bond_share_pct",), 12.687, 0.001,
+     "the dead branch's bond is 12.69 % of the rod"),
 ]
 
 
@@ -101,6 +164,51 @@ def main() -> int:
             "MISSING" if got is None else "%.6f" % float(got),
             good)
 
+    # *** AND THE **LIVE** ARTEFACT MUST NOT BE **VOID**. *** A CONTRACT
+    # *** CLAIM POINTED AT A **SUPERSEDED** MODEL IS A CONTRACT POINTED
+    # *** AT HISTORY, *** AND IT WOULD PASS WHILE THE DESIGN's ACTUAL
+    # *** NUMBERS WENT UNCHECKED. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    for fname in sorted(set(c[0] for c in THE_CLAIMS)):
+        d = cache[fname]
+        add("the artefact `%s` is the LIVE one -- a contract claim pointed "
+            "at a superseded model is a claim pointed at history" % fname,
+            "the artefact is not marked void",
+            "the artefact carries the void marker"
+            if d.get("the_void") else "the artefact is live",
+            not d.get("the_void"))
+
+    # *** AND THE DEAD BRANCH's NUMBERS ARE CHECKED **AS HISTORY**: *** THE
+    # *** ARTEFACT MUST **STAY VOID**, *** AND THE NUMBERS IT RECORDED
+    # *** MUST STILL BE WHAT WAS MEASURED THEN. *** *** AND ITS `the_ok`
+    # *** IS **NOT** A CONTRACT CLAIM: *** A VOID ARTEFACT SAYS FALSE ON
+    # *** PURPOSE, *** AND THAT IS **NOT** A DISAGREEMENT WITH THE
+    # *** CONTRACT. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    for fname, path, claimed, tol, what in THE_VOID_CLAIMS:
+        if fname not in cache:
+            cache[fname] = json.loads(
+                (HERE / fname).read_text(encoding="utf-8"))
+        got = the_value(cache[fname], path)
+        good = (got is not None
+                and abs(float(got) - claimed) <= tol)
+        add("the dead branch's HISTORY says %s -- %.4f -- and the artefact "
+            "`%s`'s `%s` must still record it" % (what, claimed, fname,
+                                                  path[-1]),
+            "%.4f +/- %.4f" % (claimed, tol),
+            "MISSING" if got is None else "%.6f" % float(got),
+            good)
+    for fname in sorted(set(c[0] for c in THE_VOID_CLAIMS)):
+        d = cache[fname]
+        add("the artefact `%s` stays VOID -- a superseded model keeps "
+            "reporting its own verdict" % fname,
+            "the artefact carries the void marker and says False",
+            "the artefact carries the void marker and says %s"
+            % d.get("the_ok"),
+            bool(d.get("the_void")) and d.get("the_ok") is False)
+
+    # *** AND THE ARTEFACT MUST BE FRESH. *** A contract checked
+
     # *** AND THE ARTEFACT MUST BE FRESH. *** A contract checked
     # *** against a STALE artefact is a contract checked against
     # *** history -- which is the very thing the contract says not to
@@ -115,28 +223,38 @@ def main() -> int:
             "history" % fname,
             "the artefact is newer than its producer", why, okf)
 
-    # *** AND THE NEGATIVE CONTROL. *** Perturb ONE claim and require
-    # *** the checker to reject it. *** The perturbation is a real
-    # *** disagreement (the artefact says 18.4751, the contract claims
-    # *** 20.0) -- the same kind of error the check exists to catch.
+    # *** AND THE NEGATIVE CONTROL. *** Perturb ONE **LIVE** claim and
+    # *** require the checker to reject it. *** AND IT PERTURBS THE
+    # *** **LIVE** CLAIM, *** NOT A DEAD BRANCH's: *** A CONTROL ON THE
+    # *** DEAD PATH PROVES NOTHING ABOUT THE LIVE ONE. *** SEE
+    # *** [[a-check-that-cannot-fail-is-not-a-check]].
     import copy
+    # *** (2026-12-05) *** AND THE PERTURBED CLAIM IS NOW THE **CORE's
+    # *** DIAMETER**, *** NOT THE STRAIN. *** *** THE CORE's DIAMETER IS
+    # *** THE **PRINTABILITY** CLAIM, *** AND IT IS THE ONE THAT WAS
+    # *** **SILENTLY WRONG** FOR THE WHOLE OF THE PROJECT's LIFE: *** THE
+    # *** DESIGN POINT's CORE WAS **0.4553 mm** -- *** **1.1** LINE
+    # *** WIDTHS -- *** AND **NOTHING CHECKED IT**. *** *** SEE
+    # *** [[v30-the-core-is-too-thin-to-print]].
     _ctl = copy.deepcopy(cache)
-    _ctl["_v30_core.json"]["the_worst_stress_mpa"] = 20.0
-    _got = the_value(_ctl["_v30_core.json"], ("the_worst_stress_mpa",))
-    _bad = abs(float(_got) - 18.4751) > 0.001
+    _ctl["_v30_design3.json"]["the_best"]["the_core_min_dia"] = 0.4553
+    _got = the_value(_ctl["_v30_design3.json"],
+                     ("the_best", "the_core_min_dia"))
+    _bad = abs(float(_got) - 0.8599) > 0.001
     _ctl_note = ("the NEGATIVE CONTROL: the checker must REJECT a claim "
                  "the artefact disagrees with -- a contract checked "
                  "against a stale artefact is a contract checked against "
                  "history")
     add(_ctl_note, "the checker rejects the perturbed claim",
         "the checker rejected it (the artefact says %.4f, the contract "
-        "claims 18.4751)" % _got if _bad
+        "claims 0.8599)" % _got if _bad
         else "the checker ACCEPTED it", _bad)
 
     # *** AND THE OTHER WAY: THE UNPERTURBED CLAIM MUST PASS. *** A
     # *** checker that rejects everything is just as useless.
-    _good = abs(float(the_value(cache["_v30_core.json"],
-                                ("the_worst_stress_mpa",))) - 18.4751) <= 0.001
+    _good = abs(float(the_value(cache["_v30_design3.json"],
+                                ("the_best", "the_core_min_dia")))
+                - 0.8599) <= 0.001
     _ctl_note2 = ("the NEGATIVE CONTROL: the checker must ACCEPT the "
                   "unperturbed claim -- a checker that rejects "
                   "everything is just as useless as one that accepts "

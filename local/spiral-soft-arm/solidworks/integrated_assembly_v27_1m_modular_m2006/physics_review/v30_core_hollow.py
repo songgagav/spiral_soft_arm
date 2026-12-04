@@ -152,8 +152,17 @@ def main() -> int:
     import v30_layout as vl
     import v30_drum as vd
     lay, g = vc.the_geometry()
-    core_json = vfresh.the_load("core")
-    cad30 = vfresh.the_load("cad")
+    # *** (2026-12-05) *** THESE ARE THE **DEAD BRANCH's** ARTEFACTS,
+    # *** AND THIS MODULE IS **A DOWNSTREAM OF THAT BRANCH**: *** THE
+    # *** WHOLE QUESTION (*** "CAN THE CORE BE HOLLOWED? ***" ***) IS
+    # *** ABOUT THE **CURVED-CORE** TOPOLOGY, *** AND ITS BORE LAW
+    # *** (`r_bore = r_core + sag + 0.10`) IS **THAT TOPOLOGY's OWN**.
+    # *** *** SO THE READ IS **EXPLICITLY** A READ OF **HISTORY** --
+    # *** AND THE INTENT IS **IN THE CALL SITE**, *** WHERE A READER CAN
+    # *** SEE IT. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    core_json = vfresh.the_load("core", allow_void=True)
+    cad30 = vfresh.the_load("cad", allow_void=True)
     rows = {r["j"]: r for r in cad30["the_rows"]}
 
     # ---- 1. the premise, corrected --------------------------------------

@@ -389,6 +389,7 @@ def the_cable_moment_arm(x):
     """
     return CABLE_ARM_K * x + CABLE_ARM_C
 
+
 #: *** (2026-12-04) *** THE **NEW DESIGN POINT**: *** 33 UNITS, *** 28 deg
 #: *** PER JOINT, *** 708.9 mm OF MATERIAL, *** AN 85.2 mm BASE, *** A 160
 #: *** mm REACH, *** AND A **3.0 %** DUTY OF THE MOTOR's STALL. ***
@@ -404,8 +405,13 @@ def the_cable_moment_arm(x):
 #: ***
 #: *** AND THE **FINDING** THAT MOTIVATED THE BAND STILL HOLDS IN **KIND**
 #: *** -- *** THE MOTOR IS NOT THE BINDING CONSTRAINT ANY MORE, *** THE
-#: *** **STRAIN** IS: *** THE 708.9 mm POINT's DUTY IS **0.030**, *** ITS
-#: *** STRAIN MARGIN IS **1.97**, *** AND ITS MASS IS **890.6 g**.
+#: *** **STRAIN** IS: *** THE 708.9 mm POINT's DUTY IS **0.143**, *** ITS
+#: *** STRAIN MARGIN IS **2.72**, *** AND ITS MASS IS **899.3 g**. *** ***
+#: *** (2026-12-05) *** THE DUTY WENT FROM **0.030** TO **0.143** AND THE
+#: *** MASS FROM **890.6 g** TO **899.3 g** BECAUSE THE **CORE's SCALE**
+#: *** WENT FROM **0.45** TO **0.85**: *** AT **0.45** THE **TIP's CORE**
+#: *** WAS **0.4553 mm** -- *** **1.1** LINE WIDTHS -- *** AND COULD NOT
+#: *** CARRY ANYTHING. *** *** SEE [[v30-the-core-is-too-thin-to-print]].
 N_UNITS_AUTHOR = 33
 DTHETA_AUTHOR = 28.0
 CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
@@ -414,21 +420,59 @@ CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** AND AFTER THE **LEVER** WAS FIXED (*** SEE
 #: *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]] ***):
 #: *** THE BASE's DIAMETER IS **85.2 mm** (*** NOT 83.9 ***) *** AND THE
-#: *** DUTY IS **0.0302** (*** NOT 0.383 ***).
+#: *** DUTY IS **0.1430** (*** NOT 0.383 ***). *** *** (2026-12-05) *** AND
+#: *** NOT **0.0302** EITHER: *** THAT WAS THE **SCALE 0.45** NUMBER, *** AND
+#: *** THE CORE's SCALE IS NOW **0.85**. *** *** SEE
+#: *** [[v30-the-core-is-too-thin-to-print]].
 LENGTH_AUTHOR = 708.9
 TIP_DIA_AUTHOR = 8.2
 BASE_DIA_AUTHOR = 85.2
-DUTY_AUTHOR = 0.0302
+#: *** (2026-12-05) *** THE DUTY IS **0.1430**, *** NOT **0.0302**: *** THE
+#: *** CORE's SCALE WENT FROM **0.45** TO **0.85** (*** BELOW ***), *** AND
+#: *** A **FOUR** TIMES FATTER CORE NEEDS **FOUR** TIMES THE TENSION FOR
+#: *** THE **SAME** STRAIN, *** SO THE ROOT's TENSION WENT FROM
+#: *** **1.5459 N** TO **7.3116 N**. *** *** SEE
+#: *** [[v30-the-core-is-too-thin-to-print]].
+DUTY_AUTHOR = 0.1430
 REACH_AUTHOR = 160.2
 #: *** AND THE **MASS** AND THE **MARGINS**, *** FOR THE README.
-MASS_AUTHOR = 890.6
-MARGIN_STRAIN_AUTHOR = 1.97
-MARGIN_AXIAL_AUTHOR = 147.9
+MASS_AUTHOR = 899.3
+MARGIN_STRAIN_AUTHOR = 2.72
+MARGIN_AXIAL_AUTHOR = 69.3
 
 #: *** THE CORE's SCALE: *** THE AUTHOR's OWN CORE LAW
 #: *** (`r_core(x) = K_CORE*x + C_CORE`), *** SCALED. *** 1.0 IS THE
-#: *** AUTHOR's EXACT CORE; *** 0.45 IS THE DESIGN's.
-CORE_SCALE_AUTHOR = 0.45
+#: *** AUTHOR's EXACT CORE.
+#:
+#: *** (2026-12-05) *** AND THE DESIGN's SCALE IS **0.85**, *** NOT
+#: *** **0.45**. *** *** AT **0.45** THE **TIP's CORE** WAS **0.4553 mm**
+#: *** IN DIAMETER -- *** **1.1** LINE WIDTHS OF A **0.4 mm** NOZZLE --
+#: *** I.E. A **SINGLE STRAND** OF FILAMENT, *** WHICH CARRIES NOTHING.
+#: *** *** AND **0.45** WAS THE **LOWER BOUND** OF THE SWEEP's SCALE
+#: *** LIST, *** SO THE OPTIMUM SAT **ON THE EDGE** AND THE EDGE WAS
+#: *** **NEVER TESTED**. *** *** AT **0.85** THE TIP's CORE IS
+#: *** **0.8599 mm** -- *** **2.15** LINE WIDTHS, *** A CLOSED SECTION.
+#: *** *** AND EVERY OTHER NUMBER OF THE DESIGN POINT IS **UNCHANGED**:
+#: *** THE **33** UNITS, THE **708.9 mm**, THE **28 deg**, THE **896 deg**
+#: *** OF CURL AND THE **160.2 mm** OF REACH. *** SEE
+#: *** [[v30-the-core-is-too-thin-to-print]].
+CORE_SCALE_AUTHOR = 0.85
+
+#: *** THE CORE's MINIMUM DIAMETER, *** FOR THE PRINTABILITY CHECK.
+#: *** THE **TIP** IS THE WORST (*** THE CORE's LAW GROWS TOWARDS THE
+#: *** ROOT ***), *** AND IT MUST CLEAR **TWO** LINE WIDTHS.
+CORE_MIN_DIA_AUTHOR = 0.8599
+
+#: *** (2026-12-05) *** THE **NOZZLE** AND THE **PERIMETER** FLOOR. *** SEE
+#: *** [[v30-the-core-is-too-thin-to-print]].
+#:
+#: *** A **0.4 mm** NOZZLE (*** THE STANDARD FOR A FILAMENT ARM ***).
+NOZZLE_MM = 0.4
+
+#: *** HOW MANY LINE WIDTHS A PRINTED CORE MUST BE. *** *** **ONE** IS A
+#: *** **STRAND** (*** IT CARRIES NOTHING ***); *** **TWO** IS A **TUBE**,
+#: *** AND THE TUBE IS WHAT CARRIES THE ARM's BENDING MOMENT.
+CORE_MIN_PERIMETERS = 2
 
 #: *** THE OLD POINT IS **SUPERSEDED**: *** 30 units / 1800 mm, *** ON THE
 #: *** **DEAD** CURVED-CORE TOPOLOGY, *** AND ITS UNIT COUNT, LENGTH, TIP

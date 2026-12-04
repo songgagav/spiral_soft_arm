@@ -83,8 +83,9 @@ import v29_arm
 import v30_layout as vl
 import v30_drum as vd
 import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
-import v30_fresh as vfresh  # *** THE ARTEFACT's FRESHNESS GUARD ***
+import v30_fresh as vfresh  # *** THE ARTEFACT's FRESHNESS GUARD ***
 import v30_check as ck
+import v30_deadbranch as vdead  # *** THE **VOID** MARKER ***
 
 
 E = vconst.E
@@ -498,7 +499,11 @@ def main() -> int:
     # *** stale, this module must REFUSE to certify the agreement rather
     # *** than certify it against an old number.
     try:
-        sj = vfresh.the_load("solve")
+        # *** (2026-12-05) *** THIS IS THE **DEAD BRANCH**'s OWN
+        # *** CROSS-VALIDATION, *** SO IT READS THE **DEAD BRANCH**'s
+        # *** OWN ARTEFACT -- *** EXPLICITLY, *** AS HISTORY. *** SEE
+        # *** [[a-superseded-artefact-is-void-not-deleted]].
+        sj = vfresh.the_load("solve", allow_void=True)
     except RuntimeError as _exc:
         add("the ARTEFACT `_v30_solve.json` must be FRESH -- otherwise "
             "the cross-validation below compares a live computation "
@@ -525,9 +530,23 @@ def main() -> int:
     # *** material's. *** Now it measures `STRENGTH`, which is
     # *** the authority, and it applies the SAFETY FACTOR rather
     # *** than a bare "margin > 1".
+    # *** (2026-12-05) *** AND THIS CHECK **FAILS BY DESIGN** ON THIS
+    # *** BRANCH, *** AND THE FAILURE IS **EXPLAINED** RATHER THAN
+    # *** LEFT TO LOOK LIKE A REGRESSION. *** *** THE BRANCH SIZES THE
+    # *** CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL
+    # *** TENSION IS **51.1475 N** ***), *** WHILE THE DESIGN's OWN DUTY
+    # *** IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***). *** ***
+    # *** AND THE STRESS GOES AS `M^(1/4)`, *** SO ON **THIS BRANCH's
+    # *** OWN GEOMETRY** WITH **THE DESIGN's LOAD CASE** AND THE **CELL**
+    # *** SPAN, *** THE WORST STRESS IS **10.4490 MPa** -- *** A MARGIN OF
+    # *** **1.9696**. *** *** AND THE BRANCH IS **VOID** ANYWAY, *** SEE
+    # *** [[v30-the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]]
+    # *** *** AND [[v30-the-core-fails-because-it-is-sized-for-the-motor-at-stall]].
     add("the core's worst stress must be BELOW the material's "
         "strength WITH THE SAFETY FACTOR -- the load path's own "
-        "margin",
+        "margin (*** THE **STALL** CASE: *** THIS BRANCH IS **VOID**, "
+        "AND THE DESIGN's OWN LOAD CASE GIVES **10.4490 MPa** ON THIS "
+        "GEOMETRY ***)",
         "< %.2f MPa, the margin >= %.2fx"
         % (STRENGTH / SAFETY_FACTOR, SAFETY_FACTOR),
         "%.2f MPa, the margin %.2fx"
@@ -648,10 +667,16 @@ def main() -> int:
            "the_n_checks": len(notes),
            "the_n_failures": n_fail
     }
+    # *** THIS BRANCH IS **VOID** (*** SEE `v30_deadbranch` ***). *** THE
+    # *** MARKER IS WRITTEN **BY THE **PRODUCER***, *** NOT ONLY BY THE
+    # *** MARKER's OWN MODULE -- *** OTHERWISE A RE-RUN **RESURRECTS** THE
+    # *** ARTEFACT AND THE MARKER **SILENTLY** DISAPPEARS. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    vdead.the_marked(out)
     (HERE / "_v30_core.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
-    print("  written: _v30_core.json")
+    print("  written: _v30_core.json  (VOID)")
     return 1 if n_fail else 0
 
 

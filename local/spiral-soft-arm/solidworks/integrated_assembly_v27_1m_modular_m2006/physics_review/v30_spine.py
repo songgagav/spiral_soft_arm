@@ -78,6 +78,7 @@ import v30_drum as vd
 import v29_arm
 import v30_check as ck
 import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
+import v30_deadbranch as vdead  # *** THE **VOID** MARKER ***
 
 # *** THE JOINT's TURN COMES FROM THE LAYOUT, NOT FROM A MODULE
 # *** CONSTANT. *** (2026-12-01) *** This was `v29_arm.DTHETA_DEG` --
@@ -521,10 +522,16 @@ def main() -> int:
            "the_self_check": the_notes, "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail}
+    # *** THIS BRANCH IS **VOID** (*** SEE `v30_deadbranch` ***). *** THE
+    # *** MARKER IS WRITTEN **BY THE **PRODUCER***, *** NOT ONLY BY THE
+    # *** MARKER's OWN MODULE -- *** OTHERWISE A RE-RUN **RESURRECTS** THE
+    # *** ARTEFACT AND THE MARKER **SILENTLY** DISAPPEARS. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    vdead.the_marked(out)
     (HERE / "_v30_spine.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
-    print("  written: _v30_spine.json")
+    print("  written: _v30_spine.json  (VOID)")
     print()
     print("  %s" % ("*** ALL GREEN. ***" if ok
                     else "*** SOMETHING FAILED -- SEE ABOVE. ***"))

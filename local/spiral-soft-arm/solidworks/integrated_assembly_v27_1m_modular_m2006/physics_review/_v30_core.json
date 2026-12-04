@@ -1,24 +1,24 @@
 {
-  "the_total_curl_deg": 1230.0,
-  "the_worst_stress_mpa": 18.47506105190911,
-  "the_margin": 1.8944457017847471,
-  "the_tip_r_mm": 0.8244665225217529,
-  "the_root_drum_r_mm": 13.917298075497959,
-  "the_root_joint_r_mm": 13.27526523379853,
+  "the_total_curl_deg": 896.0,
+  "the_worst_stress_mpa": 32.38491891970539,
+  "the_margin": 0.6354809796197327,
+  "the_tip_r_mm": 1.042652779587676,
+  "the_root_drum_r_mm": 9.824404422253213,
+  "the_root_joint_r_mm": 9.322051247534663,
   "the_worst_shear_margin": 2.999999999999999,
-  "the_worst_compliance_loss": 0.23076843464835609,
-  "the_rod_volume_mm3": 275042.21412790986,
-  "the_rod_mass_g": 332.8010790947709,
-  "the_bond_volume_mm3": 16328.033333236132,
-  "the_bond_mass_g": 19.756920333215717,
-  "the_bond_share_pct": 5.936555370239526,
+  "the_worst_compliance_loss": 0.33987468336694227,
+  "the_rod_volume_mm3": 97491.98486252606,
+  "the_rod_mass_g": 117.96530168365653,
+  "the_bond_volume_mm3": 12369.069543858091,
+  "the_bond_mass_g": 14.96657414806829,
+  "the_bond_share_pct": 12.687268149581504,
   "the_root_tension_n": 51.14754098360656,
   "the_root_motor_torque_nm": 0.78,
   "the_self_check": [
     {
       "the_check": "the rod's volume must INCLUDE the straight bond -- the segment that carries the shear from the drum into the core. *** THE MEASUREMENT IS OF THE ROD's OWN LENGTH, NOT A SEPARATE ACCOUNTANT ***",
-      "the_expect": "the rod 1018.7500 mm = the arc 857.7462 + the bond 89.9223 + the root's straight 71.0815 mm",
-      "the_got": "the rod 1018.7500 mm, the arc 857.7462 mm, the bond 89.9223 mm, the root's straight 71.0815 mm",
+      "the_expect": "the rod 719.5905 mm = the arc 547.5611 + the bond 122.3223 + the root's straight 49.7071 mm",
+      "the_got": "the rod 719.5905 mm, the arc 547.5611 mm, the bond 122.3223 mm, the root's straight 49.7071 mm",
       "the_pass": true
     },
     {
@@ -29,32 +29,32 @@
     },
     {
       "the_check": "the rod's JOINT-UNIT volume must AGREE with `v30_solve`'s -- two modules, two code paths, one number",
-      "the_expect": "231789.192946009 mm^3",
-      "the_got": "231789.192946009 mm^3",
+      "the_expect": "82419.649350251 mm^3",
+      "the_got": "82419.649350251 mm^3",
       "the_pass": true
     },
     {
       "the_check": "the NEGATIVE CONTROL: the two rod volumes must DIFFER by EXACTLY the root drum's straight core -- so the check above is comparing the joints, not the whole rod",
-      "the_expect": "the difference 43253.021182 mm^3 == the root's core 43253.021182 mm^3",
-      "the_got": "the difference 43253.021182 mm^3",
+      "the_expect": "the difference 15072.335512 mm^3 == the root's core 15072.335512 mm^3",
+      "the_got": "the difference 15072.335512 mm^3",
       "the_pass": true
     },
     {
       "the_check": "the ARTEFACT `_v30_solve.json` must MATCH the live code -- otherwise the file is a second answer, and everything that reads it is reading a stale number",
-      "the_expect": "231789.192946009 mm^3",
-      "the_got": "231789.192946009 mm^3",
+      "the_expect": "82419.649350251 mm^3",
+      "the_got": "82419.649350251 mm^3",
       "the_pass": true
     },
     {
-      "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1 -- the load path's own margin",
-      "the_expect": "< 35 MPa, the margin > 1",
-      "the_got": "18.48 MPa, the margin 1.89x",
-      "the_pass": true
+      "the_check": "the core's worst stress must be BELOW the material's strength WITH THE SAFETY FACTOR -- the load path's own margin",
+      "the_expect": "< 13.72 MPa, the margin >= 1.50x",
+      "the_got": "32.38 MPa, the margin 0.64x",
+      "the_pass": false
     },
     {
-      "the_check": "the total curl must be EXACTLY 1230 deg -- 41 joints at 30 deg",
-      "the_expect": "1230.0 deg",
-      "the_got": "1230.0000 deg",
+      "the_check": "the total curl must be EXACTLY the contract's -- and it is DERIVED FROM THE LAYOUT, not a literal (41 * 30.0 was the V29's)",
+      "the_expect": "896.0000 deg",
+      "the_got": "896.0000 deg",
       "the_pass": true
     },
     {
@@ -64,7 +64,21 @@
       "the_pass": true
     }
   ],
-  "the_ok": true,
+  "the_design": {
+    "the_n_units": 33,
+    "the_dtheta": 28.0,
+    "the_e": 190.0,
+    "the_total_curl": 896.0,
+    "the_tip_dia_mm": 8.2,
+    "the_length_mm": 708.9,
+    "the_gap_drum_k": 0.0,
+    "the_base_dia_mm": 85.2
+  },
+  "the_ok": false,
   "the_n_checks": 8,
-  "the_n_failures": 0
+  "the_n_failures": 1,
+  "the_void": true,
+  "the_void_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": false
 }

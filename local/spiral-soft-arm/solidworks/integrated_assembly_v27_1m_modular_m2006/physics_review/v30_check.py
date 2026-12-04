@@ -287,3 +287,37 @@ def the_tally(artefact):
     artefact["the_n_failures"] = nf
     artefact["the_ok"] = (nf == 0)
     return artefact
+
+
+def the_report_indexes(n):
+    """THE UNIT INDEXES A **REPORT** PRINTS -- **DERIVED** FROM THE COUNT.
+
+    *** (2026-12-01) *** THE REPORTS USED TO NAME A LITERAL TUPLE OF
+    *** INDEXES -- `(0, 1, 2, 5, 10, 20, 30, 40, n - 2)` -- *** AND THE
+    *** V30's LAYOUT HAS **30 UNITS**, *** SO `lay.unit(40)` RAISED AN
+    *** IndexError AND `v30_solve.py` CRASHED. *** THE LIST WAS WRITTEN
+    *** FOR THE V29's 42-UNIT LAYOUT AND NEVER UPDATED. ***
+
+    *** *** AND THIS IS THE **SIXTH** INSTANCE OF THE SAME DEFECT SHAPE
+    *** -- *** A LITERAL FROM A SUPERSEDED DESIGN POINT, *** BAKED INTO
+    *** THE CODE. *** SEE [[the-third-copy-of-a-constant-is-the-signal-
+    *** to-make-it-an-import]].
+
+    *** (2026-12-05) *** AND THERE WERE **TWO** COPIES OF IT *** -- ONE
+    *** IN `v30_solve.py` *** AND ONE IN `v30_cad.py` -- *** AND A THIRD
+    *** INSTANCE OF THE **SHAPE** (*** A HARDCODED `(0, 10, 20, 30, 40)`
+    *** IN `v30_drum.py` ***) CRASHED **THAT** MODULE. *** *** SO THE LAW
+    *** LIVES **HERE**, *** IN A MODULE WITH **NO PROJECT DEPENDENCIES**
+    *** (*** `v30_const` COULD NOT HOLD IT: *** IT IMPORTS `v30_drum`,
+    *** AND `v30_drum` IMPORTS THIS, *** SO THE IMPORT WAS **CIRCULAR**
+    *** ***).
+
+    *** *** AND THE INDEXES ARE NOW **DERIVED**, *** SO THEY CAN NEVER
+    *** POINT PAST THE END AGAIN, *** WHATEVER THE UNIT COUNT IS. ***
+    """
+    _want = [0, 1, 2, 5, 10, 20, 30, 40, n - 2]
+    _out = sorted(set(j for j in _want if 0 <= j < n))
+    if n - 1 not in _out:
+        _out.append(n - 1)
+    return tuple(_out)
+

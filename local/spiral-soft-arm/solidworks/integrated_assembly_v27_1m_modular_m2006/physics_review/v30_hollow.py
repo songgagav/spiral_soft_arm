@@ -170,14 +170,19 @@ def main() -> int:
     import v30_drum as vd
     lay = vl.the_layout()
     _, g = vcore.the_geometry()
-    cad30 = vfresh.the_load("cad")
+    # *** (2026-12-05) *** THE **DEAD BRANCH**'s OWN ARTEFACTS: ***
+    # *** THIS MODULE IS **A DOWNSTREAM OF THE CURVED-CORE
+    # *** TOPOLOGY**, *** AND ITS READS ARE **EXPLICITLY** READS OF
+    # *** **HISTORY**. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    cad30 = vfresh.the_load("cad", allow_void=True)
     # *** AND THE V29's CAD IS GUARDED TOO. *** This file USED to be
     # *** read directly -- and it is dated 2026-11-23 while its
     # *** producer was edited on 2026-11-24. *** So the hollow
     # *** comparison was against a V29 that no longer existed. *** See
     # *** [[the-v29-cad-artefact-was-stale-and-nobody-checked]].
     v29cad = vfresh.the_load("_v29_cad.py")
-    core_json = vfresh.the_load("core")
+    core_json = vfresh.the_load("core", allow_void=True)
     rows = {r["j"]: r for r in cad30["the_rows"]}
 
     # ==================================================================

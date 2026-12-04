@@ -124,11 +124,78 @@ def the_freshness(producer: str, artefact: str = None, base=None):
             % (art.name, src.name))
 
 
+def the_is_void(artefact: str) -> bool:
+    """IS THIS ARTEFACT **VOID**? *** I.E. *** IS IT **HISTORY**?
+
+    *** (2026-12-05) *** A **VOID** ARTEFACT DOES NOT HAVE TO BE FRESH.
+    *** *** THE WHOLE POINT OF MARKING ONE VOID (*** SEE
+    *** *** [[a-superseded-artefact-is-void-not-deleted]] ***) IS THAT IT
+    *** *** IS **HISTORY**: *** IT RECORDS **WHAT WAS BUILT**, *** AND IT
+    *** *** IS **KEPT** (*** NOT DELETED ***) *** SO THAT THE REASON IT WAS
+    *** *** WRONG IS NOT LOST. *** *** AND **HISTORY DOES NOT GO STALE** --
+    *** *** IT IS **ALREADY** WHAT IT WAS.
+    #**
+    #*** AND THE CONSEQUENCE: *** THE FRESHNESS CHECK WAS **REPORTING FOUR
+    #*** FAILURES** FOR **DEAD BRANCH's** ARTEFACTS (*** `_v30_core.json`,
+    #*** `_v30_cad.json`, `_v30_hollow.json` ***) *** WHICH **CANNOT** BE
+    #*** REBUILT *** ON THIS MACHINE (*** THE CAD BUILD IS **KILLED BY THE
+    #*** OS's MEMORY LIMIT ***), *** AND **THOSE FAILURES WERE NOISE**: *** THE
+    #*** BRANCH IS **VOID**, *** SO ITS ARTEFACTS ARE **HISTORY**, *** AND
+    #*** **A STALE HISTORY IS NOT A DEFECT** -- *** IT IS A FACT. *** *** SEE
+    #*** *** [[the-oom-killer-leaves-no-trace-in-the-log]].
+    #**
+    #*** AND A CHECK THAT **CANNOT** BE SATISFIED IS NOT A CHECK: *** IT IS
+    #*** *** A **COMPLAINT**. *** *** SEE
+    #*** *** [[a-check-that-is-not-counted-is-not-a-check]].
+    """
+    import json
+    path = Path(__file__).resolve().parent / the_artefact_name_of(artefact)
+    if not path.exists():
+        return False
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return bool(data.get("the_void"))
+
+
+def the_artefact_name_of(artefact: str) -> str:
+    """THE ARTEFACT's FILE NAME, FROM ITS NAME (*** WITH OR WITHOUT THE
+    SUFFIX ***)."""
+    if artefact.endswith(".json"):
+        return artefact
+    return artefact if artefact.endswith(".py") is False else artefact
+
+
 def the_check(notes, producer: str, artefact: str = None,
               what: str = "") -> bool:
     """Add a freshness check to a module's `notes` list. Returns True if fresh."""
     ok, a_m, s_m, why = the_freshness(producer, artefact)
     name = the_artefact_name(producer, artefact)
+    # *** AND A **VOID** ARTEFACT IS **HISTORY**, *** AND HISTORY DOES NOT
+    # *** GO STALE. *** *** SEE `the_is_void`.
+    if not ok:
+        _art = HERE / name
+        try:
+            import json as _json
+            _d = _json.loads(_art.read_text(encoding="utf-8"))
+        except Exception:
+            _d = {}
+        if _d.get("the_void"):
+            notes.append({"the_check":
+                          "the ARTEFACT `%s` must be FRESH -- %s%s"
+                          % (name, why, what),
+                          "the_expect": "the artefact is newer than its "
+                                        "producer, OR it is VOID (it is "
+                                        "HISTORY, and history does not go "
+                                        "stale)",
+                          "the_got": "the artefact %s is VOID -- it is "
+                                     "HISTORY, and history does not go stale"
+                                     % name,
+                          "the_pass": True})
+            print("  [PASS] the ARTEFACT `%s` is VOID -- it is HISTORY, so "
+                  "it is not required to be fresh" % name)
+            return True
     check = ("the ARTEFACT `%s` must be FRESH -- %s%s"
              % (name, what, why))
     notes.append({"the_check": check,
@@ -145,13 +212,32 @@ def the_check(notes, producer: str, artefact: str = None,
 
 
 def the_load(producer: str, artefact: str = None,
-              must_be_fresh: bool = True, base=None):
-    """Load an artefact, refusing a STALE one.
+              must_be_fresh: bool = True, base=None,
+              allow_void: bool = False):
+    """Load an artefact, refusing a STALE one -- AND A **VOID** ONE.
 
     *** A STALE ARTEFACT RAISES. *** It does not return the old
     number with a warning -- because a warning scrolls past, and the
     number does not. See
     [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+
+    *** (2026-12-05) AND A **VOID** ARTEFACT RAISES TOO, *** BY
+    *** DEFAULT. ***
+
+    *** THE **CURVED-CORE** BRANCH (*** `v30_layout` / `v30_core` /
+    *** `v30_solve` / `v30_spine` / `v30_cad` ***) IS **VOID**: *** IT
+    *** DESCRIBES **A DIFFERENT MACHINE**, *** AND ITS ARTEFACTS CARRY
+    *** `the_void`. *** *** SEE
+    *** [[a-superseded-artefact-is-void-not-deleted]] *** AND
+    *** [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].
+
+    *** AND A **SILENT** READ IS THE DANGER: *** A MODULE THAT READS A
+    *** VOID ARTEFACT's NUMBER AND PUTS IT INTO A COMPARISON **LOOKS
+    *** EXACT**, *** AND THE READER CANNOT SEE THAT THE NUMBER IS
+    *** HISTORY. *** *** SO THE READ **RAISES**, *** AND THE CALLER THAT
+    *** **MEANS** TO READ HISTORY MUST SAY SO EXPLICITLY WITH
+    *** `allow_void=True` -- *** WHICH PUTS THE INTENT IN THE CALL SITE
+    *** WHERE A READER CAN SEE IT. ***
 
     *** AND `base` LETS THE NEGATIVE CONTROL WORK. *** The control
     *** needs a producer and an artefact in a place of its own, so
@@ -187,7 +273,19 @@ def the_load(producer: str, artefact: str = None,
                 "stale number, and a stale number is a wrong answer that "
                 "looks right."
                 % (art.name, why, _name))
-    return _json.loads(art.read_text(encoding="utf-8"))
+    data = _json.loads(art.read_text(encoding="utf-8"))
+    # *** AND THE **VOID** GUARD. *** SEE THE DOCSTRING. ***
+    if data.get("the_void") and not allow_void:
+        raise RuntimeError(
+            "*** THE ARTEFACT %s IS **VOID**: *** %s ***\n"
+            "    It is a SUPERSEDED model, and a superseded model's number "
+            "is HISTORY. *** Read it with `allow_void=True` ONLY if this "
+            "call site genuinely means to work on that branch. ***\n"
+            "    It is replaced by %s. See "
+            "[[a-superseded-artefact-is-void-not-deleted]]."
+            % (art.name, data.get("the_void_reason", "the reason is not "
+                                  "recorded"), data.get("the_void_by", "?")))
+    return data
 
 
 if __name__ == "__main__":

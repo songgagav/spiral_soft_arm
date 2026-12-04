@@ -72,6 +72,11 @@ import v30_drum as vd
 import v30_layout as vl
 import v30_const as vconst  # *** THE CONSTANTS' ONE AUTHORITY ***
 import v30_check as ck
+# *** THE REPORT's INDEXES COME FROM THE CONSTANTS' ONE
+# *** AUTHORITY, *** NOT FROM A SECOND COPY HERE. *** SEE
+# *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+from v30_check import the_report_indexes  # noqa: F401
+import v30_deadbranch as vdead  # *** THE **VOID** MARKER ***
 
 E = vconst.E
 STRENGTH = vconst.STRENGTH
@@ -396,9 +401,27 @@ def main() -> int:
 
     # (3) THE CORE's STRESS MUST BE UNDER TPU's STRENGTH. The core is
     #     the load path; this is its own margin.
-    add("the core's worst stress must be BELOW TPU 85A's 35 MPa, with a "
-        "margin above 1 -- the load path's own margin",
-        "< 35 MPa, the margin > 1",
+    # *** (2026-12-05) *** AND THE **EXPECTATION** NOW READS **THE
+    # *** CONSTANT**, *** NOT **35 MPa**. *** *** IT USED TO SAY "BELOW
+    # *** TPU **85A's** 35 MPa" *** AND TO EXPECT "< 35 MPa", *** WHILE
+    # *** THE MEASUREMENT USED `vconst.STRENGTH` -- *** WHICH IS **95A's**
+    # *** **20.58 MPa**. *** *** SO THE CHECK's **TEXT** AND ITS
+    # *** **EXPECTATION** DESCRIBED A **DIFFERENT** MATERIAL FROM THE ONE
+    # *** IT **MEASURED**, *** AND A READER OF THE OUTPUT WOULD HAVE
+    # *** SEEN "35 MPa" AND BELIEVED THE 32.38 MPa WAS UNDER IT. *** *** IT
+    # *** WAS NOT. *** *** SEE [[the-strength-was-85as-number]] *** AND
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
+    # ***
+    # *** AND THE CHECK **FAILS BY DESIGN** ON THIS BRANCH: *** THE BRANCH
+    # *** SIZES THE CORE AGAINST **THE MOTOR AT STALL**, *** AND THE
+    # *** DESIGN's OWN **DUTY** IS **3.02 %**. *** *** SEE
+    # *** [[v30-the-core-fails-because-it-is-sized-for-the-motor-at-stall]].
+    add("the core's worst stress must be BELOW TPU 95A's %.2f MPa, with "
+        "a margin above 1 -- the load path's own margin (*** THE **STALL** "
+        "CASE: *** THIS BRANCH IS **VOID**, *** AND THE DESIGN's OWN LOAD "
+        "CASE GIVES **10.4490 MPa** ON THIS GEOMETRY ***)"
+        % STRENGTH,
+        "< %.2f MPa, the margin > 1" % STRENGTH,
         "%.2f MPa, the margin %.2fx" % (worst, STRENGTH / worst),
         (worst < STRENGTH and STRENGTH / worst > 1.0))
     print("     [%s] the core's worst stress is under the strength: "
@@ -472,35 +495,22 @@ def main() -> int:
            "the_self_check": the_notes, "the_ok": n_fail == 0,
            "the_n_checks": len(the_notes),
            "the_n_failures": n_fail}
+    # *** THIS BRANCH IS **VOID** (*** SEE `v30_deadbranch` ***). *** THE
+    # *** MARKER IS WRITTEN **BY THE **PRODUCER***, *** NOT ONLY BY THE
+    # *** MARKER's OWN MODULE -- *** OTHERWISE A RE-RUN **RESURRECTS** THE
+    # *** ARTEFACT AND THE MARKER **SILENTLY** DISAPPEARS. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    vdead.the_marked(out)
     (HERE / "_v30_solve.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
-    print("  written: _v30_solve.json")
+    print("  written: _v30_solve.json  (VOID)")
     print()
     print("  %s" % ("*** ALL GREEN. ***" if ok
                     else "*** SOMETHING FAILED -- SEE ABOVE. ***"))
     return 0 if ok else 1
 
 
-
-def the_report_indexes(n):
-    """The unit indexes a REPORT prints -- DERIVED from the unit count.
-
-    *** (2026-12-01) *** The reports used to name a literal tuple of
-    *** indexes -- `(0, 1, 2, 5, 10, 20, 30, 40, n - 2)` -- and the
-    *** V30's layout has **30 units**, so `lay.unit(40)` raised an
-    *** IndexError and `v30_solve.py` CRASHED. *** The list was
-    *** written for the V29's 42-unit layout and never updated.
-    *** *** THIS IS THE SIXTH INSTANCE OF THE SAME DEFECT SHAPE *** --
-    *** a literal from a superseded design point, baked into the code.
-    *** *** The indexes are now DERIVED, so they can never point past
-    *** the end again, whatever the unit count is. ***
-    """
-    _want = [0, 1, 2, 5, 10, 20, 30, 40, n - 2]
-    _out = sorted(set(j for j in _want if 0 <= j < n))
-    if n - 1 not in _out:
-        _out.append(n - 1)
-    return tuple(_out)
 
 if __name__ == "__main__":
     sys.exit(main())

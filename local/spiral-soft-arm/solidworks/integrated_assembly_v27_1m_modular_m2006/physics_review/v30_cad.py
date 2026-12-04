@@ -66,8 +66,13 @@ import v30_drum as vd
 import v30_layout as vl
 import v30_const as vconst
 import _v29_cad as cad
-import _v30_groove as _groove
+import _v30_groove as _groove
 import v30_check as ck
+# *** THE REPORT's INDEXES COME FROM THE CONSTANTS' ONE
+# *** AUTHORITY, *** NOT FROM A SECOND COPY HERE. *** SEE
+# *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+from v30_check import the_report_indexes  # noqa: F401
+import v30_deadbranch as vdead  # *** THE **VOID** MARKER ***
 
 # *** THE JOINT's TURN IS NOT A COPY. *** (2026-12-01) This aliased
 # *** `v29_arm.DTHETA_DEG` -- the V29's design (42 units / 30 deg /
@@ -1234,32 +1239,19 @@ def main() -> int:
            "the_ok": n_fail == 0,
            "the_n_checks": len(checks),
            "the_n_failures": n_fail}
+    # *** THIS BRANCH IS **VOID** (*** SEE `v30_deadbranch` ***). *** THE
+    # *** MARKER IS WRITTEN **BY THE **PRODUCER***, *** NOT ONLY BY THE
+    # *** MARKER's OWN MODULE -- *** OTHERWISE A RE-RUN **RESURRECTS** THE
+    # *** ARTEFACT AND THE MARKER **SILENTLY** DISAPPEARS. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    vdead.the_marked(out)
     (HERE / "_v30_cad.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False, default=float),
         encoding="utf-8")
-    print("  written: _v30_cad.json")
+    print("  written: _v30_cad.json  (VOID)")
     return 1 if n_fail else 0
 
 
-
-def the_report_indexes(n):
-    """The unit indexes a REPORT prints -- DERIVED from the unit count.
-
-    *** (2026-12-01) *** The reports used to name a literal tuple of
-    *** indexes -- `(0, 1, 2, 5, 10, 20, 30, 40, n - 2)` -- and the
-    *** V30's layout has **30 units**, so `lay.unit(40)` raised an
-    *** IndexError and `v30_solve.py` CRASHED. *** The list was
-    *** written for the V29's 42-unit layout and never updated.
-    *** *** THIS IS THE SIXTH INSTANCE OF THE SAME DEFECT SHAPE *** --
-    *** a literal from a superseded design point, baked into the code.
-    *** *** The indexes are now DERIVED, so they can never point past
-    *** the end again, whatever the unit count is. ***
-    """
-    _want = [0, 1, 2, 5, 10, 20, 30, 40, n - 2]
-    _out = sorted(set(j for j in _want if 0 <= j < n))
-    if n - 1 not in _out:
-        _out.append(n - 1)
-    return tuple(_out)
 
 if __name__ == "__main__":
     sys.exit(main())

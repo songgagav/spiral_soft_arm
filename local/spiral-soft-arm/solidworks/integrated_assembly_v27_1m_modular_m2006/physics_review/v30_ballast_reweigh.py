@@ -206,8 +206,13 @@ def the_v30_arm():
     defects that do not exist. See
     [[v30-the-rod-volume-omitted-the-straight-bond]].
     """
-    core = vfresh.the_load("core")
-    cad = vfresh.the_load("cad")
+    # *** (2026-12-05) *** THESE ARE THE **DEAD BRANCH's** ARTEFACTS,
+    # *** AND THIS ROW IS **THAT BRANCH's ARM** (*** 41 TRUNCATED DRUMS
+    # *** ON A CURVED SPINE ***). *** *** IT IS KEPT AS A **HISTORICAL
+    # *** COMPARISON** AGAINST THE V29, *** AND THE READ SAYS SO. *** SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]].
+    core = vfresh.the_load("core", allow_void=True)
+    cad = vfresh.the_load("cad", allow_void=True)
     feas = vfresh.the_load("feasibility")
     drum_vol = cad["the_total_volume"]
     v_core = core["the_rod_volume_mm3"]
@@ -533,7 +538,10 @@ def main() -> int:
             # *** staleness that reads a possibly-stale file is a check
             # *** that cannot see the thing it is about. *** See
             # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
-            _core_artefact = vfresh.the_load("core")
+            # *** (2026-12-05) *** THE **DEAD BRANCH**'s OWN
+            # *** ARTEFACT, *** READ **EXPLICITLY** AS HISTORY. *** SEE
+            # *** [[a-superseded-artefact-is-void-not-deleted]].
+            _core_artefact = vfresh.the_load("core", allow_void=True)
             add("the V30's core rod's mass must be the MEASURED value, "
                 "read from _v30_core.json, not a stale quote",
                 "%.1f g" % a["the_core_mass_g"],

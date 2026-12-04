@@ -133,6 +133,31 @@ MARGIN_STRAIN = 1.5
 MARGIN_DRIVE = 1.2
 MARGIN_FRICTION = 1.0
 
+#: *** (2026-12-05) *** THE **PRINTABILITY** FLOOR ON THE CORE.
+#:
+#: *** THE SWEEP's FOUR CONSTRAINTS WERE THE **STRAIN**, THE **DRIVE**,
+#: *** THE **AXIAL** AND THE **WALL** -- *** AND **NONE** OF THEM ASKED
+#: *** WHETHER THE CORE **CAN BE PRINTED**. *** *** AND THE SWEEP's
+#: *** SCALE FACTOR WAS **0.45**, *** WHICH IS THE **LOWER BOUND** OF
+#: *** THE SCALE LIST, *** I.E. THE OPTIMUM SAT **ON THE EDGE** AND
+#: *** THE EDGE WAS **NEVER TESTED**. *** *** SEE
+#: *** [[v30-the-core-is-too-thin-to-print]].
+#:
+#: *** AT SCALE **0.45** THE TIP's CORE IS **0.4553 mm** IN DIAMETER --
+#: *** **1.1** LINE WIDTHS OF A **0.4 mm** NOZZLE. *** *** THAT IS NOT A
+#: *** CORE: *** IT IS A **SINGLE STRAND** OF FILAMENT, *** AND IT
+#: *** CARRIES **NOTHING**. *** *** AND THE **GAP's** LAW IS WRITTEN FOR
+#: *** THE **UNSCALED** CORE, *** SO THE **0.45** CORE IS **NOT** THE
+#: *** ONE THE PIVOT CLEARANCE WAS SIZED FOR -- *** IT **IS** SMALLER,
+#: *** SO IT WOULD CLEAR, *** BUT IT WOULD **NOT CARRY**.
+#:
+#: *** THE FLOOR: *** A PRINTED CORE MUST BE **AT LEAST TWO LINE
+#: *** WIDTHS** TO BE A **CLOSED** SECTION WITH ANY REAL SECTION
+#: *** MODULUS, *** I.E. **0.8 mm**.
+NOZZLE_MM = 0.4
+CORE_MIN_PERIMETERS = 2
+CORE_MIN_DIA_MM = NOZZLE_MM * CORE_MIN_PERIMETERS
+
 
 def the_turn(j):
     """THE MEASURED TURN's LAW AT JOINT j (1-BASED), IN DEGREES."""
@@ -451,6 +476,13 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
         "the_worst_wall": min(r["the_wall"] for r in rows),
         "the_arm_mass_g": (vol + core_vol) * RHO,
         "the_core_mass_g": core_vol * RHO,
+        # *** (2026-12-05) *** THE **TIP's CORE's DIAMETER**, *** SO THE
+        # *** PRINTABILITY FLOOR CAN BE **APPLIED IN THE SWEEP** RATHER
+        # *** THAN **AFTER** IT. *** *** THE TIP IS THE WORST: *** THE
+        # *** CORE's LAW IS **LINEAR IN x** AND **GROWS** TOWARDS THE
+        # *** ROOT, *** SO THE TIP IS THE **THINNEST** CORE ON THE ARM.
+        "the_core_tip_dia": 2.0 * r_core[0],
+        "the_core_min_dia": 2.0 * min(r_core),
         "the_rows": rows,
     }
 
@@ -573,11 +605,18 @@ def main():
                 d.pop("the_rows", None)
                 rows.append(d)
     inband = [d for d in rows if BAND[0] <= d["the_length"] <= BAND[1]]
+    # *** (2026-12-05) *** AND THE **PRINTABILITY** FLOOR IS **ONE** OF
+    # *** THE FILTER's CONDITIONS, *** NOT A NOTE. *** *** WITHOUT IT THE
+    # *** SWEEP CHOSE SCALE **0.45** -- *** THE **LOWER BOUND** OF THE
+    # *** SCALE LIST -- *** AND THE TIP's CORE WAS **0.4553 mm**, *** I.E.
+    # *** **1.1** LINE WIDTHS. *** *** SEE
+    # *** [[v30-the-core-is-too-thin-to-print]].
     ok = [d for d in inband
           if d["the_worst_strain"] >= MARGIN_STRAIN
           and d["the_duty"] <= 1.0 / MARGIN_DRIVE
           and d["the_worst_axial"] >= 1.0
-          and d["the_worst_wall"] >= 0.0]
+          and d["the_worst_wall"] >= 0.0
+          and d["the_core_min_dia"] >= CORE_MIN_DIA_MM]
     print("  %d rows, %d in the band (%.0f-%.0f mm), %d holding"
           % (len(rows), len(inband), BAND[0], BAND[1], len(ok)))
     print()
@@ -623,6 +662,9 @@ def main():
         if d["the_worst_axial"] < 1.0:
             f.append("the axial")
         if d["the_worst_wall"] < 0.0:
+            f.append("the wall")
+        if d["the_core_min_dia"] < CORE_MIN_DIA_MM:
+            f.append("the core is too thin to print")
             f.append("the wall")
         c[tuple(f)] += 1
     for k, v in c.most_common():

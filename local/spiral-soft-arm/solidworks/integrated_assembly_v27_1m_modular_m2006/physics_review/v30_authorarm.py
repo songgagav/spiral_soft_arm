@@ -437,8 +437,89 @@ def the_cable_azimuth(cable_loop):
     return math.atan2(cz, cy)
 
 
+def build_the_core_rod(st, r_core):
+    """THE **CONTINUOUS CORE**, FROM THE ROOT TO THE TIP.
+
+    *** (2026-12-05) *** THIS SOLID **WAS MISSING**, *** AND ITS ABSENCE
+    *** MADE THE ARM **A PILE OF DISCONNECTED DRUMS**. ***
+
+    *** *** THE MEASUREMENT IS **UNAMBIGUOUS**: *** THE AUTHOR's OWN STL
+    *** HAS **21 DISCONNECTED COMPONENTS** -- *** 19 DRUMS, ONE ROOT
+    *** BLOCK, *** AND **ONE ROD THAT SPANS THE WHOLE ARM**
+    *** (`x = -390.227 .. -158.937`, *** **231.29 mm** ***). *** *** AND
+    *** THAT ROD IS **THE CORE**: *** CUT IN **THE GAPS** BETWEEN THE
+    *** DRUMS, *** ITS SECTION IS **0.794 / 0.902 / 1.027 / 1.333 mm2**,
+    *** I.E. A **1.00 - 1.30 mm** DIAMETER, *** AND ITS RADIUS FOLLOWS THE
+    *** **MEASURED** CORE LAW `r = K_CORE*x + C_CORE` **TO WITHIN 3 %**.
+    *** *** SEE [[v30-the-arm-has-no-continuous-core]].
+
+    *** *** AND THE CORE IS **FUSED INTO THE DRUMS**: *** AT THE DRUM's
+    *** ENDS THE DRUM's RADIUS FALLS **TO THE CORE's OWN RADIUS**, *** AND
+    *** INSIDE THE DRUM THE CORE IS **WIDER** (*** THE MEASURED MAXIMUM
+    *** RADIUS IS **3.80 mm** ***), *** SO THE CORE AND THE DRUM SHARE
+    *** THE SAME MATERIAL THERE. *** *** SO THE CORE is a **CONE** --
+    *** `r(x) = scale*(K_CORE*x + C_CORE)` -- *** AND FUSING IT TO THE
+    *** DRUMS **ADDS MATERIAL ONLY IN THE GAPS**, *** WHICH IS EXACTLY
+    *** WHERE THE ARM WAS **DISCONNECTED**.
+    """
+    x_root = st[0]["the_x"] - 0.5 * st[0]["the_len"]
+    x_tip = st[-1]["the_x"] + 0.5 * st[-1]["the_len"]
+    return build_the_core_rod_range(st, r_core, _the_core_scale(st, r_core),
+                                    x_root, x_tip)
+
+
+def _the_core_scale(st, r_core):
+    """THE SCALE THE CORE's LAW IS AT, *** FROM THE CORE's OWN SIZE**.
+
+    *** *** AND IT IS **DERIVED**, *** NOT A CONSTANT: *** THE LAW IS
+    *** *** `r(x) = scale*(K_CORE*x + C_CORE)`, *** AND THE SCALE IS
+    *** *** RECOVERED FROM THE CORE's RADIUS AT THE FIRST STATION. *** SEE
+    *** *** [[the-core-r-discrepancy-was-a-bad-comparison]].
+    """
+    return r_core[0] / (dz.K_CORE * st[0]["the_x"] + dz.C_CORE)
+
+
+def build_the_core_rod_range(st, r_core, scale, x_lo, x_hi):
+    """THE CORE's CONE, OVER AN **ARBITRARY** RANGE OF `x`.
+
+    *** (2026-12-05) *** THIS IS **THE ONE** FUNCTION THAT MAKES A CORE,
+    *** *** AND IT SERVES BOTH THE **WHOLE ARM** (*** ONE ROD ***) AND THE
+    *** *** **PRINT SEGMENTS** (*** EACH SEGMENT's OWN CORE ***). *** *** AND
+    *** *** THE OLD CODE HAD **TWO** COPIES OF THE CONE's CONSTRUCTION,
+    *** *** AND **TWO** COPIES OF THE SCALE'S DERIVATION, *** AND THEY
+    *** *** **DRIFTED**. *** *** SEE
+    *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    r_lo = _the_core_radius(x_lo, r_core, st, scale)
+    r_hi = _the_core_radius(x_hi, r_core, st, scale)
+    # *** THE CONE's AXIS RUNS ALONG **+X**, *** AND IT STARTS AT `x_lo`.
+    # *** *** (THE FIRST ATTEMPT PASSED `x_lo` AS A BARE FLOAT AND OCC
+    # *** *** REJECTED IT: *** THE POSITION MUST BE A **VECTOR**.)
+    return cad.cq.Solid.makeCone(r_lo, r_hi, x_hi - x_lo,
+                                 cad.cq.Vector(x_lo, 0, 0),
+                                 cad.cq.Vector(1, 0, 0))
+
+
+def _the_core_radius(x, r_core, st, scale):
+    """THE CORE's RADIUS AT AN ARBITRARY `x`, FROM THE CORE's LAW.
+
+    *** THE LAW IS `r(x) = scale*(K_CORE*x + C_CORE)`, *** AND IT IS
+    *** **LINEAR**, *** SO IT IS EVALUATED **FROM THE STATION** -- *** NOT
+    *** FROM THE **UNSCALED** CONSTANT, *** WHICH WOULD GIVE A ROD THAT IS
+    *** TOO **FAT** (*** THE SCALE IS THE **LEVER** ***).
+    """
+    return r_core[0] + scale * dz.K_CORE * (x - st[0]["the_x"])
+
+
 def build_the_arm(n_units=None, theta_deg=None, scale=None):
-    """THE ARM, AS A LIST OF SOLIDS, AT THE DESIGN POINT."""
+    """THE ARM, AS A LIST OF SOLIDS, AT THE DESIGN POINT.
+
+    *** (2026-12-05) *** AND THE ARM **NOW HAS ITS CORE**. *** *** THE
+    *** LIST IS **THE DRUMS**, *** AND THE **CORE** IS **FUSED** INTO
+    *** THEM, *** SO THE RETURNED SOLIDS **TOUCH** EACH OTHER AND THE
+    *** ARM IS **ONE CONNECTED BODY** RATHER THAN **32 SEPARATE PIECES**.
+    *** *** SEE [[v30-the-arm-has-no-continuous-core]].
+    """
     n = vconst.N_UNITS_AUTHOR if n_units is None else n_units
     th = vconst.DTHETA_AUTHOR if theta_deg is None else theta_deg
     sc = vconst.CORE_SCALE_AUTHOR if scale is None else scale
@@ -447,15 +528,76 @@ def build_the_arm(n_units=None, theta_deg=None, scale=None):
     r_core = dz.the_core_sizes(st, sc)
     secn = the_true_section()
     solids = []
-    for j in range(len(st) - 1):
+    # *** (2026-12-05) *** AND THERE IS **ONE DRUM PER UNIT** -- *** NOT
+    # *** ONE FEWER. *** *** THE AUTHOR's OWN STL HAS **20 DRUMS** FOR
+    # *** **20 UNITS** (*** ITS x RUNS FROM THE TIP's END TO **UNIT 19's
+    # *** ROOT END** ***), *** AND THE AUTHOR's ARM IS **42 UNITS** OF
+    # *** **42 DRUMS**. *** *** AND THE OLD LOOP, `range(len(st) - 1)`,
+    # *** BUILT **32** DRUMS FOR **33** UNITS -- *** SO THE **ROOT DRUM**
+    # *** (*** UNIT 32 ***) WAS **NEVER BUILT**. *** *** AND THAT IS NOT
+    # *** COSMETIC: *** THE PRINT SEGMENT THAT HOLDS THE ROOT (*** UNITS
+    # *** 28 - 32 ***) **INDEXED PAST THE END OF THE LIST** AND THE
+    # *** EXPORT **CRASHED** WITH AN `IndexError`. *** *** SEE
+    # *** [[v30-the-arm-has-no-continuous-core]].
+    for j in range(len(st)):
         s = dict(st[j])
         s["the_len"] = st[j]["the_len"]
+        # *** AND THE **ROOT DRUM**'s CORE REACHES **PAST** THE ARM's
+        # *** LAST STATION: *** ITS ROOT END IS **THE ARM's END**, *** SO
+        # *** ITS CORE RADIUS IS THE LAW **AT THE ARM's END**, *** NOT AT
+        # *** A STATION THAT DOES NOT EXIST.
+        if j + 1 < len(st):
+            r_c0, r_c1 = r_core[j], r_core[j + 1]
+        else:
+            sc_ = _the_core_scale(st, r_core)
+            x_end = st[j]["the_x"] + 0.5 * st[j]["the_len"]
+            r_c0, r_c1 = r_core[j], _the_core_radius(x_end, r_core, st, sc_)
         # *** (2026-12-04) *** THE **THREE CABLE HOLES** ARE **CUT** NOW,
         # *** NOT JUST MEASURED. *** *** AND THEY ARE CUT AT THE
         # *** **MEASURED** CENTRE AND RADIUS, *** NOT AT THE **SCALED**
         # *** SECTION's. *** SEE
         # *** [[the-cable-runs-in-a-cone-of-holes-not-on-the-core]].
-        solids.append(build_barrel_drum_cut(s, r_core[j], r_core[j + 1], secn))
+        solids.append(build_barrel_drum_cut(s, r_c0, r_c1, secn))
+    # *** (2026-12-05) *** AND THE **CONTINUOUS CORE** IS FUSED IN. ***
+    # *** *** AND IT IS FUSED INTO **EACH** DRUM, *** NOT ONCE INTO THE
+    # *** WHOLE ARM, *** AND THAT IS **DELIBERATE**: *** THE RETURNED
+    # *** LIST IS **PER DRUM**, *** AND EVERY ENTRY MUST BE **A COMPLETE
+    # *** PIECE OF THE ARM** -- *** I.E. **ONE** DRUM **PLUS THE CORE
+    # *** THAT PASSES THROUGH IT**. *** *** A SINGLE FUSE OF THE WHOLE
+    # *** ARM WOULD LEAVE **31** ENTRIES THAT ARE **NOT** THE ARM's
+    # *** PIECES, *** AND A CALLER THAT MEASURES THEM ONE BY ONE WOULD
+    # *** MEASURE **THE SAME** SOLID **32** TIMES. *** *** SEE
+    # *** *** [[v30-the-arm-has-no-continuous-core]].
+    # ***
+    # *** AND THE FUSE IS **PER DRUM**, *** NOT **ONE BIG ONE**: *** EACH
+    # *** DRUM IS FUSED WITH **ONLY ITS OWN** SLICE OF THE ROD, *** SO
+    # *** THE BOOLEAN IS **LOCAL** AND **FAST**. *** A SINGLE FUSE OF
+    # *** THE WHOLE 708 mm ROD INTO EVERY DRUM WOULD BE **33** FULL
+    # *** BOOLEANS OVER THE WHOLE ARM, *** AND IT IS **NOT** NEEDED: *** A
+    # *** DRUM ONLY TOUCHES **THE CORE** OVER **ITS OWN** LENGTH.
+    # *** *** AND THE SLICE MUST CROSS **THE GAP**, *** NOT STOP AT THE
+    # *** DRUM's END. *** *** THE FIRST ATTEMPT STOPPED THE SLICE **AT** THE
+    # *** DRUM's END, *** AND THE FUSE ADDED **0.0000 mm3** -- *** BECAUSE
+    # *** THE DRUM ALREADY **CONTAINS** THE CORE OVER ITS OWN LENGTH
+    # *** (*** ITS ENDS FALL **TO** THE CORE's RADIUS ***). *** *** SO THE
+    # *** ARM WAS **STILL DISCONNECTED**, *** AND THE FUSE WAS A **NO-OP**.
+    # *** *** THE SLICE MUST REACH **HALF WAY ACROSS EACH GAP**, *** SO
+    # *** THAT NEIGHBOURING DRUMS' SLICES **OVERLAP** IN THE GAP AND THE
+    # *** ARM IS **ONE BODY**.
+    sc_ = _the_core_scale(st, r_core)
+    for j in range(len(solids)):
+        x_lo = st[j]["the_x"] - 0.5 * st[j]["the_len"]
+        if j + 1 < len(st):
+            x_hi = st[j + 1]["the_x"] + 0.5 * st[j + 1]["the_len"]
+        else:
+            x_hi = st[j]["the_x"] + 0.5 * st[j]["the_len"]
+        if j > 0:
+            x_lo = 0.5 * (x_lo + (st[j]["the_x"] + 0.5 * st[j]["the_len"]))
+        if j + 1 < len(st):
+            x_hi = 0.5 * (x_hi + (st[j + 1]["the_x"]
+                                  - 0.5 * st[j + 1]["the_len"]))
+        slice_ = build_the_core_rod_range(st, r_core, sc_, x_lo, x_hi)
+        solids[j] = solids[j].fuse(slice_)
     return solids, st, r_core, secn
 
 
