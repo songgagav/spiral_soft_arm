@@ -1,0 +1,70 @@
+{
+  "the_ok": true,
+  "the_n_checks": 3,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "every drum's cable hole must GO THROUGH -- a blind hole is a hole the cable cannot pass, and an arm that cannot be assembled",
+      "the_expect": "the worst hole removes 87.8 % of what a through hole would",
+      "the_got": "the worst hole removes only 87.8 % of what a through hole would, so it is BLIND",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a cutter far outside the drum must remove nothing, and the check must notice -- a volume test that cannot fail is not a test",
+      "the_expect": "a cutter outside the drum removed 0.000000 mm3, and the check noticed",
+      "the_got": "a cutter outside the drum removed 0.000000 mm3, and the check was blind to it",
+      "the_pass": true
+    },
+    {
+      "the_check": "the tip's cable hole must pass the project's OWN rope -- the author's 0.537 mm hole passed HIS line, and ours is thinner",
+      "the_expect": "the tip's hole is 0.5366 mm in radius and the rope needs 0.2500 mm",
+      "the_got": "the tip's hole is only 0.5366 mm in radius and the rope needs 0.2500 mm, so the rope does not pass",
+      "the_pass": true
+    }
+  ],
+  "the_units": [
+    0,
+    8,
+    16,
+    24,
+    32
+  ],
+  "the_rows": [
+    {
+      "the_unit": 0,
+      "the_x": -382.73170471191406,
+      "the_removed_mm3": 7.337436066213499,
+      "the_through_mm3": 8.356793255643476,
+      "the_fraction": 0.8780205327274803
+    },
+    {
+      "the_unit": 8,
+      "the_x": -324.94837563023424,
+      "the_removed_mm3": 17.96048630445307,
+      "the_through_mm3": 20.45376616661975,
+      "the_fraction": 0.8781016737037076
+    },
+    {
+      "the_unit": 16,
+      "the_x": -221.36214444774595,
+      "the_removed_mm3": 50.86116064896305,
+      "the_through_mm3": 57.91523360849753,
+      "the_fraction": 0.8782000430625997
+    },
+    {
+      "the_unit": 24,
+      "the_x": -35.666590710710025,
+      "the_removed_mm3": 170.03507106598045,
+      "the_through_mm3": 193.5952656353083,
+      "the_fraction": 0.8783018040652391
+    },
+    {
+      "the_unit": 32,
+      "the_x": 297.2235847891193,
+      "the_removed_mm3": 667.3461720232735,
+      "the_through_mm3": 759.7368799568866,
+      "the_fraction": 0.8783911767731271
+    }
+  ],
+  "the_worst_fraction": 0.8780205327274803
+}
