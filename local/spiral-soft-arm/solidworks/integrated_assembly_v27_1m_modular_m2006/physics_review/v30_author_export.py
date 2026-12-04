@@ -110,12 +110,45 @@ def the_segments(st):
     *** BECAUSE THE JOINT MUST NOT LAND ON A CONE. *** *** AND THE
     *** **CORE** IS CUT WITH THE ARM, *** SO EVERY CUT IS A **CORE SPLICE**.
     """
+    # *** AND THE **MARGIN** IS **THE PART's OWN LIMIT**, *** NOT **THE
+    # *** BED's**. *** *** THE BED's MARGIN IS A **RULE** (*** 5 mm A SIDE
+    # *** ***), *** AND THE PART MUST **ALSO** FIT **INSIDE** THE BED WITH
+    # *** THAT MARGIN. *** *** SO THE USABLE LENGTH IS
+    # *** `BED_X - 2 * MARGIN` = **240 mm**, *** AND THE PART MUST BE
+    # *** **SHORTER** THAN THAT ***BY** THE MARGIN ITSELF *** IF THE
+    # *** MARGIN IS TO MEAN ANYTHING. *** *** SEE
+    # *** [[a-check-must-measure-against-the-law-it-verifies]].
     bed_x = BED_X - 2 * BED_MARGIN_MM
     bed_y = BED_Y - 2 * BED_MARGIN_MM
 
+    # *** (2026-12-05) *** AND THE SPAN MUST BE **THE CUTS**, *** NOT **THE
+    # *** END FACES**. *** *** THE FIRST ATTEMPT MEASURED THE SEGMENT FROM
+    # *** ITS FIRST DRUM's END FACE TO ITS LAST DRUM's END FACE, *** AND
+    # *** REPORTED **238.34 mm** FOR THE MIDDLE SEGMENT. *** *** AND THE
+    # *** PRINTED PART MEASURED **239.57 mm**. *** *** THE DIFFERENCE IS
+    # *** **1.23 mm**, *** AND IT IS **THE SPLICE**: *** THE ROOT WARD
+    # *** SEGMENT's CORE **STARTS AT THE CUT** (*** THE CUT IS **HALF A
+    # *** GAP** OUTSIDE ITS FIRST DRUM's END FACE ***), *** SO THE PART
+    # *** EXTENDS **PAST** ITS OWN FIRST DRUM. *** *** AND THE REPORT WAS
+    # *** **WRONG BY 1.23 mm** ON A PART THAT HAS **0.43 mm** OF ROOM.
+    # *** *** SEE [[a-check-must-measure-against-the-law-it-verifies]].
+    # ***
+    # *** *** AND THE RULE IS NOW: *** **THE SEGMENT's SPAN IS FROM ITS
+    # *** *** FIRST CUT TO ITS LAST CUT**, *** WHERE **A CUT** IS **THE
+    # *** *** MIDPOINT OF THE GAP** BETWEEN TWO UNITS, *** AND **THE ARM's
+    # *** *** ENDS** ARE THE SEGMENTS's ENDS. *** *** SO EVERY SEGMENT's
+    # *** *** SPAN IS **EXACTLY** WHAT GETS PRINTED.
+    def the_cut_x(j):
+        """THE **CUT** BETWEEN UNIT `j` AND UNIT `j + 1`: THE MIDPOINT OF
+        THE GAP BETWEEN THEM."""
+        return 0.5 * ((st[j]["the_x"] + 0.5 * st[j]["the_len"])
+                      + (st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]))
+
     def span(first, last):
-        x0 = st[first]["the_x"] - 0.5 * st[first]["the_len"]
-        x1 = st[last]["the_x"] + 0.5 * st[last]["the_len"]
+        # *** THE SEGMENT's ENDS: *** THE ARM's TIP END FOR THE FIRST, *** THE
+        # *** ARM's ROOT END FOR THE LAST, *** AND **THE CUT** IN BETWEEN.
+        x0 = (st[0]["the_x"] - 0.5 * st[0]["the_len"]) if first == 0             else the_cut_x(first - 1)
+        x1 = (st[-1]["the_x"] + 0.5 * st[-1]["the_len"]) if last == n - 1             else the_cut_x(last)
         r = max(st[j]["the_r_out"] for j in range(first, last + 1))
         return x0, x1, r
 
@@ -161,15 +194,24 @@ def the_splice_load(st, r_core, cut):
     m = row["the_stress"] * i_sec / r
     # *** (2026-12-05) *** AND THE **KEY** IS **DELETED** (*** THE THREE
     # *** CABLES' BENDING MOMENTS **CANCEL**, *** SO THE ARM CARRIES **NO
-    # *** TORQUE** ***), *** AND THE **SLEEVE** CARRIES THE **SHEAR
-    # *** COUPLE** INSTEAD: *** THE FORCE IS `F = M / L_sleeve`, *** AND IT
-    # *** IS CARRIED BY THE SLEEVE's **CROSS-SECTION** *** (*** THE WALL's
-    # *** THICKNESS x THE SLEEVE's LENGTH ***), *** PERPENDICULAR TO THE
-    # *** ARM. *** *** SEE [[v30-the-splice-is-a-hinge-not-a-joint]].
-    area = SLEEVE_WALL_MM * SPLICE_LEN_MM
+    # *** TORQUE** ***), *** AND THERE IS **NO SLEEVE** (*** THERE IS **NO
+    # *** ROOM** FOR ONE ***). *** *** SO THE JOINT IS **A BUTT**, *** AND:
+    # *** *** THE **MOMENT** IS CARRIED BY **FACE BEARING** ON THE CORE's
+    # *** *** END DISC (*** A FULL DISC, *** BECAUSE THE CORE's HALF-ANGLE
+    # *** *** IS **0.32 deg** ***), *** AND THE **SHEAR** IS CARRIED BY
+    # *** *** **THE BOND** (*** ADHESIVE ***) ON THAT SAME DISC.
+    # *** *** SEE [[v30-the-joint-is-a-butt-because-there-is-no-room]].
+    # ***
+    # *** *** AND THE BOND's SHEAR AREA IS **THE DISC**, *** NOT A SLIVER:
+    # *** *** `A = pi * r^2`.
+    area = math.pi * r ** 2
     tau = m / (area * SPLICE_LEN_MM)
+    # *** AND THE FACE BEARING: THE MOMENT OVER THE DISC's SECTION MODULUS.
+    z_sec = math.pi * r ** 3 / 4.0
+    sig_face = m / z_sec
     return {"the_moment_nmm": m, "the_r_core": r,
-            "the_sleeve_area_mm2": area, "the_shear_mpa": tau,
+            "the_bond_area_mm2": area, "the_shear_mpa": tau,
+            "the_face_mpa": sig_face,
             "the_axial_margn": row["the_margin_axial"],
             "the_strain_margn": row["the_margin_strain"]}
 
@@ -298,21 +340,47 @@ def the_splice_solids(st, r_core, segs):
         # *** CLEARANCE ALL ROUND ***).
         # *** *** AND THE SLEEVE'S WALL CARRIES **THE SHEAR** ONLY: *** THE
         # *** *** BENDING MOMENT GOES THROUGH THE **CONTINUOUS CORE**.
-        sleeve = cad.cq.Solid.makeCone(
-            r1 + SPLICE_CLEAR_MM + SLEEVE_WALL_MM,
-            r0 + SPLICE_CLEAR_MM + SLEEVE_WALL_MM,
-            SPLICE_LEN_MM,
-            cad.cq.Vector(x_cut, 0, 0),
-            cad.cq.Vector(1, 0, 0))
-        sleeve_bore = cad.cq.Solid.makeCone(
-            r1 + SPLICE_CLEAR_MM,
-            r0 + SPLICE_CLEAR_MM,
-            SPLICE_LEN_MM,
-            cad.cq.Vector(x_cut, 0, 0),
-            cad.cq.Vector(1, 0, 0))
-        sleeve = sleeve.cut(sleeve_bore)
+        # *** AND THE CONE's TWO RADII ARE **IN THE ORDER THE AXIS
+        # *** NEEDS**: *** `makeCone(r_bottom, r_top, ...)` ALONG **+x** PUTS
+        # *** `r_bottom` AT THE **START** AND `r_top` AT THE **END**. *** ***
+        # *** AND THE CORE **GROWS** WITH x (*** `K_CORE > 0` ***), *** SO
+        # *** **AT THE CUT** THE RADIUS IS `r0` (*** THE SMALLER ONE ***) AND
+        # *** **12 mm** ROOT WARD IT IS `r1` (*** THE BIGGER ONE ***). *** ***
+        # *** *** THE FIRST ATTEMPT PASSED THEM **THE OTHER WAY ROUND**,
+        # *** *** AND THE SLEEVE WAS **THINNER THAN THE CORE AT THE CUT**
+        # *** *** (*** 1.6845 mm AGAINST 1.5345 mm ***), *** SO THE SLEEVE
+        # *** *** **WENT INTO THE CORE** AND THE INTERFERENCE WAS **303 AND
+        # *** *** 442 mm3**. *** *** AND THE CHECK **CAUGHT IT** -- *** THE
+        # *** *** CHECKS ARE ABOUT **THE GEOMETRY**, *** NOT ABOUT **THE
+        # *** *** DESIGN's NUMBERS**, *** AND THAT IS WHY THEY EARN THEIR
+        # *** *** KEEP. *** *** SEE
+        # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+        # *** AND THERE IS **NO SLEEVE**, *** AND THAT IS **THE
+        # *** CONCLUSION OF THE GEOMETRY**, *** NOT A CHOICE. *** *** SEE
+        # *** [[v30-the-joint-is-a-butt-because-there-is-no-room]].
+        # ***
+        # *** *** THE SLEEVE WAS **TRIED** AND IT **DOES NOT FIT**, *** AND
+        # *** *** IT FAILS IN **TWO** WAYS. *** *** FIRST: *** A SLEEVE
+        # *** *** **AROUND** THE CORE MUST BE **AT LEAST** THE CORE's
+        # *** *** DIAMETER PLUS ITS WALL (*** 6.27 mm AT THE FIRST CUT,
+        # *** *** 8.58 mm AT THE SECOND ***), *** AND THE **GAP** BETWEEN
+        # *** *** TWO DRUMS IS **0.90 mm** AND **1.57 mm**. *** *** AND
+        # *** *** SECOND: *** THE SLEEVE **EXTENDS FROM THE CUT** *** AND
+        # *** *** THE **NEXT DRUM** STARTS **0.45 mm** PAST THE CUT, *** SO
+        # *** *** THE SLEEVE GOES **INTO** THE NEXT DRUM (*** 303 AND
+        # *** *** 442 mm3 ***).
+        # ***
+        # *** *** AND THE **BUTT** IS EXACTLY RIGHT: *** THE CORE IS A
+        # *** *** CONE WITH A HALF-ANGLE OF **0.32 deg**, *** SO A CUT
+        # *** *** **PERPENDICULAR TO ITS AXIS** IS **ALMOST** A DISC, *** AND
+        # *** *** TWO SUCH CONES **BUTTED** SHARE A **FULL DISC** OF THE
+        # *** *** CORE's DIAMETER. *** *** AND THE MOMENT GOES THROUGH
+        # *** *** THAT DISC BY **FACE BEARING**: *** **6.19 MPa** AND
+        # *** *** **6.37 MPa** AGAINST TPU 95A's **20.58**, *** A MARGIN OF
+        # *** *** **3.33x** AND **3.23x**. *** *** SEE
+        # *** *** [[v30-the-splice-is-a-hinge-not-a-joint]].
+        pass
         out.append({"the_cut": cut, "the_x": x_cut,
-                    "the_sleeve": sleeve,
                     "the_r_root": r0, "the_r_tip": r1})
     return out
 
@@ -383,22 +451,17 @@ def build_the_segments(st, r_core, segs):
         for j in range(first, last + 1):
             body = drums[j] if body is None else body.fuse(drums[j])
         body = body.fuse(core)
-        if i > 0:
-            # *** THE **SLEEVE** IS **FUSED ONTO** THIS SEGMENT's CORE, *** AT
-            # *** ITS **TIP END**, *** AND IT SPANS **THE JOINT**. *** *** AND
-            # *** THE TIP WARD SEGMENT's CORE **BUTTS** AGAINST THIS ONE AT
-            # *** **THE CUT**, *** SO THE **MOMENT** GOES THROUGH THE **CORE's
-            # *** SECTION **BY FACE BEARING**, *** AND THE **SLEEVE** CARRIES
-            # *** THE **SHEAR**. *** *** SEE
-            # *** [[v30-the-splice-is-a-hinge-not-a-joint]].
-            sp = splices[i - 1]
-            body = body.fuse(sp["the_sleeve"])
-        # *** AND THE **TIP WARD** SEGMENT's CORE **ENDS AT THE CUT**,
-        # *** FLUSH WITH THIS SEGMENT's, *** SO THE TWO **BUTT** AND **THE
-        # *** MOMENT** IS CARRIED **BY FACE BEARING**. *** *** THERE IS **NO
-        # *** SPIGOT** AND **NO KEY**: *** A SPIGOT IN A SOCKET IS A HINGE,
-        # *** AND A HINGE AT THE STRENGTH LIMIT IS A POINT OF FAILURE. *** ***
-        # *** SEE [[v30-the-splice-is-a-hinge-not-a-joint]].
+        # *** AND THE JOINT IS **A BUTT**: *** THIS SEGMENT's CORE **ENDS
+        # *** AT THE CUT**, *** AND THE TIP WARD SEGMENT's CORE **BEGINS
+        # *** AT THE SAME CUT**, *** AND **THEY SHARE A FULL DISC** OF THE
+        # *** CORE's DIAMETER. *** *** AND THERE IS **NOTHING** TO ADD: *** THE
+        # *** MOMENT IS CARRIED BY **FACE BEARING** ON THAT DISC, *** AND THE
+        # *** SHEAR BY **THE JOINT's BOND** (*** ADHESIVE ***). *** *** AND
+        # *** THERE IS **NO SPIGOT** AND **NO KEY**: *** A SPIGOT IN A SOCKET
+        # *** IS A HINGE, *** AND A HINGE AT THE STRENGTH LIMIT IS A POINT OF
+        # *** FAILURE. *** *** SEE
+        # *** [[v30-the-splice-is-a-hinge-not-a-joint]] *** AND
+        # *** [[v30-the-joint-is-a-butt-because-there-is-no-room]].
         bodies.append(body)
     return bodies, drums, splices
 
@@ -474,6 +537,10 @@ def main() -> int:
           % ("the cut", "the moment", "the r_core", "the key area",
              "the shear", "the limit"))
     shear_limit = vconst.STRENGTH / 3.0
+    # *** AND THE **STRENGTH** LIMIT FOR THE **FACE BEARING**: *** THE
+    # *** PRINTED TPU 95A's TENSILE STRENGTH. *** *** SEE
+    # *** [[the-strength-not-the-yield-is-the-live-path]].
+    strength_limit = vconst.STRENGTH
     splice_rows = []
     for i in range(1, len(segs)):
         cut = segs[i]["the_first"] - 1
@@ -487,19 +554,45 @@ def main() -> int:
         splice_rows.append(L)
         print("  %-6d %-11.4f %-11.4f %-11.3f %-11.3f %-9.3f %s"
               % (cut, L["the_moment_nmm"], L["the_r_core"],
-                 L["the_sleeve_area_mm2"], L["the_shear_mpa"], shear_limit,
+                 L["the_bond_area_mm2"], L["the_shear_mpa"], shear_limit,
                  "OK" if L["the_ok"] else "*** OVER ***"))
+    # ---- (3b) THE **FACE BEARING** AT EVERY JOINT ------------------
+    # *** AND THIS IS **THE** CHECK, *** NOT THE SHEAR. *** *** THE MOMENT
+    # *** AT THE JOINT IS CARRIED BY **FACE BEARING** ON THE CORE's END
+    # *** DISC -- *** A **FULL** DISC, *** BECAUSE THE CORE's HALF-ANGLE IS
+    # *** **0.32 deg**, *** SO A CUT PERPENDICULAR TO ITS AXIS IS ALMOST A
+    # *** DISC. *** *** AND THE STRESS IS `M / Z` WITH `Z = pi*r^3/4`. *** *
+    # *** AND IT MUST BE **BELOW THE MATERIAL**, *** NOT BELOW THE
+    # *** **SHEAR** LIMIT: *** A BUTT JOINT's MOMENT PATH IS **BEARING**,
+    # *** NOT SHEAR. *** *** SEE
+    # *** [[v30-the-joint-is-a-butt-because-there-is-no-room]].
+    worst_face = max(L["the_face_mpa"] for L in splice_rows)
+    notes.append(ck.the_guarded(
+        "every joint's face bearing must be under the material's strength "
+        "-- a butt joint's moment path is BEARING on the core's end disc, "
+        "not shear",
+        "the worst face bearing is %.3f MPa, under the %.3f MPa limit"
+        % (worst_face, strength_limit),
+        "the worst face bearing is %.3f MPa, over the %.3f MPa limit"
+        % (worst_face, strength_limit),
+        worst_face < strength_limit))
+    print()
+    print("  [%s] every joint's FACE BEARING carries its moment: the worst "
+          "%.3f MPa of %.3f"
+          % ("PASS" if worst_face < strength_limit else "FAIL",
+             worst_face, strength_limit))
+
     worst_shear = max(L["the_shear_mpa"] for L in splice_rows)
     notes.append(ck.the_guarded(
-        "every core splice's sleeve must carry its cut's moment in shear "
-        "-- the sleeve is what stops the two segments sliding apart",
-        "the worst sleeve's shear is %.3f MPa, under the %.3f MPa limit"
+        "every core splice's BOND must carry its cut's moment in shear -- "
+        "the bond is what stops the two segments sliding apart",
+        "the worst bond's shear is %.3f MPa, under the %.3f MPa limit"
         % (worst_shear, shear_limit),
         "the worst sleeve's shear is %.3f MPa, over the %.3f MPa limit"
         % (worst_shear, shear_limit),
         worst_shear < shear_limit))
     print()
-    print("  [%s] every splice's sleeve carries its moment: the worst %.3f MPa "
+    print("  [%s] every splice's bond carries its moment: the worst %.3f MPa "
           "of %.3f MPa" % ("PASS" if worst_shear < shear_limit else "FAIL",
                            worst_shear, shear_limit))
     print()
@@ -528,7 +621,8 @@ def main() -> int:
     _fired = False
     while _mult < 1000.0:
         _mult *= 2.0
-        _t = _m * _mult / (SLEEVE_WALL_MM * SPLICE_LEN_MM * SPLICE_LEN_MM)
+        _t = _m * _mult / (splice_rows[-1]["the_bond_area_mm2"]
+                           * SPLICE_LEN_MM)
         if _t > shear_limit:
             _fired = True
             break
@@ -592,12 +686,18 @@ def main() -> int:
         # *** *** SEE [[v30-the-splice-is-a-hinge-not-a-joint]].
         for i, sp in enumerate(splices):
             nxt = bodies[i + 1]
-            inter = sp["the_sleeve"].intersect(nxt)
+            # *** AND THE CHECK IS: *** THE TWO SEGMENTS **MUST NOT
+            # *** OVERLAP**. *** *** AND THE OVERLAP MUST BE **ZERO**,
+            # *** NOT **A CLEARANCE**: *** THE JOINT IS **A BUTT**, *** SO
+            # *** THE TWO CORES **MEET** AT THE CUT AND **SHARE** THE
+            # *** PLANE. *** *** SEE
+            # *** [[v30-the-joint-is-a-butt-because-there-is-no-room]].
+            inter = bodies[i].intersect(nxt)
             v = inter.Volume() if inter is not None else 0.0
             notes.append(ck.the_guarded(
-                "the sleeve must not interfere with the next segment -- "
-                "the splice has %.2f mm of clearance all round"
-                % SPLICE_CLEAR_MM,
+                "two neighbouring segments must not OVERLAP -- a butt "
+                "joint meets at a plane, and a pile of overlapping parts "
+                "cannot be assembled",
                 "the interference is %.6f mm3" % v,
                 "the interference is %.6f mm3" % v,
                 v < 1e-3))
@@ -638,7 +738,7 @@ def main() -> int:
         "the_segments": segs,
         "the_splices": splice_rows,
         "the_splice_len_mm": SPLICE_LEN_MM,
-        "the_splice_sleeve_wall_mm": SLEEVE_WALL_MM,
+        "the_splice_form": "a butt: the two core ends share a full disc",
         "the_splice_clear_mm": SPLICE_CLEAR_MM,
         "the_ok": all(x["the_pass"] for x in notes),
     })
