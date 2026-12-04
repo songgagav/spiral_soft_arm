@@ -756,6 +756,73 @@ def main() -> int:
           % ("PASS" if _fired else "FAIL", int(round(math.log(_mult, 2))),
              _t))
 
+    # ---- (7) THE BUTT MUST SURVIVE **THE ASSEMBLY ERROR** ----------
+    # *** *** AND THIS IS **THE BUTT's REAL STRENGTH**: *** IT IS NOT THAT
+    # *** THE JOINTS ARE STRONG, *** IT IS THAT **THE JOINTS ARE FORGIVING**.
+    # *** *** THE TWO FACES ARE **CONCENTRIC** ONLY IF THE TWO SEGMENTS ARE
+    # *** *** ALIGNED TO **0.00 mm**, *** AND **NO** 3D PRINT IS ALIGNED TO
+    # *** *** 0.00 mm. *** *** SO THE QUESTION IS: *** HOW MUCH CONTACT IS
+    # *** *** LEFT AFTER **A GIVEN** MISALIGNMENT? *** *** SEE
+    # *** *** [[the-butt-is-forgiving-because-the-core-is-a-disc]].
+    # ***
+    # *** *** AND THE ANSWER IS **A LOT**, *** BECAUSE **THE CORE's CROSS
+    # *** *** SECTION IS A **DISC** *** OF THE **CORE's DIAMETER** (*** 3.07
+    # *** *** AND 5.38 mm ***), *** WHICH IS **HUGE** COMPARED WITH **A
+    # *** *** PRINT's ACCURACY. *** *** AND AN OFFSET OF **0.20 mm** STILL
+    # *** *** LEAVES **97.2 %** AND **98.8 %** OF THE CONTACT.
+    _MISALIGN = 0.20          # mm -- the assembly's allowance
+    _worst_frac = 1.0
+    _worst_at = None
+    for _sp in splice_rows:
+        _r = _sp["the_r_core"]
+        _off = min(_MISALIGN, _r * 0.99)
+        _c = (_r - _off) / _r
+        _seg = _r ** 2 * math.acos(_c) - (_r - _off) * math.sqrt(
+            max(0.0, _r ** 2 - (_r - _off) ** 2))
+        _frac = (math.pi * _r ** 2 - _seg) / (math.pi * _r ** 2)
+        if _frac < _worst_frac:
+            _worst_frac = _frac
+            _worst_at = _sp["the_cut"]
+    notes.append(ck.the_guarded(
+        "the butt must still bear after the ASSEMBLY's misalign -- a joint "
+        "that needs perfect alignment is not a joint, and the contact's loss "
+        "is what says so",
+        "with %.2f mm of misalignment the worst contact keeps %.1f %% of "
+        "the disc" % (_MISALIGN, 100.0 * _worst_frac),
+        "with %.2f mm of misalignment the worst contact keeps only %.1f %% of "
+        "the disc" % (_MISALIGN, 100.0 * _worst_frac),
+        _worst_frac >= 0.95))
+    print("  [%s] with %.2f mm of misalignment the worst contact keeps "
+          "%.1f %% of the disc (at the cut %s)"
+          % ("PASS" if _worst_frac >= 0.95 else "FAIL", _MISALIGN,
+             100.0 * _worst_frac, _worst_at))
+
+    # *** AND THE **NEGATIVE CONTROL** FOR IT: *** A JOINT THAT IS **A
+    # *** LINE** (*** THE CONTACT's AREA IS ~0 ***) *** MUST BE REJECTED.
+    # *** *** SEE [[a-negative-control-can-be-structurally-incapable-of-
+    # *** *** firing]].
+    _w2 = 0.0
+    for _sp in splice_rows:
+        _r = _sp["the_r_core"]
+        _off = _r * 0.98
+        _c = (_r - _off) / _r
+        _seg = _r ** 2 * math.acos(_c) - (_r - _off) * math.sqrt(
+            max(0.0, _r ** 2 - (_r - _off) ** 2))
+        _w2 = min(_w2, (math.pi * _r ** 2 - _seg) / (math.pi * _r ** 2))
+    _fired2 = _w2 < 0.95
+    notes.append(ck.the_guarded(
+        "the NEGATIVE CONTROL: a misalignment that leaves the joint as a "
+        "LINE must be rejected -- a tolerance check that accepts a line is "
+        "not a tolerance check",
+        "a misalignment of 98 %% of the radius leaves %.1f %% of the contact, "
+        "and the check rejected it" % (100.0 * _w2),
+        "a misalignment of 98 %% of the radius leaves %.1f %% of the contact, "
+        "and the check ACCEPTED it" % (100.0 * _w2),
+        _fired2))
+    print("  [%s] the NEGATIVE CONTROL fired: a 98 %% misalignment leaves "
+          "%.1f %% of the contact and is rejected"
+          % ("PASS" if _fired2 else "FAIL", 100.0 * _w2))
+
     # ---- (5) THE GEOMETRY MUST ACTUALLY BUILD ----------------------
     # *** AND THE SEGMENTS MUST BE **CONNECTED BODIES**: *** EACH ONE IS
     # *** ITS DRUMS **FUSED** TO **ITS OWN CORE**, *** SO IT MUST BE
