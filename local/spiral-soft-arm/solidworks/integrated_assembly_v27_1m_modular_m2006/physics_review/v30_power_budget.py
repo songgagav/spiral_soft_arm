@@ -39,6 +39,10 @@ except Exception:
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+# *** AND *** **THE **PARENT **IS **ON **THE **PATH **TOO**, *** *** **FOR **THE
+# *** *** **CONTRACT **AND **THE **OVERLAY** *** *** *** *** ***. *** *** *** *** *** SEE
+# *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+sys.path.insert(0, str(HERE.parent))
 
 import v30_check as ck  # noqa: E402
 import v30_const as vconst  # noqa: E402
@@ -94,8 +98,21 @@ def main() -> int:
     # *** THE HOLDING TORQUE IS **THE ROOT's TENSION AT THE SPOOL** *** (*** THE
     # *** *** CORD LEAVES **AT** THE SPOOL ***), *** AND **THE BUDGET's OWN
     # *** *** SPOOL IS **r 15.25 mm** *** (*** `SPOOL_R_EFF_MM` ***).
-    import v29_length_budget as lb
-    r_spool = lb.SPOOL_R_EFF_MM
+    # *** (2026-12-05) *** AND *** **THE SPOOL's RADIUS IS **READ **FROM **THE
+    # *** *** **CONTRACT**, *** *** **NOT **FROM **THE v29's **MODULE** *** *** *** *** ***: *** *** **THE
+    # *** *** **OLD CODE **READ **`v29_length_budget.SPOOL_R_EFF_MM`** (*** r 15.25
+    # *** *** *** *** *** mm ***), *** *** **AND **THAT IS **THE **v29's OWN **BUILT
+    # *** *** *** *** *** SPOOL -- *** *** **A **DIFFERENT **MACHINE's **SPOOL** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE v27's OWN **SPOOL IS **r 10.25 mm** (*** THE
+    # *** *** *** *** *** CONTRACT's **`spool_effective_radius_mm`** ***), *** *** *** *** *** **SO *** **THE
+    # *** *** *** *** *** OLD **TORQUE **WAS **1.4878x TOO HIGH** (*** 1.6697 **INSTEAD
+    # *** *** *** *** *** OF **1.1223 N.m***), *** *** *** *** *** **AND *** *** *** *** *** **EVERY **RUNTIME
+    # *** *** *** *** *** **FIGURE **BUILT **ON **IT **WAS **WRONG** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import model_contract as mct
+    import v30_machine_contract as mc
+    _contract = mct.load_contract(overlay=mc.the_v30_machine_contract())
+    r_spool = float(_contract.drive.spool_effective_radius_mm)
     tau_live = t_root * r_spool / 1000.0
     tau_v29 = pb.ARM_DESIGN_TAU_NM
 
