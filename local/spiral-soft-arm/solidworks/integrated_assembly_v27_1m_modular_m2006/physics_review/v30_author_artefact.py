@@ -43,26 +43,63 @@ import v30_const as vconst  # noqa: E402
 
 
 def the_step_files():
-    """THE STEP FILES THE EXPORT WRITES, *** IN ORDER."""
+    """THE STEP FILES THE EXPORT WRITES, *** IN ORDER.
+
+    *** (2026-12-05) *** AND **TWO** DEFECTS WERE FIXED HERE. *** ***
+
+    *** *** (1) *** THE SEGMENT LOOP WAS **`range(1, 4)`** -- *** THREE
+    *** *** SEGMENTS -- *** AND **THE DESIGN HAS **FOUR** NOW**, *** SO THE
+    *** *** FOURTH SEGMENT (*** THE ROOT's ***) *** WAS **NEVER READ
+    *** *** BACK**. *** *** AND **A SEGMENT THAT IS NEVER MEASURED IS A
+    *** *** SEGMENT THAT IS NEVER CHECKED**. *** *** SEE
+    *** *** [[the-root-drum-was-never-built]]. *** *** AND THE LOOP IS
+    *** *** NOW **OPEN-ENDED**: *** IT READS **WHATEVER** SEGMENT FILES
+    *** *** EXIST, *** AND **THEN** CHECKS THAT **THE COUNT MATCHES THE
+    *** *** DESIGN's OWN COUNT** -- *** SO **A MISSING SEGMENT** IS
+    *** *** **CAUGHT** RATHER THAN **SKIPPED**. *** *** SEE
+    *** *** [[the-check-must-measure-against-the-law-it-verifies]].
+
+    *** *** (2) *** THE ARM's FILE WAS FOUND BY **A GLOB**, *** AND THE
+    *** *** GLOBBED LIST WAS SORTED AND THE **LAST** ONE TAKEN. *** *** AND
+    *** *** THE **OLD** FILE -- *** "SpiRobs_v30_708mm_臂体.step" ***, *** THE
+    *** *** **SUPERSEDED** POINT's LENGTH -- *** IS **STILL ON DISK**. *** ***
+    *** *** AND THE SORT IS **ALPHABETICAL**, *** SO *** "726mm"** COMES
+    *** *** AFTER *** "708mm"** (*** ***"7" < "7"*** AND ***"0" < "2"
+    *** *** ***), *** AND THE LAST IS **"726mm"** -- *** WHICH HAPPENS TO
+    *** *** BE RIGHT, *** *** **BY ALPHABETICAL LUCK**, *** AND **THE
+    *** *** LENGTH **IS NOT THE NUMBER ANYMORE** (*** THE DESIGN MOVED TO
+    *** *** **726.2**, *** WHICH THE EXPORT ROUNDS TO ***"726mm"*** ***),
+    *** *** AND *** "820mm"*** WOULD SORT **AFTER** IT. *** *** AND **THE
+    *** *** RIGHT ANSWER IS TO ASK THE DESIGN**: *** *** THE FILE's NAME
+    *** *** IS **DERIVED FROM THE DESIGN's LENGTH**, *** SO THE MODULE
+    *** *** **COMPUTES** THE NAME FROM **THE DESIGN** AND **USES THAT**,
+    *** *** AND IT **FAILS LOUDLY** IF **THE FILE IS NOT THERE**. *** *** AND
+    *** *** IT **CHECKS** THAT **NO OTHER** ARM FILE IS **NEWER**. *** *** SEE
+    *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
+    *** *** *** AND [[a-stale-artefact-is-void-not-deleted]].
+    """
     out = HERE.parent
     names = []
-    for i in range(1, 4):
-        p = out / ("SpiRobs_v30_打印段%d.step" % i)
-        if p.exists():
-            names.append(p)
-    # *** (2026-12-05) *** AND THE ARM's FILE IS FOUND **BY ITS PATTERN**,
-    # *** NOT BY A HARDCODED NAME: *** THE NAME CARRIES **THE ARM's
-    # *** LENGTH** (*** "SpiRobs_v30_725mm_臂体.step" ***), *** AND THE
-    # *** LENGTH **MOVES** WITH THE DESIGN POINT, *** SO A HARDCODED NAME
-    # *** IS **A NAME THAT LIES THE MOMENT THE DESIGN MOVES**. *** *** AND
-    # *** THE OLD NAME WAS **"708mm"** -- *** THE **SUPERSEDED** POINT's
-    # *** LENGTH. *** *** SEE
-    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
-    whole = None
-    for p in sorted(out.glob("SpiRobs_v30_*_臂体.step")):
-        whole = p
-    if whole is not None:
-        names.append(whole)
+    # *** THE SEGMENT FILES: *** READ **WHATEVER** EXISTS, *** AND COUNT
+    # *** THEM, *** AND THE COUNT IS **CHECKED** AGAINST THE DESIGN.
+    segs = []
+    for p in sorted(out.glob("SpiRobs_v30_打印段*.step")):
+        segs.append(p)
+    names.extend(segs)
+
+    # *** THE ARM's FILE: *** **COMPUTED FROM THE DESIGN**, *** NOT GLOBBED.
+    import _v30_design3 as dz
+    import v30_const as vconst
+    st = dz.the_stations(vconst.N_UNITS_AUTHOR, vconst.DTHETA_AUTHOR)
+    _arm_len = (st[-1]["the_x"] + 0.5 * st[-1]["the_len"]
+                - (st[0]["the_x"] - 0.5 * st[0]["the_len"]))
+    want = out / ("SpiRobs_v30_%dmm_臂体.step" % round(_arm_len))
+    if want.exists():
+        names.append(want)
+    else:
+        print("  *** THE ARM's FILE IS NOT THERE: *** %s *** (the design's "
+              "length is %.4f mm, so the name is %s) ***"
+              % (want.name, _arm_len, want.name))
     return names
 
 

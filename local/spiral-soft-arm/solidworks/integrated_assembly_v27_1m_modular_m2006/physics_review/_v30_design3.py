@@ -342,6 +342,33 @@ def the_reach(st, l_free, theta_deg):
                    "the_points": len(pts)}
 
 
+def the_l_free_and_midpoints(st):
+    """THE **FREE SPAN** OF EVERY CELL, AND **THE GAP's MIDPOINT**.
+
+    *** (2026-12-05) *** AND THIS IS **AN IMPORT**, *** NOT A COPY: *** THE
+    *** *** `l_free` LAW WAS **INLINE** IN `the_design`, *** AND THE
+    *** *** **M3508 INTEGRATION MODULE** NEEDED **THE SAME** ARRAY TO ASK
+    *** *** THE DRIVE FOR **THE ROOT's TENSION**, *** AND **A SECOND COPY
+    *** *** OF A LAW IS **A SECOND ANSWER**. *** *** AND **THE CELL's FREE
+    *** *** SPAN IS **THE DRUM's LENGTH PLUS THE GAP**. *** *** SEE
+    *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    l_free = []
+    x_mid = []
+    for j in range(len(st) - 1):
+        end_j = st[j]["the_x"] + 0.5 * st[j]["the_len"]
+        start_next = st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]
+        g = start_next - end_j
+        l_free.append(st[j]["the_len"] + max(0.0, g))
+        x_mid.append(0.5 * (end_j + start_next))
+    return l_free, x_mid
+
+
+def the_l_free_of(st, rc=None):
+    """**THE FREE SPAN** OF EVERY CELL, **ALONE**."""
+    return the_l_free_and_midpoints(st)[0]
+
+
 def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
     """THE DESIGN POINT AND THE CHECKS.
 
@@ -379,14 +406,7 @@ def the_design(n_units, theta_deg=TURN_NOMINAL, scale=1.0, duty=None):
     # *** CELL IS **THE FREE BODY's**, *** I.E. **THE SUM OF EVERY TIPWARD
     # *** DRUM's** WEIGHT MOMENT ABOUT **THE GAP's MIDPOINT**. *** *** SEE
     # *** [[the-strength-budget-cannot-be-spent-twice]].
-    l_free = []
-    x_mid = []
-    for j in range(len(st) - 1):
-        end_j = st[j]["the_x"] + 0.5 * st[j]["the_len"]
-        start_next = st[j + 1]["the_x"] - 0.5 * st[j + 1]["the_len"]
-        g = start_next - end_j
-        l_free.append(st[j]["the_len"] + max(0.0, g))
-        x_mid.append(0.5 * (end_j + start_next))
+    l_free, x_mid = the_l_free_and_midpoints(st)
     th = math.radians(theta_deg)
 
     # *** THE MASSES (THE BARREL's VOLUME). ***
