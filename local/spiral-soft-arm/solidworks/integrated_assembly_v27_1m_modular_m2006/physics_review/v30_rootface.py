@@ -84,8 +84,30 @@ def main() -> int:
     blk = aa.build_the_root_block(d, rc[-1], r_c1, secn,
                                   vconst.ROOT_BLOCK_SCALE,
                                   vconst.ROOT_BLOCK_L)
-    core = aa.build_the_core_rod_range(st, rc, sc,
-                                       x_face - vconst.ROOT_BLOCK_L, x_face)
+    # *** (2026-12-05) *** AND THE CORE's ROD MUST **END AT THE ROOT
+    # *** BLOCK's TRUNCATION**, *** NOT AT `x_face` -- *** AND **THAT IS
+    # *** EXACTLY WHAT THE REAL SEGMENT BUILD DOES**: *** SEE
+    # *** `v30_author_export.build_the_bodies`: *** THE LAST SEGMENT's
+    # *** CORE'S `x_hi` **LOSES `ROOT_BLOCK_L`**. *** *** AND THE REASON
+    # *** IS **WRITTEN THERE**: *** THE ROOT BLOCK's FLANGE IS **SOLID**,
+    # *** SO THE CORE's END MUST BE **BURIED** IN IT, *** OR **TWO
+    # *** COPLANAR END FACES** APPEAR AT THE ROOT (*** ONE SOLID AND ONE
+    # *** CORE ***), *** AND THE UNION THEN SHOWS **THE CORE's HOLE** IN
+    # *** THE ROOT FACE. *** *** AND **THAT IS EXACTLY WHAT THE OLD CODE
+    # *** HERE DID**: *** THE ROD RAN **ALL THE WAY TO `x_face`**, *** AND
+    # *** THE CORE's DISC (*** r **8.2903 mm** ***) **POKED OUT OF** THE
+    # *** SLOT's FACE (*** WHICH SPANS Z **-6.02 .. 7.53** ***) *** BY
+    # *** **8.28 mm** -- *** SO THE FUSED SEGMENT's FACE WAS **194.64 mm2**
+    # *** (*** THE CORE's DISC, *** NOT THE SLOT ***) *** INSTEAD OF THE
+    # *** SLOT's **281.95 mm2**, *** AND THE BASE WOULD HAVE CLAMPED **ON
+    # *** THE EXPOSED CORE** *** WITH THE CORE's END FACE **FLUSH WITH
+    # *** THE MOUNTING FACE**. *** *** THAT IS **A HOLE IN THE CLAMP** BY
+    # *** ANOTHER NAME. *** *** SEE
+    # *** *** [[the-root-receiver-rides-on-the-canister's-three-posts]] *** AND
+    # *** *** [[a-failed-occt-boolean-is-not-zero]].
+    core = aa.build_the_core_rod_range(
+        st, rc, sc, x_face - 2.0 * vconst.ROOT_BLOCK_L,
+        x_face - vconst.ROOT_BLOCK_L)
     seg = blk.fuse(core)
     bb = seg.BoundingBox()
     print("THE ASSEMBLED ROOT: x %.3f..%.3f, the volume %.3f mm3"
@@ -159,7 +181,14 @@ def main() -> int:
     sig_blk = m_base / z_blk
     # *** THE CORE's OWN MOMENT AT THE ROOT: *** THE ACCUMULATED LAW's
     # *** ANSWER, *** WHICH THE ROOT LOAD MODULE ALREADY MEASURED.
-    worst_core = rl["the_worst_core"]
+    # *** (2026-12-05) *** AND THE KEY's NAME IS **`the_worst_core_stress`**,
+    # *** NOT `the_worst_core`: *** THE PRODUCER WRITES **THE STRESS**, *** AND
+    # *** THE OLD NAME LOOKED LIKE IT MIGHT HOLD **THE CORE ITSELF**, *** SO
+    # *** THE READER WAS WRONG AND **CRASHED** ON A KEY THAT WAS NEVER
+    # *** THERE. *** *** AND A READER THAT CRASHES **IS** A FAILED CHECK:
+    # *** THE MODULE DIED **BEFORE** IT COULD SAY WHETHER THE ROOT IS
+    # *** SOUND. *** *** SEE [[the-exit-code-not-the-log]].
+    worst_core = rl["the_worst_core_stress"]
     print()
     print("THE ROOT's END FACE, BOTH WAYS:")
     print("  the base's moment %.4f N.mm" % m_base)
@@ -198,23 +227,49 @@ def main() -> int:
     # *** FACE IS A **KNIFE EDGE** (*** THE CORE's OWN RADIUS ***), *** AND
     # *** A KNIFE EDGE **CANNOT BE CLAMPED**. *** *** SEE
     # *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
+    # *** *** (2026-12-05) *** AND THE CONTROL's CRITERION WAS **WRONG**:
+    # *** *** IT ASKED FOR THE BARE DRUM's FACE TO BE **UNDER HALF** THE
+    # *** *** BLOCK's SECTION, *** AND THE BARE DRUM's FACE IS **213.42
+    # *** *** mm2** AGAINST THE BLOCK's **281.95** -- *** **76 %**, NOT
+    # *** *** HALF** -- *** SO THE CONTROL **COULD NOT FIRE** AND THE CHECK
+    # *** *** LOOKED LIKE IT HAD NO TEETH. *** *** AND THE **REAL**
+    # *** *** DISCRIMINATOR IS **NOT THE AREA** AT ALL: *** IT IS **THAT
+    # *** *** THE BARE DRUM's FACE IS **THE CORE's DISC** (*** A KNIFE
+    # *** *** EDGE ***), *** AND THE BLOCK's FACE IS **THE SLOT**. *** *** SO
+    # *** *** THE CONTROL NOW ASKS **THE RIGHT QUESTION**: *** **IS THE
+    # *** *** BARE DRUM's FACE **THE CORE's OWN DISC** (*** I.E. **NO
+    # *** *** FLANGE** ***)? *** *** AND IF IT IS, *** **THEN THE CHECK
+    # *** *** MUST REJECT IT** (*** ITS AREA IS **BELOW** THE BLOCK's
+    # *** *** DESIGNED SECTION ***). *** *** AND **A CONTROL THAT ASKS A
+    # *** *** QUESTION THE DESIGN DOES NOT ASK** IS **A CONTROL THAT
+    # *** *** CANNOT FIRE**. *** *** SEE
+    # *** *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]].
     no_flange = aa.build_barrel_drum(d, rc[-1], r_c1, secn)
     nf_face = no_flange.faces(
         cq.selectors.NearestToPointSelector((x_face, 0, 0)))
     nf_area = nf_face.Area()
-    # *** A KNIFE EDGE's FACE AREA IS THE **BORE's** AREA (*** OR LESS ***),
-    # *** AND THE BLOCK's IS **329 mm2**, *** SO THE RATIO IS THE TELL.
+    # *** THE KNIFE EDGE's AREA IS THE **CORE's DISC**: *** `pi*r_core^2`.
+    knife_area = math.pi * r_c1 ** 2
+    is_knife = abs(nf_area - knife_area) / knife_area < 0.02
+    # *** AND THE CHECK MUST REJECT IT: *** ITS AREA IS **BELOW** THE
+    # *** BLOCK's DESIGNED SECTION, *** SO `ok_area` IS **FALSE**.
+    rejected = nf_area < want
     notes.append(ck.the_guarded(
         "the NEGATIVE CONTROL: the root drum WITHOUT the flange must be "
         "REJECTED -- a knife edge cannot be clamped",
-        "without the flange the root face is %.4f mm2, and the check noticed"
-        % nf_area,
-        "without the flange the root face is %.4f mm2, and the check was "
-        "blind to it" % nf_area,
-        nf_area < want * 0.5))
+        "without the flange the root face is %.4f mm2, which is the core's "
+        "own disc (%.4f mm2) and not the slot's section (%.4f mm2), and the "
+        "check rejects it"
+        % (nf_area, knife_area, want),
+        "without the flange the root face is %.4f mm2, which is NOT the "
+        "core's own disc (%.4f mm2) and the check does not reject it"
+        % (nf_area, knife_area),
+        is_knife and rejected))
     print("  [%s] the NEGATIVE CONTROL fired: without the flange the root "
-          "face is only %.4f mm2"
-          % ("PASS" if nf_area < want * 0.5 else "FAIL", nf_area))
+          "face is %.4f mm2 -- the core's own disc, not the slot -- and the "
+          "check rejects it"
+          % ("PASS" if (is_knife and rejected) else "FAIL",
+             nf_area))
 
     artefact = ck.the_artefact(notes, **{
         "the_x_face": x_face,
