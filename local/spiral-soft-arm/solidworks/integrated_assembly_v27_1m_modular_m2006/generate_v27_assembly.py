@@ -293,10 +293,21 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
         ("arm_root_backing", "arm_capture_sleeve"),
         ("arm_root_flange", "arm_tendon_terminals"),
     ]
+    # *** *** *** *** *** AND *** **THE **TIP's **TENDON **ANCHORS **LIVE **IN **THE **LAST
+    # *** *** *** *** *** **PRINT **SEGMENT** *** *** *** *** *** -- *** **AND **THAT **SEGMENT's
+    # *** *** *** *** *** **INDEX **DEPENDS **ON **THE **SEGMENT **COUNT** *** *** *** *** ***, *** **WHICH
+    # *** *** *** *** *** **CHANGED **FROM **FOUR **TO **FIVE** *** *** *** *** *** (*** THE **X1C's
+    # *** *** *** *** *** **BED **FORBIDS **THE **FOUR** ***) *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **SO **A **LITERAL **"arm_segment_04"** *** *** *** *** *** **WAS **A
+    # *** *** *** *** *** **STALE **COPY** *** *** *** *** *** **WHOSE **SILENCE **LET **THE **TIP's
+    # *** *** *** *** *** **ANCHORS **COLLIDE **WITH **THE **SEGMENT** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    _last_segment = "arm_module_arm_segment_%02d" % int(
+        contract.arm.segment_count)
     for index in range(1, 4):
         intentional.extend(
             [
-                ("arm_module_arm_segment_04", f"arm_tip_tendon_anchor_{index:02d}"),
+                (_last_segment, f"arm_tip_tendon_anchor_{index:02d}"),
                 ("arm_root_flange", f"arm_terminal_adjustment_{index:02d}"),
                 ("arm_root_flange", f"arm_terminal_secondary_retention_{index:02d}"),
                 ("arm_tendon_terminals", f"arm_terminal_adjustment_{index:02d}"),
@@ -1461,6 +1472,12 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
     motor_ports = _motor_port_harness_audit(result)
     wiring_accessibility = _wiring_accessibility_audit(result, motor_ports)
     cover_cfg = contract.integration["root_cover"]
+    # *** (2026-12-06) *** AND **THE **COVER **IS **REBUILT **HERE**, *** *** **SO **THE
+    # *** **AUDIT **MEASURES **THE **PRINTED **PIECES **FROM **THE **SAME **BUILD **THE
+    # *** **COMPONENTS **CAME **FROM** *** *** *** *** *** -- *** AND **THE **PRINT
+    # *** **ENVELOPES **ARE **NOT **COPIED **IN **FROM **ANYWHERE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+    cover = build_root_cover(contract)
     cover_profile = [
         [float(z_mm), float(radius_mm)]
         for z_mm, radius_mm in cover_cfg["panel_profile_stations_mm"]
@@ -1848,6 +1865,47 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
             "panel_component_bounds_mm": [
                 component_bounds_mm(name) for name in cover_panel_names
             ],
+            # *** (2026-12-06) *** AND **THE **PER-PIECE **PRINT **ENVELOPE**, *** *** **MEASURED
+            # *** **ON **THE **BUILT **SOLID** *** *** *** *** *** -- *** AND **THE
+            # *** **`actual_panel_assembly_bounds_mm`** *** *** *** **ABOVE **IS **THE
+            # *** **COMPOUND **OF **TWELVE **PANELS**, *** *** **AND **THE **COMPOUND **IS
+            # *** **NEVER **PRINTED** *** *** *** *** ***. *** *** AND **THE **BED's **LAW
+            # *** **IS **APPLIED **TO **THE **PIECE **THAT **GOES **ON **THE **BED** *** *** *** *** ***.
+            # *** *** *** *** *** SEE [[a-count-compared-against-a-radius-is-a-false-pass]].
+            "the_print_bed_mm": [round(value, 3) for value in cover.print_bed_mm],
+            "the_usable_bed_mm": [
+                round(value, 3) for value in cover.usable_bed_mm],
+            "the_panel_print_envelopes_mm": {
+                name: {
+                    "the_tangential_mm": round(
+                        envelope["the_tangential_mm"], 3),
+                    "the_radial_mm": round(envelope["the_radial_mm"], 3),
+                    "the_axial_mm": round(envelope["the_axial_mm"], 3),
+                    "the_flat_on_bed_envelope_mm": [
+                        round(value, 3)
+                        for value in envelope["the_flat_on_bed_envelope_mm"]
+                    ],
+                    "the_flat_on_bed_fits": bool(
+                        envelope["the_flat_on_bed_fits"]),
+                    "the_fits_in_some_posture": bool(envelope["the_fits"]),
+                }
+                for name, envelope in cover.panel_print_envelopes.items()
+            },
+            "the_root_guard_print_envelope_mm": {
+                "the_assembly_bbox_mm": [
+                    round(value, 3)
+                    for value in
+                    cover.root_guard_print_envelope["the_assembly_bbox_mm"]
+                ],
+                "the_fits": bool(cover.root_guard_print_envelope["the_fits"]),
+            },
+            "the_every_printed_piece_fits_the_bed": bool(
+                all(
+                    envelope["the_fits"]
+                    for envelope in cover.panel_print_envelopes.values()
+                )
+                and cover.root_guard_print_envelope["the_fits"]
+            ),
             "visible_band_count": len(cover_rib_centers),
             "band_construction": "two raised levels of six flat face ribs fused into each matching service panel; no closed frame parts",
             "band_outer_circumradii_mm": cover_rib_outer_radii,
@@ -2144,12 +2202,21 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
         token for token in str(result.contract.drive.motor_model).split()
         if token.startswith("M") and token[1:].isdigit()
     )
+    # *** *** *** *** *** AND *** **THE **FILE **NAMES **CARRY **THE **ARM's **OWN
+    # *** *** *** *** *** **NUMBERS** *** *** *** *** *** -- *** **BECAUSE **A **NAME **THAT
+    # *** *** *** *** *** **SAYS "1m" **ON **A **544 mm **ARM **IS **A **LIE**, *** **AND **A
+    # *** *** *** *** *** **LIE **IN **A **FILE **NAME **IS **THE **HARDEST **KIND **TO
+    # *** *** *** *** *** **SPOT** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+    _length_tag = "%dmm" % round(float(result.contract.arm.nominal_length_mm))
+    _segment_tag = "%d段" % int(result.contract.arm.segment_count)
     outputs = {
-        "arm_module": directory / "SpiRobs_v27_1m_四段臂体模块.step",
-        "drive_module": directory / ("SpiRobs_v27_%s三电机驱动模块.step" % _motor_code),
-        "fixed_base": directory / "SpiRobs_v27_固定传动密封基座.step",
-        "root_cover": directory / "SpiRobs_v27_开放式六边形包覆附件.step",
-        "full_assembly": directory / "SpiRobs_v27_1m模块化总装.step",
+        "arm_module": directory / ("SpiRobs_%s_%s臂体模块.step"
+                                    % (_length_tag, _segment_tag)),
+        "drive_module": directory / ("SpiRobs_%s三电机驱动模块.step" % _motor_code),
+        "fixed_base": directory / "SpiRobs_固定传动密封基座.step",
+        "root_cover": directory / "SpiRobs_开放式六边形包覆附件.step",
+        "full_assembly": directory / ("SpiRobs_%s模块化总装.step" % _length_tag),
     }
     _export_assembly(result.arm_component_names, result, outputs["arm_module"])
     _export_assembly(result.drive_component_names, result, outputs["drive_module"])
@@ -2221,7 +2288,12 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
             {
                 "candidate_id": result.contract.candidate_id,
                 "coordinate_frame": "each part translated so local zmin equals 0; XY remains arm-centered",
-                "segmentation_policy": "cut through the actual CAD profiles at the midpoints of units 5, 10, and 18; neighboring print segments share the split unit; ideal spiral arc intervals remain mathematical reference data",
+                "segmentation_policy": (
+                    "cut through the actual CAD profiles at the split units %s; "
+                    "neighboring print segments share the split unit; ideal "
+                    "spiral arc intervals remain mathematical reference data"
+                    % ", ".join(str(i) for i in
+                                result.contract.arm.split_unit_indices)),
                 "global_segment_boundary_planes_mm": list(result.arm.segment_boundary_z_mm),
                 "max_segment_height_mm": result.contract.arm.max_segment_height_mm,
                 "dovetail_interfaces": [
@@ -2283,9 +2355,10 @@ if __name__ == "__main__":
     _parser = argparse.ArgumentParser()
     _parser.add_argument(
         "--overlay",
-        choices=("v30",),
+        choices=("v30", "short"),
         default=None,
-        help="apply the v30's machine overlay (the M3508 swap)")
+        help="apply an overlay (v30 = the M3508 swap; short = the M2006 "
+             "short arm)")
     _parser.add_argument(
         "--output-suffix",
         default="",
@@ -2297,6 +2370,16 @@ if __name__ == "__main__":
     if _args.overlay == "v30":
         from physics_review.v30_machine_contract import the_v30_machine_contract
         _overlay = the_v30_machine_contract()
+    elif _args.overlay == "short":
+        # *** (2026-12-06) *** AND **THE **M2006's **SHORT **ARM** *** *** *** *** *** -- *** **AND
+        # *** **IT **IS **A **SECOND **PAPER **INSTANCE**, *** **NOT **A **TRUNCATION** *** *** *** *** ***.
+        # *** *** *** *** *** AND *** **IT **KEEPS **THE **v27's **MOTOR** *** **AND **THE **v27's
+        # *** **ESC** *** **AND **THE **v27's **CHAMBER** *** **AND **THE **v27's **COVER** *** *** *** *** *** --
+        # *** **THAT **IS **WHAT **THE **MODULARITY **CLAIM **MEANS** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-v30-short-arm-is-a-second-paper-instance]] *** *** *** *** ***.
+        from physics_review.v30_short_arm_contract import (
+            the_short_arm_overlay, THE_SHORT_ARM_ID)
+        _overlay = the_short_arm_overlay()
 
     active_contract = load_contract(overlay=_overlay)
 

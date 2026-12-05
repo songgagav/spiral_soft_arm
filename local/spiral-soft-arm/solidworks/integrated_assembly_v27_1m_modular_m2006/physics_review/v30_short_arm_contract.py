@@ -96,6 +96,28 @@ def the_short_arm_overlay(base=None):
         "v30 short-arm candidate: the M2006 drive with a %d-unit spiral at "
         "%.4f deg per joint; the segmentation is searched for the printer's "
         "bed" % (THE_SHORT_ARM_UNITS, joint_angle))
+
+    # *** *** *** *** *** AND *** **THE **SEGMENTATION **IS **SEARCHED **HERE** *** *** *** *** *** --
+    # *** *** *** *** *** **NOT **READ **FROM **A **FILE** *** *** *** *** *** -- *** **BECAUSE **A
+    # *** *** *** *** *** **CROSS-VALIDATION **THAT **READS **A **FILE **IS **STALE
+    # *** *** *** *** *** **BY **DESIGN** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    trial = mct.load_contract(mct.PARAMETERS_PATH, overlay=raw)
+    search = seg.the_search(trial, verbose=False)
+    chosen = None
+    for row in search["the_results"]:
+        if row.get("the_best"):
+            chosen = row
+            break
+    if chosen is None:
+        raise ValueError(
+            "the X1C segmentation search found no solution for the short arm")
+    raw["arm"]["segment_count"] = int(chosen["the_segment_count"])
+    raw["arm"]["split_unit_indices"] = tuple(
+        int(b["the_unit"]) for b in chosen["the_boundaries"])
+    raw["arm"]["split_unit_offsets_mm"] = tuple(
+        float(b["the_offset_mm"]) for b in chosen["the_boundaries"])
+    raw["arm"]["max_segment_height_mm"] = float(search["the_bed_z_mm"])
     return raw
 
 
@@ -162,24 +184,23 @@ def main() -> int:
           % ", ".join("%.3f" % h for h in chosen["the_heights_mm"]))
     print()
 
-    # *** **AND **THE **SEGMENTATION **MUST **BE **PUT **BACK **INTO **THE
-    # *** **CONTRACT** *** *** *** *** *** -- *** **SO **THE **CAD **BUILDS **THE
-    # *** **ARM **THE **SEARCH **CHOSE** *** *** *** *** ***.
-    overlay["arm"]["segment_count"] = chosen["the_segment_count"]
-    overlay["arm"]["split_unit_indices"] = tuple(
-        b["the_unit"] for b in chosen["the_boundaries"])
-    overlay["arm"]["split_unit_offsets_mm"] = tuple(
-        b["the_offset_mm"] for b in chosen["the_boundaries"])
-    overlay["arm"]["max_segment_height_mm"] = float(search["the_bed_z_mm"])
-    contract = mct.load_contract(mct.PARAMETERS_PATH, overlay=overlay)
+    # *** *** *** *** *** AND *** **THE **CONTRACT **MUST **AGREE **WITH **THE
+    # *** *** *** *** *** **SEARCH** *** *** *** *** *** -- *** **BECAUSE **THE
+    # *** *** *** *** *** **OVERLAY **CARRIES **THE **SEGMENTATION** *** *** *** *** ***, *** **AND
+    # *** *** *** *** *** **A **CONTRACT **THAT **DISAGREES **WITH **ITS **OWN **SEARCH
+    # *** *** *** *** *** **IS **A **STAMP **THAT **LIES** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
     if int(contract.arm.segment_count) != chosen["the_segment_count"]:
-        raise ValueError("the overlay did not carry the segment count")
+        raise ValueError(
+            "the overlay's segment count %d is not the searched %d"
+            % (contract.arm.segment_count, chosen["the_segment_count"]))
     if tuple(contract.arm.split_unit_indices) != tuple(
             b["the_unit"] for b in chosen["the_boundaries"]):
-        raise ValueError("the overlay did not carry the split")
-    print("     the contract now carries: %d segments, the split %s"
-          % (contract.arm.segment_count,
-             ", ".join(str(i) for i in contract.arm.split_unit_indices)))
+        raise ValueError("the overlay's split is not the searched one")
+    print("     the contract carries the same segmentation: %d segments, the "
+          "split %s" % (contract.arm.segment_count,
+                        ", ".join(str(i)
+                                  for i in contract.arm.split_unit_indices)))
     print()
 
     out = {

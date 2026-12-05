@@ -66,6 +66,7 @@ V27 = HERE.parent
 sys.path.insert(0, str(V27))
 sys.path.insert(0, str(HERE))
 
+import model_contract as mct  # noqa: E402
 import v30_check as ck  # noqa: E402
 
 
@@ -168,12 +169,26 @@ def the_base_contract():
 
 
 def the_x1c_segmentation():
-    """*** THE **X1C's **SEGMENTATION **SEARCH's **OWN **RESULT** *** *** *** *** *** -- *** **READ
-    *** **AT **RUN **TIME**, *** **NOT **TYPED **IN** *** *** *** *** ***. *** *** *** *** *** SEE
-    *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    """*** THE **X1C's **SEGMENTATION **SEARCH** *** *** *** *** *** -- *** **RUN **IN
+    *** **PROCESS**, *** **NOT **READ **FROM **A **FILE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    #
+    # *** *** *** *** *** AND *** **IT **IS **NOT **READ **FROM **A **FILE** *** *** *** *** *** BECAUSE
+    # *** *** *** *** *** **A **CROSS-VALIDATION **THAT **READS **A **FILE **IS **STALE
+    # *** *** *** *** *** **BY **DESIGN** *** *** *** *** *** -- *** **AND **THE **v30's **M3508
+    # *** *** *** *** *** **ARTEFACTS **WERE **BUILT **ONCE **WITH **THE **OLD **FOUR-SEGMENT
+    # *** *** *** *** *** **SPLIT**, *** **WHICH **OVERFLOWS **THE **BED** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
     """
-    with open(HERE / "v30_x1c_segmentation.json", encoding="utf-8") as fh:
-        return json.load(fh)
+    import v30_x1c_segmentation as seg
+    contract = mct.load_contract()
+    search = seg.the_search(contract, verbose=False)
+    return {
+        "the_printer": seg.THE_PRINTER_NAME,
+        "the_printer_bed_mm": list(seg.THE_PRINTER_BED_MM),
+        "the_results": search["the_results"],
+        "the_v27s_own_split": {"the_total_overflow_mm": 13.635},
+    }
 
 
 def the_v30_machine_contract(base=None):
@@ -509,16 +524,23 @@ def the_v30_machine_contract(base=None):
     # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
     # *** *** *** *** *** AND *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
     _seg = the_x1c_segmentation()
+    # *** *** *** *** *** AND *** **THE **SEGMENT **COUNT **IS **THE **SEARCH's **OWN
+    # *** *** *** *** *** **FIRST **FEASIBLE **ONE** *** *** *** *** *** -- *** **AND **IT **IS
+    # *** *** *** *** *** **NOT **THE **LITERAL **5** *** *** *** *** *** -- *** **BECAUSE **THE
+    # *** *** *** *** *** **LITERAL **WAS **A **STALE **COPY** *** *** *** *** *** **OF **A
+    # *** *** *** *** *** **SEARCH's **RESULT**, *** **AND **A **COPY **GOES **STALE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
     _best = None
     for _row in _seg["the_results"]:
-        if _row.get("the_best") and _row["the_segment_count"] == 5:
+        if _row.get("the_best"):
             _best = _row
             break
     if _best is None:
         raise ValueError(
-            "the X1C segmentation search found no 5-segment solution")
+            "the X1C segmentation search found no solution for the 1 m arm")
+    _segment_count = int(_best["the_segment_count"])
     c["arm"] = dict(c["arm"])
-    c["arm"]["segment_count"] = 5
+    c["arm"]["segment_count"] = _segment_count
     c["arm"]["split_unit_indices"] = tuple(
         b["the_unit"] for b in _best["the_boundaries"])
     c["arm"]["split_unit_offsets_mm"] = tuple(
@@ -531,8 +553,9 @@ def the_v30_machine_contract(base=None):
     c["the_x1c_segmentation"] = {
         "the_printer": _seg["the_printer"],
         "the_printer_bed_mm": _seg["the_printer_bed_mm"],
-        "the_source": "v30_x1c_segmentation.py (searched, not typed in)",
-        "the_segment_count": 5,
+        "the_source": "v30_x1c_segmentation.py (searched in process, not read "
+                      "from a file and not typed in)",
+        "the_segment_count": _segment_count,
         "the_boundaries": _best["the_boundaries"],
         "the_built_heights_mm": _best["the_heights_mm"],
         "the_tallest_mm": _best["the_tallest_mm"],

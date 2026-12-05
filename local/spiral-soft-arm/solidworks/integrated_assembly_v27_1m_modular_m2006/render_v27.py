@@ -850,12 +850,20 @@ def _cover_comparison(before_path: Path, after_path: Path, output_path: Path) ->
 
 
 def _dovetail_review(result: Any, path: Path) -> None:
-    figure = plt.figure(figsize=(15, 6.5), dpi=130, facecolor="#eef3f6")
+    # *** *** *** *** *** AND *** **THE **PANEL **COUNT **FOLLOWS **THE **JOINT **COUNT** *** *** *** *** *** --
+    # *** *** *** *** *** **BECAUSE **A **FIVE-SEGMENT **ARM **HAS **FOUR **JOINTS**, *** **AND **A
+    # *** *** *** *** *** **HARD-CODED **"1, 3"** *** **ASKED **MATPLOTLIB **FOR **A **FOURTH
+    # *** *** *** *** *** **PANEL **IN **A **THREE-PANEL **GRID** *** *** *** *** *** -- *** **WHICH
+    # *** *** *** *** *** **CRASHED **THE **RENDER** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    _joint_count = len(result.arm.dovetails)
+    figure = plt.figure(
+        figsize=(5.0 * max(3, _joint_count), 6.5), dpi=130, facecolor="#eef3f6")
     segment_shapes = tuple(result.arm.print_segments.values())
     for index, (joint, lock) in enumerate(
         zip(result.arm.dovetails, result.arm.lock_features), start=1
     ):
-        ax = figure.add_subplot(1, 3, index, projection="3d")
+        ax = figure.add_subplot(1, max(3, _joint_count), index, projection="3d")
         boundary = joint.boundary_z_mm
         crop = cq.Solid.makeBox(
             180.0,
@@ -918,11 +926,19 @@ def render_v27(result: Any) -> dict[str, Path]:
     # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** **AND
     # *** *** *** *** *** [[the-output-suffix-was-declared-but-never-used]].
     source_directory = _the_source_directory(result)
+    # *** *** *** *** *** AND *** **THE **RENDER's **NAMES **CARRY **THE **MOTOR** *** *** *** *** *** --
+    # *** *** *** *** *** **BECAUSE **THE **DRIVE's **SECTION **ON **AN **M3508's **BUILD **MUST
+    # *** *** *** *** *** **NOT **SAY **"M2006"** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+    _motor_code = next(
+        token for token in str(result.contract.drive.motor_model).split()
+        if token.startswith("M") and token[1:].isdigit()
+    )
     paths = {
         "full_transparent": directory / "V27_总装半透明审查.png",
         "exploded_modules": directory / "V27_三模块分解审查.png",
         "root_quick_change": directory / "V27_根部快换近景.png",
-        "drive_section": directory / "V27_M2006传动密封剖视.png",
+        "drive_section": directory / ("V27_%s传动密封剖视.png" % _motor_code),
         "drive_details": directory / "V27_传动系统细节图.png",
         "electronics_bay": directory / "V27_电子仓半透明布局.png",
         "dovetail_joints": directory / "V27_燕尾榫装配近景.png",
