@@ -1,0 +1,53 @@
+{
+  "the_drop_mm": 33.6,
+  "the_lowered_plate_z_mm": [
+    -141.6,
+    -135.6
+  ],
+  "the_checks": [
+    {
+      "the_check": "*** THE LOWERED PLATE MUST CLEAR **THE ELECTRONICS CANISTER",
+      "the_expect": "the intersection is 0.0000 mm3",
+      "the_got": "it is 0.0000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** A PLATE **WITHOUT **THE CENTRE BORE",
+      "the_expect": "the control cuts the canister",
+      "the_got": "the control's intersection is 12346.4591 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE v27's OWN PLATE MUST ALSO CLEAR **THE CANISTER",
+      "the_expect": "the intersection is 0.0000 mm3",
+      "the_got": "it is 0.0000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE LOWERED PLATE MUST CLEAR **EVERY **OTHER **PART",
+      "the_expect": "no part is cut",
+      "the_got": "the hits are none",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** A PLATE **ENLARGED **TO **r 200",
+      "the_expect": "the control hits at least one part",
+      "the_got": "the control hits 15 parts",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE M3508's CAN MUST REST ON **THE PLATE **WITHOUT **CUTTING **IT",
+      "the_expect": "every overlap is 0.0000 mm3",
+      "the_got": "the overlaps are 0.0000, 0.0000, 0.0000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** A CAN **ONE MM **LOWER",
+      "the_expect": "the control cuts the plate",
+      "the_got": "the control's overlaps are 702.1, 702.1, 702.1",
+      "the_pass": true
+    }
+  ],
+  "the_failures": 0,
+  "the_ok": true
+}

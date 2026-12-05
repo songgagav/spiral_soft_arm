@@ -1,0 +1,33 @@
+{
+  "the_motor_axis_radius_mm": 113.75851616472501,
+  "the_can_radius_mm": 21.0,
+  "the_can_back_z_mm": -135.6,
+  "the_can_top_z_mm": -92.2,
+  "the_chamber_inner_radius_mm": 138.0,
+  "the_hits_mm3": {},
+  "the_control_hits_mm3": {
+    "fixed_common_motor_chamber": 8080.148342251025
+  },
+  "the_checks": [
+    {
+      "the_check": "*** THE M3508's CAN MUST CLEAR **THE **PARTS **THAT **STAY",
+      "the_expect": "the total overlap is 0.0000 mm3",
+      "the_got": "it is 0.0000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** A CAN **30 mm **OUTWARD",
+      "the_expect": "the control hits more than the real one",
+      "the_got": "the control's total is 8080.1483 mm3, the real one is 0.0000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CAN MUST CLEAR **THE **ELECTRONICS **CANISTER **SPECIFICALLY",
+      "the_expect": "the overlap is 0.0000 mm3",
+      "the_got": "it is 0.0000 mm3",
+      "the_pass": true
+    }
+  ],
+  "the_failures": 0,
+  "the_ok": true
+}
