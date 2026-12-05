@@ -25,14 +25,20 @@
     },
     {
       "the_check": "*** THE LOWERED PLATE MUST CLEAR **EVERY **OTHER **PART",
-      "the_expect": "no part is cut",
-      "the_got": "the hits are none",
+      "the_expect": "no unintended part is cut",
+      "the_got": "the unintended hits are none",
       "the_pass": true
     },
     {
       "the_check": "*** THE NEGATIVE CONTROL: *** A PLATE **ENLARGED **TO **r 200",
       "the_expect": "the control hits at least one part",
-      "the_got": "the control hits 15 parts",
+      "the_got": "the control hits 22 parts",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CRADLE's EMBEDMENT MUST BE **UNCHANGED **FROM **THE v27's",
+      "the_expect": "every cradle embeds the same volume as it does in the v27",
+      "the_got": "the v27 {'removable_motor_cradle_01': 288.0, 'removable_motor_cradle_02': 288.0, 'removable_motor_cradle_03': 288.0} vs the M3508 {'removable_motor_cradle_01': 288.0, 'removable_motor_cradle_02': 288.0, 'removable_motor_cradle_03': 288.0}",
       "the_pass": true
     },
     {
