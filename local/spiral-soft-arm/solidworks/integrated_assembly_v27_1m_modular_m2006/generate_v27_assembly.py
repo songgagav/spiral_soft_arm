@@ -2019,9 +2019,30 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
         json.dumps(audit, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",
     )
+    # *** (2026-12-05) *** AND *** **THE DRIVE MODULE's FILE NAME **FOLLOWS
+    # *** *** **THE MOTOR** (*** AND *** **NOT **A **LITERAL ***) *** *** *** *** ***: *** *** **THE
+    # *** *** **NAME USED TO BE **"SpiRobs_v27_M2006..."**, *** *** **HARDCODED,
+    # *** *** *** *** *** AND *** *** **SO *** **THE M3508's CANDIDATE **WOULD
+    # *** *** **HAVE **SHIPPED **A **FILE **NAMED **FOR **THE **MOTOR **IT
+    # *** *** **REPLACED** *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** A **FILE
+    # *** *** *** *** *** **NAME **IS **PART **OF **THE **STAMP** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
+    # *** *** **AND *** **THE **MOTOR's **SHORT **CODE **IS **DERIVED**, *** *** **NOT
+    # *** *** **TYPED** (*** M3508 P19 -> "M3508" ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    # *** THE **MODEL CODE **IS **THE **TOKEN **THAT **STARTS **WITH **"M"** (***
+    # *** **"DJI RoboMaster M3508 P19" -> "M3508" ***), *** *** **AND *** *** **SO
+    # *** *** **IT **IS **FOUND **BY **ITS **OWN **SHAPE** *** *** *** *** *** AND *** *** *** *** *** NOT
+    # *** *** **BY **A **FIXED **INDEX** (*** WHICH **WOULD **BREAK **ON **A
+    # *** *** **DIFFERENT **NAMING ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _motor_code = next(
+        token for token in str(result.contract.drive.motor_model).split()
+        if token.startswith("M") and token[1:].isdigit()
+    )
     outputs = {
         "arm_module": directory / "SpiRobs_v27_1m_四段臂体模块.step",
-        "drive_module": directory / "SpiRobs_v27_M2006三电机驱动模块.step",
+        "drive_module": directory / ("SpiRobs_v27_%s三电机驱动模块.step" % _motor_code),
         "fixed_base": directory / "SpiRobs_v27_固定传动密封基座.step",
         "root_cover": directory / "SpiRobs_v27_开放式六边形包覆附件.step",
         "full_assembly": directory / "SpiRobs_v27_1m模块化总装.step",
