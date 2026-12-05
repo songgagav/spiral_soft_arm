@@ -1,0 +1,316 @@
+"""THE V30's MACHINE CONTRACT: THE V27's, WITH **THE M3508 SWAP**.
+
+*** (2026-12-05) *** WHY THIS MODULE EXISTS. *** *** THE USER DECIDED
+*** *** (*** 2026-12-05 ***) *** TO **SWAP THE M2006 FOR THE M3508** *** AND
+*** *** **TO REARRANGE THE CANISTER ONCE**, *** AND *** TO MOVE **THE
+*** *** CHAMBER's INNER WALL** FROM **r 128.0 mm** TO **r 138.0 mm** (*** A
+*** *** 3.2415 mm CLEARANCE OVER THE M3508's CASING AT r 134.7585 mm ***).
+
+*** *** AND **IT IS **AN OVERLAY**, *** NOT **AN EDIT**: *** THE V27's
+*** *** `parameters.json` IS **THE V27's CONTRACT**, *** AND **THE V27 IS **A
+*** *** DIFFERENT CANDIDATE** WITH **ITS OWN VERIFICATION** -- *** AND *** THE
+*** *** REPO's OWN PRECEDENT SAYS SO LOUDLY: *** SEE `v29_contract.py`'s
+*** *** DOCSTRING, *** "THE V27's CONTRACT MUST NOT BE EDITED -- DOING SO WOULD
+*** *** SILENTLY CHANGE THE V27's MODEL". *** *** SEE
+*** *** [[a-superseded-artefact-is-void-not-deleted]].
+
+*** *** SO **THIS MODULE IS **THE V27's CONTRACT** *** WITH **THE SWAP's
+*** *** OVERLAID ON IT**, *** AND **IT IS **THE ONLY PLACE** THAT KNOWS
+*** *** **WHAT CHANGED AND WHY***.
+
+*** THE FOUR NUMBERS THIS MODULE OVERLAYS, *** AND **WHERE EACH ONE COMES
+*** FROM.
+
+*** 1. **THE MOTOR**: *** `drive.motor_model` AND **THE M2006's OWN KEYS** ->
+***    *** THE M3508's**. *** *** AND **THE AXIAL NUMBERS COME FROM **THE
+***    *** OFFICIAL STEP** (*** MEASURED BY `v29_m3508_mounting.py` ***), *** NOT
+***    *** FROM **THE PROSE***.
+
+*** 2. **THE ESC**: *** `drive.esc_model` C610 -> **C620** (*** 49.4 x 25.8 x
+***    *** 11.5 mm ***), *** AND *** THE C620's ENVELOPE REPLACES **THE C610's
+***    *** PROXY (*** **22 x 7.3 x 50 mm** ***) -- *** AND *** THAT PROXY IS
+***    *** **1.83x** SMALLER IN VOLUME (*** 8 030 -> 14 657 mm³ ***), *** NOT
+***    *** THE **5.2x** THAT **THE RISK DOCUMENT** CLAIMED (*** THAT CAME FROM
+***    *** **A C610 ENVELOPE THIS ASSEMBLY DOES NOT USE** ***). *** *** SEE
+***    *** [[the-c610-cannot-drive-an-m3508]].
+
+*** 3. **THE CHAMBER's INNER WALL**: *** r 128.0 -> **138.0 mm**. *** *** AND
+***    *** **THIS NUMBER WAS A LITERAL** IN `drive_and_base.py` (***
+***    *** `_vertical_ring(..., 132.0, 128.0, ...)` ***) *** AND *** **NOT IN
+***    *** THE CONTRACT AT ALL** -- *** AND *** **MOVING A WALL WITHOUT
+***    *** PUTTING IT IN THE CONTRACT** MEANS **THE NEXT CHANGE MAKES **THE
+***    *** SAME MISTAKE**. *** *** THAT IS **THE THIRD FAILURE** OF
+***    *** `v30_m3508_integration.py`, *** AND **THIS MODULE CLOSES IT**.
+
+*** 4. **THE SPOOL**: *** **THE V27's OWN SPOOL STAYS** (*** r 10.25 mm ***) --
+***    *** *** SEE [[v29-spool-cannot-hold-the-travel]] *** FOR **WHY THE TWO
+***    *** RADII ARE **TWO MACHINES' SPOOLS** AND *** NOT **A TYPO***.
+
+Run:  python.exe -X utf8 v30_machine_contract.py
+"""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+V27 = HERE.parent
+sys.path.insert(0, str(V27))
+sys.path.insert(0, str(HERE))
+
+import v30_check as ck  # noqa: E402
+
+
+#: *** (2026-12-05) *** THE CHAMBER's INNER WALL, mm. *** *** AND **THE
+#: *** **OLD VALUE** IS **HERE TOO**, *** BECAUSE **A CHANGE WITH **NO
+#: *** RECORD** IS **NOT A CHANGE***. *** *** SEE
+#: *** [[a-superseded-artefact-is-void-not-deleted]].
+CHAMBER_INNER_R_OLD = 128.0
+CHAMBER_INNER_R_NEW = 138.0
+
+#: *** (2026-12-05) *** THE CHAMBER's OUTER WALL, mm. *** *** AND **IT MOVES
+#: *** WITH **THE INNER ONE** *** AND *** **BY THE SAME AMOUNT**, *** BECAUSE
+#: *** **THE WALL's THICKNESS IS **THE SAME WALL***.
+CHAMBER_WALL_THICKNESS = 4.0
+
+#: *** (2026-12-05) *** THE M3508's CASING RADIUS, mm. *** *** AND **IT IS
+#: *** READ FROM **THE MODULE THAT MEASURED IT** (*** `v29_motor_axis_census`
+#: *** *** MEASURED **THE OFFICIAL STEP** ***), *** NOT COPIED. *** *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+def the_m3508_case_r():
+    import v29_motor_axis_census as cen
+    return cen.M3508_CASE_R
+
+
+#: *** (2026-12-05) *** THE M3508's AXIAL NUMBERS, mm. *** *** AND **THESE
+#: *** COME FROM **THE OFFICIAL STEP** *** AS MEASURED BY
+#: *** `v29_m3508_mounting.py` (*** ITS DOCSTRING RECORDS **THE M3508 IS
+#: *** **98.40 mm** LONG AND **THE M2006** IS **65.80 mm** ***). *** *** SEE
+#: *** [[v29-m3508-swap-verdict]].
+M3508_TOTAL_LENGTH = 98.40
+M2006_TOTAL_LENGTH = 65.80
+M3508_OUTPUT_PROJECTION = 25.30      # the shaft's projection
+M2006_OUTPUT_PROJECTION = 17.00
+M3508_OUTPUT_SHAFT_D = 8.0
+M2006_OUTPUT_SHAFT_D = 6.0
+
+#: *** (2026-12-05) *** THE C620's ENVELOPE, mm, AND **THE C610's PROXY
+#: *** THAT **THE V27's ASSEMBLY** ACTUALLY USES** (*** SEE
+#: *** `M01_M04工程修复.json`: *** "the C610 envelope in the
+#: *** assembly is a 22 x 7.3 x 50 mm proxy" ***).
+C620_SIZE_MM = (49.4, 25.8, 11.5)
+C610_PROXY_SIZE_MM = (22.0, 7.3, 50.0)
+
+
+def the_base_contract():
+    """THE V27's CONTRACT, **UNTOUCHED**."""
+    with open(V27 / "parameters.json", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def the_v30_machine_contract(base=None):
+    """THE V30's MACHINE CONTRACT: **THE V27's** *** WITH **THE SWAP
+    *** OVERLAID ON IT**.
+
+    *** AND **THE BASE IS NOT MUTATED** -- *** **THE OVERLAY COPIES IT**,
+    *** *** BECAUSE **THE V27's CONTRACT MUST STAY **THE V27's** ***. *** ***
+    *** SEE [[a-superseded-artefact-is-void-not-deleted]].
+    """
+    if base is None:
+        base = the_base_contract()
+    c = copy.deepcopy(base)
+
+    # ---- THE MOTOR ------------------------------------------------
+    drive = dict(c["drive"])
+    drive["motor_model"] = "DJI RoboMaster M3508 P19"
+    drive["motor_count"] = int(drive.get("motor_count", 3))
+    # *** AND **THE M2006's KEYS** ARE **REPLACED BY **THE M3508's**, *** NOT
+    # *** *** KEPT ALONGSIDE: *** A CONTRACT WITH **BOTH** IS A CONTRACT WITH
+    # *** *** **TWO MOTORS** IN IT***. *** *** SEE
+    # *** *** [[a-duplicate-dict-key-is-a-defect-no-run-can-see]].
+    for _k in list(drive.keys()):
+        if _k.startswith("m2006_"):
+            del drive[_k]
+    drive["m3508_total_length_mm"] = M3508_TOTAL_LENGTH
+    drive["m3508_output_projection_mm"] = M3508_OUTPUT_PROJECTION
+    drive["m3508_output_shaft_diameter_mm"] = M3508_OUTPUT_SHAFT_D
+    drive["m3508_casing_radius_mm"] = the_m3508_case_r()
+    # *** AND **THE AXIAL PLACEMENT** MOVES, *** BECAUSE **THE M3508 IS
+    # *** **33.60 mm LONGER** *** AND **THE MOTOR's TIP STAYS WHERE IT WAS**
+    # *** *** (*** IT **DRIVES THE BEVEL PAIR** ***), *** SO **THE MOTOR's
+    # *** *** BACK GOES **33.60 mm FURTHER DOWN***. *** *** SEE
+    # *** *** [[the-m3508-swap-has-three-blockers-the-impact-doc-missed]].
+    drive["m3508_output_tip_z_mm"] = float(drive["m2006_output_tip_z_mm"]) \
+        if "m2006_output_tip_z_mm" in drive else -37.2
+    c["drive"] = drive
+
+    # ---- THE ESC --------------------------------------------------
+    drive["esc_model"] = "DJI RoboMaster C620"
+    drive["esc_size_mm"] = list(C620_SIZE_MM)
+    drive["esc_replaces_c610_proxy_size_mm"] = list(C610_PROXY_SIZE_MM)
+
+    # ---- THE CHAMBER's WALL --------------------------------------
+    integration = dict(c["integration"])
+    integration["chamber_inner_radius_mm"] = CHAMBER_INNER_R_NEW
+    integration["chamber_outer_radius_mm"] = (
+        CHAMBER_INNER_R_NEW + CHAMBER_WALL_THICKNESS)
+    integration["chamber_inner_radius_superseded_mm"] = CHAMBER_INNER_R_OLD
+    c["integration"] = integration
+
+    # ---- THE SPOOL: **THE V27's OWN SPOOL STAYS** ------------------
+    # *** AND **IT IS RECORDED AS **A DECISION**, *** NOT LEFT TO BE
+    # *** *** INFERRED. *** *** SEE [[v29-spool-cannot-hold-the-travel]].
+    integration["spool_owner"] = "the v27's own spool (r 10.25 mm)"
+
+    c["the_v30_swap"] = {
+        "the_motor_from": "DJI RoboMaster M2006 P36",
+        "the_motor_to": "DJI RoboMaster M3508 P19",
+        "the_esc_from": "DJI RoboMaster C610",
+        "the_esc_to": "DJI RoboMaster C620",
+        "the_chamber_inner_r_from_mm": CHAMBER_INNER_R_OLD,
+        "the_chamber_inner_r_to_mm": CHAMBER_INNER_R_NEW,
+        "the_spool": "the v27's own spool, r 10.25 mm",
+        "the_decided_on": "2026-12-05",
+    }
+    return c
+
+
+def main() -> int:
+    print("=" * 78)
+    print()
+    print("THE V30's MACHINE CONTRACT: THE V27's, WITH THE M3508 SWAP")
+    print()
+    print("=" * 78)
+    print()
+
+    notes = []
+
+    def add(check, expect, got, ok):
+        notes.append({"the_check": check, "the_expect": expect,
+                      "the_got": got, "the_pass": bool(ok)})
+        print("  [%s] %s" % ("PASS" if ok else "FAIL", check))
+        if not ok:
+            print("        expect: %s" % expect)
+            print("        got:    %s" % got)
+
+    base = the_base_contract()
+    c = the_v30_machine_contract(base)
+
+    # ---- (1) THE BASE MUST NOT BE MUTATED --------------------------
+    add("*** THE V27's CONTRACT MUST NOT BE MUTATED: *** the overlay copies "
+        "it, because the V27 is a different candidate with its own "
+        "verification",
+        "the base's chamber inner radius is still %.1f mm" % CHAMBER_INNER_R_OLD,
+        "the base's is %.1f mm" % base["integration"].get(
+            "chamber_inner_radius_mm", CHAMBER_INNER_R_OLD),
+        abs(base["integration"].get("chamber_inner_radius_mm",
+                                    CHAMBER_INNER_R_OLD)
+            - CHAMBER_INNER_R_OLD) < 1e-9)
+
+    # ---- (2) THE WALL MUST BE IN THE CONTRACT AT ALL ---------------
+    _old_in_base = "chamber_inner_radius_mm" in base["integration"]
+    add("*** THE CHAMBER's INNER WALL MUST BE IN THE CONTRACT: *** it was a "
+        "LITERAL in `drive_and_base.py` and not in the contract at all, so "
+        "moving it without putting it here would repeat the mistake",
+        "the base contract does NOT carry the wall",
+        "the base contract carries it" if _old_in_base
+        else "the base contract does NOT carry it",
+        not _old_in_base)
+
+    # ---- (3) AND THE OVERLAY MUST CARRY IT ------------------------
+    _r = c["integration"]["chamber_inner_radius_mm"]
+    add("the overlay must carry the wall's new radius",
+        "%.1f mm" % CHAMBER_INNER_R_NEW, "%.1f mm" % _r,
+        abs(_r - CHAMBER_INNER_R_NEW) < 1e-9)
+
+    # ---- (4) AND THE WALL MUST CLEAR THE MOTOR --------------------
+    _case_r = the_m3508_case_r()
+    _motor_r = 113.75851616472501     # the v27's own motor axis radius
+    _extent = _motor_r + _case_r
+    _clear = _r - _extent
+    add("*** THE NEW WALL MUST CLEAR THE M3508's CASING: *** the motor's "
+        "axis is at r %.4f mm and the casing is r %.3f mm, so the wall must "
+        "be at least r %.4f mm" % (_motor_r, _case_r, _extent),
+        "the wall clears the casing by at least 1.0 mm",
+        "the wall is r %.4f mm and it clears the casing by %.4f mm"
+        % (_r, _clear),
+        _clear >= 1.0)
+
+    # ---- (5) AND THE SUPERSEDED RADIUS MUST BE RECORDED ------------
+    add("the superseded wall's radius must be recorded, so the change has "
+        "a history and not just a new number",
+        "the superseded radius %.1f mm is recorded" % CHAMBER_INNER_R_OLD,
+        "the recorded value is %.1f mm"
+        % c["integration"]["chamber_inner_radius_superseded_mm"],
+        abs(c["integration"]["chamber_inner_radius_superseded_mm"]
+            - CHAMBER_INNER_R_OLD) < 1e-9)
+
+    # ---- (6) THE MOTOR MUST BE ONE MOTOR, NOT TWO ------------------
+    _m2006 = [k for k in c["drive"] if k.startswith("m2006_")]
+    add("*** THE CONTRACT MUST CARRY **ONE** MOTOR: *** the M3508's keys "
+        "replace the M2006's, because a contract with both is a contract "
+        "with two motors in it",
+        "no m2006_ key survives",
+        "the surviving keys are %s" % (_m2006,),
+        len(_m2006) == 0)
+
+    # ---- (7) THE ESC MUST BE THE C620 ------------------------------
+    add("the ESC must be the C620 -- a C610 cannot drive an M3508 (the CAN "
+        "protocol differs)",
+        "DJI RoboMaster C620", c["drive"]["esc_model"],
+        c["drive"]["esc_model"] == "DJI RoboMaster C620")
+
+    # ---- (8) AND THE ESC's VOLUME RATIO MUST BE **THE REAL ONE** ----
+    _v_c610 = C610_PROXY_SIZE_MM[0] * C610_PROXY_SIZE_MM[1] * C610_PROXY_SIZE_MM[2]
+    _v_c620 = C620_SIZE_MM[0] * C620_SIZE_MM[1] * C620_SIZE_MM[2]
+    _ratio = _v_c620 / _v_c610
+    print()
+    print("  the ESC's volume: the C610 proxy %.0f mm3, the C620 %.0f mm3, "
+          "a ratio of %.2fx" % (_v_c610, _v_c620, _ratio))
+    add("the C620's volume ratio must be the REAL one -- the risk document "
+        "claimed 5.2x, which came from a C610 envelope (22 x 12 x 6.7) this "
+        "assembly does not use",
+        "the ratio is between 1.5x and 2.5x",
+        "the ratio is %.2fx" % _ratio,
+        1.5 <= _ratio <= 2.5)
+
+    # ---- (9) THE NEGATIVE CONTROL: THE OLD WALL MUST FAIL ---------
+    _clear_old = CHAMBER_INNER_R_OLD - _extent
+    add("*** THE NEGATIVE CONTROL: *** the SUPERSEDED wall (r %.1f mm) must "
+        "NOT clear the M3508's casing -- otherwise the wall check would "
+        "pass for any radius" % CHAMBER_INNER_R_OLD,
+        "the superseded wall must NOT clear the casing",
+        "the superseded wall is %.4f mm SHORT of the casing"
+        % (-_clear_old),
+        _clear_old < 0.0)
+
+    artefact = ck.the_artefact(notes, **{
+        "the_chamber_inner_r_mm": _r,
+        "the_chamber_inner_r_superseded_mm": CHAMBER_INNER_R_OLD,
+        "the_m3508_casing_outer_extent_mm": _extent,
+        "the_wall_clearance_mm": _clear,
+        "the_c620_to_c610_volume_ratio": _ratio,
+        "the_esc_model": c["drive"]["esc_model"],
+        "the_motor_model": c["drive"]["motor_model"],
+    })
+    ck.the_tally(artefact)
+    with open(HERE / "_v30_machine_contract.json", "w", encoding="utf-8") as fh:
+        json.dump(artefact, fh, indent=2, ensure_ascii=False)
+    with open(HERE / "_v30_machine_contract.json", "w", encoding="utf-8") as fh:
+        json.dump(artefact, fh, indent=2, ensure_ascii=False)
+    print()
+    print("  wrote _v30_machine_contract.json")
+    print("  %d checks, %d failures" % (artefact["the_n_checks"],
+                                        artefact["the_n_failures"]))
+    return 0 if artefact["the_ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

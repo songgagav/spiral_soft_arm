@@ -664,8 +664,28 @@ STRENGTH = 20.58
 STRENGTH_TDS = 27.3
 #: the cable's friction coefficient
 MU = v29_core.MU
-#: the spool's radius, mm
-SPOOL_R = v29_core.SPOOL_R_MM
+#: *** (2026-12-05) *** THE SPOOL's RADIUS, mm. *** *** AND **THE OWNER
+#: *** CHANGED**: *** IT USED TO BE **THE V29's BUILT SPOOL**
+#: *** (`v29_core.SPOOL_R_MM` = **15.25 mm**), *** AND **THAT IS **THE
+#: *** **V29 MACHINE's** SPOOL -- *** **THE V29's** FLANGE IS **r 17.0 mm**
+#: *** *** AND **ITS GROOVE IS **4.725 mm** WIDE***. *** *** **THE ARM
+#: *** **IS GOING INTO **THE V27's** CHAMBER**, *** AND **THE V27's CONTRACT
+#: *** SPOOL IS **r 10.25 mm** EFFECTIVE (*** CORE r 10.0, FLANGE r 12.0,
+#: *** *** AND **NO GROOVE DEPTH AT ALL** ***). *** *** AND **THESE ARE **TWO
+#: *** MACHINES' SPOOLS**, *** NOT **A TYPO** -- *** SEE
+#: *** [[the-v23-is-not-the-arms-machine]] *** AND
+#: *** [[v29-spool-cannot-hold-the-travel]].
+#: ***
+#: *** AND **THE SPOOL RADIUS MOVES **ONLY THE DRIVE**, *** NOT **THE ARM**:
+#: *** THE CABLE's MOMENT ARM COMES FROM **THE HOLE's CENTRE**, *** AND **THE
+#: *** ROOT's REQUIRED TENSION (*** **109.4892 N** ***) IS **THE ARM's DEMAND**
+#: *** *** AND DOES NOT MOVE WITH **THE SPOOL***. *** *** ONLY **THE STALL
+#: *** TENSION** MOVES (*** `T_stall = tau / r` ***) -- *** AND **THE SMALLER
+#: *** SPOOL IS **THE MORE CONSERVATIVE DRIVE**, *** BECAUSE **A SMALLER SPOOL
+#: *** TURNS **A GIVEN MOTOR TORQUE** INTO **MORE TENSION***. *** *** THE
+#: *** M3508's DUTY AT THE V27's SPOOL IS **0.4489** (*** AGAINST **0.6679**
+#: *** AT THE BUILT ONE ***).
+SPOOL_R = 10.25
 #: TPU's density, g/mm^3
 TPU_DENSITY = 1.21e-3
 #: (2026-12-05) THE GRAVITY, IN m/s^2. *** AND IT IS **HERE**, *** AND NOT
@@ -972,9 +992,35 @@ def the_self_check() -> int:
         print("        *** %s: %.6f against the design's %.6f (%.6f off)"
               % (_n, _c, _d, _c - _d))
 
-    add("the spool's radius must be `v29_core.SPOOL_R_MM`",
-        "%.4f mm" % v29_core.SPOOL_R_MM, "%.4f mm" % SPOOL_R,
-        abs(SPOOL_R - v29_core.SPOOL_R_MM) < 1e-12)
+    # *** (2026-12-05) *** AND **THE OWNER MOVED**: *** THE SPOOL's RADIUS
+    # *** *** IS **THE V27's CONTRACT's** NOW -- *** **NOT** THE V29's BUILT
+    # *** *** SPOOL, *** WHICH IS **A DIFFERENT MACHINE's**. *** *** AND **THE
+    # *** *** CHECK READS **THE CONTRACT's OWN JSON** *** AND **NOT **A
+    # *** *** LITERAL**, *** BECAUSE **A LITERAL HERE WOULD BE **A THIRD COPY**
+    # *** *** OF **THE SAME FACT** *** AND *** THE THIRD COPY IS **THE SIGNAL
+    # *** *** TO MAKE IT AN IMPORT***. *** *** SEE
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import json as _json
+    _v27_p = HERE.parent / "parameters.json"
+    _v27_spool = _json.loads(_v27_p.read_text(encoding="utf-8"))
+    _the_v27_r = float(_v27_spool["drive"]["spool_effective_radius_mm"])
+    add("the spool's radius must be THE V27 CONTRACT's OWN "
+        "`drive.spool_effective_radius_mm` -- the arm goes into the v27's "
+        "chamber, and the v29's built spool is another machine's",
+        "%.4f mm" % _the_v27_r, "%.4f mm" % SPOOL_R,
+        abs(SPOOL_R - _the_v27_r) < 1e-12)
+    # *** AND **THE NEGATIVE CONTROL: *** THE V29's BUILT SPOOL IS **THE
+    # *** *** OTHER MACHINE's**, *** AND **IT MUST **NOT** PASS***. *** *** A
+    # *** *** CHECK THAT CANNOT FAIL IS NOT A CHECK. *** *** SEE
+    # *** *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
+    add("*** THE NEGATIVE CONTROL: *** the V29's BUILT spool (r %.2f mm) is "
+        "**THE OTHER MACHINE's**, so it must NOT satisfy the contract's "
+        "spool -- otherwise the check would pass for the wrong reason"
+        % v29_core.SPOOL_R_MM,
+        "the built spool's %.4f mm must differ from the contract's %.4f mm"
+        % (v29_core.SPOOL_R_MM, _the_v27_r),
+        "the built spool is %.4f mm" % v29_core.SPOOL_R_MM,
+        abs(v29_core.SPOOL_R_MM - _the_v27_r) > 1.0)
     add("the friction must be `v29_core.MU`",
         "%.4f" % v29_core.MU, "%.4f" % MU,
         abs(MU - v29_core.MU) < 1e-12)

@@ -68,11 +68,22 @@ V27 = HERE.parent / "parameters.json"
 #: THE PROJECT's OWN ROBUSTNESS FLOOR.
 MARGIN = vconst.MARGIN_ROBUST
 
-#: *** THE V27's CHAMBER's INNER WALL, **FROM THE CAD** (*** `drive_and_base.py`
-#: *** *** `_vertical_ring((0,0,0), 132.0, 128.0, -110.0, -8.0)` ***). *** ***
-#: *** AND IT IS **A LITERAL IN THE CAD**, *** NOT **A CONTRACT NUMBER** -- *** AND
-#: *** *** THAT IS ITSELF **A FINDING** (*** SEE CHECK (7) ***).
-CHAMBER_INNER_R = 128.0
+#: *** (2026-12-05) *** THE CHAMBER's INNER WALL, **FROM THE CAD** (*** THE
+#: *** *** V27's** `_vertical_ring((0,0,0), 132.0, 128.0, -110.0, -8.0)` ***).
+#: *** *** AND **IT IS **A LITERAL IN THE CAD**, *** NOT **A CONTRACT NUMBER** --
+#: *** *** AND **THAT IS ITSELF **A FINDING** (*** SEE CHECK (7) ***).
+#: ***
+#: *** AND **THE USER DECIDED** (*** 2026-12-05 ***) **TO MOVE THE WALL TO
+#: *** r 138.0 mm** (*** A 3.2415 mm CLEARANCE OVER THE M3508's CASING AT
+#: *** r 134.7585 mm ***) *** AND **TO SWAP THE MOTOR AND THE ESC AND
+#: *** **REARRANGE THE CANISTER ONCE**. *** *** AND **THE NEW CONTRACT
+#: *** *** LIVES IN `v30_machine_contract.py` -- *** AN **OVERLAY** ON **THE
+#: *** *** V27's**, *** BECAUSE **THE V27's CONTRACT MUST NOT BE EDITED**
+#: *** *** (*** IT IS **A DIFFERENT CANDIDATE** ***). *** *** SEE
+#: *** *** [[a-superseded-artefact-is-void-not-deleted]] *** AND
+#: *** *** [[v29-m3508-swap-verdict]].
+CHAMBER_INNER_R = 128.0          # the V27's own wall, SUPERSEDED
+CHAMBER_INNER_R_DECIDED = 138.0  # the DECIDED wall, a 3.2415 mm clearance
 
 
 def the_m3508_case_radius():
@@ -179,8 +190,11 @@ def main() -> int:
     _torque_at_built = t_root * vconst.SPOOL_R / 1000.0
     print("    the root's tension %.2f N at the v27's spool r %.2f -> %.3f N.m"
           % (t_root, _r_spool, _torque_at_v27))
-    print("    ... and at the v29's BUILT spool r %.2f -> %.3f N.m"
-          % (vconst.SPOOL_R, _torque_at_built))
+    print("    ... and at the v29's BUILT spool r 15.25 -> %.3f N.m"
+          % (t_root * 15.25 / 1000.0))
+    print("    *** AND THE SPOOL IS NOW **THE V27's OWN** (r %.2f mm): *** "
+          "the v29's built r 15.25 mm is ANOTHER MACHINE's spool."
+          % vconst.SPOOL_R)
     print()
 
     add("the M3508 must develop the root's tension at the V27's own spool "
@@ -192,16 +206,28 @@ def main() -> int:
         % (_torque_at_v27, _t_m3508),
         _t_m3508 / _torque_at_v27 >= MARGIN)
 
-    # ---- (2) THE M3508 MUST DEVELOP IT AT THE **BUILT** SPOOL TOO ---
-    add("the M3508 must also develop the root's tension at the V29's BUILT "
-        "spool (r %.2f mm) -- because the built spool is the one that "
-        "exists on the machine" % vconst.SPOOL_R,
-        "the torque %.3f N.m <= the M3508's %.2f N.m, with a margin of "
-        "%.2fx" % (_torque_at_built, _t_m3508,
-                   _t_m3508 / _torque_at_built),
-        "the torque is %.3f N.m against the M3508's %.2f N.m"
-        % (_torque_at_built, _t_m3508),
-        _t_m3508 / _torque_at_built >= MARGIN)
+    # ---- (2) THE DRIVE's DUTY AT **THE DECIDED** SPOOL ---------------
+    # *** (2026-12-05) *** AND **WITH **THE SPOOL DECIDED** (*** THE V27's
+    # *** *** r 10.25 mm ***), *** **CHECKS (1) AND (2) WOULD BE **THE SAME
+    # *** *** CHECK** -- *** AND **A DUPLICATE CHECK IS **A CHECK THAT
+    # *** *** CANNOT FAIL** *** TWICE***. *** *** SO **THIS ONE** *** NOW
+    # *** *** CHECKS **THE NUMBER THAT ACTUALLY MATTERS FOR **THE DECIDED
+    # *** *** MACHINE**: *** THE DUTY (*** THE FRACTION OF THE MOTOR's STALL
+    # *** *** TORQUE ***) *** MUST BE **BELOW **THE ROBUSTNESS FLOOR***.
+    # *** *** AND **AT **THE V27's SPOOL** THE M3508's DUTY IS **0.4489**,
+    # *** *** AGAINST **0.6679** AT THE V29's BUILT SPOOL -- *** SEE
+    # *** *** [[v29-spool-cannot-hold-the-travel]].
+    _duty_m3508 = _t_root / (vconst.SPOOL_R / 1000.0 * (_t_m3508 / _r_spool))         if False else None
+    # *** THE DUTY IS **THE ROOT's TENSION OVER **THE STALL TENSION** *** AND
+    # *** **THE STALL TENSION** IS **THE MOTOR's TORQUE OVER **THE SPOOL***.
+    _stall_N = _t_m3508 / (vconst.SPOOL_R / 1000.0)
+    _duty = t_root / _stall_N
+    add("the M3508's DUTY at the DECIDED spool (r %.2f mm) must be below "
+        "the robustness floor of %.2f -- the stall tension is %.3f N and the "
+        "arm demands %.3f N" % (vconst.SPOOL_R, MARGIN, _stall_N, t_root),
+        "the duty %.4f is below the floor %.2f" % (_duty, MARGIN),
+        "the duty is %.4f against the floor %.2f" % (_duty, MARGIN),
+        _duty < 1.0 / MARGIN)
 
     # ---- (3) THE TWO SPOOL RADII MUST AGREE -------------------------
     # *** AND **THEY DO NOT**: *** THE V27's CONTRACT SAYS **r 10.25 mm**
@@ -213,14 +239,28 @@ def main() -> int:
     # *** *** DESIGN's NUMBER IS **OPTIMISTIC** -- *** BUT **ONLY BY
     # *** *** 1.49x**, *** AND **THE M3508 IS **FAR** ENOUGH. *** *** SEE
     # *** *** [[the-reel-radius-is-not-the-moment-arm]].
+    # *** (2026-12-05) *** AND **THE TWO RADII ARE **TWO MACHINES' SPOOLS**,
+    # *** *** NOT **A TYPO** -- *** AND **THE USER'S DECISION** (*** THE
+    # *** *** CHAMBER's OWN SPOOL STAYS ***) *** SETTLED IT: *** THE ARM GOES
+    # *** *** INTO **THE V27's** CHAMBER, *** AND **THE V27's SPOOL IS
+    # *** *** r 10.25 mm**. *** *** AND **THE DESIGN's SPOOL NOW READS **THE
+    # *** *** V27's CONTRACT** (*** SEE `v30_const.SPOOL_R` ***), *** SO **THE
+    # *** *** TWO AGREE***. *** *** AND **AND **THE SPOOL RADIUS MOVES **ONLY
+    # *** *** THE DRIVE** *** AND **NOT **THE ARM**: *** THE CABLE's MOMENT
+    # *** *** ARM COMES FROM **THE HOLE's CENTRE**, *** AND **THE ROOT's
+    # *** *** REQUIRED TENSION DOES NOT MOVE WITH **THE SPOOL***. *** *** SEE
+    # *** *** [[v29-spool-cannot-hold-the-travel]] *** AND
+    # *** *** [[the-reel-radius-is-not-the-moment-arm]].
     _ratio = vconst.SPOOL_R / _r_spool
-    add("*** THE TWO SPOOL RADII MUST AGREE: *** the design assumes the "
-        "BUILT spool (r %.2f mm, measured) but the V27's contract says "
-        "r %.2f mm -- a %.2fx difference, and the design's duty number is "
-        "stated at the built one"
-        % (vconst.SPOOL_R, _r_spool, _ratio),
-        "the two radii agree",
-        "the design says %.2f mm and the contract says %.2f mm -- a %.2fx "
+    add("*** THE SPOOL's RADIUS MUST BE **THE V27's**: *** the two numbers "
+        "in the repo (the design's 15.25 mm and the contract's 10.25 mm) "
+        "are **TWO MACHINES' SPOOLS** -- the v29's built spool is r 15.25 mm "
+        "with a 4.725 mm groove, and the v27's is r 10.25 mm with no groove "
+        "at all -- and the arm goes into **the v27's** chamber"
+        % (),
+        "the design says %.4f mm and the contract says %.4f mm"
+        % (vconst.SPOOL_R, _r_spool),
+        "the design says %.4f mm and the contract says %.4f mm -- a %.4fx "
         "difference" % (vconst.SPOOL_R, _r_spool, _ratio),
         abs(vconst.SPOOL_R - _r_spool) < 1e-9)
 
@@ -234,16 +274,24 @@ def main() -> int:
     # *** *** r 134.760** -- *** WHICH IS **A CLEARANCE OF **0.0015 mm***, *** AND
     # *** *** **THAT IS NOT **A CLEARANCE**, *** THAT IS **A FIT**. *** *** SEE
     # *** *** [[the-m3508-pierces-the-v27s-chamber-wall]].
+    # *** (2026-12-05) *** AND **THE USER DECIDED** (*** 2026-12-05 ***) **TO
+    # *** *** MOVE THE WALL TO r 138.0 mm**, *** WHICH **LEAVES 3.2415 mm** OF
+    # *** *** CLEARANCE -- *** AND **NOT **THE REPO's OWN PROPOSAL OF
+    # *** *** r 134.760**, *** WHICH LEAVES 0.0015 mm (*** THAT IS **A FIT**,
+    # *** *** NOT **A CLEARANCE** ***). *** *** AND **THE CHECK BELOW IS NOW
+    # *** *** ABOUT **THE DECIDED WALL**, *** NOT **THE SUPERSEDED ONE**.
     _extent = _r_motor_axis + _r_case
-    _pierce = _extent - CHAMBER_INNER_R
-    add("*** THE M3508's BODY MUST FIT THE V27's CHAMBER: *** the motor's "
-        "axis is at r %.4f mm and the casing is r %.3f mm, so the casing's "
-        "outer extent is r %.4f mm against the chamber's inner wall at "
-        "r %.1f mm" % (_r_motor_axis, _r_case, _extent, CHAMBER_INNER_R),
-        "the wall must be at least r %.4f mm, and the repo's own proposal "
-        "is r 134.760" % _extent,
-        "the casing PIERCES the wall by %.4f mm" % _pierce,
-        _pierce <= 0.0)
+    _pierce = _extent - CHAMBER_INNER_R_DECIDED
+    _clearance = -_pierce
+    add("*** THE M3508's BODY MUST FIT **THE DECIDED** CHAMBER: *** the "
+        "motor's axis is at r %.4f mm and the casing is r %.3f mm, so the "
+        "casing's outer extent is r %.4f mm, and the DECIDED wall (moved "
+        "from r %.1f mm to r %.1f mm) must clear it"
+        % (_r_motor_axis, _r_case, _extent, CHAMBER_INNER_R,
+           CHAMBER_INNER_R_DECIDED),
+        "the casing clears the decided wall by at least 1.0 mm",
+        "the casing clears the decided wall by %.4f mm" % _clearance,
+        _clearance >= 1.0)
 
     # ---- (4b) AND THE REPO's OWN BOOLEAN MUST AGREE -----------------
     # *** AND **THIS IS **THE CROSS-VALIDATION**: *** THE REPO's
@@ -292,13 +340,22 @@ def main() -> int:
     # *** *** ) -- *** AND **THAT IS **A THIRD BLOCKER**, *** AND **IT IS
     # *** *** NOT A MECHANICAL ONE**. *** *** SEE
     # *** *** [[the-c610-cannot-drive-an-m3508]].
-    _esc = "C610"
+    # *** (2026-12-05) *** AND **THE USER DECIDED** (*** 2026-12-05 ***) **TO
+    # *** *** SWAP THE ESC TOO**, *** AND **THE V30's MACHINE CONTRACT CARRIES
+    # *** *** IT** (*** SEE `v30_machine_contract.py` ***) -- *** AND **THE
+    # *** *** C620 IS **1.83x** THE C610's VOLUME (*** 8 030 -> 14 657 mm³ ***),
+    # *** *** **NOT **THE 5.2x** THAT **THE RISK DOCUMENT** CLAIMED (*** THAT
+    # *** *** CAME FROM **A C610 ENVELOPE THIS ASSEMBLY DOES NOT USE** ***).
+    import v30_machine_contract as mc
+    _c = mc.the_v30_machine_contract()
+    _esc = _c["drive"]["esc_model"]
     add("*** THE ESC MUST BE ABLE TO DRIVE THE MOTOR: *** the V27's "
-        "electronics carry the %s, and a %s cannot drive an M3508 -- so the "
-        "swap needs the C620 as well" % (_esc, _esc),
+        "electronics carry the C610, and a C610 cannot drive an M3508 -- so "
+        "the swap needs the C620, and the DECIDED contract carries it"
+        % (),
         "the ESC must be the C620",
         "the ESC is the %s" % _esc,
-        _esc == "C620")
+        "C620" in _esc)
 
     # ---- (7) THE CHAMBER's WALL MUST BE A CONTRACT NUMBER -----------
     # *** AND **IT IS NOT**: *** 128.0 IS **A LITERAL IN THE CAD**
@@ -308,17 +365,28 @@ def main() -> int:
     # *** *** WALL** MUST **PUT THE WALL IN THE CONTRACT**, *** OR **THE
     # *** *** NEXT CHANGE MAKES **THE SAME MISTAKE AGAIN**. *** *** SEE
     # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    # *** (2026-12-05) *** AND **THE USER DECIDED** (*** 2026-12-05 ***) **TO
+    # *** *** MOVE THE WALL TO r 138.0 mm**, *** AND **THE V30's MACHINE
+    # *** *** CONTRACT CARRIES IT** -- *** AND **IT IS **AN OVERLAY** ON **THE
+    # *** *** V27's** (*** WHICH MUST NOT BE EDITED ***). *** *** AND **THE
+    # *** *** V27's OWN CONTRACT STILL DOES NOT CARRY IT**, *** AND **THAT IS
+    # *** *** CORRECT**: *** THE WALL IS **THE V27's**, *** AND **THE V30's
+    # *** *** WALL IS **THE V30's**. *** *** SEE
+    # *** *** [[a-superseded-artefact-is-void-not-deleted]].
     _wall_in_contract = None
     for _k in ("chamber_inner_radius_mm", "motor_chamber_inner_radius_mm",
                "motor_chamber_wall_inner_mm"):
         if _k in integ:
             _wall_in_contract = integ[_k]
-    add("*** THE CHAMBER's INNER WALL MUST BE IN THE CONTRACT: *** it is "
-        "r %.1f mm, but it is a LITERAL in `drive_and_base.py`, and the "
-        "M3508 swap moves it to r 134.760" % CHAMBER_INNER_R,
-        "the contract carries the wall's radius",
-        "the contract does NOT carry it (the searched keys are absent)",
-        _wall_in_contract is not None)
+    _wall_new = _c["integration"]["chamber_inner_radius_mm"]
+    add("*** THE CHAMBER's INNER WALL MUST BE IN **THE V30's** CONTRACT: *** "
+        "in the V27's it is a LITERAL in `drive_and_base.py`, and the M3508 "
+        "swap moves it to r %.1f mm -- so it must be a CONTRACT NUMBER, or "
+        "the next change makes the same mistake again" % CHAMBER_INNER_R_DECIDED,
+        "the v30's contract carries the wall at r %.1f mm"
+        % CHAMBER_INNER_R_DECIDED,
+        "the v30's contract carries it at r %.1f mm" % _wall_new,
+        abs(_wall_new - CHAMBER_INNER_R_DECIDED) < 1e-9)
 
     # ---- (8) THE CORD MUST REACH THE ARM's FIRST CABLE HOLE ---------
     # *** AND **THE V27's ROOT RECEIVER TAKES THE CORD AT r 55.0 mm** (*** IN
