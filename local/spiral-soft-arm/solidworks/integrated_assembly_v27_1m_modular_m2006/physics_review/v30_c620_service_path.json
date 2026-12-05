@@ -1,0 +1,144 @@
+{
+  "the_candidate_id": "V27-1M-M3508",
+  "the_note": "MEASURED by v30_c620_service_path.py on the BUILT M3508 assembly; the v27's C610 path is not inherited.",
+  "the_travel_mm": 60.0,
+  "the_board_bbox_mm": {
+    "x": [
+      44.25,
+      58.75
+    ],
+    "y": [
+      -13.5,
+      13.5
+    ],
+    "z": [
+      -105.0,
+      -51.6
+    ]
+  },
+  "the_board_volume_mm3": 17540.58,
+  "the_negative_control_fired": true,
+  "the_negative_control_volume_mm3": 2549.04,
+  "the_canister_is_hit": true,
+  "the_canister_hit_volume_mm3": 6635.069,
+  "the_sweeps": [
+    {
+      "the_direction": "+Z",
+      "the_obstacle_count": 4,
+      "the_hits": [
+        {
+          "component": "fixed_root_receiver",
+          "volume_mm3": 1052.1
+        },
+        {
+          "component": "arm_root_flange",
+          "volume_mm3": 439.2668
+        },
+        {
+          "component": "arm_capture_sleeve",
+          "volume_mm3": 439.2668
+        },
+        {
+          "component": "arm_module_arm_segment_01",
+          "volume_mm3": 390.9779
+        }
+      ]
+    },
+    {
+      "the_direction": "-Z",
+      "the_obstacle_count": 2,
+      "the_hits": [
+        {
+          "component": "v25_buck_5v_envelope",
+          "volume_mm3": 4674.0
+        },
+        {
+          "component": "v25_buck_5v_shelf",
+          "volume_mm3": 2218.8
+        }
+      ]
+    },
+    {
+      "the_direction": "+X",
+      "the_obstacle_count": 2,
+      "the_hits": [
+        {
+          "component": "fixed_common_motor_chamber",
+          "volume_mm3": 4458.5215
+        },
+        {
+          "component": "removable_motor_01",
+          "volume_mm3": 4086.1834
+        }
+      ]
+    },
+    {
+      "the_direction": "-X",
+      "the_obstacle_count": 7,
+      "the_hits": [
+        {
+          "component": "v24_21700_cell_2",
+          "volume_mm3": 9058.534
+        },
+        {
+          "component": "v24_21700_cell_4",
+          "volume_mm3": 9058.534
+        },
+        {
+          "component": "v24_4S_cell_carrier",
+          "volume_mm3": 5992.7467
+        },
+        {
+          "component": "v24_ups_envelope",
+          "volume_mm3": 2835.0
+        },
+        {
+          "component": "v27_STM32F407_controller_envelope",
+          "volume_mm3": 2700.0
+        },
+        {
+          "component": "v24_controller_backing",
+          "volume_mm3": 648.0
+        },
+        {
+          "component": "v24_UPS_backing",
+          "volume_mm3": 486.0
+        }
+      ]
+    },
+    {
+      "the_direction": "+Y",
+      "the_obstacle_count": 1,
+      "the_hits": [
+        {
+          "component": "fixed_common_motor_chamber",
+          "volume_mm3": 3518.1857
+        }
+      ]
+    },
+    {
+      "the_direction": "-Y",
+      "the_obstacle_count": 1,
+      "the_hits": [
+        {
+          "component": "fixed_common_motor_chamber",
+          "volume_mm3": 3518.1857
+        }
+      ]
+    },
+    {
+      "the_direction": "+R (the radial, at 0 deg)",
+      "the_obstacle_count": 2,
+      "the_hits": [
+        {
+          "component": "fixed_common_motor_chamber",
+          "volume_mm3": 4458.5215
+        },
+        {
+          "component": "removable_motor_01",
+          "volume_mm3": 4086.1834
+        }
+      ]
+    }
+  ]
+}
