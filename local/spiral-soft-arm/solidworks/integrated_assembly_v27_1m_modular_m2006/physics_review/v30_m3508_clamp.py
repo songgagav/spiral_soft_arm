@@ -173,8 +173,9 @@ def main() -> int:
         shaft_hits.append(clamp.intersect(shaft).Volume())
 
         for name, shape in comps.items():
-            if name.startswith("removable_motor_") and \
-                    not name.startswith("removable_motor_cradle"):
+            # *** THE CRADLE **IS **THE CLAMP** -- *** SO *** IT **CANNOT **BE
+            # *** **AN **OBSTACLE **TO **ITSELF** ***.
+            if name.startswith("removable_motor_"):
                 continue
             try:
                 v = shape.intersect(clamp).Volume()

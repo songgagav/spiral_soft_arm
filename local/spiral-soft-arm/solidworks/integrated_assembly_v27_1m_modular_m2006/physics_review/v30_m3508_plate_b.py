@@ -57,6 +57,7 @@ import cadquery as cq  # noqa: E402
 from model_contract import load_contract  # noqa: E402
 import generate_v27_assembly as gen  # noqa: E402
 import drive_and_base as db  # noqa: E402
+import v30_machine_contract as mc  # noqa: E402
 
 
 #: HOW FAR **DOWN** THE WHOLE PLATE ASSEMBLY GOES: **THE M3508's CAN IS
@@ -128,7 +129,19 @@ def _the_can(center, r: float, z0: float, z1: float) -> cq.Shape:
 
 
 def main() -> int:
-    contract = load_contract()
+    # *** (2026-12-05) *** AND *** **THE CONTRACT IS **THE OVERLAY** (*** THE
+    # *** *** **M3508's ***), *** NOT **THE v27's OWN *** *** *** *** ***: *** *** **BECAUSE
+    # *** *** **THE CAD **NOW **BUILDS **THE **LOWERED **PLATE **THEMSELVES**
+    # *** *** **UNDER **THE **OVERLAY** (*** THE PLATE's z BAND IS **A **LAW**: ***
+    # *** *** *** *** *** THE PLATE's TOP FACE IS **THE MOTOR's CAN's BACK FACE *** *** *** *** ***) *** *** *** *** ***,
+    # *** *** **AND *** *** **SO *** **THE AUDIT **MEASURES **THE **CAD's OWN
+    # *** *** **BUILT **PLATE** *** *** *** *** *** -- *** *** *** *** *** NOT *** *** *** *** *** A **PARALLEL **COPY
+    # *** *** **REBUILT **HERE** (*** WHICH **WOULD **BE **FREE **TO **DISAGREE
+    # *** *** **WITH **THE CAD ***) *** *** *** *** ***. *** *** *** *** *** THE **BUILDER
+    # *** *** **BELOW **IS **KEPT **FOR **THE **NEGATIVE **CONTROLS **ONLY**, *** *** *** *** *** WHICH
+    # *** *** **MUST **BE **DELIBERATELY **WRONG** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+    contract = load_contract(overlay=mc.the_v30_machine_contract())
     result = gen.build_v27_assembly(contract)
     comps = result.components
 
@@ -140,9 +153,11 @@ def main() -> int:
 
     canister = comps["v24_central_electronics_canister"]
     lowered_z0 = THE_PLATE_Z0 - THE_DROP_MM
-    lowered = _the_plate(contract, lowered_z0)
+    # *** THE **REAL** PLATE: *** THE **CAD's OWN BUILT **PART** ***.
+    lowered = comps["removable_motor_plate"]
+    # *** THE **CONTROLS**: *** BUILT **HERE**, *** DELIBERATELY **WRONG** ***.
     no_bore = _the_plate(contract, lowered_z0, cut_bore=False)
-    own_plate = comps["removable_motor_plate"]
+    own_plate = _the_plate(contract, THE_PLATE_Z0)
 
     print("=" * 78)
     print("OPTION (b): THE LOWERED M3508 PLATE -- THE AUDIT")
@@ -185,14 +200,28 @@ def main() -> int:
         if v > 1e-6:
             worst.append((v, name))
     print("=== C3: THE LOWERED PLATE vs EVERY OTHER PART ===")
+    # *** (2026-12-05) *** AND *** **THE CRADLE's TABS **ARE **A **PART **OF
+    # *** *** **THE PLATE** (*** THEY **EMBED **2.0 mm **INTO **ITS **TOP
+    # *** *** **FACE** ***) *** *** *** *** *** -- *** *** **AND *** *** **THAT **IS
+    # *** *** **THE v27's OWN **DESIGN**, *** *** **NOT **A **NEW **COLLISION**
+    # *** *** *** *** ***. *** *** *** *** *** BUT *** *** **IT **MUST **NOT **BE
+    # *** *** **ASSUMED**: *** *** **IT **IS **MEASURED **AGAINST **THE v27's OWN
+    # *** *** **BUILD** (*** C3b ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-option-b-the-lowered-plate-is-proven-clean]].
+    _intended = ("removable_motor_cradle_",)
+    _worst_unintended = [(v, n) for v, n in worst
+                          if not n.startswith(_intended)]
+    _embed = {n: v for v, n in worst if n.startswith(_intended)}
     if worst:
         for v, name in sorted(worst, reverse=True):
-            print("  %-46s %12.1f mm3" % (name, v))
+            tag = "  (the cradle: a part of the plate)"                 if name.startswith(_intended) else ""
+            print("  %-46s %12.1f mm3%s" % (name, v, tag))
     else:
         print("  no hits at all.")
     add("*** THE LOWERED PLATE MUST CLEAR **EVERY **OTHER **PART",
-        "no part is cut", "the hits are %s" % ([n for _, n in worst] or "none"),
-        not worst)
+        "no unintended part is cut",
+        "the unintended hits are %s" % ([n for _, n in _worst_unintended] or "none"),
+        not _worst_unintended)
 
     # *** THE CONTROL: *** A PLATE **ENLARGED **TO **r 200 **MUST **HIT**.
     big = db._hex_prism(200.0, lowered_z0, 6.0)
@@ -210,6 +239,36 @@ def main() -> int:
     add("*** THE NEGATIVE CONTROL: *** A PLATE **ENLARGED **TO **r 200",
         "the control hits at least one part",
         "the control hits %d parts" % big_hits, big_hits > 0)
+    print()
+
+    # ---- C3b: THE CRADLE's EMBEDMENT IS THE v27's OWN -----------------
+    # *** THE v27's OWN BUILD, *** FOR **THE **BASELINE **TO **COMPARE **AGAINST.
+    _own_contract = load_contract()
+    _own_result = gen.build_v27_assembly(_own_contract)
+    _own_plate = _own_result.components["removable_motor_plate"]
+    _own_embed = {}
+    for _name, _shape in sorted(_own_result.components.items()):
+        if not _name.startswith(_intended):
+            continue
+        try:
+            _v = _shape.intersect(_own_plate).Volume()
+        except Exception:
+            continue
+        if _v > 1e-6:
+            _own_embed[_name] = _v
+    print("=== C3b: THE CRADLE's EMBEDMENT vs THE v27's OWN ===")
+    for _name in sorted(set(_own_embed) | set(_embed)):
+        _a = _own_embed.get(_name, 0.0)
+        _b = _embed.get(_name, 0.0)
+        print("  %-46s the v27 %8.1f  the M3508 %8.1f mm3"
+              % (_name, _a, _b))
+    add("*** THE CRADLE's EMBEDMENT MUST BE **UNCHANGED **FROM **THE v27's",
+        "every cradle embeds the same volume as it does in the v27",
+        "the v27 %s vs the M3508 %s"
+        % ({k: round(v, 3) for k, v in sorted(_own_embed.items())},
+           {k: round(v, 3) for k, v in sorted(_embed.items())}),
+        set(_own_embed) == set(_embed)
+        and all(abs(_own_embed[k] - _embed[k]) < 1e-6 for k in _own_embed))
     print()
 
     # ---- C4: THE CAN RESTS ON THE PLATE, WITH NO OVERLAP --------------
