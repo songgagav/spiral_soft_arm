@@ -881,6 +881,54 @@ class V27RootCoverTests(unittest.TestCase):
             self.assertLessEqual(box.ylen, 350.0 + 1e-5, msg=name)
             self.assertLessEqual(box.zlen, 320.0 + 1e-5, msg=name)
 
+    def test_every_printed_cover_piece_fits_the_x1c_bed(self) -> None:
+        """*** (2026-12-06) *** THE **PER-PIECE **BED **LAW** ***.
+
+        *** AND **THE **POINT **IS **THAT **THE **AUDIT's
+        *** `actual_panel_assembly_bounds_mm` *** **IS **THE **COMPOUND **OF
+        *** **TWELVE **PANELS**, *** *** **AND **THE **COMPOUND **IS **NEVER
+        *** **PRINTED** *** *** *** *** *** -- *** AND **SO **THE **CHECK **MUST
+        *** **BE **ON **THE **PIECE **THAT **GOES **ON **THE **BED** *** *** *** *** ***.
+        """
+        cover_module = load_module("v27_cover_x1c_bed_for_tests", "root_cover.py")
+        result = cover_module.build_root_cover(self.contract)
+        self.assertEqual(result.print_bed_mm, (256.0, 256.0, 256.0))
+        self.assertEqual(
+            result.usable_bed_mm, cover_module.the_usable_bed_mm(result.print_bed_mm)
+        )
+        for name in result.panel_names:
+            envelope = result.panel_print_envelopes[name]
+            self.assertTrue(envelope["the_fits"], msg=name)
+            self.assertTrue(envelope["the_flat_on_bed_fits"], msg=name)
+        self.assertTrue(result.root_guard_print_envelope["the_fits"])
+
+        # *** AND **THE **NEGATIVE **CONTROL**: *** **THE **SAME **LAW **MUST
+        # *** **REJECT **A **BED **THAT **IS **TOO **SMALL** *** *** *** *** ***.
+        tiny = (64.0, 64.0, 64.0)
+        for name in result.panel_names:
+            envelope = cover_module.the_panel_print_envelope_mm(
+                result.components[name],
+                cover_module.THE_FACE_NORMALS_DEG[
+                    int(name.rsplit("_", 1)[1]) - 1
+                ],
+                tiny,
+            )
+            self.assertFalse(envelope["the_fits"], msg=name)
+
+    def test_the_cover_apothem_still_clears_the_chamber(self) -> None:
+        """*** (2026-12-06) *** THE **COVER **MUST **STILL **CLOSE **OVER **THE
+        *** **CHAMBER** *** *** *** *** *** -- *** AND **A **COVER **THAT **WAS
+        *** **SHRUNK **TO **FIT **THE **BED **WITHOUT **SAYING **SO **WOULD
+        *** **FAIL **THIS** *** *** *** *** ***."""
+        cover_module = load_module("v27_cover_chamber_for_tests", "root_cover.py")
+        result = cover_module.build_root_cover(self.contract)
+        cfg = self.contract.integration["root_cover"]
+        apothem = float(cfg["outer_circumradius_mm"]) * math.cos(math.radians(30.0))
+        chamber_outer = float(
+            self.contract.integration["chamber_outer_radius_mm"]
+        )
+        self.assertGreater(apothem, chamber_outer)
+
 
 if __name__ == "__main__":
     unittest.main()

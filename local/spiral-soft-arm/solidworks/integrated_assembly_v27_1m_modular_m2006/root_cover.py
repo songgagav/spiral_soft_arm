@@ -2,9 +2,195 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+from pathlib import Path
+import sys
 from typing import Any
 
 import cadquery as cq
+
+
+#: *** (2026-12-06) *** **THE **BED **IS **THE **PRINTER's **FACT**, *** *** *** *** *** AND
+#: *** **IT **IS **NOT **TYPED **HERE** *** *** *** *** *** -- *** AND **IT **IS **IMPORTED
+#: *** **FROM **THE **MODULE **THAT **THE **ARM's **OWN **PRINT **SEGMENTATION
+#: *** **ALREADY **USES**, *** *** **AND **SO **THE **ARM **AND **THE **COVER **CANNOT
+#: *** **DISAGREE **ABOUT **THE **BED** *** *** *** *** ***. *** *** AND **THIS **IS **THE
+#: *** **THIRD **COPY **OF **A **FACT**, *** *** **AND **THE **SIGNAL **TO **MAKE **IT
+#: *** **AN **IMPORT** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#: *** (2026-12-06) *** AND **THE **IMPORT **IS **DONE **LIKE `root_quick_change.py`
+#: *** **DOES **IT** -- *** *** **BY **PUTTING **`physics_review`** **ON **`sys.path`**
+#: *** **AND **THEN **IMPORTING **THE **MODULE **BY **NAME** *** *** *** *** *** -- *** AND
+#: *** **NOT **BY **A **PACKAGE-RELATIVE **IMPORT**, *** *** **BECAUSE **`physics_review`
+#: *** **IS **NOT **A **PACKAGE** *** *** *** *** ***.
+_HERE = Path(__file__).resolve().parent
+if str(_HERE / "physics_review") not in sys.path:
+    sys.path.insert(0, str(_HERE / "physics_review"))
+import v30_x1c_segmentation as _x1c  # noqa: E402
+
+
+#: *** (2026-12-06) *** **THE **PRINTER's **BED**, mm *** *** *** *** ***. *** *** AND **IT
+#: *** **IS **A **FACT **ABOUT **THE **PRINTER**, *** *** **NOT **ABOUT **THE
+#: *** **COVER** *** *** *** *** *** -- *** AND **SO **IT **LIVES **HERE**, *** *** **AND
+#: *** **THE **COVER's **PRINTABILITY **IS **DERIVED **FROM **IT** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** *** AND
+#: *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+#: *** (2026-12-06) *** AND **THE **BED **IS **THE **Bambu **X1C's**, *** *** **AND **THE
+#: *** **v30_x1c_segmentation.py** *** *** **ALREADY **USES **THE **SAME **NUMBER**
+#: *** *** *** *** *** -- *** AND **THIS **IS **THE **THIRD **COPY **OF **A
+#: *** **FACT**, *** *** **AND *** **THE **SIGNAL **TO **MAKE **IT **AN **IMPORT**
+#: *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+THE_PRINTER_BED_MM = tuple(float(side) for side in _x1c.THE_PRINTER_BED_MM)
+
+#: *** (2026-12-06) *** **THE **BED's **USABLE **INSET**, mm *** *** *** *** *** -- *** AND
+#: *** **IT **IS **THE **SAFETY **MARGIN **THE **BED's **OWN **EDGE **NEEDS** *** *** *** *** *** (*** THE
+#: *** **SQUIRTER **AND **THE **BRIM **AND **THE **PRINT HEAD's **HOME **POSITION**
+#: *** *** *** *** *** ALL **LIVE **INSIDE **IT ***) *** *** *** *** ***. *** *** AND **THE
+#: *** **COVER's **PANEL **SIZING **IS **DERIVED **FROM **THIS**, *** *** **NOT **FROM
+#: *** **THE **RAW **BED** *** *** *** *** *** -- *** **SO **A **CHANGE **OF **BED**
+#: *** *** *** *** *** **PROPAGATES**, *** *** *** *** *** AND **THE **SAFETY
+#: *** **MARGIN **IS **NOT **RE-typed **AT **EVERY **USE**.
+#: *** (2026-12-06) *** AND **THE **INSET **IS **A **FRACTION **OF **THE **BED**, *** *** *** *** *** SO
+#: *** **IT **SCALES **WITH **THE **BED** *** *** *** *** *** -- *** AND **IT **IS **NOT
+#: *** **A **LITERAL **IN **MILLIMETRES** *** *** *** *** ***.
+THE_BED_INSET_FRACTION = 1.0 / 32.0
+
+#: *** (2026-12-06) *** **THE **BED's **USABLE **ENVELOPE**, mm *** *** *** *** *** -- *** AND
+#: *** **THIS **IS **THE **LAW **THE **COVER's **PANEL **SIZING **IS **CHECKED
+#: *** **AGAINST** *** *** *** *** ***. *** *** AND **IT **IS **DERIVED**, *** *** **NOT
+#: *** **TYPED** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+THE_USABLE_BED_MM = tuple(
+    side - 2.0 * THE_BED_INSET_FRACTION * side for side in THE_PRINTER_BED_MM
+)
+
+
+#: *** (2026-12-06) *** **THE **COVER's **SIX **FACE **NORMALS**, deg *** *** *** *** *** -- *** AND
+#: *** **THEY **ARE **THE **COVER's **OWN **LAYOUT**, *** *** **AND **THEY **ARE **READ
+#: *** **FROM **HERE** *** *** *** *** *** -- *** AND **NOT **RE-TYPED **AT **EVERY
+#: *** **USE**, *** *** **BECAUSE **THE **THIRD **COPY **OF **A **CONSTANT **IS **THE
+#: *** **SIGNAL **TO **MAKE **IT **AN **IMPORT** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+THE_FACE_NORMALS_DEG = (30.0, 90.0, 150.0, 210.0, 270.0, 330.0)
+
+
+def the_print_bed_mm(contract: Any) -> tuple[float, float, float]:
+    """THE **BED **THE **COVER **MUST **FIT**, mm *** *** *** *** ***.
+
+    *** AND **IT **IS **READ **FROM **THE **CONTRACT **WHEN **THE **CONTRACT
+    *** **CARRIES **IT** *** *** *** *** *** -- *** AND **THE **OVERLAY
+    *** **CARRIES **IT**, *** *** **AND **SO **THE **M3508's **CANDIDATE
+    *** **RECORDS **ITS **OWN **BED** *** *** *** *** ***. *** *** AND **THE
+    *** **FALLBACK **IS **THIS **MODULE's **CONSTANT**, *** *** **AND **THE
+    *** **FALLBACK **IS **THE **PRINTER** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    cfg = contract.integration["root_cover"]
+    for source in (cfg, contract.integration):
+        value = source.get("print_bed_mm")
+        if value is None:
+            continue
+        bed = tuple(float(item) for item in value)
+        if len(bed) != 3 or not all(math.isfinite(item) and item > 0.0 for item in bed):
+            raise ValueError("the print bed must be three finite positive sides")
+        return bed
+    return THE_PRINTER_BED_MM
+
+
+def the_usable_bed_mm(bed_mm: tuple[float, float, float]) -> tuple[float, float, float]:
+    """THE **BED's **USABLE **ENVELOPE**, mm *** *** *** *** *** -- *** AND **IT
+    *** **IS **THE **BED **MINUS **THE **EDGE **INSET** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    """
+    return tuple(
+        side - 2.0 * THE_BED_INSET_FRACTION * side for side in bed_mm
+    )
+
+
+def the_panel_own_extents_mm(
+    shape: cq.Shape, normal_deg: float
+) -> tuple[float, float, float]:
+    """THE **PANEL's **OWN **EXTENTS**, mm, IN **THE **PANEL's **OWN **FRAME**.
+
+    *** AND **THE **FRAME **IS **THE **PANEL's **OWN**: *** *** **THE **TANGENT
+    *** **IS **ALONG **THE **HEXAGON's **SIDE**, *** *** **THE **RADIAL **IS
+    *** **THROUGH **THE **FACE**, *** *** **AND **THE **AXIAL **IS **ALONG
+    *** **Z** *** *** *** *** ***. *** *** AND **THIS **IS **THE **MEASUREMENT
+    *** **THE **Slicer **SEES**, *** *** **AND **IT **IS **THE **MEASUREMENT
+    *** **THE **BED's **LAW **MUST **BE **APPLIED **TO** *** *** *** *** *** -- *** AND
+    *** **IT **IS **NOT **THE **COMPOUND's **ENVELOPE**, *** *** **BECAUSE **THE
+    *** **COMPOUND **IS **NEVER **PRINTED** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    """
+    angle = math.radians(normal_deg)
+    radial = (math.cos(angle), math.sin(angle))
+    tangent = (-math.sin(angle), math.cos(angle))
+    radial_values: list[float] = []
+    tangent_values: list[float] = []
+    axial_values: list[float] = []
+    for vertex in shape.Vertices():
+        center = vertex.Center()
+        radial_values.append(center.x * radial[0] + center.y * radial[1])
+        tangent_values.append(center.x * tangent[0] + center.y * tangent[1])
+        axial_values.append(center.z)
+    return (
+        max(tangent_values) - min(tangent_values),
+        max(radial_values) - min(radial_values),
+        max(axial_values) - min(axial_values),
+    )
+
+
+def the_panel_print_envelope_mm(
+    shape: cq.Shape,
+    normal_deg: float,
+    bed_mm: tuple[float, float, float],
+) -> dict[str, Any]:
+    """THE **PANEL's **PRINT **ENVELOPE**, mm, AND **WHETHER **IT **FITS**.
+
+    *** AND **THE **ENVELOPE **IS **THE **PANEL's **OWN **EXTENTS **IN **THE
+    *** **ORDER **THAT **FITS **THE **BED** *** *** *** *** *** -- *** AND **THE
+    *** **SEARCH **IS **OVER **THE **SIX **AXIS **PERMUTATIONS**, *** *** **AND
+    *** **SO **IT **IS **A **LAW **AND **NOT **A **GUESS** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    *** *** AND **THE **RECOMMENDED **PRINT **POSTURE **IS **THE **ONE **THE
+    *** **DESIGN **ALREADY **USES**: *** *** **THE **PANEL **LAID **FLAT**, *** ***
+    *** **SO **ITS **FOOTPRINT **IS **THE **TANGENTIAL **BY **THE **AXIAL
+    *** **EXTENT** *** *** *** *** ***.
+    """
+    import itertools
+
+    tangential, radial, axial = the_panel_own_extents_mm(shape, normal_deg)
+    own = (tangential, radial, axial)
+    usable = the_usable_bed_mm(bed_mm)
+    best: tuple[float, float, float] | None = None
+    best_permutation: tuple[int, int, int] | None = None
+    for permutation in itertools.permutations(range(3)):
+        candidate = (own[permutation[0]], own[permutation[1]], own[permutation[2]])
+        if (
+            candidate[0] <= usable[0]
+            and candidate[1] <= usable[1]
+            and candidate[2] <= usable[2]
+        ):
+            best = candidate
+            best_permutation = permutation
+            break
+    flat = (tangential, axial, radial)
+    flat_fits = (
+        flat[0] <= usable[0] and flat[1] <= usable[1] and flat[2] <= usable[2]
+    )
+    return {
+        "the_own_extents_mm": own,
+        "the_tangential_mm": tangential,
+        "the_radial_mm": radial,
+        "the_axial_mm": axial,
+        "the_bed_mm": tuple(bed_mm),
+        "the_usable_bed_mm": usable,
+        "the_flat_on_bed_envelope_mm": flat,
+        "the_flat_on_bed_fits": flat_fits,
+        "the_fits": best is not None,
+        "the_fitting_envelope_mm": best,
+        "the_fitting_permutation": best_permutation,
+    }
 
 
 @dataclass(frozen=True)
@@ -27,6 +213,13 @@ class RootCoverResult:
     panel_height_mm: float
     nominal_profile_envelope_mm: tuple[float, float, float]
     profile_stations_mm: tuple[tuple[float, float], ...]
+    # *** (2026-12-06) *** AND **THE **PRINT **ENVELOPE **OF **EVERY **PRINTED
+    # *** **PIECE**, *** *** **MEASURED **ON **THE **BUILT **SOLID** *** *** *** *** *** -- *** AND
+    # *** **THE **BED **IT **IS **MEASURED **AGAINST** *** *** *** *** ***.
+    print_bed_mm: tuple[float, float, float]
+    usable_bed_mm: tuple[float, float, float]
+    panel_print_envelopes: dict[str, dict[str, Any]]
+    root_guard_print_envelope: dict[str, Any]
 
 
 def _unit(angle_deg: float) -> tuple[float, float, float]:
@@ -395,7 +588,7 @@ def build_root_cover(contract: Any) -> RootCoverResult:
     bolt_offsets = tuple(float(value) for value in cfg["panel_fastener_tangent_offsets_mm"])
     fastener_pad_width = float(cfg["panel_fastener_pad_tangent_width_mm"])
     counterbore_recess_depth = float(cfg["panel_fastener_recess_depth_mm"])
-    normals = (30.0, 90.0, 150.0, 210.0, 270.0, 330.0)
+    normals = THE_FACE_NORMALS_DEG
 
     def radius_at(z_mm: float) -> float:
         for (za, ra), (zb, rb) in zip(profile_stations, profile_stations[1:]):
@@ -999,6 +1192,38 @@ def build_root_cover(contract: Any) -> RootCoverResult:
         for name in panel_names
         for vertex in components[name].Vertices()
     )
+    # *** (2026-12-06) *** AND **THE **PRINT **ENVELOPE **OF **EVERY **PRINTED
+    # *** **PIECE **IS **MEASURED **HERE**, *** *** **AND **NOT **LEFT **TO **A
+    # *** **READER** *** *** *** *** *** -- *** *** **BECAUSE **THE **AUDIT's
+    # *** **`actual_panel_assembly_bounds_mm`** *** *** *** **IS **THE **COMPOUND
+    # *** **OF **TWELVE **PANELS**, *** *** **AND **THE **COMPOUND **IS **NEVER
+    # *** **PRINTED** *** *** *** *** ***. *** *** AND **THE **PANEL **IS **WHAT
+    # *** **GOES **ON **THE **BED**, *** *** **SO **THE **BED's **LAW **IS
+    # *** **APPLIED **TO **THE **PANEL** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    bed_mm = the_print_bed_mm(contract)
+    usable_bed_mm = the_usable_bed_mm(bed_mm)
+    print_envelopes: dict[str, dict[str, Any]] = {}
+    for name in panel_names:
+        index = int(name.rsplit("_", 1)[1])
+        normal_deg = THE_FACE_NORMALS_DEG[index - 1]
+        print_envelopes[name] = the_panel_print_envelope_mm(
+            components[name], normal_deg, bed_mm
+        )
+    guard_box = components[root_guard_name].BoundingBox()
+    guard_envelope = {
+        "the_name": root_guard_name,
+        "the_assembly_bbox_mm": (
+            guard_box.xlen, guard_box.ylen, guard_box.zlen,
+        ),
+        "the_bed_mm": bed_mm,
+        "the_usable_bed_mm": usable_bed_mm,
+        "the_fits": bool(
+            guard_box.xlen <= usable_bed_mm[0]
+            and guard_box.ylen <= usable_bed_mm[1]
+            and guard_box.zlen <= usable_bed_mm[2]
+        ),
+    }
     return RootCoverResult(
         components=components,
         panel_names=tuple(panel_names),
@@ -1021,5 +1246,9 @@ def build_root_cover(contract: Any) -> RootCoverResult:
         ),
         panel_height_mm=height,
         nominal_profile_envelope_mm=nominal_profile_envelope,
+        print_bed_mm=bed_mm,
+        usable_bed_mm=usable_bed_mm,
+        panel_print_envelopes=print_envelopes,
+        root_guard_print_envelope=guard_envelope,
         profile_stations_mm=profile_stations,
     )
