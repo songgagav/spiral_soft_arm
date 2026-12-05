@@ -415,6 +415,71 @@
     "the_root_fastener_pcd_mm": 160.0
   },
   "the_motor_specific_keys_in_the_interface": [],
+  "the_task_rows": [
+    {
+      "the_grasp_n": 1.0,
+      "the_M2006_units": 42,
+      "the_M2006_length_mm": 1000.0,
+      "the_M3508_units": 42,
+      "the_M3508_length_mm": 1000.0
+    },
+    {
+      "the_grasp_n": 2.0,
+      "the_M2006_units": 42,
+      "the_M2006_length_mm": 1000.0,
+      "the_M3508_units": 42,
+      "the_M3508_length_mm": 1000.0
+    },
+    {
+      "the_grasp_n": 3.8908,
+      "the_M2006_units": 41,
+      "the_M2006_length_mm": 996.582,
+      "the_M3508_units": 42,
+      "the_M3508_length_mm": 1000.0
+    },
+    {
+      "the_grasp_n": 5.0,
+      "the_M2006_units": 37,
+      "the_M2006_length_mm": 980.006,
+      "the_M3508_units": 42,
+      "the_M3508_length_mm": 1000.0
+    },
+    {
+      "the_grasp_n": 7.83,
+      "the_M2006_units": 30,
+      "the_M2006_length_mm": 935.678,
+      "the_M3508_units": 42,
+      "the_M3508_length_mm": 1000.0
+    },
+    {
+      "the_grasp_n": 10.0,
+      "the_M2006_units": 26,
+      "the_M2006_length_mm": 897.574,
+      "the_M3508_units": 42,
+      "the_M3508_length_mm": 1000.0
+    },
+    {
+      "the_grasp_n": 15.7,
+      "the_M2006_units": 19,
+      "the_M2006_length_mm": 795.678,
+      "the_M3508_units": 38,
+      "the_M3508_length_mm": 984.632
+    },
+    {
+      "the_grasp_n": 25.0,
+      "the_M2006_units": 12,
+      "the_M2006_length_mm": 622.619,
+      "the_M3508_units": 30,
+      "the_M3508_length_mm": 935.678
+    },
+    {
+      "the_grasp_n": 40.0,
+      "the_M2006_units": null,
+      "the_M2006_length_mm": null,
+      "the_M3508_units": 23,
+      "the_M3508_length_mm": 860.393
+    }
+  ],
   "the_negative_control_boundary_rejects": true,
   "the_negative_control_interface_rejects": true,
   "the_negative_control_spool_moves_the_boundary": true

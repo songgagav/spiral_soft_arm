@@ -150,6 +150,28 @@ def the_boundary(rows, motor, floor):
     return last_ok, first_over
 
 
+def the_max_units_at(tip_n, usable, spool_radius_mm, floor, planes, unit_count):
+    """*** THE **LONGEST **ARM **THE **MOTOR **CAN **DRIVE **AT **A **GIVEN **TASK
+    *** **GRASP** *** *** *** *** *** -- *** **THE **REAL **BOUNDARY **LAW** *** *** *** *** ***.
+
+    *** *** *** *** *** AND *** **THIS **IS **WHERE **THE **TWO **MOTORS' **DOMAINS
+    *** *** *** *** *** **ACTUALLY **SEPARATE** *** *** *** *** ***: *** **AT **THE
+    *** *** *** *** *** **v27's **OWN **TASK (*** 3.8908 N ***), *** **THE **M2006
+    *** *** *** *** *** **ALMOST **REACHES **THE **WHOLE **ARM**, *** **SO **THE
+    *** *** *** *** *** **MOTOR **BOUNDARY **IS **NOT **A **LENGTH** *** *** *** *** *** -- *** **IT **IS
+    *** *** *** *** *** **A **FUNCTION **OF **THE **TASK **THE **ARM **HAS **TO **DO** *** *** *** *** ***.
+    *** *** *** *** *** AND *** **THAT **IS **WHY **"SHORT **ARM **= **M2006" **IS **A
+    *** *** *** *** *** **RULE **AND **NOT **A **NUMBER** *** *** *** *** ***: *** **THE
+    *** *** *** *** *** **SHORT **ARM **CAN **ALSO **BE **A **STRONG **ARM** *** *** *** *** ***.
+    """
+    last = None
+    for n in range(8, unit_count + 1):
+        demand = the_demand(tip_n, n, spool_radius_mm)
+        if usable / demand["the_torque_nm"] >= floor:
+            last = n
+    return last
+
+
 def main() -> int:
     contract = mct.load_contract()
     motors = the_motors()
@@ -205,6 +227,32 @@ def main() -> int:
                   "the margin %.3fx)"
                   % (first_over["the_unit_count"], first_over["the_length_mm"],
                      first_over["the_margin_" + motor]))
+    print()
+
+    # ---------- THE REAL BOUNDARY: **A **FUNCTION **OF **THE **TASK** *** *** *** *** ***
+    print("  THE REAL BOUNDARY -- THE MOTOR's DOMAIN IS A FUNCTION OF THE TASK,")
+    print("  NOT OF THE ARM's LENGTH:")
+    print("     %-10s %-22s %-22s" % ("the grasp", "the M2006", "the M3508"))
+    print("     " + "-" * 56)
+    task_rows = []
+    for tip in (1.0, 2.0, lb.T_TIP_N, 5.0, 7.83, 10.0, 15.7, 25.0, 40.0):
+        cells = []
+        counts = {}
+        for name, usable in motors.items():
+            n = the_max_units_at(tip, usable, spool_r, THE_MARGIN_FLOOR,
+                                 planes, unit_count)
+            counts[name] = n
+            cells.append("%2d u / %6.1f mm" % (n, planes[n]) if n else "--")
+        print("     %-10.2f %-22s %-22s" % (tip, cells[0], cells[1]))
+        task_rows.append({
+            "the_grasp_n": tip,
+            "the_M2006_units": counts["M2006"],
+            "the_M2006_length_mm": round(planes[counts["M2006"]], 3)
+            if counts["M2006"] else None,
+            "the_M3508_units": counts["M3508"],
+            "the_M3508_length_mm": round(planes[counts["M3508"]], 3)
+            if counts["M3508"] else None,
+        })
     print()
 
     # ---------- THE INTERFACE: WHAT IS SHARED ----------
@@ -295,6 +343,7 @@ def main() -> int:
         },
         "the_shared_interface": shared,
         "the_motor_specific_keys_in_the_interface": bad,
+        "the_task_rows": task_rows,
         "the_negative_control_boundary_rejects": rejected,
         "the_negative_control_interface_rejects": rejected_2,
         "the_negative_control_spool_moves_the_boundary": moved,
