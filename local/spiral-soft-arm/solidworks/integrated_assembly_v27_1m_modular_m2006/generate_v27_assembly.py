@@ -2127,7 +2127,20 @@ def _write_delivery_manifest(contract: V27Contract) -> Path:
     for spec in contract.source_specs.values():
         paths.add((directory / spec["path"]).resolve())
 
-    snapshot_path = repo_root / "v27_electronics_snapshot" / "V27电子件快照.json"
+    # *** *** *** *** *** AND *** **THE **SNAPSHOT **IS **READ **FROM **THE **CONTRACT's
+    # *** *** *** *** *** **OWN **POINTER** *** *** *** *** *** -- *** **NOT **FROM **A
+    # *** *** *** *** *** **HARD-CODED **PATH** *** *** *** *** *** -- *** **BECAUSE **THE
+    # *** *** *** *** *** **M3508's **BUILD **POINTS **AT **A **DIFFERENT **SNAPSHOT** *** (*** THE
+    # *** *** *** *** *** **C620's***), *** **AND **THE **HARD-CODED **PATH **MEANT **THE
+    # *** *** *** *** *** **M3508's **DELIVERY **MANIFEST **LISTED **THE v27's **C610 **PARTS
+    # *** *** *** *** *** **INSTEAD **OF **ITS **OWN** *** *** *** *** *** -- *** **A **MANIFEST
+    # *** *** *** *** *** **THAT **DESCRIBES **SOMETHING **ELSE **IS **NOT **A **MANIFEST** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    _snapshot_rel = contract.source_specs["electronics_snapshot_manifest"]["path"]
+    snapshot_path = (directory / _snapshot_rel).resolve()
+    if not snapshot_path.is_file():
+        raise FileNotFoundError(
+            "the contract's electronics snapshot is missing: %s" % snapshot_path)
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
     for collection in ("components", "service_clearances"):
         for component in snapshot[collection]:
