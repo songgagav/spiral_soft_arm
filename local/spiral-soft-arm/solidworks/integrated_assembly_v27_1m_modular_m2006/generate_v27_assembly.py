@@ -239,15 +239,15 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
     for index in range(1, 4):
         intentional.extend(
             [
-                (f"fixed_shaft_{index:02d}", f"removable_M2006_{index:02d}"),
-                (f"fixed_shaft_{index:02d}", f"removable_M2006_cross_pin_{index:02d}"),
+                (f"fixed_shaft_{index:02d}", f"removable_motor_{index:02d}"),
+                (f"fixed_shaft_{index:02d}", f"removable_motor_cross_pin_{index:02d}"),
                 (
-                    f"removable_M2006_{index:02d}",
-                    f"removable_M2006_cross_pin_{index:02d}",
+                    f"removable_motor_{index:02d}",
+                    f"removable_motor_cross_pin_{index:02d}",
                 ),
                 (
                     f"removable_motor_cradle_{index:02d}",
-                    f"removable_M2006_{index:02d}",
+                    f"removable_motor_{index:02d}",
                 ),
                 (
                     f"removable_motor_cradle_{index:02d}",
@@ -1027,7 +1027,7 @@ def _motor_port_harness_audit(result: V27AssemblyResult) -> dict[str, Any]:
         endpoint_names = {
             f"v27_C610_controller_{route_index:02d}_envelope",
             f"v27_C610_controller_{route_index:02d}_backing",
-            f"removable_M2006_{route_index:02d}",
+            f"removable_motor_{route_index:02d}",
         }
         route_hits: list[dict[str, Any]] = []
         obstacle_names = tuple(
@@ -2143,11 +2143,37 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
 
 
 if __name__ == "__main__":
+    import argparse
+
     from model_contract import load_contract
     from engineering_audit import write_engineering_report
     from render_v27 import render_v27
 
-    active_contract = load_contract()
+    # *** (2026-12-05) *** AND *** **THE OVERLAY IS **A COMMAND-LINE CHOICE**:
+    # *** *** **THE v27's BUILD **IS **THE DEFAULT** *** *** **AND *** **THE v27's
+    # *** *** **OUTPUT MUST **NOT **BE OVERWRITTEN** *** *** **BY **THE v30's
+    # *** *** **BUILD***, *** *** *** **SO *** **THE v30's BUILD **GOES TO **A
+    # *** *** *** **DIFFERENT DIRECTORY***. *** *** SEE
+    # *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument(
+        "--overlay",
+        choices=("v30",),
+        default=None,
+        help="apply the v30's machine overlay (the M3508 swap)")
+    _parser.add_argument(
+        "--output-suffix",
+        default="",
+        help="the suffix for the output directory, so an overlaid build "
+             "never overwrites the v27's own artefacts")
+    _args = _parser.parse_args()
+
+    _overlay = None
+    if _args.overlay == "v30":
+        from physics_review.v30_machine_contract import the_v30_machine_contract
+        _overlay = the_v30_machine_contract()
+
+    active_contract = load_contract(overlay=_overlay)
     assembly_result = build_v27_assembly(active_contract)
     exported = export_v27(assembly_result)
     write_engineering_report(

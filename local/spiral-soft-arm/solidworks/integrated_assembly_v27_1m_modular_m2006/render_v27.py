@@ -322,8 +322,8 @@ def _root_review(result: Any, path: Path) -> None:
 def _drive_section_review(result: Any, path: Path) -> None:
     figure, ax = _figure("V27 单路传动方向审查｜竖直电机轴 × 水平切向线盘轴")
     names = [
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_01",
+        "removable_motor_01",
+        "removable_motor_cross_pin_01",
         "fixed_shaft_01",
         "fixed_output_shaft_01",
         "fixed_bevel_pod_01",
@@ -445,8 +445,8 @@ def _drive_details_sheet(result: Any, path: Path) -> None:
         (
             "01  M2006 电机与一体输入轴",
             [
-                ("removable_M2006_01", "#315d78", 0.66),
-                ("removable_M2006_cross_pin_01", "#cf5548", 1.0),
+                ("removable_motor_01", "#315d78", 0.66),
+                ("removable_motor_cross_pin_01", "#cf5548", 1.0),
                 ("fixed_shaft_01", "#d3a53a", 0.82),
             ],
             "发布外形代理：电机壳 Ø24.4 × 47.8；D6 轴伸 17 mm\n"

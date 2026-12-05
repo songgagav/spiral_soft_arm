@@ -1,0 +1,64 @@
+{
+  "the_ok": true,
+  "the_n_checks": 7,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE PIN MUST PASS THROUGH **THE MOTOR's CROSSHOLE**, *** MEASUREDON **THE CAD's OWN SOLIDS**: *** the contract's numbers are only a promise until the geometry honours them -- and the proxy's hard-coded Ø1.55 mm boring (the M2006's) left the M3508's Ø10 mm shaft in the way",
+      "the_expect": "the pin meets no material in any of the three motors",
+      "the_got": "the hits are 0.0000, 0.0000, 0.0000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the same probe, 4 mm above thecrosshole, MUST MEET THE SHAFT -- otherwise the pin passes because the probe is wrong, not because the hole is there",
+      "the_expect": "the control meets the shaft",
+      "the_got": "the control meets 23.8034, 23.8035, 23.8035 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **AT **THE MEASURED DEPTH**: *** the pinis placed at `motor_tip_z - motor_crosshole_center_from_tip_mm`, and that number is the M3508's own 10.000 mm",
+      "the_expect": "the crosshole is 10.000 mm from the tip",
+      "the_got": "the crosshole is 10.0000 mm from the tip",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **AT **THE PIN's OWN Z**: *** the pin is aseparate solid, and it only lines up if the two were cut from the same number",
+      "the_expect": "the pin's z is -47.200",
+      "the_got": "the pin's z is -47.200",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE D-FLAT MUST POINT **RADIALLY AT **THE MOTOR's AXISAZIMUTH** *** IN **THE BUILT GEOMETRY**: *** the M3508's own crosshole is on the D-flat's side, so the motor must be rolled so that the flat's normal and the crosshole coincide -- and the proxy cuts both at the axis azimuth, so this must hold in the CAD",
+      "the_expect": "the flat's normal is at the motor's axis azimuth",
+      "the_got": "the flat's normal is at 0.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE BUILT SHAFT MUST BE **THE M3508's Ø10 mm**: *** the proxy'sshaft radius comes from the contract, and the contract says 10.000 -- and the shaft is the one thing the M3508's whole coupling turns on",
+      "the_expect": "the shaft is Ø10.000 mm",
+      "the_got": "the shaft is Ø10.0000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE v27's OWN M2006 MUST STILL PASS ITS OWN CROSSHOLE**: *** thefix must not disturb the machine that already works -- the v27 is a different candidate with its own verification",
+      "the_expect": "the v27's pin meets no material",
+      "the_got": "the v27's hits are 0.0000, 0.0000, 0.0000 mm3",
+      "the_pass": true
+    }
+  ],
+  "the_crosshole_z_mm": -47.19999998845347,
+  "the_crosshole_depth_from_tip_mm": 9.999999988453467,
+  "the_pin_hits_mm3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "the_control_hits_mm3": [
+    23.803438259907495,
+    23.80350389347197,
+    23.803503893609125
+  ],
+  "the_built_shaft_diameter_mm": 10.0,
+  "the_d_flat_normal_deg": 0.0,
+  "the_verdict": "the contract's numbers reach the CAD, but the PROXY's hard-coded crosshole still did not honour them -- the pin hit the M3508's shaft by 4.02 mm3 until the boring's reach was made to follow the shaft's radius"
+}

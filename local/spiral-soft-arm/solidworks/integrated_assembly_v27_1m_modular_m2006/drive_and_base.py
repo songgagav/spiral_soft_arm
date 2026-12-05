@@ -512,7 +512,7 @@ def build_drive_module(
     pin_radius = float(integration["input_shaft_cross_pin_diameter_mm"]) / 2.0
     pin_length = float(integration["input_shaft_cross_pin_length_mm"])
     for axis in axes:
-        name = f"removable_M2006_{axis.axis_index:02d}"
+        name = f"removable_motor_{axis.axis_index:02d}"
         motor = _vertical_cylinder(axis.motor_center, motor_radius, motor_back_z, motor_face_z)
         output_shaft = _vertical_cylinder(
             axis.motor_center, motor_shaft_radius, motor_face_z, motor_tip_z
@@ -525,17 +525,35 @@ def build_drive_module(
                 motor_tip_z,
             )
         ).clean()
+        # *** (2026-12-05) *** AND *** **THE CROSSHOLE IS **NO LONGER **A
+        # *** **HARD-CODED PAIR**: *** *** **IT USED TO BE **A Ø(3.0/2 + 0.05)
+        # *** *** **= Ø1.55 mm** *** BORE *** RUNNING **ONLY r -4 .. +4 mm**,
+        # *** *** **AND *** **THAT WAS **ENOUGH FOR **THE M2006** (*** ITS SHAFT
+        # *** *** **IS r 3.0 ***) *** BUT *** **IT IS **NOT **ENOUGH FOR **THE
+        # *** *** **M3508** (*** ITS SHAFT IS **r 5.0** ***), *** *** **AND *** **THE
+        # *** *** **RESULT WAS **THE PIN HITTING **THE SHAFT** (*** 4.02 mm³ ***)
+        # *** *** *** **-- *** *** **AND **THE OLD CODE'S **"r -4 .. +4"** *** *** ***
+        # *** *** *** **WAS **THE BUG** *** *** *** **AND *** **NOT **THE HOLE's
+        # *** *** *** **DIAMETER***. *** *** AND *** **THE LAW IS **THE MOTOR's OWN
+        # *** *** *** **GEOMETRY**: *** *** *** **THE HOLE GOES **THROUGH **THE
+        # *** *** *** **SHAFT**, *** *** *** **SO IT MUST REACH **PAST **THE SHAFT's
+        # *** *** *** **OUTER RADIUS**, *** *** *** **AND *** **IT MUST BE **AT
+        # *** *** *** **LEAST **AS BIG AS **THE SHAFT's RADIUS** *** *** *** **AT
+        # *** *** *** **THE HOLE's OWN Z** *** *** *** **(*** OTHERWISE IT CUTS
+        # *** *** *** **NO HOLE AT ALL *** IN **THE SHAFT** ***). *** *** SEE
+        # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+        _hole_reach = motor_shaft_radius + 1.0
         crosshole = _radial_cylinder_at(
             axis.motor_center,
             axis.angle_deg,
             motor_crosshole_radius + 0.05,
-            -4.0,
-            4.0,
+            -_hole_reach,
+            _hole_reach,
             crosshole_z,
         )
         motor = motor.fuse(output_shaft).cut(crosshole).clean()
         components[name] = motor
-        components[f"removable_M2006_cross_pin_{axis.axis_index:02d}"] = (
+        components[f"removable_motor_cross_pin_{axis.axis_index:02d}"] = (
             _radial_cylinder_at(
                 axis.motor_center,
                 axis.angle_deg,
@@ -613,7 +631,25 @@ def build_fixed_base(
         "fixed_top_plate": top_plate,
         "fixed_root_receiver": root.base_side_receiver,
     }
-    outer_shell = _vertical_ring((0.0, 0.0, 0.0), 132.0, 128.0, -110.0, -8.0)
+    # *** (2026-12-05) *** AND *** **THE CHAMBER's WALL IS **NO LONGER **A
+    # *** **LITERAL**: *** *** **IT WAS `132.0, 128.0`**, *** *** **AND **IT IS
+    # *** *** **A DECISION** (*** THE M3508 SWAP MOVED **THE INNER WALL** TO
+    # *** *** *** **r 138.0 mm**, *** *** *** **LEAVING **A 3.24 mm CLEARANCE**
+    # *** *** *** **FOR **THE M3508's CASING** ***), *** *** **AND *** **A LITERAL
+    # *** *** *** **CANNOT BE CHANGED BY **AN OVERLAY** -- *** *** **THE OVERLAY
+    # *** *** *** **REPLACES **THE CONTRACT**, *** *** *** **AND *** **A LITERAL
+    # *** *** *** **IS **NOT IN **THE CONTRACT** *** AT ALL***. *** *** AND *** **THIS
+    # *** *** *** **IS **THE THIRD COPY OF **A FACT** *** *** *** *** (*** THE
+    # *** *** *** **DECISION**, *** *** *** *** **THE OVERLAY**, *** *** *** *** **AND
+    # *** *** *** *** **NOW **THE CAD** ***), *** *** *** *** **AND *** **THE THIRD
+    # *** *** *** *** **COPY IS **THE SIGNAL TO MAKE IT AN IMPORT***. *** *** *** *** *** SEE
+    # *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _chamber_outer_r = float(
+        contract.integration["chamber_outer_radius_mm"])
+    _chamber_inner_r = float(
+        contract.integration["chamber_inner_radius_mm"])
+    outer_shell = _vertical_ring(
+        (0.0, 0.0, 0.0), _chamber_outer_r, _chamber_inner_r, -110.0, -8.0)
     inner_shell = _vertical_ring((0.0, 0.0, 0.0), 72.0, 68.5, -110.0, -8.0)
     relief_radius = float(
         contract.integration["canister_motor_port_relief_diameter_mm"]

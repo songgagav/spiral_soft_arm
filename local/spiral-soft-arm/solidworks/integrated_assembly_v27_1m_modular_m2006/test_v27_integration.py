@@ -453,7 +453,7 @@ class V27IntegrationTests(unittest.TestCase):
                 [
                     name
                     for name in self.result.drive_component_names
-                    if name in {f"removable_M2006_{index:02d}" for index in range(1, 4)}
+                    if name in {f"removable_motor_{index:02d}" for index in range(1, 4)}
                 ]
             ),
             3,
@@ -463,7 +463,7 @@ class V27IntegrationTests(unittest.TestCase):
                 [
                     name
                     for name in self.result.drive_component_names
-                    if name.startswith("removable_M2006_cross_pin_")
+                    if name.startswith("removable_motor_cross_pin_")
                 ]
             ),
             3,
@@ -679,9 +679,9 @@ class V27IntegrationTests(unittest.TestCase):
         self.assertTrue(
             {
                 "removable_motor_plate",
-                "removable_M2006_01",
-                "removable_M2006_02",
-                "removable_M2006_03",
+                "removable_motor_01",
+                "removable_motor_02",
+                "removable_motor_03",
             }.issubset(sweep["moving_component_names"])
         )
         self.assertEqual(len(sweep["removed_drive_component_names"]), 3)

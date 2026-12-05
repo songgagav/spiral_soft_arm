@@ -81,6 +81,17 @@ class RootInterfaceContract:
 #: *** *** *** **MOTOR-NEUTRAL***. *** *** SEE
 #: *** [[a-superseded-artefact-is-void-not-deleted]] *** AND
 #: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#: *** (2026-12-05) *** AND *** **THE CHAMBER's WALL** *** **IS **NOT IN **THE v27's
+#: *** *** **CONTRACT AT ALL** -- *** *** **IT WAS **A LITERAL** IN
+#: *** *** **`drive_and_base.py`** (*** `_vertical_ring(..., 132.0, 128.0, ...)` ***),
+#: *** *** **AND *** **A LITERAL CANNOT BE CHANGED BY **AN OVERLAY***. *** *** AND
+#: *** *** **SO **THE v27's OWN VALUE** *** **IS **SUPPLIED HERE** *** **AS **A
+#: *** *** **DEFAULT** -- *** *** **THE BASE CONTRACT **KEeps **THE v27's OWN
+#: *** *** **NUMBERS** *** *** **AND *** **THE OVERLAY **OVERRIDES THEM***. *** *** SEE
+#: *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+CHAMBER_INNER_RADIUS_MM = 128.0
+CHAMBER_OUTER_RADIUS_MM = 132.0
+
 DRIVE_KEY_RENAME = {
     "m2006_total_length_mm": "motor_total_length_mm",
     "m2006_output_projection_mm": "motor_output_projection_mm",
@@ -192,6 +203,11 @@ def the_motor_neutral(raw: dict[str, Any]) -> dict[str, Any]:
     # *** *** *** **OVERLAY's SCOPE** *** *** *** **IS **THE OVERLAY's OWN CHOICE** ***.
     drive = dict(raw.get("drive", {}))
     integration = dict(raw.get("integration", {}))
+
+    # *** AND *** **THE CHAMBER's WALL's DEFAULTS**: *** *** **THE v27's OWN
+    # *** *** **NUMBERS**, *** *** **AND *** **THE OVERLAY **OVERRIDES THEM***.
+    integration.setdefault("chamber_inner_radius_mm", CHAMBER_INNER_RADIUS_MM)
+    integration.setdefault("chamber_outer_radius_mm", CHAMBER_OUTER_RADIUS_MM)
 
     for old, new in DRIVE_KEY_RENAME.items():
         if old in drive:
