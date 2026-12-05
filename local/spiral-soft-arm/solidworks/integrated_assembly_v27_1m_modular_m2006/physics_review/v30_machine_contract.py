@@ -192,6 +192,35 @@ def the_v30_machine_contract(base=None):
         "the_flange_face_z_mm": -62.50,
         "the_flange_outer_diameter_mm": 42.0,
     }
+    # ---- THE SHAFT INTERFACE --------------------------------------
+    # *** (2026-12-05) *** AND **THIS IS **THE THIRD FINDING** OF **THE
+    # *** SWAP**, *** AND **IT IS **THE ONE THAT ACTUALLY CHANGES **THE
+    # *** CAD**: *** THE M3508's SHAFT IS **Ø10 mm** (*** NOT **Ø6 mm** ***),
+    # *** WITH **A D-FLAT AT 2.100 mm** (*** NOT **2.5 mm** ***), *** AND **A
+    # *** **Ø2.50 mm CROSSHOLE** *** AT **10.000 mm** FROM **THE TIP** (*** NOT
+    # *** **Ø3.0 mm AT 9.0 mm** ***) *** AT **THE **112.2413 deg** AZIMUTH**
+    # *** -- *** AND *** **THAT AZIMUTH IS **THE D-FLAT's OWN NORMAL**, *** SO
+    # *** **THE CROSSHOLE GOES THROUGH **THE SHAFT's THIN SIDE** *** AND **THE
+    # *** **ROTATION IS KEYED***. *** *** AND **THE v27's CAD BUILDS **A
+    # *** **M2006-SPECIFIC SOCKET** (*** Ø6.2, *** A FLAT AT 2.6, *** 13.0 mm
+    # *** **DEEP, *** A **Ø2.8 mm** PIN *** AND **A **Ø3.2 mm** HOLE ***) ***,
+    # *** *** AND *** *** **NONE OF THOSE FIT THE M3508***. *** *** SEE
+    # *** *** [[v30-m3508-shaft-interface]].
+    integration["motor_shaft_interface"] = {
+        "the_source": "measured off the official STEP by v30_m3508_shaft.py",
+        "the_shaft_diameter_mm": 10.0,
+        "the_d_flat_from_the_axis_mm": 2.100,
+        "the_crosshole_diameter_mm": 2.50,
+        "the_crosshole_depth_from_tip_mm": 10.000,
+        "the_crosshole_azimuth_deg": 112.2413,
+        "the_crosshole_is_on_the_flat": True,
+        "the_socket_diameter_mm": 10.2,
+        "the_socket_flat_from_the_axis_mm": 2.200,
+        "the_socket_depth_mm": 14.0,
+        "the_cross_pin_diameter_mm": 2.3,
+        "the_input_pin_hole_diameter_mm": 2.7,
+        "the_v27_numbers_are_superseded": True,
+    }
     c["integration"] = integration
 
     c["the_v30_swap"] = {
@@ -327,6 +356,21 @@ def main() -> int:
         "the mounting interface is recorded, on a 35.0002 mm circle",
         "recorded: %s" % _has,
         _has and _circle_ok)
+
+    # ---- (11) AND THE SHAFT INTERFACE MUST BE IN THE CONTRACT -----
+    _si = c["integration"].get("motor_shaft_interface")
+    _si_ok = (_si is not None
+              and abs(_si["the_shaft_diameter_mm"] - 10.0) < 1e-9
+              and abs(_si["the_crosshole_depth_from_tip_mm"] - 10.0) < 1e-9
+              and _si["the_v27_numbers_are_superseded"] is True)
+    add("*** THE SHAFT INTERFACE MUST BE IN THE CONTRACT: *** the v27's "
+        "socket is cut for a Ø6 mm M2006 shaft and the M3508's shaft is "
+        "Ø10 mm -- so the coupling numbers have to be in the contract, or "
+        "the CAD will keep building a M2006 socket",
+        "the shaft interface is recorded, and the v27's numbers are "
+        "marked superseded",
+        "recorded: %s" % (_si is not None),
+        _si_ok)
 
     artefact = ck.the_artefact(notes, **{
         "the_chamber_inner_r_mm": _r,

@@ -1,0 +1,93 @@
+{
+  "the_ok": true,
+  "the_n_checks": 11,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **A SINGLE SMALL HORIZONTAL BORE THROUGH **THE MOTOR's AXIS**: *** the motor's own crosshole provision is what the machine's pin engages, and if there were no such bore the coupling would have to be redesigned",
+      "the_expect": "one hole, through the axis",
+      "the_got": "4 faces, the offset from the axis 0.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **Ø2.50 mm**: *** this is the hole the motor's own D-shaft is built with, and the pin has to fit it",
+      "the_expect": "the diameter is 2.50 mm to 0.01 mm",
+      "the_got": "the diameter is 2.5000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **10.000 mm** FROM **THE TIP**: *** the pin's position in the input shaft follows from this, and the v27's 9.0 mm is the M2006's number",
+      "the_expect": "the depth is 10.000 mm to 0.01 mm",
+      "the_got": "the depth is 10.0000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **ON **THE D-FLAT's SIDE**: *** the crosshole's azimuth must be the D-flat's own normal, so the pin goes through the shaft's THIN section -- where it cannot shear the shaft -- and so the rotation is keyed",
+      "the_expect": "the azimuth agrees to 0.5 deg",
+      "the_got": "the crosshole is at 112.2413 deg and the flat's normal is at 112.2413 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SHAFT MUST BE **Ø10 mm**: *** the v27's socket is cut for a Ø6 mm M2006 shaft, and a Ø10 mm shaft will not enter a Ø6.2 mm socket at all",
+      "the_expect": "the shaft is Ø10.00 mm to 0.01 mm",
+      "the_got": "the shaft is Ø10.0000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the M2006's OWN coupling numbers (Ø6.0 shaft, Ø3.0 hole at 9.0 mm) must NOT satisfy the M3508 -- otherwise the swap would be a drop-in and the CAD would not have to change",
+      "the_expect": "the v27's numbers do NOT fit the M3508",
+      "the_got": "the v27's numbers fit: False",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE v27's SOCKET MUST NOT FIT **THE M3508's SHAFT**: *** the socket is cut Ø6.2 mm for a Ø6.0 mm shaft, and the M3508's shaft is Ø10.0 mm -- so the socket has to be RE-CUT, and the CAD has to change",
+      "the_expect": "the socket does NOT fit the M3508's shaft",
+      "the_got": "the socket's bore is 6.2 mm and the shaft is 10.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSS PIN MUST BE **RESIZED**: *** the v27's pin is Ø2.8 mm and the motor's own hole is Ø2.5000 mm, so the pin has to shrink to Ø2.3 mm",
+      "the_expect": "the v27's pin does NOT fit the M3508's hole",
+      "the_got": "the pin is Ø2.8 mm and the hole is Ø2.5000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE INPUT SHAFT's OWN PIN HOLE MUST BE **RESIZED AND MOVED**: *** it is Ø3.2 mm at the M2006's 9.0 mm depth, and the M3508's hole is Ø2.5000 mm at 10.000 mm",
+      "the_expect": "the input shaft's hole does NOT fit the M3508's hole",
+      "the_got": "the hole is Ø3.2 mm and the motor's is Ø2.5000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SOCKET's DEPTH MUST **FOLLOW **THE CROSSHOLE**: *** the socket is 13.0 mm deep over a hole at 9.0 mm, and the M3508's hole is at 10.000 mm, so the socket must become 14.0 mm -- and the input shaft's collar, which sits below the socket, MOVES WITH IT",
+      "the_expect": "the socket's depth must change",
+      "the_got": "the new depth is 14.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ROTATION MUST BE **KEYED**: *** the crosshole is on the D-flat's side, so the input shaft's socket must be cut with its flat at the SAME azimuth as the motor's flat -- and the v27's flat is at 2.6 mm from the axis where the M3508's is at 2.100 mm",
+      "the_expect": "the socket's flat must move to 2.200 mm",
+      "the_got": "the socket's flat is 2.6 mm and must be 2.200 mm",
+      "the_pass": true
+    }
+  ],
+  "the_measured_shaft_diameter_mm": 10.0,
+  "the_measured_crosshole_diameter_mm": 2.5,
+  "the_measured_crosshole_depth_from_tip_mm": 9.999999988453467,
+  "the_measured_crosshole_azimuth_deg": 112.24126694581484,
+  "the_measured_d_flat_normal_deg": 112.24126694581484,
+  "the_measured_d_flat_from_the_axis_mm": 2.1,
+  "the_v27_shaft_diameter_mm": 6.0,
+  "the_v27_crosshole_diameter_mm": 3.0,
+  "the_v27_crosshole_depth_from_tip_mm": 9.0,
+  "the_v27_socket_diameter_mm": 6.2,
+  "the_v27_socket_flat_from_axis_mm": 2.6,
+  "the_v27_socket_depth_mm": 13.0,
+  "the_v27_cross_pin_diameter_mm": 2.8,
+  "the_v27_cross_pin_length_mm": 16.0,
+  "the_new_socket_diameter_mm": 10.2,
+  "the_new_socket_flat_from_axis_mm": 2.2,
+  "the_new_socket_depth_mm": 13.999999988453467,
+  "the_new_cross_pin_diameter_mm": 2.3,
+  "the_new_input_pin_hole_diameter_mm": 2.7,
+  "the_verdict": "the v27's M2006 COUPLING DOES NOT FIT THE M3508: the socket's bore, its flat, its depth, the cross pin and its hole all have to change"
+}

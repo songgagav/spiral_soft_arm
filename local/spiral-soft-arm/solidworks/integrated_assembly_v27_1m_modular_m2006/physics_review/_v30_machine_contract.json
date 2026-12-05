@@ -1,6 +1,6 @@
 {
   "the_ok": true,
-  "the_n_checks": 10,
+  "the_n_checks": 11,
   "the_n_failures": 0,
   "the_self_check": [
     {
@@ -60,6 +60,12 @@
     {
       "the_check": "*** THE MOUNTING INTERFACE MUST BE IN THE CONTRACT: *** the four M4 holes are the MOTOR's OWN assembly screws, so the machine needs its own hardware -- and that fact has to be IN the contract, or the next reader will assume the motor's screws are usable",
       "the_expect": "the mounting interface is recorded, on a 35.0002 mm circle",
+      "the_got": "recorded: True",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SHAFT INTERFACE MUST BE IN THE CONTRACT: *** the v27's socket is cut for a Ø6 mm M2006 shaft and the M3508's shaft is Ø10 mm -- so the coupling numbers have to be in the contract, or the CAD will keep building a M2006 socket",
+      "the_expect": "the shaft interface is recorded, and the v27's numbers are marked superseded",
       "the_got": "recorded: True",
       "the_pass": true
     }
