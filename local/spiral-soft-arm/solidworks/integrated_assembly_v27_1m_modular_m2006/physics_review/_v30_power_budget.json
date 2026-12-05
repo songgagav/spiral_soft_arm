@@ -1,0 +1,66 @@
+{
+  "the_ok": true,
+  "the_n_checks": 8,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the budget's torque must be the LIVE point's -- computed from the design's own drive, not copied from the V29's model",
+      "the_expect": "the torque is 1.6697 N.m, from a root tension of 109.4892 N at a 15.25 mm spool",
+      "the_got": "the torque is 1.6697 N.m from a root tension of 109.4892 N",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE LIVE POINT's TORQUE MUST DIFFER FROM THE V29's OWN: *** if they were equal, the V29's runtime number would still be this arm's runtime number -- and it is not",
+      "the_expect": "the two torques differ",
+      "the_got": "the live point's 1.6697 N.m against the V29's 0.7800 N.m -- a 2.141x difference",
+      "the_pass": true
+    },
+    {
+      "the_check": "the holding power must SCALE WITH THE TORQUE -- the model's law is linear in it, so doubling the torque must double the power",
+      "the_expect": "the ratio is 2.000",
+      "the_got": "the ratio is 2.0000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the runtime must FALL as the power rises -- a budget that reports more runtime for more load is not a budget",
+      "the_expect": "the runtime halves (a ratio near 0.5)",
+      "the_got": "the ratio is 0.6865",
+      "the_pass": true
+    },
+    {
+      "the_check": "the 8-cell pack must give MORE runtime than the 4-cell one -- the same energy law, twice the cells",
+      "the_expect": "the runtime is more than 1.5x",
+      "the_got": "the ratio is 2.000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the V29's own arm (N = 42, a torque of 0.7800 N.m) must give a DIFFERENT runtime -- otherwise the budget is not responding to the arm at all",
+      "the_expect": "the two runtimes differ",
+      "the_got": "the V29's 1.490 h against the live point's 1.128 h",
+      "the_pass": true
+    },
+    {
+      "the_check": "the pack's current must be the pack's POWER at the pack's VOLTAGE -- the bus's demand and the pack's draw are different circuits with different voltages",
+      "the_expect": "the pack's 3.5466 A is 52.4899 W at 14.80 V",
+      "the_got": "the pack's 3.5466 A against 52.4899 W at 14.80 V",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bus's current must be the bus's power at the bus's voltage -- and it must NOT be the pack's current",
+      "the_expect": "the bus's 1.9246 A is 46.1911 W at 24.0 V",
+      "the_got": "the bus's 1.9246 A against 46.1911 W at 24.0 V",
+      "the_pass": true
+    }
+  ],
+  "the_root_tension_N": 109.48916644871572,
+  "the_spool_radius_mm": 15.25,
+  "the_torque_live_nm": 1.6697097883429148,
+  "the_torque_v29_nm": 0.7800049540504502,
+  "the_holding_power_4cells_w": 21.091071010647347,
+  "the_holding_power_8cells_w": 21.091071010647347,
+  "the_bus_power_4cells_w": 46.19107101064735,
+  "the_total_power_4cells_w": 52.48985342119017,
+  "the_runtime_4cells_h": 1.1278370226139924,
+  "the_runtime_8cells_h": 2.255674045227985,
+  "the_runtime_v29_h": 1.4904716576882566
+}

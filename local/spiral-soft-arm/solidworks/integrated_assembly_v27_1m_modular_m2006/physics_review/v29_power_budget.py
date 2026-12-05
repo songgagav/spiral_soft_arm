@@ -242,8 +242,24 @@ def cell_layout(n_cells: int):
     return layouts
 
 
-def the_power_budget(n_cells: int, cell_ah: float = CELL_AH):
-    """The energy and the two regimes."""
+def the_power_budget(n_cells: int, cell_ah: float = CELL_AH,
+                     the_torque_nm=None):
+    """The energy and the two regimes.
+
+    *** (2026-12-05) *** AND **THE TORQUE IS NOW **A PARAMETER**, *** NOT
+    *** *** **A READ OF THE MODULE's CONSTANT**. *** *** AND **THE REASON IS
+    *** *** **THE STALENESS**: *** *** THIS MODULE READS `N_UNITS` OUT OF
+    *** *** `v29_arm.py` (*** **42** ***) *** AND COMPUTES THE TORQUE WITH
+    *** *** **THE V29's OWN LAW**, *** SO **THE RUNTIME IT REPORTS IS **A
+    *** *** **DIFFERENT ARM's RUNTIME** (*** THE V30's LIVE POINT IS **34
+    *** *** UNITS**, *** ITS HOLDING TORQUE IS **1.6697 N·m**, *** AND **THAT
+    *** *** IS **2.14x** *** THE **0.7800 N·m** THIS MODULE USED ***). *** ***
+    *** *** AND **A CALLER THAT PATCHES THE CONSTANT** (*** AS THE FIRST
+    *** *** VERSION OF `v30_power_budget.py` DID ***) *** IS **A HIDDEN
+    *** *** **DEPENDENCY**, *** AND *** THE PARAMETER IS **THE FIX**. *** ***
+    *** *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
+    *** *** *** AND [[the-committed-artefacts-are-the-old-42-unit-design]].
+    """
     # ---- the pack -----------------------------------------------------
     # *** THE TOPOLOGY IS 4S2P, NOT 8S1P. *** Eight cells in SERIES
     # would be 29.6 V nominal and **33.6 V at full charge -- which is
@@ -312,7 +328,13 @@ def the_power_budget(n_cells: int, cell_ah: float = CELL_AH):
     # motor and ONE spool. **THE FIRST VERSION OF THIS SCRIPT
     # DIVIDED IT BY THE MOTOR COUNT** and so understated the holding
     # power by a factor of three.
-    holding_a_per_motor = ARM_DESIGN_TAU_NM
+    # *** AND **THE TORQUE COMES FROM **THE ARGUMENT** IF THERE IS ONE,
+    # *** *** ELSE **FROM THE MODULE's OWN ARM**. *** *** AND **THE DEFAULT
+    # *** *** IS **THE V29's OWN NUMBER**, *** SO **THE EXISTING CALLERS
+    # *** *** ARE **UNCHANGED**. *** *** SEE
+    # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    _tau = ARM_DESIGN_TAU_NM if the_torque_nm is None else float(the_torque_nm)
+    holding_a_per_motor = _tau
     # *** THE REDUCTION IS IN THE CURRENT, NOT IN THE TORQUE. ***
     holding_i = (holding_a_per_motor
                  / (M3508_REDUCTION * M3508_KT_NM_PER_A))
