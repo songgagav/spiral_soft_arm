@@ -1,6 +1,6 @@
 {
   "the_ok": false,
-  "the_n_checks": 12,
+  "the_n_checks": 13,
   "the_n_failures": 4,
   "the_self_check": [
     {
@@ -26,6 +26,12 @@
       "the_expect": "the wall must be at least r 134.7585 mm, and the repo's own proposal is r 134.760",
       "the_got": "the casing PIERCES the wall by 6.7585 mm",
       "the_pass": false
+    },
+    {
+      "the_check": "*** THE CROSS-VALIDATION: *** the repo's own OCC boolean against the OFFICIAL M3508 STEP must agree -- a hit at the r 128.0 wall and none at the r 134.76 wall",
+      "the_expect": "the boolean hit at r 128.0 and cleared at r 134.76",
+      "the_got": "the boolean data is consistent",
+      "the_pass": true
     },
     {
       "the_check": "*** THE M2006 -- THE MOTOR THIS SWAP REPLACES -- must FAIL at the V27's own spool: the M2006's 0.78 N.m cannot develop the 1.122 N.m the spool needs, so the swap is REQUIRED and not merely convenient",

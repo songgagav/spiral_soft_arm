@@ -245,6 +245,35 @@ def main() -> int:
         "the casing PIERCES the wall by %.4f mm" % _pierce,
         _pierce <= 0.0)
 
+    # ---- (4b) AND THE REPO's OWN BOOLEAN MUST AGREE -----------------
+    # *** AND **THIS IS **THE CROSS-VALIDATION**: *** THE REPO's
+    # *** `_v29_m3508_mounting.json` RAN **AN OCC BOOLEAN** AGAINST **THE
+    # *** *** OFFICIAL M3508 STEP** AT **A RANGE OF WALL RADII**, *** AND **IT
+    # *** *** MEASURED **A HIT OF 4810.64 mm³ AT r 128.0** *** AND **ZERO AT
+    # *** *** r 134.76**. *** *** AND **THAT IS **AN INDEPENDENT CONFIRMATION
+    # *** *** OF **THE ARITHMETIC ABOVE** -- *** **ONE IS A BOOLEAN AGAINST
+    # *** *** **THE REAL SOLID**, *** THE OTHER IS **A SUM OF TWO RADII**. *** *
+    # *** *** *** AND **A CHECK THAT STANDS ON **ONE** MEASUREMENT IS A CHECK
+    # *** *** *** THAT BREAKS WHEN THE MEASUREMENT IS WRONG**. *** *** SEE
+    # *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+    _mount_p = HERE / "_v29_m3508_mounting.json"
+    _agree = None
+    if _mount_p.exists():
+        _rows = json.loads(_mount_p.read_text(encoding="utf-8"))["the_radial"]
+        _at_128 = [r for r in _rows if abs(r["the_inner_r"] - 128.0) < 1e-9]
+        _at_134 = [r for r in _rows if abs(r["the_inner_r"] - 134.76) < 1e-9]
+        if _at_128 and _at_134:
+            _agree = (_at_128[0]["the_hit_mm3"] > 0.0
+                      and _at_134[0]["the_hit_mm3"] == 0.0)
+    add("*** THE CROSS-VALIDATION: *** the repo's own OCC boolean against "
+        "the OFFICIAL M3508 STEP must agree -- a hit at the r 128.0 wall "
+        "and none at the r 134.76 wall",
+        "the boolean hit at r 128.0 and cleared at r 134.76",
+        "the boolean data is %s"
+        % ("missing" if _agree is None
+           else ("consistent" if _agree else "INCONSISTENT")),
+        bool(_agree))
+
     # ---- (5) THE NEGATIVE CONTROL: THE M2006 ------------------------
     add("*** THE M2006 -- THE MOTOR THIS SWAP REPLACES -- must FAIL at the "
         "V27's own spool: the M2006's %.2f N.m cannot develop the %.3f N.m "
