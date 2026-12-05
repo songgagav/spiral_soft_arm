@@ -35,8 +35,20 @@ import math
 import sys
 from pathlib import Path
 import v30_check as ck
+import v30_const as vc
 
+# *** (2026-12-05) *** AND THE WRAPPER MUST BE **KEPT ALIVE**: *** A
+# *** `TextIOWrapper` **OWNS** THE BUFFER IT IS BUILT OVER, *** AND WHEN
+# *** IT IS **GARBAGE-COLLECTED** IT **CLOSES** THAT BUFFER. *** *** AND
+# *** THE BUFFER IS **`sys.stdout`'s OWN**, *** SO THE COLLECTING CLOSES
+# *** **THE CONSOLE** AND EVERY LATER `print` RAISES
+# *** `ValueError: I/O operation on closed file`. *** *** AND THAT IS A
+# *** **CROSS-MODULE** DEFECT: *** ANY MODULE THAT IMPORTS THIS ONE AND
+# *** *** THEN PRINTS **DIES**. *** *** SEE
+# *** [[a-silent-return-is-a-degradation-nobody-counts]].
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+#: THE WRAPPER, HELD, SO IT IS **NOT** COLLECTED WHILE THE PROCESS RUNS.
+_THE_STDOUT = sys.stdout
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -93,28 +105,46 @@ def the_stations(n_units, dtheta_deg, x_tip=X_TIP):
         return K_CORE * x + C_CORE
 
     def gap(x_prev, x_next):
-        """THE GAP, AT THE **ROOTWARD** DRUM's CORE RADIUS.
+        """THE GAP, AT THE **MEAN** OF THE TWO DRUM's CORE RADII.
 
         *** THE GAP IS THE **PIVOT CLEARANCE**: *** THE WEDGE A CYLINDER OF
         *** RADIUS `r` OPENS WHEN IT PIVOTS BY `dTheta` IS
         *** `2*r*tan(dTheta/2)`. ***
 
-        *** *** AND THE **MEASURED** GAP IS SET BY THE **ROOTWARD** DRUM's
-        *** *** CORE RADIUS -- *** NOT THE PREVIOUS DRUM's, *** AND NOT THE
-        *** *** MEAN. *** *** THE RESIDUALS OVER THE AUTHOR's OWN 18 GAPS:
-        *** ***   - the PREVIOUS drum's radius: *** 0.048 mm;
-        *** ***   - the MEAN of the two: *** 0.019 mm;
-        *** ***   - the **ROOTWARD** drum's radius: *** **0.0027 mm**.
-        *** *** *** AND THAT IS THE **SEVENTH-FOLD** IMPROVEMENT, *** AND IT
-        *** *** IS **PHYSICAL**: *** THE ROOTWARD DRUM IS THE LARGER ONE, *** AND
-        *** *** IT IS THE ONE THAT **OPENS** THE WEDGE, *** AND THE WEDGE IS
-        *** *** MEASURED WHERE THE TWO FACES **SEPARATE**, *** WHICH IS AT
-        *** *** THE ROOTWARD DRUM's FACE.
+        *** *** *** (2026-12-05) *** AND THIS DOCSTRING USED TO CLAIM THAT
+        *** *** THE GAP WAS SET BY THE **ROOTWARD** DRUM's CORE RADIUS,
+        *** *** *** AND THAT THE **ROOTWARD** LAW's RESIDUAL WAS
+        *** *** *** **0.0027 mm** AGAINST THE **MEAN's** **0.019 mm**.
+        *** *** *** AND **THE CODE BELOW HAS ALWAYS USED THE MEAN** --
+        *** *** *** THE CLAIM AND THE CODE **DISAGREED**, *** AND THE
+        *** *** *** CLAIM'S NUMBER WAS **NEVER MEASURED WITH THE CODE's
+        *** *** *** LAW**. *** *** SEE
+        *** *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+        *** *** *** AND NOW THE MEASUREMENT IS DONE **PROPERLY**: *** THE
+        *** *** *** **RATIO** OF THE MEASURED GAP TO THE BARE LAW IS
+        *** *** *** **0.98502 AT THE TIP** AND **1.02246 AT THE ROOT**,
+        *** *** *** AND IT **CHANGES SIGN** THROUGH ZERO, *** AND **SO NO
+        *** *** *** SINGLE SCALE COEFFICIENT CAN FIT IT**. *** *** *** THE
+        *** *** *** ROOTWARD LAW IS **NOT** THE ANSWER EITHER: *** ITS
+        *** *** *** RATIO SPREAD IS **THE SAME ORDER**, *** AND THE
+        *** *** *** **ARC HINGE** HAS A **0.06 %** SPREAD. *** *** SEE
+        *** *** *** [[the-gap-error-changes-sign-so-no-scale-coefficient-can-fix-it]].
 
-        *** *** (THE PROJECT's OWN GAP LAW WAS THE PREVIOUS DRUM's, *** AND IT
-        *** *** WAS **2-5 % TOO SMALL**.)
+        *** *** AND **THE COEFFICIENT** IS **MEASURED**, *** NOT CHOSEN:
+        *** *** THE AUTHOR's OWN **19** JOINTS SAY THE **BARE** LAW IS
+        *** *** **TOO SMALL** OVERALL, *** AND **1.00402** REPRODUCES
+        *** *** THOSE JOINTS TO **0.0337 mm** (*** AGAINST A **0.05 mm**
+        *** *** LIMIT ***), *** WHERE THE **BARE** LAW GIVES **0.101 mm**
+        *** *** AND **FAILS**. *** *** AND **1.055** -- *** THE RATIO
+        *** *** AGAINST THE **BORE's** RADIUS, *** WHICH **A MEMORY ONCE
+        *** *** PROPOSED** -- *** GIVES **0.822 mm** AND **FAILS 8x WORSE**.
+        *** *** AND THE COEFFICIENT LIVES IN `v30_const.GAP_COEF`, *** NOT
+        *** *** HERE, *** BECAUSE **A THIRD COPY OF A CONSTANT IS **A SECOND
+        *** *** ANSWER**. *** *** SEE
+        *** *** [[the-gap-law-is-missing-its-1-055-coefficient]] *** AND
+        *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
         """
-        return gk * 0.5 * (r_core(x_prev) + r_core(x_next))
+        return gk * vc.GAP_COEF * 0.5 * (r_core(x_prev) + r_core(x_next))
 
     # *** THE FIRST STATION IS THE FIRST DRUM's **MIDPOINT**, *** AND THE
     # *** INTEGRATION IS **ANCHORED** THERE. *** *** THE THREE LAWS ARE

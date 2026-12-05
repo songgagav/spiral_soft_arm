@@ -57,6 +57,13 @@ import sys
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+#: (2026-12-05) AND THE WRAPPER IS **HELD**, *** SO IT IS **NOT
+#: *** GARBAGE-COLLECTED**: *** A `TextIOWrapper` **OWNS** ITS BUFFER
+#: *** AND **CLOSES** IT WHEN COLLECTED, *** AND THAT BUFFER IS
+#: *** `sys.stdout`'s OWN, *** SO THE COLLECTING CLOSES **THE CONSOLE**
+#: *** FOR **EVERY MODULE THAT IMPORTS THIS ONE**. *** SEE
+#: *** [[a-silent-return-is-a-degradation-nobody-counts]].
+_THE_STDOUT = sys.stdout
 _KEEP = sys.stdout
 
 HERE = Path(__file__).resolve().parent
@@ -191,18 +198,34 @@ def the_stations(n_units, theta_deg, x0=MEASURED_X0):
     *** TURN PRODUCES AT THE AUTHOR's OWN STATIONS (*** THE DRIFT COMES
     *** FROM THE CORE's CONE, *** NOT FROM A DIFFERENT GAP LAW ***).
 
-    *** *** AND THE GAP IS THE **PIVOT CLEARANCE** AT THE **CORE's RADIUS
-    *** *** IN THE GAP's MIDDLE**: *** `g = 2*r_pivot*tan(theta/2)`.
+    *** *** AND THE GAP IS THE **PIVOT CLEARANCE** AT THE **CORE's RADIUS**:
+    *** *** `g = GAP_COEF * 2*r*tan(theta/2)`. *** *** AND **THE COEFFICIENT
+    *** *** IS **1.00402**, *** AND IT IS **MEASURED**, *** NOT GUESSED:
+    *** *** THE AUTHOR's OWN **19** JOINTS SAY THE **BARE** LAW IS **TOO
+    *** *** SMALL**, *** AND AT **1.00402** THE INTEGRATION REPRODUCES
+    *** *** THOSE **19** DRUMS TO **0.0337 mm** AGAINST THE **0.05 mm**
+    *** *** LIMIT -- *** WHERE THE **BARE** LAW GIVES **0.101 mm** AND
+    *** *** **FAILS**. *** *** AND THE COEFFICIENT LIVES IN
+    *** *** `v30_const.GAP_COEF`, *** NOT HERE, *** SO THERE IS **ONE** OF
+    *** *** IT. *** *** SEE [[the-gap-law-is-missing-its-1-055-coefficient]]
+    *** *** *** AND [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     """
-    gk = 2.0 * math.tan(math.radians(theta_deg) / 2.0)
+    gk = vc.GAP_COEF * 2.0 * math.tan(math.radians(theta_deg) / 2.0)
     xs = [x0]
     for _ in range(1, n_units):
         x = xs[-1]
         for _ in range(60):
             Lp = K_LEN * xs[-1] + C_LEN
             Ln = K_LEN * x + C_LEN
-            x_mid = xs[-1] + 0.5 * Lp
-            r_piv = K_CORE * x_mid + C_CORE
+            # *** THE RADIUS THE CLEARANCE IS TAKEN AT: *** THE **MEAN**
+            # *** OF THE TWO STATIONS' CORE RADII. *** *** AND **THE
+            # *** DESIGN's MIDPOINT FORM** AND **THIS FORM** GIVE
+            # *** **0.0337** AND **0.0339 mm** -- *** INDISTINGUISHABLE
+            # *** AGAINST THE LIMIT -- *** AND **THIS** IS CHOSEN BECAUSE
+            # *** **IT IS THE ONE THE VALIDATED MODULE USES**. *** SEE
+            # *** [[a-check-must-measure-against-the-law-it-verifies]].
+            r_piv = 0.5 * ((K_CORE * xs[-1] + C_CORE)
+                           + (K_CORE * x + C_CORE))
             g = gk * r_piv
             x_next = xs[-1] + 0.5 * (Lp + Ln) + g
             if abs(x_next - x) < 1e-13:

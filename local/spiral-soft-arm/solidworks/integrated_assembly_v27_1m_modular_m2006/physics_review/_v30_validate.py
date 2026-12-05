@@ -32,6 +32,13 @@ import sys
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+#: (2026-12-05) AND THE WRAPPER IS **HELD**, *** SO IT IS **NOT
+#: *** GARBAGE-COLLECTED**: *** A `TextIOWrapper` **OWNS** ITS BUFFER
+#: *** AND **CLOSES** IT WHEN COLLECTED, *** AND THAT BUFFER IS
+#: *** `sys.stdout`'s OWN, *** SO THE COLLECTING CLOSES **THE CONSOLE**
+#: *** FOR **EVERY MODULE THAT IMPORTS THIS ONE**. *** SEE
+#: *** [[a-silent-return-is-a-degradation-nobody-counts]].
+_THE_STDOUT = sys.stdout
 #: *** THE WRAPPER MUST BE **KEPT ALIVE**: *** A SECOND WRAPPER OVER THE
 #: *** SAME BUFFER, *** GARBAGE-COLLECTED, *** **CLOSES THE STREAM** -- *** AND
 #: *** THE MODULE THAT IMPORTS ANOTHER ONE WITH THE SAME HABIT LOSES ITS

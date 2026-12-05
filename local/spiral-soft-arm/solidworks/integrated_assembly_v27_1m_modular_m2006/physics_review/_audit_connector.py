@@ -25,7 +25,13 @@ import math
 import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-
+#: (2026-12-05) AND THE WRAPPER IS **HELD**, *** SO IT IS **NOT
+#: *** GARBAGE-COLLECTED**: *** A `TextIOWrapper` **OWNS** ITS BUFFER
+#: *** AND **CLOSES** IT WHEN COLLECTED, *** AND THAT BUFFER IS
+#: *** `sys.stdout`'s OWN, *** SO THE COLLECTING CLOSES **THE CONSOLE**
+#: *** FOR **EVERY MODULE THAT IMPORTS THIS ONE**. *** SEE
+#: *** [[a-silent-return-is-a-degradation-nobody-counts]].
+_THE_STDOUT = sys.stdout
 import cadquery as cq
 
 from v28_build import CORE_SCALE, Dovetail, build_arm, _flat_apothem_at

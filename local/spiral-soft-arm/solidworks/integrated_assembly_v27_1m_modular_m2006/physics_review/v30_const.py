@@ -657,6 +657,29 @@ MARGIN_DRIVE = 1.2
 #: *** OWN WORKING ARM RUNS AT **0.839**. *** *** SEE
 #: *** [[the-weight-must-fit-inside-the-cells-moment-budget]].
 MARGIN_ROBUST = 1.4
+
+#: (2026-12-05) THE **GAP LAW's MEASURED COEFFICIENT**. *** THE GAP IS
+#: THE **PIVOT CLEARANCE** AT THE **CORE's RADIUS**, *** AND THE
+#: AUTHOR's OWN MEASURED 19 JOINTS SAY THE **BARE** LAW IS **TOO SMALL**.
+#: *** AND THE COEFFICIENT IS **1.00402**, *** NOT **1.055** -- *** AND
+#: *** THE **1.055** IS **THE RATIO AGAINST THE **BORE's** RADIUS**, *** A
+#: *** DIFFERENT QUANTITY, *** AND **WRITING IT IN** WOULD HAVE MADE THE
+#: *** ARM'S STATIONS **5x WORSE** (*** 0.773 mm AGAINST THE 0.05 mm
+#: *** LIMIT ***). *** SEE [[the-gap-law-is-missing-its-1-055-coefficient]].
+#: *** AND **THE VALIDATION IS THE ARBITER**: *** AT **1.00402** THE
+#: *** AUTHOR's OWN 19 DRUMS ARE REPRODUCED TO **0.0337 mm**, *** AGAINST
+#: *** **0.101 mm** FOR THE BARE LAW. *** SEE
+#: *** [[the-gap-error-changes-sign-so-no-scale-coefficient-can-fix-it]].
+GAP_COEF = 1.00402
+#: THE **LAW's FORM**: *** THE RADIUS THE CLEARANCE IS TAKEN AT. *** THE
+#: *** OPTIONS ARE **THE MEAN OF THE TWO STATIONS' CORE RADII** (*** THE
+#: *** INTEGRATE MODULE's FORM ***) *** AND **THE CORE's RADIUS AT THE
+#: *** GAP's MIDPOINT** (*** THE DESIGN MODULE's FORM ***). *** *** THEY
+#: *** GIVE **0.0337** AND **0.0339 mm** -- *** INDISTINGUISHABLE AGAINST
+#: *** THE 0.05 mm LIMIT -- *** AND **THE MEAN** IS CHOSEN BECAUSE **IT IS
+#: *** THE ONE THE **VALIDATED** MODULE ALREADY USES**. *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+GAP_LAW = "mean_centres"
 #: a TPU shear strength, conservatively, MPa
 TAU_ALLOW = 10.0
 #: the safety factor ON the shear

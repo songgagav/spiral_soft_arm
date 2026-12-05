@@ -1,5 +1,12 @@
 import io, math, sys
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+#: (2026-12-05) AND THE WRAPPER IS **HELD**, *** SO IT IS **NOT
+#: *** GARBAGE-COLLECTED**: *** A `TextIOWrapper` **OWNS** ITS BUFFER
+#: *** AND **CLOSES** IT WHEN COLLECTED, *** AND THAT BUFFER IS
+#: *** `sys.stdout`'s OWN, *** SO THE COLLECTING CLOSES **THE CONSOLE**
+#: *** FOR **EVERY MODULE THAT IMPORTS THIS ONE**. *** SEE
+#: *** [[a-silent-return-is-a-degradation-nobody-counts]].
+_THE_STDOUT = sys.stdout
 from v29_arm import solve_layout29, taper_angle_deg
 lay = solve_layout29()
 print("a = %.6f  b = %.8f  dTheta = %.6f  gamma = %.6f" % (lay.a, lay.b, lay.dtheta_deg, lay.gamma))
