@@ -1,7 +1,7 @@
 {
-  "the_ok": false,
+  "the_ok": true,
   "the_n_checks": 7,
-  "the_n_failures": 1,
+  "the_n_failures": 0,
   "the_self_check": [
     {
       "the_check": "the mass law matches the STL's own triangles",
@@ -46,10 +46,10 @@
       "the_how": "the measurement is finite"
     },
     {
-      "the_check": "the LIVE design point must be the point the ONE-LAW solver chose, and it must be in this module's own rows",
-      "the_expect": "the live point (34 units, 14.0 deg, the scale 1.80) is in the rows and the solver chose it too",
-      "the_got": "the live point (34 units, 14.0 deg, the scale 1.80) is in the rows: True, and the solver chose it: False",
-      "the_pass": false
+      "the_check": "*** THE LIVE DESIGN POINT MUST BE **ADMISSIBLE** UNDER THE ONE LAW: *** it must be in this module's own rows AND it must pass every constraint WITH the 1.4x robustness floor *** -- it need NOT be the solver's MAXIMUM, because a design point is a DECISION and the law's job is to say whether the decision is admissible, not to make it. *** (2026-12-05: the spool moved to the v27's own r 10.25 mm, so the solver's maximum moved to 36 units at 16 deg, and the user kept this point.)",
+      "the_expect": "the live point (34 units, 14.0 deg, the scale 1.80) is in the rows and it passes the law with the 1.4x floor",
+      "the_got": "the live point (34 units, 14.0 deg, the scale 1.80) is in the rows: True, and it passes the law with the floor: True",
+      "the_pass": true
     }
   ],
   "the_calibration": [

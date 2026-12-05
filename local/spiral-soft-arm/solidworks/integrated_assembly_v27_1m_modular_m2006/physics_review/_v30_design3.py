@@ -901,9 +901,44 @@ def main():
         and abs(d["the_theta"] - vc.DTHETA_AUTHOR) < 1e-9
         and abs(d["the_scale"] - vc.CORE_SCALE_AUTHOR) < 1e-9
         for d in rows)
-    _solver_agrees = (_sb["the_n_units"] == vc.N_UNITS_AUTHOR
-                      and abs(_sb["the_theta"] - vc.DTHETA_AUTHOR) < 1e-9
-                      and abs(_sb["the_scale"] - vc.CORE_SCALE_AUTHOR) < 1e-9)
+    # *** (2026-12-05) *** AND **THE CHECK CHANGED ITS CLAIM**. *** *** IT
+    # *** USED TO REQUIRE THAT **THE SOLVER CHOSE **THE LIVE POINT** -- *** AND
+    # *** THAT WAS THE RIGHT CLAIM **WHILE THE SOLVER's MAXIMUM **WAS** THE
+    # *** POINT**. *** *** AND **ON 2026-12-05 THE SPOOL's RADIUS MOVED TO
+    # *** THE V27's OWN** (*** r 10.25 mm ***), *** AND **A SMALLER SPOOL
+    # *** TURNS **A GIVEN MOTOR TORQUE** INTO **MORE TENSION**, *** SO **THE
+    # *** SOLVER's MAXIMUM MOVED**: *** IT NOW CHOSES **36 UNITS AT 16 deg**
+    # *** (*** 855.7 mm, THE REACH 282.2 mm ***) *** OVER **THE LIVE POINT's
+    # *** (*** 34 UNITS AT 14 deg, *** 726.2 mm, THE REACH 257.1 mm ***). *** *
+    # *** *** AND **THE USER DECIDED TO KEEP **THE LIVE POINT** (*** 2026-12-05
+    # *** ***) *** AND *** **THE CLAIM IS NOW **THE RIGHT ONE**: *** THE LIVE
+    # *** *** POINT MUST **PASS **THE ONE LAW** -- *** WITH **THE ROBUSTNESS
+    # *** *** FLOOR** (*** 1.4x ***) *** AND **NOT** MERELY **SURVIVE** IT.
+    # *** *** A **DESIGN POINT** IS **A DECISION**, *** AND **THE LAW's JOB
+    # *** *** IS TO SAY **WHETHER THE DECISION IS ADMISSIBLE** -- *** NOT TO
+    # *** *** MAKE THE DECISION. *** *** SEE
+    # *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** AND
+    # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+    _M = 1.4
+    # *** AND **THE ROW COMES FROM **THE SOLVER's OWN ROWS** *** AND **NOT
+    # *** *** FROM **THIS MODULE's LOCAL `rows`** (*** WHICH ARE `the_design`'s
+    # *** *** OUTPUTS *** AND *** CARRY **THE LAW's VERDICTS** *** IN
+    # *** *** **DIFFERENT KEYS** ***). *** *** SEE
+    # *** *** [[two-cad-json-files-share-a-shape-not-a-meaning]].
+    _live_row = None
+    for _r in _solver["the_rows"]:
+        if (_r["the_n_units"] == vc.N_UNITS_AUTHOR
+                and abs(_r["the_theta"] - vc.DTHETA_AUTHOR) < 1e-9
+                and abs(_r["the_scale"] - vc.CORE_SCALE_AUTHOR) < 1e-9):
+            _live_row = _r
+            break
+    _live_robust = bool(_live_row) and (
+        _live_row["the_worst_share"] * _M <= 1.0
+        and _live_row["the_duty_m3508"] * _M <= 1.0
+        and _live_row["the_core_end_stress"] * _M <= vc.STRENGTH
+        and _live_row["the_worst_core"] * _M <= vc.STRENGTH
+        and _live_row["the_core_min_dia"] >= 1.75)
+    _solver_agrees = _live_robust
 
     artefact = {
         "the_ok": None,
@@ -978,16 +1013,22 @@ def main():
     # *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
     # *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
     ck.the_guarded(
-        "the LIVE design point must be the point the ONE-LAW solver chose, "
-        "and it must be in this module's own rows",
+        "*** THE LIVE DESIGN POINT MUST BE **ADMISSIBLE** UNDER THE ONE LAW: "
+        "*** it must be in this module's own rows AND it must pass every "
+        "constraint WITH the %.1fx robustness floor *** -- it need NOT be "
+        "the solver's MAXIMUM, because a design point is a DECISION and the "
+        "law's job is to say whether the decision is admissible, not to make "
+        "it. *** (2026-12-05: the spool moved to the v27's own r 10.25 mm, "
+        "so the solver's maximum moved to 36 units at 16 deg, and the user "
+        "kept this point.)" % _M,
         "the live point (%.0f units, %.1f deg, the scale %.2f) is in the "
-        "rows and the solver chose it too"
-        % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR),
+        "rows and it passes the law with the %.1fx floor"
+        % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR, _M),
         "the live point (%.0f units, %.1f deg, the scale %.2f) is in the "
-        "rows: %s, and the solver chose it: %s"
+        "rows: %s, and it passes the law with the floor: %s"
         % (vc.N_UNITS_AUTHOR, vc.DTHETA_AUTHOR, vc.CORE_SCALE_AUTHOR,
-           _live_in_rows, _solver_agrees),
-        _live_in_rows and _solver_agrees),
+           _live_in_rows, _live_robust),
+        _live_in_rows and _live_robust),
 ],
         "the_calibration": cal,
         "the_reference": {k: v for k, v in ref.items() if k != "the_rows"},
