@@ -294,6 +294,25 @@ def load_contract(path: Path | None = None,
             _sources = dict(raw.get("sources", {}))
             _sources.update(_ov["sources"])
             raw["sources"] = _sources
+        # *** (2026-12-06) *** AND *** **THE "arm" **SECTION **IS **MERGED **TOO** *** *** *** *** ***: *** *** *** *** *** **THE
+        # *** **PRINT **SEGMENTATION **IS **A **FACT **ABOUT **THE **PRINTER's **BED** *** *** *** *** *** AND
+        # *** **ABOUT **THE **ARM**, *** **AND **SO **A **DIFFERENT **CANDIDATE (*** THE
+        # *** **M3508's**, *** **ON **THE **X1C***) *** **CARRIES **A **DIFFERENT
+        # *** **SEGMENTATION** *** *** *** *** *** -- *** AND **THE v27's **SEGMENTATION
+        # *** **IS **THE v27's OWN**, *** **FOR **A **DIFFERENT **PRINTER** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** ***.
+        # *** *** *** *** *** AND *** **ONLY **THE **THREE **SEGMENTATION **KEYS **ARE
+        # *** **TAKEN** *** *** *** *** *** -- *** **NOT **THE **WHOLE **SECTION** *** *** *** *** *** -- *** SO
+        # *** **THE **OVERLAY **CANNOT **SILENTLY **REPLACE **THE **PAPER's **GEOMETRY**
+        # *** (*** THE **UNIT **COUNT**, *** THE **LENGTH**, *** THE **DIAMETERS** ***). *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-silent-return-is-a-degradation-nobody-counts]] *** *** *** *** ***.
+        if "arm" in _ov:
+            _arm = dict(raw.get("arm", {}))
+            for _key in ("segment_count", "split_unit_indices",
+                         "split_unit_offsets_mm", "max_segment_height_mm"):
+                if _key in _ov["arm"]:
+                    _arm[_key] = _ov["arm"][_key]
+            raw["arm"] = _arm
         # *** AND *** **THE MOTOR-SPECIFIC NAMES ARE **DROPPED** *** AFTER **THE
         # *** *** *** **MERGE** -- *** *** *** **SO **THE CONTRACT CANNOT CARRY **A
         # *** *** *** **FACT UNDER **A NAME NOTHING READS***.

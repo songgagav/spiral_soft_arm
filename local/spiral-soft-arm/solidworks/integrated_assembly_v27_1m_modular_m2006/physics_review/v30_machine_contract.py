@@ -167,6 +167,15 @@ def the_base_contract():
         return json.load(fh)
 
 
+def the_x1c_segmentation():
+    """*** THE **X1C's **SEGMENTATION **SEARCH's **OWN **RESULT** *** *** *** *** *** -- *** **READ
+    *** **AT **RUN **TIME**, *** **NOT **TYPED **IN** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    """
+    with open(HERE / "v30_x1c_segmentation.json", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def the_v30_machine_contract(base=None):
     """THE V30's MACHINE CONTRACT: **THE V27's** *** WITH **THE SWAP
     *** OVERLAID ON IT**.
@@ -487,6 +496,49 @@ def the_v30_machine_contract(base=None):
         "the_chamber_inner_r_to_mm": CHAMBER_INNER_R_NEW,
         "the_spool": "the v27's own spool, r 10.25 mm",
         "the_decided_on": "2026-12-05",
+    }
+
+    # ---- THE PRINT SEGMENTATION: **THE v27's **FOUR **SEGMENTS **DO NOT FIT
+    #      **THE **Bambu **X1C** *** *** *** *** ***
+    # *** (2026-12-06) *** AND *** **THE **SEGMENTATION **IS **A **FACT **ABOUT **THE
+    # *** **PRINTER**, *** **NOT **ABOUT **THE **ARM** *** *** *** *** *** -- *** AND **THE
+    # *** **SEARCH **FOR **IT **IS **`v30_x1c_segmentation.py`** *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **THE **NUMBERS **BELOW **ARE **THE **SEARCH's **OWN
+    # *** **RESULT**, *** **READ **AT **RUN **TIME** *** *** *** *** *** -- *** **AND
+    # *** **NOT **TYPED **IN** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
+    # *** *** *** *** *** AND *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    _seg = the_x1c_segmentation()
+    _best = None
+    for _row in _seg["the_results"]:
+        if _row.get("the_best") and _row["the_segment_count"] == 5:
+            _best = _row
+            break
+    if _best is None:
+        raise ValueError(
+            "the X1C segmentation search found no 5-segment solution")
+    c["arm"] = dict(c["arm"])
+    c["arm"]["segment_count"] = 5
+    c["arm"]["split_unit_indices"] = tuple(
+        b["the_unit"] for b in _best["the_boundaries"])
+    c["arm"]["split_unit_offsets_mm"] = tuple(
+        b["the_offset_mm"] for b in _best["the_boundaries"])
+    # *** AND *** **THE **BED **HEIGHT **IS **THE **PRINTER's**, *** **AND **IT **IS
+    # *** **WRITTEN **INTO **THE **CONTRACT**, *** **SO **THE **CAD **CAN **REFUSE
+    # *** **A **SEGMENT **THAT **DOES NOT FIT** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+    c["arm"]["max_segment_height_mm"] = 256.0
+    c["the_x1c_segmentation"] = {
+        "the_printer": _seg["the_printer"],
+        "the_printer_bed_mm": _seg["the_printer_bed_mm"],
+        "the_source": "v30_x1c_segmentation.py (searched, not typed in)",
+        "the_segment_count": 5,
+        "the_boundaries": _best["the_boundaries"],
+        "the_built_heights_mm": _best["the_heights_mm"],
+        "the_tallest_mm": _best["the_tallest_mm"],
+        "the_v27s_four_segments_overflow_mm":
+            _seg["the_v27s_own_split"]["the_total_overflow_mm"],
+        "the_decided_on": "2026-12-06",
     }
     return c
 
