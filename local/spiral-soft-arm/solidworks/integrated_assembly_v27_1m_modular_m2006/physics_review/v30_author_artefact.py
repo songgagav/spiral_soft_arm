@@ -114,7 +114,7 @@ def the_step_files():
         print("  *** THE ARM's FILE IS NOT THERE: *** %s *** (the design's "
               "length is %.4f mm, so the name is %s) ***"
               % (want.name, _arm_len, want.name))
-    return names, superseded
+    return names, superseded, _arm_len
 
 
 def the_measure(solid):
@@ -155,7 +155,7 @@ def main() -> int:
     notes = []
 
     # ---- (1) THE FILES MUST BE THERE -------------------------------
-    files, superseded = the_step_files()
+    files, superseded, _arm_len = the_step_files()
     notes.append(ck.the_guarded(
         "the export must have written its STEP files -- a file that is not "
         "there is a file nobody can print",
@@ -310,7 +310,13 @@ def main() -> int:
     # *** *** [[a-superseded-artefact-is-void-not-deleted]].
     _void_ok = True
     for p in superseded:
-        _len = p.name.split("_")[-1].replace("mm_臂体.step", "")
+        # *** THE NAME IS "SpiRobs_v30_<len>mm_臂体.step", *** SO **THE
+        # *** *** LENGTH IS **BETWEEN THE LAST TWO UNDERSCORES** *** AND
+        # *** *** **IT IS PARSED**, *** NOT **GUESSED**: *** SEE
+        # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+        _stem = p.name[:-len(".step")]
+        _head, _sep, _tail = _stem.rpartition("_")
+        _len = _head.rpartition("_")[2].replace("mm", "")
         print("  the SUPERSEDED arm file: %s (%.1f MB, the %s mm point)"
               % (p.name, p.stat().st_size / 1024.0 / 1024.0, _len))
         _void_ok = _void_ok and (_len != str(round(_arm_len)))

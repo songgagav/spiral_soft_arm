@@ -1,12 +1,12 @@
 {
   "the_ok": true,
-  "the_n_checks": 5,
+  "the_n_checks": 6,
   "the_n_failures": 0,
   "the_self_check": [
     {
       "the_check": "the export must have written its STEP files -- a file that is not there is a file nobody can print",
-      "the_expect": "4 STEP files are there",
-      "the_got": "only 4 STEP files are there",
+      "the_expect": "5 STEP files are there",
+      "the_got": "only 5 STEP files are there",
       "the_pass": true
     },
     {
@@ -17,8 +17,8 @@
     },
     {
       "the_check": "the export's artefact must CLAIM the same number of segments as the files hold -- a claim and a file that disagree is one answer and a half",
-      "the_expect": "the artefact claims 3 segments and the files hold 3",
-      "the_got": "the artefact claims 3 segments and the files hold 3",
+      "the_expect": "the artefact claims 4 segments and the files hold 4",
+      "the_got": "the artefact claims 4 segments and the files hold 4",
       "the_pass": true
     },
     {
@@ -29,8 +29,14 @@
     },
     {
       "the_check": "the NEGATIVE CONTROL: the comparison must REJECT a perturbed claim -- a comparison that cannot fail compares nothing",
-      "the_expect": "a claim perturbed by 10 % gives a difference of 23.1645 mm, and the check rejected it",
-      "the_got": "a claim perturbed by 10 % gives a difference of 23.1645 mm, and the check ACCEPTED it",
+      "the_expect": "a claim perturbed by 10 % gives a difference of 22.6040 mm, and the check rejected it",
+      "the_got": "a claim perturbed by 10 % gives a difference of 22.6040 mm, and the check ACCEPTED it",
+      "the_pass": true
+    },
+    {
+      "the_check": "every OTHER arm file on disk must be the SUPERSEDED point's -- and the live point's file must be the only one that is not -- so that no stale arm is mistaken for the current one",
+      "the_expect": "the live point is 726.2 mm and every other arm file is a different length",
+      "the_got": "the live point is 726.2 mm and there are 1 superseded file(s)",
       "the_pass": true
     }
   ],
@@ -38,59 +44,76 @@
     "SpiRobs_v30_打印段1.step",
     "SpiRobs_v30_打印段2.step",
     "SpiRobs_v30_打印段3.step",
+    "SpiRobs_v30_打印段4.step",
+    "SpiRobs_v30_726mm_臂体.step"
+  ],
+  "the_superseded_files": [
     "SpiRobs_v30_708mm_臂体.step"
   ],
   "the_measured": [
     {
       "the_name": "SpiRobs_v30_打印段1.step",
       "the_solids": 1,
-      "the_volume": 41252.64446003333,
+      "the_volume": 41034.67022315493,
       "the_bbox": [
         -385.26411980560005,
-        -158.7924261661,
-        -11.591948004379999,
-        15.892648489336306,
-        -15.32545545433,
-        15.457631009354737
+        -162.64913776429998,
+        -11.578122107850675,
+        15.690641211627575,
+        -15.134906667892286,
+        15.260389862425324
       ]
     },
     {
       "the_name": "SpiRobs_v30_打印段2.step",
       "the_solids": 1,
-      "the_volume": 196677.0714332931,
+      "the_volume": 191816.48481368716,
       "the_bbox": [
-        -158.7924261661,
-        72.852203687545,
-        -20.760170581364015,
-        28.5123147669459,
-        -27.49357844834152,
-        27.73207700921932
+        -162.6491377643,
+        63.390709916827035,
+        -20.619850270114522,
+        28.001917095851145,
+        -27.008778277182145,
+        27.234324047398
       ]
     },
     {
       "the_name": "SpiRobs_v30_打印段3.step",
       "the_solids": 1,
-      "the_volume": 473873.8895404128,
+      "the_volume": 457086.69982820866,
       "the_bbox": [
-        72.852203687544,
-        301.52655014997003,
-        -29.980935336800002,
-        41.275446967377015,
-        -39.798389149950005,
-        40.146359786264
+        63.390709916827,
+        286.4494147712,
+        -29.71378539261034,
+        40.40042484714,
+        -38.96640512871,
+        39.293167646219004
       ]
     },
     {
-      "the_name": "SpiRobs_v30_708mm_臂体.step",
+      "the_name": "SpiRobs_v30_打印段4.step",
       "the_solids": 1,
-      "the_volume": 711803.6054342003,
+      "the_volume": 164030.02421794186,
+      "the_bbox": [
+        286.4494147712,
+        340.89004056869004,
+        -31.93158992207103,
+        43.495862691170686,
+        -41.95009754321,
+        42.304104947152474
+      ]
+    },
+    {
+      "the_name": "SpiRobs_v30_726mm_臂体.step",
+      "the_solids": 1,
+      "the_volume": 853967.8790829969,
       "the_bbox": [
         -385.26411980560005,
-        301.52655014997003,
-        -29.980935336800002,
-        41.275446967377015,
-        -39.798389149950005,
-        40.146359786264
+        340.89004056869004,
+        -31.93158992207103,
+        43.495862691170686,
+        -41.95009754321,
+        42.304104947152474
       ]
     }
   ],
@@ -99,28 +122,37 @@
       "the_first": 0,
       "the_last": 19,
       "the_x0": -385.26411970568086,
-      "the_x1": -158.79242616617515,
-      "the_len": 226.4716935395057,
-      "the_dia": 31.83520278619161,
+      "the_x1": -162.64913776437433,
+      "the_len": 222.61498194130652,
+      "the_dia": 31.428835960216,
       "the_n": 20
     },
     {
       "the_first": 20,
       "the_last": 27,
-      "the_x0": -158.79242616617515,
-      "the_x1": 72.85220368754449,
-      "the_len": 231.64462985371964,
-      "the_dia": 57.11463245382468,
+      "the_x0": -162.64913776437433,
+      "the_x1": 63.39070991682738,
+      "the_len": 226.0398476812017,
+      "the_dia": 56.089249793030746,
       "the_n": 8
     },
     {
       "the_first": 28,
       "the_last": 32,
-      "the_x0": 72.85220368754449,
-      "the_x1": 301.52655004997473,
-      "the_len": 228.67434636243024,
-      "the_dia": 82.68211484519583,
+      "the_x0": 63.39070991682738,
+      "the_x1": 286.44941477120824,
+      "the_len": 223.05870485438086,
+      "the_dia": 80.92454821288021,
       "the_n": 5
+    },
+    {
+      "the_first": 33,
+      "the_last": 33,
+      "the_x0": 286.44941477120824,
+      "the_x1": 340.890040468697,
+      "the_len": 54.44062569748877,
+      "the_dia": 87.1256585754675,
+      "the_n": 1
     }
   ]
 }
