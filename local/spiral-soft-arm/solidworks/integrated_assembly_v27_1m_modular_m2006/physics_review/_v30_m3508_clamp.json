@@ -1,0 +1,63 @@
+{
+  "the_grips_mm3": [
+    87.86593574213954,
+    87.8659357421395,
+    87.86593574213983
+  ],
+  "the_control_grips_mm3": [
+    95.99999999999996,
+    95.99999999999994,
+    96.00000000000003
+  ],
+  "the_contact_min_r_mm": [
+    92.84515188145726,
+    92.84515188145726,
+    92.84515188145726
+  ],
+  "the_control_contact_min_r_mm": [
+    100.43903623591775,
+    100.43903623591775,
+    100.43903623591777
+  ],
+  "the_can_surface_r_mm": 92.75851616472501,
+  "the_shaft_hits_mm3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "the_other_hits_mm3": {},
+  "the_checks": [
+    {
+      "the_check": "*** THE M3508's CLAMP MUST GRIP THE CAN: a clamp that grips nothing carries nothing",
+      "the_expect": "every grip is above 1.0 mm3",
+      "the_got": "the grips are 87.9, 87.9, 87.9",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CLAMP's CONTACT MUST REACH **THE CAN's OWN SURFACE **AT r 92.7585: a clamp that is buried in the can's material never touches it",
+      "the_expect": "every contact reaches r 92.7585 within the tessellation tolerance",
+      "the_got": "the contacts reach 92.8452, 92.8452, 92.8452",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: the v27's own old band law must NOT reach the M3508's can surface, because it is cut for the M2006 and lies wholly inside the M3508's larger can",
+      "the_expect": "the control's contact stops short of r 92.7585",
+      "the_got": "the control's contacts reach 100.4390, 100.4390, 100.4390",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CLAMP MUST CLEAR THE MOTOR's SHAFT",
+      "the_expect": "every hit is 0.0000 mm3",
+      "the_got": "the hits are 0.0000, 0.0000, 0.0000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CLAMP MUST CLEAR EVERY OTHER PART",
+      "the_expect": "no part is cut",
+      "the_got": "the hits are none",
+      "the_pass": true
+    }
+  ],
+  "the_failures": 0,
+  "the_ok": true
+}
