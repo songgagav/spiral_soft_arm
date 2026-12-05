@@ -393,8 +393,18 @@ def validate_contract(contract: V27Contract) -> None:
     motor_radius = contract.drive.motor_output_shaft_diameter_mm / 2.0
     if not (0.0 < motor_flat < motor_radius and motor_flat < socket_flat < socket_radius):
         raise ValueError("motor D-shaft and input-socket flat profiles are inconsistent")
-    if contract.arm.unit_count != 42 or contract.arm.segment_count != 4:
-        raise ValueError("paper geometry requires 42 units and four print segments")
+    # *** (2026-12-06) *** AND *** **THE **SEGMENT's **COUNT **IS **NO **LONGER
+    # *** *** **A **LITERAL** *** *** *** *** ***: *** *** **IT **WAS **FIXED **AT
+    # *** *** **FOUR**, *** *** **AND *** *** **THE **NUMBER **OF **PRINT **SEGMENTS
+    # *** *** **IS **A **FACT **ABOUT **THE **PRINTER's **BED** *** *** *** *** *** -- *** *** *** *** *** **THE
+    # *** *** *** *** *** **Bambu **X1C's **BED **IS **256 x 256 x 256 mm**, *** *** *** *** *** **AND
+    # *** *** *** *** *** **A **1000 mm **ARM **IN **FOUR **SEGMENTS **CANNOT **FIT
+    # *** *** *** *** *** **IT** (*** 4 **x **244 **= **976 mm **< **1000 mm***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    if contract.arm.unit_count != 42:
+        raise ValueError("paper geometry requires 42 units")
+    if contract.arm.segment_count < 2 or contract.arm.segment_count > 12:
+        raise ValueError("the print segmentation must have between 2 and 12 segments")
     if len(contract.arm.split_unit_indices) != contract.arm.segment_count - 1:
         raise ValueError("one internal profile cut is required per adjacent segment pair")
     if len(contract.arm.split_unit_offsets_mm) != len(contract.arm.split_unit_indices):
