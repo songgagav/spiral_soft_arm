@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import csv
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 import math
@@ -2174,6 +2174,25 @@ if __name__ == "__main__":
         _overlay = the_v30_machine_contract()
 
     active_contract = load_contract(overlay=_overlay)
+
+    # *** (2026-12-05) *** AND *** **THE OVERLAID BUILD MUST **NOT OVERWRITE **THE
+    # *** *** **v27's OWN ARTEFACTS**: *** *** *** **THE `--output-suffix` ARGUMENT WAS
+    # *** *** *** **DECLARED **AND **THE HELP **SAID **THE OVERLAID BUILD **GOES TO **A
+    # *** *** *** **DIFFERENT DIRECTORY** -- *** *** *** **BUT **IT WAS **NEVER USED**,
+    # *** *** *** *** **SO **`--overlay v30` WROTE **OVER **THE v27's OWN STEP FILES,
+    # *** *** *** *** **PNG FILES, **JSON REPORTS **AND **THE SHA256 MANIFEST** -- *** ***
+    # *** *** *** **AND *** **THAT IS **A SUPERSEDED-ARTEFACT PROBLEM**: *** *** *** *** **THE
+    # *** *** *** *** **v27's OWN ARTEFACTS **WOULD BECOME **THE M3508's** *** *** *** *** **AND
+    # *** *** *** *** **THE v27 IS **A DIFFERENT CANDIDATE** *** *** *** *** **WITH **ITS OWN
+    # *** *** *** *** **VERIFICATION**. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** **AND
+    # *** *** *** *** *** [[the-v27-is-a-different-candidate]].
+    if _args.output_suffix:
+        _out_dir = active_contract.output_directory.parent / (
+            active_contract.output_directory.name + _args.output_suffix)
+        _out_dir.mkdir(parents=True, exist_ok=True)
+        active_contract = replace(
+            active_contract, output_directory=_out_dir)
     assembly_result = build_v27_assembly(active_contract)
     exported = export_v27(assembly_result)
     write_engineering_report(

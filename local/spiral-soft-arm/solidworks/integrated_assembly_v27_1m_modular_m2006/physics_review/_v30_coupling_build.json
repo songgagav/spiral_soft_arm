@@ -1,6 +1,6 @@
 {
   "the_ok": true,
-  "the_n_checks": 7,
+  "the_n_checks": 11,
   "the_n_failures": 0,
   "the_self_check": [
     {
@@ -44,6 +44,30 @@
       "the_expect": "the v27's pin meets no material",
       "the_got": "the v27's hits are 0.0000, 0.0000, 0.0000 mm3",
       "the_pass": true
+    },
+    {
+      "the_check": "*** THE MOTOR PLATE MUST CLEAR **THE MOTOR's CAN**: *** the M3508's can reaches r 134.76 mm and the plate's hexagon has a circumradius of 127.0 mm, so without a clearance hole the can passes straight through the plate (4212.4 mm3) -- and the plate's size and holes must follow whichever motor is fitted",
+      "the_expect": "the plate meets no part of any motor's can",
+      "the_got": "the plate's hits are 0.0000, 0.0000, 0.0000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** a can 3 mm FATTER, in the same place, MUST MEET THE PLATE -- otherwise the clearance hole is so wide that a bigger motor would fall straight through it and the plate would carry nothing",
+      "the_expect": "the fatter can cuts the plate",
+      "the_got": "the control meets 872.4180, 872.4180, 872.4180 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CRADLE MUST **GRIP **THE MOTOR's CAN**: *** a saddle that touches nothing is not a mount, so the contact must be NON-ZERO -- and the tab's band now straddles the can's own inner surface, so the contact scales with the motor",
+      "the_expect": "every cradle touches its motor",
+      "the_got": "the cradle's hits are 351.4637, 351.4637, 351.4637 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE v27's OWN M2006 MUST STILL **CLEAR **THE PLATE** *** AND **STILL BE **GRIPPED BY **THE CRADLE**: *** the plate's new clearance holes and the tab's new band are shared code, and the v27 is a different candidate with its own verification",
+      "the_expect": "the v27's plate hits are 0 and its cradle hits are non-zero",
+      "the_got": "the v27's plate hits are 0.0000, 0.0000, 0.0000 mm3, its cradle hits are 83.7277, 83.7277, 83.7277 mm3",
+      "the_pass": true
     }
   ],
   "the_crosshole_z_mm": -47.19999998845347,
@@ -60,5 +84,20 @@
   ],
   "the_built_shaft_diameter_mm": 10.0,
   "the_d_flat_normal_deg": 0.0,
+  "the_plate_hits_mm3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "the_plate_control_hits_mm3": [
+    872.4180205097547,
+    872.4180205097532,
+    872.4180205097537
+  ],
+  "the_cradle_hits_mm3": [
+    351.4637429685582,
+    351.4637429685576,
+    351.46374296855913
+  ],
   "the_verdict": "the contract's numbers reach the CAD, but the PROXY's hard-coded crosshole still did not honour them -- the pin hit the M3508's shaft by 4.02 mm3 until the boring's reach was made to follow the shaft's radius"
 }

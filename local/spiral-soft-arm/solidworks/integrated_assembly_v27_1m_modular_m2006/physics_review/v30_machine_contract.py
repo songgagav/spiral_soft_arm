@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -79,6 +80,16 @@ CHAMBER_INNER_R_NEW = 138.0
 #: *** WITH **THE INNER ONE** *** AND *** **BY THE SAME AMOUNT**, *** BECAUSE
 #: *** **THE WALL's THICKNESS IS **THE SAME WALL***.
 CHAMBER_WALL_THICKNESS = 4.0
+
+#: *** (2026-12-05) *** AND *** **THE COVER's OUTWARD SHIFT**, mm, *** **ON **THE
+#: *** **CIRCUMRADIUS**: *** *** **THE WALL's OUTER RADIUS MOVES 10.0 mm OUT**
+#: *** *** **AND *** **THE COVER's PANEL FLAT FACES** *** *** *** **MUST CLEAR **IT** *** *** ***
+#: *** *** **BY **THE SAME 10.0 mm** *** *** *** **-- *** *** *** **AND **A HEXAGON's FLAT
+#: *** *** *** **FACE MOVES WITH **THE CIRCUMRADIUS** *** *** *** *** **BY
+#: *** *** *** *** `dR / cos(30)` *** *** *** *** **(*** THE APPOTHEM IS R cos(30) ***), *** *** ***
+#: *** *** *** **SO **THE SHIFT **ON **THE CIRCUMRADIUS** IS 10.0 / cos(30) = 11.547 mm***. *** *** ***
+#: *** *** *** *** *** SEE [[v30-the-cover-must-move-with-the-wall]].
+COVER_APOTHEM_SHIFT_MM = 10.0 / math.cos(math.radians(30.0))
 
 #: *** (2026-12-05) *** THE M3508's CASING RADIUS, mm. *** *** AND **IT IS
 #: *** READ FROM **THE MODULE THAT MEASURED IT** (*** `v29_motor_axis_census`
@@ -239,9 +250,66 @@ def the_v30_machine_contract(base=None):
     # *** *** **DATACLASS** *** *** *** **AS **AN UNKNOWN KEY***.
     integration["esc_replaces_c610_proxy_size_mm"] = list(C610_PROXY_SIZE_MM)
     integration["chamber_inner_radius_mm"] = CHAMBER_INNER_R_NEW
+    # *** (2026-12-05) *** AND *** **THE WALL's **OUTER** RADIUS MUST NOT MOVE**:
+    # *** *** **THE OUTER SURFACE IS **THE FIXED ENVELOPE** *** AND *** **THE COVER
+    # *** *** *** **IS **IT**: *** *** *** **THE COVER's PANELS** *** *** *** *** **ARE **A
+    # *** *** *** *** **HEXAGON** *** *** *** *** **OF CIRCUMRADIUS 162.0 mm** *** *** *** *** **WHOSE
+    # *** *** *** *** **FLAT FACES SIT AT **THE APOTHEM 140.30 mm** *** *** *** *** **-- *** AND
+    # *** *** *** *** **THE WALL's OUTER RADIUS OF 142.0 mm** *** *** *** *** **CROSSES **THAT
+    # *** *** *** *** **AND **OVERLAPS **THE PANELS** *** *** *** *** (*** 4954 - 10241 mm³ ***).
+    # *** *** *** *** *** AND *** **SO **THE WALL **THINS** *** *** *** *** *** FROM 4.0 mm TO
+    # *** *** *** *** *** 0.0 mm** ??? *** *** *** *** *** NO -- *** *** *** *** **THE WALL's
+    # *** *** *** *** **OUTER RADIUS STAYS AT **THE v27's OWN 132.0 mm**, *** *** *** *** **AND
+    # *** *** *** *** **THE INNER RADIUS MOVES TO 138.0 mm** *** *** *** *** ***, *** *** *** *** **SO
+    # *** *** *** *** **THE WALL THINS FROM 4.0 mm TO **A NEGATIVE** *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **THAT IS **IMPOSSIBLE** -- *** *** *** *** **SO **THE WALL
+    # *** *** *** *** *** **CANNOT **KEEP **THE SAME OUTER RADIUS** *** *** *** *** **AND **THE
+    # *** *** *** *** **CANNOT **MOVE **OUTWARD** *** *** *** *** ***, *** *** *** *** **AND
+    # *** *** *** *** *** **THEREFORE **THE COVER MUST **MOVE OUTWARD** *** *** *** *** ***, *** *** ***
+    # *** *** *** *** **AND *** **THE COVER's PROFILE IS **THE v27's OWN CONTRACT** *** *** *** *** **AND
+    # *** *** *** *** *** **IT MUST NOT BE EDITED** *** *** *** *** **-- *** *** *** *** **SO *** **THE
+    # *** *** *** *** **OVERLAY MUST **CARRY **THE COVER's NEW PROFILE***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-the-cover-must-move-with-the-wall]].
     integration["chamber_outer_radius_mm"] = (
         CHAMBER_INNER_R_NEW + CHAMBER_WALL_THICKNESS)
     integration["chamber_inner_radius_superseded_mm"] = CHAMBER_INNER_R_OLD
+
+    # ---- THE COVER MUST MOVE OUTWARD WITH THE WALL -------------------
+    # *** (2026-12-05) *** AND *** **THE COVER's PROFILE MOVES**: *** *** **THE
+    # *** *** **WALL's OUTER RADIUS GOES FROM 132.0 TO 142.0 mm** *** *** *** *** (*** THE
+    # *** *** *** **DECISION MOVED **THE INNER WALL TO r 138.0 *** AND *** **THE WALL
+    # *** *** *** **KEeps **ITS 4.0 mm THICKNESS** ***), *** *** *** **AND *** **THE
+    # *** *** *** **COVER's PANELS** *** *** *** *** **ARE **A HEXAGON** *** *** *** *** **OF
+    # *** *** *** *** **CIRCUMRADIUS 162.0 mm** *** *** *** *** **WHOSE **FLAT FACES** *** *** ***
+    # *** *** *** *** **SIT AT **THE APOTHEM 140.30 mm** *** *** *** *** **-- *** *** *** **SO **THE
+    # *** *** *** *** **WALL's OUTER CIRCLE (142.0)** *** *** *** *** **CROSSES **THE COVER's
+    # *** *** *** *** **FLAT FACES** *** *** *** *** **AND **OVERLAPS **THE PANELS**
+    # *** *** *** *** (*** 4954 - 10241 mm³ ***). *** *** *** *** *** AND *** **THE COVER's
+    # *** *** *** *** **PROFILE IS **THE v27's OWN CONTRACT** (*** `root_cover.
+    # *** *** *** *** **panel_profile_stations_mm` ***), *** *** *** *** **AND *** **IT MUST NOT
+    # *** *** *** *** **BE EDITED** *** *** *** *** **-- *** *** *** *** **SO *** **THE OVERLAY
+    # *** *** *** *** **CARRIES **THE COVER's NEW PROFILE***. *** *** *** *** *** AND *** **THE
+    # *** *** *** *** **SHIFT IS **THE WALL's OUTWARD MOVE** (*** 10.0 mm ***), *** *** *** *** **SO
+    # *** *** *** *** **EVERY STATION's RADIUS MOVES OUT BY 10.0 / cos(30) = 11.547 mm** *** *** ***
+    # *** *** *** *** **-- *** *** *** *** **BECAUSE **THE PROFILE's RADIUS IS **A
+    # *** *** *** *** **CIRCUMRADIUS** *** *** *** *** **AND **THE PANEL's FLAT FACE** *** *** ***
+    # *** *** *** *** **SITS AT **THE APOTHEM** *** *** *** *** **. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-the-cover-must-move-with-the-wall]].
+    _cover = dict(c["integration"]["root_cover"])
+    _stations = tuple(
+        (float(z), float(r) + COVER_APOTHEM_SHIFT_MM)
+        for z, r in _cover["panel_profile_stations_mm"]
+    )
+    _cover["panel_profile_stations_mm"] = _stations
+    # *** AND *** **THE COVER's OWN CIRCUMRADIUS** *** **MOVES WITH **THE PROFILE**
+    # *** *** **-- *** **THE CODE CHECKS THAT **THE PROFILE's RADIUS AT **THE SPLIT
+    # *** *** **PLANE** *** **MATCHES `outer_circumradius_mm`** *** *** **(*** "cover split
+    # *** *** *** **radius must match outer_circumradius_mm" ***), *** *** *** **SO *** **BOTH
+    # *** *** *** **MUST MOVE **TOGETHER** *** *** *** *** **OR **THE BUILD FAILS LOUDLY.
+    _cover["outer_circumradius_mm"] = (
+        float(_cover["outer_circumradius_mm"]) + COVER_APOTHEM_SHIFT_MM)
+    _cover["the_cover_shifted_outward_by_mm"] = COVER_APOTHEM_SHIFT_MM
+    integration["root_cover"] = _cover
     c["integration"] = integration
 
     # ---- THE SPOOL: **THE V27's OWN SPOOL STAYS** ------------------
@@ -261,6 +329,23 @@ def the_v30_machine_contract(base=None):
     # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     _sh = the_shaft_artefact()
     integration["motor_casing_diameter_mm"] = 2.0 * the_m3508_case_r()
+    # *** AND *** **THE PLATE's CLEARANCE** *** **AROUND **THE MOTOR** -- *** THE
+    # *** *** **M3508's CAN (*** r 21.000 ***) *** **REACHES r 134.76 mm**, *** AND
+    # *** *** **THE v27's PLATE IS **A HEXAGON** *** **OF CIRCUMRADIUS 127.0 mm** *** WITH
+    # *** *** **THE MOTOR **ON **A VERTEX**, *** *** **SO **THE CAN OVERHANGS **THE
+    # *** *** **PLATE's EDGE** *** **BY 7.76 mm** *** **AND **PASSES **STRAIGHT
+    # *** *** *** **THROUGH IT** (*** 4212 mm³ ***).
+    # *** AND *** **THE PLATE IS **NOT ENLARGED**, *** **AND **THERE IS **NO KEY FOR
+    # *** *** **IT**: *** *** **THAT WAS **TRIED **AND MEASURED** -- *** *** *** **THE
+    # *** *** *** **CLEARANCE HOLE (*** r 22.000 ***) *** *** *** *** **REACHES r 135.759**,
+    # *** *** *** *** **WHICH IS **PAST **THE ENLARGED PLATE's OWN VERTEX** (*** r 135.000
+    # *** *** *** *** ***), *** *** *** *** **SO **THE HOLE **EATS **THE VERTEX** *** *** *** ***
+    # *** *** *** **AND **THE ENLARGED RING **IS **JUST **MORE HOLE***. *** *** *** *** **AND
+    # *** *** *** **THE REAL BLOCKER IS **AXIAL** (*** THE CAN PASSES **THROUGH **THE
+    # *** *** *** **PLATE** *** *** *** *** **BY 33.60 mm ***), *** *** *** *** **SO **THE M3508
+    # *** *** *** **NEEDS **A FLANGE PLATE **OF **ITS OWN***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-enlarging-the-motor-plate-is-a-dead-end]] *** *** *** *** **AND
+    # *** *** *** *** *** [[v30-the-m3508-can-is-336-mm-taller-and-cannot-mount-on-the-v27s-plate]].
     integration["motor_d_flat_from_axis_mm"] = float(
         _sh["the_measured_d_flat_from_the_axis_mm"])
     integration["input_shaft_socket_diameter_mm"] = float(

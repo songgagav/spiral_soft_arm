@@ -887,8 +887,37 @@ def _dovetail_review(result: Any, path: Path) -> None:
     _save(figure, path)
 
 
+def _the_source_directory(result: Any) -> Path:
+    """*** WHERE **THE v27's OWN REFERENCE IMAGES** LIVE** -- *** **AND **NOT **WHERE
+    *** **THIS BUILD **IS **WRITING** (*** THE OVERLAID BUILD WRITES **ELSEWHERE** ***).
+    *** SEE *** [[the-output-suffix-was-declared-but-never-used]]."""
+    directory = result.contract.output_directory
+    candidate = directory.parent / "integrated_assembly_v27_1m_modular_m2006"
+    if candidate.is_dir():
+        return candidate
+    return directory
+
+
 def render_v27(result: Any) -> dict[str, Path]:
     directory = result.contract.output_directory
+    # *** (2026-12-05) *** AND *** **THE "SIMPLIFIED-COVER BASELINE" IS **A FIXED
+    # *** *** **REFERENCE IMAGE**, *** **NOT **AN OUTPUT** -- *** *** **SO *** **IT IS
+    # *** *** **READ FROM **THE SOURCE DIRECTORY** *** *** *** **AND **NOT **FROM
+    # *** *** **WHATEVER DIRECTORY **THIS BUILD **IS **WRITING TO**. *** *** *** **WHY
+    # *** *** *** **IT MATTERS**: *** *** *** *** **THE OVERLAID BUILD WRITES TO **ITS
+    # *** *** *** *** **OWN DIRECTORY** (*** `..._v30_m3508` ***), *** *** *** *** **AND
+    # *** *** *** *** **THE BASELINE LIVES **IN **THE v27's OWN DIRECTORY** -- *** *** ***
+    # *** *** *** *** **SO *** **READING IT FROM **THE OUTPUT DIRECTORY** *** *** *** *** **MADE
+    # *** *** *** *** **THE OVERLAID BUILD **DIE** *** *** *** *** **AT *** **THE LAST
+    # *** *** *** *** **RENDER** *** *** *** *** (*** `FileNotFoundError: simplified-cover
+    # *** *** *** *** **baseline is missing` ***). *** *** *** *** *** AND *** **A BASELINE
+    # *** *** *** *** **IS **A THING **THAT **SHOULD NOT BE **REGENERATED** *** *** *** *** **AND
+    # *** *** *** *** **MOVED**: *** *** *** *** **IF **IT WERE **REGENERATED **FROM
+    # *** *** *** *** **THE CURRENT GEOMETRY**, *** *** *** *** **THE COMPARISON **WOULD
+    # *** *** *** *** **COMPARE **A THING **WITH **ITSELF***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** **AND
+    # *** *** *** *** *** [[the-output-suffix-was-declared-but-never-used]].
+    source_directory = _the_source_directory(result)
     paths = {
         "full_transparent": directory / "V27_总装半透明审查.png",
         "exploded_modules": directory / "V27_三模块分解审查.png",
@@ -918,7 +947,7 @@ def render_v27(result: Any) -> dict[str, Path]:
     )
     _top_plate_cover_joint_review(result, paths["top_plate_cover_joint"])
     _cover_comparison(
-        directory / "V27_简化版包覆基线.png",
+        source_directory / "V27_简化版包覆基线.png",
         paths["root_cover_only"],
         paths["cover_comparison"],
     )

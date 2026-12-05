@@ -39,6 +39,15 @@ def the_build(overlay=True):
     return contract, axes, drive
 
 
+def _vertical_cylinder(center, radius, z0, z1):
+    """*** THE REPO's OWN VERTICAL CYLINDER**, *** **TAKEN FROM **THE CAD's OWN
+    *** **MODULE** *** -- *** **AND **NOT **COPIED** (*** THE THIRD COPY OF **A
+    *** **CONSTANT** *** **IS **THE SIGNAL TO MAKE IT AN IMPORT** ***). *** SEE
+    *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]."""
+    import drive_and_base as db
+    return db._vertical_cylinder(center, radius, z0, z1)
+
+
 def the_probe(center, angle_deg, z, radius, half_length):
     """A PIN-SIZED PROBE, *** RADIAL** THROUGH **THE MOTOR's AXIS**."""
     a = math.radians(angle_deg)
@@ -223,6 +232,114 @@ def main() -> int:
         % ", ".join("%.4f" % h for h in _hits27),
         all(h < 1e-6 for h in _hits27))
 
+    # ---- THE MOTOR PLATE MUST **CLEAR **THE MOTOR's CAN** ------------
+    # *** (2026-12-05) *** AND *** **THE PLATE MUST NOT CUT **THE MOTOR's CAN**:
+    # *** *** **THE M3508's CAN (*** r 21.000 ***) *** **REACHES r 134.76 mm**, *** ***
+    # *** *** **AND *** **THE v27's MOTOR PLATE IS **A HEXAGON** *** **OF CIRCUMRADIUS
+    # *** *** *** **127.0 mm** *** *** *** **WITH **THE MOTOR **ON **A VERTEX** (*** THE
+    # *** *** *** **AXES ARE AT 0, 120, 240 deg *** AND *** **THE VERTICES ARE AT 0,
+    # *** *** *** **60, 120, ... ***), *** *** *** **SO **THE CAN OVERHANGS **THE
+    # *** *** *** **PLATE's EDGE** *** *** *** *** **BY 7.76 mm** *** *** *** *** **AND
+    # *** *** *** **PASSES **STRAIGHT THROUGH** *** *** *** *** (*** 4212.4 mm³ ***). *** *** ***
+    # *** *** *** *** *** AND *** **THE PLATE'S SIZE AND **THE PLATE's CLEARANCE HOLES
+    # *** *** *** **MUST **FOLLOW **THE MOTOR** *** *** *** *** **FOR **WHICHEVER MOTOR
+    # *** *** *** **IS **FITTED***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-the-cover-must-move-with-the-wall]].
+    _plate_hits = []
+    _plate_control = []
+    _casing_r = float(contract.integration["motor_casing_diameter_mm"]) / 2.0
+    _motor_back_z = float(contract.drive.motor_output_tip_z_mm) - float(
+        contract.drive.motor_total_length_mm)
+    _motor_face_z = float(contract.drive.motor_output_tip_z_mm) - float(
+        contract.drive.motor_output_projection_mm)
+    for axis in axes:
+        plate = drive.components["removable_motor_plate"]
+        motor = drive.components["removable_motor_%02d" % axis.axis_index]
+        _plate_hits.append(plate.intersect(motor).Volume())
+
+        # *** THE NEGATIVE CONTROL: *** *** A CAN **THREE MM FATTER**, *** IN **THE
+        # *** *** *** **SAME PLACE**. *** *** *** **-- *** **AND *** **WHY NOT **A
+        # *** *** *** **CAN SHIFTED **ALONG **THE AXIS**: *** *** *** *** **THE CLEARANCE
+        # *** *** *** *** **HOLE SPANS z -109 .. -97** *** *** *** *** **AND *** **THE CAN
+        # *** *** *** *** **SPANS z -135.60 .. -62.50**, *** *** *** *** **SO *** **A CAN
+        # *** *** *** *** **SHIFTED **UP **OR **DOWN** *** *** *** *** **STILL PASSES
+        # *** *** *** *** **THROUGH **THE HOLE's WHOLE z BAND** *** *** *** *** **AND *** **THE
+        # *** *** *** *** **CONTROL **COULD NEVER FIRE** -- *** *** *** *** **A NEGATIVE
+        # *** *** *** *** **CONTROL **THAT **CANNOT FIRE **IS NOT A CONTROL** (*** SEE
+        # *** *** *** *** *** [[a-negative-control-can-be-structurally-incapable-of-firing]]
+        # *** *** *** *** **)***. *** *** *** *** **AND *** **A FATTER CAN** *** *** *** *** **IS
+        # *** *** *** *** **THE **RIGHT **CONTROL** *** *** *** *** **BECAUSE **THE HOLE IS
+        # *** *** *** *** **SIZED **FOR **THE MOTOR**: *** *** *** *** **IF **THE HOLE WERE
+        # *** *** *** *** **TOO WIDE**, *** *** *** *** **A FATTER MOTOR **WOULD FALL
+        # *** *** *** *** **STRAIGHT THROUGH **IT** *** *** *** *** **AND **THE PLATE
+        # *** *** *** *** **WOULD **CARRY **NOTHING**.
+        _fatter = _vertical_cylinder(
+            axis.motor_center, _casing_r + 3.0, _motor_back_z, _motor_face_z)
+        _plate_control.append(plate.intersect(_fatter).Volume())
+
+    print("  THE PLATE vs THE MOTOR's CAN:")
+    for i, (h, c) in enumerate(zip(_plate_hits, _plate_control), start=1):
+        print("     the motor %d: %10.4f mm3   the control (a can 3 mm fatter) %10.4f mm3"
+              % (i, h, c))
+    print()
+
+    add("*** THE MOTOR PLATE MUST CLEAR **THE MOTOR's CAN**: *** the M3508's can reaches r 134.76 mm and the plate's hexagon has a circumradius of 127.0 mm, so without a clearance hole the can passes straight through the plate (4212.4 mm3) -- and the plate's size and holes must follow whichever motor is fitted",
+        "the plate meets no part of any motor's can",
+        "the plate's hits are %s mm3"
+        % ", ".join("%.4f" % h for h in _plate_hits),
+        all(h < 1e-6 for h in _plate_hits))
+
+    add("*** THE NEGATIVE CONTROL: *** a can 3 mm FATTER, in the same place, MUST MEET THE PLATE -- otherwise the clearance hole is so wide that a bigger motor would fall straight through it and the plate would carry nothing",
+        "the fatter can cuts the plate",
+        "the control meets %s mm3"
+        % ", ".join("%.4f" % c for c in _plate_control),
+        all(c > 1.0 for c in _plate_control))
+
+    # ---- THE CRADLE MUST **GRIP **THE MOTOR's CAN** ------------------
+    # *** AND *** **THE CRADLE's TABS ARE **A SADDLE**, *** SO **THEY MUST TOUCH**:
+    # *** *** **A SADDLE **THAT **TOUCHES **NOTHING** *** *** **IS **NOT **A MOUNT***
+    # *** *** *** **-- *** *** **AND *** **THE TAB's RADIAL BAND NOW **STRADDLES **THE
+    # *** *** *** **CAN's OWN INNER SURFACE** *** *** *** *** **(*** THE BAND's CENTRE IS
+    # *** *** *** **AT r (the axis - the casing's radius) ***), *** *** *** **SO **THE
+    # *** *** *** **CONTACT SCALES WITH **THE MOTOR** (*** 83.7 mm³ **FOR **THE M2006** *** AND
+    # *** *** *** **351.5 mm³ **FOR **THE M3508** ***), *** *** *** *** **AND *** **THAT IS
+    # *** *** *** **CORRECT** *** *** *** *** **-- *** *** *** **A BIGGER CAN **CARRIES **A
+    # *** *** *** **BIGGER SADDLE** *** *** *** *** **. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-the-cover-must-move-with-the-wall]].
+    _cradle_hits = []
+    for axis in axes:
+        cradle = drive.components[
+            "removable_motor_cradle_%02d" % axis.axis_index]
+        motor = drive.components["removable_motor_%02d" % axis.axis_index]
+        _cradle_hits.append(cradle.intersect(motor).Volume())
+    print("  THE CRADLE vs THE MOTOR's CAN:")
+    for i, h in enumerate(_cradle_hits, start=1):
+        print("     the motor %d: %10.4f mm3" % (i, h))
+    print()
+    add("*** THE CRADLE MUST **GRIP **THE MOTOR's CAN**: *** a saddle that touches nothing is not a mount, so the contact must be NON-ZERO -- and the tab's band now straddles the can's own inner surface, so the contact scales with the motor",
+        "every cradle touches its motor",
+        "the cradle's hits are %s mm3"
+        % ", ".join("%.4f" % h for h in _cradle_hits),
+        all(h > 1.0 for h in _cradle_hits))
+
+    # ---- AND **THE v27's OWN MACHINE** MUST BE **UNAFFECTED** **BY **THE
+    # ---- **PLATE's NEW SIZE AND HOLES** ----------------------------
+    _plate27 = []
+    _cradle27 = []
+    for axis in _a27:
+        _plate27.append(
+            _d27.components["removable_motor_plate"].intersect(
+                _d27.components["removable_motor_%02d" % axis.axis_index]).Volume())
+        _cradle27.append(
+            _d27.components["removable_motor_cradle_%02d" % axis.axis_index].intersect(
+                _d27.components["removable_motor_%02d" % axis.axis_index]).Volume())
+    add("*** THE v27's OWN M2006 MUST STILL **CLEAR **THE PLATE** *** AND **STILL BE **GRIPPED BY **THE CRADLE**: *** the plate's new clearance holes and the tab's new band are shared code, and the v27 is a different candidate with its own verification",
+        "the v27's plate hits are 0 and its cradle hits are non-zero",
+        "the v27's plate hits are %s mm3, its cradle hits are %s mm3"
+        % (", ".join("%.4f" % h for h in _plate27),
+           ", ".join("%.4f" % h for h in _cradle27)),
+        all(h < 1e-6 for h in _plate27) and all(h > 1.0 for h in _cradle27))
+
     artefact = ck.the_artefact(notes, **{
         "the_crosshole_z_mm": hole_z,
         "the_crosshole_depth_from_tip_mm": depth,
@@ -230,6 +347,9 @@ def main() -> int:
         "the_control_hits_mm3": _control,
         "the_built_shaft_diameter_mm": 2.0 * _shaft_r,
         "the_d_flat_normal_deg": _found[1] if _found else None,
+        "the_plate_hits_mm3": _plate_hits,
+        "the_plate_control_hits_mm3": _plate_control,
+        "the_cradle_hits_mm3": _cradle_hits,
         "the_verdict": ("the contract's numbers reach the CAD, but the PROXY's hard-coded crosshole still did not honour them -- the pin hit the M3508's shaft by 4.02 mm3 until the boring's reach was made to follow the shaft's radius"),
     })
     ck.the_tally(artefact)

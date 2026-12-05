@@ -883,11 +883,11 @@
       ],
       [
         "removable_motor_plate",
-        "removable_M2006_01"
+        "removable_motor_01"
       ],
       [
         "removable_motor_plate",
-        "removable_M2006_cross_pin_01"
+        "removable_motor_cross_pin_01"
       ],
       [
         "removable_motor_plate",
@@ -895,11 +895,11 @@
       ],
       [
         "removable_motor_plate",
-        "removable_M2006_02"
+        "removable_motor_02"
       ],
       [
         "removable_motor_plate",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_cross_pin_02"
       ],
       [
         "removable_motor_plate",
@@ -907,11 +907,11 @@
       ],
       [
         "removable_motor_plate",
-        "removable_M2006_03"
+        "removable_motor_03"
       ],
       [
         "removable_motor_plate",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_03"
       ],
       [
         "removable_motor_plate",
@@ -926,88 +926,88 @@
         "removable_plate_dowel_02"
       ],
       [
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_01"
+        "removable_motor_01",
+        "removable_motor_cross_pin_01"
       ],
       [
-        "removable_M2006_01",
+        "removable_motor_01",
         "removable_motor_cradle_01"
       ],
       [
-        "removable_M2006_01",
-        "removable_M2006_02"
+        "removable_motor_01",
+        "removable_motor_02"
       ],
       [
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_01",
+        "removable_motor_cross_pin_02"
       ],
       [
-        "removable_M2006_01",
+        "removable_motor_01",
         "removable_motor_cradle_02"
       ],
       [
-        "removable_M2006_01",
-        "removable_M2006_03"
+        "removable_motor_01",
+        "removable_motor_03"
       ],
       [
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_01",
+        "removable_motor_cross_pin_03"
       ],
       [
-        "removable_M2006_01",
+        "removable_motor_01",
         "removable_motor_cradle_03"
       ],
       [
-        "removable_M2006_01",
+        "removable_motor_01",
         "removable_plate_dowel_01"
       ],
       [
-        "removable_M2006_01",
+        "removable_motor_01",
         "removable_plate_dowel_02"
       ],
       [
-        "removable_M2006_cross_pin_01",
+        "removable_motor_cross_pin_01",
         "removable_motor_cradle_01"
       ],
       [
-        "removable_M2006_cross_pin_01",
-        "removable_M2006_02"
+        "removable_motor_cross_pin_01",
+        "removable_motor_02"
       ],
       [
-        "removable_M2006_cross_pin_01",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_cross_pin_01",
+        "removable_motor_cross_pin_02"
       ],
       [
-        "removable_M2006_cross_pin_01",
+        "removable_motor_cross_pin_01",
         "removable_motor_cradle_02"
       ],
       [
-        "removable_M2006_cross_pin_01",
-        "removable_M2006_03"
+        "removable_motor_cross_pin_01",
+        "removable_motor_03"
       ],
       [
-        "removable_M2006_cross_pin_01",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_01",
+        "removable_motor_cross_pin_03"
       ],
       [
-        "removable_M2006_cross_pin_01",
+        "removable_motor_cross_pin_01",
         "removable_motor_cradle_03"
       ],
       [
-        "removable_M2006_cross_pin_01",
+        "removable_motor_cross_pin_01",
         "removable_plate_dowel_01"
       ],
       [
-        "removable_M2006_cross_pin_01",
+        "removable_motor_cross_pin_01",
         "removable_plate_dowel_02"
       ],
       [
         "removable_motor_cradle_01",
-        "removable_M2006_02"
+        "removable_motor_02"
       ],
       [
         "removable_motor_cradle_01",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_cross_pin_02"
       ],
       [
         "removable_motor_cradle_01",
@@ -1015,11 +1015,11 @@
       ],
       [
         "removable_motor_cradle_01",
-        "removable_M2006_03"
+        "removable_motor_03"
       ],
       [
         "removable_motor_cradle_01",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_03"
       ],
       [
         "removable_motor_cradle_01",
@@ -1034,64 +1034,64 @@
         "removable_plate_dowel_02"
       ],
       [
-        "removable_M2006_02",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_02",
+        "removable_motor_cross_pin_02"
       ],
       [
-        "removable_M2006_02",
+        "removable_motor_02",
         "removable_motor_cradle_02"
       ],
       [
-        "removable_M2006_02",
-        "removable_M2006_03"
+        "removable_motor_02",
+        "removable_motor_03"
       ],
       [
-        "removable_M2006_02",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_02",
+        "removable_motor_cross_pin_03"
       ],
       [
-        "removable_M2006_02",
+        "removable_motor_02",
         "removable_motor_cradle_03"
       ],
       [
-        "removable_M2006_02",
+        "removable_motor_02",
         "removable_plate_dowel_01"
       ],
       [
-        "removable_M2006_02",
+        "removable_motor_02",
         "removable_plate_dowel_02"
       ],
       [
-        "removable_M2006_cross_pin_02",
+        "removable_motor_cross_pin_02",
         "removable_motor_cradle_02"
       ],
       [
-        "removable_M2006_cross_pin_02",
-        "removable_M2006_03"
+        "removable_motor_cross_pin_02",
+        "removable_motor_03"
       ],
       [
-        "removable_M2006_cross_pin_02",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_02",
+        "removable_motor_cross_pin_03"
       ],
       [
-        "removable_M2006_cross_pin_02",
+        "removable_motor_cross_pin_02",
         "removable_motor_cradle_03"
       ],
       [
-        "removable_M2006_cross_pin_02",
+        "removable_motor_cross_pin_02",
         "removable_plate_dowel_01"
       ],
       [
-        "removable_M2006_cross_pin_02",
+        "removable_motor_cross_pin_02",
         "removable_plate_dowel_02"
       ],
       [
         "removable_motor_cradle_02",
-        "removable_M2006_03"
+        "removable_motor_03"
       ],
       [
         "removable_motor_cradle_02",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_03"
       ],
       [
         "removable_motor_cradle_02",
@@ -1106,31 +1106,31 @@
         "removable_plate_dowel_02"
       ],
       [
-        "removable_M2006_03",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_03",
+        "removable_motor_cross_pin_03"
       ],
       [
-        "removable_M2006_03",
+        "removable_motor_03",
         "removable_motor_cradle_03"
       ],
       [
-        "removable_M2006_03",
+        "removable_motor_03",
         "removable_plate_dowel_01"
       ],
       [
-        "removable_M2006_03",
+        "removable_motor_03",
         "removable_plate_dowel_02"
       ],
       [
-        "removable_M2006_cross_pin_03",
+        "removable_motor_cross_pin_03",
         "removable_motor_cradle_03"
       ],
       [
-        "removable_M2006_cross_pin_03",
+        "removable_motor_cross_pin_03",
         "removable_plate_dowel_01"
       ],
       [
-        "removable_M2006_cross_pin_03",
+        "removable_motor_cross_pin_03",
         "removable_plate_dowel_02"
       ],
       [
@@ -17118,19 +17118,19 @@
       ],
       [
         "fixed_shaft_01",
-        "removable_M2006_01"
+        "removable_motor_01"
       ],
       [
         "fixed_shaft_01",
-        "removable_M2006_cross_pin_01"
+        "removable_motor_cross_pin_01"
       ],
       [
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_01"
+        "removable_motor_01",
+        "removable_motor_cross_pin_01"
       ],
       [
         "removable_motor_cradle_01",
-        "removable_M2006_01"
+        "removable_motor_01"
       ],
       [
         "removable_motor_cradle_01",
@@ -17142,19 +17142,19 @@
       ],
       [
         "fixed_shaft_02",
-        "removable_M2006_02"
+        "removable_motor_02"
       ],
       [
         "fixed_shaft_02",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_cross_pin_02"
       ],
       [
-        "removable_M2006_02",
-        "removable_M2006_cross_pin_02"
+        "removable_motor_02",
+        "removable_motor_cross_pin_02"
       ],
       [
         "removable_motor_cradle_02",
-        "removable_M2006_02"
+        "removable_motor_02"
       ],
       [
         "removable_motor_cradle_02",
@@ -17166,19 +17166,19 @@
       ],
       [
         "fixed_shaft_03",
-        "removable_M2006_03"
+        "removable_motor_03"
       ],
       [
         "fixed_shaft_03",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_03"
       ],
       [
-        "removable_M2006_03",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_03",
+        "removable_motor_cross_pin_03"
       ],
       [
         "removable_motor_cradle_03",
-        "removable_M2006_03"
+        "removable_motor_03"
       ],
       [
         "removable_motor_cradle_03",
@@ -17841,14 +17841,14 @@
         "fixed_root_dowel_01",
         "fixed_root_dowel_02",
         "removable_motor_plate",
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_01",
+        "removable_motor_01",
+        "removable_motor_cross_pin_01",
         "removable_motor_cradle_01",
-        "removable_M2006_02",
-        "removable_M2006_cross_pin_02",
+        "removable_motor_02",
+        "removable_motor_cross_pin_02",
         "removable_motor_cradle_02",
-        "removable_M2006_03",
-        "removable_M2006_cross_pin_03",
+        "removable_motor_03",
+        "removable_motor_cross_pin_03",
         "removable_motor_cradle_03",
         "removable_plate_dowel_01",
         "removable_plate_dowel_02",
@@ -18061,20 +18061,20 @@
       "moving_component_count": 9,
       "moving_component_names": [
         "removable_motor_plate",
-        "removable_M2006_01",
+        "removable_motor_01",
         "removable_motor_cradle_01",
-        "removable_M2006_02",
+        "removable_motor_02",
         "removable_motor_cradle_02",
-        "removable_M2006_03",
+        "removable_motor_03",
         "removable_motor_cradle_03",
         "removable_plate_dowel_01",
         "removable_plate_dowel_02"
       ],
       "passes": true,
       "removed_drive_component_names": [
-        "removable_M2006_cross_pin_01",
-        "removable_M2006_cross_pin_02",
-        "removable_M2006_cross_pin_03"
+        "removable_motor_cross_pin_01",
+        "removable_motor_cross_pin_02",
+        "removable_motor_cross_pin_03"
       ],
       "removed_fixed_component_names": [
         "fixed_cover_lower_panel_01",
@@ -18253,7 +18253,7 @@
           "angle_deg": 0.0,
           "collisions": [],
           "endpoint_components": [
-            "removable_M2006_01",
+            "removable_motor_01",
             "v27_C610_controller_01_backing",
             "v27_C610_controller_01_envelope"
           ],
@@ -18263,7 +18263,7 @@
           "angle_deg": 120.0,
           "collisions": [],
           "endpoint_components": [
-            "removable_M2006_02",
+            "removable_motor_02",
             "v27_C610_controller_02_backing",
             "v27_C610_controller_02_envelope"
           ],
@@ -18273,7 +18273,7 @@
           "angle_deg": 240.0,
           "collisions": [],
           "endpoint_components": [
-            "removable_M2006_03",
+            "removable_motor_03",
             "v27_C610_controller_03_backing",
             "v27_C610_controller_03_envelope"
           ],
@@ -18342,14 +18342,14 @@
           "arm_terminal_adjustment_03",
           "arm_terminal_secondary_retention_03",
           "removable_motor_plate",
-          "removable_M2006_01",
-          "removable_M2006_cross_pin_01",
+          "removable_motor_01",
+          "removable_motor_cross_pin_01",
           "removable_motor_cradle_01",
-          "removable_M2006_02",
-          "removable_M2006_cross_pin_02",
+          "removable_motor_02",
+          "removable_motor_cross_pin_02",
           "removable_motor_cradle_02",
-          "removable_M2006_03",
-          "removable_M2006_cross_pin_03",
+          "removable_motor_03",
+          "removable_motor_cross_pin_03",
           "removable_motor_cradle_03",
           "removable_plate_dowel_01",
           "removable_plate_dowel_02",
@@ -18514,14 +18514,14 @@
           "arm_terminal_adjustment_03",
           "arm_terminal_secondary_retention_03",
           "removable_motor_plate",
-          "removable_M2006_01",
-          "removable_M2006_cross_pin_01",
+          "removable_motor_01",
+          "removable_motor_cross_pin_01",
           "removable_motor_cradle_01",
-          "removable_M2006_02",
-          "removable_M2006_cross_pin_02",
+          "removable_motor_02",
+          "removable_motor_cross_pin_02",
           "removable_motor_cradle_02",
-          "removable_M2006_03",
-          "removable_M2006_cross_pin_03",
+          "removable_motor_03",
+          "removable_motor_cross_pin_03",
           "removable_motor_cradle_03",
           "removable_plate_dowel_01",
           "removable_plate_dowel_02",
@@ -18686,14 +18686,14 @@
           "arm_terminal_adjustment_03",
           "arm_terminal_secondary_retention_03",
           "removable_motor_plate",
-          "removable_M2006_01",
-          "removable_M2006_cross_pin_01",
+          "removable_motor_01",
+          "removable_motor_cross_pin_01",
           "removable_motor_cradle_01",
-          "removable_M2006_02",
-          "removable_M2006_cross_pin_02",
+          "removable_motor_02",
+          "removable_motor_cross_pin_02",
           "removable_motor_cradle_02",
-          "removable_M2006_03",
-          "removable_M2006_cross_pin_03",
+          "removable_motor_03",
+          "removable_motor_cross_pin_03",
           "removable_motor_cradle_03",
           "removable_plate_dowel_01",
           "removable_plate_dowel_02",
@@ -18863,14 +18863,14 @@
           "arm_terminal_adjustment_03",
           "arm_terminal_secondary_retention_03",
           "removable_motor_plate",
-          "removable_M2006_01",
-          "removable_M2006_cross_pin_01",
+          "removable_motor_01",
+          "removable_motor_cross_pin_01",
           "removable_motor_cradle_01",
-          "removable_M2006_02",
-          "removable_M2006_cross_pin_02",
+          "removable_motor_02",
+          "removable_motor_cross_pin_02",
           "removable_motor_cradle_02",
-          "removable_M2006_03",
-          "removable_M2006_cross_pin_03",
+          "removable_motor_03",
+          "removable_motor_cross_pin_03",
           "removable_motor_cradle_03",
           "removable_plate_dowel_01",
           "removable_plate_dowel_02",
@@ -19025,14 +19025,14 @@
           "arm_terminal_adjustment_03",
           "arm_terminal_secondary_retention_03",
           "removable_motor_plate",
-          "removable_M2006_01",
-          "removable_M2006_cross_pin_01",
+          "removable_motor_01",
+          "removable_motor_cross_pin_01",
           "removable_motor_cradle_01",
-          "removable_M2006_02",
-          "removable_M2006_cross_pin_02",
+          "removable_motor_02",
+          "removable_motor_cross_pin_02",
           "removable_motor_cradle_02",
-          "removable_M2006_03",
-          "removable_M2006_cross_pin_03",
+          "removable_motor_03",
+          "removable_motor_cross_pin_03",
           "removable_motor_cradle_03",
           "removable_plate_dowel_01",
           "removable_plate_dowel_02",
@@ -19187,14 +19187,14 @@
           "arm_terminal_adjustment_03",
           "arm_terminal_secondary_retention_03",
           "removable_motor_plate",
-          "removable_M2006_01",
-          "removable_M2006_cross_pin_01",
+          "removable_motor_01",
+          "removable_motor_cross_pin_01",
           "removable_motor_cradle_01",
-          "removable_M2006_02",
-          "removable_M2006_cross_pin_02",
+          "removable_motor_02",
+          "removable_motor_cross_pin_02",
           "removable_motor_cradle_02",
-          "removable_M2006_03",
-          "removable_M2006_cross_pin_03",
+          "removable_motor_03",
+          "removable_motor_cross_pin_03",
           "removable_motor_cradle_03",
           "removable_plate_dowel_01",
           "removable_plate_dowel_02",
@@ -19663,7 +19663,7 @@
             "angle_deg": 0.0,
             "collisions": [],
             "endpoint_components": [
-              "removable_M2006_01",
+              "removable_motor_01",
               "v27_C610_controller_01_backing",
               "v27_C610_controller_01_envelope"
             ],
@@ -19673,7 +19673,7 @@
             "angle_deg": 120.0,
             "collisions": [],
             "endpoint_components": [
-              "removable_M2006_02",
+              "removable_motor_02",
               "v27_C610_controller_02_backing",
               "v27_C610_controller_02_envelope"
             ],
@@ -19683,7 +19683,7 @@
             "angle_deg": 240.0,
             "collisions": [],
             "endpoint_components": [
-              "removable_M2006_03",
+              "removable_motor_03",
               "v27_C610_controller_03_backing",
               "v27_C610_controller_03_envelope"
             ],
