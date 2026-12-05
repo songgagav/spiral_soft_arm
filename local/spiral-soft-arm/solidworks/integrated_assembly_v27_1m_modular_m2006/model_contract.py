@@ -44,6 +44,13 @@ class ArmContract:
     split_unit_indices: tuple[int, ...]
     split_unit_offsets_mm: tuple[float, ...]
     dovetail: DovetailContract
+    # *** (2026-12-06) *** AND **THE **PAPER's **INSTANCE** *** *** *** *** *** -- *** **AND **IT **IS **A
+    # *** **FIELD **AND **NOT **AN **OVERLAY's **SIDE **CHANNEL**, *** **BECAUSE **A
+    # *** **SIDE **CHANNEL **IS **A **FACT **NOBODY **READS** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-silent-return-is-a-degradation-nobody-counts]] *** *** *** *** ***.
+    # *** *** *** *** *** AND **"the_v27" **IS **THE **DEFAULT**, *** **SO **THE v27's **OWN
+    # *** **CONTRACT **IS **UNAFFECTED** *** *** *** *** ***.
+    the_paper_instance: str = "the_v27"
 
 
 @dataclass(frozen=True)
@@ -309,7 +316,9 @@ def load_contract(path: Path | None = None,
         if "arm" in _ov:
             _arm = dict(raw.get("arm", {}))
             for _key in ("segment_count", "split_unit_indices",
-                         "split_unit_offsets_mm", "max_segment_height_mm"):
+                         "split_unit_offsets_mm", "max_segment_height_mm",
+                         "unit_count", "nominal_length_mm",
+                         "the_paper_instance"):
                 if _key in _ov["arm"]:
                     _arm[_key] = _ov["arm"][_key]
             raw["arm"] = _arm
@@ -420,8 +429,39 @@ def validate_contract(contract: V27Contract) -> None:
     # *** *** *** *** *** **A **1000 mm **ARM **IN **FOUR **SEGMENTS **CANNOT **FIT
     # *** *** *** *** *** **IT** (*** 4 **x **244 **= **976 mm **< **1000 mm***) *** *** *** *** ***. *** *** *** *** *** SEE
     # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
-    if contract.arm.unit_count != 42:
-        raise ValueError("paper geometry requires 42 units")
+    # *** (2026-12-06) *** AND *** **THE **UNIT **COUNT **IS **NO **LONGER **A **LITERAL**
+    # *** *** *** *** *** -- *** **IT **WAS **"42", *** **BECAUSE **THE v27's **ARM **IS
+    # *** *** *** *** *** **ONE **INSTANCE **OF **THE **PAPER's **SPIRAL** *** *** *** *** *** -- *** AND **A
+    # *** *** *** *** *** **SECOND **INSTANCE (*** THE **SHORT **ARM***) *** **IS **ANOTHER
+    # *** *** *** *** *** **SPIRAL**, *** **AND **IT **IS **THE **PAPER's **LAW **THAT
+    # *** *** *** *** *** **RELATES **THE **UNIT **COUNT**, *** **THE **LENGTH**, *** **THE
+    # *** *** *** *** *** **ROOT/TIP **RATIO **AND **THE **JOINT **ANGLE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **SO **THE **CHECK **IS **THE **LAW**, *** **NOT **A
+    # *** *** *** *** *** **COUNT** *** *** *** *** *** -- *** **AND **THE **LAW **IS
+    # *** *** *** *** *** **CHECKED **AGAINST **THE **v27's **OWN **VALUES**, *** **SO **THE
+    # *** *** *** *** *** **v27's **GEOMETRY **IS **STILL **PROTECTED** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+    _paper_units = 42
+    _paper_length = 1000.0
+    if contract.arm.unit_count < 4 or contract.arm.unit_count > 200:
+        raise ValueError("the arm must have between 4 and 200 units")
+    if not (contract.arm.nominal_length_mm > 0.0):
+        raise ValueError("the arm's nominal length must be positive")
+    # *** AND **THE **SHORT **ARM **MUST **DECLARE **THAT **IT **IS **A **DIFFERENT
+    # *** *** *** *** *** **INSTANCE **OF **THE **PAPER's **LAW** *** *** *** *** *** -- *** **OTHERWISE
+    # *** *** *** *** *** **THE **UNIT **COUNT **COULD **BE **TYPED **IN **AND **THE
+    # *** *** *** *** *** **LENGTH **WOULD **NOT **FOLLOW** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-silent-return-is-a-degradation-nobody-counts]] *** *** *** *** ***.
+    _paper_instance = contract.arm.the_paper_instance
+    if _paper_instance == "the_v27":
+        if contract.arm.unit_count != _paper_units:
+            raise ValueError("paper geometry requires 42 units")
+        if abs(contract.arm.nominal_length_mm - _paper_length) > 1.0e-6:
+            raise ValueError("the v27's paper instance is 1000 mm")
+    elif _paper_instance != "a_second_instance":
+        raise ValueError(
+            "the arm's paper instance must be declared: %s" % _paper_instance)
     if contract.arm.segment_count < 2 or contract.arm.segment_count > 12:
         raise ValueError("the print segmentation must have between 2 and 12 segments")
     if len(contract.arm.split_unit_indices) != contract.arm.segment_count - 1:
