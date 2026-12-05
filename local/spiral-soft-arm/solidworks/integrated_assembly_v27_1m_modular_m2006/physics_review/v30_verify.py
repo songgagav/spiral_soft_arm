@@ -518,16 +518,36 @@ def main() -> int:
     # *** *** THE CONTROL: *** THE OLD, WRONG EXPECTATION (30 deg) MUST
     # *** FAIL AGAINST THIS SPINE. *** If it ever passes, the check has
     # *** stopped testing anything. ***
+    # *** (2026-12-05) *** AND **THE CONTROL's OWN EXPECTATION WAS **A
+    # *** *** HARD-CODED 30 DEGREES** -- *** AND **THAT IS **A SECOND COPY
+    # *** *** OF **A TURN**, *** AND **IT IS **THE ONE** THAT **THE CONSTANT
+    # *** *** SCANNER FLAGGED**. *** *** BUT THE CONTROL **NEEDS** A TURN
+    # *** *** THAT IS **NOT THE LAYOUT's** -- *** OTHERWISE IT IS VACUOUS.
+    # *** *** *** AND **A HARDCODED "WRONG" NUMBER** IS **NOT THE SAME AS
+    # *** *** *** A **DERIVED** ONE**: *** THE HARDCODED 30 IS **CORRECT
+    # *** *** *** ONLY** *** WHILE **THE LAYOUT's TURN IS **14***, *** AND
+    # *** *** *** THE DAY **THE LAYOUT MOVES TO 30** *** THE CONTROL
+    # *** *** *** **STOPS FIRING** *** AND *** **THE CHECK DIES SILENTLY**.
+    # *** *** *** SEE
+    # *** *** *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
+    # ***
+    # *** *** SO THE CONTROL's TURN IS **DERIVED**: *** A TURN THAT IS
+    # *** *** *** **GUARANTEED DIFFERENT** *** FROM **THE LAYOUT's** -- *** THE
+    # *** *** *** LAID-OVER-ONE IS **THE DESIGN's OWN TURN PLUS ONE DEGREE**,
+    # *** *** *** WHICH **IS DIFFERENT BY CONSTRUCTION** *** AND **WILL
+    # *** *** *** STAY DIFFERENT** *** WHATEVER **THE POINT BECOMES**.
+    _ctrl_turn = the_turn_deg + 1.0
     ctrl_worst = 0.0
     for j in range(n - 1):
         a = spine.the_drum(j)["ang"]
         b = spine.the_drum(j + 1)["ang"]
-        ctrl_worst = max(ctrl_worst, abs(math.degrees(b - a) - 30.0))
+        ctrl_worst = max(ctrl_worst, abs(math.degrees(b - a) - _ctrl_turn))
     ctrl_fired = ctrl_worst > 1e-6
     say(ctrl_fired, "the NEGATIVE CONTROL for the turn fired",
         "" if ctrl_fired else "the test is BROKEN",
-        "the old 30 deg expectation FAILS against this spine "
-        "(the error %.6f deg)" % ctrl_worst)
+        "a wrong expectation (%.1f deg against the layout's %.1f) FAILS "
+        "against this spine (the error %.6f deg)"
+        % (_ctrl_turn, the_turn_deg, ctrl_worst))
     worst = 0.0
     for j in range(n - 1):
         u = spine.spans[j]
@@ -841,9 +861,14 @@ def main() -> int:
         b1, r1 = the_face_radii(j + 1, tip=True)
         # *** (2026-12-03) *** IT USED TO SAY "math.radians(30.0)",
         # *** *** WHICH IS THE OLD DESIGN's TURN. *** THE DESIGN
-        # *** *** POINT'S TURN IS 42.41 DEGREES, *** so A HARDCODED
-        # *** *** ANGLE IS A STALE CONSTANT *** AND THE CRITERION WAS
-        # *** *** BEING EVALUATED AT THE WRONG JOINT. *** SEE
+        # *** *** POINT'S TURN WAS 42.41 DEGREES WHEN THIS WAS WRITTEN,
+        # *** *** AND IT IS **NOT** 42.41 NOW (*** THE LIVE POINT's TURN
+        # *** *** IS 14 DEGREES ***) -- *** AND **A COMMENT THAT NAMES THE
+        # *** *** NUMBER IS **THE SAME STALE CONSTANT** *** THE COMMENT IS
+        # *** *** COMPLAINING ABOUT, *** JUST IN PROSE ***. *** *** SO THE
+        # *** *** COMMENT NAMES NO NUMBER: *** THE TURN IS
+        # *** *** `lay.dtheta_deg`, *** AND THE PROSE MUST NOT BECOME A
+        # *** *** SECOND COPY OF IT. *** SEE
         # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
         if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
                                  math.radians(lay.dtheta_deg), r0, r1,
@@ -901,9 +926,13 @@ def main() -> int:
     # *** ***       so it no longer tests the annulus logic.
     #
     # *** AND THE TURN MUST BE THE LAYOUT's, *** NOT THE HARDCODED 30
-    # *** *** DEGREES: *** THE DESIGN POINT's TURN IS 42.41, *** so A
+    # *** *** DEGREES: *** THE DESIGN POINT's TURN IS **NOT A CONSTANT**
+    # *** *** (*** IT HAS BEEN 42.41 AND IT IS 14 NOW ***), *** so A
     # *** *** HARD-CODED ANGLE IS A STALE CONSTANT *** AND THE CRITERION
-    # *** *** MUST BE EVALUATED AT THE ARM's OWN TURN. ***
+    # *** *** MUST BE EVALUATED AT THE ARM's OWN TURN. *** *** AND NOTE
+    # *** *** THAT **THE COMMENT ABOVE USED TO NAME 42.41** *** AND **IT
+    # *** *** WAS ALREADY STALE** *** -- *** SEE
+    # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
     ctrl_bad = []
     for j in range(n - 1):
         d0 = spine.the_drum(j)

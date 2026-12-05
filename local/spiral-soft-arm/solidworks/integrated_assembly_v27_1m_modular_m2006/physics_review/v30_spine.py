@@ -272,8 +272,15 @@ def the_report(lay):
     # *** THE PARENTHESES MATTER. *** `%` BINDS TIGHTER THAN `*`, SO
     # `"..." % x * n` IS THE STRING REPEATED n TIMES -- which is why
     # the first version printed the same line 41 times.
-    print("     the total turn         %10.4f deg  (41 spans x 30)"
-          % (math.degrees(the_turn(lay)) * (lay.unit_count - 1)))
+    # *** (2026-12-05) *** AND **THE PROSE USED TO NAME **41 SPANS** AND
+    # *** *** **30 DEGREES** -- *** AND **BOTH WERE STALE**: *** THE LAYOUT
+    # *** *** HAS **34** SPANS AND **14** DEGREES, *** AND **A PRINT THAT
+    # *** *** NAMES **THE OLD NUMBERS** IS **A REPORT THAT LIES** *** EVEN
+    # *** *** WHEN **THE NUMBER IT PRINTS** IS **RIGHT**. *** *** SEE
+    # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    print("     the total turn         %10.4f deg  (%d spans x %.4g)"
+          % (math.degrees(the_turn(lay)) * (lay.unit_count - 1),
+             lay.unit_count - 1, math.degrees(the_turn(lay))))
     print("     the spine's arc length %10.4f mm" % sp.arc_len)
     print("     the spine's AXIAL      %10.4f mm  (the arm's material)"
           % sp.axial)

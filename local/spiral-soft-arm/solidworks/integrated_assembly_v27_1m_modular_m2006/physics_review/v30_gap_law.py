@@ -81,7 +81,10 @@ def the_measured():
 
 def the_gap_rows(measured):
     """ONE ROW PER JOINT: THE MEASURED GAP, THE LAW's GAP, AND THE RATIO."""
-    gk = 2.0 * math.tan(math.radians(30.0) / 2.0)
+    # *** AND **THE TURN IS **THE ANCHOR'S OWN** (*** `vc.DTHETA_ANCHOR`
+    # *** *** ***), *** NOT **A BARE LITERAL** -- *** SEE
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    gk = 2.0 * math.tan(math.radians(vc.DTHETA_ANCHOR) / 2.0)
     out = []
     for j in range(len(measured) - 1):
         g = measured[j + 1]["the_lo"] - measured[j]["the_hi"]
@@ -108,7 +111,7 @@ def the_stations(n, coef, x0):
     *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     """
     import _v30_design3 as dz
-    gk = coef * 2.0 * math.tan(math.radians(30.0) / 2.0)
+    gk = coef * 2.0 * math.tan(math.radians(vc.DTHETA_ANCHOR) / 2.0)
     xs = [x0]
     for _ in range(1, n):
         x = xs[-1]
@@ -228,7 +231,7 @@ def main() -> int:
     # *** *** REPRODUCE **THE DESIGN's OWN** STATIONS. *** SEE
     # *** *** [[the-v29-cad-artefact-was-stale-and-nobody-checked]].
     import _v30_design3 as dz
-    _st = dz.the_stations(len(measured), 30.0)
+    _st = dz.the_stations(len(measured), vc.DTHETA_ANCHOR)
     _own_dx = max(abs(_st[i]["the_x"] - measured[i]["the_x"])
                   for i in range(len(measured)))
     add("the design module's OWN stations must pass the validation -- the "
