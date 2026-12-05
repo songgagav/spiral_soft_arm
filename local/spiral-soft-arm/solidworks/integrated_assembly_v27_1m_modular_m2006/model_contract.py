@@ -283,6 +283,17 @@ def load_contract(path: Path | None = None,
         for key in ("candidate_id", "release_status"):
             if key in _ov:
                 raw[key] = _ov[key]
+        # *** (2026-12-05) *** AND *** **THE "sources" **SECTION **IS **A **DICT
+        # *** *** **OF **PATHS**, *** *** **AND *** **IT **IS **MERGED **KEY BY
+        # *** *** **KEY** (*** AND *** **NOT **REPLACED **WHOLE***), *** *** **SO **THE
+        # *** *** **OVERLAY CAN **REPOINT **ONE **ENTRY** (*** THE **ELECTRONICS
+        # *** *** **SNAPSHOT**) *** *** **WITHOUT **DISTURBING **THE **MOTOR**
+        # *** *** **AND **THE **PAPER** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+        if "sources" in _ov:
+            _sources = dict(raw.get("sources", {}))
+            _sources.update(_ov["sources"])
+            raw["sources"] = _sources
         # *** AND *** **THE MOTOR-SPECIFIC NAMES ARE **DROPPED** *** AFTER **THE
         # *** *** *** **MERGE** -- *** *** *** **SO **THE CONTRACT CANNOT CARRY **A
         # *** *** *** **FACT UNDER **A NAME NOTHING READS***.

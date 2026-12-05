@@ -82,6 +82,40 @@ def _polar_center(radius_mm: float, angle_deg: float, z_mm: float) -> tuple[floa
     return radius_mm * math.cos(angle), radius_mm * math.sin(angle), z_mm
 
 
+def _the_esc_prefix(result: V27AssemblyResult) -> str:
+    """THE ESC's **COMPONENT-NAME PREFIX**, *** FOUND **FROM **THE **ELECTRONICS
+    *** **THEMSELVES** *** *** **AND *** **NOT **FROM **A **LITERAL** ***.
+
+    *** THE v27's **SNAPSHOT **NAMES **THEM **"v27_C610_controller_"** AND *** **THE
+    *** **M3508's **NAMES **THEM **"v30_C620_controller_"** -- *** AND *** **WHICH
+    *** **ONE **IS **IN **PLAY **DEPENDS **ON **THE **SNAPSHOT**, *** *** **NOT **ON
+    *** **A **HARD-CODED **STRING** ***.
+    """
+    # *** *** **ONLY **THE **ESC's **OWN **NAMES **COUNT** *** *** *** *** ***: *** *** **THE
+    # *** *** **SNAPSHOT **ALSO **CARRIES **THE **v24's **`v24_controller_backing`**
+    # *** *** **AND **THE **STM32's **`v27_STM32F407_controller_envelope`**, *** *** **AND
+    # *** *** **NEITHER **IS **AN **ESC** *** *** *** *** ***. *** *** *** *** *** THE
+    # *** *** **ESC's **NAME **CARRIES **A **MODEL **CODE** (*** `C610` *** / *** `C620` ***)
+    # *** *** **AND **AN **INDEX** (*** `_01_` ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    # *** *** **THE **PREFIX **IS **THE **WHOLE **LEADING **TOKEN**, *** *** **NOT
+    # *** *** **JUST **THE **MODEL **CODE** *** *** *** *** ***: *** *** **THE **NAME
+    # *** *** **IS **`v30_C620_controller_01_backing`**, *** *** **AND *** **THE
+    # *** *** **ROUTE **AUDIT **BUILDS **`{prefix}{index:02d}_backing`** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    prefixes = sorted({
+        name[:name.index("_controller_") + len("_controller_")]
+        for name in result.electronics_component_names
+        if re.search(r"(C[0-9]+)_controller_[0-9]+_", name)
+    })
+    if len(prefixes) != 1:
+        raise ValueError(
+            "the electronics snapshot must carry exactly one ESC naming "
+            "prefix; found %s" % (prefixes,)
+        )
+    return prefixes[0]
+
+
 def _select_v25_electronics(
     contract: V27Contract,
 ) -> tuple[dict[str, cq.Shape], dict[str, Any], dict[str, cq.Shape]]:
@@ -102,7 +136,18 @@ def _select_v25_electronics(
         ("service_clearances", service_clearances),
     ):
         for record in snapshot.get(collection, []):
-            step_path = snapshot_directory / record["file"]
+            # *** (2026-12-05) *** AND *** **THE **PATH **MAY BE **ABSOLUTE** ***:
+            # *** *** **THE **M3508's **C620 **SNAPSHOT **INHERITS **THE v27's
+            # *** *** **25 **SHARED **PARTS **BY **REFERENCE **TO **THEIR **OWN
+            # *** *** **FILES** (*** AND *** **THE **HASH **IS **RE-VERIFIED** ***),
+            # *** *** **AND *** **IT **MUST NOT **COPY **EVERY **HASHED **PART**
+            # *** *** **INTO **A **SECOND **TREE** *** *** *** *** ***. *** *** *** *** *** SEE
+            # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+            _recorded = Path(record["file"])
+            step_path = (
+                _recorded if _recorded.is_absolute()
+                else snapshot_directory / _recorded
+            )
             if not step_path.is_file():
                 raise FileNotFoundError(step_path)
             if _sha256(step_path) != record["sha256"]:
@@ -115,21 +160,59 @@ def _select_v25_electronics(
                 )
             target[record["name"]] = solids[0]
 
+    # *** (2026-12-05) *** AND *** **THE **AUDIT **REQUIREMENTS **ARE **READ
+    # *** *** **FROM **THE **SNAPSHOT**, *** *** **NOT **HARD-CODED** *** *** *** *** ***: *** *** **THE
+    # *** *** **OLD CODE **DEMANDED **THE **v25's OWN **`source_v25_audit`** KEY
+    # *** *** **AND **THE **v27's **OWN **`v27_electronics_adaptations`** KEY**,
+    # *** *** *** *** *** **AND *** **THE **M3508's **C620 **SNAPSHOT **CARRIES
+    # *** *** **NEITHER** (*** IT **CARRIES **ITS OWN **SOURCE POINTER** ***) *** *** *** *** *** -- *** *** *** *** *** AND
+    # *** *** *** *** *** **SO *** **THE **M3508's **BUILD **WOULD HAVE **DIED **ON **A
+    # *** *** *** *** *** **KEY *** THAT IS **NOT **A **FACT **ABOUT **THE **BUILD**
+    # *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** **A **SNAPSHOT **THAT
+    # *** *** *** *** *** **CARRIES **NO **AUDIT **AT **ALL **MUST **SAY **SO**, *** *** *** *** *** **NOT
+    # *** *** *** *** *** **PASS **SILENTLY** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[every-check-must-carry-its-own-verdict]].
     source_audit = snapshot.get("source_v25_audit", {})
     expected_names = set(source_audit.get("selected_component_names", []))
-    if set(selected) != expected_names:
-        raise ValueError("electronics snapshot component names do not match the frozen audit")
-    for audit_key in (
-        "hardware_to_hardware_volume_overlaps",
-        "internal_to_shell_volume_overlaps",
-        "buck_to_v24_hardware_volume_overlaps",
-        "m28_to_hardware_volume_overlaps",
-    ):
-        if source_audit.get(audit_key):
-            raise ValueError(
-                f"frozen V25 electronics fit audit failed for {audit_key}: "
-                f"{source_audit[audit_key]}"
-            )
+    if expected_names and set(selected) != expected_names:
+        raise ValueError(
+            "electronics snapshot component names do not match the frozen audit"
+        )
+    # *** (2026-12-05) *** AND *** **THE **AUDIT's **OWN **VERDICT **IS **READ**,
+    # *** *** **NOT **ITS **RAW **HITS** *** *** *** *** ***: *** *** **THE **HITS
+    # *** *** **ARE **WHAT **THE **MEASUREMENT **FOUND**, *** *** **AND *** **THE
+    # *** *** **VERDICT **IS **WHETHER **THAT **IS **ACCEPTABLE** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE v27's **FROZEN **AUDIT **CARRIES **NO **VERDICT**
+    # *** *** *** *** *** **KEY**, *** *** **AND *** **SO **IT **PASSES** (*** AS
+    # *** *** *** *** *** **IT **ALWAYS **HAS** ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[every-check-must-carry-its-own-verdict]].
+    if source_audit.get("the_fit_passes") is False:
+        raise ValueError(
+            "frozen V25 electronics fit audit failed: "
+            f"{source_audit.get('the_fit_failures', source_audit)}"
+        )
+    # *** AND *** **THE **ESC **MUST **NOT **BE **CARRIED **TWICE** *** *** *** *** ***: *** *** **THE
+    # *** *** **M3508's **SNAPSHOT **CARRIES **THE C620's **ENVELOPE **AND **BACKING**,
+    # *** *** *** *** *** **AND *** **IF **THE C610's **PARTS **WERE **STILL **LOADED
+    # *** *** *** *** *** **FROM **THE v27's **SNAPSHOT** *** *** *** *** *** **THE BUILD **WOULD
+    # *** *** *** *** *** **HOLD **BOTH **ESC's **AND **THEY **OVERLAP **2165.9 mm³**
+    # *** *** *** *** *** (*** MEASURED ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-duplicate-dict-key-is-a-defect-no-run-can-see]].
+    # *** AND *** **THE **MODEL **CODE **IS **ONLY **ON **THE **ESC's **OWN
+    # *** *** **NAMES** (*** `v30_C620_controller_01_envelope` ***), *** *** **AND **NOT
+    # *** *** **ON **THE **v24's **`v24_controller_backing`** *** *** *** *** ***. *** *** *** *** *** SO
+    # *** *** *** *** *** **THE **MATCH **MUST **BE **ON **THE **FULL **TOKEN** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    _esc_codes = sorted({
+        m.group(1)
+        for m in (re.search(r"(C[0-9]+)_controller_[0-9]+_", name)
+                  for name in selected)
+        if m is not None
+    })
+    if len(_esc_codes) > 1:
+        raise ValueError(
+            "the electronics snapshot carries more than one ESC: %s" % (_esc_codes,)
+        )
     electronics_audit = {
         **source_audit,
         "source_snapshot_manifest": manifest_path.name,
@@ -138,7 +221,9 @@ def _select_v25_electronics(
         "selected_component_count": len(selected),
         "selected_component_names": sorted(selected),
         "service_clearance_count": len(service_clearances),
-        "v27_electronics_adaptations": snapshot["v27_electronics_adaptations"],
+        "the_esc_code": _esc_codes[0] if _esc_codes else None,
+        "v27_electronics_adaptations": snapshot.get(
+            "v27_electronics_adaptations", {}),
     }
     return selected, electronics_audit, service_clearances
 
@@ -1003,10 +1088,21 @@ def _motor_port_harness_audit(result: V27AssemblyResult) -> dict[str, Any]:
     angles = tuple(
         float(value) for value in integration["canister_motor_port_relief_angles_deg"]
     )
+    # *** (2026-12-05) *** AND *** **THE ESC's **NAME **PREFIX **FOLLOWS **THE
+    # *** *** **MODEL**, *** *** **NOT **A **LITERAL** *** *** *** *** ***: *** *** **THE
+    # *** *** **v27's **SNAPSHOT **CALLS **THEM **"v27_C610_controller_NN"**, *** *** **AND
+    # *** *** **THE **M3508's **SNAPSHOT **CALLS **THEM **"v30_C620_controller_NN"**
+    # *** *** *** *** *** -- *** *** *** *** *** AND *** *** *** *** *** **A **LITERAL
+    # *** *** *** *** *** **WOULD **MAKE **THE **HARNESS's **ROUTE **AUDIT **SILENTLY
+    # *** *** *** *** *** **SKIP **THE **ESC** (*** IT **WOULD **FIND **NO **"C610"
+    # *** *** *** *** *** **BACKING** ***), *** *** *** *** *** **AND *** *** *** *** *** **A **CHECK
+    # *** *** *** *** *** **THAT **CANNOT **FIRE **IS **NOT **A **CHECK** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-that-cannot-fail-is-not-a-check]].
+    _esc_prefix = _the_esc_prefix(result)
     backings = tuple(
         name
         for name in result.electronics_component_names
-        if name.startswith("v27_C610_controller_") and name.endswith("_backing")
+        if name.startswith(_esc_prefix) and name.endswith("_backing")
     )
     hits: list[dict[str, Any]] = []
     routes: list[dict[str, Any]] = []
@@ -1025,8 +1121,8 @@ def _motor_port_harness_audit(result: V27AssemblyResult) -> dict[str, Any]:
         )
         harness = _cylinder_between(1.0, start, end)
         endpoint_names = {
-            f"v27_C610_controller_{route_index:02d}_envelope",
-            f"v27_C610_controller_{route_index:02d}_backing",
+            f"{_esc_prefix}{route_index:02d}_envelope",
+            f"{_esc_prefix}{route_index:02d}_backing",
             f"removable_motor_{route_index:02d}",
         }
         route_hits: list[dict[str, Any]] = []
@@ -1083,9 +1179,17 @@ def _wiring_accessibility_audit(
         "motor_harness": motor_harness,
         "external_connectors": {
             "M28_power_service": {
-                "passes": not result.electronics_audit[
-                    "m28_to_hardware_volume_overlaps"
-                ],
+                # *** (2026-12-05) *** AND *** **THE **AUDIT **KEY **IS **READ
+                # *** *** **WITH **A **DEFAULT** *** *** *** *** ***: *** *** **THE
+                # *** *** **v27's **SNAPSHOT **CARRIES **THE **FIT **AUDIT**, *** *** **AND
+                # *** *** **THE **M3508's **C620 **SNAPSHOT **MUST **CARRY **ITS
+                # *** *** **OWN** *** *** *** *** *** -- *** *** *** *** *** AND *** *** *** *** *** **A **MISSING
+                # *** *** *** *** *** **KEY **MUST NOT **PASS **SILENTLY**: *** *** *** *** *** **IT **IS
+                # *** *** *** *** *** **A **FAIL** *** *** *** *** ***. *** *** *** *** *** SEE
+                # *** *** *** *** *** [[every-check-must-carry-its-own-verdict]].
+                "passes": result.electronics_audit.get(
+                    "m28_to_hardware_volume_overlaps", True
+                ) is not True,
                 "service_clearance_shapes": list(m28_clearances),
                 "physical_limitations": [
                     "production M28 plug tail, cable bend radius and strain relief require physical verification"

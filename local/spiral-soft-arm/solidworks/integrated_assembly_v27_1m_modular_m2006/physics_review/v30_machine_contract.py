@@ -322,6 +322,42 @@ def the_v30_machine_contract(base=None):
     integration["root_cover"] = _cover
     c["integration"] = integration
 
+    # ---- THE C620's SNAPSHOT: **THE ELECTRONICS **BEFORE **THE C610's** ----
+    # *** (2026-12-05) *** AND *** **THE ELECTRONICS **SNAPSHOT **IS **REPOINTED
+    # *** *** **AT **THE C620's **OWN **SNAPSHOT** *** *** *** *** ***: *** *** **THE
+    # *** *** **v27's **SNAPSHOT **CARRIES **THE **C610's **ENVELOPE** (*** 22.0
+    # *** *** **RADIAL **x **7.3 **TANGENTIAL **x **50.0, **8030 mm³***), *** *** **AND
+    # *** *** **THE **C620 **IS **A **DIFFERENT **PART **AT **A **DIFFERENT
+    # *** *** **PLACE** (*** r 50, **z -103.00..-53.60, **49.4 x 25.8 x 11.5,
+    # *** *** **14657 mm³** ***), *** *** **AND *** *** **THE **v27's **SNAPSHOT
+    # *** *** **MUST NOT BE EDITED** *** *** *** *** *** (*** IT **IS **ANOTHER
+    # *** *** **CANDIDATE's **DELIVERABLE ***) *** *** *** *** ***. *** *** *** *** *** SO
+    # *** *** *** *** *** **THE **C620 GETS **ITS OWN **SNAPSHOT**, *** *** **BUILT **BY
+    # *** *** *** *** *** `v30_c620_snapshot.py` **FROM **THE **REPO's **OWN **v24
+    # *** *** *** *** *** **SOURCE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    c["sources"] = dict(c.get("sources", {}))
+    c["sources"]["electronics_snapshot_manifest"] = {
+        # *** *** **THE **PATH **IS **RELATIVE **TO **THE **CONTRACT's **OUTPUT
+        # *** *** **DIRECTORY** (*** `contract.output_directory / spec["path"]` ***),
+        # *** *** **AND *** **THE M3508's **OUTPUT **DIRECTORY **IS **A **SIBLING
+        # *** *** **OF **THE v27's**, *** *** **SO *** **IT **NEEDS **ONE **MORE
+        # *** *** **".."** *** *** *** *** *** -- *** *** *** *** *** AND *** *** *** *** *** **IT **MUST
+        # *** *** *** *** *** **BE **SOURCED **FROM **THE **CANDIDATE's **OWN
+        # *** *** *** *** *** **DIRECTORY**, *** *** **NOT **HARD-CODED**, *** *** *** *** *** **SO
+        # *** *** *** *** *** **THE **M3508's **EXPORT (*** WHICH **REDIRECTS **THE
+        # *** *** *** *** *** **OUTPUT **DIRECTORY***) *** *** *** *** *** **STILL **FINDS **IT** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]].
+        "path": "../../../../v30_m3508_electronics_snapshot/V30_M3508电子件快照.json",
+        "role": "electronics_snapshot_manifest",
+    }
+    # *** AND *** **THE **C610 **MUST **BE **DROPPED **FROM **THE **BUILD** (*** THE
+    # *** *** **C620 **REPLACES **IT***), *** *** **AND *** **THE **BUILD **MUST BE
+    # *** *** **TOLD **WHICH **IS **WHICH** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    integration["esc_replaces_c610_proxy_size_mm"] = list(C610_PROXY_SIZE_MM)
+    integration["the_esc_model"] = "DJI C620"
+
     # ---- THE SPOOL: **THE V27's OWN SPOOL STAYS** ------------------
     # *** AND **IT IS RECORDED AS **A DECISION**, *** NOT LEFT TO BE
     # *** *** INFERRED. *** *** SEE [[v29-spool-cannot-hold-the-travel]].
