@@ -1,0 +1,158 @@
+{
+  "the_ok": true,
+  "the_n_checks": 15,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE M3508 MUST HAVE **FOUR** MOUNTING FEATURES: *** the official README records '4×M4×0.7', and the STEP's own geometry must agree -- a flange with three holes cannot be bolted to a four-screw pattern",
+      "the_expect": "four features on the 35 mm circle",
+      "the_got": "4 features found",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE DECOY FEATURES MUST BE **REJECTED**: *** four more features sit on the same circle at r 15.75 - 16.25 mm, and a finder that takes them measures a Ø31.5 mm bolt circle at 14.25 deg spacing -- a wrong pattern that still looks like a circle",
+      "the_expect": "four decoys rejected and four features counted",
+      "the_got": "4 decoys rejected, 4 features counted",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE BOLT CIRCLE MUST BE **CONCENTRIC WITH **THE MOTOR's AXIS**: *** a flange whose holes are off-centre from the shaft bolts at an angle",
+      "the_expect": "the radii agree to 0.01 mm",
+      "the_got": "the max deviation is 0.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE FOUR HOLES MUST BE **90 deg APART**: *** a pattern that is not square cannot take the four screws the flange is made for",
+      "the_expect": "every gap is 90 deg to 0.01 deg",
+      "the_got": "the gaps are 90.0000, 90.0000, 90.0000, 90.0000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE BOLT CIRCLE MUST BE **Ø35 mm**: *** that is the pattern the M3508's own flange is made for, and the one the plate has to match",
+      "the_expect": "the diameter is 35.00 mm to 0.05 mm",
+      "the_got": "the diameter is 35.0002 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE STEP's MODELLED SCREW MUST NOT BE TAKEN AS **THE REAL M4**: *** the modelled shank is 2.3931 mm, which is NOT an M4's 4.0 mm, so the STEP's screw is a simplification -- and the clearance hole has to be cut for a REAL M4 (Ø4.3 - 4.5 mm), not for what the STEP draws",
+      "the_expect": "the modelled shank is NOT 4.0 mm, so the STEP is a simplification",
+      "the_got": "the modelled shank is 2.3931 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE FLANGE MUST **CARRY** THE FOUR M4 FEATURES: *** the flange is the solid the screws actually touch (a real boolean), so the bolt pattern's owner is identified and not guessed",
+      "the_expect": "a flange carries them",
+      "the_got": "the solid 12 carries them (0.0008 mm3 of contact)",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE FLANGE MUST BE **Ø42 mm**: *** that is the motor's own outer diameter, and the machine's plate has to reach it",
+      "the_expect": "the flange's outer radius is 21.000 mm",
+      "the_got": "the flange's outer radius is 21.0000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SCREWS' HEADS MUST BE **RECESSED IN **THE FLANGE**: *** a head standing proud would foul the machine's plate, and the recess says the screws were driven from the top",
+      "the_expect": "the recess is between 2 and 6 mm",
+      "the_got": "the recess is 4.000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SCREWS MUST REACH **DOWN INTO **THE MOTOR's OWN CAN**: *** the shank runs 27.80 mm below the flange's bottom face, so these are the MOTOR's OWN ASSEMBLY SCREWS -- and the machine CANNOT use them as its mounting screws",
+      "the_expect": "the shank runs more than 10 mm below the flange",
+      "the_got": "the shank runs 27.80 mm below the flange",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE FLANGE's TOP FACE MUST BE **ABOVE **THE CAN's BOTTOM** *** AND **BELOW **THE OUTPUT TIP**: *** the flange is at the motor's output end, so the machine's plate sits between the tip and the can's floor",
+      "the_expect": "the flange's face is between the tip and the can's bottom",
+      "the_got": "the face is z -62.50, the tip is z -37.20, the can's bottom is z -135.60",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the plate's face must NOT be taken at the output tip -- the tip is the SHAFT's end, and a plate there would sit on the shaft",
+      "the_expect": "the flange's face is at least 10 mm below the tip",
+      "the_got": "the flange's face is 25.30 mm below the tip",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** a LOOSE finder must NOT produce a square pattern -- otherwise the shape test is not doing anything",
+      "the_expect": "the loose finder does not give four 90 deg gaps",
+      "the_got": "the loose finder gives 8 features at the gaps 25.952, 14.250, 14.250, 33.745, 1.803, 90.000, 90.000, 90.000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE OFFICIAL README MUST AGREE WITH **THE MEASUREMENT**: *** it records the motor's outer diameter as 42 mm and the holes as 4×M4, and the STEP's own geometry is the second source",
+      "the_expect": "the README records the 42 mm casing and the 4xM4",
+      "the_got": "the README records the 42 mm: True, and the 4xM4: True",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CASING MUST BE **r 21.000 mm**: *** this is the radius that pierced the old wall, and it is read from the module that measured it off the STEP",
+      "the_expect": "the casing's radius is 21.000 mm",
+      "the_got": "the casing's radius is 21.0000 mm",
+      "the_pass": true
+    }
+  ],
+  "the_bolt_circle_diameter_mm": 35.00017202607791,
+  "the_feature_radii_mm": [
+    17.50008601318433,
+    17.500086013514764,
+    17.50008601289358,
+    17.50008601256315
+  ],
+  "the_feature_angles_deg": [
+    -112.75758678159684,
+    -22.757586780515005,
+    67.24241322151876,
+    157.24241322043693
+  ],
+  "the_angular_gaps_deg": [
+    90.00000000108184,
+    90.00000000203377,
+    89.99999999891817,
+    89.99999999796626
+  ],
+  "the_radius_deviation_mm": 4.758078375743935e-10,
+  "the_modelled_shank_dia_mm": 2.3930849680038793,
+  "the_flange_solid": 12,
+  "the_flange_z": [
+    74.44099873038,
+    88.44099873038
+  ],
+  "the_flange_outer_r": 21.00000000047561,
+  "the_counterbore_recess_mm": 3.999999900000006,
+  "the_screw_reach_below_the_flange_mm": 27.8000001,
+  "the_machine_flange_face_z_mm": -62.499001269619995,
+  "the_machine_can_bottom_z_mm": -135.6,
+  "the_output_tip_z_mm": -37.2,
+  "the_decoys_rejected": [
+    {
+      "the_solid": 0,
+      "the_r": 16.24999999993312,
+      "the_angle_deg": -86.80557760383907,
+      "the_volume_mm3": 4.1547562843752
+    },
+    {
+      "the_solid": 1,
+      "the_r": 16.249999999711896,
+      "the_angle_deg": -58.3055122079157,
+      "the_volume_mm3": 4.1547562843760915
+    },
+    {
+      "the_solid": 2,
+      "the_r": 15.7499999998141,
+      "the_angle_deg": -72.55554490595661,
+      "the_volume_mm3": 4.15475628437253
+    },
+    {
+      "the_solid": 3,
+      "the_r": 15.761723803880363,
+      "the_angle_deg": -24.560821690090073,
+      "the_volume_mm3": 225.502234435622
+    }
+  ],
+  "the_casing_radius_mm": 21.0,
+  "the_screw": "M4 x 0.7, four, on a 90 deg square, Ø35.0002",
+  "the_mounting_surface": "the flange's top face at z -62.50 mm in machine coordinates; the four M4 are the motor's OWN assembly screws, so the machine needs its own hardware"
+}

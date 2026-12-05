@@ -169,6 +169,31 @@ def the_v30_machine_contract(base=None):
     # *** *** INFERRED. *** *** SEE [[v29-spool-cannot-hold-the-travel]].
     integration["spool_owner"] = "the v27's own spool (r 10.25 mm)"
 
+    # ---- THE MOUNTING INTERFACE ------------------------------------
+    # *** (2026-12-05) *** AND **THIS IS **THE THIRD FINDING** OF **THE
+    # *** SWAP**, *** AND **IT CAME OUT OF **THE STEP's OWN GEOMETRY**
+    # *** (*** `v30_m3508_mount.py` ***). *** *** THE FOUR M4 HOLES ARE **A
+    # *** **Ø35.0002 mm** BOLT CIRCLE** *** WITH **THE FOUR HOLES **EXACTLY
+    # *** **90 deg APART** (*** **0.0000 deg** ***) *** AND **CONCENTRIC WITH
+    # *** **THE MOTOR's AXIS** (*** **0.0000 mm** ***) -- *** BUT **THEY ARE
+    # *** **THE MOTOR's OWN ASSEMBLY SCREWS**, *** SET **INTO **THE FLANGE's
+    # *** **TOP FACE** (*** A **4.00 mm** RECESS ***) *** AND **REACHING
+    # *** **27.80 mm** DOWN INTO **THE MOTOR's OWN CAN**. *** *** SO **THE
+    # *** *** MACHINE CANNOT USE THEM**: *** IT MUST MOUNT **THE MOTOR** WITH
+    # *** **ITS OWN HARDWARE**.
+    integration["motor_mounting_interface"] = {
+        "the_source": "measured off the official STEP by v30_m3508_mount.py",
+        "the_m4_bolt_circle_mm": 35.0002,
+        "the_m4_angles_deg": [0.0, 90.0, 180.0, 270.0],
+        "the_m4_are": ("the motor's OWN assembly screws, recessed 4.00 mm in "
+                       "the flange's top face and reaching 27.80 mm down "
+                       "into the motor's own can"),
+        "the_machine_must_use": "its own hardware, on the flange's top face",
+        "the_flange_face_z_mm": -62.50,
+        "the_flange_outer_diameter_mm": 42.0,
+    }
+    c["integration"] = integration
+
     c["the_v30_swap"] = {
         "the_motor_from": "DJI RoboMaster M2006 P36",
         "the_motor_to": "DJI RoboMaster M3508 P19",
@@ -290,6 +315,18 @@ def main() -> int:
         "the superseded wall is %.4f mm SHORT of the casing"
         % (-_clear_old),
         _clear_old < 0.0)
+
+    # ---- (10) AND THE MOUNTING INTERFACE MUST BE IN THE CONTRACT ---
+    _mi = c["integration"].get("motor_mounting_interface")
+    _has = _mi is not None
+    _circle_ok = _has and abs(_mi["the_m4_bolt_circle_mm"] - 35.0002) < 0.001
+    add("*** THE MOUNTING INTERFACE MUST BE IN THE CONTRACT: *** the four "
+        "M4 holes are the MOTOR's OWN assembly screws, so the machine needs "
+        "its own hardware -- and that fact has to be IN the contract, or "
+        "the next reader will assume the motor's screws are usable",
+        "the mounting interface is recorded, on a 35.0002 mm circle",
+        "recorded: %s" % _has,
+        _has and _circle_ok)
 
     artefact = ck.the_artefact(notes, **{
         "the_chamber_inner_r_mm": _r,

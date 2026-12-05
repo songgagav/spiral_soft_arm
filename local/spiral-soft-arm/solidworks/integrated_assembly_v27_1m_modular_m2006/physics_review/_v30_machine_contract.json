@@ -1,6 +1,6 @@
 {
   "the_ok": true,
-  "the_n_checks": 9,
+  "the_n_checks": 10,
   "the_n_failures": 0,
   "the_self_check": [
     {
@@ -55,6 +55,12 @@
       "the_check": "*** THE NEGATIVE CONTROL: *** the SUPERSEDED wall (r 128.0 mm) must NOT clear the M3508's casing -- otherwise the wall check would pass for any radius",
       "the_expect": "the superseded wall must NOT clear the casing",
       "the_got": "the superseded wall is 6.7585 mm SHORT of the casing",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE MOUNTING INTERFACE MUST BE IN THE CONTRACT: *** the four M4 holes are the MOTOR's OWN assembly screws, so the machine needs its own hardware -- and that fact has to be IN the contract, or the next reader will assume the motor's screws are usable",
+      "the_expect": "the mounting interface is recorded, on a 35.0002 mm circle",
+      "the_got": "recorded: True",
       "the_pass": true
     }
   ],
