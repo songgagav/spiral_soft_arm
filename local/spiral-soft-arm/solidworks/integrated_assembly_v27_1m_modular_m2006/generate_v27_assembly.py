@@ -1619,52 +1619,52 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
         },
         "spool_removal": spool_removal,
         "m2006_coupling_interface": {
-            "output_projection_mm": float(contract.drive.m2006_output_projection_mm),
+            "output_projection_mm": float(contract.drive.motor_output_projection_mm),
             "output_crosshole_center_from_tip_mm": float(
-                contract.drive.m2006_crosshole_center_from_tip_mm
+                contract.drive.motor_crosshole_center_from_tip_mm
             ),
             "integrated_input_shaft": True,
             "collar_diameter_mm": float(
-                contract.integration["m2006_input_shaft_collar_diameter_mm"]
+                contract.integration["input_shaft_collar_diameter_mm"]
             ),
             "collar_to_first_bearing_clearance_mm": float(
-                contract.integration["m2006_input_shaft_collar_bearing_clearance_mm"]
+                contract.integration["input_shaft_collar_bearing_clearance_mm"]
             ),
             "motor_socket_diameter_mm": float(
-                contract.integration["m2006_input_shaft_socket_diameter_mm"]
+                contract.integration["input_shaft_socket_diameter_mm"]
             ),
             "motor_radial_nominal_clearance_mm": round(
                 0.5
                 * (
-                    float(contract.integration["m2006_input_shaft_socket_diameter_mm"])
-                    - float(contract.drive.m2006_output_shaft_diameter_mm)
+                    float(contract.integration["input_shaft_socket_diameter_mm"])
+                    - float(contract.drive.motor_output_shaft_diameter_mm)
                 ),
                 3,
             ),
             "motor_socket_profile": "D_bore",
             "motor_socket_flat_from_axis_mm": float(
-                contract.integration["m2006_input_shaft_socket_flat_from_axis_mm"]
+                contract.integration["input_shaft_socket_flat_from_axis_mm"]
             ),
             "motor_output_flat_from_axis_mm": float(
-                contract.integration["m2006_motor_d6_flat_from_axis_mm"]
+                contract.integration["motor_d_flat_from_axis_mm"]
             ),
             "motor_d_flat_nominal_clearance_mm": round(
-                float(contract.integration["m2006_input_shaft_socket_flat_from_axis_mm"])
-                - float(contract.integration["m2006_motor_d6_flat_from_axis_mm"]),
+                float(contract.integration["input_shaft_socket_flat_from_axis_mm"])
+                - float(contract.integration["motor_d_flat_from_axis_mm"]),
                 3,
             ),
             "motor_d_flat_alignment": "flat normal aligned to radial cross-pin axis",
             "motor_cross_pin_retention_status": str(
-                contract.integration["m2006_input_shaft_cross_pin_retainer_status"]
+                contract.integration["input_shaft_cross_pin_retainer_status"]
             ),
             "motor_socket_engagement_mm": float(
-                contract.integration["m2006_input_shaft_socket_depth_mm"]
+                contract.integration["input_shaft_socket_depth_mm"]
             ),
             "socket_wall_mm": round(
                 0.5
                 * (
-                    float(contract.integration["m2006_input_shaft_collar_diameter_mm"])
-                    - float(contract.integration["m2006_input_shaft_socket_diameter_mm"])
+                    float(contract.integration["input_shaft_collar_diameter_mm"])
+                    - float(contract.integration["input_shaft_socket_diameter_mm"])
                 ),
                 3,
             ),

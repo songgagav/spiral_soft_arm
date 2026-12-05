@@ -84,6 +84,13 @@ CHAMBER_WALL_THICKNESS = 4.0
 #: *** READ FROM **THE MODULE THAT MEASURED IT** (*** `v29_motor_axis_census`
 #: *** *** MEASURED **THE OFFICIAL STEP** ***), *** NOT COPIED. *** *** SEE
 #: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+def the_shaft_artefact():
+    """THE M3508's SHAFT MEASUREMENT ARTEFACT -- *** THE AUTHORITY** FOR
+    **EVERY SHAFT NUMBER***."""
+    with open(HERE / "_v30_m3508_shaft.json", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def the_m3508_case_r():
     import v29_motor_axis_census as cen
     return cen.M3508_CASE_R
@@ -98,8 +105,42 @@ M3508_TOTAL_LENGTH = 98.40
 M2006_TOTAL_LENGTH = 65.80
 M3508_OUTPUT_PROJECTION = 25.30      # the shaft's projection
 M2006_OUTPUT_PROJECTION = 17.00
-M3508_OUTPUT_SHAFT_D = 8.0
 M2006_OUTPUT_SHAFT_D = 6.0
+
+#: *** (2026-12-05) *** AND **THE M3508's SHAFT DIAMETER IS **NOT **A
+#: *** LITERAL HERE**: *** IT USED TO BE **8.0 mm**, *** WHICH WAS **AN
+#: *** ASSUMPTION** (*** THE v29's OWN MOTOR WORK ***), *** AND *** **THE
+#: *** **OFFICIAL STEP** SAYS **Ø10.000 mm** (*** MEASURED BY
+#: *** `v30_m3508_shaft.py` ***). *** *** AND *** **THE THIRD COPY OF **A
+#: *** **FACT** IS **THE SIGNAL TO MAKE IT AN IMPORT** -- *** AND *** **THE
+#: *** **MEASUREMENT** IS **THE AUTHORITY**, *** NOT **THE PROSE** *** NOR
+#: *** **A LITERAL**. *** *** SEE
+#: *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+def the_m3508_shaft_d():
+    """THE M3508's OUTPUT SHAFT DIAMETER, mm -- *** READ FROM **THE
+    *** MEASUREMENT ARTEFACT***, *** NOT ASSUMED."""
+    with open(HERE / "_v30_m3508_shaft.json", encoding="utf-8") as fh:
+        return float(json.load(fh)["the_measured_shaft_diameter_mm"])
+
+#: *** (2026-12-05) *** AND *** **THE CROSSHOLE's TWO NUMBERS** *** **ARE
+#: *** *** **ALSO READ FROM **THE MEASUREMENT ARTEFACT** -- *** AND *** **NOT
+#: *** *** **FROM **A LITERAL** -- *** *** **BECAUSE *** **THEY ARE **THE SAME
+#: *** *** **KIND OF FACT** (*** A MEASUREMENT ***), *** *** **AND *** **THE
+#: *** *** **ARTEFACT IS **THE AUTHORITY***. *** *** SEE
+#: *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+def the_m3508_crosshole_d():
+    """THE M3508's CROSSHOLE DIAMETER, mm -- *** READ FROM **THE MEASUREMENT
+    ARTEFACT***, *** NOT ASSUMED."""
+    with open(HERE / "_v30_m3508_shaft.json", encoding="utf-8") as fh:
+        return float(json.load(fh)["the_measured_crosshole_diameter_mm"])
+
+
+def the_m3508_crosshole_depth():
+    """THE M3508's CROSSHOLE's DEPTH FROM **THE TIP**, mm -- *** READ FROM
+    **THE MEASUREMENT ARTEFACT***, *** NOT ASSUMED."""
+    with open(HERE / "_v30_m3508_shaft.json", encoding="utf-8") as fh:
+        return float(json.load(fh)["the_measured_crosshole_depth_from_tip_mm"])
+
 
 #: *** (2026-12-05) *** THE C620's ENVELOPE, mm, AND **THE C610's PROXY
 #: *** THAT **THE V27's ASSEMBLY** ACTUALLY USES** (*** SEE
@@ -127,6 +168,25 @@ def the_v30_machine_contract(base=None):
         base = the_base_contract()
     c = copy.deepcopy(base)
 
+    # *** (2026-12-05) *** AND *** **THE OVERLAY IS **A DELTA**, *** NOT **A COPY
+    # *** *** *** **OF **THE WHOLE CONTRACT**: *** *** **IT CARRIES **THE v27's
+    # *** *** *** **`m2006_*` KEYS** *** *** *** **IF IT DOES NOT STRIP THEM** *** *** ***
+    # *** *** *** **AND **THEN, **AT **THE LOAD BOUNDARY**, *** *** *** **WHEN **THE
+    # *** *** *** **RENAME RUNS OVER IT**, *** *** *** **THOSE COPIES BECOME **THE
+    # *** *** *** **SAME NEUTRAL NAMES** *** *** *** *** **AS **THE OVERLAY's OWN NEW
+    # *** *** *** **VALUES** *** *** *** *** **AND **WHICH OF **THE TWO WINS**
+    # *** *** *** **DEPENDS ON **THE ORDER** *** *** *** *** **-- **AND **IT **HAS
+    # *** *** *** **BEEN WRONG TWICE**, *** *** *** *** **AND **BOTH TIMES
+    # *** *** *** *** **SILENTLY***. *** *** *** *** *** AND *** **THE STRIP IS
+    # *** *** *** **THE FIX**: *** *** *** *** **AN OVERLAY **THAT **SPEAKS **ONLY
+    # *** *** *** *** **ABOUT **WHAT IT CHANGES** *** *** *** *** **CANNOT **CARRY
+    # *** *** *** *** **A STALE COPY** *** *** *** *** **AT ALL***. *** *** *** *** *** SEE
+    # *** *** *** [[a-duplicate-dict-key-is-a-defect-no-run-can-see]].
+    for _section in ("drive", "integration"):
+        for _k in list(c[_section].keys()):
+            if _k.startswith(("m2006_", "m3508_")):
+                del c[_section][_k]
+
     # ---- THE MOTOR ------------------------------------------------
     drive = dict(c["drive"])
     drive["motor_model"] = "DJI RoboMaster M3508 P19"
@@ -138,26 +198,46 @@ def the_v30_machine_contract(base=None):
     for _k in list(drive.keys()):
         if _k.startswith("m2006_"):
             del drive[_k]
-    drive["m3508_total_length_mm"] = M3508_TOTAL_LENGTH
-    drive["m3508_output_projection_mm"] = M3508_OUTPUT_PROJECTION
-    drive["m3508_output_shaft_diameter_mm"] = M3508_OUTPUT_SHAFT_D
-    drive["m3508_casing_radius_mm"] = the_m3508_case_r()
+    # *** (2026-12-05) *** AND *** **THE OVERLAY NOW SPEAKS **THE CAD's OWN
+    # *** **LANGUAGE**: *** *** **THE MOTOR-NEUTRAL KEYS**, *** *** **WHICH ARE
+    # *** *** *** **THE ONES **THE CAD READS** (*** `model_contract.py`'s
+    # *** *** *** `DRIVE_KEY_RENAME` / `INTEGRATION_KEY_RENAME` ***), *** *** **AND
+    # *** *** *** **NOT** *** `m3508_*`***. *** *** AND *** **THE REASON IS
+    # *** *** *** **THAT `DriveContract` IS **A FROZEN DATACLASS** *** WITH
+    # *** *** *** **NAMED FIELDS**: *** *** *** **A `m3508_*` KEY CANNOT ENTER
+    # *** *** *** **IT AT ALL***, *** *** *** **AND **THE OVERLAY's OWN COUPLING
+    # *** *** *** **NUMBERS WERE NESTED IN **A SUB-DICT** (*** `motor_shaft_interface`
+    # *** *** *** ***) *** WHICH *** **NOTHING READS** *** *** *** *** (*** THE CAD
+    # *** *** *** *** READS `integration["input_shaft_socket_diameter_mm"]` ***),
+    # *** *** *** **AND *** **A NESTED DICT IS **A THIRD COPY** *** *** *** *** **OF
+    # *** *** *** *** **A FACT** *** *** *** *** **THAT **THE CAD ALSO READS***.
+    # *** *** *** *** *** SEE [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    drive["motor_total_length_mm"] = M3508_TOTAL_LENGTH
+    drive["motor_output_projection_mm"] = M3508_OUTPUT_PROJECTION
+    drive["motor_output_shaft_diameter_mm"] = the_m3508_shaft_d()
+    drive["motor_crosshole_diameter_mm"] = the_m3508_crosshole_d()
+    drive["motor_crosshole_center_from_tip_mm"] = the_m3508_crosshole_depth()
     # *** AND **THE AXIAL PLACEMENT** MOVES, *** BECAUSE **THE M3508 IS
     # *** **33.60 mm LONGER** *** AND **THE MOTOR's TIP STAYS WHERE IT WAS**
     # *** *** (*** IT **DRIVES THE BEVEL PAIR** ***), *** SO **THE MOTOR's
     # *** *** BACK GOES **33.60 mm FURTHER DOWN***. *** *** SEE
     # *** *** [[the-m3508-swap-has-three-blockers-the-impact-doc-missed]].
-    drive["m3508_output_tip_z_mm"] = float(drive["m2006_output_tip_z_mm"]) \
+    drive["motor_output_tip_z_mm"] = float(drive["m2006_output_tip_z_mm"]) \
         if "m2006_output_tip_z_mm" in drive else -37.2
     c["drive"] = drive
 
     # ---- THE ESC --------------------------------------------------
     drive["esc_model"] = "DJI RoboMaster C620"
     drive["esc_size_mm"] = list(C620_SIZE_MM)
-    drive["esc_replaces_c610_proxy_size_mm"] = list(C610_PROXY_SIZE_MM)
 
     # ---- THE CHAMBER's WALL --------------------------------------
     integration = dict(c["integration"])
+    # *** AND *** **THE C610's PROXY SIZE** *** **IS **AN INTEGRATION FACT** (*** IT
+    # *** *** **DESCRIBES **THE PART **THE v27's ASSEMBLY** *** *** **ACTUALLY
+    # *** *** **DRAWS** ***), *** *** **NOT **A DRIVE FIELD** -- *** AND *** **A
+    # *** *** **DRIVE FIELD** *** *** **WOULD BE REJECTED** *** *** **BY **THE
+    # *** *** **DATACLASS** *** *** *** **AS **AN UNKNOWN KEY***.
+    integration["esc_replaces_c610_proxy_size_mm"] = list(C610_PROXY_SIZE_MM)
     integration["chamber_inner_radius_mm"] = CHAMBER_INNER_R_NEW
     integration["chamber_outer_radius_mm"] = (
         CHAMBER_INNER_R_NEW + CHAMBER_WALL_THICKNESS)
@@ -168,6 +248,50 @@ def the_v30_machine_contract(base=None):
     # *** AND **IT IS RECORDED AS **A DECISION**, *** NOT LEFT TO BE
     # *** *** INFERRED. *** *** SEE [[v29-spool-cannot-hold-the-travel]].
     integration["spool_owner"] = "the v27's own spool (r 10.25 mm)"
+
+    # ---- THE COUPLING's NUMBERS, **AT **THE KEYS **THE CAD READS** ----
+    # *** (2026-12-05) *** AND *** **THIS IS **THE POINT OF **THE WHOLE
+    # *** **EXERCISE**: *** *** **THE CAD READS
+    # *** *** *** `integration["input_shaft_socket_diameter_mm"]` *** AND *** *** **THE
+    # *** *** *** `motor_shaft_interface` SUB-DICT** *** *** *** **IS READ BY
+    # *** *** *** **NOTHING***. *** *** AND *** **THE TWO SETS OF NUMBERS** *** *** **
+    # *** *** *** **MUST NOT DRIFT APART**, *** *** *** **SO *** **THE SUB-DICT**
+    # *** *** *** **IS BUILT **FROM **THE SAME VALUES** *** *** *** **RATHER THAN
+    # *** *** *** **WRITTEN BY HAND***. *** *** SEE
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _sh = the_shaft_artefact()
+    integration["motor_casing_diameter_mm"] = 2.0 * the_m3508_case_r()
+    integration["motor_d_flat_from_axis_mm"] = float(
+        _sh["the_measured_d_flat_from_the_axis_mm"])
+    integration["input_shaft_socket_diameter_mm"] = float(
+        _sh["the_new_socket_diameter_mm"])
+    integration["input_shaft_socket_flat_from_axis_mm"] = float(
+        _sh["the_new_socket_flat_from_axis_mm"])
+    integration["input_shaft_socket_depth_mm"] = float(
+        _sh["the_new_socket_depth_mm"])
+    integration["input_shaft_cross_pin_diameter_mm"] = float(
+        _sh["the_new_cross_pin_diameter_mm"])
+    integration["input_shaft_cross_pin_hole_diameter_mm"] = float(
+        _sh["the_new_input_pin_hole_diameter_mm"])
+    # *** AND *** **THE PIN's LENGTH** -- *** THE v27's IS 16.0 mm, *** AND *** **THE
+    # *** *** **M3508's SHAFT IS **Ø10 mm** (*** r 5 ***), *** AND *** **THE PIN
+    # *** *** **MUST SPAN **THE SHAFT** *** *** **AND **PROTRUDE FOR **THE
+    # *** *** **RETAINER***, *** *** **SO IT MUST BE **RE-SIZED** *** AND *** *** **IT
+    # *** *** **IS **THE **UNMEASURED** ONE** *** *** *** **-- *** *** **AND **THE
+    # *** *** **ARTEFACT** *** *** *** **DOES NOT CARRY IT**, *** *** *** **SO *** **IT
+    # *** *** *** **STAYS AT **THE v27's VALUE** *** *** *** **AND **THAT IS
+    # *** *** *** **RECORDED AS **AN OPEN ITEM** *** *** *** **BELOW***.
+    integration["input_shaft_cross_pin_length_mm"] = 16.0
+    integration["input_shaft_cross_pin_length_status"] = (
+        "NOT MEASURED: the M3508's shaft is 10 mm across, so the pin's "
+        "length must be re-sized to span the shaft and protrude for the "
+        "retainer; the v27's 16.0 mm is carried over unchanged and is "
+        "therefore NOT a verified number")
+    # *** AND *** **THE COLLAR**, *** WHICH **SITS BELOW **THE SOCKET** *** AND *** **WHOSE
+    # *** *** **DIAMETER** *** **IS **THE v27's OWN** (*** Ø15.0 ***) *** AND *** **WHICH
+    # *** *** **MUST CLEAR **THE M3508's CASING** (*** r 67.38 ***) *** -- *** *** **AND
+    # *** *** *** **IT DOES, BY A LONG WAY***.
+    integration["input_shaft_collar_diameter_mm"] = 15.0
 
     # ---- THE MOUNTING INTERFACE ------------------------------------
     # *** (2026-12-05) *** AND **THIS IS **THE THIRD FINDING** OF **THE

@@ -498,19 +498,19 @@ def build_drive_module(
     components: dict[str, cq.Shape] = {"removable_motor_plate": plate}
     motor_names: list[str] = []
     integration = contract.integration
-    motor_tip_z = float(contract.drive.m2006_output_tip_z_mm)
-    motor_projection = float(contract.drive.m2006_output_projection_mm)
+    motor_tip_z = float(contract.drive.motor_output_tip_z_mm)
+    motor_projection = float(contract.drive.motor_output_projection_mm)
     motor_face_z = motor_tip_z - motor_projection
-    motor_back_z = motor_tip_z - float(contract.drive.m2006_total_length_mm)
+    motor_back_z = motor_tip_z - float(contract.drive.motor_total_length_mm)
     crosshole_z = motor_tip_z - float(
-        contract.drive.m2006_crosshole_center_from_tip_mm
+        contract.drive.motor_crosshole_center_from_tip_mm
     )
-    motor_radius = float(integration["m2006_motor_casing_diameter_mm"]) / 2.0
-    motor_shaft_radius = float(contract.drive.m2006_output_shaft_diameter_mm) / 2.0
-    motor_d_flat_from_axis = float(integration["m2006_motor_d6_flat_from_axis_mm"])
-    motor_crosshole_radius = float(contract.drive.m2006_crosshole_diameter_mm) / 2.0
-    pin_radius = float(integration["m2006_input_shaft_cross_pin_diameter_mm"]) / 2.0
-    pin_length = float(integration["m2006_input_shaft_cross_pin_length_mm"])
+    motor_radius = float(integration["motor_casing_diameter_mm"]) / 2.0
+    motor_shaft_radius = float(contract.drive.motor_output_shaft_diameter_mm) / 2.0
+    motor_d_flat_from_axis = float(integration["motor_d_flat_from_axis_mm"])
+    motor_crosshole_radius = float(contract.drive.motor_crosshole_diameter_mm) / 2.0
+    pin_radius = float(integration["input_shaft_cross_pin_diameter_mm"]) / 2.0
+    pin_length = float(integration["input_shaft_cross_pin_length_mm"])
     for axis in axes:
         name = f"removable_M2006_{axis.axis_index:02d}"
         motor = _vertical_cylinder(axis.motor_center, motor_radius, motor_back_z, motor_face_z)
@@ -685,28 +685,28 @@ def build_fixed_base(
         tuple(float(value) for value in bounds)
         for bounds in contract.integration["spool_axial_ranges_mm"]
     )
-    motor_tip_z = float(contract.drive.m2006_output_tip_z_mm)
-    motor_projection = float(contract.drive.m2006_output_projection_mm)
+    motor_tip_z = float(contract.drive.motor_output_tip_z_mm)
+    motor_projection = float(contract.drive.motor_output_projection_mm)
     socket_start_z = motor_tip_z - float(
-        contract.integration["m2006_input_shaft_socket_depth_mm"]
+        contract.integration["input_shaft_socket_depth_mm"]
     )
     input_shaft_collar_end_z = input_bearing_ranges[0][0] - float(
-        contract.integration["m2006_input_shaft_collar_bearing_clearance_mm"]
+        contract.integration["input_shaft_collar_bearing_clearance_mm"]
     )
     motor_crosshole_z = motor_tip_z - float(
-        contract.drive.m2006_crosshole_center_from_tip_mm
+        contract.drive.motor_crosshole_center_from_tip_mm
     )
     input_collar_radius = float(
-        contract.integration["m2006_input_shaft_collar_diameter_mm"]
+        contract.integration["input_shaft_collar_diameter_mm"]
     ) / 2.0
     motor_socket_radius = float(
-        contract.integration["m2006_input_shaft_socket_diameter_mm"]
+        contract.integration["input_shaft_socket_diameter_mm"]
     ) / 2.0
     motor_socket_flat_from_axis = float(
-        contract.integration["m2006_input_shaft_socket_flat_from_axis_mm"]
+        contract.integration["input_shaft_socket_flat_from_axis_mm"]
     )
     crosshole_clearance = float(
-        contract.integration["m2006_input_shaft_cross_pin_hole_diameter_mm"]
+        contract.integration["input_shaft_cross_pin_hole_diameter_mm"]
     ) / 2.0
     input_post_outer = float(contract.integration["input_support_post_outer_radius_mm"])
     input_post_inner = float(contract.integration["input_support_post_inner_radius_mm"])

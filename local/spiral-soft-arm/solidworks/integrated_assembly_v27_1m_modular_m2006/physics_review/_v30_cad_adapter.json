@@ -1,0 +1,141 @@
+{
+  "the_ok": true,
+  "the_n_checks": 21,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE v27's CONTRACT MUST NOT BE TOUCHED: *** the adapter renames the keys in ITS OWN COPY, and the file on disk is the v27's own contract, which belongs to a different candidate with its own verification",
+      "the_expect": "the v27's contract still carries its own m2006_ keys",
+      "the_got": "it does: True",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** EVERY MOTOR-SPECIFIC KEY MUST BE **RENAMED**: *** a contract with both `m2006_*` and `motor_*` is a contract with two motors in it",
+      "the_expect": "no m2006_ key survives",
+      "the_got": "the surviving keys are []",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** EVERY RENAMED KEY MUST **BE PRESENT**: *** the CAD reads all of them, and a missing one is a KeyError at build time",
+      "the_expect": "every renamed key is present",
+      "the_got": "the missing keys are []",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE DATACLASS MUST BE **RENAMED TOO**: *** the CAD reads a `V27Contract`, not a dict, and the dataclass's own fields were named after the M2006 -- so the rename has to reach the TYPE, or the adapter's output is unusable",
+      "the_expect": "the dataclass carries NO m2006_ field (the rename reached the type)",
+      "the_got": "the dataclass carries 0 m2006_ fields",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE DATACLASS MUST CARRY **THE MOTOR-NEUTRAL NAMES**: *** the rename must reach the TYPE, not only the dict",
+      "the_expect": "the dataclass carries the motor_ fields",
+      "the_got": "the dataclass carries ['motor_count', 'motor_crosshole_center_from_tip_mm', 'motor_crosshole_diameter_mm', 'motor_model', 'motor_output_projection_mm', 'motor_output_shaft_diameter_mm', 'motor_output_tip_z_mm', 'motor_total_length_mm']",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SOCKET MUST **FIT **THE MOTOR's SHAFT**: *** the socket's bore must be bigger than the shaft, or the motor cannot go in",
+      "the_expect": "the socket is bigger than the shaft",
+      "the_got": "the socket is Ø10.200 and the shaft is Ø10.000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE PIN MUST **FIT **THE MOTOR's CROSSHOLE**: *** the pin's diameter must be smaller than the motor's own hole",
+      "the_expect": "the pin is smaller than the hole",
+      "the_got": "the pin is Ø2.300 and the hole is Ø2.500",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SOCKET's FLAT MUST BE **AT OR BEYOND **THE MOTOR's FLAT**: *** `_flat_cut` removes everything beyond the flat, so the bore is `circle(r) AND (x <= flat)` -- the socket's flat has to be at or beyond the shaft's flat, or the socket cuts the shaft's own flat away and the motor cannot be inserted",
+      "the_expect": "the socket's flat is at or beyond the motor's flat",
+      "the_got": "the socket's flat is 2.200 and the motor's is 2.100",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SOCKET MUST BE **DEEP ENOUGH FOR **THE CROSSHOLE**: *** the hole is 10.000 mm from the tip and the socket is 14.000 mm deep -- a socket shallower than the hole would put the pin through the socket's end",
+      "the_expect": "the socket is deeper than the hole's depth",
+      "the_got": "the socket is 14.000 and the hole is at 10.000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** EVERY RENAMED KEY MUST BE **READ FROM **THE SECTION **IT IS IN** ***: *** the section is NOT a matter of taste -- *** THE CAD READS `drive` **AS THE DATACLASS** *** AND `integration` **AS A DICT**, *** AND *** **A VALUE IN **THE WRONG SECTION IS **NEVER READ AT ALL** *** AND *** **SAYING NOTHING***",
+      "the_expect": "every renamed key is read from the section it is in",
+      "the_got": "the misfiled keys are []",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** EVERY RENAMED KEY MUST ACTUALLY BE **READ** BY **THE CAD**: *** a renamed key that nothing reads is a rename for nothing -- the new name must be READ SOMEWHERE, or the contract's value is a dead letter",
+      "the_expect": "every renamed key is read somewhere",
+      "the_got": "the unread keys are []",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE OLD MOTOR-SPECIFIC NAME MUST NOT BE **READ ANYMORE**: *** if the CAD still reads `m2006_*`, it reads the v27's OWN FILE for that number and the swap does nothing -- and the contract's new number is ignored",
+      "the_expect": "no old name is read anywhere",
+      "the_got": "the still-read old names are []",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CHAMBER's INNER WALL MUST BE **THE DECIDED ONE** (*** r 138.0 mm ***): *** the CAD has the wall as a LITERAL in `drive_and_base.py` (*** `_vertical_ring(..., 132.0, 128.0, ...)` ***), and the wall is not in the v27's contract at all",
+      "the_expect": "the wall is 138.0 mm in the adapted contract",
+      "the_got": "the wall is 138.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the v27's OWN M2006 numbers (*** a Ø6.2 socket for a Ø6.0 shaft ***) must NOT satisfy the M3508 -- otherwise the adapter would prove nothing",
+      "the_expect": "the v27's socket does NOT fit the M3508's shaft",
+      "the_got": "the v27's socket is Ø6.2 and the shaft is Ø10.000",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ROLL LAW MUST BE **CARRIED INTO **THE CONTRACT**: *** the motor's roll is fixed by its own crosshole, and the CAD has to place the motor at that roll -- see the-m3508-roll-is-a-law-not-a-sweep",
+      "the_expect": "the roll law is recorded",
+      "the_got": "recorded: True",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE OVERLAY MUST REACH **THE CAD's OWN CONTRACT OBJECT**: *** the CAD reads a `V27Contract`, and a dict that looks right proves nothing about what the CAD will see",
+      "the_expect": "the loaded contract carries the M3508's shaft diameter",
+      "the_got": "the loaded contract's shaft is Ø10.000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SOCKET **THE CAD WILL CUT** MUST BE **THE M3508's**: *** this is the number that decides whether the motor goes in at all",
+      "the_expect": "the socket is 10.2 mm",
+      "the_got": "the socket is 10.200 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE v27's OWN CONTRACT MUST STILL LOAD **AND BE UNCHANGED**: *** the rename is at the load boundary, and the v27 is a different candidate with its own verification -- the rename must not disturb it",
+      "the_expect": "the v27's own socket is 6.2 mm and its shaft is 6.0 mm",
+      "the_got": "the socket is 6.200 mm and the shaft is 6.000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** NO MOTOR-SPECIFIC NAME MAY SURVIVE **THE LOAD**: *** a contract carrying `m2006_*` and `motor_*` side by side is a contract with two motors in it -- and one of them is a fact nothing reads",
+      "the_expect": "no motor-specific name survives",
+      "the_got": "the survivors are [] and []",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL **FOR **THE MERGE**: *** an overlay that carries **THE v27's OWN SOCKET** (*** Ø6.2 ***) must OVERRIDE the base -- and it must ACTUALLY WIN, not be silently dropped by the rename",
+      "the_expect": "the stale overlay wins with Ø6.2 mm",
+      "the_got": "the stale overlay gives Ø6.200 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** AN UNKNOWN DRIVE KEY MUST BE **A LOUD FAILURE**: *** the dataclass is frozen with named fields, and a key it does not define would otherwise be dropped silently -- and the overlay's numbers would never reach the CAD, with nothing saying so",
+      "the_expect": "the load raises",
+      "the_got": "the load raised: True",
+      "the_pass": true
+    }
+  ],
+  "the_renamed_drive_keys": 6,
+  "the_renamed_integration_keys": 10,
+  "the_socket_diameter_mm": 10.2,
+  "the_cross_pin_diameter_mm": 2.3,
+  "the_motor_shaft_diameter_mm": 10.0,
+  "the_chamber_inner_r_mm": 138.0,
+  "the_dataclass_fields_to_rename": [],
+  "the_verdict": "the rename is the whole job: 21 keys in two files, one table, and the dataclass has to be renamed in the same change"
+}

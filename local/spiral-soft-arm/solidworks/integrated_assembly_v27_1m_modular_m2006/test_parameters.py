@@ -70,16 +70,16 @@ class V27ParameterContractTests(unittest.TestCase):
     def test_integrated_motor_input_shaft_and_seal_fits_are_explicitly_reviewed(self) -> None:
         _, contract = self.get_contract()
         integration = contract.integration
-        socket = integration["m2006_input_shaft_socket_diameter_mm"]
-        collar = integration["m2006_input_shaft_collar_diameter_mm"]
+        socket = integration["input_shaft_socket_diameter_mm"]
+        collar = integration["input_shaft_collar_diameter_mm"]
         collar_bearing_clearance = integration[
-            "m2006_input_shaft_collar_bearing_clearance_mm"
+            "input_shaft_collar_bearing_clearance_mm"
         ]
-        socket_depth = integration["m2006_input_shaft_socket_depth_mm"]
-        motor_flat = integration["m2006_motor_d6_flat_from_axis_mm"]
-        socket_flat = integration["m2006_input_shaft_socket_flat_from_axis_mm"]
-        pin = integration["m2006_input_shaft_cross_pin_diameter_mm"]
-        pin_hole = integration["m2006_input_shaft_cross_pin_hole_diameter_mm"]
+        socket_depth = integration["input_shaft_socket_depth_mm"]
+        motor_flat = integration["motor_d_flat_from_axis_mm"]
+        socket_flat = integration["input_shaft_socket_flat_from_axis_mm"]
+        pin = integration["input_shaft_cross_pin_diameter_mm"]
+        pin_hole = integration["input_shaft_cross_pin_hole_diameter_mm"]
         fixed_shaft = integration["fixed_shaft_diameter_mm"]
         seal = integration["pressure_seal_dimensions_mm"]
         self.assertEqual(socket, 6.2)
