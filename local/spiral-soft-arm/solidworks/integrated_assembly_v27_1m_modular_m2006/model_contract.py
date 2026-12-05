@@ -271,6 +271,18 @@ def load_contract(path: Path | None = None,
             merged = dict(raw.get(section, {}))
             merged.update(_ov.get(section, {}))
             raw[section] = merged
+        # *** (2026-12-05) *** AND *** **THE **TOP-LEVEL **KEYS **ARE **MERGED
+        # *** *** **TOO**: *** *** **THE OVERLAY **CARRIES **`candidate_id`** (***
+        # *** *** **AND **`release_status`**), *** *** **BUT **THE MERGE **ONLY
+        # *** *** **COVERED **`drive`** AND **`integration`** *** *** *** *** *** -- *** *** *** *** *** AND
+        # *** *** *** *** *** **SO *** **THE **STAMP **KEPT **SAYING **"V27-1M-M2006"
+        # *** *** *** *** *** **WHILE **THE **GEOMETRY **HELD **AN M3508** *** *** *** *** ***. *** *** *** *** *** A
+        # *** *** *** *** *** **STAMP **THAT **DISAGREES **WITH **THE **GEOMETRY **IS
+        # *** *** *** *** *** **WORSE **THAN **NO **STAMP** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
+        for key in ("candidate_id", "release_status"):
+            if key in _ov:
+                raw[key] = _ov[key]
         # *** AND *** **THE MOTOR-SPECIFIC NAMES ARE **DROPPED** *** AFTER **THE
         # *** *** *** **MERGE** -- *** *** *** **SO **THE CONTRACT CANNOT CARRY **A
         # *** *** *** **FACT UNDER **A NAME NOTHING READS***.

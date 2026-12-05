@@ -200,6 +200,16 @@ def the_v30_machine_contract(base=None):
 
     # ---- THE MOTOR ------------------------------------------------
     drive = dict(c["drive"])
+    # *** (2026-12-05) *** AND *** **THE CANDIDATE's ID **MUST **FOLLOW **THE
+    # *** *** **MOTOR**: *** *** **THE **v27's OWN ID IS "V27-1M-M2006", *** *** **AND
+    # *** *** **THE **OVERLAY **LEAVES **IT **ALONE** (*** IT **CARRIES **THE **KEY,
+    # *** *** **BUT **NOT **THE **VALUE ***) *** *** *** *** *** -- *** *** **AND *** *** *** *** *** THAT
+    # *** *** *** *** *** MEANS **EVERY **ARTEFACT **STAMPED "V27-1M-M2006" *** *** *** *** *** **WOULD
+    # *** *** *** *** *** **HOLD **AN **M3508** *** *** *** *** ***, *** *** *** *** *** AND *** *** *** *** *** **A
+    # *** *** *** *** *** **STAMP **THAT **DISAGREES **WITH **THE **GEOMETRY **IS
+    # *** *** *** *** *** **WORSE **THAN **NO **STAMP** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
+    c["candidate_id"] = "V27-1M-M3508"
     drive["motor_model"] = "DJI RoboMaster M3508 P19"
     drive["motor_count"] = int(drive.get("motor_count", 3))
     # *** AND **THE M2006's KEYS** ARE **REPLACED BY **THE M3508's**, *** NOT

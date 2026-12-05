@@ -166,8 +166,15 @@ def main() -> int:
     print("  THE V27 (read from its own contract and its own CAD):")
     print("    the motor's axis:        r %.4f mm (tangent %.1f, offset %.1f)"
           % (_r_motor_axis, _r_tangent, _t_offset))
-    print("    the chamber's inner wall: r %.1f mm  (a LITERAL in drive_and_base.py)"
-          % CHAMBER_INNER_R)
+    # *** (2026-12-05) *** AND *** **THE LABEL **IS **CORRECTED**: *** *** **THE
+    # *** *** **WALL **IS **A **CONTRACT NUMBER **NOW** (*** `drive_and_base.py`
+    # *** *** **READS **`chamber_inner_radius_mm`**), *** *** **NOT **A **LITERAL
+    # *** *** **IN **THE **CAD** *** *** *** *** *** -- *** *** **AND *** *** **THE
+    # *** *** **STALE **LABEL **HID **A **REAL **RISK**: *** *** **A **READER
+    # *** *** **WOULD **LOOK **FOR **A **LITERAL **THAT **IS **NOT **THERE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
+    print("    the chamber's inner wall: r %.1f mm  (a CONTRACT NUMBER, and the "
+          "v27's own is r 128.0)" % CHAMBER_INNER_R)
     print("    the spool:                core r %.2f, effective r %.2f"
           % (_r_spool_contract, _r_spool))
     print("    the M3508's casing:       r %.3f mm (STEP-measured)" % _r_case)
