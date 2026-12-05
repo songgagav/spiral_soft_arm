@@ -1,0 +1,30 @@
+{
+  "the_note": "COMPUTED by v30_short_arm_contract.py: the short arm is a SECOND INSTANCE of the paper's spiral at the v27's own measured joint angle, and its segmentation is SEARCHED on its own solid -- the tip's integrity is a function of the arm, not of the long arm.",
+  "the_candidate_id": "V30-SHORT-M2006",
+  "the_unit_count": 30,
+  "the_length_mm": 543.8562,
+  "the_joint_angle_deg": 30.918498,
+  "the_motor": "DJI RoboMaster M2006 P36",
+  "the_segment_count": 4,
+  "the_split_unit_indices": [
+    4,
+    8,
+    13
+  ],
+  "the_split_unit_offsets_mm": [
+    0.0,
+    -10.0,
+    -6.0
+  ],
+  "the_built_heights_mm": [
+    148.1524,
+    152.4274,
+    133.2265,
+    146.05
+  ],
+  "the_tallest_mm": 152.4274,
+  "the_bed_z_mm": 256.0,
+  "the_tip_integrity_sound_boundaries": 45,
+  "the_tip_integrity_measured_boundaries": 156,
+  "the_inherits_the_v27s_chamber_and_cover": true
+}

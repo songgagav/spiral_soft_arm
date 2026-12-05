@@ -131,11 +131,14 @@ def the_drive_margin(tip_n, unit_count, usable_nm, spool_radius_mm):
 def the_segment_count(length_mm, bed_z, engagement_mm):
     """THE **NUMBER **OF **PRINT **SEGMENTS **A **LENGTH **NEEDS** *** *** *** *** *** -- *** THE
     *** **ARITHMETIC **BOUND**, *** **FROM `v30_x1c_segmentation.py`** *** *** *** *** ***.
+
+    *** *** *** *** *** AND *** **THE **BOUND **IS `(N - 1) x (bed - engagement) + bed` ***
+    # *** *** *** *** *** **-- *** **THE **LOWER **SEGMENTs **CARRY **THE **MALE
+    # *** *** *** *** *** **DOVETAIL's **12 mm**, *** **AND **THE **LAST **ONE **DOES NOT** *** *** *** *** ***.
     """
-    reach = 0.0
     count = 1
     while True:
-        reach = count * (bed_z - engagement_mm) + bed_z
+        reach = (count - 1) * (bed_z - engagement_mm) + bed_z
         if reach >= length_mm:
             return count
         count += 1

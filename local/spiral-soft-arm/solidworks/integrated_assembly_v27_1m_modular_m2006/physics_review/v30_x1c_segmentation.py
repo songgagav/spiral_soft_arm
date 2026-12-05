@@ -296,6 +296,121 @@ def the_chain(candidates, segment_count, bed_z, engagement_mm, length, tip_ok):
     return (best_chain, ranges, heights), feasible_last
 
 
+def the_search(contract, bed_z=None, verbose=True, segment_counts=None):
+    """*** THE **SEARCH **ON **AN **ARBITRARY **ARM** *** *** *** *** *** -- *** AND **IT
+    *** **IS **A **FUNCTION**, *** **NOT **A **SCRIPT** *** *** *** *** ***.
+
+    *** *** *** *** *** AND *** **IT **IS **A **FUNCTION** *** **BECAUSE **THE **TIP's
+    # *** *** *** *** *** **INTEGRITY **IS **A **FUNCTION **OF **THE **ARM** *** (*** THE **SHORT
+    # *** *** *** *** *** **ARM **IS **A **DIFFERENT **SPIRAL**, *** **AND **ITS **TIP **IS
+    # *** *** *** *** *** **A **DIFFERENT **SOLID** ***) *** *** *** *** *** -- *** **SO **THE
+    # *** *** *** *** *** **SEARCH **CANNOT **BE **A **ONE-OFF** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-cell-law-is-the-law-that-fits-the-author]] *** *** *** *** ***.
+    """
+    bed_z = THE_PRINTER_BED_MM[2] if bed_z is None else float(bed_z)
+    segment_counts = THE_SEGMENT_COUNTS if segment_counts is None \
+        else tuple(segment_counts)
+    engagement = float(contract.arm.dovetail.engagement_mm)
+    length = float(contract.arm.nominal_length_mm)
+    unit_count = int(contract.arm.unit_count)
+
+    body, planes = the_body(contract)
+    candidates = the_candidates(planes, unit_count, length)
+    grid = []
+    # *** **THE **GRID **STARTS **BELOW **THE **MIDDLE**, *** **BECAUSE **THE **TIP
+    # *** *** *** *** *** **IS **THE **ONLY **PLACE **THE **INTEGRITY **CAN **FAIL** *** *** *** *** ***.
+    _floor = 0.30 * length
+    for z, unit, offset in candidates:
+        if z < _floor:
+            continue
+        row = the_tip_verdict(body, contract, z, engagement)
+        row["the_unit"] = unit
+        row["the_offset_mm"] = offset
+        grid.append(row)
+        if verbose:
+            why = []
+            if not row["the_one_solid"]:
+                why.append("%d solids" % row["the_solid_count"])
+            if not row["the_socket_is_interior"]:
+                why.append("the socket removed only %.0f%% of itself -- it is "
+                           "WIDER THAN THE ARM"
+                           % (100.0 * row["the_removal_ratio"]))
+            print("     the unit %2d, the offset %+5.1f -> z %8.3f : %s"
+                  % (unit, offset, z, "OK" if row["the_ok"]
+                     else "*** FAIL: %s ***" % "; ".join(why)))
+    if verbose:
+        print()
+
+    _tip_verdicts = {round(row["the_z_mm"], 4): row["the_ok"] for row in grid}
+
+    def _tip_ok(z):
+        return bool(_tip_verdicts.get(round(float(z), 4), False))
+
+    results = []
+    for count in segment_counts:
+        reach = the_max_reachable_length(count, bed_z, engagement)
+        if reach < length:
+            results.append({"the_segment_count": count,
+                            "the_feasible_count": 0,
+                            "the_void_by": "the arithmetic: the bed reaches "
+                                           "%.1f mm" % reach,
+                            "the_best": None})
+            if verbose:
+                print("     %d segments: VOID by the arithmetic (the bed reaches "
+                      "%.1f mm, the arm is %.1f mm)" % (count, reach, length))
+            continue
+        if not _tip_verdicts:
+            results.append({"the_segment_count": count,
+                            "the_feasible_count": 0,
+                            "the_void_by": "the tip's integrity",
+                            "the_best": None})
+            if verbose:
+                print("     %d segments: VOID -- no last boundary keeps the tip "
+                      "sound" % count)
+            continue
+        found, feasible_last = the_chain(candidates, count, bed_z, engagement,
+                                          length, _tip_ok)
+        if found is None:
+            results.append({"the_segment_count": count,
+                            "the_feasible_count": 0,
+                            "the_void_by": "no chain",
+                            "the_best": None})
+            if verbose:
+                print("     %d segments: NO chain satisfies the height law AND "
+                      "the tip's integrity" % count)
+            continue
+        chain, ranges, heights = found
+        if verbose:
+            print("     %d segments: FEASIBLE (%d last boundaries qualify)"
+                  % (count, feasible_last))
+            print("        the boundaries: %s"
+                  % ", ".join("unit %d @ %+.1f -> z %.3f"
+                              % (c[1], c[2], c[0]) for c in chain))
+            print("        the built heights: %s"
+                  % ", ".join("%.3f" % h for h in heights))
+            print("        the tallest: %.3f mm (the bed is %.1f mm)"
+                  % (max(heights), bed_z))
+        results.append({
+            "the_segment_count": count,
+            "the_feasible_count": feasible_last,
+            "the_boundaries": [
+                {"the_unit": c[1], "the_offset_mm": c[2],
+                 "the_z_mm": round(c[0], 4)} for c in chain],
+            "the_unit_ranges": [[1] + [int(c[1]) for c in chain]],
+            "the_heights_mm": [round(h, 4) for h in heights],
+            "the_tallest_mm": round(max(heights), 4),
+            "the_best": True,
+        })
+    if verbose:
+        print()
+    return {
+        "the_body_volume_mm3": round(body.Volume(), 3),
+        "the_grid": grid,
+        "the_results": results,
+        "the_bed_z_mm": bed_z,
+    }
+
+
 def main() -> int:
     contract = mct.load_contract()
     engagement = float(contract.arm.dovetail.engagement_mm)
@@ -352,27 +467,15 @@ def main() -> int:
     print("     the total overflow: %.3f mm" % own_over)
     print()
 
-    # ---------- (3) THE TIP's INTEGRITY, MEASURED ON A GRID ----------
+    # ---------- (3) THE **SEARCH**, AS A **FUNCTION** ---------- *** *** *** *** ***
+    # *** *** *** *** *** AND *** **THE **SEARCH **IS **A **FUNCTION** *** **SO **THE
+    # *** *** *** *** *** **SHORT **ARM **CAN **RUN **THE **IDENTICAL **LAW **ON **ITS
+    # *** *** *** *** *** **OWN **SPIRAL** *** *** *** *** *** -- *** **THE **TIP's
+    # *** *** *** *** *** **INTEGRITY **IS **A **FUNCTION **OF **THE **ARM** *** *** *** *** ***.
     print("  THE TIP's INTEGRITY vs THE LAST BOUNDARY (measured on the built solid):")
-    candidates = the_candidates(planes, unit_count, length)
-    grid = []
-    for z, unit, offset in candidates:
-        if z < 600.0:
-            continue
-        row = the_tip_verdict(body, contract, z, engagement)
-        row["the_unit"] = unit
-        row["the_offset_mm"] = offset
-        grid.append(row)
-        why = []
-        if not row["the_one_solid"]:
-            why.append("%d solids" % row["the_solid_count"])
-        if not row["the_socket_is_interior"]:
-            why.append("the socket removed only %.0f%% of itself -- it is "
-                       "WIDER THAN THE ARM" % (100.0 * row["the_removal_ratio"]))
-        print("     the unit %2d, the offset %+5.1f -> z %8.3f : %s"
-              % (unit, offset, z, "OK" if row["the_ok"]
-                 else "*** FAIL: %s ***" % "; ".join(why)))
-    print()
+    search = the_search(contract, bed_z, verbose=True)
+    grid = search["the_grid"]
+    results = search["the_results"]
 
     ok_z = [row["the_z_mm"] for row in grid if row["the_ok"]]
     bad_rows = [row for row in grid if not row["the_ok"]]
@@ -384,69 +487,7 @@ def main() -> int:
     print("      (the script looks it up by z, not against a threshold)")
     print()
 
-    # *** **THE **VERDICT **IS **LOOKED **UP **BY **z** *** *** *** *** *** -- *** AND **IT
-    # *** **IS **NOT **MONOTONE** *** *** *** *** ***.
-    _tip_verdicts = {round(row["the_z_mm"], 4): row["the_ok"] for row in grid}
-
-    def _tip_ok(z):
-        return bool(_tip_verdicts.get(round(float(z), 4), False))
-
-    # ---------- (4) THE SEARCH ----------
-    print("  THE SEARCH:")
-    results = []
-    for count in THE_SEGMENT_COUNTS:
-        reach = the_max_reachable_length(count, bed_z, engagement)
-        if reach < length:
-            print("     %d segments: VOID by the arithmetic (the bed reaches "
-                  "%.1f mm, the arm is %.1f mm)" % (count, reach, length))
-            results.append({"the_segment_count": count,
-                            "the_feasible_count": 0,
-                            "the_void_by": "the arithmetic: the bed reaches "
-                                           "%.1f mm" % reach,
-                            "the_best": None})
-            continue
-        if not _tip_verdicts:
-            print("     %d segments: VOID -- no last boundary keeps the tip "
-                  "sound" % count)
-            results.append({"the_segment_count": count,
-                            "the_feasible_count": 0,
-                            "the_void_by": "the tip's integrity",
-                            "the_best": None})
-            continue
-        found, feasible_last = the_chain(candidates, count, bed_z, engagement,
-                                          length, _tip_ok)
-        if found is None:
-            print("     %d segments: NO chain satisfies the height law AND the "
-                  "tip's integrity" % count)
-            results.append({"the_segment_count": count,
-                            "the_feasible_count": 0,
-                            "the_void_by": "no chain",
-                            "the_best": None})
-            continue
-        chain, ranges, heights = found
-        print("     %d segments: FEASIBLE (%d last boundaries qualify)"
-              % (count, feasible_last))
-        print("        the boundaries: %s"
-              % ", ".join("unit %d @ %+.1f -> z %.3f"
-                          % (c[1], c[2], c[0]) for c in chain))
-        print("        the built heights: %s"
-              % ", ".join("%.3f" % h for h in heights))
-        print("        the tallest: %.3f mm (the bed is %.1f mm)"
-              % (max(heights), bed_z))
-        results.append({
-            "the_segment_count": count,
-            "the_feasible_count": feasible_last,
-            "the_boundaries": [
-                {"the_unit": c[1], "the_offset_mm": c[2], "the_z_mm": round(c[0], 4)}
-                for c in chain],
-            "the_unit_ranges": [[1] + [int(c[1]) for c in chain]],
-            "the_heights_mm": [round(h, 4) for h in heights],
-            "the_tallest_mm": round(max(heights), 4),
-            "the_best": True,
-        })
-    print()
-
-    # ---------- (5) THE NEGATIVE CONTROL ----------
+    # ---------- (4) THE NEGATIVE CONTROL ---------- *** *** *** *** ***
     print("  THE NEGATIVE CONTROL -- THE LAWS MUST BE ABLE TO FAIL:")
     control_1 = len(bad_rows) > 0
     print("     (1) the tip boundaries the search must reject: %d of %d"
