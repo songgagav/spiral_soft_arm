@@ -393,6 +393,7 @@ def _the_electronics_service(contract):
 
 
 def the_process_document(contract) -> str:
+    import v30_service_steps_zh as _zh
     """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
     *** *** *** *** *** **MEASURED **AUDIT** *** *** *** *** ***.
     """
@@ -449,8 +450,9 @@ def the_process_document(contract) -> str:
         % (service["arm_removal_sweep"]["travel_mm"],
            service["arm_removal_sweep"]["minimum_clearance_mm"]))
     add("")
-    for index, step in enumerate(service["arm_module_removal_sequence"], 1):
-        add("%d. %s" % (index, step))
+    for index, (step, source) in enumerate(
+            _zh.the_steps(service["arm_module_removal_sequence"]), 1):
+        add("%d. %s（%s）" % (index, step, source))
     add("")
     add("**工具**：内六角扳手 M5（**%d 个**）；镊子或细杆（取 Ø3 mm 锁销）。"
         % counts.get("M5", 6))
@@ -473,12 +475,16 @@ def the_process_document(contract) -> str:
            service["drive_sweep_fixed_obstacle_count"],
            len(service["drive_sweep_collisions"])))
     add("")
-    for index, step in enumerate(service["drive_module_removal_sequence"], 1):
-        add("%d. %s" % (index, step))
+    for index, (step, source) in enumerate(
+            _zh.the_steps(service["drive_module_removal_sequence"]), 1):
+        add("%d. %s（%s）" % (index, step, source))
     add("")
-    add("**工具**：内六角扳手 M3（**%d 个**下服务板紧固件）；"
+    _lower = service["lower_cover_removal"]
+    add("**工具**：内六角扳手 M3（**%d 个**下服务板紧固件，"
+        "**每片 4 个**；**注意这和包覆面板上的 %d 个 M3 孔是两回事**）；"
         "拔销工具（Ø6 轴销 + Ø6 孔销）"
-        % counts.get("M3", 24))
+        % (_lower["independent_fastener_removal_required"],
+           counts.get("M3", 0)))
     add("**扭矩**：M3 = %.1f N·m。"
         % THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"])
     add("")
@@ -506,13 +512,10 @@ def the_process_document(contract) -> str:
             for label in ("positive_z", "negative_z"):
                 hits = entry["the_ways_out"][label]
                 row.append("、".join(
-                    h["the_part"].replace("v24_", "").replace("v25_", "")
-                    .replace("v27_C610_controller_", "")
-                    .replace("v30_C620_controller_", "")
-                    .replace("_backing", "") for h in hits[:2]) or "通")
+                    _zh.the_component(h["the_part"])
+                    for h in hits[:2]) or "通")
             add("| %s | %s | %s |"
-                % (entry["the_board"].replace("v27_C610_controller_", "")
-                   .replace("v30_C620_controller_", ""),
+                % (_zh.the_component(entry["the_board"]),
                    row[0], row[1]))
         add("")
         add("**所以答案是：没有「板级快拆」，也不需要。**"
@@ -629,11 +632,62 @@ def the_process_document(contract) -> str:
     # ---------- 5. THE SPOOL ----------
     add("## 5. 换湿侧线盘")
     add("")
-    add("**实测路径**：每路一条，%d 条。"
-        % len(service["spool_removal"]))
+    add("**实测路径**：每路一条，%d 条；"
+        "行程 **%.1f mm**，最小净距 **%.3f mm**，碰撞 %d 处。"
+        % (len(service["spool_removal"]),
+           service["spool_removal"][0]["travel_mm"],
+           service["spool_removal"][0]["minimum_clearance_mm"],
+           len(service["spool_removal"][0]["collisions"])))
     add("")
-    for index, step in enumerate(service["spool_removal_sequence"], 1):
-        add("%d. %s" % (index, step))
+    add("**扫掠方式**：%s（**沿线盘轴的连续拉伸**，"
+        "不是包围盒的近似）；**必须先卸掉拉索**（%s）。"
+        % ("沿线盘端面轮廓的连续轴向拉伸",
+           "是" if service["spool_removal"][0]["tendon_detached_required"]
+           else "否"))
+    add("")
+    add("**线盘的轴向定位**（决定它能怎么拆）：")
+    add("")
+    _wet = service["wet_spool_interface"]
+    add("| 项 | 值 |")
+    add("| --- | --- |")
+    add("| 轴向保持 | 一体成型的内侧台肩 + 可拆的外部卡簧 |")
+    add("| 中心孔 | Ø%.1f mm（圆形通孔） |" % _wet["bore_diameter_mm"])
+    add("| 内侧台肩 | Ø%.1f mm，宽 %.1f mm |"
+        % (_wet["inboard_shoulder_diameter_mm"],
+           _wet["inboard_shoulder_width_mm"]))
+    add("| 单边间隙 | %.2f mm |" % _wet["nominal_side_clearance_mm"])
+    add("| 径向驱动销 | Ø%.1f mm，销孔 Ø%.1f mm，长 %.1f mm |"
+        % (_wet["radial_drive_pin_diameter_mm"],
+           _wet["radial_drive_pin_hole_diameter_mm"],
+           _wet["radial_drive_pin_length_mm"]))
+    add("| 卡簧 | 外径 Ø%.1f mm，槽 Ø%.1f × %.1f mm |"
+        % (_wet["retainer_outer_diameter_mm"],
+           _wet["retainer_groove_diameter_mm"],
+           _wet["retainer_groove_width_mm"]))
+    add("")
+    add("**注意**：**卡簧是「可拆的外部环」**，不是一体成型的台肩——"
+        "**所以线盘能沿轴向抽出来**，"
+        "**但它同时也是唯一的轴向保持**，"
+        "**拆的时候要记住卡簧的方向和位置**。")
+    add("")
+    add("**仍需实物验证**：销的剪切、轴的削弱、缆线的绕线轮廓、"
+        "卡簧的供应商尺寸与腐蚀。")
+    add("")
+    _route = service["tendon_root_route"]
+    add("**拉索走向**：%d 条，缆径 Ø%.1f mm；"
+        "从线盘切线到臂根，再经过 60 mm 的扫掠导向段；"
+        "**到非线盘件的净距检查：%s**。"
+        % (_route["route_count"], _route["cable_diameter_mm"],
+           "通过" if _route["clearance_to_non_spool_components"] else "**不通过**"))
+    add("")
+    for index, (step, source) in enumerate(
+            _zh.the_steps(service["spool_removal_sequence"]), 1):
+        add("%d. %s（%s）" % (index, step, source))
+    add("")
+    add("**下服务板本身**：%s（**每片沿法向径向抽出，行程 %.0f mm**，"
+        "六片各自独立）；**接收件的紧固件未建模**——"
+        "**抽出前要先把所选那片上的 4 个 M3 拆下来**。"
+        % (_lower["path_type"], _lower["panel_removals"][0]["travel_mm"]))
     add("")
     add("**工具**：内六角扳手 M2.5（输出支撑卡匣的 %d 个螺钉）；"
         "拔销工具；卡尺（线盘外径和槽宽）"
