@@ -23,9 +23,13 @@ then fixed. A test that fails is a bug that has come back.
   4. A PLANTED BLOCKER IS FOUND. The withdrawal check is given a
      blocker in the bay's path and it must report it.
 
-  5. THE M3508 HAS NO ESC BACKING PLATES. The board names were
-     hardcoded to the v27's, and the module crashed on the M3508
-     candidate. The boards are now discovered.
+  5. THE BOARDS ARE FOUND BY PATTERN, ON EVERY CANDIDATE. The board
+     names were hardcoded to the v27's, and the module crashed on the
+     M3508 candidate. The first fix -- a prefix list -- was also wrong,
+     because the M3508's boards are v30_C620 while the v27's are
+     v27_C610, and a naive "controller" match also picks up the
+     STM32's carrier, v24_controller_backing. The pattern now wants
+     the index.
 
 Run: python test_v30_electronics_service.py
 """
@@ -104,13 +108,38 @@ class TestTheBoardsAreTrapped(unittest.TestCase):
                     "the %s is not trapped going %s -- the finding is vacuous"
                     % (entry["the_board"], label))
 
-    def test_the_m3508_has_no_esc_backings(self) -> None:
-        """THE **M3508 **MUST **NOT **BE **MEASURED **WITH **THE **v27's
-        *** **BOARD **NAMES** *** *** *** *** ***.
+    def test_the_m3508_has_its_own_board_names(self) -> None:
+        """THE **M3508's **BOARDS **MUST **BE **FOUND **BY **PATTERN**, *** **AND
+        *** **THEY **MUST **NOT **BE **THE **v27's** *** *** *** *** ***.
         """
         components = _the_components("v30_m3508")
-        self.assertEqual(elec.the_board_names(components), [],
-                         "the M3508 grew ESC backings")
+        names = elec.the_board_names(components)
+        self.assertEqual(len(names), 3,
+                         "the M3508's boards were %s" % names)
+        for name in names:
+            self.assertTrue(name.startswith("v30_C620_controller_"),
+                            "the M3508's board was named %s" % name)
+
+    def test_the_stm32_carrier_is_not_a_board(self) -> None:
+        """THE **STM32's **CARRIER **MUST **NOT **BE **MISTAKEN **FOR **AN
+        *** **ESC's** *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            boards = elec.the_board_names(components)
+            self.assertNotIn("v24_controller_backing", boards,
+                             "the STM32's carrier was taken for a board")
+
+    def test_the_board_discovery_finds_the_v27_too(self) -> None:
+        """THE **PATTERN **MUST **WORK **ON **THE **v27 **AS **WELL** *** *** *** *** ***.
+        """
+        components = _the_components("v27")
+        names = elec.the_board_names(components)
+        self.assertEqual(len(names), 3,
+                         "the v27's boards were %s" % names)
+        for name in names:
+            self.assertTrue(name.startswith("v27_C610_controller_"),
+                            "the v27's board was named %s" % name)
 
 
 class TestTheNegativeControl(unittest.TestCase):

@@ -372,6 +372,26 @@ def _the_sealing_numbers(contract):
     return (outcome["the_trapped_L"], blockage, hatch_clear, clashes)
 
 
+def _the_electronics_service(contract):
+    """THE **ELECTRONICS **BAY's **SERVICE **NUMBERS** *** *** *** *** ***.
+    """
+    import v30_electronics_service as _elec
+    import generate_v27_assembly as _gen
+    result = _gen.build_v27_assembly(contract)
+    components = result.components
+    names = _elec.the_bay_names(components)
+    return {
+        "the_bay_parts": names,
+        "the_bay_volume_mm3": round(
+            _elec.the_fuse(components, names).Volume(), 3),
+        "the_bay_withdrawal": _elec.the_bay_withdrawal(components),
+        "the_boards_are_trapped_individually":
+            _elec.the_individual_boards_are_trapped(components),
+        "the_drive_module":
+            _elec.the_drive_module_does_not_obstruct(components),
+    }
+
+
 def the_process_document(contract) -> str:
     """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
     *** *** *** *** *** **MEASURED **AUDIT** *** *** *** *** ***.
@@ -465,6 +485,59 @@ def the_process_document(contract) -> str:
     add("**湿侧不动**：拆下服务板后是**干侧**作业；"
         "**湿侧的轴封、迷宫、轴承都在固定基座上，不随驱动模块走**——"
         "所以换电机不需要打开湿腔，也就不需要重新做水密试验。")
+    add("")
+
+    # ---------- 3b. THE ELECTRONICS BAY ---------- *** *** *** *** ***
+    add("## 3b. 换电子仓（含三块电调背板）")
+    add("")
+    _bay = _the_electronics_service(contract)
+    add("**实测路径**：整个电子仓（%d 件，%.0f mm³）沿 −Z 抽出，"
+        "行程 **%.0f mm 起全程零阻挡**。"
+        % (len(_bay["the_bay_parts"]), _bay["the_bay_volume_mm3"],
+           _bay["the_bay_withdrawal"][0]["the_travel_mm"]))
+    add("")
+    if _bay["the_boards_are_trapped_individually"]:
+        add("**但三块电调背板单独取不出来**——这是本节最要紧的一条：")
+        add("")
+        add("| 电调背板 | 向上（+Z） | 向下（−Z） |")
+        add("| --- | --- | --- |")
+        for entry in _bay["the_boards_are_trapped_individually"]:
+            row = []
+            for label in ("positive_z", "negative_z"):
+                hits = entry["the_ways_out"][label]
+                row.append("、".join(
+                    h["the_part"].replace("v24_", "").replace("v25_", "")
+                    .replace("v27_C610_controller_", "")
+                    .replace("v30_C620_controller_", "")
+                    .replace("_backing", "") for h in hits[:2]) or "通")
+            add("| %s | %s | %s |"
+                % (entry["the_board"].replace("v27_C610_controller_", "")
+                   .replace("v30_C620_controller_", ""),
+                   row[0], row[1]))
+        add("")
+        add("**所以答案是：没有「板级快拆」，也不需要。**"
+            "**板是被「把仓整个取出来」带出来的**，"
+            "而不是从闭合的罐体里滑出来的——"
+            "**罐体本来就是 −Z 端开口的**，只是从来没被验证过。")
+    else:
+        add("**这个候选没有独立的电调背板**——"
+            "**所以「板级快拆」这个问题对它不成立**；"
+            "整仓抽取这条路仍然成立。")
+    add("")
+    add("**换电子仓不用拆臂、不用拆电机**："
+        "电机底板、三个电机、三个托架对电子仓的扫掠体全部报 **0.0 mm³**。")
+    add("")
+    add("**物理注意**：M28 电源插头是**穿过底盖螺纹固定**的，"
+        "尾巴垂到 z −316.5（低于底盖 76 mm），"
+        "所以**先拔线或松开线缆**，再抽仓。"
+        "插头拔线的弯曲半径和应力释放**需要实物验证**"
+        "（这是装配审查自己写的限制）。")
+    add("")
+    add("**工具**：M28 面板插头的**扳手**（螺纹件）；内六角扳手组；"
+        "防静电手环（电子仓是干侧，但带电板卡）。")
+    add("")
+    add("**顺序**：拔 M28 线 → 松开 M28 插头 → 抽电子仓（−Z）→ "
+        "装回 → 恢复 M28 → **零位标定**。")
     add("")
 
     # ---------- 4. THE COVER's FASTENER RECEIVER ----------
@@ -685,6 +758,21 @@ def the_process_document(contract) -> str:
             % ("**不挡**（G6 是可拆盖板，先拆后抽）"
                if not _blockage and _hatch_clear
                else "**挡住**"))
+        _bay = _the_electronics_service(contract)
+        add("| 电子仓的 −Z 抽出路径 | %s |"
+            % ("**通**，行程 %.0f mm 起零阻挡"
+               % _bay["the_bay_withdrawal"][0]["the_travel_mm"]
+               if all(r["the_clear"] for r in _bay["the_bay_withdrawal"])
+               else "**不通**"))
+        add("| 驱动模块是否挡住电子仓 | %s |"
+            % ("**不挡**（全部 0.0 mm³）"
+               if all(r["the_overlap_mm3"] <= 1.0
+                      for r in _bay["the_drive_module"])
+               else "**挡住**"))
+        add("| 三块电调背板能否单独取出 | %s |"
+            % ("**不能**（这是本节要说明的事实）"
+               if _bay["the_boards_are_trapped_individually"]
+               else "**本候选没有独立载板**，问题不成立"))
     add("")
     add("**计数说明**：包覆面板的 M3 孔数是**在建出来的面板上数出来的**"
         "（用孔径的探针去量，找不到材料的地方才算一个孔），"

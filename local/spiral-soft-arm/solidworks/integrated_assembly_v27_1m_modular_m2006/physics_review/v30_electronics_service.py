@@ -70,6 +70,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -82,7 +83,12 @@ sys.path.insert(0, str(HERE.parent))
 import generate_v27_assembly as gen  # noqa: E402
 import v30_sealing_kit as kit  # noqa: E402
 
-THE_BAY_PREFIXES = ("v24_", "v25_", "v27_C610", "v27_STM")
+THE_BAY_PREFIXES = ("v24_", "v25_", "v27_C610", "v27_STM", "v30_C620")
+THE_BACKING_SUFFIX = "_backing"
+# *** AND *** **THE **PATTERN **WANTS **THE **INDEX**, *** **BECAUSE **THE
+# *** **v27 **ALSO **CARRIES **A **`v24_controller_backing`** *** **— *** **AND
+# *** **THAT **ONE **IS **THE **STM32's **CARRIER, *** **NOT **AN **ESC's** *** *** *** *** ***.
+THE_BOARD_PATTERN = re.compile(r"_controller_[0-9][0-9]_backing$")
 THE_ESC_BOARDS = (
     "v27_C610_controller_01_backing", "v27_C610_controller_02_backing",
     "v27_C610_controller_03_backing",
@@ -92,14 +98,15 @@ THE_ESC_BOARDS = (
 def the_board_names(components):
     """THE **BOARD-CARRIER **PLATES **IN **THIS **CANDIDATE** *** *** *** *** ***.
 
-    *** AND *** **THEY **ARE **DISCOVERED, *** **NOT **HARDCODED** *** *** *** *** *** --
-    *** **THE **M3508 **CANDIDATE **HAS **NO **ESC **BACKING **PLATES **AT **ALL**,
-    *** **AND **A **MODULE **THAT **ASSUMES **THE **v27's **NAMES **CRASHES **ON
-    *** **IT** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** AND *** **THEY **ARE **DISCOVERED **BY **PATTERN**, *** **NOT **BY **NAME
+    *** *** *** *** *** -- *** **THE **v27's **ARE **`v27_C610_controller_NN_backing`**
+    *** **AND **THE **M3508's **ARE **`v30_C620_controller_NN_backing`**, *** **AND
+    *** **THE **FIRST **ATTEMPT **LISTED **THE **NAMES **OUTRIGHT **AND **THEREFORE
+    *** **CRASHED **ON **THE **M3508** *** *** *** *** ***. *** *** *** *** *** SEE
     *** *** *** *** *** [[a-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
     """
     return [name for name in sorted(components)
-            if name.startswith("v27_C610") and name.endswith("_backing")]
+            if THE_BOARD_PATTERN.search(name)]
 THE_DRIVE_MODULE = (
     "removable_motor_plate", "removable_motor_01", "removable_motor_02",
     "removable_motor_03", "removable_motor_cradle_01",

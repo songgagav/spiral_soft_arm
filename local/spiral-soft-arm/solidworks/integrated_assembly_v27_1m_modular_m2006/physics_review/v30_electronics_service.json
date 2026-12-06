@@ -1,5 +1,5 @@
 {
-  "the_candidate": "v27",
+  "the_candidate": "v30_m3508",
   "the_bay_parts": [
     "v24_21700_cell_1",
     "v24_21700_cell_2",
@@ -25,15 +25,15 @@
     "v25_bottom_lid_with_M28_recess",
     "v25_buck_5v_envelope",
     "v25_buck_5v_shelf",
-    "v27_C610_controller_01_backing",
-    "v27_C610_controller_01_envelope",
-    "v27_C610_controller_02_backing",
-    "v27_C610_controller_02_envelope",
-    "v27_C610_controller_03_backing",
-    "v27_C610_controller_03_envelope",
-    "v27_STM32F407_controller_envelope"
+    "v27_STM32F407_controller_envelope",
+    "v30_C620_controller_01_backing",
+    "v30_C620_controller_01_envelope",
+    "v30_C620_controller_02_backing",
+    "v30_C620_controller_02_envelope",
+    "v30_C620_controller_03_backing",
+    "v30_C620_controller_03_envelope"
   ],
-  "the_bay_volume_mm3": 1514231.694,
+  "the_bay_volume_mm3": 1540028.618,
   "the_bay_withdrawal": [
     {
       "the_travel_mm": 60.0,
@@ -59,140 +59,193 @@
   "the_bay_withdraws_in_negative_z": true,
   "the_boards_are_trapped_individually": [
     {
-      "the_board": "v27_C610_controller_01_backing",
+      "the_board": "v24_controller_backing",
       "the_ways_out": {
         "positive_z": [
           {
-            "the_part": "arm_capture_sleeve",
-            "the_overlap_mm3": 236.159
-          },
-          {
-            "the_part": "arm_register",
-            "the_overlap_mm3": 29.337
-          },
-          {
-            "the_part": "arm_root_backing",
-            "the_overlap_mm3": 11.735
-          },
-          {
-            "the_part": "arm_root_flange",
-            "the_overlap_mm3": 271.387
-          },
-          {
-            "the_part": "fixed_root_receiver",
-            "the_overlap_mm3": 61.5
+            "the_part": "arm_module_arm_segment_01",
+            "the_overlap_mm3": 3240.452
           },
           {
             "the_part": "v24_central_electronics_canister",
-            "the_overlap_mm3": 123.0
+            "the_overlap_mm3": 648.0
           },
           {
-            "the_part": "v27_C610_controller_01_backing",
-            "the_overlap_mm3": 911.6
-          }
-        ],
-        "negative_z": [
-          {
-            "the_part": "v25_bottom_lid_with_M28_recess",
-            "the_overlap_mm3": 266.5
+            "the_part": "v24_controller_backing",
+            "the_overlap_mm3": 10800.0
           },
           {
-            "the_part": "v27_C610_controller_01_backing",
-            "the_overlap_mm3": 911.6
-          }
-        ]
-      }
-    },
-    {
-      "the_board": "v27_C610_controller_02_backing",
-      "the_ways_out": {
-        "positive_z": [
-          {
-            "the_part": "arm_capture_sleeve",
-            "the_overlap_mm3": 236.159
-          },
-          {
-            "the_part": "arm_register",
-            "the_overlap_mm3": 29.337
-          },
-          {
-            "the_part": "arm_root_backing",
-            "the_overlap_mm3": 11.735
-          },
-          {
-            "the_part": "arm_root_flange",
-            "the_overlap_mm3": 271.387
-          },
-          {
-            "the_part": "fixed_root_receiver",
-            "the_overlap_mm3": 61.5
-          },
-          {
-            "the_part": "v24_central_electronics_canister",
-            "the_overlap_mm3": 123.0
-          },
-          {
-            "the_part": "v27_C610_controller_02_backing",
-            "the_overlap_mm3": 911.6
+            "the_part": "v27_STM32F407_controller_envelope",
+            "the_overlap_mm3": 43160.0
           }
         ],
         "negative_z": [
           {
             "the_part": "v24_BMS_shelf",
-            "the_overlap_mm3": 9.545
+            "the_overlap_mm3": 116.0
+          },
+          {
+            "the_part": "v24_UPS_backing",
+            "the_overlap_mm3": 200.0
+          },
+          {
+            "the_part": "v24_bms_envelope",
+            "the_overlap_mm3": 320.0
+          },
+          {
+            "the_part": "v24_controller_backing",
+            "the_overlap_mm3": 10800.0
+          },
+          {
+            "the_part": "v24_ideal_diode_envelope",
+            "the_overlap_mm3": 141.0
+          },
+          {
+            "the_part": "v24_ideal_diode_shelf",
+            "the_overlap_mm3": 154.0
           },
           {
             "the_part": "v25_bottom_lid_with_M28_recess",
-            "the_overlap_mm3": 266.5
-          },
-          {
-            "the_part": "v27_C610_controller_02_backing",
-            "the_overlap_mm3": 911.6
+            "the_overlap_mm3": 10192.0
           }
         ]
       }
     },
     {
-      "the_board": "v27_C610_controller_03_backing",
+      "the_board": "v30_C620_controller_01_backing",
       "the_ways_out": {
         "positive_z": [
           {
             "the_part": "arm_capture_sleeve",
-            "the_overlap_mm3": 236.159
+            "the_overlap_mm3": 625.78
           },
           {
-            "the_part": "arm_register",
-            "the_overlap_mm3": 29.337
-          },
-          {
-            "the_part": "arm_root_backing",
-            "the_overlap_mm3": 11.735
+            "the_part": "arm_module_arm_segment_01",
+            "the_overlap_mm3": 12.601
           },
           {
             "the_part": "arm_root_flange",
-            "the_overlap_mm3": 271.387
+            "the_overlap_mm3": 625.78
           },
           {
             "the_part": "fixed_root_receiver",
-            "the_overlap_mm3": 61.5
+            "the_overlap_mm3": 162.0
           },
           {
             "the_part": "v24_central_electronics_canister",
-            "the_overlap_mm3": 123.0
+            "the_overlap_mm3": 324.0
           },
           {
-            "the_part": "v27_C610_controller_03_backing",
-            "the_overlap_mm3": 911.6
+            "the_part": "v30_C620_controller_01_backing",
+            "the_overlap_mm3": 2883.6
           }
         ],
         "negative_z": [
           {
             "the_part": "v25_bottom_lid_with_M28_recess",
-            "the_overlap_mm3": 266.5
+            "the_overlap_mm3": 702.0
           },
           {
-            "the_part": "v27_C610_controller_03_backing",
-            "the_overlap_mm3": 911.6
+            "the_part": "v30_C620_controller_01_backing",
+            "the_overlap_mm3": 2883.6
+          }
+        ]
+      }
+    },
+    {
+      "the_board": "v30_C620_controller_02_backing",
+      "the_ways_out": {
+        "positive_z": [
+          {
+            "the_part": "arm_capture_sleeve",
+            "the_overlap_mm3": 625.78
+          },
+          {
+            "the_part": "arm_module_arm_segment_01",
+            "the_overlap_mm3": 12.601
+          },
+          {
+            "the_part": "arm_root_flange",
+            "the_overlap_mm3": 625.78
+          },
+          {
+            "the_part": "fixed_root_receiver",
+            "the_overlap_mm3": 162.0
+          },
+          {
+            "the_part": "v24_central_electronics_canister",
+            "the_overlap_mm3": 324.0
+          },
+          {
+            "the_part": "v30_C620_controller_02_backing",
+            "the_overlap_mm3": 2883.6
+          }
+        ],
+        "negative_z": [
+          {
+            "the_part": "v24_BMS_shelf",
+            "the_overlap_mm3": 30.33
+          },
+          {
+            "the_part": "v24_bms_envelope",
+            "the_overlap_mm3": 27.787
+          },
+          {
+            "the_part": "v25_bottom_lid_with_M28_recess",
+            "the_overlap_mm3": 702.0
+          },
+          {
+            "the_part": "v30_C620_controller_02_backing",
+            "the_overlap_mm3": 2883.6
+          }
+        ]
+      }
+    },
+    {
+      "the_board": "v30_C620_controller_03_backing",
+      "the_ways_out": {
+        "positive_z": [
+          {
+            "the_part": "arm_capture_sleeve",
+            "the_overlap_mm3": 625.78
+          },
+          {
+            "the_part": "arm_module_arm_segment_01",
+            "the_overlap_mm3": 12.601
+          },
+          {
+            "the_part": "arm_root_flange",
+            "the_overlap_mm3": 625.78
+          },
+          {
+            "the_part": "fixed_root_receiver",
+            "the_overlap_mm3": 162.0
+          },
+          {
+            "the_part": "v24_central_electronics_canister",
+            "the_overlap_mm3": 324.0
+          },
+          {
+            "the_part": "v30_C620_controller_03_backing",
+            "the_overlap_mm3": 2883.6
+          }
+        ],
+        "negative_z": [
+          {
+            "the_part": "v24_PD1002_shelf",
+            "the_overlap_mm3": 21.998
+          },
+          {
+            "the_part": "v24_pd1002_envelope",
+            "the_overlap_mm3": 43.449
+          },
+          {
+            "the_part": "v25_bottom_lid_with_M28_recess",
+            "the_overlap_mm3": 702.0
+          },
+          {
+            "the_part": "v30_C620_controller_03_backing",
+            "the_overlap_mm3": 2883.6
           }
         ]
       }
