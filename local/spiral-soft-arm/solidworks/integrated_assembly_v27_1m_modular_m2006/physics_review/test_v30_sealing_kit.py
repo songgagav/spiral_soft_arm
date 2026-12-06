@@ -168,5 +168,74 @@ class TestEachCandidateIsClosed(unittest.TestCase):
                             "the %s's negative control did not fire" % name)
 
 
+class TestTheKitIsServiceable(unittest.TestCase):
+    """THE **KIT **MUST **NOT **LOCK **THE **MACHINE** *** *** *** *** ***.
+
+    5. THE KIT DOES NOT BLOCK A WITHDRAWAL PATH. The hull floor is
+       open at r 72..128 and the motor plate is r 82..127, so the
+       motor leaves through the hole the floor seals. A floor that
+       seals the chamber and a floor that lets the motor out cannot
+       be the same part -- which is why G6 is a removable hatch and
+       the order is fixed.
+
+    6. THE HATCH COMES OUT. A hatch that cannot be withdrawn is not a
+       hatch. Its own withdrawal is swept and measured, and the
+       drive's withdrawal is then measured with the hatch gone.
+    """
+
+    def test_the_kit_blocks_no_withdrawal_path(self) -> None:
+        """THE **SEALING **KIT **MUST **NOT **STAND **IN **A **SERVICE **PATH**
+        *** *** *** *** ***.
+        """
+        contract = _the_candidate("v27")
+        result = gen.build_v27_assembly(contract)
+        closures, _geometry = kit.the_kit(result.components)
+        everything = []
+        closure_names = []
+        for tag, value in closures.items():
+            parts = value if isinstance(value, list) else [value]
+            everything.extend(parts)
+            closure_names.extend([tag] * len(parts))
+        blockage = kit.the_service_blockage(result, everything, closure_names)
+        self.assertEqual(blockage, [],
+                         "the kit blocks a service path: %s" % blockage)
+
+    def test_the_hatch_comes_out_before_the_drive(self) -> None:
+        """THE **HATCH **MUST **BE **WITHDRAWABLE**, *** **AND **THE **DRIVE
+        *** **MUST **THEN **COME **OUT** *** *** *** *** ***.
+        """
+        contract = _the_candidate("v27")
+        result = gen.build_v27_assembly(contract)
+        closures, _geometry = kit.the_kit(result.components)
+        panels = [name for name in result.components
+                  if name.startswith("fixed_cover_lower_panel_")]
+        findings = kit.the_hatch_removal(
+            result, closures["G6 the hull floor"][0], panels)
+        self.assertTrue(any(not entry["the_hits"] for entry in findings),
+                        "the G6 hatch cannot be withdrawn: %s" % findings)
+
+    def test_the_clash_check_fires_on_a_planted_overlap(self) -> None:
+        """THE **NEGATIVE **CONTROL** *** *** *** *** ***.
+
+        *** AND *** **A **CHECK **THAT **CANNOT **FAIL **IS **NOT **A **CHECK** *** *** *** *** ***.
+        """
+        contract = _the_candidate("v27")
+        result = gen.build_v27_assembly(contract)
+        closures, _geometry = kit.the_kit(result.components)
+        everything = []
+        for value in closures.values():
+            everything.extend(value if isinstance(value, list) else [value])
+        clean = kit.the_clashes(result.components, everything)
+        # *** AND *** **PLANT **A **CLOSURE **THAT **REACHES **INWARD **TO **WHERE
+        # *** **THE **ESC's **BACKING **PLATE **IS **BUT **WHERE **THE **Gland
+        # *** **DOES **NOT** *** *** *** *** *** -- *** **THIS **IS **EXACTLY **THE
+        # *** **OVERLAP **THE **OLD **INWARD **FLANGE **USED **TO **HAVE** *** *** *** *** ***.
+        planted = everything + [kit.wedge(
+            56.0, 68.0, -80.0, -70.0, 0.0, 12.0)]
+        dirty = kit.the_clashes(result.components, planted)
+        self.assertGreater(len(dirty), len(clean),
+                           "the clash check cannot fire")
+
+
 if __name__ == "__main__":
     unittest.main()

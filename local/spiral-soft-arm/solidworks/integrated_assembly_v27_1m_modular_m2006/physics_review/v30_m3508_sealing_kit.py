@@ -130,23 +130,45 @@ def wedge(r_inner, r_outer, z0, z1, centre_deg, width_deg):
 
 def the_gland(centre_deg):
     """THE **MOTOR **PORT **GLAND** *** *** *** *** ***.
+
+    *** AND *** **THIS **IS **THE **GENERALIZED **KIT's **GLAND** *** *** *** *** *** -- *** **IT
+    *** **IS **NOT **A **SECOND **COPY** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **INWARD **FLANGE **THIS **USED **TO **HAVE **(*** r 60..63 ***) **HIT **THE
+    *** **ESC's **BACKING **PLATE **(*** r 61.21 ***) **AT **THE **SAME **AZIMUTH** *** *** *** *** ***.
+    *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
     """
-    body = wedge(63.0, 73.0, -84.0, -69.0, centre_deg, 6.0)
-    flange = wedge(60.0, 63.0, -87.0, -66.0, centre_deg, 12.0)
-    groove = wedge(61.5, 63.1, -86.0, -67.0, centre_deg, 7.0)
-    flange = flange.cut(groove).clean()
-    return body.fuse(flange).clean()
+    import v30_sealing_kit as _kit
+    ports = _kit.the_ports(_the_components())
+    for port in ports:
+        if abs(port["the_azimuth_deg"] - centre_deg) % 360.0 < 1.0:
+            return _kit.the_gland(
+                port["the_azimuth_deg"],
+                port["the_span_deg"] + 2.0 * _kit.THE_GLAND_OVERLAP_DEG,
+                port["the_wall_r_mm"] - _kit.THE_GLAND_PRESS_IN_MM,
+                max(port["the_outer_r_mm"] + _kit.THE_GLAND_OVERLAP_MM,
+                    port["the_wall_r_mm"] + 10.0),
+                port["the_z_min_mm"] - _kit.THE_GLAND_OVERLAP_MM,
+                port["the_z_max_mm"] + _kit.THE_GLAND_OVERLAP_MM,
+                groove_r=port["the_outer_r_mm"] - 5.0)
+    raise ValueError("the port at az %s was not found" % centre_deg)
+
+
+def _the_components():
+    """THE **M3508's **OWN **COMPONENTS** *** *** *** *** ***.
+    """
+    import generate_v27_assembly as _gen
+    import model_contract as _mct
+    import v30_machine_contract as _mc
+    contract = _mct.load_contract(overlay=_mc.the_v30_machine_contract())
+    return _gen.build_v27_assembly(contract).components
 
 
 def the_kit(components=None):
     """THE **KIT's **SEVEN **CLOSURES** *** *** *** *** ***.
     """
     if components is None:
-        import generate_v27_assembly as _gen
-        import model_contract as _mct
-        import v30_machine_contract as _mc
-        contract = _mct.load_contract(overlay=_mc.the_v30_machine_contract())
-        components = _gen.build_v27_assembly(contract).components
+        components = _the_components()
     azimuths = THE_PORT_AZIMUTHS
     if azimuths is None:
         import v30_sealing_kit as _sk
