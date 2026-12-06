@@ -155,7 +155,11 @@ def main() -> int:
         "M2006": lb.usable_nm("M2006 P36"),
         "M3508": lb.usable_nm("M3508 P19"),
     }
-    task = lb.T_TIP_N
+    # *** *** *** *** *** AND *** **THE **TASK **IS **READ **FROM **THE **CONTRACT** *** *** *** *** *** --
+    # *** *** *** *** *** **NOT **FROM **THE v29's **MODULE** *** *** *** *** ***, *** **BECAUSE **THE
+    # *** *** *** *** *** **v29 **IS **A **DIFFERENT **CANDIDATE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** ***.
+    task = float(contract.drive.task_grasp_n)
 
     print("=" * 96)
     print("THE ARM CONFIGURATIONS -- SELECTED BY LAWS, NOT BY LITERALS")

@@ -74,7 +74,7 @@
     }
   ],
   "max_segment_height_mm": 300.0,
-  "segmentation_policy": "cut through the actual CAD profiles at the midpoints of units 5, 10, and 18; neighboring print segments share the split unit; ideal spiral arc intervals remain mathematical reference data",
+  "segmentation_policy": "cut through the actual CAD profiles at the split units 5, 10, 18; neighboring print segments share the split unit; ideal spiral arc intervals remain mathematical reference data",
   "segments": [
     {
       "angular_tolerance_rad": 0.1,

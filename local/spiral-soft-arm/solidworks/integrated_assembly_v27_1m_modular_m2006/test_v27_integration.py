@@ -738,6 +738,19 @@ class V27IntegrationTests(unittest.TestCase):
         self.assertEqual(self.audit["service"]["fixed_shaft_support_pair_count"], 3)
 
     def test_export_creates_four_named_step_outputs(self) -> None:
+        # *** (2026-12-06) *** AND **THE **EXPECTED **NAMES **ARE **DERIVED **FROM
+        # *** *** *** *** *** **THE **CONTRACT**, *** **NOT **HARD-CODED** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **THE **HARD-CODED **SET **WAS **A **STALE **COPY** *** *** *** *** *** **OF **THE
+        # *** *** *** *** *** **v27's **FOUR-SEGMENT **NAMES**, *** **WHICH **IS **WHY **THE **FIVE-SEGMENT
+        # *** *** *** *** *** **ARM's **EXPORT **BROKE **THIS **TEST** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        _length_tag = "%dmm" % round(
+            float(self.contract.arm.nominal_length_mm))
+        _segment_tag = "%d段" % int(self.contract.arm.segment_count)
+        _motor_code = next(
+            token for token in str(self.contract.drive.motor_model).split()
+            if token.startswith("M") and token[1:].isdigit()
+        )
         module_outputs = {
             self.exports[key].name
             for key in ("arm_module", "drive_module", "fixed_base", "full_assembly")
@@ -745,18 +758,27 @@ class V27IntegrationTests(unittest.TestCase):
         self.assertEqual(
             module_outputs,
             {
-                "SpiRobs_v27_1m_四段臂体模块.step",
-                "SpiRobs_v27_M2006三电机驱动模块.step",
-                "SpiRobs_v27_固定传动密封基座.step",
-                "SpiRobs_v27_1m模块化总装.step",
+                "SpiRobs_%s_%s臂体模块.step" % (_length_tag, _segment_tag),
+                "SpiRobs_%s三电机驱动模块.step" % _motor_code,
+                "SpiRobs_固定传动密封基座.step",
+                "SpiRobs_%s模块化总装.step" % _length_tag,
             },
         )
+        # *** *** *** *** *** AND *** **THE **NAME **MUST **CARRY **THE **RIGHT **NUMBERS** *** *** *** *** *** --
+        # *** *** *** *** *** **BECAUSE **A **NAME **THAT **SAYS "1m" **ON **A **544 mm **ARM **IS
+        # *** *** *** *** *** **A **LIE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+        arm_name = self.exports["arm_module"].name
+        self.assertIn(_length_tag, arm_name)
+        self.assertIn(_segment_tag, arm_name)
+        self.assertIn(_motor_code, self.exports["drive_module"].name)
         segment_outputs = {
             path.name
             for key, path in self.exports.items()
             if key.startswith("print_segment_")
         }
-        self.assertEqual(len(segment_outputs), 4)
+        self.assertEqual(
+            len(segment_outputs), int(self.contract.arm.segment_count))
         self.assertTrue(all(name.endswith(".step") for name in segment_outputs))
         self.assertTrue(all(path.is_file() and path.stat().st_size > 0 for path in self.exports.values()))
 

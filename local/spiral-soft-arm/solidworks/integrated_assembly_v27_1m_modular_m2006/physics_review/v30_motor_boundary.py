@@ -176,7 +176,12 @@ def main() -> int:
     contract = mct.load_contract()
     motors = the_motors()
     spool_r = float(contract.drive.spool_effective_radius_mm)
-    tip_n = lb.T_TIP_N
+    # *** *** *** *** *** AND *** **THE **TASK **IS **READ **FROM **THE **CONTRACT** *** *** *** *** *** --
+    # *** *** *** *** *** **AND **NOT **FROM **THE v29's **MODULE** *** *** *** *** ***, *** **BECAUSE
+    # *** *** *** *** *** **THE v29 **IS **A **DIFFERENT **CANDIDATE** *** **WITH **ITS **OWN
+    # *** *** *** *** *** **GRASP (*** 3.8908 N ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** ***.
+    tip_n = float(contract.drive.task_grasp_n)
     planes = am.compute_unit_planes(contract)
     unit_count = int(contract.arm.unit_count)
 
@@ -235,7 +240,13 @@ def main() -> int:
     print("     %-10s %-22s %-22s" % ("the grasp", "the M2006", "the M3508"))
     print("     " + "-" * 56)
     task_rows = []
-    for tip in (1.0, 2.0, lb.T_TIP_N, 5.0, 7.83, 10.0, 15.7, 25.0, 40.0):
+    # *** *** *** *** *** AND *** **THE **SWEEP **IS **CENTRED **ON **THE **DECLARED
+    # *** *** *** *** *** **TASK** *** *** *** *** *** -- *** **AND **THE **SWEEP's **STEPS **ARE
+    # *** *** *** *** *** **THE **TASK **AND **ITS **HALVES**, *** **SO **THE **TABLE **ALWAYS
+    # *** *** *** *** *** **SHOWS **THE **NEIGHBOURHOOD **OF **WHAT **WAS **CHOSEN** *** *** *** *** ***.
+    _sweep = sorted({1.0, 2.0, tip_n * 0.5, tip_n, tip_n * 2.0,
+                     tip_n * 3.0, 15.7, 25.0, 40.0})
+    for tip in _sweep:
         cells = []
         counts = {}
         for name, usable in motors.items():

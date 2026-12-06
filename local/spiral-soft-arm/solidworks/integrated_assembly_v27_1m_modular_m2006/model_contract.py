@@ -159,6 +159,17 @@ class DriveContract:
     # *** *** **THE C620** *** WITHOUT **THE v27's FILE** *** BEING EDITED***.
     esc_model: str = ""
     esc_size_mm: tuple[float, float, float] = ()
+    # *** (2026-12-06) *** AND **THE **TASK's **GRASP **FORCE**, N *** *** *** *** *** -- *** **AND
+    # *** *** *** *** *** **IT **IS **A **DESIGN **POINT**, *** **NOT **A **SCRIPT's **LOCAL**
+    # *** *** *** *** *** **CONSTANT** *** *** *** *** ***. *** *** *** *** *** AND *** **THE **v29's
+    # *** *** *** *** *** **MODULE **CARRIES **A **DIFFERENT **GRASP (*** 3.8908 N ***), *** **AND
+    # *** *** *** *** *** **THE **v29 **IS **A **DIFFERENT **CANDIDATE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **THE **USER **CHOSE **7.83 N** *** (*** 2026-12-06 ***, *** TWO
+    # *** *** *** *** *** **CABLES **GRASPING **TOGETHER***), *** **SO **IT **IS **THE **DEFAULT
+    # *** *** *** *** *** **AND **IT **IS **A **DECLARED **VALUE**, *** **NOT **A **RE-DERIVED
+    # *** *** *** *** *** **ONE** *** *** *** *** ***.
+    task_grasp_n: float = 7.83
 
 
 @dataclass(frozen=True)
