@@ -1,0 +1,48 @@
+==============================================================================
+V29: THE CAD
+==============================================================================
+
+  building the 42 drums ...
+    the drum  0: the volume       25.0 mm^3, the length    2.979
+    the drum  7: the volume      139.3 mm^3, the length    5.230
+    the drum 14: the volume      730.6 mm^3, the length    9.098
+    the drum 21: the volume     3757.3 mm^3, the length   15.749
+    the drum 28: the volume    19194.8 mm^3, the length   27.189
+    the drum 35: the volume    97848.5 mm^3, the length   46.869
+    done in 520.1 s
+
+  building the elastic core ...
+    the core's volume 45933.4 mm^3, the radius 0.2000 .. 6.3003
+    -> the core's mass in TPU 95A: 55.58 g
+
+  THE CHECKS
+    1. the drums' lengths match the layout: PASS (0 mismatches, the worst 0.0000 mm)
+    2. the gap between consecutive drums: the minimum 0.1219 mm
+       -> PASS
+    3. the core's clearance in the bores: the minimum 0.0200 mm
+       -> PASS
+    4. the cable holes clear the bore: the minimum 0.4106 mm
+       -> PASS
+    5. the material's volume: 1949107.7 mm^3
+       the mass in TPU 95A: 2358.4 g
+       the envelope cone's volume 3933535.8 mm^3 -> 3933.5 g of water
+       -> the arm FLOATS (the margin 1575.1 g)
+       the base drum's extent: 103.55 x 115.86 mm (the target's diameter 120.0)
+    6. the assembly's bounding box: 1000.00 x 103.55 x 115.86 mm
+
+    7. THE JOINT: the interference when the neighbour is rotated by dTheta
+       the joint  0: the interference       0.0000 mm^3 -> PASS
+       the joint  1: the interference       0.0000 mm^3 -> PASS
+       the joint  5: the interference       0.0000 mm^3 -> PASS
+       the joint 10: the interference       0.0000 mm^3 -> PASS
+       the joint 20: the interference       0.0000 mm^3 -> PASS
+       the joint 30: the interference       0.0000 mm^3 -> PASS
+       the joint 39: the interference       0.0000 mm^3 -> PASS
+       the joint 40: the interference       0.0000 mm^3 -> PASS
+
+  OVERALL: PASS
+  the build took 702.3 s
+
+  exporting ...
+    written: E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_step
+written: _v29_cad.json

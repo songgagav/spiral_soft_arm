@@ -1,0 +1,19 @@
+{
+  "root_outer_radius_mm": 60.00000000000017,
+  "root_section_span_across_the_vertices_mm": 116.17241243667593,
+  "root_section_span_across_the_flats_mm": 103.57155225985798,
+  "root_corner_angles_deg": [
+    15,
+    104,
+    135,
+    224,
+    255,
+    344
+  ],
+  "root_bore_radius_mm": 6.320292905424565,
+  "flange_outer_radius_mm": 90.0,
+  "flange_thickness_mm": 8.0,
+  "register_outer_diameter_mm": 130.0,
+  "register_bore_diameter_mm": 13.64058581084913,
+  "capture_clearance_on_the_flats_mm": 0.4
+}

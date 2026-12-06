@@ -1,0 +1,21 @@
+  n=24 the len  1000 the tip  6.0: the core  26.4618 MPa, the margin  0.7777x, the balanced  1.0755x, the d/D  5.399
+  n=24 the len  1000 the tip  7.0: the core  25.2787 MPa, the margin  0.8141x, the balanced  1.0413x, the d/D  6.027
+  n=24 the len  1000 the tip  8.0: the core  24.3668 MPa, the margin  0.8446x, the balanced  1.0472x, the d/D  6.612
+  n=24 the len  1000 the tip  8.8: the core  23.8275 MPa, the margin  0.8637x, the balanced  1.0467x, the d/D  7.058
+  n=24 the len  1050 the tip  6.0: the core  25.2938 MPa, the margin  0.8136x, the balanced  1.2962x, the d/D  5.656
+  n=24 the len  1050 the tip  7.0: the core  24.1735 MPa, the margin  0.8513x, the balanced  1.0770x, the d/D  6.314
+  n=24 the len  1050 the tip  8.0: the core  23.2979 MPa, the margin  0.8833x, the balanced  1.0493x, the d/D  6.931
+  n=24 the len  1050 the tip  8.8: the core  22.7959 MPa, the margin  0.9028x, the balanced  1.0564x, the d/D  7.397
+  n=24 the len  1100 the tip  6.0: the core  24.2460 MPa, the margin  0.8488x, the balanced  1.2882x, the d/D  5.912
+  n=24 the len  1100 the tip  7.0: the core  23.1909 MPa, the margin  0.8874x, the balanced  1.1138x, the d/D  6.597
+  n=24 the len  1100 the tip  8.0: the core  22.3560 MPa, the margin  0.9206x, the balanced  1.0845x, the d/D  7.242
+  n=24 the len  1100 the tip  8.8: the core  21.8677 MPa, the margin  0.9411x, the balanced  1.0907x, the d/D  7.734
+  n=24 the len  1200 the tip  6.0: the core  22.4792 MPa, the margin  0.9155x, the balanced  1.3669x, the d/D  6.404
+  n=24 the len  1200 the tip  7.0: the core  21.5091 MPa, the margin  0.9568x, the balanced  1.3509x, the d/D  7.149
+  n=24 the len  1200 the tip  8.0: the core  20.7427 MPa, the margin  0.9922x, the balanced  1.2995x, the d/D  7.853
+  n=24 the len  1200 the tip  8.8: the core  20.3021 MPa, the margin  1.0137x, the balanced  1.2924x, the d/D  8.384
+  n=24 the len  1300 the tip  6.0: the core  20.9993 MPa, the margin  0.9800x, the balanced  1.5454x, the d/D  6.909
+  n=24 the len  1300 the tip  7.0: the core  20.1140 MPa, the margin  1.0232x, the balanced  1.5150x, the d/D  7.689
+  n=24 the len  1300 the tip  8.0: the core  19.4184 MPa, the margin  1.0598x, the balanced  1.3741x, the d/D  8.443
+  n=24 the len  1300 the tip  8.8: the core  19.0040 MPa, the margin  1.0829x, the balanced  1.3648x, the d/D  9.018
+SHARD 3/7 DONE: 20 rows -> _v30_space_shard3.json

@@ -1,0 +1,119 @@
+{
+ "the_demand": {
+  "the_holding_i": 0.41052892318444745,
+  "the_idle_i": 0.8999999999999999,
+  "the_total_holding_i": 1.3105289231844472,
+  "the_holding_w": 31.452694156426734,
+  "the_rated_i": 30.0,
+  "the_rated_w": 720.0,
+  "the_esc_limit_i": 60.0,
+  "the_holding_margin_on_15a": 11.445760360291462,
+  "the_rated_over_15a": 2.0
+ },
+ "the_switch_capacitor": {
+  "the_bus_power_w": 34.95269415642673,
+  "the_regulator_input_power_w": 39.718970632303105,
+  "the_clamp_v": 14.8,
+  "the_v0_sq_minus_v1_sq": 356.96,
+  "the_sizing_by_battery_v": {
+   "the_transition_1ms": {
+    "the_capacitance_uf": 222.54017611106627,
+    "the_energy_j": 0.06409157071998708,
+    "the_transition_ms": 1.0
+   },
+   "the_transition_5ms": {
+    "the_capacitance_uf": 1112.7008805553314,
+    "the_energy_j": 0.32045785359993545,
+    "the_transition_ms": 5.0
+   },
+   "the_transition_20ms": {
+    "the_capacitance_uf": 4450.803522221326,
+    "the_energy_j": 1.2818314143997418,
+    "the_transition_ms": 20.0
+   }
+  },
+  "the_lockout_margin_v": 5.800000000000001,
+  "the_lockout_ok": true,
+  "the_voltage_rating_v": 35.0,
+  "the_voltage_rating_reason": "the node reaches 24.0 V with the shore present; 35 V gives 46 % margin. Low-ESR electrolytics at 35 V are standard. *** 16 V capacitors CANNOT be used on this node ***",
+  "the_note": "*** THE CAPACITOR MAKES THE FALL SLOW ENOUGH FOR THE BUCK-BOOST'S LOOP TO TRACK IT. THE BATTERY CLAMPS THE NODE AT ITS OWN VOLTAGE, SO THE BUCK-BOOST'S DROPOUT VOLTAGE DOES NOT ENTER THE SIZING. ***"
+ },
+ "the_self_check": [
+  {
+   "the_check": "the holding current, recomputed from the torque and the gearbox's reduction",
+   "the_expect": "1.3105 A",
+   "the_got": "1.3105 A",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: without the reduction the current is 19x larger",
+   "the_expect": "7.8000 A",
+   "the_got": "7.8000 A",
+   "pass": true
+  },
+  {
+   "the_check": "the arm's HOLDING demand must fit under the regulator's 15 A rating",
+   "the_expect": "< 15.0 A",
+   "the_got": "1.311 A",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: the motors' RATED demand must EXCEED the regulator's rating (so check 3 is not vacuous)",
+   "the_expect": "> 15.0 A",
+   "the_got": "30.0 A",
+   "pass": true
+  },
+  {
+   "the_check": "the capacitor's stored energy, recomputed from E = 0.5 C V^2",
+   "the_expect": "0.3205 J",
+   "the_got": "0.3205 J",
+   "pass": true
+  },
+  {
+   "the_check": "the recommended capacitor's transition time, COMPUTED from its capacitance (not read back from the input), and it must depend on C",
+   "the_expect": "1 .. 100 ms, and a 100 uF must be shorter",
+   "the_got": "2200 uF -> 9.89 ms ; 100 uF -> 0.45 ms",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: a 16 V capacitor must be REJECTED on a node that reaches 24.0 V",
+   "the_expect": "REJECTED",
+   "the_got": "REJECTED",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: the required capacitance must GROW with the transition time",
+   "the_expect": "> 223 uF",
+   "the_got": "4451 uF",
+   "pass": true
+  },
+  {
+   "the_check": "a HIGHER battery voltage (a shallower clamp) must need a BIGGER capacitor, because (V0^2 - V1^2) is smaller",
+   "the_expect": "> 919 uF",
+   "the_got": "1113 uF",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: every sized capacitance must be in the engineering range 100 uF .. 100000 uF",
+   "the_expect": "100 .. 100000 uF",
+   "the_got": "223 .. 4451 uF",
+   "pass": true
+  },
+  {
+   "the_check": "the battery's 12.0 V must stay above the regulator's 9.0 V undervoltage lockout",
+   "the_expect": "> 9.0 V",
+   "the_got": "12.0 V (margin 5.8 V)",
+   "pass": true
+  }
+ ],
+ "the_constants": {
+  "the_reg_rated_a": 15.0,
+  "the_reg_in_v": [
+   9.0,
+   35.0
+  ],
+  "the_m3508_rated_a": 10.0,
+  "the_c620_max_a": 20.0,
+  "the_motor_count": 3
+ }
+}

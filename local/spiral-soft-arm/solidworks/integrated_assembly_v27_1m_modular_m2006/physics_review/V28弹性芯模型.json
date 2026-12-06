@@ -1,0 +1,364 @@
+{
+  "status": "v28_core_model",
+  "evidence_class": "analytic_model",
+  "correction": {
+    "finding": "The paper's Figure 5B caption states that the 1 m three-cable robot uses 'a CYLINDRIC CENTRAL AXIS serving as the elastic layer'. The V28 frozen contract had instead adopted the author's DesignTool reference law, which produces a CONE (m*(x+l_vtip)) that tapers to zero radius at the tip. That is the right law for the author's own small default robot, but it is NOT what the paper describes for the 1 m robot, and it produces a 13300:1 stiffness gradient that makes a 1 m arm curl like a bent stick.",
+    "corroboration": "The author's published 3MF (spi_rob_3dprinting.3mf) contains the elastic axis as object 25: a 464 mm part whose section grows from 9.7 mm to 50.2 mm, i.e. a constant-thickness strip revolved about the arm axis, giving a cylinder.",
+    "paper_quote": "the length of the robot is 1 m, and it comprises four parts assembled using dovetail connectors with a cylindric central axis serving as the elastic layer",
+    "second_error": "The frozen contract lists gamma = e^(b*dTheta) = 1.04463 for b = 0.14452. The correct value is e^(0.14452 * 30deg in radians) = e^0.075700 = 1.078637. The contract's own parameter table (root 120 mm, tip 5 mm, 43 units) implies 1.0786. The 11000:1 curl-uniformity argument quoted in the contract was based on the wrong gamma and is recomputed here."
+  },
+  "cases": [],
+  "law_comparison": [
+    {
+      "label": "cone (reference code law)",
+      "core_radius_root_mm": 7.72395,
+      "core_radius_tip_mm": 0.0,
+      "stiffness_ratio_root_over_tip": null,
+      "angle_root_deg": 4.3328,
+      "angle_tip_deg": 30,
+      "angle_mean_deg": 4.4623,
+      "angle_spread_deg": 29.3125,
+      "joints_at_limit": 3,
+      "joints_engaged_over_25pct": 5,
+      "joints_total": 43,
+      "curl_fraction_of_max": 0.1487,
+      "total_wrap_deg": 151.2
+    },
+    {
+      "label": "cylinder (paper Fig.5B caption)",
+      "core_radius_root_mm": 1.2,
+      "core_radius_tip_mm": 1.2,
+      "stiffness_ratio_root_over_tip": 0.04,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 0.5676,
+      "angle_mean_deg": 20.9771,
+      "angle_spread_deg": 29.4324,
+      "joints_at_limit": 26,
+      "joints_engaged_over_25pct": 32,
+      "joints_total": 43,
+      "curl_fraction_of_max": 0.6992,
+      "total_wrap_deg": 151.2
+    },
+    {
+      "label": "sqrt-width (rule of thumb)",
+      "core_radius_root_mm": 3.0,
+      "core_radius_tip_mm": 0.61237,
+      "stiffness_ratio_root_over_tip": 24.0,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 8.3695,
+      "angle_mean_deg": 25.5593,
+      "angle_spread_deg": 21.6305,
+      "joints_at_limit": 28,
+      "joints_engaged_over_25pct": 43,
+      "joints_total": 43,
+      "curl_fraction_of_max": 0.852,
+      "total_wrap_deg": 151.2
+    },
+    {
+      "label": "uniform-curl r ∝ (a·L)^(1/4)",
+      "core_radius_root_mm": 7.9609,
+      "core_radius_tip_mm": 1.43926,
+      "stiffness_ratio_root_over_tip": 39.0,
+      "angle_root_deg": 3.8395,
+      "angle_tip_deg": 0.2743,
+      "angle_mean_deg": 1.3679,
+      "angle_spread_deg": 3.5653,
+      "joints_at_limit": 0,
+      "joints_engaged_over_25pct": 0,
+      "joints_total": 43,
+      "curl_fraction_of_max": 0.0456,
+      "total_wrap_deg": 151.2
+    }
+  ],
+  "sqrt_width_tension_sweep": [
+    {
+      "tension_root_n": 2,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 1.6739,
+      "at_limit": 4,
+      "engaged": 25,
+      "curl_fraction": 0.4171
+    },
+    {
+      "tension_root_n": 5,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 4.1847,
+      "at_limit": 18,
+      "engaged": 37,
+      "curl_fraction": 0.688
+    },
+    {
+      "tension_root_n": 10,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 8.3695,
+      "at_limit": 28,
+      "engaged": 43,
+      "curl_fraction": 0.852
+    },
+    {
+      "tension_root_n": 20,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 16.739,
+      "at_limit": 37,
+      "engaged": 43,
+      "curl_fraction": 0.9627
+    },
+    {
+      "tension_root_n": 40,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 30,
+      "at_limit": 43,
+      "engaged": 43,
+      "curl_fraction": 1.0
+    },
+    {
+      "tension_root_n": 60,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 30,
+      "at_limit": 43,
+      "engaged": 43,
+      "curl_fraction": 1.0
+    },
+    {
+      "tension_root_n": 80,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 30,
+      "at_limit": 43,
+      "engaged": 43,
+      "curl_fraction": 1.0
+    },
+    {
+      "tension_root_n": 120,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 30,
+      "at_limit": 43,
+      "engaged": 43,
+      "curl_fraction": 1.0
+    }
+  ],
+  "cone_tension_sweep": [
+    {
+      "tension_root_n": 2,
+      "angle_root_deg": 0.8666,
+      "angle_tip_deg": 30,
+      "at_limit": 2,
+      "engaged": 3,
+      "curl_fraction": 0.079
+    },
+    {
+      "tension_root_n": 5,
+      "angle_root_deg": 2.1664,
+      "angle_tip_deg": 30,
+      "at_limit": 3,
+      "engaged": 4,
+      "curl_fraction": 0.1093
+    },
+    {
+      "tension_root_n": 10,
+      "angle_root_deg": 4.3328,
+      "angle_tip_deg": 30,
+      "at_limit": 3,
+      "engaged": 5,
+      "curl_fraction": 0.1487
+    },
+    {
+      "tension_root_n": 20,
+      "angle_root_deg": 8.6656,
+      "angle_tip_deg": 30,
+      "at_limit": 4,
+      "engaged": 8,
+      "curl_fraction": 0.2086
+    },
+    {
+      "tension_root_n": 40,
+      "angle_root_deg": 17.3312,
+      "angle_tip_deg": 30,
+      "at_limit": 5,
+      "engaged": 16,
+      "curl_fraction": 0.313
+    },
+    {
+      "tension_root_n": 60,
+      "angle_root_deg": 25.9968,
+      "angle_tip_deg": 30,
+      "at_limit": 6,
+      "engaged": 22,
+      "curl_fraction": 0.4077
+    },
+    {
+      "tension_root_n": 80,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 30,
+      "at_limit": 8,
+      "engaged": 28,
+      "curl_fraction": 0.4929
+    },
+    {
+      "tension_root_n": 120,
+      "angle_root_deg": 30,
+      "angle_tip_deg": 30,
+      "at_limit": 12,
+      "engaged": 43,
+      "curl_fraction": 0.6207
+    }
+  ],
+  "core_fit_in_tip_drum": [
+    {
+      "core_radius_mm": 0.4,
+      "bore_radius_mm": 0.6,
+      "hole_axis_mm": 1.45,
+      "hole_position_fraction": 0.58,
+      "wall_outside_hole_mm": 0.7,
+      "feasible": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 0.5,
+      "bore_radius_mm": 0.7,
+      "hole_axis_mm": 1.55,
+      "hole_position_fraction": 0.62,
+      "wall_outside_hole_mm": 0.6,
+      "feasible": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 0.6,
+      "bore_radius_mm": 0.8,
+      "hole_axis_mm": 1.65,
+      "hole_position_fraction": 0.66,
+      "wall_outside_hole_mm": 0.5,
+      "feasible": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 0.8,
+      "bore_radius_mm": 1.0,
+      "hole_axis_mm": 1.85,
+      "hole_position_fraction": 0.74,
+      "wall_outside_hole_mm": 0.3,
+      "feasible": false,
+      "notes": [
+        "the tip drum cannot house a 0.80 mm core AND a cable hole: it needs 2.700 mm of radius but only has 2.500 mm"
+      ]
+    },
+    {
+      "core_radius_mm": 1.0,
+      "bore_radius_mm": 1.2,
+      "hole_axis_mm": 2.05,
+      "hole_position_fraction": 0.82,
+      "wall_outside_hole_mm": 0.1,
+      "feasible": false,
+      "notes": [
+        "the tip drum cannot house a 1.00 mm core AND a cable hole: it needs 2.900 mm of radius but only has 2.500 mm"
+      ]
+    },
+    {
+      "core_radius_mm": 1.2,
+      "bore_radius_mm": 1.4,
+      "hole_axis_mm": 2.25,
+      "hole_position_fraction": 0.9,
+      "wall_outside_hole_mm": -0.1,
+      "feasible": false,
+      "notes": [
+        "the tip drum cannot house a 1.20 mm core AND a cable hole: it needs 3.100 mm of radius but only has 2.500 mm",
+        "the hole would sit at 0.90 of the tip radius, leaving too little wall outside it"
+      ]
+    },
+    {
+      "core_radius_mm": 1.4,
+      "bore_radius_mm": 1.6,
+      "hole_axis_mm": 2.45,
+      "hole_position_fraction": 0.98,
+      "wall_outside_hole_mm": -0.3,
+      "feasible": false,
+      "notes": [
+        "the tip drum cannot house a 1.40 mm core AND a cable hole: it needs 3.300 mm of radius but only has 2.500 mm",
+        "the hole would sit at 0.98 of the tip radius, leaving too little wall outside it"
+      ]
+    },
+    {
+      "core_radius_mm": 1.6,
+      "bore_radius_mm": 1.8,
+      "hole_axis_mm": 2.65,
+      "hole_position_fraction": 1.06,
+      "wall_outside_hole_mm": -0.5,
+      "feasible": false,
+      "notes": [
+        "the tip drum cannot house a 1.60 mm core AND a cable hole: it needs 3.500 mm of radius but only has 2.500 mm",
+        "the hole would sit at 1.06 of the tip radius, leaving too little wall outside it"
+      ]
+    }
+  ],
+  "uniform_curl_scale_sweep": [
+    {
+      "scale": 0.35,
+      "r_root_mm": 2.7863,
+      "r_tip_mm": 0.5037,
+      "tension_root_n": 15.414,
+      "motor_torque_nm": 0.1875,
+      "motor_fraction_continuous": 0.1875,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": true
+    },
+    {
+      "scale": 0.45,
+      "r_root_mm": 3.5824,
+      "r_tip_mm": 0.6477,
+      "tension_root_n": 42.119,
+      "motor_torque_nm": 0.3739,
+      "motor_fraction_continuous": 0.3739,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": false
+    },
+    {
+      "scale": 0.55,
+      "r_root_mm": 4.3785,
+      "r_tip_mm": 0.7916,
+      "tension_root_n": 93.99,
+      "motor_torque_nm": 0.7357,
+      "motor_fraction_continuous": 0.7357,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": false
+    },
+    {
+      "scale": 0.65,
+      "r_root_mm": 5.1746,
+      "r_tip_mm": 0.9355,
+      "tension_root_n": 183.351,
+      "motor_torque_nm": 1.3592,
+      "motor_fraction_continuous": 1.3592,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": false
+    },
+    {
+      "scale": 0.75,
+      "r_root_mm": 5.9707,
+      "r_tip_mm": 1.0794,
+      "tension_root_n": 324.994,
+      "motor_torque_nm": 2.3474,
+      "motor_fraction_continuous": 2.3474,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": false
+    },
+    {
+      "scale": 0.85,
+      "r_root_mm": 6.7668,
+      "r_tip_mm": 1.2234,
+      "tension_root_n": 536.175,
+      "motor_torque_nm": 3.8208,
+      "motor_fraction_continuous": 3.8208,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": false
+    },
+    {
+      "scale": 1.0,
+      "r_root_mm": 7.9609,
+      "r_tip_mm": 1.4393,
+      "tension_root_n": 1027.143,
+      "motor_torque_nm": 7.2461,
+      "motor_fraction_continuous": 7.2461,
+      "curl_fraction": 0.9986,
+      "tip_drum_fit": false
+    }
+  ]
+}

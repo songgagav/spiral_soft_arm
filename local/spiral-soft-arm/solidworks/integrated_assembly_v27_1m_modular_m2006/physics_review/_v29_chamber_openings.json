@@ -1,0 +1,28 @@
+{
+  "the_bounds": [
+    [
+      "fixed_bevel_input_envelope_01",
+      6454.711694415257
+    ],
+    [
+      "fixed_bevel_output_envelope_01",
+      6575.690682201586
+    ],
+    [
+      "fixed_bevel_input_envelope_02",
+      6454.711972113753
+    ],
+    [
+      "fixed_bevel_output_envelope_02",
+      6575.686660844658
+    ],
+    [
+      "fixed_bevel_input_envelope_03",
+      6454.686356893361
+    ],
+    [
+      "fixed_bevel_output_envelope_03",
+      6575.686675192053
+    ]
+  ]
+}

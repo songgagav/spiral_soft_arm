@@ -1,0 +1,19 @@
+{
+    "work_copy":  "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\sw_work.step",
+    "target_step":  "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v27_1m模块化总装.step",
+    "bytes":  15869935,
+    "solidworks":  {
+                       "native_assembly_selftest":  "SOLIDWORKS_ACTIVATED ok route=route=A(coclass) type=SolidWorks.Interop.sldworks.SldWorksClass\r\nnative_asm=C:\\Users\\Public\\Documents\\SOLIDWORKS\\SOLIDWORKS 2026\\samples\\introsw\\bolt-assembly.sldasm\r\nOpenDoc6 -\u003e OK errors=0 warnings=32\r\ndocument_title=bolt-assembly.sldasm\r\ndocument_type=2 (1=part 2=assembly)\r\ntoplevel_component_count=3\r\nall_component_count=3\r\nbody_count_FAILED: 无法将类型为“SolidWorks.Interop.sldworks.ModelDoc2Class”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IPartDoc”。此操作失败的原因是对 IID 为“{83A33D32-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。\r\npartbox_FAILED: 无法将类型为“SolidWorks.Interop.sldworks.ModelDoc2Class”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IPartDoc”。此操作失败的原因是对 IID 为“{83A33D32-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。\r\nmass_properties_status=0\r\n  mp[0]=-0.0361501289738726\r\n  mp[1]=0.011252319529432953\r\n  mp[2]=0.0068186648985415323\r\n  mp[3]=3.00668343971552E-06\r\n  mp[4]=0.0023416188087643478\r\n  mp[5]=0.00300668343971552\r\n  mp[6]=1.5581802968473955E-07\r\n  mp[7]=1.5581802968473953E-07\r\n  mp[8]=9.8678801544288349E-08\r\n  mp[9]=1.13091099372484E-23\r\n  mp[10]=-1.5508042117076039E-23\r\n  mp[11]=1.6194391663433922E-23\r\n  mp[12]=1\r\ninterference_component_count=3\r\nCHECKINTERFERENCE_FAILED: COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))\r\nCHECKINTERFERENCE_OK idm_interference_count=1\r\nidm_interference_array_length=1\r\n  interference[0] volume_mm3=6.30192733649623E-10 possible=False fastener=False\r\n      component[0]=bolt-1\r\n      component[1]=bolt-1\r\nSaveBMP -\u003e True exists=True\r\n",
+                       "interop_dir":  "D:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\api\\redist",
+                       "native_selftest_opened":  true,
+                       "run_log":  "SOLIDWORKS_ACTIVATED ok route=route=A(coclass) type=SolidWorks.Interop.sldworks.SldWorksClass\r\nrevision=34.0.0\r\nvisible=true\r\nlicense_type=7 (0=Full 1=Edu 2=Student 3=StudentDesignKit 4=Personal 5=FullOffice 6=FullProfessional 7=FullPremium 8=Maker 9=FullUltimate)\r\nOpenDoc6(OpenDoc6 type=1 silent) -\u003e NULL errors=2097152 warnings=0\r\nOpenDoc6(OpenDoc6 type=1 opts=0) -\u003e NULL errors=2097152 warnings=0\r\nOpenDoc6(OpenDoc6 type=2 silent) -\u003e NULL errors=2097152 warnings=0\r\nLoadFile4 -\u003e NULL errors=1\r\nOPEN_FAILED - swFileLoadError_e.swFileRequiresRepairError (2097152) on every route\r\nSOLIDWORKS_STEP_IMPORT_BROKEN\r\n",
+                       "interop_coclass_compile":  "OK",
+                       "invokeMember_with_params":  "FAILED: 使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”",
+                       "exe":  "D:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\SLDWORKS.exe",
+                       "interference_api_available":  false,
+                       "progid_creation":  "OK",
+                       "revision_via_InvokeMember_InvokeMethod":  "34.0.0",
+                       "revision_via_InvokeMember_GetProperty":  "34.0.0",
+                       "open_succeeded":  false
+                   }
+}

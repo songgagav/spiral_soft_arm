@@ -1,0 +1,38 @@
+==============================================================================
+THE V29 EXPORT
+==============================================================================
+
+  building the assembly ...
+    the components: 112
+    the total volume: 3496618.8 mm^3
+
+  placing the arm in the assembly's frame ...
+    after the rotation the arm spans z = -1000.1 .. -0.1 mm
+    the arm's root end is now at z = -0.00, the tip at z = 1000.0 mm
+    the arm's span: 111.4 x 116.2 x 1000.0 mm
+
+  exporting ...
+    written: SpiRobs_v29_1m模块化总装.step  (477.7 MB)
+    written: SpiRobs_v29_1m_臂体五段.step  (445.2 MB)
+    written: SpiRobs_v29_打印段0_arm_segment_01.step  (229.0 MB)
+    written: SpiRobs_v29_打印段1_arm_segment_02.step  (80.2 MB)
+    written: SpiRobs_v29_打印段2_arm_segment_03.step  (58.1 MB)
+    written: SpiRobs_v29_打印段3_arm_segment_04.step  (38.3 MB)
+    written: SpiRobs_v29_打印段4_arm_segment_05.step  (32.3 MB)
+    written: SpiRobs_v29_弹性芯轴.step  (22.1 MB)
+
+  exporting the 3MF (for the slicer) ...
+    written: SpiRobs_v29_1m模块化总装.3mf  (13.2 MB)
+    written: SpiRobs_v29_打印段0_arm_segment_01.3mf  (4.20 MB)
+    written: SpiRobs_v29_打印段1_arm_segment_02.3mf  (1.58 MB)
+    written: SpiRobs_v29_打印段2_arm_segment_03.3mf  (1.21 MB)
+    written: SpiRobs_v29_打印段3_arm_segment_04.3mf  (0.91 MB)
+    written: SpiRobs_v29_打印段4_arm_segment_05.3mf  (0.91 MB)
+
+  checking the posture ...
+    the arm's root end at z = -0.00, the flange's bore from z = -5.03 to z = 12.02
+    PASS: the arm stands up from the flange, its root is
+           captured by the flange, and its tip is at z = 1000.0
+
+  OVERALL: PASS
+written: _v29_export.json

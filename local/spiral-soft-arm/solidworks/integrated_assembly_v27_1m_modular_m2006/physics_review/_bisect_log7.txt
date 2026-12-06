@@ -1,0 +1,15 @@
+THE DESIGN POINT, BY BISECTION ON THE UNIT COUNT
+==============================================================================
+
+*** the tip  8.0, the len  2000, the k 0.00 ***
+  the first solvable n: 20 (the wall -66.7798 the core 1.6179x)
+  the bracket: n=20 the wall -66.7798 the core 1.6179x | n=80 the wall   0.7854 the core 0.9622x
+    n=50: the wall   0.2643 the core 1.2150x  the margin   0.5493
+    n=65: the wall   0.5520 the core 1.0842x  the margin   0.9678
+    n=72: the wall   0.6791 the core 1.0270x  the margin   1.1522
+    n=76: the wall   0.7360 the core 0.9946x  the margin   1.2414
+    n=78: the wall   0.7613 the core 0.9785x  the margin   1.2829
+    n=79: the wall   0.7733 the core 0.9704x  the margin   1.3028
+  --> the unit count 50: the wall   0.2643 the core 1.2150x (the margin   0.5493)
+
+  written: _v30_bisect7.json

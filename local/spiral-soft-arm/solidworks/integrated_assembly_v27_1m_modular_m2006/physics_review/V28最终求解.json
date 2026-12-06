@@ -1,0 +1,305 @@
+{
+  "status": "v28_final_solve",
+  "evidence_class": "analytic_model",
+  "assumptions": {
+    "joint_stiffness_model": "k = E*I_core/L_seg (S-bend of the core between two rigid drum faces)",
+    "core_sizing": "core radius = core_percent/100 * d(theta), the paper's own definition of the elastic layer thickness",
+    "cable_wrap_per_joint": "Delta_theta (the straight hole kinks)",
+    "mu_dry_TPU_UHMWPE": 0.2,
+    "mu_wet_TPU_UHMWPE": 0.12,
+    "mu_wet_PTFE_UHMWPE": 0.06,
+    "mu_note": "ASSUMPTIONS ONLY. The bench calibration in the validation plan must replace them before the drive is committed.",
+    "drivetrain_efficiency": 0.86,
+    "seal_drag_nm": 0.08,
+    "material": "TPU 95A, E = 190 MPa",
+    "motor": "DJI M2006 P36: 1.00 N*m continuous, 1.94 N*m stall, 4.4 A stall",
+    "spool_trade": "F = tau/r, so a SMALLER drum gives MORE force for the same torque; the spool radius is a force/torque trade-off"
+  },
+  "paper_check": {
+    "paper_unit_count": 42,
+    "solved_unit_count": 43,
+    "paper_tip_base_diameter_mm": [
+      5,
+      120
+    ],
+    "solved_tip_base_diameter_mm": [
+      5.0,
+      120.0
+    ],
+    "solved_length_mm": 1018.93,
+    "paper_elastic_percent": 10.0,
+    "solved_core_radius_root_mm": 6.0,
+    "solved_core_radius_tip_mm": 0.2697,
+    "required_root_tension_n": 31.3,
+    "motor_torque_nm_at_10_25mm_spool": 0.453,
+    "verdict": "the paper's 10 % elastic layer is INFEASIBLE with an M2006 and a 10.25 mm spool for a 1 m 3-cable arm: see core_sweep"
+  },
+  "core_sweep": [
+    {
+      "core_percent": 10.0,
+      "unit_count": 43,
+      "core_radius_root_mm": 6.0,
+      "core_radius_tip_mm": 0.2697,
+      "required_root_tension_n": 31.274,
+      "motor_torque_nm": 0.4527,
+      "motor_fraction_continuous": 0.4527,
+      "motor_fraction_stall": 0.2334,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 5.0,
+      "unit_count": 43,
+      "core_radius_root_mm": 3.0,
+      "core_radius_tip_mm": 0.1348,
+      "required_root_tension_n": 1.955,
+      "motor_torque_nm": 0.1033,
+      "motor_fraction_continuous": 0.1033,
+      "motor_fraction_stall": 0.0532,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 3.0,
+      "unit_count": 43,
+      "core_radius_root_mm": 1.8,
+      "core_radius_tip_mm": 0.0809,
+      "required_root_tension_n": 0.253,
+      "motor_torque_nm": 0.083,
+      "motor_fraction_continuous": 0.083,
+      "motor_fraction_stall": 0.0428,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 2.0,
+      "unit_count": 43,
+      "core_radius_root_mm": 1.2,
+      "core_radius_tip_mm": 0.0539,
+      "required_root_tension_n": 0.05,
+      "motor_torque_nm": 0.0806,
+      "motor_fraction_continuous": 0.0806,
+      "motor_fraction_stall": 0.0415,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 1.5,
+      "unit_count": 43,
+      "core_radius_root_mm": 0.9,
+      "core_radius_tip_mm": 0.0404,
+      "required_root_tension_n": 0.016,
+      "motor_torque_nm": 0.0802,
+      "motor_fraction_continuous": 0.0802,
+      "motor_fraction_stall": 0.0413,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 1.0,
+      "unit_count": 43,
+      "core_radius_root_mm": 0.6,
+      "core_radius_tip_mm": 0.027,
+      "required_root_tension_n": 0.003,
+      "motor_torque_nm": 0.08,
+      "motor_fraction_continuous": 0.08,
+      "motor_fraction_stall": 0.0413,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 0.75,
+      "unit_count": 43,
+      "core_radius_root_mm": 0.45,
+      "core_radius_tip_mm": 0.0202,
+      "required_root_tension_n": 0.001,
+      "motor_torque_nm": 0.08,
+      "motor_fraction_continuous": 0.08,
+      "motor_fraction_stall": 0.0412,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 0.5,
+      "unit_count": 43,
+      "core_radius_root_mm": 0.3,
+      "core_radius_tip_mm": 0.0135,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "motor_fraction_continuous": 0.08,
+      "motor_fraction_stall": 0.0412,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 0.35,
+      "unit_count": 43,
+      "core_radius_root_mm": 0.21,
+      "core_radius_tip_mm": 0.0094,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "motor_fraction_continuous": 0.08,
+      "motor_fraction_stall": 0.0412,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    },
+    {
+      "core_percent": 0.25,
+      "unit_count": 43,
+      "core_radius_root_mm": 0.15,
+      "core_radius_tip_mm": 0.0067,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "motor_fraction_continuous": 0.08,
+      "motor_fraction_stall": 0.0412,
+      "curl_uniformity": 11016.6,
+      "feasible_continuous": true,
+      "feasible_stall": true
+    }
+  ],
+  "spool_sweep": [
+    {
+      "spool_radius_mm": 4.0,
+      "motor_torque_nm": 0.08,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 0.5451,
+      "within_continuous": true,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 18.79
+    },
+    {
+      "spool_radius_mm": 5.0,
+      "motor_torque_nm": 0.08,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 0.6614,
+      "within_continuous": true,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 15.03
+    },
+    {
+      "spool_radius_mm": 6.0,
+      "motor_torque_nm": 0.08,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 0.7777,
+      "within_continuous": true,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 12.53
+    },
+    {
+      "spool_radius_mm": 7.5,
+      "motor_torque_nm": 0.08,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 0.9521,
+      "within_continuous": true,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 10.02
+    },
+    {
+      "spool_radius_mm": 10.25,
+      "motor_torque_nm": 0.08,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 1.2719,
+      "within_continuous": false,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 7.33
+    },
+    {
+      "spool_radius_mm": 12.5,
+      "motor_torque_nm": 0.08,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 1.5335,
+      "within_continuous": false,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 6.01
+    },
+    {
+      "spool_radius_mm": 15.0,
+      "motor_torque_nm": 0.0801,
+      "current_a": 0.373,
+      "power_w": 9.0,
+      "torque_at_100n_nm": 1.8242,
+      "within_continuous": false,
+      "within_stall": true,
+      "spool_turns_for_full_curl": 5.01
+    }
+  ],
+  "friction_sweep": [
+    {
+      "mu": 0.06,
+      "capstan_ratio": 3.74,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "within_continuous": true
+    },
+    {
+      "mu": 0.1,
+      "capstan_ratio": 9.02,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "within_continuous": true
+    },
+    {
+      "mu": 0.12,
+      "capstan_ratio": 14.0,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "within_continuous": true
+    },
+    {
+      "mu": 0.16,
+      "capstan_ratio": 33.74,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "within_continuous": true
+    },
+    {
+      "mu": 0.2,
+      "capstan_ratio": 81.31,
+      "required_root_tension_n": 0.0,
+      "motor_torque_nm": 0.08,
+      "within_continuous": true
+    }
+  ],
+  "chosen": {
+    "unit_count": 43,
+    "a": 3.4049,
+    "b": 0.14452,
+    "length_mm": 1018.93,
+    "root_drum_radius_mm": 60.0,
+    "tip_drum_radius_mm": 2.5,
+    "taper_deg": 6.96,
+    "core_percent": 1.0,
+    "core_radius_root_mm": 0.6,
+    "core_radius_tip_mm": 0.027,
+    "core_diameter_root_mm": 1.2,
+    "core_diameter_tip_mm": 0.054,
+    "spool_radius_mm": 6.0,
+    "required_root_tension_n": 0.003,
+    "motor_torque_nm": 0.08,
+    "motor_fraction_continuous": 0.08,
+    "current_a": 0.373,
+    "power_w": 9.0,
+    "capstan_ratio_full_curl": 14.0,
+    "curl_deg": 1260.0,
+    "total_turns": 3.5,
+    "tendon_travel_mm": 472.2,
+    "spool_turns": 12.53,
+    "arm_mass_kg": 0.2283,
+    "arm_displaced_litre": 0.00019
+  }
+}

@@ -1,0 +1,47 @@
+{
+    "v8_type2":  {
+                     "ok":  false,
+                     "hr":  "0x80131501",
+                     "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                 },
+    "v9_opendocs":  {
+                        "ok":  false,
+                        "hr":  "0x80131501",
+                        "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“未知名称。 (异常来自 HRESULT:0x80020006 (DISP_E_UNKNOWNNAME))”"
+                    },
+    "v3_null_cfg":  {
+                        "ok":  false,
+                        "hr":  "0x80131501",
+                        "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                    },
+    "v5_loadfile4b":  {
+                          "ok":  false,
+                          "hr":  "0x80131501",
+                          "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                      },
+    "v6_opendoc7":  {
+                        "ok":  false,
+                        "hr":  "0x80131501",
+                        "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“指定的转换无效。”"
+                    },
+    "v7_plain":  {
+                     "ok":  false,
+                     "hr":  "0x80131501",
+                     "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                 },
+    "v2_ref_typed":  {
+                         "ok":  false,
+                         "hr":  "0x80131501",
+                         "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                     },
+    "v4_loadfile4":  {
+                         "ok":  false,
+                         "hr":  "0x80131501",
+                         "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                     },
+    "v1_ref_int":  {
+                       "ok":  false,
+                       "hr":  "0x80131501",
+                       "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                   }
+}

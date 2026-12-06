@@ -1,0 +1,18 @@
+{
+  "the_ok": false,
+  "the_n_checks": 1,
+  "the_n_failures": 1,
+  "the_self_check": [
+    {
+      "the_check": "the end faces' planes were measured",
+      "the_expect": "at least 8 faces",
+      "the_got": "0 faces",
+      "the_pass": false,
+      "the_how": "the threshold 8"
+    }
+  ],
+  "the_faces": [],
+  "the_gaps": [],
+  "the_faces_are_radial": false,
+  "the_n_rows": null
+}

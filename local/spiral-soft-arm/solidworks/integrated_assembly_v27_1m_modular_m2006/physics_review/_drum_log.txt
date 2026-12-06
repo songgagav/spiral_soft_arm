@@ -1,0 +1,21 @@
+==============================================================================
+V30's DRUM: THE TRUNCATED BARREL, AND THE CURVED CORE INSIDE IT
+==============================================================================
+
+  THE ARC's SELF-CHECK (the solid, not the formula)
+
+     drum     the sag    the far   the bond  the y min the verdict
+
+     0         1.5809    -1.5809     0.0000    -2.7139 OK
+     10        2.4412    -2.4412     0.0000    -5.1187 OK
+     20        4.1778    -4.1778     0.0000    -8.4168 OK
+     30        7.1981    -7.1981     0.0000   -13.6361 OK
+     40       12.3439   -12.3439     0.0000   -22.0495 OK
+
+     *** THE ARC IS RIGHT: THE CHECKS BELOW MEAN SOMETHING. ***
+
+  THE UNIT's GEOMETRY AND THE TEST
+
+     drum    L_drum    L_gap        R   the sag    r_core    r_bore    r_face the intrus.
+
+the exit code: 124

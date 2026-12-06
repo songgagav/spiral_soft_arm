@@ -1,0 +1,391 @@
+{
+  "the_ok": true,
+  "the_n_checks": 9,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the CORE at every gap must carry the CELL's TOTAL moment under the material's strength -- the core is ONE continuous beam, so its total moment at a joint is FIXED by the required turn, and the author's own arm proves this law",
+      "the_expect": "the worst core stress at a gap is 8.1397 MPa, a margin of 2.528x",
+      "the_got": "the worst core stress at a gap is 8.1397 MPa, a margin of 2.528x",
+      "the_pass": true
+    },
+    {
+      "the_check": "the WEIGHT's SHARE of the cell's moment budget must be at most ONE at every gap -- above one the cable would have to PUSH, and it cannot",
+      "the_expect": "the worst weight's share is 0.6793 at the gap 32 (the limit 1.000)",
+      "the_got": "the worst weight's share is 0.6793 at the gap 32 (the limit 1.000)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the OLD design point (33 units, 28 deg, the scale 0.85) must be REJECTED by this check -- a check that accepts a failing arm is a check that cannot fail",
+      "the_expect": "the old point's weight's share is 6.3158 (over 1), and the check noticed",
+      "the_got": "the old point's weight's share is 6.3158 (over 1), and the check noticed",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a massless arm must give ZERO accumulated moment -- the summation must not invent moment",
+      "the_expect": "a massless arm gives 0.000000e+00 N.mm, and the check noticed",
+      "the_got": "a massless arm gives 0.000000e+00 N.mm, and the check noticed",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ROOT's LOADS must be the ones the BASE reacts -- the arm's whole weight moment plus the root cable's moment about the core, and NOT the last joint's local row",
+      "the_expect": "the base reacts 5997.3753 N.mm (the weight 1866.4692 plus the cable 4130.9060), which is 1.61x the design's own root row",
+      "the_got": "the base reacts 5997.3753 N.mm (the weight 1866.4692 plus the cable 4130.9060), which is 1.61x the design's own root row",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CORE must carry the CABLE's moment about its own axis at its REAL END (the core stops 8.0 mm inside the root face, buried in the solid slot) -- and the arm's weight's moment reacts at the BASE, through the root block",
+      "the_expect": "the core's end is a disc of r 8.2087 (Z 434.4193) at x 332.890, and it carries the cable's 4130.9060 N.mm at 9.5090 MPa of the 13.7200 limit",
+      "the_got": "the core's end is a disc of r 8.2087 (Z 434.4193) at x 332.890, and it carries the cable's 4130.9060 N.mm at 9.5090 MPa of the 13.7200 limit",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ANCHOR: the author's own arm must pass the same law at its gaps -- so the law is calibrated on a WORKING arm and not on an opinion",
+      "the_expect": "the author's arm gives a weight's share of 0.0040 .. 0.8392 and a core stress of 8.4277 .. 9.7056 MPa, inside the limits",
+      "the_got": "the author's arm gives a weight's share of 0.0040 .. 0.8392 and a core stress of 8.4277 .. 9.7056 MPa, inside the limits",
+      "the_pass": true
+    },
+    {
+      "the_check": "the SPLICE at the cut 19 must carry the CELL's total moment on its disc -- the core is one continuous beam, so its total moment at the cut is fixed by the required turn",
+      "the_expect": "the splice at the cut 19 carries 6.3427 MPa of 20.58",
+      "the_got": "the splice at the cut 19 carries 6.3427 MPa of 20.58",
+      "the_pass": true
+    },
+    {
+      "the_check": "the SPLICE at the cut 27 must carry the CELL's total moment on its disc -- the core is one continuous beam, so its total moment at the cut is fixed by the required turn",
+      "the_expect": "the splice at the cut 27 carries 6.1733 MPa of 20.58",
+      "the_got": "the splice at the cut 27 carries 6.1733 MPa of 20.58",
+      "the_pass": true
+    }
+  ],
+  "the_n_units": 34,
+  "the_theta": 14.0,
+  "the_scale": 1.8,
+  "the_core_rows": [
+    {
+      "the_gap": 0,
+      "the_x": -380.13504984500617,
+      "the_m_cell": 4.825957429690201,
+      "the_m_weight": 0.004377238698893898,
+      "the_share": 0.0009070197494831388,
+      "the_r_core": 0.9105309373791738,
+      "the_stress": 8.139720373090316
+    },
+    {
+      "the_gap": 1,
+      "the_x": -374.56049462173564,
+      "the_m_cell": 5.678019851531653,
+      "the_m_weight": 0.01961061905535019,
+      "the_share": 0.003453777825391047,
+      "the_r_core": 0.9654181601093659,
+      "the_stress": 8.034532900749143
+    },
+    {
+      "the_gap": 2,
+      "the_x": -368.5725216466982,
+      "the_m_cell": 6.70043286766058,
+      "the_m_weight": 0.04992320178164189,
+      "the_share": 0.007450742775529412,
+      "the_r_core": 1.0243759052961516,
+      "the_stress": 7.936607713744051
+    },
+    {
+      "the_gap": 3,
+      "the_x": -362.14047121151714,
+      "the_m_cell": 7.929430689295458,
+      "the_m_weight": 0.10096828593240703,
+      "the_share": 0.012733358785607623,
+      "the_r_core": 1.0877060492642099,
+      "the_stress": 7.845443414074583
+    },
+    {
+      "the_gap": 4,
+      "the_x": -355.23140983579265,
+      "the_m_cell": 9.409272837663714,
+      "the_m_weight": 0.1803026175797379,
+      "the_share": 0.01916222652807104,
+      "the_r_core": 1.1557328559595568,
+      "the_stress": 7.760573220936313
+    },
+    {
+      "the_gap": 5,
+      "the_x": -347.80996164060537,
+      "the_m_cell": 11.19406899307322,
+      "the_m_weight": 0.2980157779473281,
+      "the_share": 0.02662264973815485,
+      "the_r_core": 1.228804637250628,
+      "the_stress": 7.681562580702717
+    },
+    {
+      "the_gap": 6,
+      "the_x": -339.8381272164145,
+      "the_m_cell": 13.350026154367049,
+      "the_m_weight": 0.4675675174228282,
+      "the_share": 0.03502371546065308,
+      "the_r_core": 1.3072955363598973,
+      "the_stress": 7.608006941917442
+    },
+    {
+      "the_gap": 7,
+      "the_x": -331.27508905791507,
+      "the_m_cell": 15.958216988510367,
+      "the_m_weight": 0.7069019197764034,
+      "the_share": 0.044297048992713924,
+      "the_r_core": 1.3916074435575712,
+      "the_stress": 7.539529683903672
+    },
+    {
+      "the_gap": 8,
+      "the_x": -322.07700256963994,
+      "the_m_cell": 19.117991581430726,
+      "the_m_weight": 1.0399301734891513,
+      "the_share": 0.054395367267513275,
+      "the_r_core": 1.4821720539261325,
+      "the_stress": 7.475780188385235
+    },
+    {
+      "the_gap": 9,
+      "the_x": -312.19677157220906,
+      "the_m_cell": 22.951183665810973,
+      "the_m_weight": 1.4985042538096773,
+      "the_share": 0.06529093556259195,
+      "the_r_core": 1.5794530777319344,
+      "the_stress": 7.416432044246195
+    },
+    {
+      "the_gap": 10,
+      "the_x": -301.5838071597707,
+      "the_m_cell": 27.607298115906357,
+      "the_m_weight": 2.1250445353638128,
+      "the_share": 0.07697401340913679,
+      "the_r_core": 1.683948614721405,
+      "the_stress": 7.3611813762354394
+    },
+    {
+      "the_gap": 11,
+      "the_x": -290.1837686739324,
+      "the_m_cell": 33.26991069418663,
+      "the_m_weight": 2.976038675203716,
+      "the_share": 0.08945135749113177,
+      "the_r_core": 1.7961937044987852,
+      "the_stress": 7.3097452890599115
+    },
+    {
+      "the_gap": 12,
+      "the_x": -277.93828546791326,
+      "the_m_cell": 40.164565729138225,
+      "the_m_weight": 4.126701593699062,
+      "the_share": 0.102744832884008,
+      "the_r_core": 1.9167630660438795,
+      "the_stress": 7.261860418900311
+    },
+    {
+      "the_gap": 13,
+      "the_x": -264.7846580362889,
+      "the_m_cell": 48.568525099166884,
+      "the_m_weight": 5.677183137372001,
+      "the_share": 0.11689016962694188,
+      "the_r_core": 2.046274040396729,
+      "the_stress": 7.217281584931477
+    },
+    {
+      "the_gap": 14,
+      "the_x": -250.6555369800501,
+      "the_m_cell": 58.82280569240108,
+      "the_m_weight": 7.760839194846457,
+      "the_share": 0.13193588954987617,
+      "the_r_core": 2.185389751576399,
+      "the_stress": 7.175780533944111
+    },
+    {
+      "the_gap": 15,
+      "the_x": -235.478578163208,
+      "the_m_cell": 71.34704624392761,
+      "the_m_weight": 10.55525457441722,
+      "the_share": 0.14794241850363335,
+      "the_r_core": 2.334822501918451,
+      "the_stress": 7.137144771638986
+    },
+    {
+      "the_gap": 16,
+      "the_x": -219.17607229527115,
+      "the_m_cell": 86.65787287447819,
+      "the_m_weight": 14.296936456326666,
+      "the_share": 0.16498139155844996,
+      "the_r_core": 2.4953374192159687,
+      "the_stress": 7.101176474610788
+    },
+    {
+      "the_gap": 17,
+      "the_x": -201.6645470429799,
+      "the_m_cell": 105.39159165673759,
+      "the_m_weight": 19.300905278746654,
+      "the_share": 0.18313515314969403,
+      "the_r_core": 2.6677563743382744,
+      "the_stress": 7.067691477449559
+    },
+    {
+      "the_gap": 18,
+      "the_x": -182.85433963402266,
+      "the_m_cell": 128.33223341270843,
+      "the_m_weight": 25.98682172779558,
+      "the_share": 0.20249645032065783,
+      "the_r_core": 2.852962189386389,
+      "the_stress": 7.036518329774274
+    },
+    {
+      "the_gap": 19,
+      "the_x": -162.64913776437433,
+      "the_m_cell": 156.44621973586953,
+      "the_m_weight": 34.91383922879096,
+      "the_share": 0.2231683148863329,
+      "the_r_core": 3.0519031579319007,
+      "the_stress": 7.007497418370122
+    },
+    {
+      "the_gap": 20,
+      "the_x": -140.94548645860317,
+      "the_m_cell": 190.92522113235879,
+      "the_m_weight": 46.8271081165155,
+      "the_share": 0.2452641292689803,
+      "the_r_core": 3.2655979004838267,
+      "the_stress": 6.980480149934464
+    },
+    {
+      "the_gap": 21,
+      "the_x": -117.63225835816549,
+      "the_m_cell": 233.2391520586001,
+      "the_m_weight": 62.71984374523383,
+      "the_share": 0.26890787070549715,
+      "the_r_core": 3.495140580044506,
+      "the_stress": 6.955328190247212
+    },
+    {
+      "the_gap": 22,
+      "the_x": -92.59008472544981,
+      "the_m_cell": 285.20171068617293,
+      "the_m_weight": 83.91619109809434,
+      "the_share": 0.29423452929576954,
+      "the_r_core": 3.7417065044592985,
+      "the_stress": 6.931912755869907
+    },
+    {
+      "the_gap": 23,
+      "the_x": -65.69074425018945,
+      "the_m_cell": 349.05144474352096,
+      "the_m_weight": 112.18188703848101,
+      "the_share": 0.32139069678084553,
+      "the_r_core": 4.006558144245312,
+      "the_stress": 6.9101139547468335
+    },
+    {
+      "the_gap": 24,
+      "the_x": -36.79650652880071,
+      "the_m_cell": 427.5520351535472,
+      "the_m_weight": 149.87209154335576,
+      "the_share": 0.350535324874625,
+      "the_r_core": 4.291051596711738,
+      "the_stress": 6.8898201723319445
+    },
+    {
+      "the_gap": 25,
+      "the_x": -5.75942685511986,
+      "the_m_cell": 524.1163690987397,
+      "the_m_weight": 200.12893731714237,
+      "the_share": 0.38184065432125347,
+      "the_r_core": 4.596643529469485,
+      "the_stress": 6.870927500098376
+    },
+    {
+      "the_gap": 26,
+      "the_x": 27.579411288283985,
+      "the_m_cell": 642.9600641095661,
+      "the_m_weight": 267.145610727224,
+      "the_share": 0.415493318542565,
+      "the_r_core": 4.92489863888237,
+      "the_stress": 6.853339203504484
+    },
+    {
+      "the_gap": 27,
+      "the_x": 63.39070991682738,
+      "the_m_cell": 789.2914549809703,
+      "the_m_weight": 356.5195000128066,
+      "the_share": 0.45169562873501806,
+      "the_r_core": 5.277497661648727,
+      "the_stress": 6.836965226692186
+    },
+    {
+      "the_gap": 28,
+      "the_x": 101.85783057491335,
+      "the_m_cell": 969.5467279714568,
+      "the_m_weight": 475.7246333930712,
+      "the_share": 0.4906670505591933,
+      "the_r_core": 5.656245980534486,
+      "the_stress": 6.8217217313816345
+    },
+    {
+      "the_gap": 29,
+      "the_x": 143.1777331864409,
+      "the_m_cell": 1191.680958897794,
+      "the_m_weight": 634.7439603563998,
+      "the_share": 0.5326458861468134,
+      "the_r_core": 6.063082868320879,
+      "the_stress": 6.807530667601193
+    },
+    {
+      "the_gap": 30,
+      "the_x": 187.5619845319398,
+      "the_m_cell": 1465.5283789052605,
+      "the_m_weight": 846.9159228342403,
+      "the_share": 0.577891179061903,
+      "the_r_core": 6.50009141729781,
+      "the_stress": 6.794319374054806
+    },
+    {
+      "the_gap": 31,
+      "the_x": 235.23784151595015,
+      "the_m_cell": 1803.2483722081795,
+      "the_m_weight": 1130.0684611594975,
+      "the_share": 0.6266848641463987,
+      "the_r_core": 6.969509205144016,
+      "the_stress": 6.782020206080577
+    },
+    {
+      "the_gap": 32,
+      "the_x": 286.44941477120824,
+      "the_m_cell": 2219.877650602577,
+      "the_m_weight": 1508.038783292112,
+      "the_share": 0.6793341889282776,
+      "the_r_core": 7.473739751805602,
+      "the_stress": 6.7705701892955075
+    }
+  ],
+  "the_worst_core_stress": 8.139720373090316,
+  "the_worst_weight_share": 0.6793341889282776,
+  "the_worst_share_gap": 32,
+  "the_worst_core_margin": 2.528342382379239,
+  "the_author_anchor": {
+    "the_n_gaps": 19,
+    "the_share_min": 0.003971118477547427,
+    "the_share_max": 0.8392483735952749,
+    "the_stress_min": 8.427734080726008,
+    "the_stress_max": 9.705623544174326
+  },
+  "the_root_loads": {
+    "the_x_root": 340.890040468697,
+    "the_mass_g": 966.1793615143754,
+    "the_weight_n": 9.474982835594949,
+    "the_cog_x": 143.90084556201185,
+    "the_m_weight": 1866.4692405385097,
+    "the_t_root": 109.48916644871572,
+    "the_cable_arm": 37.72890188987446,
+    "the_m_cable": 4130.9060189477295,
+    "the_m_base": 5997.375259486239,
+    "the_design_root_row": 3727.916433894689,
+    "the_ratio": 1.6087740607480743
+  },
+  "the_root_core_r": 8.208675217639021,
+  "the_root_drum_outer_r": 8.015364826034663,
+  "the_core_end_stress": 9.509029938651539,
+  "the_x_cut": 332.890040468697
+}

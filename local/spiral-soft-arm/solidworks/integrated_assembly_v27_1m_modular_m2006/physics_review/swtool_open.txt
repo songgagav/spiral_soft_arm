@@ -1,0 +1,10 @@
+### E:/Spiral_Robots/.worktrees/spiral-soft-arm-v27/local/spiral-soft-arm/solidworks/integrated_assembly_v27_1m_modular_m2006/physics_review/ascii_2.step
+  OpenDoc6 type=1 opts=0 -> ok=False errs=2097152 warns=0
+  OpenDoc6 type=2 opts=0 -> ok=False errs=2097152 warns=0
+  OpenDoc6 type=1 opts=1 -> ok=False errs=2097152 warns=0
+  OpenDoc6 type=2 opts=1 -> ok=False errs=2097152 warns=0
+  LoadFile4 arg='r' importData=null -> ok=False errs=1 warns=0
+  LoadFile4 arg='i' importData=null -> ok=False errs=1 warns=0
+  LoadFile4 arg='d' importData=null -> ok=False errs=1 warns=0
+  LoadFile4 arg='' importData=null -> ok=False errs=1 warns=0
+  LoadFile4 arg='r' with GetImportFileData -> ok=False errs=1 warns=0

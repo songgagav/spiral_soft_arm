@@ -1,0 +1,60 @@
+{
+  "the_ok": true,
+  "the_n_checks": 3,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "every segment fits the bed's long side",
+      "the_expect": "under 240 mm",
+      "the_got": "236.10 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment fits the bed's short side",
+      "the_expect": "under 200 mm",
+      "the_got": "85.20 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the segments cover every unit exactly once",
+      "the_expect": "33 units",
+      "the_got": "33 units in 3 segment(s)",
+      "the_pass": true
+    }
+  ],
+  "the_segments": [
+    {
+      "the_first": 0,
+      "the_last": 19,
+      "the_x0": 0.2003013130119044,
+      "the_x1": 227.7696756327278,
+      "the_len": 227.5693743197159,
+      "the_dia": 32.91814750227042,
+      "the_n": 20
+    },
+    {
+      "the_first": 20,
+      "the_last": 27,
+      "the_x0": 231.6537002547804,
+      "the_x1": 466.2593553234261,
+      "the_len": 234.60565506864572,
+      "the_dia": 59.10059082513192,
+      "the_n": 8
+    },
+    {
+      "the_first": 28,
+      "the_last": 32,
+      "the_x0": 473.0010022292734,
+      "the_x1": 709.1003013133009,
+      "the_len": 236.09929908402745,
+      "the_dia": 85.20000000000027,
+      "the_n": 5
+    }
+  ],
+  "the_longest": 236.09929908402745,
+  "the_widest": 85.20000000000027,
+  "the_bed": [
+    250.0,
+    210.0
+  ]
+}

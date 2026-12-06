@@ -1,0 +1,4 @@
+{
+    "license":  "GetCurrentLicenseType=7\nswLicenseType_e: enum not loadable\nswSolidworksEditionOptions_e: enum not loadable\n",
+    "build":  "34.0.0"
+}

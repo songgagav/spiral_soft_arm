@@ -1,0 +1,138 @@
+{
+  "the_ok": false,
+  "the_worst_interference_mm3": 0.0,
+  "the_worst_stress_mpa": 26.145610697182043,
+  "the_design": {
+    "the_n_units": 34,
+    "the_dtheta": 14.0,
+    "the_e": 190.0,
+    "the_total_curl": 462.0,
+    "the_tip_dia_mm": 8.2,
+    "the_length_mm": 725.9,
+    "the_gap_drum_k": 0.0,
+    "the_base_dia_mm": 87.1
+  },
+  "the_self_check": [
+    {
+      "the_check": "the two copies of the_span_gap agree",
+      "the_expect": "the difference < 1e-12 mm",
+      "the_got": "the worst difference 0.00e+00 mm",
+      "the_detail": "the worst difference 0.00e+00 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's arc is right on every drum",
+      "the_expect": "the arc is right on EVERY drum",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core never touches the bore",
+      "the_expect": "0 mm^3 of intrusion at every drum",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL fired on every drum",
+      "the_expect": "the control fires at EVERY drum",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "every drum is ONE solid",
+      "the_expect": "1 solid per drum",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore's law clears the true envelope",
+      "the_expect": "the envelope is inside the bore at every drum",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "every joint turns exactly the layout's turn",
+      "the_expect": "the error < 1e-9 deg at every joint (the turn 14.000000 deg)",
+      "the_got": "the worst error 1.95e-14 deg",
+      "the_detail": "the worst error 1.95e-14 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL for the turn fired",
+      "the_expect": "the old 30 deg expectation FAILS against this spine (the error 16.000000 deg)",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the arc's axial advance is the drum plus the gap",
+      "the_expect": "the error < 1e-9 mm at every joint",
+      "the_got": "the worst error 7.11e-15 mm",
+      "the_detail": "the worst error 7.11e-15 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the departure is 0 at the bond and the sag at the far",
+      "the_expect": "the error < 1e-9 mm at every drum",
+      "the_got": "the worst error 1.78e-14 mm",
+      "the_detail": "the worst error 1.78e-14 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the drums never touch in the curled state",
+      "the_expect": "0 mm^3 over every joint and every roll",
+      "the_got": "the worst 0.000000 mm3 (the joint -1, the roll 0 deg)",
+      "the_detail": "the worst 0.000000 mm3 (the joint -1, the roll 0 deg)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL fired at every joint",
+      "the_expect": "the control fires at EVERY joint",
+      "the_got": "the smallest control 101.0125 mm3 (the joint flattened)",
+      "the_detail": "the smallest control 101.0125 mm3 (the joint flattened)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the criterion agrees: no joint overlaps",
+      "the_expect": "the criterion reports no overlap at any joint",
+      "the_got": "",
+      "the_detail": "",
+      "the_pass": true
+    },
+    {
+      "the_check": "the criterion's NEGATIVE CONTROL fired at every joint",
+      "the_expect": "the criterion MUST fire on a collapsed joint",
+      "the_got": "the collapsed joint fired the criterion at 33 of the 33 joints",
+      "the_detail": "the collapsed joint fired the criterion at 33 of the 33 joints",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's stress is under TPU's strength",
+      "the_expect": "the stress < 20.6 MPa",
+      "the_got": "the worst 26.146 MPa (the unit 5) against 20.6",
+      "the_detail": "the worst 26.146 MPa (the unit 5) against 20.6",
+      "the_pass": false
+    },
+    {
+      "the_check": "the arm is the design point's length",
+      "the_expect": "725.9 mm within 1e-6 mm",
+      "the_got": "725.900000 mm",
+      "the_detail": "725.900000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the motor's torque covers the root's tension",
+      "the_expect": "the load <= 100 % of the motor's usable torque",
+      "the_got": "the load 51.1475 N against 51.1475 N (100.0 %)",
+      "the_detail": "the load 51.1475 N against 51.1475 N (100.0 %)",
+      "the_pass": true
+    }
+  ],
+  "the_n_checks": 17,
+  "the_n_failures": 1
+}

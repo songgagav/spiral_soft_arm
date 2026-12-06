@@ -1,0 +1,340 @@
+{
+  "the_total_curl_deg": 896.0,
+  "the_worst_stress_mpa": 32.38491891970539,
+  "the_margin": 0.6354809796197327,
+  "the_tip_r_mm": 1.042652779587676,
+  "the_root_joint_r_mm": 9.322051247534663,
+  "the_rod_volume_mm3": 82419.64935025133,
+  "the_bond_volume_mm3": 12369.069543858091,
+  "the_bond_share_pct": 15.00742801184991,
+  "the_tight": [],
+  "the_rows": [
+    {
+      "j": 0,
+      "the_m": 19.296677555595757,
+      "the_l_free": 4.4663747817176915,
+      "r": 1.042652779587676,
+      "the_stress": 21.67572050995114,
+      "the_bond": 0.847509383972481,
+      "the_sag": 0.6529195226165004
+    },
+    {
+      "j": 1,
+      "the_m": 41.39525236471603,
+      "the_l_free": 4.46235845958082,
+      "r": 1.2615632429506105,
+      "the_stress": 26.250257786068758,
+      "the_bond": 1.2418635127830904,
+      "the_sag": 0.6215181995505386
+    },
+    {
+      "j": 2,
+      "the_m": 66.70952482895986,
+      "the_l_free": 4.579793402549715,
+      "r": 1.4306675056920564,
+      "the_stress": 29.00559816002279,
+      "the_bond": 1.5561512539014715,
+      "the_sag": 0.617976131475529
+    },
+    {
+      "j": 3,
+      "the_m": 95.71601550469038,
+      "the_l_free": 4.78264755825816,
+      "r": 1.5828637276244915,
+      "the_stress": 30.730112404747388,
+      "the_bond": 1.8240592601736774,
+      "the_sag": 0.6324037889078855
+    },
+    {
+      "j": 4,
+      "the_m": 128.9637875991238,
+      "the_l_free": 5.0574012708828295,
+      "r": 1.7293347877206107,
+      "the_stress": 31.749775915992466,
+      "the_bond": 2.0589746997697422,
+      "the_sag": 0.6609552045479024
+    },
+    {
+      "j": 5,
+      "the_m": 167.08588359432667,
+      "the_l_free": 5.398233236912747,
+      "r": 1.8753318552464875,
+      "the_stress": 32.256369539305965,
+      "the_bond": 2.2684273999373605,
+      "the_sag": 0.7018934348246524
+    },
+    {
+      "j": 6,
+      "the_m": 210.81266200251656,
+      "the_l_free": 5.802308975109293,
+      "r": 2.023739766283589,
+      "the_stress": 32.38491891970539,
+      "the_bond": 2.457699309212909,
+      "the_sag": 0.7543238415808367
+    },
+    {
+      "j": 7,
+      "the_m": 260.98735964078605,
+      "the_l_free": 6.268378461295622,
+      "r": 2.1763260002281055,
+      "the_stress": 32.2372317063565,
+      "the_bond": 2.6309522076720566,
+      "the_sag": 0.8177861880224944
+    },
+    {
+      "j": 8,
+      "the_m": 318.58427007734,
+      "the_l_free": 6.796280156019474,
+      "r": 2.3342866172690586,
+      "the_stress": 31.891276801039403,
+      "the_bond": 2.7916267741608545,
+      "the_sag": 0.892095006835007
+    },
+    {
+      "j": 9,
+      "the_m": 384.73000266130356,
+      "the_l_free": 7.386739105525997,
+      "r": 2.498518006200804,
+      "the_stress": 31.40644089763597,
+      "the_bond": 2.9426084285034304,
+      "the_sag": 0.9772679618642001
+    },
+    {
+      "j": 10,
+      "the_m": 460.72837414048433,
+      "the_l_free": 8.041263507243965,
+      "r": 2.669762281158783,
+      "the_stress": 30.827428487092742,
+      "the_bond": 3.086321467498499,
+      "the_sag": 1.0734883915117197
+    },
+    {
+      "j": 11,
+      "the_m": 548.0895896336657,
+      "the_l_free": 8.762076516506255,
+      "r": 2.8486882768766377,
+      "the_stress": 30.187481838151584,
+      "the_bond": 3.2248022107788312,
+      "the_sag": 1.1810825521913253
+    },
+    {
+      "j": 12,
+      "the_m": 648.5644953235119,
+      "the_l_free": 9.552064738681537,
+      "r": 3.0359379188845166,
+      "the_stress": 29.511047777394683,
+      "the_bond": 3.359764086502693,
+      "the_sag": 1.3005043135719583
+    },
+    {
+      "j": 13,
+      "the_m": 764.1848360314639,
+      "the_l_free": 10.414738956314627,
+      "r": 3.23215352156065,
+      "the_stress": 28.81592676941914,
+      "the_bond": 3.492656219430446,
+      "the_sag": 1.4323244968608504
+    },
+    {
+      "j": 14,
+      "the_m": 897.3106320952047,
+      "the_l_free": 11.354206221008395,
+      "r": 3.4379944998811367,
+      "the_stress": 28.114955445455934,
+      "the_bond": 3.624714831970527,
+      "the_sag": 1.5772236269030837
+    },
+    {
+      "j": 15,
+      "the_m": 1050.6860080864176,
+      "the_l_free": 12.375152838444679,
+      "r": 3.6541482238295213,
+      "the_stress": 27.41729394810653,
+      "the_bond": 3.757007099350701,
+      "the_sag": 1.7359874246338094
+    },
+    {
+      "j": 16,
+      "the_m": 1227.5050686528418,
+      "the_l_free": 13.482837510810418,
+      "r": 3.8813376796437673,
+      "the_stress": 26.7293949195652,
+      "the_bond": 3.8904677870770152,
+      "the_sag": 1.9095045775239552
+    },
+    {
+      "j": 17,
+      "the_m": 1431.4897335959608,
+      "the_l_free": 14.683093693309711,
+      "r": 4.120327450316917,
+      "the_stress": 26.05572497312601,
+      "the_bond": 4.025929456675467,
+      "the_sag": 2.098766429601992
+    },
+    {
+      "j": 18,
+      "the_m": 1666.98182670697,
+      "the_l_free": 15.9823401855709,
+      "r": 4.371928881128233,
+      "the_stress": 25.399298265748957,
+      "the_bond": 4.1641472118156795,
+      "the_sag": 2.304868304754636
+    },
+    {
+      "j": 19,
+      "the_m": 1939.0521748856136,
+      "the_l_free": 17.387599068442903,
+      "r": 4.637004931771245,
+      "the_stress": 24.76206961497688,
+      "the_bond": 4.305818959706651,
+      "the_sag": 2.5290122375452952
+    },
+    {
+      "j": 20,
+      "the_m": 2253.6300327231747,
+      "the_l_free": 18.906520248789565,
+      "r": 4.916475011129965,
+      "the_stress": 24.145223614166905,
+      "the_bond": 4.451602070144877,
+      "the_sag": 2.7725109386419566
+    },
+    {
+      "j": 21,
+      "the_m": 2617.656823841322,
+      "the_l_free": 20.54741204488032,
+      "r": 5.211319974695482,
+      "the_stress": 23.549387145626465,
+      "the_bond": 4.602127185894007,
+      "the_sag": 3.0367928674238436
+    },
+    {
+      "j": 22,
+      "the_m": 3039.2690092055295,
+      "the_l_free": 22.319277408935235,
+      "r": 5.522587399158107,
+      "the_stress": 22.974785607854624,
+      "the_bond": 4.758009806111137,
+      "the_sag": 3.3234083223987234
+    },
+    {
+      "j": 23,
+      "the_m": 3528.015885317333,
+      "the_l_free": 24.23185552153749,
+      "r": 5.851397211419264,
+      "the_stress": 22.421357808175195,
+      "the_bond": 4.9198601458121205,
+      "the_sag": 3.634036493746877
+    },
+    {
+      "j": 24,
+      "the_m": 4095.1193193879744,
+      "the_l_free": 26.295668718406255,
+      "r": 6.198947734732691,
+      "the_stress": 21.888840410032568,
+      "the_bond": 5.08829166283863,
+      "the_sag": 3.9704934217301395
+    },
+    {
+      "j": 25,
+      "the_m": 4753.783890523374,
+      "the_l_free": 28.522073574156213,
+      "r": 6.56652213096189,
+      "the_stress": 21.376830631737963,
+      "the_bond": 5.263928678742427,
+      "the_sag": 4.334741161043357
+    },
+    {
+      "j": 26,
+      "the_m": 5519.567680330023,
+      "the_l_free": 30.923330230297758,
+      "r": 6.955496077064173,
+      "the_stress": 20.88482553176667,
+      "the_bond": 5.447412077113977,
+      "the_sag": 4.728894321740808
+    },
+    {
+      "j": 27,
+      "the_m": 6410.826133855521,
+      "the_l_free": 33.512522100118396,
+      "r": 7.367337368145556,
+      "the_stress": 20.41232357834762,
+      "the_bond": 5.639417785103965,
+      "the_sag": 5.155270589737628
+    },
+    {
+      "j": 28,
+      "the_m": 7449.24377936026,
+      "the_l_free": 36.30530722805279,
+      "r": 7.803705213839995,
+      "the_stress": 19.958125036071483,
+      "the_bond": 5.8405246650923095,
+      "the_sag": 5.615929221481482
+    },
+    {
+      "j": 29,
+      "the_m": 8660.475228995241,
+      "the_l_free": 39.30051562326226,
+      "r": 8.265426584675648,
+      "the_stress": 19.527921664800168,
+      "the_bond": 6.052747607688858,
+      "the_sag": 6.118230209467191
+    },
+    {
+      "j": 30,
+      "the_m": 10074.875859760212,
+      "the_l_free": 42.70819423421389,
+      "r": 8.76431559827341,
+      "the_stress": 19.05442284320497,
+      "the_bond": 6.262461575279943,
+      "the_sag": 6.610552916453791
+    },
+    {
+      "j": 31,
+      "the_m": 11729.125807439143,
+      "the_l_free": 46.95254970742211,
+      "r": 9.322051247534663,
+      "the_stress": 18.434922019745315,
+      "the_bond": 6.444423292963914,
+      "the_sag": 7.594076750618452
+    }
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the core must fit in EVERY drum, not a sample of nine -- the worst room left",
+      "the_expect": ">= 0 mm",
+      "the_got": "0.8694 mm (at the joint 0)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the total curl must be EXACTLY the DESIGN POINT's curl -- and it is DERIVED FROM THE LAYOUT, not a literal",
+      "the_expect": "896.0000 deg",
+      "the_got": "896.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1 -- the load path's own margin",
+      "the_expect": "< 35 MPa, the margin > 1",
+      "the_got": "32.38 MPa, the margin 0.64x",
+      "the_pass": false
+    },
+    {
+      "the_check": "the rod's volume must INCLUDE the straight bond -- the segment that carries the shear",
+      "the_expect": "the bond is 0 < 824.2 mm3 < 20604.9 mm3",
+      "the_got": "the bond 12369.1 mm3 of the rod 82419.6 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the bore must be able to FAIL -- shrinking it by 0.870 mm must make at least one joint tight",
+      "the_expect": "at least one joint tight",
+      "the_got": "1 joints tight",
+      "the_pass": true
+    }
+  ],
+  "the_ok": false,
+  "the_n_checks": 5,
+  "the_n_failures": 1,
+  "the_void": true,
+  "the_void_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": false
+}

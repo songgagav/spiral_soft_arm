@@ -1,0 +1,23 @@
+==============================================================================
+KEEPING THE M3508: THE LAYOUT, VERIFIED
+==============================================================================
+  with the shaft's tip at z -37.2 (the input shaft's socket):
+     the flange's seating face (the bracket's underside) z -81.20
+     the can's bottom                                z -135.60
+     the drive plate is z -108 .. -98, so the can hangs
+     27.6 mm BELOW it, into the electronics bay.
+  the can's outer edge is at r 134.759; the wall's inner face
+  must grow from 128.000 to 134.760.
+  the obstacle bands: 142 non-empty of 272
+
+  THE SWEEP (the screen, then the exact confirmation)
+     rot   0: the screen    2288.3   with the old shaft    1168.0   with the new shaft    1168.0
+     rot  15: the screen    2217.6   with the old shaft    1168.0   with the new shaft    1168.0
+     rot  30: the screen    2166.9   with the old shaft    1168.0   with the new shaft    1168.0
+     rot  45: the screen    2140.1   with the old shaft    1168.0   with the new shaft    1168.0
+     rot  60: the screen    2132.4   with the old shaft    1168.0   with the new shaft    1168.0
+     rot  75: the screen    2145.8   with the old shaft    1168.0   with the new shaft    1168.0
+     rot  90: the screen    2179.5   with the old shaft    1168.0   with the new shaft    1168.0
+     rot 105: the screen    2236.7   with the old shaft    1168.0   with the new shaft    1168.0
+     rot 120: the screen    2311.4   with the old shaft    1168.0   with the new shaft    1168.0
+     rot 135: the screen    2372.4   with the old shaft    1168.0   with the new shaft    1168.0

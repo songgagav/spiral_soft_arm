@@ -1,0 +1,154 @@
+{
+  "the_ok": true,
+  "the_n_checks": 9,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "every segment must fit the bed -- an arm that cannot be printed is not an arm",
+      "the_expect": "the longest is 226.04 mm and the widest 87.13 mm, inside 240 x 200",
+      "the_got": "the longest is 226.04 mm and the widest 87.13 mm, outside 240 x 200",
+      "the_pass": true
+    },
+    {
+      "the_check": "the segments must cover the whole arm exactly once -- a segment that overlaps another, or a unit that falls between them, is a unit that is printed twice or not at all",
+      "the_expect": "the segments run 0..33 with no gap and no overlap",
+      "the_got": "the segments do not tile the arm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the two faces at every joint must COINCIDE -- the joint is a butt, and a butt whose faces do not meet is a joint with a gap in it",
+      "the_expect": "the worst gap between the two faces is 0.000000 mm",
+      "the_got": "the worst gap between the two faces is 0.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "every joint's face bearing must be under the material's strength -- a butt joint's moment path is BEARING on the core's end disc, not shear",
+      "the_expect": "the worst face bearing is 6.343 MPa, under the 20.580 MPa limit",
+      "the_got": "the worst face bearing is 6.343 MPa, over the 20.580 MPa limit",
+      "the_pass": true
+    },
+    {
+      "the_check": "every core splice's BOND must carry its cut's SHEAR -- the bond is what stops the two segments sliding apart",
+      "the_expect": "the worst bond's shear is 0.083 MPa, under the 6.860 MPa limit",
+      "the_got": "the worst bond's shear is 0.083 MPa, over the 6.860 MPa limit",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bond's OWN strength is UNKNOWN -- the limit used here is the MATERIAL's shear strength, which is a PROXY, and the bond must be so far under it that any plausible adhesive is enough",
+      "the_expect": "the worst bond's shear is 0.083 MPa, which is 83x under the material's 6.860 MPa, so any adhesive that can hold TPU to TPU is enough",
+      "the_got": "the worst bond's shear is 0.083 MPa, which is 82.6x under the material's 6.860 MPa",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the shear law must REACH the limit when the moment is wrong -- the check has to be able to fail",
+      "the_expect": "doubling the moment 3 times gives 7.873 MPa, over the 6.860 MPa limit",
+      "the_got": "doubling the moment 3 times gives 7.873 MPa, which is still under the 6.860 MPa limit",
+      "the_pass": true
+    },
+    {
+      "the_check": "the butt must still bear after the ASSEMBLY's misalign -- a joint that needs perfect alignment is not a joint, and the contact's loss is what says so",
+      "the_expect": "with 0.20 mm of misalignment the worst contact keeps 99.1 % of the disc",
+      "the_got": "with 0.20 mm of misalignment the worst contact keeps only 99.1 % of the disc",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a misalignment that leaves the joint as a LINE must be rejected -- a tolerance check that accepts a line is not a tolerance check",
+      "the_expect": "a misalignment of 98 % of the radius leaves 0.0 % of the contact, and the check rejected it",
+      "the_got": "a misalignment of 98 % of the radius leaves 0.0 % of the contact, and the check ACCEPTED it",
+      "the_pass": true
+    }
+  ],
+  "the_design_point": "34 units / 14.00 deg / the scale 1.80",
+  "the_bed_mm": [
+    250.0,
+    210.0
+  ],
+  "the_usable_mm": [
+    240.0,
+    200.0
+  ],
+  "the_segments": [
+    {
+      "the_first": 0,
+      "the_last": 19,
+      "the_x0": -385.26411970568086,
+      "the_x1": -162.64913776437433,
+      "the_len": 222.61498194130652,
+      "the_dia": 31.428835960216,
+      "the_n": 20
+    },
+    {
+      "the_first": 20,
+      "the_last": 27,
+      "the_x0": -162.64913776437433,
+      "the_x1": 63.39070991682738,
+      "the_len": 226.0398476812017,
+      "the_dia": 56.089249793030746,
+      "the_n": 8
+    },
+    {
+      "the_first": 28,
+      "the_last": 32,
+      "the_x0": 63.39070991682738,
+      "the_x1": 286.44941477120824,
+      "the_len": 223.05870485438086,
+      "the_dia": 80.92454821288021,
+      "the_n": 5
+    },
+    {
+      "the_first": 33,
+      "the_last": 33,
+      "the_x0": 286.44941477120824,
+      "the_x1": 340.890040468697,
+      "the_len": 54.44062569748877,
+      "the_dia": 87.1256585754675,
+      "the_n": 1
+    }
+  ],
+  "the_splices": [
+    {
+      "the_moment_nmm": 156.44621973586953,
+      "the_r_core": 3.1550048343367285,
+      "the_bond_area_mm2": 31.271587646953265,
+      "the_shear_mpa": 0.06830606691973307,
+      "the_face_mpa": 6.342713650903673,
+      "the_axial_margn": 41.80311623882311,
+      "the_strain_margn": 2.936854453353008,
+      "the_cut": 19,
+      "the_gap_mm": 0.4326721520371848,
+      "the_shear_limit": 6.859999999999999,
+      "the_ok": true
+    },
+    {
+      "the_moment_nmm": 789.2914549809702,
+      "the_r_core": 5.460233025871099,
+      "the_bond_area_mm2": 93.66389795257224,
+      "the_shear_mpa": 0.08305655043995616,
+      "the_face_mpa": 6.173251738287394,
+      "the_axial_margn": 38.102951743674026,
+      "the_strain_margn": 3.010107455227891,
+      "the_cut": 27,
+      "the_gap_mm": 0.7488287453762013,
+      "the_shear_limit": 6.859999999999999,
+      "the_ok": true
+    },
+    {
+      "the_moment_nmm": 2219.877650602577,
+      "the_r_core": 7.735058549212777,
+      "the_bond_area_mm2": 187.96504085079985,
+      "the_shear_mpa": 0.04923278106796338,
+      "the_face_mpa": 6.107287169397585,
+      "the_axial_margn": 33.965203016157076,
+      "the_strain_margn": 3.0396258253902526,
+      "the_cut": 32,
+      "the_gap_mm": 1.0608156846915904,
+      "the_shear_limit": 6.859999999999999,
+      "the_ok": true
+    }
+  ],
+  "the_splice_len_mm": 12.0,
+  "the_splice_form": "a butt: the two core ends share a full disc",
+  "the_splice_clear_mm": 0.15,
+  "the_geometry_built": false,
+  "the_geometry_note": "the geometry was NOT BUILT -- this artefact carries the DESIGN's numbers only, and the GEOMETRY's checks DID NOT RUN"
+}

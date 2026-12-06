@@ -1,0 +1,47 @@
+{
+    "open_6_noref":  {
+                         "ok":  false,
+                         "hr":  "0x80131501",
+                         "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“非选择性的参数。 (异常来自 HRESULT:0x8002000F (DISP_E_PARAMNOTOPTIONAL))”"
+                     },
+    "m1_userpref2":  {
+                         "ok":  false,
+                         "hr":  "0x80131501",
+                         "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“非选择性的参数。 (异常来自 HRESULT:0x8002000F (DISP_E_PARAMNOTOPTIONAL))”"
+                     },
+    "open_6_ref":  {
+                       "ok":  false,
+                       "hr":  "0x80131501",
+                       "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“非选择性的参数。 (异常来自 HRESULT:0x8002000F (DISP_E_PARAMNOTOPTIONAL))”"
+                   },
+    "open_6_plain":  {
+                         "ok":  false,
+                         "hr":  "0x80131501",
+                         "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“非选择性的参数。 (异常来自 HRESULT:0x8002000F (DISP_E_PARAMNOTOPTIONAL))”"
+                     },
+    "m1_userpref":  {
+                        "ok":  false,
+                        "hr":  "0x80131501",
+                        "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“非选择性的参数。 (异常来自 HRESULT:0x8002000F (DISP_E_PARAMNOTOPTIONAL))”"
+                    },
+    "reg_22_0_children":  [
+                              "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\22.0\\0",
+                              "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\22.0\\0\\win64",
+                              "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\22.0\\FLAGS",
+                              "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\22.0\\HELPDIR"
+                          ],
+    "is_admin":  false,
+    "reg_1_0_children":  [
+                             "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\1.0\\409",
+                             "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\1.0\\409\\win32",
+                             "Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{83A33D31-27C5-11CE-BFD4-00400513BB57}\\1.0\\FLAGS"
+                         ],
+    "m1_visibleprop":  {
+                           "value":  "False",
+                           "ok":  true
+                       },
+    "m0_revision":  {
+                        "value":  "34.0.0",
+                        "ok":  true
+                    }
+}

@@ -1,0 +1,1210 @@
+revision=34.0.0
+native OpenDoc6 -> NULL errs=0
+NewDocument -> NULL
+LoadFile -> OK
+ActiveDoc after LoadFile -> NULL
+GetDocumentCount -> 0
+--- paths ---
+UserPreferenceStringValue(11)=
+UserPreferenceStringValue(12)=D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\lang\chinese-simplified\Sheetmetal Bend Tables
+UserPreferenceStringValue(13)=
+TEMP=C:\Users\MOSS\AppData\Local\Temp
+TMP =C:\Users\MOSS\AppData\Local\Temp
+APPDATA=C:\Users\MOSS\AppData\Roaming
+LOCALAPPDATA=C:\Users\MOSS\AppData\Local
+--- native parts under C:\Users\Public\Documents\SOLIDWORKS ---
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\adapter plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\aircraft part 180-111 rev d.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\drill mold core.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\holes_pockets_dimxpert.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\holes_pocket_displaydimension_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\mold base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\motorcycle triple tree.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\tbm test part 1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\tbm-machine_to_the_mean.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Inch Sample Parts\wheel spacer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\adapter plate_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\aircraft part 180-111 rev d_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\drill mold core_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\holes_pockets_dimxpert_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\holes_pocket_displaydimension_1_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\machine to the mean_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\mold base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\motorcycle triple tree._mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\mustang a-arm metric-v2-1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\tbm test part_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\wheel spacer_mm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\ISO286\iso 286 tbm test part 1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\TBM Metric Sample Parts\ISO286\iso286 ex-1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\Tutorial Parts\tbm_tutorial_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\Tutorial Parts\tbm_tutorial_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\TBM_SampleParts\Tutorial Parts\tbm_tutorial_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\bolt.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\clamp 2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\fixture plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\mill2ax_10.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\mill2ax_9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\mold base 1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\riser.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\rotary table.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\table.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\tombstone.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Assemblies\vise.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_11.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_12.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_13.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_14 as-cast.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_14 machined.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_15.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_16.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill2ax_8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3axii_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3axii_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3axii_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3axii_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3axii_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3ax_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3ax_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3ax_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3ax_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3ax_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\mill3ax_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\millp1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\millp2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Mill\setup_sheet_sample.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn2ax_8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn4ax_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn4ax_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn_ex1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\CAM Examples\tutorial_parts\Turn\turn_ex2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\bolt.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\box.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\cabinet_bath.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\can.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\can_lid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\ctrtop.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\door.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\faucet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\faucet_handle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\hinge_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\hinge_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\lid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\molding.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\nut.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\supply_piping.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\washer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\introsw\waste_piping.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Baseball Bat.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Coping Saw.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Paper Airplane.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Knife Handle-DEMO.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Gear Mount.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Gear Rod.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Gear.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Left Blade.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Left Knife Sleeve.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Mirrorknife_guard.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\motor.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Retaining Ring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Right Blade.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\Right Knife Sleeve.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Carving Knife\Components\shaft.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Garden Trowel\Garden Trowel_Garden_Trowel_Handle.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Garden Trowel\Garden Trowel_Garden_Trowel_Spade.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Bottom Housing.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Contact Pad.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Main Housing Overmold.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Main Housing with Overmold.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Main Housing.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Mouse Battery Cover.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Mouse Buttons.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Mouse Master.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\Mouse Wheel.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Mouse\On Off Switch.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sheet Metal\Complex Sheet Metal Part.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sheet Metal\Simple Sheet Metal Part.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Adjustment Knob (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Base (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Body (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Cap (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Collar (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Cover (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Engage Lever (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Engage Spring (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Gasket (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Gasket-jet (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Jet (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Locklever (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Lower Bearing (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Lower Washer (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Name Plate (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Rotation Adjustment (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Screw.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Shaft (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Spray Angle Adjustment (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Spray Disruptor (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Spring-swingarm (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Spring-upper bearing (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Swingarm (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Upper Bearing (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Upper Washer (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\Sprinkler\Washer-Swingarm (sprinkler).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\bracket.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\crank-arm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\crank-knob.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\crank-shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\spider.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\Yoke_female.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\learn\U-Joint\Yoke_male.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\brush_handle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\disk_experiment.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\handle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\mounting_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\Paperclip.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\screw_cap.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\spur_gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\switch_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\thin_wall_container.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\trim_piece.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Plastics Examples\wrench.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\3plates-surfaces.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\actuator_casing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\actuator_piston.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\backboard.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\back_cantilever.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\basketball_rim.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\bikeframe.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\bolt.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\bolthole.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\car_roof.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\car_sides.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\crankarm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\crankarmaxle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\crankpulley.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\cross_beam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\filter.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\first branch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\flange.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\frame.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\front_cantilever.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\fuel_tank.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\i12x14.1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\knob.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\link1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\link2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\locker.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\mixed-1-shell.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\mixed-1-solid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\mounting_bracket.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\overender shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\pb bearing_1.50 bore.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\pipes.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\plate-with-hole.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\pressurevessel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\pulley_bearing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\reducer-ms.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\regulator.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\roof.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\second branch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\sheet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\shovel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\trendtracker.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\tutor1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\vessel weldment.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\wheel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\window1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\window2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Beams\beam_diagrams.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Beams\beam_truss.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Composites\tjoint.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\aluminum_base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\inner_ring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\locker.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\outer_ring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\quarterbolt.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\quartereyebar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\silicon_chip.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Contact\slider.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Design Scenarios\hanger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Design Scenarios\pulley.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Drop Test\aluminumbar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Drop Test\block_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Drop Test\block_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Drop Test\foam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Drop Test\harddrive.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\ac_beam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\ac_box.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\basketball_rim.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sop-8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_cap_a.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_coil1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_coil2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_pc_board.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_terminal_a.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_transformer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\sps_transistor_d.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\transformer_core.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Dynamics\trans_heat_sink.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Educational Examples\cantilever.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Educational Examples\hub.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Educational Examples\shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Educational Examples\spider.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\arm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\front shock clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\hub1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\link.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\lwrsway_lnk.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\mount1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\oleopiston.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\oleostrut.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\part3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\ride-on.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\shock plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\shock tube.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\upper arm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\upprsway_lnk.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Fatigue\wheel_hub.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\FloWorks\ball.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\FloWorks\handle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\FloWorks\lid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\FloWorks\side.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Motion\guide.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Motion\link.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Motion\motor.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Motion\plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Motion\punch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Motion\sheet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\clip-female_qmodel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\clip-male_qmodel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\groove.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\holder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\nl_archwire.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\nl_clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\nl_curvedsheet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\nl_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\nl_sheet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\o_ring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\pipe.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\top_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\2dsimplification\bolt.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Nonlinear\2dsimplification\nut.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Optimization\cantilever_bracket.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Optimization\design space.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Optimization\disc.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\chip.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\coffee.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\coffeepot.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\liquidjet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\shield.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\substrate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Thermal\top.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\aluminum_bar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\asly1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\asly2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\b4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\beam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\buckling_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\buckling_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\buckling_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\buckling_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\buckling_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\buckling_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\coldsphere.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\comp_buck.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\f5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\f6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_11.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_12.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_13.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_14.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_17.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\frequency_9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\half_solidbeam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\hotsphere.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\mass.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\motor_frame.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_3dnlg1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_3dnlg5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_3dnlg7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_3dnlg9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test11.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test13.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test14.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test21.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test31.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_freq_test71.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_gnl5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_gnl6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_gnl7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_gnl8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic13.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic14_15.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic17.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic18.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic1_3_10.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic21.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic22.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic29.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic2_4_11.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic30.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic31.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic39.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic43.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic5_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_ic9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_nl5a_b.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_nl9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_13h.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test 21p.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test13h.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test13p.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test13r.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test13t.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test21h.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test21p.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test21r.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0016_test21t.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_r0031-2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_thermal_test10.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_thermal_test3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_thermal_test4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_thermal_test5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_thermal_test8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nafems_thermal_test9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nl2a_part1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nl2a_part2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nl2a_part3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nl2c_part1c.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nl2c_part2c.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nl2c_part3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_dynamic_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_10.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_11.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_12.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_13.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_14.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_15.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_16.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_static_9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\nonlinear_thermal.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\ns26_b.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\ns37a_largecube.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\ns37a_smallcube.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\ns87_rigid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\ns87_rubber.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\p3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\p4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\part3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\pinarm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\rblock.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\rigid_punch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\s1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\s3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_10.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_11.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_12.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_13.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_14.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_15.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_16.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_17.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_18.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_19.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_21.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_22.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_23.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_24.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_25.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_26.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_27.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_28.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_29.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\static_9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\strain_hardening_mat.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\s_47_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\s_47_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\t7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_10.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_5.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_6.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_7.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_8.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\Simulation Examples\Verification\thermal_9.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\98blade extension.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\98blade rivets.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\98blade shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\98bottom blade.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\98top blade.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\base plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\blade extension.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\blade rivets.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\blade shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\bottom blade.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\bowl bottom.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\chute lock.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\circlip.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\connector.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\drive shaft pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\drive shaft plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\drive shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\food bowl.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\food chute insert.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\food chute.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\food pusher.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\food shover.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\gear- caddy.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\handle rod.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\knob.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\marble handle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\middle-gear plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\middle-gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\motor casing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\motor gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\motor.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\red button.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\rubber feet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\shaft gear insert.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\shaft gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\shaft washer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\switch bottom plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\switch toggle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\switch top plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\switch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\advdrawings\top blade.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\2012-sm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\bagel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\beam with holes.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\block.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\block20.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\bolt.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\boltholder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\bottle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\box.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\button.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cam roller.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\centerlink.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\chair.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\clamp1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\clamp2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\coffeecup.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cover_datum.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cover_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cover_position.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cover_with_dimensions.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cover_with_geometric_tolerances.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cstick.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cube.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cuttingtool.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\cylinder20.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\db15-e.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\db9 male.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\door.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\electronic housing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\externalreferencedpart.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\face_plate_ads_geo.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\featurecircularpattern.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\formingtool.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\fpf.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\freezebarneedsrebuild2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\Golf Ball.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\hemisphere.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\holder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\holecube.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\insert_weld.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\lamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\lineardynamic.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\loop.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\lwrsway_lnk.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\maingrip.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\masspropertiesdemo.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\microphonehousing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\mirrormulticonfig-part.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\mount plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\multiconfig-part-2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\multiple planar_faces2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\nist_ftc_08_asme1_rc_sw1702_ra.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\oleopiston.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\oleostrut.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\originalpart.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\pad_1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\part1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\part2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\part3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\part4.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\partequations.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\pincap.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\plate2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\plate_ads_plusminus.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\plate_tolstatus.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\plug-5pindin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\pplate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\reducing outlet cross inch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\release.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\remoteload.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\replaceview.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\resetsketchvisibility.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\revolved_1_new.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\ride-on.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\screw.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\secondgrip.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\shell.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\simplehole.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\slip on weld flange.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\sm1-remove-edges.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\SMGussetAPI.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\solid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_blue.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_green.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_orange.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_pink.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_red.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_skyblue.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\squarepad_yellow.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\straight cross inch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\straight tee inch.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\surfacetrimfeature.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\surfcut.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\sweepcutextrude.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\sweepcutextrude2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\tablepattern.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\testimo1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\testpart1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\testpart100.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\tjoint.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\toaster base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\toaster.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\upprsway_lnk.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\varyinstance.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\water.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\weldment_box3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\wheel_hub.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\workpiece.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\a.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\b.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\c.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\cylinder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\magnet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\part1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\part2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\AdvancedMates\steel disc.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\angular slot_100.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\angular slot_220.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\bracket.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\cam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\cam2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\cover plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\cover_pllug.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\crank-arm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\crank-knob.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\crank-shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\follower_planeface.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\hinge.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\housing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\offset shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\pinforyoke.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\rack.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\rod.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\roller.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\slot_base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\spider.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\spurgear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\straight slot.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\worm gear shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\worm gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\yoke_female.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\api\MechanicalMates\yoke_male.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_case1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_case2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_connector1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_connector2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_connector_shell1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_connector_shell2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_cover1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_cover2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_insulator1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_insulator2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_led1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\appearances\usb_led2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\bracket.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\knee.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\pillar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\saddle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\scale.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblymates\table.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\base plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\drive shaft pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\drive shaft plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\drive shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\gear- caddy.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\middle-gear plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\middle-gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\rubber feet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\shaft gear insert.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\shaft gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\assemblyvisualize\shaft washer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\AutoCAD\flange.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_anchor_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_control_arm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_faucet.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_hook.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_link.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_rubber_duct.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\cosmosxpress\aw_spider.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\costing\machined_part.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\costing\sheet_metal_part.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\designtables\tutor1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\bracket_ads_plusminus.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\bracket_auto_manual.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\bracket_auto_plusminus.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\coupling_ads_geo.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\coupling_auto_geo.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\beater_head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\beater_mount.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\beater_shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\chain_piece.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\foot_board.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\rocker_support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\spring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\spring_system_cylinder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\spring_system_piston.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\spring_system_shaft_clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\bearing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\bolt1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\bolt2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\bolt3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\hex nut beater.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\pan cross head base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\pan cross head clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\pan cross head shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\pan cross head support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\dimxpert\advdimxpert\Hardware\pan cross head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\driveworksxpress\leg.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\driveworksxpress\universal beam.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\EDraw\claw\center.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\EDraw\claw\claw.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\EDraw\claw\collar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\EDraw\claw\con-rod.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\EDraw\claw\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\EDraw\config\drw_crosshatch_solid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\fillets\knob.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\floxpress\ball valve\Ball.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\floxpress\ball valve\Handle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\floxpress\ball valve\Side.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\introtosw\pressure_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson1\tutor1a.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson1\tutor1b.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson1\tutor1c.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson1\tutor1d.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson1\tutor1e.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson1\tutor1f.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\lesson2\tutor1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\beater_head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\beater_mount.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\beater_shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\chain_piece.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\foot_board.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\rocker_support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\spring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\spring_system_cylinder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\spring_system_piston.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\spring_system_shaft_clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\bearing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\bolt1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\bolt2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\bolt3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\hex nut beater.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\pan cross head base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\pan cross head clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\pan cross head shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\pan cross head support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdadvanced\Hardware\pan cross head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\beater_head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\beater_mount.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\beater_shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\chain_ piece.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\foot_board.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\rocker_support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\spring.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\spring_system_cylinder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\spring_system_piston.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\spring_system_shaft_clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\bearing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\bolt1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\bolt2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\bolt3.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\hex nut beater.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\pan cross head base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\pan cross head clamp.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\pan cross head shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\pan cross head support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\mbd\mbdoverview\Hardware\pan cross head.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\moldedproductdesignadvanced\mousebase.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\moldedproductdesignadvanced\mousemultibody.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\moldedproductdesignadvanced\mousesplit.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\molds\telephone.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\camshaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\rocker.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\rocker_shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\shaft_mount.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\valve.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\valve_guide.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\arm left.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\arm right.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\base_plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\center.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\collar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\con-rod.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\hook.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\link_plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\long bolt_plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\nut_plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\animation\short bolt_plunger.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\chainpath.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\clip1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\clip2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\link1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\link2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\paddle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\motionalongpath\pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\redundancies\bar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\redundancies\base linkage.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\redundancies\base.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\redundancies\connector.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\redundancies\piston female.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\redundancies\piston male.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\baseplate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\holdarm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\metal.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\plate1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\robotlink1.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\robotlink2.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\robotsupport.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\sliderbase.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\motionstudies\weldingrobot\weldarm.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\multibody\multi_bridge.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\multibody\multi_inter.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\multibody\multi_local.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\parts\equations\ejector_pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\patterns\mhousing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\PDMWorks\magnet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\PDMWorks\membrane.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\PDMWorks\second_speaker.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\PDMWorks\speaker_frame.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing\electrical\electronic housing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\15inschedule40-routeassy1-finalskid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\1inschedule40-routeassy1-finalskid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\4inschedule40-routeassy1-finalskid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\90deg lr inch elbow.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\cabinet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\door.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\filter.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\framework (done).sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\pipe.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\reducer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\regulator.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\slip on weld flange.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\solidworks-lok male pipe weld connector.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\tube - rubber.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\tube-500x010-routeassy2-finalskid.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\fittings\Ball Valve.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\fittings\cabinet.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\fittings\door.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\fittings\Filter.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\fittings\Regulator.SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\routes\4in Schedule40-ReducerRoute.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\routes\6in Schedule40-ReducerRoute.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\routing-pipes\routes\Framework (Done).SLDPRT
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\sheetmetal\formtools\cover.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\sheetmetal\formtools\sample_louver.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\base_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\bearing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\bearing_trainer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\flatwasher.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\lockwasher.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\npd bearing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\pb bearing trainer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\socket head cap screw.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\stepped_shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\training shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\smartcomponents\training_shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\surfaces\nozzle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\base plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\drive shaft pin.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\drive shaft plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\drive shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\drive sled.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\gear- caddy.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\middle-gear plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\middle-gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\rubber feet.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\shaft gear insert.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\shaft gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\Sustainability\shaft washer.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\swutilities\bracket_a.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\swutilities\bracket_b.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\introduction\cover plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\introduction\housing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\introduction\offset shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\introduction\round cover plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\introduction\worm gear shaft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\introduction\worm gear.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\minimum_clearance\axle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\minimum_clearance\axle_support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\minimum_clearance\bushing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\minimum_clearance\top_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\minimum_clearance\wheel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\offset\axle.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\offset\axle_support.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\offset\bushing.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\offset\top_plate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\tolanalyst\offset\wheel.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\baseplate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\braceleft.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\braceright.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\camtest.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\crossbar.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\filterholder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\frontplate.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\lensholder.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\rail.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\slider.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\square-rail.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\toolbox\table.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\weldments\weldment_box.sldprt
+   C:\Users\Public\Documents\SOLIDWORKS\SOLIDWORKS 2026\samples\tutorial\weldments\weldment_box2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\0402c_2320560.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\0402r_1430758.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\0404_r_1620019.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\conn_dmc01382_5409079.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\lcd_dmd05395_4850135.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\sot23_4210037.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\CircuitWorks\components\ubga64_4370809.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\b plate_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\bottom clamping plate_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\dowel pin_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\ejector plate_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\ejector retainer_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\guided ejector bushing_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\guided ejector pin_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\return pin_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\shoulder bushing_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\spacer block_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\sprue puller pin_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\stop pin_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\support plate_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\assemblies\mold bases\sample mold action\tubular dowel_pcs2b.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\hardware\cotter pin.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\hardware\flange bolt.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\hardware\gear.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\hardware\nut.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\hardware\retaining ring .sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\inserts\s_032_1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\inserts\s_632_1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\inserts\s_832_1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\knobs\knob-1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\knobs\knob-2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\bulk materials chute.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\elipse 2 round.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\hexagon 2 round.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\hood scoop.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\offset cone.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\rectangular 2 round.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\rectangular 2 square.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\parts\sheetmetal\lofted bends\strut.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\2in-ec-valve with cpoints.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\2in-ec-valve.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\2ingasket.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\2inweldneckflange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\hfbolt 0.625-18x2.25x2.25-n.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\hnut 0.6250-11-d-n.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\assembly fittings\valves\lw 0.625.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit body-type t.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit elbow-30deg std radius.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit elbow-45deg std radius.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit elbow-90deg std radius.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit elbow-combined std radius.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit--coupling (std).sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit--cross.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit--male terminal adapter.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvc conduit--pull-elbow-90deg.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\conduit\pvcconduit.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\90_richco_hurc-4-01-clip.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cableconstraint.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\connector (3pin) female.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\connector (3pin) male.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\db15-e.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\db9 male.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\led - rs_276-068.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\led.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\pabst 512f - with 310 mm lead.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\pclip2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\plug-5pindin.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\plug-6pin-minidin.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\plug-sma.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\plug-usb1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\plug-usb2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\richco_dhurc-4-01-dualclip.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\richco_hurc-4-01-clip.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ring_term_18-22_awg-x_6.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ring_term_awg-14-16_awg-x 8.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\rj45 male.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\socket-6pinmindin.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\terminal.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\virtualclipsingleconstraint.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\wire tie clip.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cable tray\cable tray 90 deg elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cable tray\cable tray cross.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cable tray\cable tray end fitting.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cable tray\cable tray reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cable tray\cable tray tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\cable tray\cable tray.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct 45 deg elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct 90 deg elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct cross.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct eccentric reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct ending flange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct starting flange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\electrical ducting\cable duct.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\flex cable\flex connector.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\45° spin coupling.SLDPRT
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\90° spin coupling.SLDPRT
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\Multipin straight backshell.SLDPRT
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\Straight solid coupling.SLDPRT
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\strain relief straight.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\tag.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\y-boot.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\inline components\y-junction strain relief.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\clips\propower_clip_for_ribbon.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\clips\propower_ribbon_cable_clamp.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\clips\ribbon cable clip 561cc251.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\clips\virtual_clip_ribbon_cables.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\connector\3m_mini_d_ribbon_connector.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\connector\3m_pak_100_3473_10_pin.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\connector\3m_pak_20_wiremount_socket_1522.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\connector\sw3dps-8-36 contact connector.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\connector\sw3dps-fc-10.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\connector\tyco-amp connector.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\sockets\3m four-wall header.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\sockets\3m_mini_d_ribbon_socket_102_series.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\sockets\3m_pin_strip_header_15129.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\ribbon cable\sockets\sw3dps-26pr ang 449141-6-1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\splice\Multi circuit splice.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\splice\Multi cpoint splice.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\splice\pig tail splice.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\electrical\splice\splice.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac 45deg bend.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac 90deg bend.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac corner.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac cross.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac duct end.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac duct.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac vertical corner.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\hvac vertical tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\air vent.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round duct 45deg elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round duct 90deg elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round duct cross.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round duct end.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round duct tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round duct.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round eccentric reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac round reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\hvac\round ducting\hvac square-round.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\miscellaneous fittings\roller hanger.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\miscellaneous fittings\strap hanger.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\crosses\reducing outlet cross inch.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\crosses\straight cross inch.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\crosses\straight cross metric.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\compound_elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\compound_elbow_metric.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\180 degrees\180deg 3r inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\180 degrees\180deg lr inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\180 degrees\180deg sr inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\45 degrees\45deg 3r inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\45 degrees\45deg lr inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\45 degrees\45deg lr metric elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\90 degrees\90deg 3r inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\90 degrees\90deg lr inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\90 degrees\90deg lr metric elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\elbows\90 degrees\90deg sr inch elbow.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\base example.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\pump-centrifugal-1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\pump-water_booster.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\sample-tank-01.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\sample-tank-05.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\sample-tank-07.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\sample-tank-08.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\sample-tank-13.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\sample-tank-14.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\equipment\tank_model.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\flanges\slip on weld flange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\flanges\socket weld flange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\flanges\welding neck flange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\gaskets\gasket.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\nipples\barrel nipple.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\nipples\close nipple.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\nipples\hex nipple.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\nipples\hose nipple.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\nipples\weld nipple.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\o-lets\threadolet.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\o-lets\weldolet.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\pipes\pipe.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\reducers\eccentric reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\reducers\reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\tees\reducing outlet tee inch.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\tees\straight tee inch.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded cap.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded coupling.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded cross.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded elbow--45deg.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded elbow--90deg.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded half-coupling.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded lateral.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded reducer.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded steel pipe.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\threaded fittings (npt)\threaded union.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\angle valve (asme b16.34) bw - 150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\balloon_series_f_valves_w_hwheel-gauge.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\balloon_series_f_valves_w_hwheel.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\fisher-v200-6 in.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\gate valve (asme b16.34) bw - 150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\gate valve (asme b16.34) fl - 150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\globe valve (asme b16.34) bw -150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\globe valve (asme b16.34) fl -150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\sw3dps-1_2 in ball valve.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\swing check valve  bw - 150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\piping\valves\swing check valve  fl - 150-2500.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tubing_clip.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\flanges\slip on tube flange-ss.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tees\tee-ss.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tube fittings\solidworks-lok male branch tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tube fittings\solidworks-lok male connector.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tube fittings\solidworks-lok male pipe weld connector.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tube fittings\solidworks-lok tubing branch tee.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tube fittings\straight fitting.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\routing\tubing\tubes\tube-ss.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\smart components\die insert.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\smart components\hydraulic clamp.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\smart components\sample o-ring.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\smart components\sample retaining ring.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\smart components\snap bumper.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\design library\smart components\spin tite insert.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-01em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-10em3.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-16erp412.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-18em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-25em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-31em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-32erp412.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-37em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-43em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-50em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-56em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-62em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-75em1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-87em350.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m06em2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m08em2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m10em2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m12em2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m16em2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m20em3.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m25em4.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\c40-m32em4.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\millholder_blankbars.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\millholder_cat45-vflange.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MHolders\millholder_morsetaper.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\1-062-12-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\1-187-12-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\1-3125-12-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\1-625-12-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\1-875-12-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\2-500-12-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\437-20-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\500-20-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\562-18-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\750-16-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\875-14-ms-16142.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\milltool_3arcs.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\milltool_covetool.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\milltool_porttool-6970-70.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\milltool_sidegroove.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\MTools\milltool_sonnetport.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Inch\bth-50.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Inch\renishaw-lp2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Inch\renishaw-omp40.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Inch\renishaw-rlp40.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Inch\renishaw-rmp600.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Metric\bth-50.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Metric\renishaw-lp2.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Metric\renishaw-omp40.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Metric\renishaw-rlp40.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\ProbeHolders\Metric\renishaw-rmp600.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\TTools\boring bar holder-1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\TTools\turn holder-1.sldprt
+   [PD] C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\Tooling\TTools\turn holder-2.sldprt

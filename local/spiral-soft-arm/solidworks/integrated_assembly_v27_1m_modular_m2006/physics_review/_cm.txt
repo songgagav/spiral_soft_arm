@@ -1,0 +1,61 @@
+THE SOLVER WAS A NESTED FIXED POINT -- AND THE CACHE WAS DEAD
+
+*** THE LAYOUT's SOLVE TOOK OVER AN HOUR, *** and the profile says
+why: `v30_layout.the_layout` runs an outer fixed point of 126 rounds,
+and each round calls `v29_arm.solve`, which runs its OWN 60-round
+inner fixed point. That is about 300000 `_build` calls for ONE layout.
+And 99.99% of the time was in `the_bracket`, whose outward scan did up
+to 720 builds to find a root a bisection finds in 40.
+
+*** FOUR FIXES, AND THE NUMBERS ARE UNCHANGED. ***
+
+1. THE BRACKET's SCAN BECAME A BISECTION. The span is monotone in `p`:
+   measured over 59 points at n = 8, 16, 24, 30 and 38, it FELL at
+   every one of the 58 steps and rose at NONE. `_test_bracket_rewrite`
+   compares the new bracket against the old scan over 168 cases -- the
+   root agrees to 1e-7, and the infeasibility and its reported range
+   agree exactly.
+
+2. THE BORE's LAW IS MEMOIZED INSIDE THE BUILD. The profile showed 12
+   MILLION calls to `bore_r` in one n = 8 solve: the trim solver asks
+   for the bore at 120 positions per unit per iteration, and the same
+   positions come back 60 times over. The core and the law are fixed
+   for the whole of one `_build`, so the cache cannot go stale inside
+   it.
+
+3. THE INNER FIXED POINT IS WARM-STARTED with the caller's previous
+   core and `p`. The core moves only slightly between the outer
+   iterations, so the inner point settles in two or three rounds
+   instead of sixty.
+
+4. THE REGULA FALSI WAS TRIED AND REMOVED. The span is not near-linear
+   in `p` -- it blows up like 1/p at the small end -- so the secant
+   advanced only 1/60th of the bracket per step and ran out of its 60
+   steps still 30 mm from the root. A bisection always halves.
+
+*** THE RESULT: the bare solve went from over ten minutes to 0.4 s at
+n = 52, about 1500x. ***
+
+*** AND THE ANSWER IS THE SAME. *** `_test_solver_against_committed`
+compares the fresh solve against the COMMITTED design point -- the
+pickled layout in `_v30_layout.cache`, which is the 52-unit / 2600 mm /
+Ø8.8 geometry the whole V30 chain was built on. All ten quantities
+agree to 3.4e-10 or better, and `p` agrees to all twelve digits:
+0.198382121649.
+
+*** AND THE CACHE WAS DEAD. *** `the_layout_from_cache` compared the
+cached design stamp against a DEFAULT stamp of its own, and the
+default carried FOUR keys where the written stamp carries SEVEN -- the
+unit count, the turn, the modulus, the total curl, THE TIP's DIAMETER,
+THE ARM's LENGTH and the gap's drum term. So the reader raised "the
+cache was solved for a DIFFERENT design" every time, and every run
+re-solved the layout from scratch. A cache that cannot be read back is
+a cache that cannot hold the fix it was built by.
+
+*** THE DIAGNOSTICS FOR THE 500-1600 mm BAND ARE HERE TOO. *** The 500
+mm arm has no solution because the layout's span has a floor: 996.8 mm
+at n = 24 with the 120 mm base, and the floor is NOT the base's
+diameter -- 60, 80, 100 and 120 mm all fail at every unit count. The
+floor follows the TIP's diameter, because the layout derives the
+length's scale from it: `a = (tip_dia/2)/h_j`. The 1600 mm arm solves
+but fails the core's stress, the rope's bend and the reach.

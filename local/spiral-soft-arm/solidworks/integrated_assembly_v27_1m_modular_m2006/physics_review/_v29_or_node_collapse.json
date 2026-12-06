@@ -1,0 +1,109 @@
+{
+ "the_or_node_states": {
+  "the_shore_present": {
+   "the_node_v": 24.0,
+   "the_who": "D1 (the shore)"
+  },
+  "the_shore_cut": {
+   "the_node_v": 14.8
+  }
+ },
+ "the_collapse_rows": [
+  {
+   "the_bus_capacitance_uf": 470.0,
+   "the_battery_v": 14.8,
+   "the_tau_ms": 6.445714285714286,
+   "the_node_start_v": 24.0,
+   "the_node_end_v": 14.8,
+   "the_collapse_depth_v": 9.2,
+   "the_time_to_90pct_ms": 14.84180562798448,
+   "the_regulator_input_current_a": 1.988636363636364,
+   "the_charge_available_mc": 4.324,
+   "the_time_the_capacitor_can_sustain_ms": 2.174354285714285
+  },
+  {
+   "the_bus_capacitance_uf": 470.0,
+   "the_battery_v": 12.0,
+   "the_tau_ms": 6.445714285714286,
+   "the_node_start_v": 24.0,
+   "the_node_end_v": 12.0,
+   "the_collapse_depth_v": 12.0,
+   "the_time_to_90pct_ms": 14.84180562798448,
+   "the_regulator_input_current_a": 1.988636363636364,
+   "the_charge_available_mc": 5.64,
+   "the_time_the_capacitor_can_sustain_ms": 2.8361142857142854
+  },
+  {
+   "the_bus_capacitance_uf": 2000.0,
+   "the_battery_v": 14.8,
+   "the_tau_ms": 27.428571428571427,
+   "the_node_start_v": 24.0,
+   "the_node_end_v": 14.8,
+   "the_collapse_depth_v": 9.2,
+   "the_time_to_90pct_ms": 63.15661969355097,
+   "the_regulator_input_current_a": 1.988636363636364,
+   "the_charge_available_mc": 18.4,
+   "the_time_the_capacitor_can_sustain_ms": 9.252571428571425
+  },
+  {
+   "the_bus_capacitance_uf": 2000.0,
+   "the_battery_v": 12.0,
+   "the_tau_ms": 27.428571428571427,
+   "the_node_start_v": 24.0,
+   "the_node_end_v": 12.0,
+   "the_collapse_depth_v": 12.0,
+   "the_time_to_90pct_ms": 63.15661969355097,
+   "the_regulator_input_current_a": 1.988636363636364,
+   "the_charge_available_mc": 24.0,
+   "the_time_the_capacitor_can_sustain_ms": 12.068571428571428
+  }
+ ],
+ "the_self_check": [
+  {
+   "the_check": "the negative control: an 8S1P pack (33.6 V full) must be REJECTED, because it back-feeds the shore's 24 V rail",
+   "the_expect": "> 24.0 V",
+   "the_got": "33.6 V",
+   "pass": true
+  },
+  {
+   "the_check": "the 4S1P pack (16.8 V full) must be ACCEPTED -- it is below the shore",
+   "the_expect": "< 24.0 V",
+   "the_got": "16.8 V",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: with the shore present the node must be at the SHORE's voltage even though the battery is the lower source",
+   "the_expect": "24.0 V, the shore conducts",
+   "the_got": "24.0 V, D1 (the shore) conducts",
+   "pass": true
+  },
+  {
+   "the_check": "the regulator's input window must cover the WHOLE collapse: the shore's 24.0 V and the battery's lowest 12.0 V",
+   "the_expect": "9.0 .. 35.0 V",
+   "the_got": "the collapse runs 12.0 .. 24.0 V",
+   "pass": true
+  },
+  {
+   "the_check": "the negative control: a 15-35 V regulator (whose minimum input is ABOVE the battery's 12.0 V, so it cannot hold 24 V at the end of the collapse) must be REJECTED by the same test",
+   "the_expect": "REJECTED",
+   "the_got": "REJECTED",
+   "pass": true
+  }
+ ],
+ "the_constants": {
+  "the_shore_v": 24.0,
+  "the_bat_nominal_v": 14.8,
+  "the_bat_cutoff_v": 12.0,
+  "the_reg_in_min_v": 9.0,
+  "the_reg_in_max_v": 35.0,
+  "the_bus_load_w": 42.0,
+  "the_esc_uvlo_range_v": [
+   15.0,
+   19.0
+  ],
+  "the_bus_capacitance_range_uf": [
+   470.0,
+   2000.0
+  ]
+ }
+}

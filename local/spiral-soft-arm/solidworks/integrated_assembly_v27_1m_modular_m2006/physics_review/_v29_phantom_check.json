@@ -1,0 +1,56 @@
+{
+  "the_openings": {
+    "fixed_shaft_01": {
+      "the_width_x_mm": 90.0,
+      "the_width_y_mm": 90.0,
+      "the_area_mm2": 11574.468,
+      "the_pitch_envelope_covers_pct": 10.7
+    },
+    "fixed_shaft_02": {
+      "the_width_x_mm": 90.0,
+      "the_width_y_mm": 90.0,
+      "the_area_mm2": 11574.47,
+      "the_pitch_envelope_covers_pct": 10.7
+    },
+    "fixed_shaft_03": {
+      "the_width_x_mm": 90.0,
+      "the_width_y_mm": 90.0,
+      "the_area_mm2": 11574.477,
+      "the_pitch_envelope_covers_pct": 10.7
+    }
+  },
+  "the_flood_fill": {
+    "WITH the pitch envelopes (as the assembly stands)": {
+      "as_built": {
+        "the_bay_reaches_the_sea": true,
+        "the_bay_is_trapped": false,
+        "the_chamber_reaches_the_sea": true,
+        "the_chamber_is_trapped": false,
+        "the_trapped_L": 0.9365
+      },
+      "with_the_kit": {
+        "the_bay_reaches_the_sea": false,
+        "the_bay_is_trapped": true,
+        "the_chamber_reaches_the_sea": false,
+        "the_chamber_is_trapped": true,
+        "the_trapped_L": 5131.3346
+      }
+    },
+    "WITHOUT the pitch envelopes (the real parts)": {
+      "as_built": {
+        "the_bay_reaches_the_sea": true,
+        "the_bay_is_trapped": false,
+        "the_chamber_reaches_the_sea": true,
+        "the_chamber_is_trapped": false,
+        "the_trapped_L": 0.9365
+      },
+      "with_the_kit": {
+        "the_bay_reaches_the_sea": false,
+        "the_bay_is_trapped": true,
+        "the_chamber_reaches_the_sea": false,
+        "the_chamber_is_trapped": true,
+        "the_trapped_L": 5129.2783
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "the_ok": true,
+  "the_n_checks": 7,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the bare law (no coefficient) must be **TOO SMALL** at the tip -- or the author is not the arbiter and there is nothing to fit",
+      "the_expect": "the bare law's gap > the measured gap at the tip",
+      "the_got": "the bare law gives 0.27949 mm, the measured is 0.27530 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ERROR MUST CHANGE SIGN ALONG THE ARM: *** the pivot law is wrong in KIND, not in size, so no scale coefficient can fit it and the residual is the FORM's",
+      "the_expect": "the error has both signs",
+      "the_got": "the error goes -0.004187 .. 0.019038 mm, and 2 distinct signs",
+      "the_pass": true
+    },
+    {
+      "the_check": "the coefficient the design uses must be the one measured here -- a third copy of a constant is a second answer",
+      "the_expect": "1.00657",
+      "the_got": "1.00402",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ARBITER: *** with the measured coefficient, the author's own 19 drums must be reproduced inside the validation's limit, and the bare law must fail it",
+      "the_expect": "the coefficient's max dx < 0.050 mm, and the bare law's > it",
+      "the_got": "the coefficient's max dx is 0.033740 mm, the bare law's is 0.101084 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the **1.055** -- the ratio against the BORE's radius, which a memory once proposed -- must FAIL the validation, or the two quantities are not different",
+      "the_expect": "the 1.055's max dx > 0.050 mm",
+      "the_got": "the 1.055's max dx is 0.821949 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the design module's OWN stations must pass the validation -- the coefficient is written into the law, so the law and its result must agree",
+      "the_expect": "the design's max dx < 0.050 mm",
+      "the_got": "the design's max dx is 0.033740 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ANCHOR's LIMIT: *** the two forms of the law differ by less than the measurement's noise, so the anchor cannot choose the FORM -- and the honest verdict is that the form is a choice, not a measurement",
+      "the_expect": "the two forms differ by less than the 0.05 mm limit",
+      "the_got": "the mean-centres form gives 0.033740 mm and the midpoint form 0.049288 mm",
+      "the_pass": true
+    }
+  ],
+  "the_n_measured_joints": 18,
+  "the_rows": [
+    {
+      "the_joint": 0,
+      "the_gap_measured": 0.275299072265625,
+      "the_gap_bare": 0.27948596352958077,
+      "the_ratio": 0.9850193147051814
+    },
+    {
+      "the_joint": 1,
+      "the_gap_measured": 0.29345703125,
+      "the_gap_bare": 0.2969279843617595,
+      "the_ratio": 0.9883104547413399
+    },
+    {
+      "the_joint": 2,
+      "the_gap_measured": 0.313018798828125,
+      "the_gap_bare": 0.31569670077400835,
+      "the_ratio": 0.9915174851706786
+    },
+    {
+      "the_joint": 3,
+      "the_gap_measured": 0.334014892578125,
+      "the_gap_bare": 0.3358929260636534,
+      "the_ratio": 0.9944088328755917
+    },
+    {
+      "the_joint": 4,
+      "the_gap_measured": 0.356658935546875,
+      "the_gap_bare": 0.35762525690759406,
+      "the_ratio": 0.997297949901316
+    },
+    {
+      "the_joint": 5,
+      "the_gap_measured": 0.3809814453125,
+      "the_gap_bare": 0.3810105829883457,
+      "the_ratio": 0.9999235252847383
+    },
+    {
+      "the_joint": 6,
+      "the_gap_measured": 0.407196044921875,
+      "the_gap_bare": 0.4061745966200839,
+      "the_ratio": 1.0025148010493292
+    },
+    {
+      "the_joint": 7,
+      "the_gap_measured": 0.43536376953125,
+      "the_gap_bare": 0.4332525571877094,
+      "the_ratio": 1.004872936832144
+    },
+    {
+      "the_joint": 8,
+      "the_gap_measured": 0.4656982421875,
+      "the_gap_bare": 0.4623900555859131,
+      "the_ratio": 1.0071545366549783
+    },
+    {
+      "the_joint": 9,
+      "the_gap_measured": 0.49835205078125,
+      "the_gap_bare": 0.4937438018230617,
+      "the_ratio": 1.0093332796101402
+    },
+    {
+      "the_joint": 10,
+      "the_gap_measured": 0.533447265625,
+      "the_gap_bare": 0.5274822968009819,
+      "the_ratio": 1.0113083772862024
+    },
+    {
+      "the_joint": 11,
+      "the_gap_measured": 0.571258544921875,
+      "the_gap_bare": 0.5637869210615085,
+      "the_ratio": 1.0132525668497219
+    },
+    {
+      "the_joint": 12,
+      "the_gap_measured": 0.611907958984375,
+      "the_gap_bare": 0.60285288454411,
+      "the_ratio": 1.0150203717563906
+    },
+    {
+      "the_joint": 13,
+      "the_gap_measured": 0.655670166015625,
+      "the_gap_bare": 0.6448902226731562,
+      "the_ratio": 1.0167159354622939
+    },
+    {
+      "the_joint": 14,
+      "the_gap_measured": 0.7027435302734375,
+      "the_gap_bare": 0.6901249314341051,
+      "the_ratio": 1.0182845138098553
+    },
+    {
+      "the_joint": 15,
+      "the_gap_measured": 0.7534027099609375,
+      "the_gap_bare": 0.7388001719441522,
+      "the_ratio": 1.0197652065758982
+    },
+    {
+      "the_joint": 16,
+      "the_gap_measured": 0.8079071044921875,
+      "the_gap_bare": 0.791177648759028,
+      "the_ratio": 1.0211450054983224
+    },
+    {
+      "the_joint": 17,
+      "the_gap_measured": 0.8665771484375,
+      "the_gap_bare": 0.8475389765973901,
+      "the_ratio": 1.0224628865052818
+    }
+  ],
+  "the_measured_coefficient_mean": 1.0065726655871892,
+  "the_measured_coefficient_min": 0.9850193147051814,
+  "the_measured_coefficient_max": 1.0224628865052818,
+  "the_coefficient": 1.00402,
+  "the_max_dx_with_the_coefficient": 0.03373966312409493,
+  "the_max_dx_bare": 0.10108356805596941,
+  "the_max_dx_with_1_055": 0.8219486053472167,
+  "the_validate_limit_mm": 0.05
+}

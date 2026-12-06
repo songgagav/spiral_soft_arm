@@ -1,0 +1,16 @@
+{
+  "the_v29_curl_over_the_unit": 1260.0,
+  "the_v29_curl_in_the_gap": 152.69858160527696,
+  "the_v29_worst_stress_over_the_unit": 13.723723807193497,
+  "the_v29_worst_stress_in_the_gap": 13.723723807193497,
+  "the_author_law_curl": 4942.590557995153,
+  "the_author_law_worst_stress": 430.1381707622518,
+  "the_corrected_m2006_curl": 1230.0,
+  "the_corrected_m2006_worst_stress": 82.29748901740483,
+  "the_corrected_m2006_tip_core_r_mm": 0.8227414597877121,
+  "the_corrected_m2006_root_core_r_mm": 3.5021495556398863,
+  "the_corrected_m3508_curl": 1230.0000000000002,
+  "the_corrected_m3508_worst_stress": 84.7012548970938,
+  "the_corrected_m3508_tip_core_r_mm": 1.086370333150034,
+  "the_corrected_m3508_root_core_r_mm": 5.130210208871715
+}

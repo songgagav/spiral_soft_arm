@@ -1,0 +1,17 @@
+THE MOTOR's SELECTION vs THE ARM's LENGTH
+========================================================================================================
+
+PART ONE: THE LAW -- WHAT THE ROOT's TORQUE ACTUALLY DEPENDS ON
+
+  tau_root = t_tip * r_spool * e^(mu*dTheta*(n-1))
+
+  *** AND `dTheta*(n-1)` IS THE TOTAL CURL, WHICH IS FIXED AT 1230 deg. ***
+  *** SO THE ROOT's TORQUE IS THE SAME AT EVERY UNIT COUNT, FOR A
+  *** GIVEN TIP's FORCE -- THE LENGTH DOES NOT APPEAR. ***
+
+  the len    n   the turn   the growth    the tip F the root tau    the use     the core
+
+     500   24   no solution for p: the span 500.0 mm is outside the layout's
+     500   38   no solution for p: the span 500.0 mm is outside the layout's
+     500   52   no solution for p: the span 500.0 mm is outside the layout's
+

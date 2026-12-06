@@ -1,0 +1,37 @@
+{
+  "the_ok": false,
+  "the_n_checks": 3,
+  "the_n_failures": 2,
+  "the_self_check": [
+    {
+      "the_check": "the drum's aspect is constant",
+      "the_expect": "L/r_out varies by under 1 %",
+      "the_got": "1.2548 .. 1.2614",
+      "the_pass": false,
+      "the_how": "the threshold 1"
+    },
+    {
+      "the_check": "the taper's power law fits",
+      "the_expect": "the residual in ln r is under 0.005",
+      "the_got": "0.026604",
+      "the_pass": false,
+      "the_how": "the threshold 0.005"
+    },
+    {
+      "the_check": "the axial turn matches the measurement",
+      "the_expect": "about 0.43 deg per unit",
+      "the_got": "0.0934 deg",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
+    }
+  ],
+  "the_taper": {
+    "the_s0": 100.0,
+    "the_p": 1.2169036008367522,
+    "the_b": 1.3915313048819404,
+    "the_r0": 4.021002722084438,
+    "the_resid": 0.026604492530830193
+  },
+  "the_axial_turn_deg": 0.0933782364707915,
+  "the_n_rows": null
+}

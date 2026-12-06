@@ -1,0 +1,31 @@
+WHERE THE LAYOUT's TIME GOES
+====================================================================================
+  n = 24, the tip 4.5, the base 55, the length 500
+
+  the bare solve                          0.2 s
+  the solve with the core's law          10.1 s
+  the solve with the core AND the bore     13.1 s
+
+  *** THE PROFILE OF ONE INNER SOLVE ***
+   
+      ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+           1    0.012    0.012   37.035   37.035 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_arm.py:1000(solve)
+        1805    7.037    0.004   34.965    0.019 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_arm.py:522(_build)
+        1701    0.086    0.000   32.800    0.019 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_arm.py:1114(span_at)
+    21728730    5.336    0.000   25.148    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_arm.py:610(bore_r)
+     8703212    1.834    0.000   17.336    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_layout.py:649(__call__)
+     8703212    5.579    0.000   15.502    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_layout.py:509(the_bore_at)
+     8703212    6.170    0.000    6.685    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_layout.py:455(the_unit_at)
+    21728730    2.476    0.000    2.476    0.000 {method 'get' of 'dict' objects}
+    21513600    2.445    0.000    2.445    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_arm.py:513(_cell_profile)
+    17501980    1.866    0.000    1.909    0.000 {built-in method builtins.max}
+          60    0.000    0.000    1.885    0.031 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_layout.py:305(law)
+          60    0.019    0.000    1.885    0.031 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_layout.py:234(the_core_radii)
+       21330    0.007    0.000    1.857    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_layout.py:213(the_span_geometry)
+       21330    0.528    0.000    1.850    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_drum.py:179(the_unit_geometry)
+     4287330    0.820    0.000    1.316    0.000 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v30_drum.py:253(the_residual)
+          43    0.002    0.000    1.167    0.027 E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\v29_arm.py:1068(build)
+    17456303    1.054    0.000    1.054    0.000 {built-in method builtins.len}
+     8742597    0.873    0.000    0.873    0.000 {built-in method math.cos}
+   
+   

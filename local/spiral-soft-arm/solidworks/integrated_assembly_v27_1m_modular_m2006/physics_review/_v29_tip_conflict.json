@@ -1,0 +1,10 @@
+{
+  "the_tip_hole_pos": 0.65,
+  "the_tip_hole_dia": 1.4,
+  "the_inner_clearance": 0.11082988391900195,
+  "the_outer_wall": 0.20255702260538433,
+  "the_worst_stress": 11.314441911345021,
+  "the_margin": 2.209565455891592,
+  "the_tip_core_r": 0.8690067838794697,
+  "the_total_curl": 1229.9999999999998
+}

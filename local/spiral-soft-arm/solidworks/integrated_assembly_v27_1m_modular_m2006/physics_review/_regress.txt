@@ -1,0 +1,34 @@
+THE SOLVER's CHANGES, AGAINST THE COMMITTED DESIGN POINT
+============================================================================================
+
+THE COMMITTED CACHE
+--------------------------------------------------------------------------------------------
+  n = 52, the turn 24.117647 deg, the tip 8.8000 mm
+  p = 0.198382121649
+  the span           2600.000000
+  the worst sigma      13.320955 MPa (the margin 1.5449)
+  the root's radius     60.00000, the tip's      4.40000
+
+THE FRESH SOLVE (the current code)
+--------------------------------------------------------------------------------------------
+  81.5 s
+  p = 0.198382121649
+  the span           2600.000000
+  the worst sigma      13.320955 MPa (the margin 1.5449)
+
+THE COMPARISON
+--------------------------------------------------------------------------------------------
+  the_lengths      the biggest difference    4.093e-11  the same
+  the_gaps         the biggest difference    2.865e-11  the same
+  the_radii        the biggest difference    1.590e-12  the same
+  the_bonds        the biggest difference    1.133e-12  the same
+  the_sig          the biggest difference    3.144e-12  the same
+  the_positions    the biggest difference    2.397e-10  the same
+  the_bores        the biggest difference    7.217e-11  the same
+  the_outer        the biggest difference    5.684e-14  the same
+  the_holes        the biggest difference    9.948e-14  the same
+  the_span         the biggest difference    2.415e-10  the same
+  p                the committed 0.198382121649, the fresh 0.198382121649
+
+  THE FAILURES: 0
+  *** THE SOLVER's CHANGES ARE VERIFIED ***

@@ -1,0 +1,85 @@
+{
+ "the_spec": {
+  "the_input_range_v": [
+   9.0,
+   35.0
+  ],
+  "the_output_v": 24.0,
+  "the_current_a": 15.0,
+  "the_text": "existing 9-35V to 24V 15A, retained power-path allowance",
+  "the_source_file": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\electronics_enclosure_v24_selected_hardware\\parameters.json",
+  "the_source_field": "hardware.regulator.model"
+ },
+ "the_classification": {
+  "the_input_range_v": [
+   9.0,
+   35.0
+  ],
+  "the_output_v": 24.0,
+  "a_pure_buck_is_possible": false,
+  "a_pure_boost_is_possible": false,
+  "the_buck_boost_is_possible": true,
+  "the_class": "a BUCK-BOOST -- a pure buck and a pure boost are BOTH excluded by the stated range",
+  "the_why": "a buck needs V_out <= V_in for every input, i.e. 24.0 <= 9.0 -- FALSE; a boost needs V_out >= V_in for every input, i.e. 24.0 >= 35.0 -- FALSE"
+ },
+ "the_load_check": {
+  "the_reading_a_constant_current_w": 222.0,
+  "the_reading_b_constant_power_w": 135.0,
+  "the_pessimistic_limit_at_the_pack_a": 9.121621621621621,
+  "the_load_needs_a": 1.9791666666666667,
+  "the_margin_x": 4.60881934566145,
+  "the_passes": true,
+  "the_note": "the budget assumes Reading B (the pessimistic one). Reading B still passes with 4.61x margin, so the question of which reading is right is NOT on the critical path for the battery regime. It IS on the critical path for the motors' rated point, which needs 30.0 A at 24 V -- and which this module could never supply, with or without the shore."
+ },
+ "the_self_check": [
+  {
+   "the_check": "OUR spec: neither a pure buck nor a pure boost can produce it",
+   "the_expect": "both FALSE -> a buck-boost",
+   "the_got": "buck=False boost=False -> a BUCK-BOOST -- a pure buck and a pure boost are BOTH excluded by the stated range",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: '24-35V to 24V' must be classified as a pure BUCK, not a buck-boost",
+   "the_expect": "buck possible, boost impossible",
+   "the_got": "buck=True boost=False",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: '9-12V to 24V' must be classified as a pure BOOST",
+   "the_expect": "boost possible, buck impossible",
+   "the_got": "boost=True buck=False",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: '9-24V to 12V' excludes BOTH pure topologies (a pure boost fed 24 V gives >=24 V, never 12 V), so it must NOT be called a buck",
+   "the_expect": "neither pure buck nor pure boost",
+   "the_got": "buck=False boost=False",
+   "pass": true
+  },
+  {
+   "the_check": "both OR-node states (24.0 V shore, 14.8 V pack) must lie inside the module's input range",
+   "the_expect": "9.0 <= 14.8 <= 35.0 and 9.0 <= 24.0 <= 35.0",
+   "the_got": "9.0 .. 35.0",
+   "pass": true
+  },
+  {
+   "the_check": "the module must carry the battery regime's load under the PESSIMISTIC (constant-power) reading of its 15 A",
+   "the_expect": "9.12 A > 1.98 A",
+   "the_got": "9.12 A, margin 4.61x",
+   "pass": true
+  },
+  {
+   "the_check": "NEGATIVE CONTROL: the same module must be REJECTED at a 2000 W load",
+   "the_expect": "rejected",
+   "the_got": "passes=False (margin 0.11x)",
+   "pass": true
+  },
+  {
+   "the_check": "the spec must be READ from the repository's parameter file, not typed in",
+   "the_expect": "a non-empty string from parameters.json",
+   "the_got": "'existing 9-35V to 24V 15A, retained power-path allowance'",
+   "pass": true
+  }
+ ],
+ "the_all_pass": true
+}

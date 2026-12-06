@@ -1,0 +1,33 @@
+{
+  "generated": "2026-11-23 01:53:07",
+  "solidworks_exe": "D:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\SLDWORKS.exe",
+  "output_folder": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\sw_roundtrip",
+  "targets": [
+    "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m模块化总装.step",
+    "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m_臂体五段.step",
+    "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_弹性芯轴.step"
+  ],
+  "results": [
+    {
+      "file": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m模块化总装.step",
+      "name": "SpiRobs_v29_1m模块化总装.step",
+      "stem": "SpiRobs_v29_1m模块化总装",
+      "status": "PRESENT",
+      "size_bytes": 396078297
+    },
+    {
+      "file": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m_臂体五段.step",
+      "name": "SpiRobs_v29_1m_臂体五段.step",
+      "stem": "SpiRobs_v29_1m_臂体五段",
+      "status": "PRESENT",
+      "size_bytes": 363471735
+    },
+    {
+      "file": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_弹性芯轴.step",
+      "name": "SpiRobs_v29_弹性芯轴.step",
+      "stem": "SpiRobs_v29_弹性芯轴",
+      "status": "PRESENT",
+      "size_bytes": 22137248
+    }
+  ]
+}

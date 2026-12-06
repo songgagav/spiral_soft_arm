@@ -1,0 +1,4 @@
+{
+    "fatal":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”",
+    "fatal_hr":  "0x80131501"
+}

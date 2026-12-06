@@ -1,0 +1,290 @@
+{
+  "the_parameters": {
+    "the_gland": {
+      "the_nose_r_mm": [
+        63.5,
+        68.8
+      ],
+      "the_nose_z_mm": [
+        -80.5,
+        -71.5
+      ],
+      "the_nose_width_deg": 8.5,
+      "the_shoulder_r_mm": [
+        68.2,
+        72.5
+      ],
+      "the_shoulder_z_mm": [
+        -80.5,
+        -71.5
+      ],
+      "the_shoulder_width_deg": 11.5
+    },
+    "the_m28_blank": {
+      "the_radius_mm": 13.9,
+      "z_mm": [
+        -248.0,
+        -206.0
+      ]
+    },
+    "the_core_cap": {
+      "r_mm": [
+        0.0,
+        40.5
+      ],
+      "z_mm": [
+        -8.0,
+        -6.0
+      ]
+    },
+    "the_inner_ring": {
+      "r_mm": [
+        124.7,
+        128.3
+      ],
+      "z_mm": [
+        -8.0,
+        0.3
+      ]
+    },
+    "the_outer_wall": {
+      "r_mm": [
+        131.7,
+        138.3
+      ],
+      "z_mm": [
+        -36.0,
+        64.0
+      ]
+    },
+    "the_hull_floor": {
+      "r_mm": [
+        66.2,
+        128.3
+      ],
+      "z_mm": [
+        -110.3,
+        -107.0
+      ]
+    },
+    "the_canister_ring_upper": {
+      "r_mm": [
+        67.7,
+        68.8
+      ],
+      "z_mm": [
+        -71.5,
+        -8.0
+      ]
+    },
+    "the_canister_ring_lower": {
+      "r_mm": [
+        67.7,
+        68.8
+      ],
+      "z_mm": [
+        -230.0,
+        -80.5
+      ]
+    },
+    "the_ceiling": {
+      "r_mm": [
+        66.0,
+        128.3
+      ],
+      "z_mm": [
+        -8.0,
+        -6.0
+      ],
+      "the_shaft_bore_radius_mm": 17.0
+    },
+    "the_shaft_seal": {
+      "the_note": "THE MEASURED GEOMETRY (2026-11-21). The shaft has THREE diameters: r 7.5 down to z -37, r 5 from z -35 to -12.5, r 4 from z -12 to +2.07. The bevel input gear's pitch cone is r 4..12.5 from z -12.13 to -3.5, then swells to r 16.19 at z -2.5. The top plate's bore at each shaft is r 13.3 from z -8 to -3 (flaring to r 16.0 at z -2 to clear the cone), and the plate spans z -8..0, so the bore is a WET-SIDE HOLE straight through the dry chamber's roof. The support post is r 11.1..12.5 from z -36 to -13.12. SO THE LEAK PATH IS: the sea descends the 0.8 mm annulus between the gear's cone (r 12.5) and the plate's bore (r 13.3), and spills into the chamber's roof space at z = -8. A second path runs down the free shaft passage (r 5..11.1) to the motor. BOTH must be closed.",
+      "the_cartridge_bore_radius_mm": 12.45,
+      "the_cartridge_outer_radius_mm": 13.5,
+      "the_cartridge_tube_z_mm": [
+        -13.12,
+        -3.4
+      ],
+      "the_cartridge_flange_inner_radius_mm": 11.1,
+      "the_cartridge_flange_z_mm": [
+        -13.12,
+        -12.25
+      ],
+      "the_sleeve_inner_radius_mm": 8.02,
+      "the_sleeve_outer_radius_mm": 11.2,
+      "the_sleeve_z_mm": [
+        -20.0,
+        -13.12
+      ],
+      "the_lip_seal_inner_radius_mm": 4.98,
+      "the_lip_seal_outer_radius_mm": 8.05,
+      "the_lip_seal_z_mm": [
+        -19.0,
+        -15.0
+      ],
+      "the_running_clearances": "the cartridge's bore r 12.45 bears on the gear's cone (r 12.5) with a 0.05 mm interference: this is the CONTACT SEAL on the rotating gear, and it is the only place where a static part touches something that turns",
+      "the_machining_note": "the cartridge is pressed into the top plate's r 13.3 bore with a 0.2 mm interference and bolts to the support post; the top plate also needs a 1.6 mm wide by 0.5 mm deep groove in the bore for the O-ring, if one is used"
+    }
+  },
+  "the_overlap_mm": 0.3,
+  "the_parts": {
+    "v29_motor_port_gland_01": {
+      "the_volume_mm3": 2473.655
+    },
+    "v29_motor_port_gland_02": {
+      "the_volume_mm3": -96604.321
+    },
+    "v29_motor_port_gland_03": {
+      "the_volume_mm3": 2473.658
+    },
+    "v29_seal_cartridge_01": {
+      "the_volume_mm3": 918.932
+    },
+    "v29_seal_sleeve_01": {
+      "the_volume_mm3": 1321.049
+    },
+    "v29_lip_seal_01": {
+      "the_volume_mm3": 502.681
+    },
+    "v29_seal_cartridge_02": {
+      "the_volume_mm3": 918.932
+    },
+    "v29_seal_sleeve_02": {
+      "the_volume_mm3": 1321.049
+    },
+    "v29_lip_seal_02": {
+      "the_volume_mm3": 502.681
+    },
+    "v29_seal_cartridge_03": {
+      "the_volume_mm3": 918.932
+    },
+    "v29_seal_sleeve_03": {
+      "the_volume_mm3": 1321.049
+    },
+    "v29_lip_seal_03": {
+      "the_volume_mm3": 502.681
+    },
+    "v29_m28_blank": {
+      "the_volume_mm3": 651.859
+    },
+    "v29_core_chimney_cap": {
+      "the_volume_mm3": 10053.096
+    },
+    "v29_inner_slot_ring": {
+      "the_volume_mm3": 20693.112
+    },
+    "v29_outer_slot_wall": {
+      "the_volume_mm3": 524211.831
+    },
+    "v29_hull_floor": {
+      "the_volume_mm3": 96682.078
+    },
+    "v29_canister_ring_upper": {
+      "the_volume_mm3": 15132.806
+    },
+    "v29_canister_ring_lower": {
+      "the_volume_mm3": 45000.653
+    },
+    "v29_chamber_ceiling": {
+      "the_volume_mm3": 18800.374
+    }
+  },
+  "the_interference": [
+    {
+      "the_part": "v29_seal_cartridge_01",
+      "against": "fixed_top_plate",
+      "the_volume_mm3": 35.9459,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_cartridge_01",
+      "against": "fixed_bevel_input_envelope_01",
+      "the_volume_mm3": 33.5311,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_sleeve_01",
+      "against": "fixed_input_support_post_01",
+      "the_volume_mm3": 48.1645,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_cartridge_02",
+      "against": "fixed_top_plate",
+      "the_volume_mm3": 35.9206,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_cartridge_02",
+      "against": "fixed_bevel_input_envelope_02",
+      "the_volume_mm3": 33.4814,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_sleeve_02",
+      "against": "fixed_input_support_post_02",
+      "the_volume_mm3": 48.1645,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_cartridge_03",
+      "against": "fixed_top_plate",
+      "the_volume_mm3": 35.9051,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_cartridge_03",
+      "against": "fixed_bevel_input_envelope_03",
+      "the_volume_mm3": 33.4301,
+      "intentional": true
+    },
+    {
+      "the_part": "v29_seal_sleeve_03",
+      "against": "fixed_input_support_post_03",
+      "the_volume_mm3": 48.1645,
+      "intentional": true
+    }
+  ],
+  "the_flood_fill": {
+    "as built, with the pitch envelopes": {
+      "as_built": {
+        "the_bay_reaches_the_sea": true,
+        "the_bay_is_trapped": false,
+        "the_chamber_reaches_the_sea": true,
+        "the_chamber_is_trapped": false,
+        "the_trapped_L": 0.9365,
+        "the_pockets": 5
+      },
+      "with_the_kit": {
+        "the_bay_reaches_the_sea": false,
+        "the_bay_is_trapped": true,
+        "the_chamber_reaches_the_sea": false,
+        "the_chamber_is_trapped": true,
+        "the_trapped_L": 5131.3346,
+        "the_pockets": 24
+      }
+    },
+    "as built, without them": {
+      "as_built": {
+        "the_bay_reaches_the_sea": true,
+        "the_bay_is_trapped": false,
+        "the_chamber_reaches_the_sea": true,
+        "the_chamber_is_trapped": false,
+        "the_trapped_L": 0.9365,
+        "the_pockets": 5
+      },
+      "with_the_kit": {
+        "the_bay_reaches_the_sea": false,
+        "the_bay_is_trapped": true,
+        "the_chamber_reaches_the_sea": false,
+        "the_chamber_is_trapped": true,
+        "the_trapped_L": 5129.2783,
+        "the_pockets": 21
+      }
+    }
+  },
+  "the_labyrinth_deviation": "the labyrinth is on the DRY side, downstream of the lip seal, because the wet side above the seal is occupied by the bevel gear's pitch cone (r up to 12.5 at z -12..-4) and there is no room for a labyrinth there; this deviates from the user's sketch (外侧迷宫封) for geometric reasons",
+  "the_shaft_passage_finding": "there is no hole in the top plate: the free radius around each shaft is 15.5 mm at every height, so the sleeve+seal is the closure of the chamber's roof, and the ceiling's bore (r 12.5) is line to line with the gear's OD",
+  "the_eighth_leak": "the electronics canister's OD (r 68) and the motor chamber's inner wall's ID (r 68.5) leave a 0.5 mm annular gap down the whole height of the machine; it needs its own closure (G8)"
+}

@@ -1,0 +1,92 @@
+{
+  "the_sweep": {
+    "2.0": {
+      "the_percent": 2.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 10044511.942731695,
+      "the_tip_r": 0.051715172745566744,
+      "the_root_r": 1.1524474768957038,
+      "the_tip_angle": 828876.2391799612,
+      "the_root_angle": 34171.661377682816,
+      "the_worst_stress": 53764.95693073552
+    },
+    "5.0": {
+      "the_percent": 5.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 257139.5057339312,
+      "the_tip_r": 0.12928793186391685,
+      "the_root_r": 2.88111869223926,
+      "the_tip_angle": 21219.23172300701,
+      "the_root_angle": 874.7945312686797,
+      "the_worst_stress": 3440.957243567074
+    },
+    "8.0": {
+      "the_percent": 8.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 39236.374776295685,
+      "the_tip_r": 0.20686069098226698,
+      "the_root_r": 4.609789907582815,
+      "the_tip_angle": 3237.7978092967232,
+      "the_root_angle": 133.4830522565735,
+      "the_worst_stress": 840.0774520427425
+    },
+    "10.0": {
+      "the_percent": 10.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 16071.2191083707,
+      "the_tip_r": 0.2585758637278337,
+      "the_root_r": 5.76223738447852,
+      "the_tip_angle": 1326.2019826879382,
+      "the_root_angle": 54.674658204292484,
+      "the_worst_stress": 430.11965544588423
+    },
+    "15.0": {
+      "the_percent": 15.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 3174.5617991843374,
+      "the_tip_r": 0.38786379559175055,
+      "the_root_r": 8.64335607671778,
+      "the_tip_angle": 261.9658237408273,
+      "the_root_angle": 10.799932484798514,
+      "the_worst_stress": 127.44286087285458
+    },
+    "20.0": {
+      "the_percent": 20.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 1004.4511942731688,
+      "the_tip_r": 0.5171517274556674,
+      "the_root_r": 11.52447476895704,
+      "the_tip_angle": 82.88762391799614,
+      "the_root_angle": 3.4171661377682803,
+      "the_worst_stress": 53.76495693073553
+    },
+    "30.0": {
+      "the_percent": 30.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 198.41011244902109,
+      "the_tip_r": 0.7757275911835011,
+      "the_root_r": 17.28671215343556,
+      "the_tip_angle": 16.372863983801707,
+      "the_root_angle": 0.6749957802999071,
+      "the_worst_stress": 15.930357609106823
+    },
+    "40.0": {
+      "the_percent": 40.0,
+      "the_e": 190.0,
+      "the_units": 42,
+      "the_curl": 62.77819964207305,
+      "the_tip_r": 1.0343034549113348,
+      "the_root_r": 23.04894953791408,
+      "the_tip_angle": 5.180476494874759,
+      "the_root_angle": 0.21357288361051752,
+      "the_worst_stress": 6.720619616341941
+    }
+  }
+}

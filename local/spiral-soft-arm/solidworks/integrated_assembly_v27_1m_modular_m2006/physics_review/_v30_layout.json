@@ -1,0 +1,136 @@
+{
+  "the_p": 0.04618258377533545,
+  "the_span": 725.8999999996955,
+  "the_root_bore": 12.70059864500659,
+  "the_root_sag": 0.0,
+  "the_fits": true,
+  "the_sags": [
+    0.3748272649038512,
+    0.35077102192567955,
+    0.3444919753597454,
+    0.349876656804068,
+    0.3648067323017788,
+    0.38824741830371023,
+    0.41955575192706474,
+    0.45828900573485665,
+    0.5041570390593566,
+    0.5570090218742125,
+    0.6168225199836842,
+    0.6836899946423868,
+    0.7578047326450769,
+    0.8394483750941899,
+    0.9289810483435923,
+    1.0268342250341602,
+    1.1335060261162995,
+    1.2495585527342423,
+    1.3756168550385024,
+    1.51236921301076,
+    1.6605684797865827,
+    1.821034304475125,
+    1.9946561049864844,
+    2.1823967026279187,
+    2.385296561441497,
+    2.604478598753609,
+    2.841153552298881,
+    3.096625876274696,
+    3.372300838871906,
+    3.6696759516600146,
+    3.990742100516376,
+    4.328132799940859,
+    4.843745971159412,
+    0.0
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the span's geometry is the law's, at every joint",
+      "the_expect": "the length is 725.9 mm (the design point)",
+      "the_got": "725.900000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the layout's fractions must be OF ITS OWN SPAN -- a fraction of the module's global 1000 mm puts the cable hole (and so the MOMENT ARM) at the wrong radius on every layout that is not 1000 mm long",
+      "the_expect": "the fractions match the layout's own span",
+      "the_got": "the worst deviation 4.337e-19",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the build must NOT divide by the module's GLOBAL length -- the control is a SOURCE SCAN, because on a 1000 mm layout the global and the own-span fractions COINCIDE and a value comparison is vacuous",
+      "the_expect": "no division by the global in the build",
+      "the_got": "0 occurrence(s)",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the source scanner must FIND a division by the global when there is one -- otherwise it is a scanner that cannot fail",
+      "the_expect": "2 occurrences found",
+      "the_got": "2 found",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore holds the core's departure, at every unit",
+      "the_expect": "the worst slack >= 0",
+      "the_got": "the worst slack 0.100000 mm (at the unit 9)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore holds the core's TRUE ENVELOPE, at every unit",
+      "the_expect": "the worst slack >= 0",
+      "the_got": "the worst slack 0.100000 mm (at the unit 33)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the core fits in every drum",
+      "the_expect": "0 tight units",
+      "the_got": "0 tight unit(s)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the bore must clear the PROFILE at every station -- the drum's root cone necks down to `bore + END_WALL`, and the bore's radius there is what shears the drum off",
+      "the_expect": "0 stations with the bore outside the profile",
+      "the_got": "0 station(s) outside; the worst slack 0.300000 mm (at the unit 21)",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the OLD law (the unit found by its MID) must FAIL the profile check -- if it passes, the check cannot fail",
+      "the_expect": "the old law breaks the profile at >= 1 station",
+      "the_got": "the old law breaks it at 11 station(s)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL (the clearance cut by 0.30) fires",
+      "the_expect": "the root's slack < 0",
+      "the_got": "the root's slack -0.200000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "every span turns exactly the LAYOUT's own turn",
+      "the_expect": "the worst error < 1e-9 deg",
+      "the_got": "the worst error 0.00e+00 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CACHE must rebuild the layout with the SAME bore law that solved it -- a solved layout and a reloaded one must answer identically",
+      "the_expect": "the biggest disagreement < 1e-9 mm",
+      "the_got": "the biggest disagreement 2.71e-10 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CACHE must carry the law's VERSION, so a cache written by another law is REJECTED instead of answering with the old law's numbers forever",
+      "the_expect": "the cache carries THIS code's version",
+      "the_got": "the cache is stamped '2026-12-03-the-stamps-base-must-match-the-layouts', which is THIS code's version",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: a cache stamped with another version must be REJECTED -- if it were accepted, the version check would be a comment",
+      "the_expect": "the mis-stamped cache is REJECTED",
+      "the_got": "the mis-stamped cache was rejected",
+      "the_pass": true
+    }
+  ],
+  "the_ok": false,
+  "the_n_checks": 14,
+  "the_n_failures": 0,
+  "the_void": true,
+  "the_void_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": true
+}

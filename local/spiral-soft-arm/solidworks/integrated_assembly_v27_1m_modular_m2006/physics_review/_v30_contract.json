@@ -1,0 +1,157 @@
+{
+  "the_self_check": [
+    {
+      "the_check": "the CONTRACT says the arm has 34 units -- 34.0000 -- and the artefact `_v30_design3.json`'s `the_n_units` must agree",
+      "the_expect": "34.0000 +/- 0.0000",
+      "the_got": "34.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the joint's turn is 14 deg -- 14.0000 -- and the artefact `_v30_design3.json`'s `the_theta` must agree",
+      "the_expect": "14.0000 +/- 0.0000",
+      "the_got": "14.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the total curl is 462 deg -- 462.0000 -- and the artefact `_v30_design3.json`'s `the_curl` must agree",
+      "the_expect": "462.0000 +/- 0.0000",
+      "the_got": "462.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the straight arm is 725.92 mm long -- 725.9210 -- and the artefact `_v30_design3.json`'s `the_length` must agree",
+      "the_expect": "725.9210 +/- 0.0100",
+      "the_got": "725.920524",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the tip is 8.18 mm in diameter -- 8.1830 -- and the artefact `_v30_design3.json`'s `the_tip_dia` must agree",
+      "the_expect": "8.1830 +/- 0.0100",
+      "the_got": "8.183211",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the base is 87.10 mm in diameter -- 87.0990 -- and the artefact `_v30_design3.json`'s `the_base_dia` must agree",
+      "the_expect": "87.0990 +/- 0.0100",
+      "the_got": "87.099239",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the reach is 257.0 mm -- 256.9940 -- and the artefact `_v30_design3.json`'s `the_reach` must agree",
+      "the_expect": "256.9940 +/- 0.0100",
+      "the_got": "256.994078",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the strain margin is 2.53x -- 2.5280 -- and the artefact `_v30_design3.json`'s `the_worst_strain` must agree",
+      "the_expect": "2.5280 +/- 0.0010",
+      "the_got": "2.527985",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the duty is 66.8 % of the M3508's stall -- 0.6675 -- and the artefact `_v30_design3.json`'s `the_duty_m3508` must agree",
+      "the_expect": "0.6675 +/- 0.0000",
+      "the_got": "0.667513",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the arm is 1022.80 g -- 1022.7980 -- and the artefact `_v30_design3.json`'s `the_arm_mass_g` must agree",
+      "the_expect": "1022.7980 +/- 0.0100",
+      "the_got": "1022.797884",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the core's scale is 1.80 of the author's own core law -- 1.8000 -- and the artefact `_v30_design3.json`'s `the_scale` must agree",
+      "the_expect": "1.8000 +/- 0.0000",
+      "the_got": "1.800000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the core's minimum diameter is 1.82 mm, two line widths of a 0.4 mm nozzle -- 1.8211 -- and the artefact `_v30_design3.json`'s `the_core_min_dia` must agree",
+      "the_expect": "1.8211 +/- 0.0010",
+      "the_got": "1.821062",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the weight's share of the cell's moment budget is 0.679, under 1.000 -- 0.6791 -- and the artefact `_v30_design3.json`'s `the_worst_share` must agree",
+      "the_expect": "0.6791 +/- 0.0000",
+      "the_got": "0.679097",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT says the core's real end carries 9.51 MPa of the 20.58 the material gives -- 9.5092 -- and the artefact `_v30_design3.json`'s `the_core_end_stress` must agree",
+      "the_expect": "9.5092 +/- 0.0010",
+      "the_got": "9.509173",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_design3.json` is the LIVE one -- a contract claim pointed at a superseded model is a claim pointed at history",
+      "the_expect": "the artefact is not marked void",
+      "the_got": "the artefact is live",
+      "the_pass": true
+    },
+    {
+      "the_check": "the dead branch's HISTORY says the dead branch's total curl is 896 deg -- 896.0000 -- and the artefact `_v30_core.json`'s `the_total_curl_deg` must still record it",
+      "the_expect": "896.0000 +/- 0.0000",
+      "the_got": "896.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the dead branch's HISTORY says the dead branch's worst stress is 32.38 MPa -- 32.3849 -- and the artefact `_v30_core.json`'s `the_worst_stress_mpa` must still record it",
+      "the_expect": "32.3849 +/- 0.0010",
+      "the_got": "32.384919",
+      "the_pass": true
+    },
+    {
+      "the_check": "the dead branch's HISTORY says the dead branch's margin is 0.64x -- 0.6355 -- and the artefact `_v30_core.json`'s `the_margin` must still record it",
+      "the_expect": "0.6355 +/- 0.0010",
+      "the_got": "0.635481",
+      "the_pass": true
+    },
+    {
+      "the_check": "the dead branch's HISTORY says the dead branch's core rod is 117.97 g -- 117.9650 -- and the artefact `_v30_core.json`'s `the_rod_mass_g` must still record it",
+      "the_expect": "117.9650 +/- 0.0100",
+      "the_got": "117.965302",
+      "the_pass": true
+    },
+    {
+      "the_check": "the dead branch's HISTORY says the dead branch's straight bond is 14.97 g -- 14.9670 -- and the artefact `_v30_core.json`'s `the_bond_mass_g` must still record it",
+      "the_expect": "14.9670 +/- 0.0010",
+      "the_got": "14.966574",
+      "the_pass": true
+    },
+    {
+      "the_check": "the dead branch's HISTORY says the dead branch's bond is 12.69 % of the rod -- 12.6870 -- and the artefact `_v30_core.json`'s `the_bond_share_pct` must still record it",
+      "the_expect": "12.6870 +/- 0.0010",
+      "the_got": "12.687268",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_core.json` stays VOID -- a superseded model keeps reporting its own verdict",
+      "the_expect": "the artefact carries the void marker and says False",
+      "the_got": "the artefact carries the void marker and says False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_design3.json` must be FRESH -- the contract's numbers must be read from the artefacts, and a stale artefact is history",
+      "the_expect": "the artefact is newer than its producer",
+      "the_got": "the artefact _v30_design3.json is newer than its producer _v30_design3.py",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must REJECT a claim the artefact disagrees with -- a contract checked against a stale artefact is a contract checked against history",
+      "the_expect": "the checker rejects the perturbed claim",
+      "the_got": "the checker rejected it (the artefact says 0.4553, the contract claims 1.8211)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the checker must ACCEPT the unperturbed claim -- a checker that rejects everything is just as useless as one that accepts everything",
+      "the_expect": "the checker accepts it",
+      "the_got": "the checker accepted it",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 25,
+  "the_n_failures": 0
+}

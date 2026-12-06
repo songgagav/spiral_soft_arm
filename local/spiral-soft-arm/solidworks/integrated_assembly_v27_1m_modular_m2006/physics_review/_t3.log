@@ -1,0 +1,8 @@
+=== v30_cad.py's ACTUAL drum (as _v30_cad.json was built)
+  j=10  solids=3  vol=172
+  j=21  solids=3  vol=2381
+  j=41  solids=1  vol=391456
+=== v30_drum.py's drum (the repaired hub section + channel)
+  j=10  solids=1  vol=219
+  j=21  solids=1  vol=2556
+  j=41  solids=1  vol=391989

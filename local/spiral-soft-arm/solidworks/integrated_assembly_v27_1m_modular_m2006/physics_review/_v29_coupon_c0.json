@@ -1,0 +1,75 @@
+{
+  "the_specimens": [
+    {
+      "the_id": "F1",
+      "the_target_stress_mpa": 13.72,
+      "the_note": "the arm's WORST CASE: the tip's core",
+      "the_force_n": 21.952,
+      "the_strain": 0.16141176470588237,
+      "the_deflection_at_load_mm": 10.760784313725491,
+      "the_thickness_mm": 4.0,
+      "the_width_mm": 12.0,
+      "the_length_mm": 20.0,
+      "the_clamp_length_mm": 12.0,
+      "the_clamp_width_mm": 18.0,
+      "the_recoverable": true,
+      "the_ratio": 0.5380392156862746
+    },
+    {
+      "the_id": "F2",
+      "the_target_stress_mpa": 5.9,
+      "the_note": "the arm's best case: the root's core",
+      "the_force_n": 9.440000000000001,
+      "the_strain": 0.06941176470588235,
+      "the_deflection_at_load_mm": 4.627450980392158,
+      "the_thickness_mm": 4.0,
+      "the_width_mm": 12.0,
+      "the_length_mm": 20.0,
+      "the_clamp_length_mm": 12.0,
+      "the_clamp_width_mm": 18.0,
+      "the_recoverable": true,
+      "the_ratio": 0.2313725490196079
+    },
+    {
+      "the_id": "F3",
+      "the_target_stress_mpa": 20.580000000000002,
+      "the_note": "the margin's edge: 1.5x the tip's stress",
+      "the_force_n": 32.928000000000004,
+      "the_strain": 0.24211764705882355,
+      "the_deflection_at_load_mm": 16.14117647058824,
+      "the_thickness_mm": 4.0,
+      "the_width_mm": 12.0,
+      "the_length_mm": 20.0,
+      "the_clamp_length_mm": 12.0,
+      "the_clamp_width_mm": 18.0,
+      "the_recoverable": true,
+      "the_ratio": 0.8070588235294119
+    },
+    {
+      "the_id": "F4",
+      "the_target_stress_mpa": 13.72,
+      "the_note": "*** F1 AGAIN, PRINTED FLAT. *** F1 is printed on its side (the layers run along the length); F4 is printed flat (the layers run across the width). THE CORE IN THE ARM IS PRINTED AXIALLY, so F1 is the one that matches -- and F4 is the one that shows what the wrong orientation costs.",
+      "the_force_n": 21.952,
+      "the_strain": 0.16141176470588237,
+      "the_deflection_at_load_mm": 10.760784313725491,
+      "the_thickness_mm": 4.0,
+      "the_width_mm": 12.0,
+      "the_length_mm": 20.0,
+      "the_clamp_length_mm": 12.0,
+      "the_clamp_width_mm": 18.0,
+      "the_orientation": "flat (the layers across the width)",
+      "the_recoverable": true,
+      "the_ratio": 0.5380392156862746
+    }
+  ],
+  "the_material": {
+    "the_E_mpa": 85.0,
+    "the_strength_mpa": 35.0
+  },
+  "the_built": {
+    "c0_fatigue_F1": 3168.0,
+    "c0_fatigue_F2": 3168.0,
+    "c0_fatigue_F3": 3168.0,
+    "c0_fatigue_F4": 3168.0
+  }
+}

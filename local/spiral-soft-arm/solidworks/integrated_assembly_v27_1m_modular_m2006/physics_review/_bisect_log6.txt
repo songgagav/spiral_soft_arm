@@ -1,0 +1,5 @@
+THE DESIGN POINT, BY BISECTION ON THE UNIT COUNT
+==============================================================================
+
+*** the tip  7.0, the len  1800, the k 0.20 ***
+  the first solvable n: 20 (the wall -43.5886 the core 1.2296x)

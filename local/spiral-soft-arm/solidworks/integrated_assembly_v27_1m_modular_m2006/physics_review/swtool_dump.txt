@@ -1,0 +1,2061 @@
+=== SolidWorks.Interop.sldworks.IModelDocExtension ===
+  M get_ActiveCommandTabIndex() -> Int32
+  M set_ActiveCommandTabIndex(Int32 Retval) -> Void
+  M GetCommandTabs() -> Object
+  M Rebuild(Int32 Options) -> Boolean
+  M GetSunLightSourcePropertyValues(MathVector NorthDirection[out], Double NorthLatitude[out], Double EastLongitude[out], Double TimeZone[out], String DateTime[out]) -> Boolean
+  M SetSunLightSourcePropertyValues(MathVector NorthDirection, Double NorthLatitude, Double EastLongitude, Double TimeZone, String DateTime) -> Boolean
+  M get_CommandTabVisible(Int32 TabIndex) -> Boolean
+  M set_CommandTabVisible(Int32 TabIndex, Boolean Retval) -> Void
+  M UpdateStandardViews(String ViewName, Int32 ViewId) -> Boolean
+  M ResetStandardViews() -> Boolean
+  M InsertGeneralTableAnnotation(Boolean UseAnchorPoint, Double X, Double Y, Int32 AnchorType, String TableTemplate, Int32 Rows, Int32 Columns) -> TableAnnotation
+  M EditDimensionProperties(Int32 TolType, Double TolMax, Double TolMin, String TolMaxFit, String TolMinFit, Boolean UseDocPrec, Int32 Precision, Int32 ArrowsIn, Boolean UseDocArrows, Int32 Arrow1, Int32 Arrow2, String PrefixText, String SuffixText, Boolean ShowValue, String CalloutText1, String CalloutText2, String DimensionLowerText, Boolean CenterText, Int32 ConfigOption, Object ConfigNames) -> Boolean
+  M IEditDimensionProperties(Int32 TolType, Double TolMax, Double TolMin, String TolMaxFit, String TolMinFit, Boolean UseDocPrec, Int32 Precision, Int32 ArrowsIn, Boolean UseDocArrows, Int32 Arrow1, Int32 Arrow2, String PrefixText, String SuffixText, Boolean ShowValue, String CalloutText1, String CalloutText2, String DimensionLowerText, Boolean CenterText, Int32 ConfigOption, Int32 Count, String ConfigNames) -> Boolean
+  M AddAngularRunningDim(Boolean DisplayAsChain, Boolean RunBidirectionally, Boolean ExtensionLineExtendsFromCenterOfSet, Double LocX, Double LocY, Double LocZ, Int32 Retval[out]) -> Object
+  M AlignRunningDimension() -> Void
+  M ReJogRunningDimension() -> Void
+  M AddPathLengthDim(Double X, Double Y, Double Z) -> Object
+  M EditBalloonProperties2(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText, Double CustomSize, Boolean ShowQuantity, Int16 QuantityPlacement, String QuantityDenotationText, Double QuantityDistance) -> Object
+  M GetObjectId(Annotation Annotation) -> Int32
+  M IsAbbreviatedViewActive() -> Boolean
+  M ReorderFeature(String FeatureToMove, String TargetFeature, Int32 MoveLocation) -> Boolean
+  M get_ShowPartRebuildIndicators() -> Boolean
+  M set_ShowPartRebuildIndicators(Boolean Status) -> Void
+  M Capture3DView() -> View3D
+  M Get3DView(String Name) -> View3D
+  M Get3DViews() -> Object
+  M Refresh3DViews() -> Void
+  M GetPrintSpecification() -> Object
+  M PrintOut4(String Printer, String PrintFileName, Object PrintSpecification) -> Void
+  M GetRenderMaterialsCount2(Int32 DisplayStateOption, Object DisplayStateNames) -> Int32
+  M GetRenderMaterials2(Int32 DisplayStateOption, Object DisplayStateNames) -> Object
+  M GetScanto3D() -> Object
+  M HasMaterialPropertyValues() -> Boolean
+  M GetSunLightAdvancedPropertyValues(Double Haze[out], Double SunDiameter[out], Int32 GroundAlbedo[out], Double SkyGamma[out]) -> Boolean
+  M SetSunLightAdvancedPropertyValues(Double Haze, Double SunDiameter, Int32 GroundAlbedo, Double SkyGamma) -> Boolean
+  M get_SunLightInformation(Int32 Type) -> Double
+  M UpdateSunLight() -> Boolean
+  M Get3DViewNames() -> Object
+  M Get3DViewCount() -> Int32
+  M AddDimension(Double X, Double Y, Double Z, Int32 Direction) -> Object
+  M GetModelBreakViewNames(Object Views[out]) -> Int32
+  M ShowModelBreakView(Boolean ShowView, String ViewName) -> Boolean
+  M AddSymmetricDimension(Double X, Double Y, Double Z) -> Object
+  M GetGeneralTableAnnotation(Boolean UseAnchorPoint, Double X, Double Y, Int32 AnchorType, String TableTemplate, Int32 Rows, Int32 Columns) -> TableAnnotation
+  M PublishTo3DPDF(Object MBDPdfData) -> Int32
+  M GetMassProperties2(Int32 Accuracy, Int32 Status[out], Boolean UseSelected) -> Object
+  M GetMBD3DPdfData() -> Object
+  M RenameDocument(String NewName) -> Int32
+  M HasRenamedDocuments() -> Boolean
+  M IsExploded(String ViewName[out]) -> Boolean
+  M ViewZoomToSheet() -> Void
+  M SketchOffsetOnSurface(Double Offset, Boolean Reverse, Boolean UseFront, Boolean MakeConstruct) -> Boolean
+  M SaveSelection(Int32 Status[out]) -> Object
+  M EditRebuildAll() -> Boolean
+  M ForceRebuildAll() -> Boolean
+  M PublishSTEP242File(String Path) -> Int32
+  M SelectByRay(Double WorldX, Double WorldY, Double WorldZ, Double RayVecX, Double RayVecY, Double RayVecZ, Double RayRadius, Int32 TypeWanted, Boolean Append, Int32 Mark, Int32 Option) -> Boolean
+  M Compare3DPMI(String ReferenceDocument, String ModifiedDocument, String ReportName, String ReportFolderPath, Int32 ReportSaveOptions) -> Boolean
+  M CreateAdvancedHoleElementData(Int32 ElmType) -> Object
+  M AddSpecificDimension(Double X, Double Y, Double Z, Int32 DimensionType, Int32 Error[out]) -> Object
+  M InsertGeneralToleranceTableAnnotation(String TemplateName, Int32 X, Int32 Y) -> GeneralToleranceTableAnnotation
+  M GetCalloutVariableString(Int32 Variable) -> String
+  M GetCorresponding2(Object InputObject) -> Object
+  M GetCorrespondingEntity2(Object Entity) -> Object
+  M get_CustomPropertyBuilderTemplate(Boolean WeldmentTemplate) -> String
+  M set_CustomPropertyBuilderTemplate(Boolean WeldmentTemplate, String Retval) -> Void
+  M GetDependencies(Boolean Traverseflag, Boolean Searchflag, Boolean AddReadOnlyInfo, Boolean ListBrokenRefs, Boolean AppendImportedPaths) -> Object
+  M InsertDatumTargetSymbol3(String Datum1, String Datum2, String Datum3, Int32 AreaStyle, Boolean AreaOutside, Double Value1, Double Value2, String ValueStr1, String ValueStr2, Boolean ArrowsSmart, Int32 ArrowStyle, Int32 LeaderLineStyle, Boolean LeaderBent, Boolean ShowArea, Boolean ShowSymbol, Int32 MoveableDatumStyle) -> DatumTargetSym
+  M SetTopLevelTransparency(Boolean InValue) -> Boolean
+  M RayIntersections(Object BodiesIn, Object BasePointsIn, Object VectorsIn, Int32 Options, Double HitRadius, Double Offset, Boolean HighPrecision) -> Int32
+  M GeodesicSketchOffset(Double Offset, Boolean Reverse, Boolean MakeConstruct) -> Boolean
+  M UpgradeLegacyCThreads() -> Boolean
+  M SaveAs2(String Name, Int32 Version, Int32 Options, Object ExportData, String ReferencePrefixOrSuffixText, Boolean AddTextAsPrefix, Int32 Errors[out], Int32 Warnings[out]) -> Boolean
+  M CreateMassProperty2() -> Object
+  M GetAdvancedSaveAsOptions(Int32 Options) -> Object
+  M SaveAs3(String Name, Int32 Version, Int32 Options, Object ExportData, Object AdvancedSaveAsOptions, Int32 Errors[out], Int32 Warnings[out]) -> Boolean
+  M SaveTo3DExperience(Object Options, Int32 Errors[out], Int32 Warnings[out]) -> Boolean
+  M GetPLMID() -> String
+  M get_DisplayTitle() -> String
+  M set_DisplayTitle(String Retval) -> Void
+  M InsertChainDimensions(Object Entities) -> Object
+  M Get3DExperienceModelType() -> Int32
+  M ListExternalFileReferences2(Object ModelPathName[out], Object ComponentPathName[out], Object Feature[out], Object DataType[out], Object Status[out], Object RefEntity[out], Object FeatCom[out], Object ConfigOptions[out], Object ConfigNames[out]) -> Void
+  M CreateStructureSystemMemberData(Int32 MemberType) -> Object
+  M CreateStructureSystem(Object PrimaryMembersData, Object SecondaryMembersData) -> Feature
+  M UpgradeLegacyCustomProperties(Boolean UpgradeAllAssemComps) -> Boolean
+  M ShowUserNotification(Object Definition, Object Handler) -> Int32
+  M ShowMessageBar(Object Definition, Object Handler) -> Int32
+  M CloseUserNotification(Object Handler) -> Void
+  M CloseMessageBar(Object Handler) -> Void
+  M ReloadOrReplace(Boolean ReadOnly, String ReplaceFileName, Boolean DiscardChanges, Boolean ForceReload) -> Int32
+  M Make3DExperienceCompatible(Boolean IncludeComponents, Boolean Result[out]) -> Void
+  M HasLegacyCThreads() -> Boolean
+  M get_HasLegacyCustomProperties() -> Boolean
+  M SaveViewToSolidworks(String ViewName) -> Boolean
+  M GetActiveAnnotationView() -> Object
+  M GetSphericalBoxDiameter() -> Double
+  M InsertBomTable4(String TemplateName, Int32 X, Int32 Y, Int32 BomType, String ConfigurationName, Boolean Hidden, Int32 IndentedNumberingType, Boolean DetailedCutList, Boolean DissolvePartLevelRows) -> Object
+  M GetCSYSDistances(Double TotDistance[out], Double XDistance[out], Double YDistance[out], Double ZDistance[out]) -> Boolean
+  M GetCSYSXYZAngularRotation(Double XAngle[out], Double YAngle[out], Double ZAngle[out]) -> Boolean
+  M GetCSYSEulersAngularRotation(Double phiAngle[out], Double thetaAngle[out], Double psiAngle[out]) -> Boolean
+  M IsDisplayPaneVisible() -> Boolean
+  M ReloadWithReferences(Boolean ReadOnly, Boolean DiscardChanges, Object ReferencesToReload) -> Int32
+  M GetAnnotationsByType(Int32 Type) -> Object
+  M ReorderFeature2(String FeatToMove, String TargetFeat, Int32 MoveLocation) -> Boolean
+  M GetMBDSTEP242Data() -> Object
+  M PublishSTEP242File2(Object MBDSTEP242Data) -> Int32
+  M ExtractImageData(String ImageInputFilePath, Object ImageBuffer[out]) -> Void
+  M CreateRenderMaterial(String PathName) -> RenderMaterial
+  M AddRenderMaterial(RenderMaterial PRenderMaterial, Int32 PwMaterialId[out]) -> Boolean
+  M DeleteRenderMaterial(Int32 PwMaterialId, Boolean BReassignIdsAndInvalidate) -> Boolean
+  M UpdateRenderMaterialsInSceneGraph(Boolean AddToSG) -> Void
+  M GetAdvancedSpotLightProperties(String Name, Double Exponent[out], Double AttenuationConst[out], Double AttenuationLinear[out], Double AttenuationQuad[out]) -> Void
+  M SetAdvancedSpotLightProperties(String Name, Double Exponent, Double AttenuationConst, Double AttenuationLinear, Double AttenuationQuad) -> Void
+  M GetDecal(Int32 ID, String Configuration) -> Decal
+  M GetMaterial(Int32 ID, String Configuration) -> RenderMaterial
+  M SetKeepLightInRenderScene(Int32 ID, Boolean Val) -> Void
+  M GetKeepLightInRenderScene(Int32 ID) -> Boolean
+  M AddDefaultRenderMaterial(RenderMaterial PRenderMaterial, Int32 PwMaterialId[out]) -> Boolean
+  M SetLightEnabledInRender(Int32 ID, Boolean Val) -> Void
+  M GetLightEnabledInRender(Int32 ID) -> Boolean
+  M DeleteScene() -> Void
+  M GetMotionStudyManager() -> Object
+  M GetSearchDataCount(String AppName) -> Int32
+  M GetSearchData(String AppName, Object AppNames[out], Object NodeNames[out], Object NodeValues[out]) -> Int32
+  M IGetSearchData(String AppName, Int32 Count, String AppNames[out], String NodeNames[out], String NodeValues[out]) -> Void
+  M DeleteSearchData(String AppName) -> Boolean
+  M IsVirtualComponent() -> String
+  M IsVirtualComponent2() -> Object
+  M IsVirtualComponent3(Object PathChain[out], Object TitleChain[out]) -> Boolean
+  M ChangeSketchPlane(Int32 Config_opt, Object Config_names) -> Boolean
+  M IChangeSketchPlane(Int32 Config_opt, Int32 Config_count, String Config_names) -> Boolean
+  M CreateCallout(Int32 NumberOfRows, Object Handler) -> Callout
+  M CreatePresentation(String PathName, String ThemeXML, Int32 Options, Object TextNameArray, Object TextArray, Object TextureArray) -> Boolean
+  M Stretch(Boolean KeepRelations, Double BaseX, Double BaseY, Double DestX, Double DestY) -> Void
+  M StartFormatPainter() -> Void
+  M StopFormatPainter() -> Void
+  M JogDimension(Boolean Jog, Int16 WitnessIndex) -> Boolean
+  M GetNamedViewRotation(String Name) -> Object
+  M IGetNamedViewRotation(String Name) -> Double
+  M GetUserPreferenceToggle(Int32 UserPref, Int32 UserPrefOption) -> Boolean
+  M SetUserPreferenceToggle(Int32 UserPref, Int32 UserPrefOption, Boolean Value) -> Boolean
+  M GetUserPreferenceInteger(Int32 UserPref, Int32 UserPrefOption) -> Int32
+  M SetUserPreferenceInteger(Int32 UserPref, Int32 UserPrefOption, Int32 Value) -> Boolean
+  M GetUserPreferenceDouble(Int32 UserPref, Int32 UserPrefOption) -> Double
+  M SetUserPreferenceDouble(Int32 UserPref, Int32 UserPrefOption, Double Value) -> Boolean
+  M GetUserPreferenceString(Int32 UserPref, Int32 UserPrefOption) -> String
+  M SetUserPreferenceString(Int32 UserPref, Int32 UserPrefOption, String Value) -> Boolean
+  M GetUserPreferenceTextFormat(Int32 UserPref, Int32 UserPrefOption) -> TextFormat
+  M SetUserPreferenceTextFormat(Int32 UserPref, Int32 UserPrefOption, TextFormat Value) -> Boolean
+  M ShowSmartMessage(String Name, Int32 TimeInMillSec, Boolean ShowInStatusBar, Boolean RemoveDefaultTip) -> Void
+  M ApplyFormatPainterToAll() -> Void
+  M InsertBomTable(String TemplateName, Int32 X, Int32 Y, Int32 BomType, String ConfigurationName) -> BomTableAnnotation
+  M get_FeatureManagerFilterString() -> String
+  M set_FeatureManagerFilterString(String FilterString) -> Void
+  M GetDraftingStandardNames() -> Object
+  M LoadDraftingStandard(String FileName) -> Boolean
+  M SaveDraftingStandard(String FileName) -> Boolean
+  M RenameDraftingStandard(String Name) -> Boolean
+  M CopyDraftingStandard(String Name) -> Boolean
+  M DeleteDraftingStandard() -> Boolean
+  M IsConverted() -> Boolean
+  M GetLicenseType() -> Int32
+  M GetModelViewCount() -> Int32
+  M GetModelViews() -> Object
+  M IGetModelViews(Int32 NumModelViews) -> ModelView
+  M FindTrackedObjects(Int32 TrackingCookie, Object SearchObject, Object TypesFilter, Object TrackingIDs) -> Object
+  M get_IncludeMassPropertiesOfHiddenBodies() -> Boolean
+  M set_IncludeMassPropertiesOfHiddenBodies(Boolean IncludeHiddenBodies) -> Void
+  M GetWhatsWrongCount() -> Int32
+  M GetWhatsWrong(Object Features[out], Object ErrorCodes[out], Object Warnings[out]) -> Boolean
+  M GetFlattenSheetMetalPersistReference(Object DispObj) -> Object
+  M IGetFlattenSheetMetalPersistReference(Object DispObj, Int32 Count) -> Byte
+  M GetSheetMetalObjectsByPersistReference(Object PersistId, Int32 ErrorCode[out]) -> Object
+  M IGetSheetMetalObjectsByPersistReference(Int32 Count, Byte PersistId, Int32 ErrorCode[out]) -> Object
+  M SketchBoxSelect(Double FirstPtX, Double FirstPtY, Double FirstPtZ, Double SecondPtX, Double SecondPtY, Double SecondPtZ) -> Boolean
+  M InsertBOMBalloon(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText, Double CustomSize, Boolean ShowQuantity, Int16 QuantityPlacement, String QuantityDenotationText) -> Object
+  M InsertStackedBalloon(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText, Double CustomSize, Boolean ShowQuantity, Int16 QuantityPlacement, String QuantityDenotationText) -> Note
+  M EditBalloonProperties(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText, Double CustomSize, Boolean ShowQuantity, Int16 QuantityPlacement, String QuantityDenotationText) -> Object
+  M get_DimXpertManager(String Configuration, Boolean CreateSchema) -> DimXpertManager
+  M IsSamePersistentID(Object PersistentID1, Object PersistentID2) -> Int32
+  M get_LinkedDisplayState() -> Boolean
+  M set_LinkedDisplayState(Boolean BLinked) -> Void
+  M PurgeDisplayState() -> Boolean
+  M InsertTitleBlockTable(String TemplateName, Int32 X, Int32 Y) -> TitleBlockTableAnnotation
+  M SaveDeFeaturedFile(String FileName) -> Boolean
+  M InsertDeleteFace(Int32 Option) -> Boolean
+  M InsertBomTable2(String TemplateName, Int32 X, Int32 Y, Int32 BomType, String ConfigurationName, Boolean Hidden) -> BomTableAnnotation
+  M SetTextureByDisplayState(String DisplayStateName, Texture TextureIn) -> Boolean
+  M RemoveTextureByDisplayState(String DisplayStateName) -> Boolean
+  M PrintOut3(Object PageArray, Int32 Copies, Boolean Collate, String Printer, String PrintFileName, Boolean ConvertToHighQuality) -> Void
+  M IPrintOut3(Int32 ArraySize, Int32 PageArray, Int32 Copies, Boolean Collate, String Printer, String PrintFileName, Boolean ConvertToHighQuality) -> Void
+  M GetPackAndGo() -> PackAndGo
+  M SavePackAndGo(PackAndGo PackAndGo) -> Object
+  M AddDisplayStateSpecificRenderMaterial(RenderMaterial PRenderMaterial, Int32 DisplayStateOption, Object DisplayStateNames, Int32 PWMaterialId1[out], Int32 PWMaterialId2[out]) -> Boolean
+  M IAddDisplayStateSpecificRenderMaterial(RenderMaterial PRenderMaterial, Int32 DisplayStateOption, Int32 DisplayStateCount, String DisplayStateNames, Int32 PWMaterialId1[out], Int32 PWMaterialId2[out]) -> Boolean
+  M DeleteDisplayStateSpecificRenderMaterial(Object PWMaterialId1, Object PWMaterialId2) -> Boolean
+  M IDeleteDisplayStateSpecificRenderMaterial(Int32 IdCount, Int32 PWMaterialId1, Int32 PWMaterialId2) -> Boolean
+  M CreatePresentation2(String PathName, String ThemeXML, Int32 Options, Object NamedViewArray, Object TextNameArray, Object TextArray) -> Void
+  M GetActivePropertyManagerPage() -> String
+  M GetRenderCustomReferences() -> Object
+  M GetRenderStockReferences() -> Object
+  M GetRoutingComponentManager() -> Object
+  M HideFeatureManager(Boolean Hide) -> Boolean
+  M AlignDimensions(Int32 AlignType, Double SpaceValue) -> Boolean
+  M CreateStackedBalloonOptions() -> StackedBalloonOptions
+  M InsertStackedBalloon2(StackedBalloonOptions BalloonOptions) -> Note
+  M CreateBalloonOptions() -> BalloonOptions
+  M InsertBOMBalloon2(BalloonOptions BalloonOptions) -> Note
+  M GetDisplayStateSetting(Int32 Option) -> DisplayStateSetting
+  M get_DisplayMode(DisplayStateSetting Setting) -> Object
+  M set_DisplayMode(DisplayStateSetting Setting, Object Flags) -> Void
+  M get_Visibility(DisplayStateSetting Setting) -> Object
+  M set_Visibility(DisplayStateSetting Setting, Object Flags) -> Void
+  M get_Transparency(DisplayStateSetting Setting) -> Object
+  M set_Transparency(DisplayStateSetting Setting, Object Flags) -> Void
+  M get_DisplayStateSpecMaterialPropertyValues(DisplayStateSetting Setting) -> Object
+  M set_DisplayStateSpecMaterialPropertyValues(DisplayStateSetting Setting, Object Appearance) -> Void
+  M GetAppearanceSetting() -> AppearanceSetting
+  M get_NeedsRebuild2() -> Int32
+  M UpdateFrozenFeatures(Boolean UpdateAllConfigs) -> Int32
+  M SelectAll() -> Void
+  M MultiSelect2(Object Objects, Boolean AppendFlag, Object Data) -> Int32
+  M IsFutureVersion() -> Boolean
+  M FinishRecordingUndoObject2(String UndoObjectName, Boolean MakeHidden) -> Boolean
+  M get_FlyoutFeatureTreeVisibility() -> Int32
+  M set_FlyoutFeatureTreeVisibility(Int32 State) -> Void
+  M InsertBomTable3(String TemplateName, Int32 X, Int32 Y, Int32 BomType, String ConfigurationName, Boolean Hidden, Int32 IndentedNumberingType, Boolean DetailedCutList) -> BomTableAnnotation
+  M GetCostingManager() -> Object
+  M GetSustainability() -> Object
+  M GetTemplateSheetMetal() -> Object
+  M Create3DBoundingBox() -> Void
+  M get_ToolboxPartType() -> Int32
+  M set_ToolboxPartType(Int32 Retval) -> Void
+  M get_ActiveCommandTab() -> String
+  M set_ActiveCommandTab(String Retval) -> Void
+  M get_Document() -> ModelDoc2
+  M GetMassProperties(Int32 Accuracy, Int32 Status[out]) -> Object
+  M IGetMassProperties(Int32 Accuracy, Int32 Status[out]) -> Double
+  M InsertDwgOrDxfFile(String FileName) -> Boolean
+  M PrintOut(Int32 FromPage, Int32 ToPage, Int32 Copies, Boolean Collate, String Printer, String PrintFileName) -> Void
+  M SelectByID(String Name, String Type, Double X, Double Y, Double Z, Boolean Append, Int32 Mark, Callout Callout) -> Boolean
+  M IGet3rdPartyStorageStore(String SubStorageName, Boolean IsStoring) -> Object
+  M IRelease3rdPartyStorageStore(String SubStorageName) -> Boolean
+  M get_UsePageSetup() -> Int32
+  M set_UsePageSetup(Int32 WhichOne) -> Void
+  M get_AppPageSetup() -> PageSetup
+  M GetSectionProperties(Object Sections) -> Object
+  M IGetSectionProperties(Int32 Count, Object Sections) -> Double
+  M CreateMassProperty() -> MassProperty
+  M GetCoordinateSystemTransformByName(String NameIn) -> MathTransform
+  M SetMaterialPropertyValues(Object Material_property_values, Int32 Config_opt, Object Config_names) -> Void
+  M ISetMaterialPropertyValues(Double Material_values, Int32 Config_opt, Int32 Config_count, String Config_names) -> Void
+  M GetMaterialPropertyValues(Int32 Config_opt, Object Config_names) -> Object
+  M IGetMaterialPropertyValues(Int32 Config_opt, Int32 Config_count, String Config_names) -> Double
+  M PrintOut2(Object PageArray, Int32 Copies, Boolean Collate, String Printer, String PrintFileName) -> Void
+  M IPrintOut2(Int32 ArraySize, Int32 PageArray, Int32 Copies, Boolean Collate, String Printer, String PrintFileName) -> Void
+  M GetPersistReference(Object DispObj) -> Object
+  M GetPersistReferenceCount(Object DispObj) -> Int32
+  M IGetPersistReference(Object DipsObj, Int32 Count) -> Byte
+  M GetObjectByPersistReference(Object PersistId) -> Object
+  M IGetObjectByPersistReference(Int32 Count, Byte PersistId) -> Object
+  M GetStream(Int32 StreamType, Boolean ReadOnly[out]) -> Object
+  M ReleaseStream(Int32 StreamType) -> Boolean
+  M GetLastFeatureAdded() -> Feature
+  M IMultiSelect(Int32 Count, Object Objects, Boolean AppendFlag, SelectData Data) -> Int32
+  M MultiSelect(Object Objects, Boolean AppendFlag, Object Data) -> Int32
+  M GetParameterValue(String DimName, Int32 Reserved) -> Double
+  M SetParameterValue(String DimName, Double Value, Int32 Reserved) -> Int32
+  M MoveOrCopy(Boolean Copy, Int32 NumCopies, Boolean KeepRelations, Double BaseX, Double BaseY, Double BaseZ, Double DestX, Double DestY, Double DestZ) -> Void
+  M RotateOrCopy(Boolean Copy, Int32 NumCopies, Boolean KeepRelations, Double BaseX, Double BaseY, Double BaseZ, Double DestX, Double DestY, Double DestZ, Double Angle) -> Void
+  M ScaleOrCopy(Boolean Copy, Int32 NumCopies, Double BaseX, Double BaseY, Double BaseZ, Double Scale) -> Void
+  M ApplyTexture(Int32 Scale, Double Angle, String TextureFilename, Boolean BlendColor) -> Boolean
+  M RemoveTexture() -> Boolean
+  M RemoveMaterialProperty(Int32 Config_opt, Object Config_names) -> Boolean
+  M IRemoveMaterialProperty(Int32 Config_opt, Int32 Config_count, String Config_names) -> Boolean
+  M RemoveModelColorizer(Object PInterface) -> Void
+  M InstallModelColorizer(Object PInterface) -> Void
+  M HasDesignTable() -> Boolean
+  M ListExternalFileReferences(Object ModelPathName[out], Object ComponentPathName[out], Object Feature[out], Object DataType[out], Object Status[out], Object RefEntity[out], Object FeatCom[out], Int32 ConfigOption[out], String ConfigName[out]) -> Void
+  M ListExternalFileReferencesCount() -> Int32
+  M IListExternalFileReferences(Int32 NumRefs, String ModelPathName[out], String CompPathName[out], String Feature[out], String DataType[out], Int32 Status[out], String RefEntity[out], String FeatComp[out], Int32 ConfigOption[out], String ConfigName[out]) -> Void
+  M UpdateExternalFileReferences(Int32 ConfigOption, String ConfigName, Int32 UpdateStatus) -> Void
+  M get_NeedsRebuild() -> Boolean
+  M InsertSurfaceFinishSymbol3(Int32 SymType, Int32 LeaderType, Double LocX, Double LocY, Double LocZ, Int32 LaySymbol, Int32 ArrowType, String MachAllowance, String OtherVals, String ProdMethod, String SampleLen, String MaxRoughness, String MinRoughness, String RoughnessSpacing) -> SFSymbol
+  M InsertDatumTargetSymbol2(String Datum1, String Datum2, String Datum3, Int16 AreaStyle, Boolean AreaOutside, Double Value1, Double Value2, String ValueStr1, String ValueStr2, Boolean ArrowsSmart, Int16 ArrowStyle, Int16 LeaderLineStyle, Boolean LeaderBent, Boolean ShowArea, Boolean ShowSymbol) -> DatumTargetSym
+  M GetTexture(String Config_name) -> Texture
+  M SetTexture(String Config_name, Texture TextureIn) -> Boolean
+  M RemoveTexture2(String Config_name) -> Boolean
+  M CreateTexture(String MatName, Double Scale, Double Angle, Boolean Blend) -> Texture
+  M GetObjectByPersistReference2(Object PersistId, Int32 ErrorCode[out]) -> Object
+  M IGetObjectByPersistReference2(Int32 Count, Byte PersistId, Int32 ErrorCode[out]) -> Object
+  M GetAnnotationCount() -> Int32
+  M GetAnnotations() -> Object
+  M IGetAnnotations(Int32 NumAnnotations) -> Annotation
+  M get_ViewDisplayRealView() -> Boolean
+  M set_ViewDisplayRealView(Boolean VbRealView) -> Void
+  M InsertAnnotationFavorite(String BstrFileName, Double X, Double Y, Double Z) -> Annotation
+  M InsertAttachment(String FileName, Boolean Linked) -> Boolean
+  M DeleteAttachment(String FileName) -> Boolean
+  M GetAttachmentCount() -> Int32
+  M GetAttachments(Object LinkedVar[out]) -> Object
+  M IGetAttachments(Int32 NumAttachments, Boolean LinkedArr[out]) -> String
+  M GetSectionProperties2(Object Sections) -> Object
+  M IGetSectionProperties2(Int32 Count, Object Sections) -> Double
+  M SelectByID2(String Name, String Type, Double X, Double Y, Double Z, Boolean Append, Int32 Mark, Callout Callout, Int32 SelectOption) -> Boolean
+  M CreateOLEObject(Int32 Aspect, Object Position, Object Buffer, Int32 ErrorCode[out]) -> SwOLEObject
+  M ICreateOLEObject(Int32 Aspect, Double Position, Int32 ByteCount, Byte Buffer, Int32 ErrorCode[out]) -> SwOLEObject
+  M GetOLEObjectCount(Int32 Options) -> Int32
+  M GetOLEObjects(Int32 Options) -> Object
+  M IGetOLEObjects(Int32 Options, Int32 OleObjectCount, SwOLEObject LpOleObjects[out]) -> Void
+  M InsertCamera() -> Camera
+  M GetCameraCount() -> Int32
+  M GetCameraById(Int32 CameraId) -> Camera
+  M InsertObjectFromFile(String FilePath, Boolean CreateLink, Int32 Aspect, Double XPos, Double YPos, Double ZPos) -> SwOLEObject
+  M AddComment(String Text) -> Comment
+  M DeleteSelection2(Int32 DeleteOptions) -> Boolean
+  M SetSceneBkgDIBx64(Int64 L_dib) -> Void
+  M GetSceneBkgDIBx64() -> Int64
+  M get_ClearLastActiveConfigModel() -> Boolean
+  M set_ClearLastActiveConfigModel(Boolean Ret) -> Void
+  M get_CustomPropertyManager(String ConfigName) -> CustomPropertyManager
+  M RunCommand(Int32 CommandID, String NewTitle) -> Boolean
+  M StartRecordingUndoObject() -> Void
+  M FinishRecordingUndoObject(String UndoObjectName) -> Boolean
+  M SetVisibleBox(MathPoint UpperLeft, MathPoint LowerRight) -> Void
+  M GetVisibleBox(MathPoint UpperLeft[out], MathPoint LowerRight[out]) -> Boolean
+  M RemoveVisibleBox() -> Void
+  M GetCameraDefinition() -> Camera
+  M AddOrdinateDimension(Int32 DimType, Double LocX, Double LocY, Double LocZ) -> Int32
+  M GetUserPreferenceDoubleValueRange(Int32 UserPref, Double Value[out], Double MinValue[out], Double MaxValue[out]) -> Int32
+  M SaveAs(String Name, Int32 Version, Int32 Options, Object ExportData, Int32 Errors[out], Int32 Warnings[out]) -> Boolean
+  M GetCorrespondingEntity(Object Entity) -> Object
+  M GetCorresponding(Object InputObject) -> Object
+  M GetPrint3DDialog() -> Print3DDialog
+  M DeleteFeatureMgrViewx64(Int64 AppView) -> Void
+  M GetPersistReference3(Object DispObj) -> Object
+  M GetPersistReferenceCount3(Object DispObj) -> Int32
+  M IGetPersistReference3(Object DipsObj, Int32 Count) -> Byte
+  M GetObjectByPersistReference3(Object PersistId, Int32 ErrorCode[out]) -> Object
+  M IGetObjectByPersistReference3(Int32 Count, Byte PersistId, Int32 ErrorCode[out]) -> Object
+  M SetApiUndoObject(Object PHandler, String DisplayName) -> Boolean
+  M AddOrUpdateSearchData(String AppName, String AppKeyword, String AppValue) -> Boolean
+  M InsertAnnotationView(Int32 AnnotationViewingDirection, Object DirectionReference, Boolean FlipDirection, Object HorizontalDirectionReference, Int32 AngleMadeWithHorizontal) -> AnnotationView
+  M get_AnnotationViewCount() -> Int32
+  M get_AnnotationViews() -> Object
+  M IGetAnnotationViews(Int32 AnnotationViewCount) -> AnnotationView
+  M CreateMeasure() -> Measure
+  M BreakAllExternalFileReferences2(Boolean InsertFeatures) -> Void
+  M InsertScene(String SceneDefinitionFile) -> Boolean
+  M GetModelView(Int32 WindowID, Int32 Row, Int32 Col) -> ModelView
+  M GetDecalsCount() -> Int32
+  M GetDecals() -> Object
+  M IGetDecals(Int32 Count) -> Decal
+  M CreateDecal() -> Decal
+  M AddDecal(Decal PDecal, Int32 DecalID[out]) -> Boolean
+  M DeleteDecal(Int32 DecalID, Boolean BReassignIdsAndInvalidate) -> Boolean
+  M HideDecal(Int32 DecalID, Boolean Hide) -> Boolean
+  M DeleteAllDecals() -> Boolean
+  M MoveDecal(Int32 DecalID, Boolean MoveUp) -> Boolean
+  M ReverseDecalsOrder(Int32 DecalID) -> Boolean
+  M GetRenderMaterialsCount() -> Int32
+  M GetRenderMaterials() -> Object
+  M IGetRenderMaterials(Int32 Count) -> RenderMaterial
+  P Document : ModelDoc2
+  P UsePageSetup : Int32
+  P AppPageSetup : PageSetup
+  P NeedsRebuild : Boolean
+  P ViewDisplayRealView : Boolean
+  P ClearLastActiveConfigModel : Boolean
+  P CustomPropertyManager : CustomPropertyManager
+  P AnnotationViewCount : Int32
+  P AnnotationViews : Object
+  P FeatureManagerFilterString : String
+  P IncludeMassPropertiesOfHiddenBodies : Boolean
+  P DimXpertManager : DimXpertManager
+  P LinkedDisplayState : Boolean
+  P DisplayMode : Object
+  P Visibility : Object
+  P Transparency : Object
+  P DisplayStateSpecMaterialPropertyValues : Object
+  P NeedsRebuild2 : Int32
+  P FlyoutFeatureTreeVisibility : Int32
+  P ToolboxPartType : Int32
+  P ActiveCommandTab : String
+  P ActiveCommandTabIndex : Int32
+  P CommandTabVisible : Boolean
+  P ShowPartRebuildIndicators : Boolean
+  P SunLightInformation : Double
+  P CustomPropertyBuilderTemplate : String
+  P DisplayTitle : String
+  P HasLegacyCustomProperties : Boolean
+=== SolidWorks.Interop.sldworks.IMassProperty ===
+  M get_UseSystemUnits() -> Boolean
+  M set_UseSystemUnits(Boolean Retval) -> Void
+  M get_Mass() -> Double
+  M get_Volume() -> Double
+  M get_Density() -> Double
+  M get_SurfaceArea() -> Double
+  M get_CenterOfMass() -> Object
+  M IGetCenterOfMass() -> Double
+  M get_PrincipleAxesOfInertia(Int32 Axis) -> Object
+  M IGetPrincipleAxesOfInertia(Int32 Axis) -> Double
+  M get_PrincipleMomentsOfInertia() -> Object
+  M IGetPrincipleMomentsOfInertia() -> Double
+  M GetMomentOfInertia(Int32 WhereTaken) -> Object
+  M IGetMomentOfInertia(Int32 WhereTaken) -> Double
+  M SetCoordinateSystem(MathTransform Coords) -> Boolean
+  M AddBodies(Object BodyListIn) -> Boolean
+  M IAddBodies(Int32 NumBodies, Body2 BodyListIn) -> Boolean
+  M SetAssignedMassProp(Double Mass, Double Center_x, Double Center_y, Double Center_z, Int32 Config_opt, Object Config_names) -> Boolean
+  M ISetAssignedMassProp(Double Mass, Double Center_x, Double Center_y, Double Center_z, Int32 Config_opt, Int32 ConfigNum, String Config_names) -> Boolean
+  M get_UserAssigned() -> Boolean
+  M set_UserAssigned(Boolean Flag) -> Void
+  M get_OverrideMass() -> Boolean
+  M set_OverrideMass(Boolean Override) -> Void
+  M SetOverrideMassValue(Double Value, Int32 Config_option, Object Config_names) -> Boolean
+  M ISetOverrideMassValue(Double Value, Int32 Config_option, Int32 Config_numbers, String Config_names) -> Boolean
+  M get_OverrideCenterOfMass() -> Boolean
+  M set_OverrideCenterOfMass(Boolean Override) -> Void
+  M SetOverrideCenterOfMassValue(Object Value, String CoordinateSystemName, Int32 Config_option, Object Config_names) -> Boolean
+  M ISetOverrideCenterOfMassValue(Double Value, String CoordinateSystemName, Int32 Config_option, Int32 Config_numbers, String Config_names) -> Boolean
+  M get_OverrideMomentsOfInertia() -> Boolean
+  M set_OverrideMomentsOfInertia(Boolean Override) -> Void
+  M SetOverridePrincipleAxesOrientation(Int32 Axis, Object Value, Int32 Config_option, Object Config_names) -> Boolean
+  M ISetOverridePrincipleAxesOrientation(Int32 Axis, Double Value, Int32 Config_option, Int32 Config_numbers, String Config_names) -> Boolean
+  M SetOverridePrincipleMomentsOfInertia(Object Value, Int32 Config_option, Object Config_names) -> Boolean
+  M ISetOverridePrincipleMomentsOfInertia(Double Value, Int32 Config_option, Int32 Config_numbers, String Config_names) -> Boolean
+  M SetOverrideMomentsOfInertiaValue(Int32 ReferenceFrame, String CoordinateSystemName, Object Value, Int32 Config_option, Object Config_names) -> Boolean
+  M ISetOverrideMomentsOfInertiaValue(Int32 ReferenceFrame, String CoordinateSystemName, Double Value, Int32 Config_option, Int32 Config_numbers, String Config_names) -> Boolean
+  P UseSystemUnits : Boolean
+  P Mass : Double
+  P Volume : Double
+  P Density : Double
+  P SurfaceArea : Double
+  P CenterOfMass : Object
+  P PrincipleAxesOfInertia : Object
+  P PrincipleMomentsOfInertia : Object
+  P UserAssigned : Boolean
+  P OverrideMass : Boolean
+  P OverrideCenterOfMass : Boolean
+  P OverrideMomentsOfInertia : Boolean
+=== SolidWorks.Interop.sldworks.IMassProperty2 ===
+  M get_UseSystemUnits() -> Boolean
+  M set_UseSystemUnits(Boolean Retval) -> Void
+  M get_Mass() -> Double
+  M get_Volume() -> Double
+  M get_Density() -> Double
+  M get_SurfaceArea() -> Double
+  M get_CenterOfMass() -> Object
+  M get_PrincipalAxesOfInertia(Int32 Axis) -> Object
+  M get_PrincipalMomentsOfInertia() -> Object
+  M get_IncludeHiddenBodiesOrComponents() -> Boolean
+  M set_IncludeHiddenBodiesOrComponents(Boolean Retval) -> Void
+  M get_ShowWeldBeadMass() -> Boolean
+  M set_ShowWeldBeadMass(Boolean Retval) -> Void
+  M get_WeldBeadMass() -> Double
+  M GetMomentOfInertia(Int32 WhereTaken) -> Object
+  M SetCoordinateSystem(Object Coords) -> Boolean
+  M Recalculate() -> Boolean
+  M get_SelectedItems() -> Object
+  M set_SelectedItems(Object Retval) -> Void
+  M get_AccuracyLevel() -> Int32
+  M set_AccuracyLevel(Int32 Retval) -> Void
+  M GetOverrideOptions() -> Object
+  M SetOverrideOptions(Object Options, Int32 Config_option, Object Config_names) -> Boolean
+  P UseSystemUnits : Boolean
+  P Mass : Double
+  P Volume : Double
+  P Density : Double
+  P SurfaceArea : Double
+  P CenterOfMass : Object
+  P PrincipalAxesOfInertia : Object
+  P PrincipalMomentsOfInertia : Object
+  P IncludeHiddenBodiesOrComponents : Boolean
+  P ShowWeldBeadMass : Boolean
+  P WeldBeadMass : Double
+  P SelectedItems : Object
+  P AccuracyLevel : Int32
+=== SolidWorks.Interop.sldworks.IAssemblyDoc ===
+  M SetComponentTransparent(Boolean State) -> Boolean
+  M CreateSmartComponent(Component2 ComponentIn, Object RelatedComponents, Object RelatedFeatures, Boolean AutoSizeDiameter, Entity LpMateReference, Object BoundingValues) -> Boolean
+  M IsRouteAssembly() -> Boolean
+  M SetForceResetConfigName(Boolean Set) -> Boolean
+  M ReorderComponents(Object Source, Object Target, Int32 Where) -> Boolean
+  M IReorderComponents(Int32 Count, Component2 Source, Object Target, Int32 Where) -> Boolean
+  M MirrorComponents(Object Plane, Object ComponentsToInstance, Object ComponentsToMirror, Object MirroredComponentFilenames, Boolean RecreateMates, Int32 ComponentModifier, String ComponentNameModifier, String MirroredFileLocation, Boolean CopyCustomProperties) -> Object
+  M IMirrorComponents(Object Plane, Int32 InstanceCount, Component2 ComponentsToInstance, Int32 MirrorCount, Component2 ComponentsToMirror, Int32 NameCount, String MirroredComponentFilenames, Boolean RecreateMates, Int32 ComponentModifier, String ComponentNameModifier, String MirroredFileLocation, Boolean CopyCustomProperties) -> Component2
+  M SetDroppedFileFeatureName(String FeatureName) -> Boolean
+  M HasUnloadedComponents() -> Boolean
+  M GetUnloadedComponentNames(Object UnloadedComponentPathNames[out], Object UnloadedComponentReferencedConfigurationNames[out], Object ReasonForUnloadingComponents[out], Object DocTypes[out]) -> Object
+  M ReorganizeComponents(Object Source, Object Target) -> Boolean
+  M IReorganizeComponents(Int32 Count, Component2 Source, Object Target) -> Boolean
+  M GetComponentByName(String CompName) -> Component2
+  M MakeAssemblyFromSelectedComponents(String FileName) -> Boolean
+  M InsertNewVirtualPart(Object FaceOrPlaneToSelect, Component2 InsertedComponent[out]) -> Int32
+  M InsertNewVirtualAssembly(Component2 InsertedComponent[out]) -> Int32
+  M AddSmartComponent(String CompName, Double X, Double Y, Double Z) -> Component2
+  M AddComponent5(String CompName, Int32 ConfigOption, String NewConfigName, Boolean UseConfigForPartReferences, String ExistingConfigName, Double X, Double Y, Double Z) -> Component2
+  M InsertWeld2(String Type, String Shape, Double TopDelta, Double BottomDelta, Double Radius, String Part, Object TopFaces, Object StopFace, Object ContactFaces) -> Void
+  M CopyWithMates(Object ComponentsToCopy, Object Repeat, Object NewEnityToMateTo, Object Values, Object FlipAlignment) -> Boolean
+  M AddComponents3(Object Names, Object Transforms, Object CoordinateSystemNames) -> Object
+  M IAddComponents3(Int32 Count, String Names, Double Transforms, Int32 CoordinateSystemNameCount, String CoordinateSystemNames) -> Component2
+  M InsertNewAssembly(String FileName) -> Int32
+  M SelectiveOpen(Boolean SelectedComponents, Boolean OpenLightWeight) -> Boolean
+  M get_LargeDesignReviewTransparencyLevel() -> Double
+  M set_LargeDesignReviewTransparencyLevel(Double Level) -> Void
+  M get_LargeDesignReviewTransparencyLevelDynamic() -> Boolean
+  M set_LargeDesignReviewTransparencyLevelDynamic(Boolean Dynamic) -> Void
+  M get_LargeDesignReviewTransparencyLevelEnabled() -> Boolean
+  M set_LargeDesignReviewTransparencyLevelEnabled(Boolean Dynamic) -> Void
+  M CreateExplodedView() -> Boolean
+  M ShowExploded2(Boolean ShowIt, String ExplodeViewName) -> Boolean
+  M GetExplodedViewNames() -> Object
+  M GetExplodedViewCount() -> Int32
+  M IGetExplodedViewNames(Int32 Count) -> String
+  M SelectComponentsBySize(Double Percent) -> Boolean
+  M AddMate4(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Boolean ForPositioningOnly, Boolean LockRotation, Int32 ErrorStatus[out]) -> Mate2
+  M MirrorComponents2(Object MirrorPlane, Object ComponentsToInstance, Object ComponentOrientations, Boolean OrientAboutCenterOfMass, Object ComponentsToMirror, Boolean CreateDerivedConfigurations, Object MirroredComponentFilenames, Int32 NameModifierType, String NameModifier, String MirroredComponentFileLocation, Int32 ImportOptions, Boolean BreakLinks, Boolean PreserveZAxis) -> Object
+  M AddMate5(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Boolean ForPositioningOnly, Boolean LockRotation, Int32 WidthMateOption, Int32 ErrorStatus[out]) -> Mate2
+  M EditMate3(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Boolean ForPositioningOnly, Boolean LockRotation, Int32 WidthMateOption, Int32 ErrorStatus[out]) -> Void
+  M AutoAngleAxis(Object Mate) -> Void
+  M EditMate4(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Boolean ForPositioningOnly, Boolean LockRotation, Int32 WidthMateOption, Boolean RepairMatesWithSameMissingEntity, Int32 ErrorStatus[out]) -> Void
+  M GetComponentByID(Int32 ID) -> Object
+  M TemporaryFixGroup() -> Void
+  M TemporaryFixGroupExit() -> Void
+  M CopyWithMates2(Object ComponentsToCopy, Object Repeat, Object NewEnityToMateTo, Object Values, Object FlipAlignment, Object FlipDimension, Object LockRotation, Object Orientation) -> Boolean
+  M MirrorComponents3(Object MirrorPlane, Object ComponentsToInstance, Object ComponentOrientations, Boolean OrientAboutCenterOfMass, Object ComponentsToMirror, Boolean CreateDerivedConfigurations, Object MirroredComponentFilenames, Int32 NameModifierType, String NameModifier, String MirroredComponentFileLocation, Int32 ImportOptions, Boolean BreakLinks, Boolean PreserveZAxis, Boolean SyncFlexibleSubAssemblies) -> Object
+  M GetExplodedViewNames2(String ConfigurationName) -> Object
+  M GetExplodedViewCount2(String ConfigurationName) -> Int32
+  M GetExplodedViewConfigurationName(String ExplodedViewName) -> String
+  M DeleteSelections(Int32 DeleteOptions) -> Boolean
+  M MakeIndependent(String FileName) -> Boolean
+  M Isolate() -> Boolean
+  M ExitIsolate() -> Boolean
+  M SetIsolateVisibility(Int32 Option) -> Void
+  M SaveIsolate(String Name) -> Boolean
+  M CompConfigProperties5(Int32 Suppression, Int32 Solving, Boolean Visibility, Boolean UseNamedRefConfig, String RefConfigName, Boolean ExcludeFromBOM, Boolean IsEnvelope) -> Boolean
+  M ReplaceComponents2(String FileName, String ConfigName, Boolean ReplaceAllInstance, Int32 UseConfigChoice, Boolean ReAttachMates) -> Boolean
+  M UpdateToolboxComponent(Int32 AssemblyLevelToUpdate) -> Int32
+  M CreateSpeedPak(Int32 SpeedPakType) -> Boolean
+  M UpdateSpeedPak() -> Boolean
+  M SetSpeedPakToParent() -> Boolean
+  M UseSpeedPak() -> Boolean
+  M SetSpeedPakConfigurations(Int32 Config_opt, Object Config_names) -> Boolean
+  M UngroupComponents() -> Boolean
+  M AddConcentricMateWithTolerance(Int32 AlignFromEnum, Int32 ConcentricPositionType, Boolean ConcentricToleranceCheck, Double ConcentricToleranceValue, Int32 ErrorStatus[out]) -> Mate2
+  M EditConcentricMate(Int32 AlignFromEnum, Int32 ConcentricPositionType, Boolean ConcentricToleranceCheck, Double ConcentricToleranceValue, Int32 ErrorStatus[out]) -> Void
+  M AddDistanceMate(Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Int32 FirstArcCondition, Int32 SecondArcCondition, Int32 ErrorStatus[out]) -> Mate2
+  M EditDistanceMate(Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Int32 FirstArcCondition, Int32 SecondArcCondition, Int32 ErrorStatus[out]) -> Void
+  M CreateMateData(Int32 Type) -> Object
+  M CreateMate(Object MateData) -> Object
+  M ActivateGroundPlane(Int32 Config_opt, Object Config_names) -> Boolean
+  M GetActiveGroundPlane(Int32 Config_opt, Object Config_names) -> Object
+  M CompConfigProperties6(Int32 Suppression, Int32 Solving, Boolean Visibility, Boolean UseNamedRefConfig, String RefConfigName, Boolean ExcludeFromBOM, Boolean IsEnvelope, Int32 SaveAssemblyAsPartOption) -> Boolean
+  M InsertImportedComponent(String FileName, Double X, Double Y, Double Z, Object CompInserted[out]) -> Int32
+  M AddPLMComponent(String PLMID, String ConfigName, Double X, Double Y, Double Z) -> Object
+  M ReplacePLMComponents(String PLMID, String ConfigName, Boolean ReplaceAllInstance, Int32 UseConfigChoice, Boolean ReAttachMates) -> Boolean
+  M CollectAllSupportiveMates() -> Object
+  M get_IsSupportedMatesAvailable() -> Boolean
+  M get_ClearanceVerificationManager() -> Object
+  M GetLargeDesignReviewState() -> Int32
+  M AutoMateRepair(Object ProcessedMates[out], Object FailedMates[out]) -> Int32
+  M AddComponent(String CompName, Double X, Double Y, Double Z) -> Boolean
+  M Dummy2() -> Void
+  M FeatureExtrusion() -> Void
+  M EditRebuild() -> Void
+  M Dummy3() -> Void
+  M Dummy4() -> Void
+  M ToolsCheckInterference() -> Void
+  M Dummy5() -> Void
+  M Dummy6() -> Void
+  M GetFirstMember() -> Object
+  M GetSelectedMember() -> Object
+  M IGetFirstMember() -> Member
+  M IGetSelectedMember() -> Member
+  M Dummy7() -> Void
+  M ViewCollapseAssembly() -> Void
+  M ViewExplodeAssembly() -> Void
+  M TranslateComponent() -> Void
+  M InsertNewPart() -> Void
+  M Dummy1() -> Void
+  M RotateComponent() -> Void
+  M FileDeriveComponentPart() -> Void
+  M InsertCavity() -> Void
+  M HideComponent() -> Void
+  M ShowComponent() -> Void
+  M FixComponent() -> Void
+  M UnfixComponent() -> Void
+  M EditAssembly() -> Void
+  M EditPart() -> Void
+  M OpenCompFile() -> Void
+  M UpdateFeatureScope() -> Void
+  M AddMate(Int32 MateType, Int32 Align, Boolean Flip, Double Dist, Double Angle) -> Void
+  M CompConfigProperties(Boolean M_suppressed, Boolean M_show_component, Boolean M_fdetail) -> Void
+  M AddToFeatureScope(String CompName) -> Boolean
+  M RemoveFromFeatureScope(String CompName) -> Boolean
+  M EditExplodeParameters() -> Void
+  M RotateComponentAxis() -> Void
+  M ViewFeatureManagerByFeatures() -> Void
+  M ComponentReload() -> Void
+  M ViewFeatureManagerByDependencies() -> Void
+  M AssemblyPartToggle() -> Void
+  M FeatureByName(String Name) -> Object
+  M IFeatureByName(String Name) -> Feature
+  M InsertJoin() -> Void
+  M UpdateBox() -> Void
+  M InsertWeld(String Type, String Shape, Double TopDelta, Double BottomDelta, Double Radius, String Part) -> Void
+  M ForceRebuild() -> Void
+  M GetEditTarget() -> Object
+  M IGetEditTarget() -> ModelDoc
+  M InsertCavity2(Double ScaleFactor, Int32 ScaleType) -> Void
+  M AutoExplode() -> Boolean
+  M ShowExploded(Boolean ShowIt) -> Boolean
+  M AddComponent2(String CompName, Double X, Double Y, Double Z) -> Object
+  M IAddComponent2(String CompName, Double X, Double Y, Double Z) -> Component
+  M EditMate(Int32 MateType, Int32 Align, Boolean Flip, Double Dist, Double Angle) -> Void
+  M InsertDerivedPattern() -> Boolean
+  M ResolveAllLightWeightComponents(Boolean WarnUser) -> Int32
+  M GetLightWeightComponentCount() -> Int32
+  M InsertCavity3(Double ScaleFactor, Int32 ScaleType, Int32 KeepPieceIndex) -> Void
+  M ComponentReload2(Object Component, Boolean ReadOnly, Int32 Options) -> Int32
+  M IComponentReload2(Component Component, Boolean ReadOnly, Int32 Options) -> Int32
+  M CompConfigProperties2(Int32 Suppression, Boolean Visibility, Boolean FeatureDetails) -> Boolean
+  M AddPipePenetration() -> Int32
+  M AddPipingFitting(String PathName, String ConfigName, Int16 AlignmentIndex) -> Boolean
+  M IsComponentTreeValid() -> Boolean
+  M ForceRebuild2(Boolean TopOnly) -> Void
+  M SetDroppedFileConfigName(String ConfigName) -> Boolean
+  M AddComponents(Object Names, Object Transforms) -> Object
+  M IAddComponents(Int32 Count, String Names, Double Transforms) -> Component
+  M EditPart2(Boolean Silent, Boolean AllowReadOnly, Int32 Information) -> Int32
+  M InsertCavity4(Double ScaleFactor_x, Double ScaleFactor_y, Double ScaleFactor_z, Boolean IsUniform, Int32 ScaleType, Int32 KeepPieceIndex) -> Void
+  M ToolsCheckInterference2(Int32 NumComponents, Object LpComponents, Boolean CoincidentInterference, Object PComp[out], Object PFace[out]) -> Void
+  M IToolsCheckInterference2(Int32 NumComponents, Component LpComponents, Boolean CoincidentInterference, Object PComp[out], Object PFace[out]) -> Void
+  M GetDroppedAtEntity() -> Object
+  M CompConfigProperties3(Int32 Suppression, Int32 Solving, Boolean Visibility, Boolean FeatureDetails) -> Boolean
+  M IGetEditTarget2() -> ModelDoc2
+  M IAddComponent3(String CompName, Double X, Double Y, Double Z) -> Component2
+  M IComponentReload3(Component2 Component, Boolean ReadOnly, Int32 Options) -> Int32
+  M IAddComponents2(Int32 Count, String Names, Double Transforms) -> Component2
+  M IToolsCheckInterference3(Int32 NumComponents, Component2 LpComponents, Boolean CoincidentInterference, Object PComp[out], Object PFace[out]) -> Void
+  M SetDroppedFileName(String FileName) -> Boolean
+  M GetDragOperator() -> Object
+  M IGetDragOperator() -> DragOperator
+  M ViewFeatureManagerFeatureDetail(Boolean Detail) -> Void
+  M InsertJoin2(Boolean HideParts, Boolean ForceContact) -> Boolean
+  M DissolveSubAssembly() -> Boolean
+  M get_EnablePresentation() -> Boolean
+  M set_EnablePresentation(Boolean Retval) -> Void
+  M SetComponentState(Int32 SuppressionState, Object CompArr, Int32 ConfigOption, String WhichConfig, Boolean SaveClosedDocs) -> Boolean
+  M ISetComponentState(Int32 SuppressionState, Int32 NumComps, Component2 CompArr, Int32 ConfigOption, String WhichConfig, Boolean SaveClosedDocs) -> Boolean
+  M ReplaceComponents(String FileName, String ConfigName, Boolean ReplaceAllInstance, Boolean ReAttachMates) -> Boolean
+  M GetVisibleComponentsInView() -> Object
+  M GetVisibleComponentsInViewCount() -> Int32
+  M IGetVisibleComponentsInView(Int32 Count) -> Component2
+  M MakeLightWeight() -> Void
+  M GetBox(Int32 Options) -> Object
+  M IGetBox(Int32 Options) -> Double
+  M GetFeatureScopeCount(Feature FeatureIn) -> Int32
+  M GetFeatureScope(Feature FeatureIn) -> Object
+  M IGetFeatureScope(Feature FeatureIn, Int32 NumComponents) -> Component2
+  M AddComponent4(String CompName, String ConfigName, Double X, Double Y, Double Z) -> Component2
+  M InsertNewPart2(String FilePathIn, Object Face_or_Plane_to_select) -> Int32
+  M AddMate2(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Int32 ErrorStatus[out]) -> Mate2
+  M EditMate2(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Int32 ErrorStatus[out]) -> Void
+  M DissolveComponentPattern() -> Boolean
+  M GetPhysicalSimulationComponents(Double InDuration, Int32 OutCount[out], Object OutComponents[out], Object OutTransforms[out], Object OutStepStartTimes[out], Object OutStepDurations[out], Double OutTotalPhysSimDuration[out]) -> Void
+  M SetComponentVisibility(Boolean Visibility, Int32 Config_opt, Object Config_names) -> Void
+  M ISetComponentVisibility(Boolean Visibility, Int32 Config_opt, Int32 Config_count, String Config_names) -> Void
+  M ForceUpdateElectricalData(Int32 Stream) -> Void
+  M CompConfigProperties4(Int32 Suppression, Int32 Solving, Boolean Visibility, Boolean UseNamedRefConfig, String RefConfigName, Boolean ExcludeFromBOM) -> Boolean
+  M AddComponentConfiguration(String Name, String Comment, String AlternateName, Int32 Options) -> Configuration
+  M get_EnableAssemblyRebuild() -> Boolean
+  M set_EnableAssemblyRebuild(Boolean VbEnable) -> Void
+  M AddMate3(Int32 MateTypeFromEnum, Int32 AlignFromEnum, Boolean Flip, Double Distance, Double DistanceAbsUpperLimit, Double DistanceAbsLowerLimit, Double GearRatioNumerator, Double GearRatioDenominator, Double Angle, Double AngleAbsUpperLimit, Double AngleAbsLowerLimit, Boolean ForPositioningOnly, Int32 ErrorStatus[out]) -> Mate2
+  M GetRouteManager() -> Object
+  M GetSimulation() -> Simulation
+  M GetAdvancedSelection() -> AdvancedSelectionCriteria
+  M GetEditTargetComponent() -> Component2
+  M ForceUpdateElectricalData2(Int32 Stream) -> Int32
+  M GetComponentCount(Boolean ToplevelOnly) -> Int32
+  M GetComponents(Boolean ToplevelOnly) -> Object
+  M IGetComponents(Boolean ToplevelOnly, Int32 Count) -> Component2
+  M ResolveOutOfDateLightWeightComponents() -> Boolean
+  M InsertEnvelope(String CompName, String ConfigName, Double X, Double Y, Double Z) -> Component2
+  M InsertLoadReference(Mate2 Mate) -> MateLoadReference
+  M ResolveAllLightweight() -> Boolean
+  M LightweightAllResolved() -> Boolean
+  M SetComponentSuppression(Int32 State) -> Boolean
+  M get_InterferenceDetectionManager() -> InterferenceDetectionMgr
+  P EnablePresentation : Boolean
+  P EnableAssemblyRebuild : Boolean
+  P InterferenceDetectionManager : InterferenceDetectionMgr
+  P LargeDesignReviewTransparencyLevel : Double
+  P LargeDesignReviewTransparencyLevelDynamic : Boolean
+  P LargeDesignReviewTransparencyLevelEnabled : Boolean
+  P IsSupportedMatesAvailable : Boolean
+  P ClearanceVerificationManager : Object
+=== SolidWorks.Interop.sldworks.IInterferenceDetection ===
+  TYPE NOT FOUND
+=== SolidWorks.Interop.sldworks.IInterference ===
+  M get_Ignore() -> Boolean
+  M set_Ignore(Boolean ValueOut) -> Void
+  M get_Volume() -> Double
+  M get_Components() -> Object
+  M GetComponentCount() -> Int32
+  M IGetComponents(Int32 ComponentCount) -> Component2
+  M get_IsPossibleInterference() -> Boolean
+  M get_IsFastener() -> Boolean
+  M GetInterferenceBody() -> Object
+  P Ignore : Boolean
+  P Volume : Double
+  P Components : Object
+  P IsPossibleInterference : Boolean
+  P IsFastener : Boolean
+=== SolidWorks.Interop.sldworks.IComponent2 ===
+  M GetHiddenUnloadedChildrenCount() -> Int32
+  M Select4(Boolean Append, SelectData Data, Boolean ShowPopup) -> Boolean
+  M IsRoot() -> Boolean
+  M GetModelDoc2() -> Object
+  M IsLoaded() -> Boolean
+  M GetBodies3(Int32 BodyType, Object BodiesInfo[out]) -> Object
+  M get_ComponentReference() -> String
+  M set_ComponentReference(String NewName) -> Void
+  M GetMates() -> Object
+  M GetSelectByIDString() -> String
+  M SetTextureByDisplayState(String DisplayStateName, Texture TextureIn) -> Boolean
+  M RemoveTextureByDisplayState(String DisplayStateName) -> Boolean
+  M get_ReferencedDisplayState() -> String
+  M SaveVirtualComponent(String CompPathName) -> Boolean
+  M IGetModelMaterialPropertyValues(String ConfigName) -> Double
+  M GetModelMaterialPropertyValues(String ConfigName) -> Object
+  M GetModelTexture(String ConfigName) -> Texture
+  M IsSmartComponent() -> Boolean
+  M GetSmartComponentData(Object Features[out], Object FeaturesSelected[out], Object Components[out], Object ComponentsSelected[out], Object References[out]) -> Boolean
+  M SetSmartComponentData(Object FeaturesSelected, Object ComponentsSelected, Object References) -> Boolean
+  M MakeVirtual() -> Boolean
+  M GetID() -> Int32
+  M GetRenderMaterialsCount2(Int32 DisplayStateOption, Object DisplayStateNames) -> Int32
+  M GetRenderMaterials2(Int32 DisplayStateOption, Object DisplayStateNames) -> Object
+  M HasMaterialPropertyValues() -> Boolean
+  M MakeVirtual2(Boolean AlsoChildVirtual) -> Boolean
+  M EnumBodies3(Int32 BodyType, Boolean VisibleOnly) -> EnumBodies2
+  M GetSpecificTransform(Boolean IgnoreExplode) -> Object
+  M get_IsSpeedPak() -> Boolean
+  M get_ReferencedDisplayState2() -> String
+  M set_ReferencedDisplayState2(String Retval) -> Void
+  M GetImportedPath() -> String
+  M SetReferencedDisplayStates(String ComponentDisplayStateName, Int32 Option, Object AssemblyDisplayStateNames) -> Boolean
+  M SetVisibilityInAsmDisplayStates(Int32 HideComponent, Int32 Option, Object AssemblyDisplayStateNames) -> Boolean
+  M GetReferencedDisplayStates(Int32 AssemblyDisplayStateOption, Object AssemblyDisplayStateNames) -> Object
+  M GetVisibilityInAsmDisplayStates(Int32 AssemblyDisplayStateOption, Object AssemblyDisplayStateNames) -> Object
+  M get_IsGraphicsOnly() -> Boolean
+  M GetSuppression2() -> Int32
+  M SetExcludeFromBOM2(Boolean Exclude, Int32 Config_opt, Object Config_names) -> Int32
+  M GetExcludeFromBOM2(Int32 Config_opt, Object Config_names) -> Object
+  M SetTransformAndSolve3(MathTransform XformIn, Boolean ThisConfiguration) -> Boolean
+  M get_DisplayTitle() -> String
+  M IsNameOverridden() -> Boolean
+  M get_CustomPropertyManager(String ConfigurationName) -> Object
+  M GetType() -> Int32
+  M GetPLMID() -> String
+  M GetRepresentationParent() -> String
+  M GetConfigurationCount() -> Int32
+  M GetConfigurationNames() -> Object
+  M GetChildren() -> Object
+  M IGetChildren() -> Component2
+  M IGetChildrenCount() -> Int32
+  M GetXform() -> Object
+  M IGetXform() -> Double
+  M GetBody() -> Object
+  M IGetBody() -> Body2
+  M get_MaterialPropertyValues() -> Object
+  M set_MaterialPropertyValues(Object Retval) -> Void
+  M get_IMaterialPropertyValues() -> Double
+  M set_IMaterialPropertyValues(Double Retval) -> Void
+  M AddPropertyExtension(Object PropertyExtension) -> Int32
+  M GetPropertyExtension(Int32 ID) -> Object
+  M ResetPropertyExtension() -> Void
+  M GetMaterialIdName() -> String
+  M SetMaterialIdName(String Name) -> Boolean
+  M GetMaterialUserName() -> String
+  M SetMaterialUserName(String Name) -> Boolean
+  M GetSectionedBodies(Object ViewIn) -> Object
+  M GetBox(Boolean IncludeRefPlanes, Boolean IncludeSketches) -> Object
+  M IGetBox(Boolean IncludeRefPlanes, Boolean IncludeSketches) -> Double
+  M SetXform(Object XformIn) -> Boolean
+  M ISetXform(Double XformIn) -> Boolean
+  M GetModelDoc() -> Object
+  M IGetModelDoc() -> ModelDoc2
+  M IsFixed() -> Boolean
+  M EnumRelatedBodies() -> EnumBodies2
+  M IsSuppressed() -> Boolean
+  M EnumSectionedBodies(ModelView ViewIn) -> EnumBodies2
+  M IsHidden(Boolean ConsiderSuppressed) -> Boolean
+  M get_Name() -> String
+  M set_ReferencedConfiguration(String Retval) -> Void
+  M get_ReferencedConfiguration() -> String
+  M GetSuppression() -> Int32
+  M SetSuppression(Int32 State) -> Int32
+  M get_Visible() -> Int32
+  M set_Visible(Int32 Retval) -> Void
+  M GetPathName() -> String
+  M SetXformAndSolve(Object XformIn) -> Boolean
+  M ISetXformAndSolve(Double XformIn) -> Boolean
+  M GetTessTriangles(Boolean NoConversion) -> Object
+  M IGetTessTriangles(Boolean NoConversion) -> Single
+  M IGetTessTriangleCount() -> Int32
+  M GetTessNorms() -> Object
+  M IGetTessNorms() -> Single
+  M GetTessTriStrips(Boolean NoConversion) -> Object
+  M IGetTessTriStrips(Boolean NoConversion) -> Single
+  M IGetTessTriStripSize() -> Int32
+  M GetTessTriStripNorms() -> Object
+  M IGetTessTriStripNorms() -> Single
+  M GetTessTriStripEdges() -> Object
+  M IGetTessTriStripEdges() -> Int32
+  M IGetTessTriStripEdgeSize() -> Int32
+  M IsDisplayDataOutOfDate() -> Int32
+  M GetConstrainedStatus() -> Int32
+  M RemoveMaterialProperty() -> Boolean
+  M IGetTemporaryBodyID() -> Int32
+  M FindAttribute(Object AttributeDef, Int32 WhichOne) -> Object
+  M IFindAttribute(AttributeDef AttributeDef, Int32 WhichOne) -> Attribute
+  M Select(Boolean AppendFlag) -> Boolean
+  M SelectByMark(Boolean AppendFlag, Int32 Mark) -> Boolean
+  M DeSelect() -> Boolean
+  M get_Name2() -> String
+  M set_Name2(String NewName) -> Void
+  M get_Solving() -> Int32
+  M ListExternalFileReferences(Object ModelPathName[out], Object ComponentPathName[out], Object Feature[out], Object DataType[out], Object Status[out], Object RefEntity[out], Object FeatCom[out]) -> Void
+  M ListExternalFileReferencesCount() -> Int32
+  M IListExternalFileReferences(Int32 NumRefs, String ModelPathName[out], String CompPathName[out], String Feature[out], String DataType[out], Int32 Status[out], String RefEntity[out], String FeatComp[out]) -> Void
+  M ReplaceReference(String FileName) -> Int32
+  M Select2(Boolean Append, Int32 Mark) -> Boolean
+  M GetCorrespondingEntity(Object Entity) -> Object
+  M IGetCorrespondingEntity(Entity PEntity) -> Entity
+  M IsEnvelope() -> Boolean
+  M get_Transform() -> MathTransform
+  M set_Transform(MathTransform Xform) -> Void
+  M SetTransformAndSolve(MathTransform XformIn) -> Boolean
+  M GetParent() -> Component2
+  M FirstFeature() -> Feature
+  M get_PresentationTransform() -> MathTransform
+  M set_PresentationTransform(MathTransform Xform) -> Void
+  M RemovePresentationTransform() -> Void
+  M EnumBodies(Int32 BodyType) -> EnumBodies2
+  M GetBodies(Int32 BodyType) -> Object
+  M GetTotalTransform(Boolean IncludePresentationXform) -> MathTransform
+  M get_Transform2() -> MathTransform
+  M set_Transform2(MathTransform Xform) -> Void
+  M SetTransformAndSolve2(MathTransform XformIn) -> Boolean
+  M IGetMaterialPropertyValuesForFace(Object FaceIn) -> Double
+  M GetDrawingComponent(View ViewIn) -> DrawingComponent
+  M SetMaterialPropertyValues2(Object Material_values, Int32 Config_opt, Object Config_names) -> Void
+  M ISetMaterialPropertyValues2(Double Material_values, Int32 Config_opt, Int32 Config_count, String Config_names) -> Void
+  M GetMaterialPropertyValues2(Int32 Config_opt, Object Config_names) -> Object
+  M IGetMaterialPropertyValues2(Int32 Config_opt, Int32 Config_count, String Config_names) -> Double
+  M SetVisibility(Int32 State, Int32 Config_opt, Object Config_names) -> Void
+  M ISetVisibility(Int32 State, Int32 Config_opt, Int32 Config_count, String Config_names) -> Void
+  M GetVisibility(Int32 Config_opt, Object Config_names) -> Object
+  M IGetVisibility(Int32 Config_opt, Int32 Config_count, String Config_names) -> Int32
+  M FeatureByName(String Name) -> Feature
+  M RemoveMaterialProperty2(Int32 Config_opt, Object Config_names) -> Boolean
+  M IRemoveMaterialProperty2(Int32 Config_opt, Int32 Config_count, String Config_names) -> Boolean
+  M ListExternalFileReferences2(Object ModelPathName[out], Object ComponentPathName[out], Object Feature[out], Object DataType[out], Object Status[out], Object RefEntity[out], Object FeatCom[out], Int32 ConfigOption[out], String ConfigName[out]) -> Void
+  M IListExternalFileReferences2(Int32 NumRefs, String ModelPathName[out], String CompPathName[out], String Feature[out], String DataType[out], Int32 Status[out], String RefEntity[out], String FeatComp[out], Int32 ConfigOption[out], String ConfigName[out]) -> Void
+  M UpdateExternalFileReferences(Int32 ConfigOption, String ConfigName, Int32 UpdateStatus) -> Void
+  M SetSuppression2(Int32 State) -> Int32
+  M GetTexture(String Config_name) -> Texture
+  M SetTexture(String Config_name, Texture TextureIn) -> Boolean
+  M RemoveTexture(String Config_name) -> Boolean
+  M get_ExcludeFromBOM() -> Boolean
+  M set_ExcludeFromBOM(Boolean BExclude) -> Void
+  M get_UseNamedConfiguration() -> Boolean
+  M GetCorresponding(Object InputObject) -> Object
+  M Select3(Boolean Append, SelectData Data) -> Boolean
+  M EnumBodies2(Int32 BodyType) -> EnumBodies2
+  M GetBodies2(Int32 BodyType) -> Object
+  M GetRemainingDOFs(Int32 Rpoint1_status[out], MathPoint Rpoint1[out], Int32 Rdirection1_status[out], MathVector Rdirection1[out], Int32 Rpoint2_status[out], MathPoint Rpoint2[out], Int32 Rdirection2_status[out], MathVector Rdirection2[out], Int32 Tdirection1_status[out], MathVector Tdirection1[out], Int32 Tdirection2_status[out], MathVector Tdirection2[out]) -> Int32
+  M IsPatternInstance() -> Boolean
+  M GetDecalsCount() -> Int32
+  M GetDecals() -> Object
+  M IGetDecals(Int32 Count) -> Decal
+  M GetRenderMaterialsCount() -> Int32
+  M GetRenderMaterials() -> Object
+  M IGetRenderMaterials(Int32 Count) -> RenderMaterial
+  M IsMirrored() -> Boolean
+  M get_IsVirtual() -> Boolean
+  M set_IsVirtual(Boolean Retval) -> Void
+  M HasUnloadedComponents() -> Boolean
+  M GetUnloadedComponentNames(Object UnloadedComponentPathNames[out], Object UnloadedComponentReferencedConfigurationNames[out], Object ReasonForUnloadingComponents[out], Object DocTypes[out]) -> Object
+  M SetCosmosWorksMaterial(String ConfigName, Int32 Type) -> Boolean
+  P MaterialPropertyValues : Object
+  P IMaterialPropertyValues : Double
+  P Name : String
+  P ReferencedConfiguration : String
+  P Visible : Int32
+  P Name2 : String
+  P Solving : Int32
+  P Transform : MathTransform
+  P PresentationTransform : MathTransform
+  P Transform2 : MathTransform
+  P ExcludeFromBOM : Boolean
+  P UseNamedConfiguration : Boolean
+  P IsVirtual : Boolean
+  P ComponentReference : String
+  P ReferencedDisplayState : String
+  P IsSpeedPak : Boolean
+  P ReferencedDisplayState2 : String
+  P IsGraphicsOnly : Boolean
+  P DisplayTitle : String
+  P CustomPropertyManager : Object
+=== SolidWorks.Interop.sldworks.IBody2 ===
+  M ApplyTransform(MathTransform Xform) -> Boolean
+  M Select(Boolean Append, Int32 Mark) -> Boolean
+  M DeSelect() -> Boolean
+  M MatchedBoolean2(Int32 OperationType, Object ToolBody, Int32 NumOfMatchingFaces, Object FaceList1, Object FaceList2, Int32 ErrorCode[out]) -> Object
+  M IMatchedBoolean2(Int32 OperationType, Int32 ToolBodyCount, Body2 ToolBodyArr, Int32 NumOfMatchingFaces, Face2 FaceList1, Face2 FaceList2, Int32 ErrorCode[out]) -> EnumBodies2
+  M HideBody(Boolean BHide) -> Void
+  M get_IsSafe() -> Boolean
+  M GetSafeBody() -> Body2
+  M GetProcessedBody2(Double MaxUAngle, Double MaxVAngle) -> Body2
+  M FindAttribute(AttributeDef AttributeDef, Int32 WhichOne) -> Attribute
+  M MatchedBoolean3(Int32 OperationType, Object ToolBody, Int32 NumOfMatchingFaces, Object FaceList1, Object FaceList2, Int32 ErrorCode[out]) -> Object
+  M IMatchedBoolean3(Int32 OperationType, Int32 ToolBodyCount, Body2 ToolBodyArr, Int32 NumOfMatchingFaces, Face2 FaceList1, Face2 FaceList2, Int32 ErrorCode[out]) -> EnumBodies2
+  M GetSelectionId() -> String
+  M get_MaterialPropertyValues2() -> Object
+  M set_MaterialPropertyValues2(Object Retval) -> Void
+  M get_IMaterialPropertyValues2() -> Double
+  M set_IMaterialPropertyValues2(Double Retval) -> Void
+  M AddPropertyExtension2(Object PropertyExtension) -> Int32
+  M GetPropertyExtension2(Int32 ID) -> Object
+  M ResetPropertyExtension2() -> Void
+  M GetMaterialIdName2() -> String
+  M SetMaterialIdName2(String Name) -> Boolean
+  M GetMaterialUserName2() -> String
+  M SetMaterialUserName2(String Name) -> Boolean
+  M IGetMaterialPropertyValuesForFace(Object FaceIn) -> Double
+  M Display2(PartDoc Part, Int32 Color, Int32 Option) -> Void
+  M IsTemporaryBody() -> Boolean
+  M Check2() -> Int32
+  M CreatePlanarTrimSurfaceDLL(Object Points, Object Normal) -> Boolean
+  M DeleteFaces3(Object FaceList, Int32 Option, Boolean DoLocalCheck, Boolean LocalCheckResult[out]) -> Boolean
+  M Diagnose() -> DiagnoseResult
+  M get_Check3() -> FaultEntity
+  M DeleteFacesMakeSheetBodies(Object FaceList) -> Object
+  M IDeleteFacesMakeSheetBodiesCount(Int32 FaceCount, Face2 FaceList) -> Int32
+  M IDeleteFacesMakeSheetBodies(Int32 FaceCount, Face2 FaceList, Int32 SheetCount) -> Body2
+  M GetTexture(String Config_name) -> Texture
+  M SetTexture(String Config_name, Texture TextureIn) -> Boolean
+  M RemoveTexture(String Config_name) -> Boolean
+  M get_Name() -> String
+  M set_Name(String Name) -> Void
+  M MakeOffset(Double Distance, Boolean Direction) -> Body2
+  M ExtendSurface(Object EdgesToExtend, Boolean ExtendLinear, Int32 EndCondition, Double Dist, Vertex PUpToVtx, Face PUpToFace) -> Body2
+  M IExtendSurface(Int32 EdgeCount, Edge EdgesToExtend, Boolean ExtendLinear, Int32 EndCondition, Double Dist, Vertex PUpToVtx, Face PUpToFace) -> Body2
+  M OffsetPlanarWireBody(Double Distance, MathVector Normal, Int32 Option) -> Body2
+  M AddConstantFillets(Double Radius, Object EdgesToFillet) -> Object
+  M DraftBody2(Int32 NumOfFaces, Object FaceList, Object EdgeList, Object BasePoint, Double DraftAngle, Object Dir) -> Boolean
+  M IDraftBody2(Int32 NumOfFaces, Face2 FaceList, Edge EdgeList, MathPoint BasePoint, Double DraftAngle, Double Dir) -> Boolean
+  M Negate() -> Boolean
+  M Display3(Object Component, Int32 Color, Int32 Option) -> Int32
+  M MinimumRadius() -> Double
+  M ResetEdgeTolerances() -> Void
+  M Select2(Boolean Append, SelectData Data) -> Boolean
+  M GetVertexCount() -> Int32
+  M GetVertices() -> Object
+  M IGetVertices(Int32 Count) -> Vertex
+  M GetCoincidenceTransform(Object BodyDispIn, MathTransform Xform[out]) -> Boolean
+  M IsPatternSeed(Object BodyDispIn) -> Boolean
+  M RemoveMaterialProperty(Int32 Config_opt, Object Config_names) -> Boolean
+  M IRemoveMaterialProperty(Int32 Config_opt, Int32 Config_count, String Config_names) -> Boolean
+  M MatchedBoolean4(Int32 OperationType, Object ToolBody, Int32 NumOfMatchingFaces, Object FaceList1, Object FaceList2, Double MatchingTolerance, Int32 ErrorCode[out]) -> Object
+  M IMatchedBoolean4(Int32 OperationType, Int32 ToolBodyCount, Body2 ToolBodyArr, Int32 NumOfMatchingFaces, Face2 FaceList1, Face2 FaceList2, Double MatchingTolerance, Int32 ErrorCode[out]) -> EnumBodies2
+  M GetFaces() -> Object
+  M IGetFaces(Int32 Count) -> Face2
+  M IsSheetMetal() -> Boolean
+  M GetTrackingIDs(Int32 TrackingCookie, Object TrackingIDs[out]) -> Int32
+  M SetTrackingID(Int32 TrackingCookie, Int32 TrackingID) -> Int32
+  M RemoveTrackingID(Int32 TrackingCookie) -> Int32
+  M GetMiddleSurface(Double PlacementPercentage, Object Face1List[out], Object Face2List[out], Object Thickness[out], Object MiddleSurfaceBody[out]) -> Int32
+  M IGetMiddleSurface(Double PlacementPercentage, Object Face1List[out], Object Face2List[out], Object Thickness[out], Body2 MiddleSurfaceBody[out]) -> Int32
+  M GetSelectedFaces() -> Object
+  M IGetSelectedFaces(Int32 SelectedFaceCount) -> Face2
+  M DeleteFaces4(Object FaceList, Int32 Option, Boolean DoLocalCheck, Object BodyList[out], Boolean LocalCheckResult[out]) -> Boolean
+  M get_DisableDisplay() -> Boolean
+  M set_DisableDisplay(Boolean Retval) -> Void
+  M GetUpdateStamp() -> Int32
+  M GetTrackingIDsCount(Int32 TrackingCookie) -> Int32
+  M IGetTrackingIDs(Int32 TrackingCookie, Int32 Count, Int32 TrackingIDs[out]) -> Int32
+  M set_DisableHighlight(Boolean HighlightDisabled) -> Void
+  M get_DisableHighlight() -> Boolean
+  M GetMaterialPropertyName(String ConfigName, String Database[out]) -> String
+  M DeleteFaces5(Object FaceList, Int32 HealAction, Int32 LoopProcessOption, Boolean DoLocalCheck, Object BodyList[out], Boolean LocalCheckResult[out]) -> Boolean
+  M DeleteBlends3(Object FaceList, Boolean DoLocalCheck, Boolean UsePlanarCap) -> Boolean
+  M IDeleteBlends3(Int32 NumOfFaces, Face2 FaceList, Boolean DoLocalCheck, Boolean UsePlanarCap) -> Boolean
+  M GetFeatureCount() -> Int32
+  M GetFeatures() -> Object
+  M IGetFeatures(Int32 NumberOfFeatures) -> Feature
+  M SetMaterialProperty(String ConfigName, String Database, String MaterialName) -> Int32
+  M SetTextureByDisplayState(String DisplayStateName, Texture TextureIn) -> Boolean
+  M RemoveTextureByDisplayState(String DisplayStateName) -> Boolean
+  M GetOriginalPatternedBody(MathTransform Xform[out]) -> Body2
+  M GetCoincidenceTransform2(Object BodyDispIn, MathTransform Xform[out]) -> Boolean
+  M HasMaterialPropertyValues() -> Boolean
+  M IsMeshBody() -> Boolean
+  M Copy2(Boolean PreserveFaceIDs) -> Object
+  M GetIntersectionEdges2(Object ToolBodyIn, Boolean AddFaceIds) -> Object
+  M IsGraphicsBody() -> Boolean
+  M GetMeshBody() -> Object
+  M GetGraphicsBody() -> Object
+  M ConvertToMeshBody(Boolean GroupFacetsIntoFaces, Boolean KeepOriginalBody, Boolean HideOriginalBody, Double MeshRefinement, Boolean AdvancedMeshRefinement, Double MaximumDistance, Double MaximumAngle, Boolean DefineMaxElementSize, Double ElementSize, Int32 ErrorCode[out]) -> Object
+  M GetFirstFace() -> Object
+  M IGetFirstFace() -> Face2
+  M GetFaceCount() -> Int32
+  M CreateNewSurface() -> Object
+  M ICreateNewSurface() -> Surface
+  M CreateBodyFromSurfaces() -> Boolean
+  M CreatePlanarSurface(Object VRootPoint, Object VNormal) -> Object
+  M ICreatePlanarSurface(Object VRootPoint, Object VNormal) -> Surface
+  M CreateRevolutionSurface(Object ProfileCurve, Object AxisPoint, Object AxisDirection, Object ProfileEndPtParams) -> Object
+  M ICreateRevolutionSurface(Curve ProfileCurve, Object AxisPoint, Object AxisDirection, Object ProfileEndPtParams) -> Surface
+  M CreateBsplineSurface(Object Props, Object UKnots, Object VKnots, Object CtrlPtCoords) -> Object
+  M ICreateBsplineSurface(Object Props, Object UKnots, Object VKnots, Object CtrlPtCoords) -> Surface
+  M CreateTrimmedSurface() -> Boolean
+  M AddProfileLine(Object RootPoint, Object Direction) -> Object
+  M IAddProfileLine(Object RootPoint, Object Direction) -> Curve
+  M AddProfileArc(Object Center, Object Axis, Double Radius, Object StartPoint, Object EndPoint) -> Object
+  M IAddProfileArc(Object Center, Object Axis, Double Radius, Object StartPoint, Object EndPoint) -> Curve
+  M AddProfileBspline(Object Props, Object Knots, Object CtrlPtCoords) -> Object
+  M IAddProfileBspline(Object Props, Object Knots, Object CtrlPtCoords) -> Curve
+  M CreateExtrusionSurface(Object ProfileCurve, Object AxisDirection) -> Object
+  M ICreateExtrusionSurface(Curve ProfileCurve, Object AxisDirection) -> Surface
+  M GetFirstSelectedFace() -> Object
+  M IGetFirstSelectedFace() -> Face2
+  M GetNextSelectedFace() -> Object
+  M IGetNextSelectedFace() -> Face2
+  M GetSelectedFaceCount() -> Int32
+  M CreateBoundedSurface(Boolean UOpt, Boolean VOpt, Object UvParams) -> Boolean
+  M GetIgesErrorCount() -> Int32
+  M GetIgesErrorCode(Int32 Index) -> Int32
+  M Copy() -> Object
+  M ICopy() -> Body2
+  M EnumFaces() -> EnumFaces2
+  M CreateBodyFromFaces(Int32 NumOfFaces, Object FaceList) -> Object
+  M ICreateBodyFromFaces(Int32 NumOfFaces, Object FaceList) -> Body2
+  M DeleteFaces(Int32 NumOfFaces, Object FaceList) -> Boolean
+  M Display(Object Part, Int32 Color) -> Void
+  M IDisplay(PartDoc Part, Int32 Color) -> Void
+  M Hide(Object Part) -> Void
+  M IHide(PartDoc Part) -> Void
+  M ICreatePlanarSurfaceDLL(Double RootPoint, Double Normal) -> Surface
+  M ICreateRevolutionSurfaceDLL(Curve ProfileCurve, Double AxisPoint, Double AxisDirection, Double ProfileEndPtParams) -> Surface
+  M IAddProfileLineDLL(Double RootPoint, Double Direction) -> Curve
+  M IAddProfileArcDLL(Double Center, Double Axis, Double Radius, Double StartPoint, Double EndPoint) -> Curve
+  M ICreateBsplineSurfaceDLL(Int32 Properties, Double UKnotArray, Double VKnotArray, Double ControlPointCoordArray) -> Surface
+  M IAddProfileBsplineDLL(Int32 Properties, Double KnotArray, Double ControlPointCoordArray) -> Curve
+  M ICreateExtrusionSurfaceDLL(Curve ProfileCurve, Double AxisDirection) -> Surface
+  M ICreateBoundedSurface(Boolean UOpt, Boolean VOpt, Double UvParams) -> Void
+  M ICombineVolumes(Body2 ToolBody) -> Void
+  M ISectionBySheet(Body2 Sheet, Int32 NumMaxSections, Body2 SectionedBodies) -> Int32
+  M IGetBodyBox(Double BoxCorners) -> Void
+  M SetIgesInfo(String SystemName, Double Granularity, Boolean AttemptKnitting) -> Void
+  M DisplayWireFrameXOR(Object Part, Int32 Color) -> Void
+  M IDisplayWireFrameXOR(PartDoc Part, Int32 Color) -> Void
+  M Save(Object StreamIn) -> Void
+  M ISave(Object StreamIn) -> Void
+  M CreateBlendSurface(Object Surface1, Double Range1, Object Surface2, Double Range2, Object StartVec, Object EndVec, Int32 HaveHelpVec, Object HelpVec, Int32 HaveHelpBox, Object HelpBox) -> Object
+  M ICreateBlendSurface(Surface Surface1, Double Range1, Surface Surface2, Double Range2, Double StartVec, Double EndVec, Int32 HaveHelpVec, Double HelpVec, Int32 HaveHelpBox, Double HelpBox) -> Surface
+  M CreateOffsetSurface(Object SurfaceIn, Double Distance) -> Object
+  M ICreateOffsetSurface(Surface SurfaceIn, Double Distance) -> Surface
+  M RemoveRedundantTopology() -> Boolean
+  M GetIntersectionEdges(Object ToolBodyIn) -> Object
+  M IGetIntersectionEdges(Body2 ToolBodyIn) -> Edge
+  M IGetIntersectionEdgeCount(Body2 ToolBodyIn) -> Int32
+  M RemoveFacesFromSheet(Int32 NumOfFaces, Object FacesToRemove) -> Void
+  M IRemoveFacesFromSheet(Int32 NumOfFaces, Face2 FacesToRemove) -> Void
+  M ICreatePlanarTrimSurfaceDLL(Int32 VertexCount, Double Points, Double Normal) -> Void
+  M get_MaterialPropertyValues() -> Object
+  M set_MaterialPropertyValues(Object Retval) -> Void
+  M get_IMaterialPropertyValues() -> Double
+  M set_IMaterialPropertyValues(Double Retval) -> Void
+  M AddPropertyExtension(Object PropertyExtension) -> Int32
+  M GetPropertyExtension(Int32 ID) -> Object
+  M ResetPropertyExtension() -> Void
+  M GetMaterialIdName() -> String
+  M SetMaterialIdName(String Name) -> Boolean
+  M GetMaterialUserName() -> String
+  M SetMaterialUserName(String Name) -> Boolean
+  M GetMassProperties(Double Density) -> Object
+  M IGetMassProperties(Double Density) -> Double
+  M ICreatePsplineSurfaceDLL(Int32 Dim, Int32 UOrder, Int32 VOrder, Int32 Ncol, Int32 Nrow, Double Coeffs, Int32 Basis, Double Xform, Double ScaleFactor) -> Surface
+  M SetXform(Object XformIn) -> Boolean
+  M ISetXform(Double XformIn) -> Boolean
+  M CreateTempBodyFromSurfaces() -> Object
+  M ICreateTempBodyFromSurfaces() -> Body2
+  M Operations(Int32 OperationType, Object ToolBody, Int32 NumMaxSections) -> Object
+  M IOperations(Int32 OperationType, Body2 ToolBody, Int32 NumMaxSections, Body2 ResultingBodies) -> Int32
+  M GetSheetBody(Int32 Index) -> Object
+  M IGetSheetBody(Int32 Index) -> Body2
+  M GetProcessedBody() -> Object
+  M IGetProcessedBody() -> Body2
+  M GetProcessedBodyWithSelFace() -> Object
+  M IGetProcessedBodyWithSelFace() -> Body2
+  M Check() -> Int32
+  M GetExcessBodyArray() -> Object
+  M IGetExcessBodyArray() -> Body2
+  M IGetExcessBodyCount() -> Int32
+  M CreateBaseFeature(Object BodyIn) -> Boolean
+  M ICreateBaseFeature(Body2 BodyIn) -> Boolean
+  M DeleteFaces2(Int32 NumOfFaces, Object FaceList, Int32 Option) -> Int32
+  M IDeleteFaces2(Int32 NumOfFaces, Face2 FaceList, Int32 Option) -> Int32
+  M IAddVertexPoint(Double Point) -> Vertex
+  M AddVertexPoint(Object Point) -> Object
+  M GetExtremePoint(Double X, Double Y, Double Z, Double Outx[out], Double Outy[out], Double Outz[out]) -> Boolean
+  M GetType() -> Int32
+  M IDeleteFaces3(Int32 NumOfFaces, Face2 FaceList, Int32 Option, Boolean DoLocalCheck, Boolean LocalCheckResult) -> Void
+  M SetCurrentSurface(Object SurfaceIn) -> Void
+  M ISetCurrentSurface(Surface SurfaceIn) -> Void
+  M DraftBody(Int32 NumOfFaces, Object FaceList, Object EdgeList, Double DraftAngle, Object Dir) -> Boolean
+  M IDraftBody(Int32 NumOfFaces, Face2 FaceList, Edge EdgeList, Double DraftAngle, Double Dir) -> Boolean
+  M DeleteBlends(Int32 NumOfFaces, Object FaceList) -> Boolean
+  M IDeleteBlends(Int32 NumOfFaces, Face2 FaceList) -> Boolean
+  M Operations2(Int32 OperationType, Object ToolBody, Int32 ErrorCode[out]) -> Object
+  M IOperations2(Int32 OperationType, Body2 ToolBody, Int32 ErrorCode[out]) -> EnumBodies2
+  M GetBodyBox() -> Object
+  M DeleteBlends2(Int32 NumOfFaces, Object FaceList, Boolean DoLocalCheck) -> Boolean
+  M IDeleteBlends2(Int32 NumOfFaces, Face2 FaceList, Boolean DoLocalCheck) -> Boolean
+  M GetTessellation(Object FaceList) -> Object
+  M IGetTessellation(Int32 NumOfFaces, Face2 FaceList) -> Tessellation
+  M get_Visible() -> Boolean
+  M MatchedBoolean(Int32 OperationType, Object ToolBody, Int32 NumOfMatchingFaces, Object FaceList1, Object FaceList2, Int32 ErrorCode[out]) -> Object
+  M IMatchedBoolean(Int32 OperationType, Body2 ToolBody, Int32 NumOfMatchingFaces, Face2 FaceList1, Face2 FaceList2, Int32 ErrorCode[out]) -> EnumBodies2
+  M GetEdgeCount() -> Int32
+  M CreateRuledSurface(Object Curve1, Object Curve2, Object ApexPoint) -> Object
+  M ICreateRuledSurface(Curve Curve1, Curve Curve2, Double ApexPoint) -> Surface
+  M AddProfileBsplineByPts(Int32 NumPoints, Object PointArray) -> Object
+  M IAddProfileBsplineByPts(Int32 NumPoints, Double PointArray) -> Curve
+  M GetEdges() -> Object
+  M IGetEdges(Int32 Count) -> Edge
+  P MaterialPropertyValues : Object
+  P IMaterialPropertyValues : Double
+  P Visible : Boolean
+  P IsSafe : Boolean
+  P MaterialPropertyValues2 : Object
+  P IMaterialPropertyValues2 : Double
+  P Check3 : FaultEntity
+  P Name : String
+  P DisableDisplay : Boolean
+  P DisableHighlight : Boolean
+=== SolidWorks.Interop.sldworks.IModelDoc2 ===
+  M GetEquationMgr() -> EquationMgr
+  M ClosestDistance(Object Object1, Object Object2, Object Point1[out], Object Point2[out]) -> Double
+  M IClosestDistance(Object Object1, Object Object2, Double Point1[out], Double Point2[out]) -> Double
+  M ReloadOrReplace(Boolean ReadOnly, String ReplaceFileName, Boolean DiscardChanges) -> Int32
+  M get_FeatureManagerSplitterPosition() -> Double
+  M set_FeatureManagerSplitterPosition(Double SplitterPosition) -> Void
+  M GetCustomInfoValue(String Configuration, String FieldName) -> String
+  M get_Printer() -> String
+  M set_Printer(String Name) -> Void
+  M get_PageSetup() -> Object
+  M get_IPageSetup() -> PageSetup
+  M InsertStackedBalloon(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText) -> Note
+  M SaveAs4(String Name, Int32 Version, Int32 Options, Int32 Errors[out], Int32 Warnings[out]) -> Boolean
+  M Save3(Int32 Options, Int32 Errors[out], Int32 Warnings[out]) -> Boolean
+  M CreatePlaneFixed2(Object P1, Object P2, Object P3, Boolean UseGlobal) -> Object
+  M ICreatePlaneFixed2(Double P1, Double P2, Double P3, Boolean UseGlobal) -> RefPlane
+  M get_LargeAssemblyMode() -> Boolean
+  M set_LargeAssemblyMode(Boolean Large) -> Void
+  M AddOrEditConfiguration(String ConfigName, Object Params, Object Values) -> Int32
+  M IAddOrEditConfiguration(String ConfigName, Int32 ParamCount, String ParamNames, String ParamValues) -> Int32
+  M ForceReleaseLocks() -> Int32
+  M get_FeatureManager() -> FeatureManager
+  M get_ModelViewManager() -> ModelViewManager
+  M get_Extension() -> ModelDocExtension
+  M get_ConfigurationManager() -> ConfigurationManager
+  M get_SketchManager() -> SketchManager
+  M EditDimensionProperties3(Int32 TolType, Double TolMax, Double TolMin, String TolMaxFit, String TolMinFit, Boolean UseDocPrec, Int32 Precision, Int32 ArrowsIn, Boolean UseDocArrows, Int32 Arrow1, Int32 Arrow2, String PrefixText, String SuffixText, Boolean ShowValue, String CalloutText1, String CalloutText2, Boolean CenterText, Int32 ConfigOption, Object ConfigNames) -> Boolean
+  M IEditDimensionProperties3(Int32 TolType, Double TolMax, Double TolMin, String TolMaxFit, String TolMinFit, Boolean UseDocPrec, Int32 Precision, Int32 ArrowsIn, Boolean UseDocArrows, Int32 Arrow1, Int32 Arrow2, String PrefixText, String SuffixText, Boolean ShowValue, String CalloutText1, String CalloutText2, Boolean CenterText, Int32 ConfigOption, Int32 Count, String ConfigNames) -> Boolean
+  M InsertSketchPictureDatax64(Int32 Width, Int32 Height, Int64 PDataIn) -> Void
+  M DeActivateFeatureMgrView(Int32 AppView) -> Boolean
+  M InsertNote(String Text) -> Object
+  M IInsertNote(String Text) -> Note
+  M SetSaveAsFileName(String FileName) -> Void
+  M ClosePrintPreview() -> Void
+  M HideComponent2() -> Void
+  M ShowComponent2() -> Void
+  M SaveBMP(String FileNameIn, Int32 WidthIn, Int32 HeightIn) -> Boolean
+  M InsertSketch2(Boolean UpdateEditRebuild) -> Void
+  M Insert3DSketch2(Boolean UpdateEditRebuild) -> Void
+  M InsertDeleteHole() -> Void
+  M PreTrimSurface(Boolean BMutualTrimIn) -> Void
+  M PostTrimSurface(Boolean BSewSurfaceIn) -> Void
+  M SketchConvertIsoCurves(Double PercentRatio, Boolean VORuDir, Boolean DoConstrain, Boolean SkipHoles) -> Void
+  M SelectLoop() -> Void
+  M InsertSheetMetalBaseFlange(Double Thickness, Boolean ThickenDir, Double Radius, Double ExtrudeDist1, Double ExtrudeDist2, Boolean FlipExtruDir, Int32 EndCondition1, Int32 EndCondition2, Int32 DirToUse) -> Void
+  M InsertSheetMetalFold() -> Void
+  M InsertSheetMetalUnfold() -> Void
+  M InsertSheetMetalMiterFlange(Boolean UseReliefRatio, Boolean UseDefaultGap, Boolean UseAutoRelief, Double GlobalRadius, Double RipGap, Double AutoReliefRatio, Double AutoReliefWidth, Double AutoReliefDepth, Int32 ReliefType, Int32 RipLocation, Boolean TrimSideBends) -> Void
+  M CreateGroup() -> Void
+  M RemoveItemsFromGroup() -> Void
+  M RemoveGroups() -> Void
+  M InsertBOMBalloon2(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText) -> Object
+  M IInsertBOMBalloon2(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText) -> Note
+  M EditRedo(UInt32 NSteps) -> Void
+  M InsertProtrusionBlend4(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational, Double TessToleranceFactor, Int16 StartMatchingType, Int16 EndMatchingType, Boolean IsThinBody, Double Thickness1, Double Thickness2, Int16 ThinType) -> Void
+  M InsertCutBlend4(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational, Double TessToleranceFactor, Int16 StartMatchingType, Int16 EndMatchingType, Boolean IsThinBody, Double Thickness1, Double Thickness2, Int16 ThinType) -> Void
+  M InsertProtrusionSwept4(Boolean Propagate, Boolean Alignment, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational, Int16 StartMatchingType, Int16 EndMatchingType, Boolean IsThinBody, Double Thickness1, Double Thickness2, Int16 ThinType) -> Void
+  M InsertCutSwept4(Boolean Propagate, Boolean Alignment, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational, Int16 StartMatchingType, Int16 EndMatchingType, Boolean IsThinBody, Double Thickness1, Double Thickness2, Int16 ThinType) -> Void
+  M SelectTangency() -> Void
+  M InsertBendTableOpen(String FileName) -> Boolean
+  M InsertBendTableNew(String FileName, String Units, String Type) -> Boolean
+  M InsertBendTableEdit() -> Void
+  M DeleteBendTable() -> Void
+  M InsertSheetMetal3dBend(Double Angle, Double Radius, Boolean FlipDir, Int16 BendPos) -> Void
+  M CreateTangentArc2(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z, Int32 ArcTypeIn) -> Boolean
+  M GetMassProperties2(Int32 Status[out]) -> Object
+  M IGetMassProperties2(Int32 Status[out]) -> Double
+  M SketchChamfer(Double AngleORdist, Double Dist1, Int32 Options) -> Void
+  M FeatureCut4(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Int32 KeepPieceIndex, Boolean NormalCut) -> Void
+  M GetPropertyManagerPage(Int32 DialogId, String Title, Object Handler) -> PropertyManagerPage
+  M AlignOrdinate() -> Void
+  M EditOrdinate() -> Void
+  M ReattachOrdinate() -> Boolean
+  M EditBalloonProperties(Int32 Style, Int32 Size, Int32 UpperTextStyle, String UpperText, Int32 LowerTextStyle, String LowerText) -> Object
+  M EditDimensionProperties2(Int32 TolType, Double TolMax, Double TolMin, String TolMaxFit, String TolMinFit, Boolean UseDocPrec, Int32 Precision, Int32 ArrowsIn, Boolean UseDocArrows, Int32 Arrow1, Int32 Arrow2, String PrefixText, String SuffixText, Boolean ShowValue, String CalloutText1, String CalloutText2, Boolean CenterText) -> Boolean
+  M InsertSheetMetalClosedCorner() -> Void
+  M SketchUseEdge2(Boolean Chain) -> Boolean
+  M SketchOffsetEntities2(Double Offset, Boolean BothDirections, Boolean Chain) -> Boolean
+  M SketchOffset2(Double Offset, Boolean BothDirections, Boolean Chain) -> Boolean
+  M AddDimension2(Double X, Double Y, Double Z) -> Object
+  M IAddDimension2(Double X, Double Y, Double Z) -> DisplayDimension
+  M AddHorizontalDimension2(Double X, Double Y, Double Z) -> Object
+  M IAddHorizontalDimension2(Double X, Double Y, Double Z) -> DisplayDimension
+  M AddVerticalDimension2(Double X, Double Y, Double Z) -> Object
+  M IAddVerticalDimension2(Double X, Double Y, Double Z) -> DisplayDimension
+  M AddRadialDimension2(Double X, Double Y, Double Z) -> Object
+  M IAddRadialDimension2(Double X, Double Y, Double Z) -> DisplayDimension
+  M AddDiameterDimension2(Double X, Double Y, Double Z) -> Object
+  M IAddDiameterDimension2(Double X, Double Y, Double Z) -> DisplayDimension
+  M GetUserUnit(Int32 UnitType) -> Object
+  M IGetUserUnit(Int32 UnitType) -> UserUnit
+  M InsertWeldSymbol3() -> Object
+  M IInsertWeldSymbol3() -> WeldSymbol
+  M SaveAs3(String NewName, Int32 SaveAsVersion, Int32 Options) -> Int32
+  M GetUserPreferenceStringValue(Int32 UserPreference) -> String
+  M SetUserPreferenceStringValue(Int32 UserPreference, String Value) -> Boolean
+  M DeleteDesignTable() -> Void
+  M EditRebuild3() -> Boolean
+  M ForceRebuild3(Boolean TopOnly) -> Boolean
+  M FeatureFillet5(Int32 Options, Double R1, Int32 Ftyp, Int32 OverflowType, Object Radii, Object SetBackDistances, Object PointRadiusArray) -> Int32
+  M IFeatureFillet5(Int32 Options, Double R1, Int32 Ftyp, Int32 OverflowType, Int32 NRadii, Double Radii, Int32 SetbackDistCount, Double SetBackDistances, Int32 PointCount, Double PointRadiusArray) -> Int32
+  M InsertSheetMetalBreakCorner(Int32 Type, Double Distance) -> Void
+  M InsertSheetMetalHem(Int32 Type, Int32 Position, Boolean Reverse, Double DLength, Double DGap, Double DAngle, Double DRad, Double DMiterGap) -> Void
+  M CreatePlaneAtOffset3(Double Val, Boolean FlipDir, Boolean AutoSize) -> Object
+  M ICreatePlaneAtOffset3(Double Val, Boolean FlipDir, Boolean AutoSize) -> RefPlane
+  M CreatePlaneAtAngle3(Double Val, Boolean FlipDir, Boolean AutoSize) -> Object
+  M ICreatePlaneAtAngle3(Double Val, Boolean FlipDir, Boolean AutoSize) -> RefPlane
+  M CreatePlaneThru3Points3(Boolean AutoSize) -> Object
+  M ICreatePlaneThru3Points3(Boolean AutoSize) -> RefPlane
+  M CreatePlaneThruPtParallelToPlane(Boolean AutoSize) -> Object
+  M ICreatePlaneThruPtParallelToPlane(Boolean AutoSize) -> RefPlane
+  M CreatePlaneThruLineAndPt(Boolean AutoSize) -> Object
+  M ICreatePlaneThruLineAndPt(Boolean AutoSize) -> RefPlane
+  M CreatePlanePerCurveAndPassPoint3(Boolean OrigAtCurve, Boolean AutoSize) -> Object
+  M ICreatePlanePerCurveAndPassPoint3(Boolean OrigAtCurve, Boolean AutoSize) -> RefPlane
+  M CreatePlaneAtSurface3(Int16 InterIndex, Boolean ProjOpt, Boolean ReverseDir, Boolean NormalPlane, Double Angle, Boolean AutoSize) -> Object
+  M ICreatePlaneAtSurface3(Int16 InterIndex, Boolean ProjOpt, Boolean ReverseDir, Boolean NormalPlane, Double Angle, Boolean AutoSize) -> RefPlane
+  M InsertAxis2(Boolean AutoSize) -> Boolean
+  M InsertSketchPicture(String FileName) -> Boolean
+  M GetZebraStripeData(Double Size[out], Double Ratio[out], Int32 Color1[out], Int32 Color2[out]) -> Void
+  M SetZebraStripeData(Double Size, Double Ratio, Int32 Color1, Int32 Color2) -> Void
+  M InsertSketchPictureData(Int16 Width, Int16 Height, Int32 PDataIn) -> Void
+  M FeatureCurvePattern(Int32 Num1, Double Spacing1, Int32 Num2, Double Spacing2, Boolean FlipDir1, Boolean FlipDir2, Boolean EqualSpacing1, Boolean EqualSpacing2, Boolean UseCentroid, Boolean AlignToSeed, Boolean OffsetCurve, Boolean PatternSeedOnly) -> Void
+  M InsertFeatureReplaceFace() -> Void
+  M InsertRip(Double Gap) -> Void
+  M InsertSheetMetalEdgeFlange(Object FlangeEdge, Object SketchFeat, Int32 BooleanOptions, Double DAngle, Double DRadius, Int32 BendPosition, Double DOffsetDist, Int32 ReliefType, Double DReliefRatio, Double DReliefWidth, Double DReliefDepth) -> Object
+  M IInsertSheetMetalEdgeFlange(Edge FlangeEdge, Feature SketchFeat, Int32 BooleanOptions, Double DAngle, Double DRadius, Int32 BendPosition, Double DOffsetDist, Int32 ReliefType, Double DReliefRatio, Double DReliefWidth, Double DReliefDepth) -> Feature
+  M InsertSketchText(Double Ptx, Double Pty, Double Ptz, String Text, Int32 Alignment, Int32 FlipDirection, Int32 HorizontalMirror, Int32 WidthFactor, Int32 SpaceBetweenChars) -> Object
+  M IInsertSketchText(Double Ptx, Double Pty, Double Ptz, String Text, Int32 Alignment, Int32 FlipDirection, Int32 HorizontalMirror, Int32 WidthFactor, Int32 SpaceBetweenChars) -> SketchText
+  M DissolveSketchText() -> Void
+  M MoldDraftAnalysis(Double Angle, Int32 Options, Object Colors, Int32 Shows) -> Void
+  M InsertSheetMetalJog(Double Angle, Double Radius, Double OffsetDist, Boolean FlipDir, Boolean FixProjLen, Int16 DimPos, Int16 BendPos) -> Void
+  M InsertSketchForEdgeFlange(Object FlangeEdge, Double DAngle, Boolean FlipDir) -> Object
+  M IInsertSketchForEdgeFlange(Edge FlangeEdge, Double DAngle, Boolean FlipDir) -> Feature
+  M ClearSelection2(Boolean All) -> Void
+  M ListExternalFileReferences2(Object ModelPathName[out], Object ComponentPathName[out], Object Feature[out], Object DataType[out], Object Status[out], Object RefEntity[out], Object FeatCom[out]) -> Void
+  M ListExternalFileReferencesCount2() -> Int32
+  M IListExternalFileReferences2(Int32 NumRefs, String ModelPathName[out], String CompPathName[out], String Feature[out], String DataType[out], Int32 Status[out], String RefEntity[out], String FeatComp[out]) -> Void
+  M InsertDeleteFace2(Int32 Refill) -> Boolean
+  M AddLoftSection() -> Void
+  M InsertMacroFeature(String CmdFile, String CmdModule, String CmdProcedure, Object ParamNames, Object ParamTypes, Object ParamValues, String PmFile, String PmModule, String PmProcedure) -> Object
+  M IInsertMacroFeature(String CmdFile, String CmdModule, String CmdProcedure, Int32 ParamCount, String ParamNames, Int32 ParamTypes, String ParamValues, String PmFile, String PmModule, String PmProcedure) -> Feature
+  M ListAuxiliaryExternalFileReferences(Object Feature[out], Object ExternalFileName[out]) -> Void
+  M ListAuxiliaryExternalFileReferencesCount() -> Int32
+  M IListAuxiliaryExternalFileReferences(Int32 NumRefs, String Feature[out], String ExternalFileName[out]) -> Void
+  M FeatureCut5(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Boolean TranslateSurface1, Boolean TranslateSurface2, Int32 KeepPieceIndex, Boolean NormalCut) -> Void
+  M FeatureBoss2(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Boolean TranslateSurface1, Boolean TranslateSurface2) -> Void
+  M DissolveLibraryFeature() -> Boolean
+  M FeatureExtruRefSurface2(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Boolean TranslateSurface1, Boolean TranslateSurface2) -> Void
+  M FeatureCutThin2(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Boolean TranslateSurface1, Boolean TranslateSurface2, Double Thk1, Double Thk2, Double EndThk, Int32 RevThinDir, Int32 CapEnds, Boolean AddBends, Double BendRad) -> Void
+  M FeatureBossThin2(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Boolean TranslateSurface1, Boolean TranslateSurface2, Double Thk1, Double Thk2, Double EndThk, Int32 RevThinDir, Int32 CapEnds, Boolean AddBends, Double BendRad) -> Void
+  M SimpleHole3(Double Dia, Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Boolean TranslateSurface1, Boolean TranslateSurface2) -> Void
+  M EditUndo2(Int32 Steps) -> Void
+  M EditRedo2(Int32 Steps) -> Void
+  M AddConfiguration3(String Name, String Comment, String AlternateName, Int32 Options) -> Object
+  M IAddConfiguration3(String Name, String Comment, String AlternateName, Int32 Options) -> Configuration
+  M EditConfiguration3(String Name, String NewName, String Comment, String AlternateName, Int32 Options) -> Boolean
+  M GetPointLightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed, Double X, Double Y, Double Z) -> Boolean
+  M SetDirectionLightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed, Double X, Double Y, Double Z) -> Boolean
+  M GetDirectionLightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed, Double X, Double Y, Double Z) -> Boolean
+  M SetSpotlightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed, Double Posx, Double Posy, Double Posz, Double Targetx, Double Targety, Double Targetz, Double ConeAngle) -> Boolean
+  M GetSpotlightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed, Double X, Double Y, Double Z, Double Targetx, Double Targety, Double Targetz, Double ConeAngle) -> Boolean
+  M SplitOpenSegment(Double X, Double Y, Double Z) -> Void
+  M AutoInferToggle() -> Void
+  M SketchRectangleAtAnyAngle(Double Val1, Double Val2, Double Z1, Double Val3, Double Val4, Double Z2, Double Val3x, Double Val3y, Double Z3, Boolean Val5) -> Void
+  M CreateCircularSketchStepAndRepeat(Double ArcRadius, Double ArcAngle, Int32 PatternNum, Double PatternSpacing, Boolean PatternRotate, String DeleteInstances) -> Boolean
+  M SplitClosedSegment(Double X0, Double Y0, Double Z0, Double X1, Double Y1, Double Z1) -> Void
+  M IsLightLockedToModel(Int32 LightId) -> Boolean
+  M LockLightToModel(Int32 LightId, Boolean Fix) -> Boolean
+  M FeatureFillet3(Double R1, Boolean Propagate, Int32 Ftyp, Boolean VarRadTyp, Int32 OverflowType, Int32 NRadii, Object Radii, Boolean UseHelpPoint, Boolean UseTangentHoldLine) -> Int32
+  M IFeatureFillet3(Double R1, Boolean Propagate, Int32 Ftyp, Boolean VarRadTyp, Int32 OverflowType, Int32 NRadii, Double Radii, Boolean UseHelpPoint, Boolean UseTangentHoldLine) -> Int32
+  M InsertConnectionPoint() -> Void
+  M InsertRoutePoint() -> Void
+  M FeatureBossThicken2(Double Thickness, Int32 Direction, Int32 FaceIndex, Boolean FillVolume) -> Void
+  M FeatureCutThicken2(Double Thickness, Int32 Direction, Int32 FaceIndex, Boolean FillVolume) -> Void
+  M GetConfigurationByName(String Name) -> Object
+  M IGetConfigurationByName(String Name) -> Configuration
+  M CreatePoint2(Double PointX, Double PointY, Double PointZ) -> Object
+  M ICreatePoint2(Double PointX, Double PointY, Double PointZ) -> SketchPoint
+  M CreateLine2(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z) -> Object
+  M ICreateLine2(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z) -> SketchSegment
+  M GetActiveSketch2() -> Object
+  M IGetActiveSketch2() -> Sketch
+  M DrawLightIcons() -> Void
+  M GetLayerManager() -> Object
+  M IGetLayerManager() -> LayerMgr
+  M CreateCircle2(Double XC, Double YC, Double Zc, Double Xp, Double Yp, Double Zp) -> Object
+  M ICreateCircle2(Double XC, Double YC, Double Zc, Double Xp, Double Yp, Double Zp) -> SketchSegment
+  M CreateCircleByRadius2(Double XC, Double YC, Double Zc, Double Radius) -> Object
+  M ICreateCircleByRadius2(Double XC, Double YC, Double Zc, Double Radius) -> SketchSegment
+  M CreateArc2(Double XC, Double YC, Double Zc, Double Xp1, Double Yp1, Double Zp1, Double Xp2, Double Yp2, Double Zp2, Int16 Direction) -> Object
+  M ICreateArc2(Double XC, Double YC, Double Zc, Double Xp1, Double Yp1, Double Zp1, Double Xp2, Double Yp2, Double Zp2, Int16 Direction) -> SketchSegment
+  M CreateEllipse2(Double CenterX, Double CenterY, Double CenterZ, Double MajorX, Double MajorY, Double MajorZ, Double MinorX, Double MinorY, Double MinorZ) -> Object
+  M ICreateEllipse2(Double CenterX, Double CenterY, Double CenterZ, Double MajorX, Double MajorY, Double MajorZ, Double MinorX, Double MinorY, Double MinorZ) -> SketchSegment
+  M CreateEllipticalArc2(Double CenterX, Double CenterY, Double CenterZ, Double MajorX, Double MajorY, Double MajorZ, Double MinorX, Double MinorY, Double MinorZ, Double StartX, Double StartY, Double StartZ, Double EndX, Double EndY, Double EndZ) -> Object
+  M ICreateEllipticalArc2(Double CenterX, Double CenterY, Double CenterZ, Double MajorX, Double MajorY, Double MajorZ, Double MinorX, Double MinorY, Double MinorZ, Double StartX, Double StartY, Double StartZ, Double EndX, Double EndY, Double EndZ) -> SketchSegment
+  M CreateSpline(Object PointData) -> Object
+  M ICreateSpline(Int32 PointCount, Double PointData) -> SketchSegment
+  M ViewZoomtofit2() -> Void
+  M SetInferenceMode(Boolean InferenceMode) -> Void
+  M GetInferenceMode() -> Boolean
+  M SetTitle2(String NewTitle) -> Boolean
+  M SketchFillet2(Double Rad, Int16 ConstrainedCorners) -> Boolean
+  M IsTessellationValid() -> Boolean
+  M EditRoute() -> Void
+  M FileReload() -> Void
+  M GetDesignTable() -> Object
+  M IGetDesignTable() -> DesignTable
+  M GetEntityName(Object Entity) -> String
+  M IGetEntityName(Entity Entity) -> String
+  M IGetNext() -> ModelDoc2
+  M ShowConfiguration2(String ConfigurationName) -> Boolean
+  M AddConfiguration2(String Name, String Comment, String AlternateName, Boolean SuppressByDefault, Boolean HideByDefault, Boolean MinFeatureManager, Boolean InheritProperties, UInt32 Flags) -> Boolean
+  M DeleteConfiguration2(String ConfigurationName) -> Boolean
+  M EditConfiguration2(String Name, String NewName, String Comment, String AlternateName, Boolean SuppressByDefault, Boolean HideByDefault, Boolean MinFeatureManager, Boolean InheritProperties, UInt32 Flags) -> Boolean
+  M CreateSplineByEqnParams(Object ParamsIn) -> Object
+  M ICreateSplineByEqnParams(Int32 PropArray, Double KnotsArray, Double CntrlPntCoordArray) -> SketchSegment
+  M CreateFeatureMgrView2(Int32 Bitmap, String ToolTip) -> Object
+  M ICreateFeatureMgrView2(Int32 Bitmap, String ToolTip) -> FeatMgrView
+  M AddFeatureMgrView2(Int32 Bitmap, Int32 AppView, String ToolTip) -> Boolean
+  M FeatureCut3(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Int32 KeepPieceIndex) -> Void
+  M GetFirstAnnotation2() -> Object
+  M IGetFirstAnnotation2() -> Annotation
+  M InsertExtendSurface(Boolean ExtendLinear, Int32 EndCondition, Double Distance) -> Void
+  M InsertTangencySurface(Boolean OneSide, Boolean IsFlip) -> Void
+  M CreateSplinesByEqnParams(Object ParamsIn) -> Object
+  M ICreateSplinesByEqnParams(Int32 PropArray, Double KnotsArray, Double CntrlPntCoordArray) -> EnumSketchSegments
+  M CreateClippedSplines(Object ParamsIn, Double X1, Double Y1, Double X2, Double Y2) -> Object
+  M ICreateClippedSplines(Int32 PropArray, Double KnotsArray, Double CntrlPntCoordArray, Double X1, Double Y1, Double X2, Double Y2) -> EnumSketchSegments
+  M EditSuppress2() -> Boolean
+  M EditUnsuppress2() -> Boolean
+  M EditUnsuppressDependent2() -> Boolean
+  M EditRollback2() -> Boolean
+  M HideDimension() -> Void
+  M ShowFeatureDimensions() -> Void
+  M HideFeatureDimensions() -> Void
+  M Sketch3DIntersections() -> Void
+  M FeatureFillet4(Double R1, Boolean Propagate, Boolean UniformRadius, Int32 Ftyp, Boolean VarRadTyp, Int32 OverflowType, Int32 NRadii, Object Radii, Boolean UseHelpPoint, Boolean UseTangentHoldLine, Boolean CornerType, Int32 SetbackDistCount, Object SetBackDistances) -> Int32
+  M IFeatureFillet4(Double R1, Boolean Propagate, Boolean UniformRadius, Int32 Ftyp, Boolean VarRadTyp, Int32 OverflowType, Int32 NRadii, Double Radii, Boolean UseHelpPoint, Boolean UseTangentHoldLine, Boolean CornerType, Int32 SetbackDistCount, Double SetBackDistances) -> Int32
+  M InsertDeleteFace() -> Void
+  M GetDependencies2(Boolean Traverseflag, Boolean Searchflag, Boolean AddReadOnlyInfo) -> Object
+  M IGetDependencies2(Boolean Traverseflag, Boolean Searchflag, Boolean AddReadOnlyInfo) -> String
+  M IGetNumDependencies2(Boolean Traverseflag, Boolean Searchflag, Boolean AddReadOnlyInfo) -> Int32
+  M InsertScale(Double ScaleFactor_x, Double ScaleFactor_y, Double ScaleFactor_z, Boolean IsUniform, Int32 ScaleType) -> Void
+  M LockAllExternalReferences() -> Void
+  M UnlockAllExternalReferences() -> Void
+  M BreakAllExternalReferences() -> Void
+  M EditDimensionProperties(Int32 TolType, Double TolMax, Double TolMin, String TolMaxFit, String TolMinFit, Boolean UseDocPrec, Int32 Precision, Int32 ArrowsIn, Boolean UseDocArrows, Int32 Arrow1, Int32 Arrow2) -> Boolean
+  M SketchPolygon(Double XCenter, Double YCenter, Double XEdge, Double YEdge, Int32 NSides, Boolean BInscribed) -> Boolean
+  M GetBlockingState() -> Int32
+  M CreateFeatureMgrView3(Int32 Bitmap, String ToolTip, Int32 WhichPane) -> Object
+  M ICreateFeatureMgrView3(Int32 Bitmap, String ToolTip, Int32 WhichPane) -> FeatMgrView
+  M AddFeatureMgrView3(Int32 Bitmap, Int32 AppView, String ToolTip, Int32 WhichPane) -> Boolean
+  M CreatePlaneAtOffset2(Double Val, Boolean FlipDir) -> Object
+  M ICreatePlaneAtOffset2(Double Val, Boolean FlipDir) -> RefPlane
+  M CreatePlaneAtAngle2(Double Val, Boolean FlipDir) -> Object
+  M ICreatePlaneAtAngle2(Double Val, Boolean FlipDir) -> RefPlane
+  M CreatePlaneThru3Points2() -> Object
+  M ICreatePlaneThru3Points2() -> RefPlane
+  M CreatePlanePerCurveAndPassPoint2(Boolean OrigAtCurve) -> Object
+  M ICreatePlanePerCurveAndPassPoint2(Boolean OrigAtCurve) -> RefPlane
+  M CreatePlaneAtSurface2(Int32 InterIndex, Boolean ProjOpt, Boolean ReverseDir, Boolean NormalPlane, Double Angle) -> Object
+  M ICreatePlaneAtSurface2(Int32 InterIndex, Boolean ProjOpt, Boolean ReverseDir, Boolean NormalPlane, Double Angle) -> RefPlane
+  M GetUserPreferenceIntegerValue(Int32 UserPreferenceValue) -> Int32
+  M SetUserPreferenceIntegerValue(Int32 UserPreferenceValue, Int32 Value) -> Boolean
+  M GetUserPreferenceTextFormat(Int32 UserPreferenceValue) -> Object
+  M IGetUserPreferenceTextFormat(Int32 UserPreferenceValue) -> TextFormat
+  M SetUserPreferenceTextFormat(Int32 UserPreferenceValue, Object Value) -> Boolean
+  M ISetUserPreferenceTextFormat(Int32 UserPreferenceValue, TextFormat Value) -> Boolean
+  M InsertRib2(Boolean Is2Sided, Boolean ReverseThicknessDir, Double Thickness, Int32 ReferenceEdgeIndex, Boolean ReverseMaterialDir, Boolean IsDrafted, Boolean DraftOutward, Double DraftAngle, Boolean IsNormToSketch) -> Void
+  M InsertObjectFromFile(String FilePath, Boolean CreateLink, Double Xx, Double Yy, Double Zz) -> Boolean
+  M InspectCurvature() -> Void
+  M RemoveInspectCurvature() -> Void
+  M InsertDatumTag2() -> Object
+  M IInsertDatumTag2() -> DatumTag
+  M ActivateFeatureMgrView(Int32 AppView) -> Int32
+  M FeatureSketchDrivenPattern(Boolean UseCentroid) -> Void
+  M HideShowBodies() -> Void
+  M HideSolidBody() -> Void
+  M ShowSolidBody() -> Void
+  M InsertFramePoint(Double Xx, Double Yy, Double Zz) -> Void
+  M LockFramePoint() -> Void
+  M UnlockFramePoint() -> Void
+  M InsertGtol() -> Object
+  M IInsertGtol() -> Gtol
+  M GetSceneBkgDIB() -> Int32
+  M InsertHatchedFace() -> Void
+  M GetColorTable() -> Object
+  M IGetColorTable() -> ColorTable
+  M InsertSweepRefSurface2(Boolean Propagate, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational, Int16 StartMatchingType, Int16 EndMatchingType) -> Void
+  M InsertProtrusionSwept3(Boolean Propagate, Boolean Alignment, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational, Int16 StartMatchingType, Int16 EndMatchingType) -> Void
+  M InsertCutSwept3(Boolean Propagate, Boolean Alignment, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational, Int16 StartMatchingType, Int16 EndMatchingType) -> Void
+  M IsOpenedViewOnly() -> Boolean
+  M IsOpenedReadOnly() -> Boolean
+  M ViewZoomToSelection() -> Void
+  M FeatureBossThicken(Double Thickness, Int32 Direction, Int32 FaceIndex) -> Void
+  M FeatureCutThicken(Double Thickness, Int32 Direction, Int32 FaceIndex) -> Void
+  M InsertAxis() -> Boolean
+  M EditUndo(UInt32 NSteps) -> Void
+  M SelectMidpoint() -> Void
+  M ISketchSplineByEqnParams(Int32 PropArray, Double KnotsArray, Double CntrlPntCoordArray) -> Int32
+  M VersionHistory() -> Object
+  M IVersionHistory() -> String
+  M IGetVersionHistoryCount() -> Int32
+  M Rebuild(Int32 Options) -> Void
+  M InsertFeatureShellAddThickness(Double Thickness) -> Void
+  M InsertOffsetSurface(Double Thickness, Boolean Reverse) -> Void
+  M SimplifySpline(Double ToleranceIn) -> Void
+  M get_SummaryInfo(Int32 FieldId) -> String
+  M set_SummaryInfo(Int32 FieldId, String Retval) -> Void
+  M get_CustomInfo(String FieldName) -> String
+  M set_CustomInfo(String FieldName, String Retval) -> Void
+  M GetCustomInfoCount() -> Int32
+  M GetCustomInfoType(String FieldName) -> String
+  M GetCustomInfoNames() -> Object
+  M IGetCustomInfoNames() -> String
+  M AddCustomInfo(String FieldName, String FieldType, String FieldValue) -> Boolean
+  M DeleteCustomInfo(String FieldName) -> Boolean
+  M PrintOut2(Int32 FromPage, Int32 ToPage, Int32 NumCopies, Boolean Collate, String Printer, Double Scale, Boolean PrintToFile, String PtfName) -> Void
+  M SetReadOnlyState(Boolean SetReadOnly) -> Boolean
+  M InsertFamilyTableOpen(String FileName) -> Boolean
+  M MultiSelectByRay(Object DoubleInfoIn, Int32 TypeWanted, Boolean Append) -> Boolean
+  M IMultiSelectByRay(Double PointIn, Double VectorIn, Double RadiusIn, Int32 TypeWanted, Boolean Append) -> Boolean
+  M InsertNewNote3(String UpperText, Boolean NoLeader, Boolean BentLeader, Int16 ArrowStyle, Int16 LeaderSide, Double Angle, Int16 BalloonStyle, Int16 BalloonFit, Boolean SmartArrow) -> Void
+  M InsertWeldSymbol2(String Dim1, String Symbol, String Dim2, Boolean Symmetric, Boolean FieldWeld, Boolean ShowOtherSide, Boolean DashOnTop, Boolean Peripheral, Boolean HasProcess, String ProcessValue) -> Void
+  M InsertSurfaceFinishSymbol2(Int32 SymType, Int32 LeaderType, Double LocX, Double LocY, Double LocZ, Int32 LaySymbol, Int32 ArrowType, String MachAllowance, String OtherVals, String ProdMethod, String SampleLen, String MaxRoughness, String MinRoughness, String RoughnessSpacing) -> Boolean
+  M SaveSilent() -> Int32
+  M SaveAsSilent(String NewName, Boolean SaveAsCopy) -> Int32
+  M AddCustomInfo2(String FieldName, Int32 FieldType, String FieldValue) -> Boolean
+  M GetCustomInfoType2(String FieldName) -> Int32
+  M InsertRefPoint() -> Boolean
+  M FeatureFillet2(Double R1, Boolean Propagate, Boolean Ftyp, Boolean VarRadTyp, Int32 OverflowType, Int32 NRadii, Object Radii) -> Int32
+  M IFeatureFillet2(Double R1, Boolean Propagate, Boolean Ftyp, Boolean VarRadTyp, Int32 OverflowType, Int32 NRadii, Double Radii) -> Int32
+  M GetFirstAnnotation() -> Object
+  M IGetFirstAnnotation() -> Annotation
+  M InsertCoordinateSystem(Boolean XFlippedIn, Boolean YFlippedIn, Boolean ZFlippedIn) -> Boolean
+  M GetToolbarVisibility(Int32 Toolbar) -> Boolean
+  M SetToolbarVisibility(Int32 Toolbar, Boolean Visibility) -> Void
+  M ViewDispCoordinateSystems() -> Void
+  M ViewDispTempRefaxes() -> Void
+  M ViewDispRefPoints() -> Void
+  M ViewDispOrigins() -> Void
+  M GetCoordinateSystemXformByName(String NameIn) -> Object
+  M IGetCoordinateSystemXformByName(String NameIn) -> Double
+  M GetCurrentCoordinateSystemName() -> String
+  M EnumModelViews() -> EnumModelViews
+  M InsertCompositeCurve() -> Boolean
+  M SketchParabola(Double Val1, Double Val2, Double Z1, Double Val3, Double Val4, Double Z2, Double Val5, Double Val6, Double Z3, Double Val7, Double Val8, Double Z4) -> Void
+  M InsertRadiateSurface(Double Distance, Boolean FlipDir, Boolean TangentPropagate) -> Void
+  M InsertSewRefSurface() -> Void
+  M InsertShape(Int32 PressureOn, Int32 TangentsOn, Double PressureGain, Double TangentGain, Double CurveSpringGain, Double Alpha, Double Beta, Double Gamma, Double Delta, Int32 Degree, Int32 Split, Int32 Tuning) -> Int32
+  M InsertMfDraft2(Double Angle, Boolean FlipDir, Boolean IsEdgeDraft, Int32 PropType, Boolean StepDraft) -> Void
+  M GetConfigurationCount() -> Int32
+  M GetConfigurationNames() -> Object
+  M IGetConfigurationNames(Int32 Count[out]) -> String
+  M FeatureCut2(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Int32 KeepPieceIndex) -> Void
+  M InsertCutSurface(Boolean Flip, Int32 KeepPieceIndex) -> Void
+  M GetDetailingDefaults() -> Object
+  M IGetDetailingDefaults() -> DetailingDefaults
+  M ListExternalFileReferencesCount(Boolean UseSearchRules) -> Int32
+  M ListExternalFileReferences(Boolean UseSearchRules) -> Object
+  M IListExternalFileReferences(Boolean UseSearchRules, Int32 NumRefs) -> String
+  M SketchSplineByEqnParams2(Object ParamsIn) -> Boolean
+  M GetFirstModelView() -> Object
+  M IGetFirstModelView() -> ModelView
+  M InsertPlanarRefSurface() -> Boolean
+  M GetNext() -> Object
+  M GetSaveFlag() -> Boolean
+  M AddCustomInfo3(String Configuration, String FieldName, Int32 FieldType, String FieldValue) -> Boolean
+  M get_CustomInfo2(String Configuration, String FieldName) -> String
+  M set_CustomInfo2(String Configuration, String FieldName, String Retval) -> Void
+  M DeleteCustomInfo2(String Configuration, String FieldName) -> Boolean
+  M GetCustomInfoCount2(String Configuration) -> Int32
+  M GetCustomInfoNames2(String Configuration) -> Object
+  M IGetCustomInfoNames2(String Configuration) -> String
+  M GetCustomInfoType3(String Configuration, String FieldName) -> Int32
+  M GetConsiderLeadersAsLines() -> Boolean
+  M SetConsiderLeadersAsLines(Boolean LeadersAsLines) -> Boolean
+  M InsertRevolvedRefSurface(Double Angle, Boolean ReverseDir, Double Angle2, Int32 RevType) -> Void
+  M GetBendState() -> Int32
+  M SetBendState(Int32 BendState) -> Int32
+  M get_ShowFeatureErrorDialog() -> Boolean
+  M set_ShowFeatureErrorDialog(Boolean Retval) -> Void
+  M ClearUndoList() -> Void
+  M GetFeatureManagerWidth() -> Int32
+  M SetFeatureManagerWidth(Int32 Width) -> Int32
+  M InsertProjectedSketch2(Int32 Reverse) -> Object
+  M IInsertProjectedSketch2(Int32 Reverse) -> Feature
+  M GetFeatureCount() -> Int32
+  M FeatureByPositionReverse(Int32 Num) -> Object
+  M IFeatureByPositionReverse(Int32 Num) -> Feature
+  M RayIntersections(Object BodiesIn, Object BasePointsIn, Object VectorsIn, Int32 Options, Double HitRadius, Double Offset) -> Int32
+  M IRayIntersections(Body2 BodiesIn, Int32 NumBodies, Double BasePointsIn, Double VectorsIn, Int32 NumRays, Int32 Options, Double HitRadius, Double Offset) -> Int32
+  M GetRayIntersectionsPoints() -> Object
+  M IGetRayIntersectionsPoints() -> Double
+  M GetRayIntersectionsTopology() -> Object
+  M IGetRayIntersectionsTopology() -> Object
+  M EditSeedFeat() -> Void
+  M EditSuppress() -> Boolean
+  M EditUnsuppress() -> Boolean
+  M EditUnsuppressDependent() -> Boolean
+  M EditRollback() -> Boolean
+  M Save2(Boolean Silent) -> Int32
+  M SaveAs2(String NewName, Int32 SaveAsVersion, Boolean SaveAsCopy, Boolean Silent) -> Int32
+  M SetPopupMenuMode(Int32 ModeIn) -> Void
+  M GetPopupMenuMode() -> Int32
+  M CloseFamilyTable() -> Void
+  M CreatePlaneAtSurface(Int32 InterIndex, Boolean ProjOpt, Boolean ReverseDir, Boolean NormalPlane, Double Angle) -> Void
+  M SketchOffset(Double Offset, Boolean ContourMode) -> Void
+  M CreateLinearSketchStepAndRepeat(Int32 NumX, Int32 NumY, Double SpacingX, Double SpacingY, Double AngleX, Double AngleY, String DeleteInstances) -> Boolean
+  M SetAmbientLightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed) -> Boolean
+  M GetAmbientLightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed) -> Boolean
+  M SetPointLightProperties(String Name, Double Ambient, Double Diffuse, Double Specular, Int32 Colour, Boolean Enabled, Boolean Fixed, Double X, Double Y, Double Z) -> Boolean
+  M IGet3rdPartyStorage(String StringIn, Boolean IsStoring) -> Object
+  M DeleteFeatureMgrView(Int32 AppView) -> Void
+  M GetMassProperties() -> Object
+  M IGetMassProperties(Double MPropsData) -> Boolean
+  M GetLightSourceCount() -> Int32
+  M GetLightSourceIdFromName(String LightName) -> Int32
+  M SetNextSelectionGroupId(Int32 ID) -> Void
+  M ISetNextSelectionGroupId(Int32 ID) -> Void
+  M InsertMidSurfaceExt(Double Placement, Boolean KnitFlag) -> Object
+  M IInsertMidSurfaceExt(Double Placement, Boolean KnitFlag) -> MidSurface2
+  M ICreatePlaneFixed(Double P1, Double P2, Double P3, Boolean UseGlobal) -> Void
+  M SelectByMark(String SelID, String SelParams, Double X, Double Y, Double Z, Int32 Mark) -> Boolean
+  M AndSelectByMark(String SelID, String SelParams, Double X, Double Y, Double Z, Int32 Mark) -> Boolean
+  M GetDependencies(Int32 Traverseflag, Int32 Searchflag) -> Object
+  M IGetDependencies(Int32 Traverseflag, Int32 Searchflag) -> String
+  M GetNumDependencies(Int32 Traverseflag, Int32 Searchflag) -> Int32
+  M IGetNumDependencies(Int32 Traverseflag, Int32 Searchflag) -> Int32
+  M FirstFeature() -> Object
+  M IFirstFeature() -> Feature
+  M UnderiveSketch() -> Void
+  M DeriveSketch() -> Void
+  M IsExploded() -> Boolean
+  M DeleteSelection(Boolean ConfirmFlag) -> Boolean
+  M DeleteNamedView(String ViewName) -> Boolean
+  M SetLightSourceName(Int32 ID, String NewName) -> Boolean
+  M Insert3DSplineCurve(Boolean CurveClosed) -> Void
+  M SetLightSourcePropertyValuesVB(String IdName, Int32 LType, Double Diff, Int32 RgbColor, Double Dist, Double DirX, Double DirY, Double DirZ, Double SpotDirX, Double SpotDirY, Double SpotDirZ, Double SpotAngle, Double FallOff0, Double FallOff1, Double FallOff2, Double Ambient, Double Specular, Double SpotExponent, Boolean BDisable) -> Boolean
+  M ICreateFeatureMgrView(Int32 Bitmap) -> FeatMgrView
+  M SelectedEdgeProperties(String EdgeName) -> Boolean
+  M SelectedFaceProperties(Int32 RgbColor, Double Ambient, Double Diffuse, Double Specular, Double Shininess, Double Transparency, Double Emission, Boolean UsePartProps, String FaceName) -> Boolean
+  M SelectedFeatureProperties(Int32 RgbColor, Double Ambient, Double Diffuse, Double Specular, Double Shininess, Double Transparency, Double Emission, Boolean UsePartProps, Boolean Suppressed, String FeatureName) -> Boolean
+  M InsertSplitLineSil() -> Void
+  M InsertSplitLineProject(Boolean IsDirectional, Boolean FlipDir) -> Void
+  M InsertRib(Boolean Is2Sided, Boolean ReverseThicknessDir, Double Thickness, Int32 ReferenceEdgeIndex, Boolean ReverseMaterialDir, Boolean IsDrafted, Boolean DraftOutward, Double DraftAngle) -> Void
+  M AddRadialDimension(Double X, Double Y, Double Z) -> Boolean
+  M AddDiameterDimension(Double X, Double Y, Double Z) -> Boolean
+  M GetModelViewNames() -> Object
+  M IGetModelViewNames() -> String
+  M GetModelViewCount() -> Int32
+  M GetUserPreferenceDoubleValue(Int32 UserPreferenceValue) -> Double
+  M SetUserPreferenceDoubleValue(Int32 UserPreferenceValue, Double Value) -> Boolean
+  M ViewDisplayCurvature() -> Void
+  M Scale() -> Void
+  M AddIns() -> Void
+  M InsertCurveFile(String FileName) -> Boolean
+  M InsertCurveFileBegin() -> Void
+  M InsertCurveFilePoint(Double X, Double Y, Double Z) -> Boolean
+  M InsertCurveFileEnd() -> Boolean
+  M ChangeSketchPlane() -> Boolean
+  M ViewOrientationUndo() -> Void
+  M PrintOut(Int32 FromPage, Int32 ToPage, Int32 NumCopies, Boolean Collate, String Printer, Double Scale, Boolean PrintToFile) -> Void
+  M SketchOffsetEntities(Double Offset, Boolean Flip) -> Void
+  M InsertLibraryFeature(String LibFeatPartNameIn) -> Void
+  M SketchModifyTranslate(Double StartX, Double StartY, Double EndX, Double EndY) -> Void
+  M SketchModifyRotate(Double CenterX, Double CenterY, Double Angle) -> Void
+  M SketchModifyFlip(Int32 AxisFlag) -> Void
+  M SketchModifyScale(Double ScaleFactor) -> Boolean
+  M GetActiveConfiguration() -> Object
+  M IGetActiveConfiguration() -> Configuration
+  M GetUserPreferenceToggle(Int32 UserPreferenceToggle) -> Boolean
+  M SetUserPreferenceToggle(Int32 UserPreferenceValue, Boolean OnFlag) -> Boolean
+  M InsertSweepRefSurface(Boolean Propagate, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational) -> Void
+  M InsertLoftRefSurface(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational) -> Void
+  M InsertProtrusionSwept2(Boolean Propagate, Boolean Alignment, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational) -> Void
+  M InsertProtrusionBlend2(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational) -> Void
+  M InsertCutSwept2(Boolean Propagate, Boolean Alignment, Int16 TwistCtrlOption, Boolean KeepTangency, Boolean ForceNonRational) -> Void
+  M InsertCutBlend2(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational) -> Void
+  M IsEditingSelf() -> Boolean
+  M ShowNamedView2(String VName, Int32 ViewId) -> Void
+  M InsertDome(Double Height, Boolean ReverseDir, Boolean DoEllipticSurface) -> Void
+  M get_MaterialUserName() -> String
+  M set_MaterialUserName(String Retval) -> Void
+  M get_MaterialIdName() -> String
+  M set_MaterialIdName(String Retval) -> Void
+  M get_MaterialPropertyValues() -> Object
+  M set_MaterialPropertyValues(Object Retval) -> Void
+  M get_IMaterialPropertyValues() -> Double
+  M set_IMaterialPropertyValues(Double Retval) -> Void
+  M AddPropertyExtension(Object PropertyExtension) -> Int32
+  M GetPropertyExtension(Int32 ID) -> Object
+  M ResetPropertyExtension() -> Void
+  M GetUpdateStamp() -> Int32
+  M ViewZoomTo2(Double X1, Double Y1, Double Z1, Double X2, Double Y2, Double Z2) -> Void
+  M ScreenRotate() -> Void
+  M get_PrintSetup(Int32 SetupType) -> Int16
+  M set_PrintSetup(Int32 SetupType, Int16 SetupValue) -> Void
+  M GraphicsRedraw2() -> Void
+  M InsertCosmeticThread(Int16 Type, Double Depth, Double Length, String Note) -> Void
+  M HideCosmeticThread() -> Void
+  M ShowCosmeticThread() -> Void
+  M SimpleHole2(Double Dia, Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2) -> Void
+  M IRelease3rdPartyStorage(String StringIn) -> Void
+  M FeatureRevolve2(Double Angle, Boolean ReverseDir, Double Angle2, Int32 RevType, Int32 Options) -> Int32
+  M FeatureRevolveCut2(Double Angle, Boolean ReverseDir, Double Angle2, Int32 RevType, Int32 Options) -> Int32
+  M SetSaveFlag() -> Void
+  M GetExternalReferenceName() -> String
+  M SelectByRay(Object DoubleInfoIn, Int32 TypeWanted) -> Boolean
+  M ISelectByRay(Double PointIn, Double VectorIn, Double RadiusIn, Int32 TypeWanted) -> Boolean
+  M SetSceneBkgDIB(Int32 L_dib) -> Void
+  M get_SceneBkgImageFileName() -> String
+  M set_SceneBkgImageFileName(String Retval) -> Void
+  M InsertBkgImage(String NewName) -> Void
+  M DeleteBkgImage() -> Void
+  M InsertSplinePoint(Double X, Double Y, Double Z) -> Void
+  M InsertLoftRefSurface2(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational, Double TessToleranceFactor, Int16 StartMatchingType, Int16 EndMatchingType) -> Void
+  M InsertProtrusionBlend3(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational, Double TessToleranceFactor, Int16 StartMatchingType, Int16 EndMatchingType) -> Void
+  M InsertCutBlend3(Boolean Closed, Boolean KeepTangency, Boolean ForceNonRational, Double TessToleranceFactor, Int16 StartMatchingType, Int16 EndMatchingType) -> Void
+  M AlignDimensions() -> Void
+  M BreakDimensionAlignment() -> Void
+  M SketchFillet1(Double Rad) -> Void
+  M FeatureChamferType(Int16 ChamferType, Double Width, Double Angle, Boolean Flip, Double OtherDist, Double VertexChamDist1, Double VertexChamDist2, Double VertexChamDist3) -> Void
+  M FeatureCutThin(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Double Thk1, Double Thk2, Double EndThk, Int32 RevThinDir, Int32 CapEnds, Boolean AddBends, Double BendRad) -> Void
+  M FeatureBossThin(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2, Double Thk1, Double Thk2, Double EndThk, Int32 RevThinDir, Int32 CapEnds, Boolean AddBends, Double BendRad) -> Void
+  M InsertDatumTargetSymbol(String Datum1, String Datum2, String Datum3, Int16 AreaStyle, Boolean AreaOutside, Double Value1, Double Value2, String ValueStr1, String ValueStr2, Boolean ArrowsSmart, Int16 ArrowStyle, Int16 LeaderLineStyle, Boolean LeaderBent, Boolean ShowArea, Boolean ShowSymbol) -> Boolean
+  M EditDatumTargetSymbol(String Datum1, String Datum2, String Datum3, Int16 AreaStyle, Boolean AreaOutside, Double Value1, Double Value2, String ValueStr1, String ValueStr2, Boolean ArrowsSmart, Int16 ArrowStyle, Int16 LeaderLineStyle, Boolean LeaderBent, Boolean ShowArea, Boolean ShowSymbol) -> Boolean
+  M InsertBOMBalloon() -> Void
+  M FeatureReferenceCurve(Int32 NumOfCurves, Object BaseCurves, Boolean Merge, String FromFileName, Int32 ErrorCode[out]) -> Object
+  M IFeatureReferenceCurve(Int32 NumOfCurves, Curve BaseCurves, Boolean Merge, String FromFileName, Int32 ErrorCode[out]) -> ReferenceCurve
+  M FontBold(Boolean Bold) -> Void
+  M FontItalic(Boolean Italic) -> Void
+  M FontUnderline(Boolean Underline) -> Void
+  M FontFace(String Face) -> Void
+  M FontPoints(Int16 Points) -> Void
+  M FontUnits(Double Units) -> Void
+  M SketchSplineByEqnParams(Object ParamsIn) -> Boolean
+  M AlignParallelDimensions() -> Void
+  M SetBlockingState(Int32 StateIn) -> Void
+  M ResetBlockingState() -> Void
+  M InsertPoint() -> Void
+  M InsertFamilyTableNew() -> Void
+  M Dummy1() -> Void
+  M InsertFamilyTableEdit() -> Void
+  M Dummy2() -> Void
+  M ToolsMacro() -> Void
+  M ToolsGrid() -> Void
+  M SketchCenterline() -> Void
+  M SketchAlign() -> Void
+  M SketchArc() -> Void
+  M SketchTangentArc() -> Void
+  M SketchCircle() -> Void
+  M SketchUndo() -> Void
+  M UserPreferences() -> Void
+  M Lights() -> Void
+  M SketchConstrainCoincident() -> Void
+  M SketchConstrainConcentric() -> Void
+  M SketchConstrainPerp() -> Void
+  M SketchConstrainTangent() -> Void
+  M SketchConstrainParallel() -> Void
+  M SketchUseEdge() -> Void
+  M SketchUseEdgeCtrline() -> Void
+  M SketchMirror() -> Void
+  M Save() -> Void
+  M Close() -> Void
+  M ViewDispRefaxes() -> Void
+  M ViewDispRefplanes() -> Void
+  M InsertSketch() -> Void
+  M InsertProtrusionSwept(Boolean Propagate, Boolean Alignment, Boolean KeepNormalConstant) -> Void
+  M InsertProtrusionBlend(Boolean Closed) -> Void
+  M ToolsMassProps() -> Void
+  M PropertySheet() -> Void
+  M BlankRefGeom() -> Void
+  M UnBlankRefGeom() -> Void
+  M EditDelete() -> Void
+  M InsertProjectedSketch() -> Void
+  M CreatePlaneFixed(Object P1, Object P2, Object P3, Boolean UseGlobal) -> Boolean
+  M Dummy5() -> Void
+  M Dummy6() -> Void
+  M DebugCheckBody() -> Void
+  M Dummy8() -> Void
+  M DimPreferences() -> Void
+  M UnblankSketch() -> Void
+  M EditSketchOrSingleSketchFeature() -> Void
+  M DebugCheckIgesGeom() -> Void
+  M BlankSketch() -> Void
+  M GetDefaultTextHeight() -> Double
+  M IsActive(String CompStr) -> Boolean
+  M CreateEllipse(Object Center, Object Major, Object Minor) -> Boolean
+  M CreateEllipseVB(Double CenterX, Double CenterY, Double CenterZ, Double MajorX, Double MajorY, Double MajorZ, Double MinorX, Double MinorY, Double MinorZ) -> Boolean
+  M CreateEllipticalArcByCenter(Object Center, Object Major, Object Minor, Object Start, Object End) -> Boolean
+  M CreateEllipticalArcByCenterVB(Double CenterX, Double CenterY, Double CenterZ, Double MajorX, Double MajorY, Double MajorZ, Double MinorX, Double MinorY, Double MinorZ, Double StartX, Double StartY, Double StartZ, Double EndX, Double EndY, Double EndZ) -> Boolean
+  M GetActiveSketch() -> Object
+  M IGetActiveSketch() -> Sketch
+  M GetTessellationQuality() -> Int32
+  M SetTessellationQuality(Int32 QualityNum) -> Void
+  M Parameter(String StringIn) -> Object
+  M IParameter(String StringIn) -> Dimension
+  M SelectByID(String SelID, String SelParams, Double X, Double Y, Double Z) -> Boolean
+  M AndSelectByID(String SelID, String SelParams, Double X, Double Y, Double Z) -> Boolean
+  M Insert3DSketch() -> Void
+  M GetLightSourceName(Int32 ID) -> String
+  M AddLightSource(String IdName, Int32 LTyp, String UserName) -> Boolean
+  M AddLightSourceExtProperty(Int32 ID, Object PropertyExtension) -> Int32
+  M ResetLightSourceExtProperty(Int32 ID) -> Void
+  M DeleteLightSource(Int32 ID) -> Void
+  M GetLightSourceExtProperty(Int32 ID, Int32 PropertyId) -> Object
+  M AddLightToScene(String LpszNewValue) -> Int32
+  M AddSceneExtProperty(Object PropertyExtension) -> Int32
+  M ResetSceneExtProperty() -> Void
+  M GetSceneExtProperty(Int32 PropertyId) -> Object
+  M FileSummaryInfo() -> Void
+  M GetGridSettings() -> Object
+  M ToolsSketchTranslate() -> Void
+  M ToolsDistance() -> Void
+  M SkToolsAutoConstr() -> Void
+  M ToolsSketchScale() -> Void
+  M Paste() -> Void
+  M ToolsConfiguration() -> Void
+  M EntityProperties() -> Void
+  M GetArcCentersDisplayed() -> Boolean
+  M SetArcCentersDisplayed(Boolean Setting) -> Void
+  M AutoSolveToggle() -> Void
+  M Dummy7() -> Void
+  M IGetLines() -> Double
+  M GetLineCount() -> Int32
+  M ICreateEllipse(Double Center, Double Major, Double Minor) -> Void
+  M ICreateEllipticalArcByCenter(Double Center, Double Major, Double Minor, Double Start, Double End) -> Void
+  M get_ILightSourcePropertyValues(Int32 ID) -> Double
+  M set_ILightSourcePropertyValues(Int32 ID, Double Retval) -> Void
+  M InsertCutSwept(Boolean Propagate, Boolean Alignment, Boolean KeepNormalConstant) -> Void
+  M InsertCutBlend(Boolean Closed) -> Void
+  M InsertHelix(Boolean Reversed, Boolean Clockwised, Boolean Tapered, Boolean Outward, Int32 Helixdef, Double Height, Double Pitch, Double Revolution, Double TaperAngle, Double Startangle) -> Void
+  M ICreateLine(Double P1, Double P2) -> Void
+  M ICreateCenterLine(Double P1, Double P2) -> Void
+  M ICreateArc(Double P1, Double P2, Double P3, Int16 Dir) -> Void
+  M ICreateCircleByRadius(Double P1, Double Radius) -> Void
+  M GraphicsRedraw() -> Void
+  M GetVisibilityOfConstructPlanes() -> Boolean
+  M GetDisplayWhenAdded() -> Boolean
+  M SetDisplayWhenAdded(Boolean Setting) -> Void
+  M GetAddToDB() -> Boolean
+  M SetAddToDB(Boolean Setting) -> Void
+  M DeSelectByID(String SelID, String SelParams, Double X, Double Y, Double Z) -> Boolean
+  M get_Visible() -> Boolean
+  M set_Visible(Boolean Retval) -> Void
+  M PrintDirect() -> Void
+  M PrintPreview() -> Void
+  M Quit() -> Void
+  M CreatePlaneThru3Points() -> Void
+  M ViewRotXPlusNinety() -> Void
+  M GetUnits() -> Object
+  M SetAngularUnits(Int16 UType, Int16 FractBase, Int16 FractDenom, Int16 SigDigits) -> Void
+  M GetAngularUnits() -> Object
+  M IGetUnits() -> Int16
+  M ISetAngularUnits(Int16 UType, Int16 FractBase, Int16 FractDenom, Int16 SigDigits) -> Void
+  M IGetAngularUnits() -> Int16
+  M ShowConfiguration(String ConfigurationName) -> Void
+  M ResetConfiguration() -> Void
+  M AddConfiguration(String Name, String Comment, String AlternateName, Boolean SuppressByDefault, Boolean HideByDefault, Boolean MinFeatureManager, Boolean InheritProperties, UInt32 Flags) -> Void
+  M DeleteConfiguration(String ConfigurationName) -> Void
+  M EditConfiguration(String Name, String NewName, String Comment, String AlternateName, Boolean SuppressByDefault, Boolean HideByDefault, Boolean MinFeatureManager, Boolean InheritProperties, UInt32 Flags) -> Void
+  M CreatePlanePerCurveAndPassPoint(Boolean OrigAtCurve) -> Void
+  M CreateFeatureMgrView(Int32 Bitmap) -> Object
+  M AddFeatureMgrView(Int32 Bitmap, Int32 AppView) -> Boolean
+  M GetStandardViewRotation(Int32 ViewId) -> Object
+  M IGetStandardViewRotation(Int32 ViewId) -> Double
+  M FeatureExtruRefSurface(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2) -> Void
+  M get_SelectionManager() -> Object
+  M get_ISelectionManager() -> SelectionMgr
+  M set_SelectionManager(Object Retval) -> Void
+  M get_ActiveView() -> Object
+  M get_IActiveView() -> ModelView
+  M set_ActiveView(Object Retval) -> Void
+  M get_LengthUnit() -> Int32
+  M set_LengthUnit(Int32 Retval) -> Void
+  M get_LightSourceUserName(Int32 ID) -> String
+  M set_LightSourceUserName(Int32 ID, String Retval) -> Void
+  M get_LightSourcePropertyValues(Int32 ID) -> Object
+  M set_LightSourcePropertyValues(Int32 ID, Object Retval) -> Void
+  M get_SceneName() -> String
+  M set_SceneName(String Retval) -> Void
+  M get_SceneUserName() -> String
+  M set_SceneUserName(String Retval) -> Void
+  M FeatureFillet(Double R1, Boolean Propagate, Boolean Ftyp, Boolean VarRadTyp, Int32 OverflowType) -> Void
+  M GridOptions(Boolean DispGrid, Double GridSpacing, Boolean Snap, Boolean DotStyle, Int16 NMajor, Int16 NMinor, Boolean Align2edge, Boolean AngleSnap, Double AngleUnit, Boolean MinorAuto) -> Void
+  M SetUnits(Int16 UType, Int16 FractBase, Int16 FractDenom, Int16 SigDigits, Boolean RoundToFraction) -> Void
+  M LBDownAt(Int32 Flags, Double X, Double Y, Double Z) -> Void
+  M LBUpAt(Int32 Flags, Double X, Double Y, Double Z) -> Void
+  M DragTo(Int32 Flags, Double X, Double Y, Double Z) -> Void
+  M SelectAt(Int32 Flags, Double X, Double Y, Double Z) -> Void
+  M CreateLineVB(Double X1, Double Y1, Double Z1, Double X2, Double Y2, Double Z2) -> Void
+  M CreateLine(Object P1, Object P2) -> Boolean
+  M CreateCenterLineVB(Double X1, Double Y1, Double Z1, Double X2, Double Y2, Double Z2) -> Void
+  M CreateCenterLine(Object P1, Object P2) -> Boolean
+  M CreateArcVB(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z, Double P3x, Double P3y, Double P3z, Int16 Dir) -> Void
+  M CreateArc(Object P1, Object P2, Object P3, Int16 Dir) -> Boolean
+  M CreateCircleVB(Double P1x, Double P1y, Double P1z, Double Radius) -> Void
+  M CreateCircleByRadius(Object P1, Double Radius) -> Boolean
+  M GetLines() -> Object
+  M SketchTrim(Int32 Op, Int32 SelEnd, Double X, Double Y) -> Void
+  M SketchOffsetEdges(Double Val) -> Void
+  M SketchRectangle(Double Val1, Double Val2, Double Z1, Double Val3, Double Val4, Double Z2, Boolean Val5) -> Void
+  M SketchPoint(Double X, Double Y, Double Z) -> Void
+  M FeatureCut(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2) -> Void
+  M FeatureBoss(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2) -> Void
+  M SimpleHole(Boolean Sd, Boolean Flip, Boolean Dir, Int32 T1, Int32 T2, Double D1, Double D2, Boolean Dchk1, Boolean Dchk2, Boolean Ddir1, Boolean Ddir2, Double Dang1, Double Dang2, Boolean OffsetReverse1, Boolean OffsetReverse2) -> Void
+  M FeatureLinearPattern(Int32 Num1, Double Spacing1, Int32 Num2, Double Spacing2, Boolean FlipDir1, Boolean FlipDir2, String DName1, String DName2) -> Void
+  M NameView(String VName) -> Void
+  M ShowNamedView(String VName) -> Void
+  M CreatePlaneAtOffset(Double Val, Boolean FlipDir) -> Void
+  M Toolbars(Boolean M, Boolean Vw, Boolean SkMain, Boolean Sk, Boolean Feat, Boolean Constr, Boolean Macro) -> Void
+  M CreatePlaneAtAngle(Double Val, Boolean FlipDir) -> Void
+  M SetParamValue(Double Val) -> Void
+  M AddRelation(String RelStr) -> Void
+  M DeleteAllRelations() -> Void
+  M HoleWizard(Double Depth, Int16 EndType, Boolean Flip, Boolean Dir, Int32 HType, Double D1, Double D2, Double D3, Double D4, Double D5, Double D6, Double D7, Double D8, Double D9, Double D10, Double D11, Double D12) -> Void
+  M SaveAs(String NewName) -> Boolean
+  M ActivateSelectedFeature() -> Void
+  M SelectByName(Int32 Flags, String IdStr) -> Void
+  M SketchAddConstraints(String IdStr) -> Void
+  M SketchConstraintsDel(Int32 ConstrInd, String IdStr) -> Void
+  M SketchConstraintsDelAll() -> Void
+  M Lock() -> Void
+  M UnLock() -> Void
+  M InsertFeatureShell(Double Thickness, Boolean Outward) -> Void
+  M SketchFillet(Double Rad) -> Void
+  M FeatureChamfer(Double Width, Double Angle, Boolean Flip) -> Void
+  M InsertMfDraft(Double Angle, Boolean FlipDir, Boolean IsEdgeDraft, Int32 PropType) -> Void
+  M ParentChildRelationship() -> Void
+  M SketchSpline(Int32 MorePts, Double X, Double Y, Double Z) -> Void
+  M SelectSketchPoint(Double X, Double Y, Int32 Incidence) -> Void
+  M SelectSketchLine(Double X0, Double Y0, Int32 Inc0, Double X1, Double Y1, Int32 Inc1) -> Void
+  M SelectSketchArc(Double X0, Double Y0, Int32 Inc0, Double X1, Double Y1, Int32 Inc1, Double XC, Double YC, Int32 IncC, Int32 RotDir) -> Void
+  M SelectSketchSpline(Int32 Size, Double X0, Double Y0, Int32 Inc0, Double X1, Double Y1, Int32 Inc1, Double XC, Double YC, Int32 IncC) -> Void
+  M CreateTangentArc(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z) -> Boolean
+  M Create3PointArc(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z, Double P3x, Double P3y, Double P3z) -> Boolean
+  M CreateArcByCenter(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z, Double P3x, Double P3y, Double P3z) -> Boolean
+  M CreateCircle(Double P1x, Double P1y, Double P1z, Double P2x, Double P2y, Double P2z) -> Boolean
+  M AddDimension(Double X, Double Y, Double Z) -> Boolean
+  M AddHorizontalDimension(Double X, Double Y, Double Z) -> Boolean
+  M AddVerticalDimension(Double X, Double Y, Double Z) -> Boolean
+  M SelectSketchItem(Int32 SelOpt, String Name, Double X, Double Y, Double Z) -> Boolean
+  M ClearSelection() -> Void
+  M Select(String SelID, String SelParams, Double X, Double Y, Double Z) -> Void
+  M AndSelect(String SelID, String SelParams, Double X, Double Y, Double Z) -> Void
+  M CreatePoint(Double PointX, Double PointY, Double PointZ) -> Boolean
+  M CreateLineDB(Double Sx, Double Sy, Double Sz, Double Ex, Double Ey, Double Ez) -> Boolean
+  M CreateArcDB(Double X1, Double Y1, Double Z1, Double X2, Double Y2, Double Z2, Double X3, Double Y3, Double Z3, Int16 Dir) -> Boolean
+  M CreateCircleDB(Double Cx, Double Cy, Double Cz, Double Radius) -> Boolean
+  M CreatePointDB(Double X, Double Y, Double Z) -> Boolean
+  M GetTitle() -> String
+  M GetPathName() -> String
+  M GetType() -> Int32
+  M InsertObject() -> Void
+  M EditClearAll() -> Void
+  M EditCopy() -> Void
+  M EditCut() -> Void
+  M ObjectDisplayContent() -> Void
+  M ObjectDisplayAsIcon() -> Void
+  M ObjectResetsize() -> Void
+  M WindowRedraw() -> Void
+  M Dummy3() -> Void
+  M SetPickMode() -> Void
+  M ViewRotateminusx() -> Void
+  M ViewRotateminusy() -> Void
+  M ViewRotateminusz() -> Void
+  M ViewRotateplusx() -> Void
+  M ViewRotateplusy() -> Void
+  M ViewRotateplusz() -> Void
+  M ViewTranslateminusx() -> Void
+  M ViewTranslateminusy() -> Void
+  M ViewTranslateplusx() -> Void
+  M ViewTranslateplusy() -> Void
+  M ViewRotXMinusNinety() -> Void
+  M ViewRotYMinusNinety() -> Void
+  M ViewRotYPlusNinety() -> Void
+  M ViewZoomin() -> Void
+  M ViewZoomout() -> Void
+  M ViewDisplayHiddenremoved() -> Void
+  M ViewDisplayWireframe() -> Void
+  M ViewDisplayShaded() -> Void
+  M ViewRwShading() -> Void
+  M ViewOglShading() -> Void
+  M ViewZoomtofit() -> Void
+  M ViewRotate() -> Void
+  M ViewTranslate() -> Void
+  M ViewZoomto() -> Void
+  M ViewDisplayHiddengreyed() -> Void
+  M ViewDisplayFaceted() -> Void
+  M ViewConstraint() -> Void
+  M UserFavors() -> Void
+  M FeatureCirPattern(Int32 Num, Double Spacing, Boolean FlipDir, String DName) -> Void
+  M EditSketch() -> Void
+  M FeatEdit() -> Void
+  M FeatEditDef() -> Void
+  P SelectionManager : Object
+  P ISelectionManager : SelectionMgr
+  P ActiveView : Object
+  P IActiveView : ModelView
+  P LengthUnit : Int32
+  P LightSourceUserName : String
+  P LightSourcePropertyValues : Object
+  P SceneName : String
+  P SceneUserName : String
+  P ILightSourcePropertyValues : Double
+  P Visible : Boolean
+  P MaterialUserName : String
+  P MaterialIdName : String
+  P MaterialPropertyValues : Object
+  P IMaterialPropertyValues : Double
+  P PrintSetup : Int16
+  P SceneBkgImageFileName : String
+  P SummaryInfo : String
+  P CustomInfo : String
+  P CustomInfo2 : String
+  P ShowFeatureErrorDialog : Boolean
+  P FeatureManagerSplitterPosition : Double
+  P Printer : String
+  P PageSetup : Object
+  P IPageSetup : PageSetup
+  P LargeAssemblyMode : Boolean
+  P FeatureManager : FeatureManager
+  P ModelViewManager : ModelViewManager
+  P Extension : ModelDocExtension
+  P ConfigurationManager : ConfigurationManager
+  P SketchManager : SketchManager
+=== swconst enums ===
+--- swOpenDocOptions_e ---
+  swOpenDocOptions_Silent = 1
+  swOpenDocOptions_ReadOnly = 2
+  swOpenDocOptions_ViewOnly = 4
+  swOpenDocOptions_RapidDraft = 8
+  swOpenDocOptions_LoadModel = 16
+  swOpenDocOptions_AutoMissingConfig = 32
+  swOpenDocOptions_OverrideDefaultLoadLightweight = 64
+  swOpenDocOptions_LoadLightweight = 128
+  swOpenDocOptions_DontLoadHiddenComponents = 256
+  swOpenDocOptions_LoadExternalReferencesInMemory = 512
+  swOpenDocOptions_OpenDetailingMode = 1024
+  swOpenDocOptions_LDR_EditAssembly = 2048
+  swOpenDocOptions_SpeedPak = 4096
+  swOpenDocOptions_AdvancedConfig = 8192
+--- swFileLoadError_e ---
+  swGenericError = 1
+  swFileNotFoundError = 2
+  swIdMatchError = 4
+  swReadOnlyWarn = 8
+  swSharingViolationWarn = 16
+  swDrawingANSIUpdateWarn = 32
+  swSheetScaleUpdateWarn = 64
+  swNeedsRegenWarn = 128
+  swBasePartNotLoadedWarn = 256
+  swFileAlreadyOpenWarn = 512
+  swInvalidFileTypeError = 1024
+  swDrawingsOnlyRapidDraftWarn = 2048
+  swViewOnlyRestrictions = 4096
+  swFutureVersion = 8192
+  swViewMissingReferencedConfig = 16384
+  swDrawingSFSymbolConvertWarn = 32768
+  swFileWithSameTitleAlreadyOpen = 65536
+  swLiquidMachineDoc = 131072
+  swLowResourcesError = 262144
+  swNoDisplayData = 524288
+  swAddinInteruptError = 1048576
+  swFileRequiresRepairError = 2097152
+  swFileCriticalDataRepairError = 4194304
+  swApplicationBusy = 8388608
+  swConnectedIsOffline = 16777216
+--- swSaveAsOptions_e ---
+  swSaveAsOptions_Silent = 1
+  swSaveAsOptions_Copy = 2
+  swSaveAsOptions_SaveReferenced = 4
+  swSaveAsOptions_AvoidRebuildOnSave = 8
+  swSaveAsOptions_UpdateInactiveViews = 16
+  swSaveAsOptions_OverrideSaveEmodel = 32
+  swSaveAsOptions_SaveEmodelData = 64
+  swSaveAsOptions_DetachedDrawing = 128
+  swSaveAsOptions_IgnoreBiography = 256
+  swSaveAsOptions_CopyAndOpen = 512
+  swSaveAsOptions_IncludeVirtualSubAsmComps = 1024
+  swSaveAsOptions_ExportTo2DPdfFromInspection = 2048
+  swSaveAsOptions_PropagateVisualProperties = 4096
+--- swSaveAsVersion_e ---
+  swSaveAsCurrentVersion = 0
+  swSaveAsSW98plus = 1
+  swSaveAsFormatProE = 2
+  swSaveAsStandardDrawing = 3
+  swSaveAsDetachedDrawing = 4
+  swMassPropertyDensity_e NOT FOUND
+--- swBodyType_e ---
+  swSolidBody = 0
+  swSheetBody = 1
+  swWireBody = 2
+  swMinimumBody = 3
+  swGeneralBody = 4
+  swEmptyBody = 5
+  swMeshBody = 6
+  swGraphicsBody = 7
+  swAllBodies = -1
+  swConstrainedSymbol_e NOT FOUND
+=== sldworks enums ===
+  swDocumentTypes_e NOT FOUND
+  swBodyType_e NOT FOUND
+  swMassPropertyType_e NOT FOUND
+  swInterferenceDetectionTreatCoincidenceAsInterference_e NOT FOUND

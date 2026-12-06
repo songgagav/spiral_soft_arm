@@ -1,0 +1,12 @@
+revision=34.0.0
+visible=true OK
+### test_seg01.igs
+  OpenDoc6 -> NULL errs=2097152 warns=0
+--- template search in C:\ProgramData\SOLIDWORKS ---
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\gb_part.prtdot
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\MBD\part 0001mm and smaller.prtdot
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\MBD\part 0001mm to 0010mm.prtdot
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\MBD\part 0011mm to 0050mm.prtdot
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\MBD\part 0051mm to 0250mm.prtdot
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\MBD\part 0251mm to 1000mm.prtdot
+   C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2026\templates\MBD\part 1001mm and larger.prtdot

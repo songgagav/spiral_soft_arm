@@ -1,0 +1,62 @@
+{
+  "the_ok": false,
+  "the_n_checks": 4,
+  "the_n_failures": 2,
+  "the_self_check": [
+    {
+      "the_check": "the three laws are linear in x",
+      "the_expect": "each residual is under 0.1 mm",
+      "the_got": "r_out 0.0406 L_drum 0.0001 r_core 0.0000",
+      "the_pass": true,
+      "the_how": "the threshold 0.1"
+    },
+    {
+      "the_check": "the drum's aspect is constant",
+      "the_expect": "L/r_out varies by under 1 %",
+      "the_got": "1.2548 .. 1.2614",
+      "the_pass": false,
+      "the_how": "the threshold 1"
+    },
+    {
+      "the_check": "the cone's angle and the measured turn differ",
+      "the_expect": "the ratio is reported, not hidden",
+      "the_got": "7.42",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
+    },
+    {
+      "the_check": "the generator's correction is immaterial",
+      "the_expect": "under 0.1 %",
+      "the_got": "0.1553 %",
+      "the_pass": false,
+      "the_how": "the threshold 0.1"
+    }
+  ],
+  "the_laws": {
+    "r_out": {
+      "the_k": 0.055752193491209405,
+      "the_c": 25.359785424544647,
+      "the_rms": 0.01822363583917344,
+      "the_max": 0.04057493492229369
+    },
+    "L_drum": {
+      "the_k": 0.070113,
+      "the_c": 31.899298,
+      "the_rms": 3.373456407567122e-05,
+      "the_max": 6.16622772255937e-05
+    },
+    "r_core": {
+      "the_k": 0.005665737000656772,
+      "the_c": 2.6743077014769407,
+      "the_rms": 0.0,
+      "the_max": 0.0
+    }
+  },
+  "the_tilt": {
+    "the_tan": 0.055752193491209405,
+    "the_alpha_deg": 3.1910618549767573,
+    "the_measured_turn": 0.43,
+    "the_ratio": 7.421074081341296
+  },
+  "the_n_rows": null
+}

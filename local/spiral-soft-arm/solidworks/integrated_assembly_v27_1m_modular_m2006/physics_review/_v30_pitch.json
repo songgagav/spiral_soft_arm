@@ -1,0 +1,137 @@
+{
+  "the_self_check": [
+    {
+      "the_check": "the BODY and the ARM must be SEPARATED -- the STEP is the whole assembly, and the arm's centroid is at z = +354 mm while the body's is at z = -44 mm; mixing them puts the CoG above the body",
+      "the_expect": "the body's centroid is below the arm's",
+      "the_got": "the body at z -43.66 mm, the arm at z 354.14 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the machine's geometry must be READ FROM THE ASSEMBLY, not assumed -- the whole point is that the CoG is measured",
+      "the_expect": "the geometry comes from `SpiRobs_v29_1m模块化总装.step`",
+      "the_got": "159 solid(s), 3496619 mm^3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ROOT CAUSE of the contract's impossible claim must be READ FROM THE M01 MODEL's OWN FILE -- the claim is the pod's LEVER ARM with the division by the machine's mass missing, and the M01 model recorded BOTH numbers",
+      "the_expect": "the M01 model's 'shift per kg' equals its 'lever arm' in mm",
+      "the_got": "the shift per kg is 279.49 mm, the lever arm is 279.50 mm, the difference is 0.0100 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CORRECTED shift must be the lever divided by the machine's mass -- and the M01 model's own mass budget must give the right answer",
+      "the_expect": "the corrected shift = the lever / the mass",
+      "the_got": "the lever 279.50 mm / the mass 8.4857 kg = 32.94 mm/kg, and the live computation gives 30.60 mm/kg",
+      "the_pass": true
+    },
+    {
+      "the_check": "the MARGINAL shift from adding 1 kg must match the EXACT closed form -- `lever * m / (M + m)`, measured through the mass-point path and not recomputed in parallel.  (The tangent at zero load, 30.60 mm/kg, is larger by M/(M+m) = 86.65 %; the contract's claim is about the marginal one.)",
+      "the_expect": "the exact closed form and the measured 1 kg shift agree",
+      "the_got": "the closed form 26.5199 mm, the measured 1 kg shift 26.5199 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT's CLAIM ('1 kg of shot moves the CoG by 279 mm') must be REFUTED -- it is arithmetically impossible, and it is quoted in three places and computed in none",
+      "the_expect": "the claim is impossible",
+      "the_got": "1 kg of shot moves the CoG by 30.60 mm (the claim says 279 mm)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CONTRACT's CLAIM ('the full load moves the CoG by 3252 mm') must be REFUTED -- that is ten times the height of the entire machine",
+      "the_expect": "the claim is impossible",
+      "the_got": "the full load moves the CoG by 127.56 mm (the claim says 3252 mm)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the machine's centre of gravity must be INSIDE its body -- the body spans z -143.66 .. 56.34 mm",
+      "the_expect": "the CoG is inside the body",
+      "the_got": "the CoG is at z 29.72 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "loading the shot must LOWER the centre of gravity -- the shot is at z = -169 mm and the machine's CoG is at z = 29.72 mm",
+      "the_expect": "the CoG goes DOWN",
+      "the_got": "the CoG moved -127.56 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "twice the shot must move the CoG FURTHER -- a computation that answers the same for any input is a constant, not a computation",
+      "the_expect": "the full load moves it more than the half load",
+      "the_got": "the half load moves it 93.93 mm, the full load 127.56 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the pods' RADIUS must matter -- the shot sits out at r = 106 mm, and that offset is what makes the machine want to roll",
+      "the_expect": "the inboard pods give a different CoG",
+      "the_got": "outboard the CoG's x is -0.014 mm, inboard -0.033 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the shot's net downforce must be POSITIVE -- steel sinks, and a shot that did not sink could not stabilise anything",
+      "the_expect": "the net downforce > 0",
+      "the_got": "11628.4 g",
+      "the_pass": true
+    },
+    {
+      "the_check": "the CENTRE OF BUOYANCY must include the ARM's DISPLACED ENVELOPE, not just the body's material -- the arm displaces 2.60 L but weighs 1.20 kg, so it is a BUOY and it lifts the centre of buoyancy far more than it lifts the centre of gravity; leaving it out is what made the first version of this module report the machine as UNSTABLE",
+      "the_expect": "the centre of buoyancy is ABOVE the body's centroid",
+      "the_got": "the centre of buoyancy is z +134.38 mm, the body's centroid is z -43.66 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the full load must make the machine's CoG LOWER relative to its centre of buoyancy -- the shot is a trim device, and more of it gives more margin",
+      "the_expect": "the CoG is lower with the shot",
+      "the_got": "-104.65 mm without, -232.22 mm with",
+      "the_pass": true
+    },
+    {
+      "the_check": "the machine must be PITCH-STABLE -- the centre of gravity must be BELOW the centre of buoyancy.  This is the first time the pitch stability has been computed at all, and the first version got it backwards",
+      "the_expect": "the CoG is below the centre of buoyancy",
+      "the_got": "the CoG is z +29.72 mm, the centre of buoyancy is z +134.38 mm, the margin is +104.65 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ballast must NOT be required for pitch stability -- the arm's own buoyancy provides it.  This is the correction of the first version, which claimed the machine capsizes without the shot",
+      "the_expect": "the machine is stable with NO shot",
+      "the_got": "the margin without any shot is +104.65 mm",
+      "the_pass": true
+    }
+  ],
+  "the_ok": true,
+  "the_n_checks": 16,
+  "the_n_failures": 0,
+  "the_cog_without_shot": {
+    "the_x": -0.038571991801583695,
+    "the_y": 0.2666278503764306,
+    "the_z": 29.72162380144839,
+    "the_mass_g": 6493.3
+  },
+  "the_cog_with_shot": {
+    "the_x": -0.013812130961559949,
+    "the_y": 0.09547598180415395,
+    "the_z": -97.84035890709663,
+    "the_mass_g": 18133.3
+  },
+  "the_cog_shift_mm": -127.56198270854502,
+  "the_shift_per_kg_mm": 30.604103275907228,
+  "the_roll_radius_mm": 139.39132146338915,
+  "the_hull_z_mm": -43.65839355023805,
+  "the_moment_nm": 2310.8065813478106,
+  "the_centre_of_buoyancy_mm": 134.37530589293652,
+  "the_body_centroid_mm": -43.65839355023805,
+  "the_arm_envelope_l": 2.601874570353723,
+  "the_total_displaced_l": 5.458173189650876,
+  "the_margin_without_shot_mm": 104.65368209148814,
+  "the_margin_with_shot_mm": 232.21566480003315,
+  "the_stable_without_shot": true,
+  "the_stable_with_shot": true,
+  "the_verdict": "the machine is PITCH-STABLE WITHOUT ANY BALLAST: the centre of gravity is 29.72 mm, the centre of buoyancy is 134.38 mm, the margin is 104.65 mm. The arm is a buoy -- it displaces 2.60 L but weighs only 1198 g -- so it provides the stability. The shot is a TRIM device, not a stability device.",
+  "the_refuted_claim": {
+    "the_claim_mm_per_kg": 279.0,
+    "the_truth_mm_per_kg": 30.604103275907228,
+    "the_root_cause": "*** THE M01 MODEL's OWN JSON GIVES THE ROOT CAUSE: it recorded 'cg_shift_per_kg_of_shot_mm' = 279.49 AND 'pod_lever_arm_from_cg_m' = 0.2795 -- THE FIRST NUMBER IS THE SECOND, IN MILLIMETRES. *** The LEVER ARM was reported as the shift per kilogram; the shift is the lever DIVIDED BY THE MACHINE'S MASS. *** That is a 9.19x error, and it is the whole of the impossible claim.",
+    "the_claim_full_load_mm": 3252.0,
+    "the_truth_full_load_mm": 127.56198270854502,
+    "the_note": "*** THE CONTRACT's 279 mm/kg IS ARITHMETICALLY IMPOSSIBLE. THE TRUTH IS 30.60 mm/kg, AND THE FULL LOAD MOVES THE CoG 127.56 mm, NOT 3252 mm. ***"
+  }
+}

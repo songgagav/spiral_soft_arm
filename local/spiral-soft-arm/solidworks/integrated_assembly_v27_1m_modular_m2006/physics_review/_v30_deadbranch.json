@@ -1,0 +1,68 @@
+{
+  "the_ok": true,
+  "the_n_checks": 8,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the artefact `_v30_layout.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_core.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_solve.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_spine.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_cad.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_drum.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_hollow.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    },
+    {
+      "the_check": "the artefact `_v30_core_hollow.json` carries the void marker and its verdict is not a pass",
+      "the_expect": "`the_void` is true and `the_ok` is not true",
+      "the_got": "the_void is True and the_ok is False",
+      "the_pass": true
+    }
+  ],
+  "the_branch": "the curved-core topology (v30_layout / v30_core / v30_solve / v30_spine / v30_cad)",
+  "the_successor": "_v30_design3.json",
+  "the_marked": [
+    "_v30_layout.json",
+    "_v30_core.json",
+    "_v30_solve.json",
+    "_v30_spine.json",
+    "_v30_cad.json",
+    "_v30_drum.json",
+    "_v30_hollow.json",
+    "_v30_core_hollow.json"
+  ],
+  "the_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]]."
+}

@@ -1,0 +1,54 @@
+== ImportSettings ==
+Failed Surface Disposition                     : 1
+Flawed Surface Disposition                     : 1
+Blanked Surface Disposition                    : 1
+Low Precision (Significant Digits) Disposition : 0
+Knitting Option                                : 0
+Stringent Check and Repair                     : 1
+Use Customized Tolerance                       : 0
+Customized Tolerance                           : 9.9999999999999995e-007
+Import Surfaces and Solids                     : 1
+Import Free Curves                             : 0
+Curve Creation Mode                            : 0
+Import 2D Sketches                             : 1
+Import Unit Setting                            : 0
+Import Configuration Data                      : 0
+VRML Import Model Type                         : 0
+PSPath                                         : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\SolidW
+                                                 orks\SOLIDWORKS 2026\ImportSettings
+PSParentPath                                   : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\SolidW
+                                                 orks\SOLIDWORKS 2026
+PSChildName                                    : ImportSettings
+PSDrive                                        : HKLM
+PSProvider                                     : Microsoft.PowerShell.Core\Registry
+== IgesSettings ==
+Preferred IGES representation : 0
+Output Geom As Surfaces       : 0
+Output Curves As Bsplines     : 0
+Duplicate Curve Entity        : 0
+Re-Select Preferred System    : 0
+Output Geom Accuracy          : 1
+Output Asm File               : 1
+Output Asm File Format        : 1
+Export sketch entities        : 0
+Export as wireframe           : 0
+Export solid and surface      : 1
+Export curves                 : 1
+PSPath                        : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\SOLIDWORKS 2
+                                026\IgesSettings
+PSParentPath                  : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\SOLIDWORKS 2
+                                026
+PSChildName                   : IgesSettings
+PSDrive                       : HKLM
+PSProvider                    : Microsoft.PowerShell.Core\Registry
+== SW Event Log (registry) ==
+Installed Date        : 11/18/2026 00:53:00
+Early Visible Enabled : 0
+Send Feedback Enabled : 0
+Email Enabled         : 0
+PSPath                : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\SOLIDWORKS 2026\SW E
+                        vent Log
+PSParentPath          : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\SOLIDWORKS 2026
+PSChildName           : SW Event Log
+PSDrive               : HKLM
+PSProvider            : Microsoft.PowerShell.Core\Registry

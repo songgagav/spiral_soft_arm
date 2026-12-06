@@ -1,0 +1,123 @@
+{
+  "the_ok": true,
+  "the_n_checks": 1,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the section is a quadrilateral, not a disc",
+      "the_expect": "a quadrilateral and a disc of the same area have different second moments, by more than 5 %",
+      "the_got": "the disc's I is 0.0009 times the quad's",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
+    }
+  ],
+  "the_profile": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.04587750347490527,
+      0.5014058416428931
+    ],
+    [
+      512.1856613545407,
+      4.970952687997443
+    ],
+    [
+      514.4796295386917,
+      0.0
+    ]
+  ],
+  "the_taper_angle_deg": 10.000381828753435,
+  "the_rows": [
+    {
+      "the_n_units": 9,
+      "the_theta_deg": 153.75,
+      "the_section_area_mm2": 1412.7439287295465,
+      "the_section_I_mm4": 175601632.27806088,
+      "the_ymax_mm": 3.6178779967026715,
+      "the_r_c_mm": 26.025,
+      "the_m_root_nmm": 4568.407294210391,
+      "the_stress_mpa": 9.412179155332778e-05,
+      "the_margin": 218652.87156523924,
+      "the_bprime_stress_mpa": 9.797089554394613,
+      "the_bprime_margin": 2.100623852189712
+    },
+    {
+      "the_n_units": 12,
+      "the_theta_deg": 111.81818181818181,
+      "the_section_area_mm2": 1412.7439287295465,
+      "the_section_I_mm4": 175601632.27806088,
+      "the_ymax_mm": 3.6178779967026715,
+      "the_r_c_mm": 26.025,
+      "the_m_root_nmm": 5991.669926372205,
+      "the_stress_mpa": 0.0001234449276405467,
+      "the_margin": 166714.01890182073,
+      "the_bprime_stress_mpa": 59.69206671226888,
+      "the_bprime_margin": 0.344769433083979
+    },
+    {
+      "the_n_units": 16,
+      "the_theta_deg": 82.0,
+      "the_section_area_mm2": 1412.7439287295465,
+      "the_section_I_mm4": 175601632.27806088,
+      "the_ymax_mm": 3.6178779967026715,
+      "the_r_c_mm": 26.025,
+      "the_m_root_nmm": 7894.920485414333,
+      "the_stress_mpa": 0.000162657138998965,
+      "the_margin": 126523.80416042452,
+      "the_bprime_stress_mpa": 108.22144459120621,
+      "the_bprime_margin": 0.19016563748283466
+    },
+    {
+      "the_n_units": 24,
+      "the_theta_deg": 53.47826086956522,
+      "the_section_area_mm2": 1412.7439287295465,
+      "the_section_I_mm4": 175601632.27806088,
+      "the_ymax_mm": 3.6178779967026715,
+      "the_r_c_mm": 26.025,
+      "the_m_root_nmm": 11708.080093351333,
+      "the_stress_mpa": 0.00024121874497325203,
+      "the_margin": 85316.75265237803,
+      "the_bprime_stress_mpa": 151.53713556778501,
+      "the_bprime_margin": 0.1358082949297549
+    },
+    {
+      "the_n_units": 30,
+      "the_theta_deg": 42.41379310344828,
+      "the_section_area_mm2": 1412.7439287295465,
+      "the_section_I_mm4": 175601632.27806088,
+      "the_ymax_mm": 3.6178779967026715,
+      "the_r_c_mm": 26.025,
+      "the_m_root_nmm": 14570.162977954646,
+      "the_stress_mpa": 0.0003001855470389029,
+      "the_margin": 68557.59780244486,
+      "the_bprime_stress_mpa": 165.13783414476237,
+      "the_bprime_margin": 0.12462316771067285
+    },
+    {
+      "the_n_units": 42,
+      "the_theta_deg": 29.999999999999996,
+      "the_section_area_mm2": 1412.7439287295465,
+      "the_section_I_mm4": 175601632.27806088,
+      "the_ymax_mm": 3.6178779967026715,
+      "the_r_c_mm": 26.025,
+      "the_m_root_nmm": 20296.412477207345,
+      "the_stress_mpa": 0.0004181620817568227,
+      "the_margin": 49215.36623678868,
+      "the_bprime_stress_mpa": 177.2724133595217,
+      "the_bprime_margin": 0.11609251326805271
+    }
+  ],
+  "the_negative_control": {
+    "the_quad_area_mm2": 1412.7439287295465,
+    "the_quad_I_mm4": 175601632.27806088,
+    "the_disc_I_mm4": 158824.3311781373,
+    "the_disc_over_quad": 0.000904458171132731,
+    "the_control_fires": true,
+    "the_expect": "a quadrilateral and a disc of the same area have different second moments, by more than 5 %",
+    "the_got": "the disc's I is 0.0009 times the quad's"
+  },
+  "the_n_rows": null
+}

@@ -1,0 +1,12 @@
+{
+  "the_all_pass": false,
+  "the_curl_the_core_law": 1260.0,
+  "the_curl_the_merged_arm": 152.69858160527696,
+  "the_fixed_point_curl_deg": 2969.986055383621,
+  "the_fixed_point_tip_core_r_mm": 0.30232896589771935,
+  "the_fixed_point_root_core_r_mm": 3.445566787510725,
+  "the_fixed_point_worst_stress_mpa": 269.1084298322542,
+  "the_fixed_point_gap_min_mm": 0.2161719069203949,
+  "the_fixed_point_gap_max_mm": 1.806642248838216,
+  "the_e_that_would_fit_mpa": 2.2227976089094286
+}

@@ -1,0 +1,24 @@
+==============================================================================
+SOLIDWORKS: THE V29 HOLLOW-SHELL ARM, ROUND-TRIPPED
+==============================================================================
+   the output folder: E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\_sw_out_new
+
+   --- SpiRobs_v29_1m模块化总装.step (the whole assembly)
+   the file: SpiRobs_v29_1m模块化总装.step (480.0 MB, 2026-11-23 10:57:05)
+       the document: '[SpiRobs_v29_1m模块化总装 *]'
+       the import: the volume settled at 3229559.6411 mm^3
+       SolidWorks' own kernel: 3229559.6411 mm^3, the centre [-0.035, 0.239, 73.289]
+       Extension.SaveAs raised: (-2147352571, '类型不匹配。', None, 4)
+       SaveAs3 -> called
+       SaveAs3 produced the file
+       -> SpiRobs_v29_1m模块化总装_from_sw.step (300295347 bytes, via SaveAs3)
+       the two kernels: MATCH (the volume differs by -2.381928 mm^3)
+       the status: OK
+
+==============================================================================
+THE REPORT
+==============================================================================
+   SpiRobs_v29_1m模块化总装.step         OK           MATCH
+
+   written: E:\Spiral_Robots\.worktrees\spiral-soft-arm-v27\local\spiral-soft-arm\solidworks\integrated_assembly_v27_1m_modular_m2006\physics_review\_sw_out_new\_sw_verify_v29_hollow_report.json
+   SolidWorks processes still running: 0

@@ -1,0 +1,11 @@
+{
+  "the_tip_tension_gap": 3.89077528827306,
+  "the_tip_tension_unit": 3.89077528827306,
+  "the_curl_gap": 152.698581603461,
+  "the_curl_unit": 1259.9999999810843,
+  "the_worst_stress_unit": 13.72372380713703,
+  "the_root_tension_unit": 51.147540982764816,
+  "the_root_torque_unit": 0.7799999999871635,
+  "the_sigma_at_limit_tpu85a": 83.04913241583253,
+  "the_sigma_at_limit_tpu95a": 185.63923716480213
+}

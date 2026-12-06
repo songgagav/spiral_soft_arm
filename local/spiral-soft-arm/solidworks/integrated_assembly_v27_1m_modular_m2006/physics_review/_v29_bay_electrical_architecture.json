@@ -1,0 +1,632 @@
+{
+ "the_architecture": {
+  "the_sources": {
+   "shore_24v": {
+    "the_voltage_v": 24.0,
+    "the_source": "the M28 shore socket, 5 m of 4 mm^2 two-core",
+    "the_capability_a": 15.0,
+    "the_capability_note": "*** THE 5 m 4 mm^2 CABLE'S OWN LIMIT IS ~15 A (1.31 V of round-trip drop at 30 A), SO THE MOTORS' RATED POINT IS ALREADY OUT OF REACH ON THE SHORE. *** This is a CABLE limit, not a supply limit."
+   },
+   "battery_4s1p": {
+    "the_voltage_v": 14.8,
+    "the_full_v": 16.8,
+    "the_cutoff_v": 12.0,
+    "the_energy_wh": 74.0,
+    "the_source": "4 x 21700, 4S1P, 5.0 Ah, with a 4S40A BMS"
+   },
+   "type_c_pd": {
+    "the_voltage_v": 20.0,
+    "the_source": "the M12 Type-C socket, USB-C PD",
+    "the_capability_note": "*** THE PD1002's SECOND INPUT. *** The Type-C port is NOT fed from the 24 V rail -- it is an INDEPENDENT input to the PD1002's charge-and-discharge board. *** THE PD1002 IS A CHARGE-AND-DISCHARGE BOARD: it takes the shore 24 V OR the Type-C PD, and it can do BOTH at once -- supply the load while charging the pack. ***",
+    "the_note_on_the_20v": "20 V is the NEGOTIATED PD voltage for a 4S pack's charge (the 16.8 V full voltage needs a headroom above it); the exact profile is the PD1002's own, and it is not in the repo."
+   }
+  },
+  "the_nodes": {
+   "shore_input": {
+    "the_voltage_v": 24.0,
+    "the_note": "after F_MAIN, the reverse-polarity and the surge protection"
+   },
+   "pd_input_stage": {
+    "the_voltage_v": 20.0,
+    "the_note": "*** THE PD1002's INPUT STAGE, WHICH HAS TWO INPUTS: the shore 24 V and the Type-C PD. *** IT IS A CHARGE-AND-DISCHARGE BOARD, SO THIS NODE IS BOTH A CHARGER AND A SOURCE. ***"
+   },
+   "charge_node": {
+    "the_voltage_v": 16.8,
+    "the_note": "the PD1002's 4S CC/CV output. IT FEEDS THE PACK ONLY -- IT NEVER FEEDS THE BUS, AND THE BUS NEVER FEEDS IT."
+   },
+   "or_node": {
+    "the_voltage_v": 24.0,
+    "the_note": "*** THE VOLTAGE IS max(SHORE, BATTERY), NOT A CHOICE. The shore wins whenever it is present, because 24 > 14.8. ***"
+   },
+   "logic_bus": {
+    "the_voltage_v": 24.0,
+    "the_note": "the OR node's output, regulated to 24 V by the buck-boost, then to 5 V for the controller"
+   },
+   "motor_bus": {
+    "the_voltage_v": 24.0,
+    "the_note": "*** THE SEPARATION POINT. The motor bus is fed DIRECTLY from the shore, and from the battery only through a current-limited backup. ***"
+   },
+   "pack": {
+    "the_voltage_v": 14.8
+   }
+  },
+  "the_edges": [
+   {
+    "the_from": "shore_input",
+    "the_to": "or_node",
+    "the_via": "ideal diode D1",
+    "the_direction": "one-way, shore -> node",
+    "the_purpose": "prevent the battery from back-feeding the shore"
+   },
+   {
+    "the_from": "battery_4s1p",
+    "the_to": "or_node",
+    "the_via": "BMS -> F_BAT -> ideal diode D2",
+    "the_direction": "one-way, pack -> node",
+    "the_purpose": "*** PREVENT THE SHORE FROM CHARGING THE PACK. THIS IS A SAFETY EDGE, NOT AN EFFICIENCY ONE. ***"
+   },
+   {
+    "the_from": "or_node",
+    "the_to": "logic_bus",
+    "the_via": "the buck-boost (9-35 V -> 24 V)",
+    "the_direction": "one-way",
+    "the_purpose": "make 24 V from either 14.8 V or 24 V"
+   },
+   {
+    "the_from": "or_node",
+    "the_to": "motor_bus",
+    "the_via": "the shore relay K1 (a HARD interlock)",
+    "the_direction": "one-way",
+    "the_purpose": "*** THIS IS THE SEPARATION. ***"
+   },
+   {
+    "the_from": "battery_4s1p",
+    "the_to": "motor_bus",
+    "the_via": "the backup path: the buck-boost's second output, current-limited",
+    "the_direction": "one-way",
+    "the_purpose": "the emergency single-motor low-power mode after the shore is cut"
+   },
+   {
+    "the_from": "charge_node",
+    "the_to": "pack",
+    "the_via": "the BMS's charge port",
+    "the_direction": "one-way",
+    "the_purpose": "charging only"
+   },
+   {
+    "the_from": "shore_24v",
+    "the_to": "shore_input",
+    "the_via": "F_MAIN, the reverse-polarity and the surge protection",
+    "the_direction": "one-way",
+    "the_purpose": "the shore's entry"
+   },
+   {
+    "the_from": "shore_24v",
+    "the_to": "pd_input_stage",
+    "the_via": "the PD1002's input stage (with the anti-backfeed isolation)",
+    "the_direction": "one-way",
+    "the_purpose": "the shore's charge path"
+   },
+   {
+    "the_from": "type_c_pd",
+    "the_to": "pd_input_stage",
+    "the_via": "the M12 Type-C socket",
+    "the_direction": "one-way",
+    "the_purpose": "*** THE Type-C IS AN INDEPENDENT INPUT TO THE PD1002 -- IT IS NOT FED FROM THE 24 V RAIL, AND IT DOES NOT GO THROUGH THE OR NODE. ***"
+   },
+   {
+    "the_from": "pd_input_stage",
+    "the_to": "charge_node",
+    "the_via": "the PD1002's 4S CC/CV stage",
+    "the_direction": "one-way",
+    "the_purpose": "*** THE PD1002 CHARGES THE PACK WHILE IT ALSO SUPPLIES THE LOAD -- THE USER'S EXPLICIT REQUIREMENT. ***"
+   },
+   {
+    "the_from": "battery_4s1p",
+    "the_to": "pack",
+    "the_via": "the pack's own terminals",
+    "the_direction": "the cells themselves",
+    "the_purpose": "the pack IS the cells"
+   }
+  ],
+  "the_removed": {
+   "the_ups": {
+    "the_why": "*** DELETED. *** The dual-ideal-diode OR does the UPS's switching job better (microseconds instead of tens of milliseconds) and with no standing loss, and the UPS was the least-documented component in the machine.",
+    "the_footprint_freed_mm": [
+     100,
+     50,
+     15
+    ]
+   }
+  }
+ },
+ "the_requirement_matrix": {
+  "the_modules": [
+   {
+    "the_module": "M3508 P19 (x3, with the C620)",
+    "the_voltage_v": 24.0,
+    "the_nominal": "3 N*m continuous, 24 V",
+    "the_current_a": 10.0,
+    "the_current_kind": "rated, per motor",
+    "the_total_a": 30.0,
+    "the_power_w": 720.0,
+    "the_fed_by": "the motor bus",
+    "the_source_of_the_motor_bus": "the shore",
+    "the_the_motor_bus_note": "*** THE HOLDING POINT OF THE ARM IS 1.31 A TOTAL, NOT 30 A. The rated point is a SHORE-POWER-ONLY capability. ***",
+    "the_source_can_carry_it": false,
+    "the_why_not": "the shore cable (5 m, 4 mm^2) drops 1.31 V at 30 A, so the cable -- not the supply -- is the binding constraint. The battery cannot carry it at all."
+   },
+   {
+    "the_module": "C620 ESC (x3)",
+    "the_voltage_v": 24.0,
+    "the_nominal": "24 V, CAN or PWM, 20 A continuous",
+    "the_current_a": 20.0,
+    "the_current_kind": "the ESC's own limit, per ESC",
+    "the_total_a": 60.0,
+    "the_power_w": 1440.0,
+    "the_fed_by": "the motor bus, through F1/F2/F3",
+    "the_source_of_the_motor_bus": "the shore",
+    "the_the_motor_bus_note": "the ESC's limit is above the motor's, so the MOTOR is the binding constraint (10 A), not the ESC (20 A)",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the ESC is fine; the arm's holding demand is 0.44 A per ESC."
+   },
+   {
+    "the_module": "the buck-boost (24 V, 15 A)",
+    "the_voltage_v": 24.0,
+    "the_input_v": [
+     9.0,
+     35.0
+    ],
+    "the_nominal": "9-35 V in, 24 V out, 15 A",
+    "the_current_a": 15.0,
+    "the_current_kind": "the module's own rating",
+    "the_power_w": 360.0,
+    "the_fed_by": "the OR node",
+    "the_source_of_the_motor_bus": "the OR node (shore or pack)",
+    "the_the_motor_bus_note": "*** THIS MODULE SERVES THE LOGIC BUS ONLY. *** The motor bus is a different bus.",
+    "the_source_can_carry_it": true,
+    "the_why_not": "*** THE 15 A RATING IS ON THE BOOST's INPUT, i.e. THE PACK's SIDE. *** The pack draws 2.68 A at the holding point (the bus's 34.95 W through the boost's 88% efficiency at 14.8 V), so the margin is 5.6x. *** The bus's own demand is 1.46 A, and that is a DIFFERENT number. ***"
+   },
+   {
+    "the_module": "the 24->5 V buck",
+    "the_voltage_v": 5.0,
+    "the_input_v": [
+     5.0,
+     35.0
+    ],
+    "the_nominal": "42x24x5 mm, input 5-35 V, 20 A rated",
+    "the_current_a": 20.0,
+    "the_current_kind": "the module's own rating",
+    "the_total_a": 0.5,
+    "the_power_w": 2.5,
+    "the_fed_by": "the logic bus (24 V)",
+    "the_source_of_the_motor_bus": "the buck-boost",
+    "the_the_motor_bus_note": "*** THE CONTROLLER'S 5 V RAIL IS THE ONLY 5 V LOAD IN THE MACHINE. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the RoboMaster C board's 5 V rail carries the MCU, the IMU, the magnetometer and the CAN transceivers: well under 0.5 A."
+   },
+   {
+    "the_module": "the RoboMaster C board",
+    "the_voltage_v": 24.0,
+    "the_input_range_v": [
+     8.0,
+     28.0
+    ],
+    "the_nominal": "STM32F407IGT6, 60x41x16 mm, 38 g",
+    "the_current_a": 0.01,
+    "the_current_kind": "the standby current at 24 V",
+    "the_total_a": 0.15,
+    "the_power_w": 3.5,
+    "the_fed_by": "the logic bus (24 V) DIRECTLY",
+    "the_source_of_the_motor_bus": "the logic bus",
+    "the_the_motor_bus_note": "*** IT ACCEPTS 8-28 V, SO IT DOES NOT NEED A 5 V RAIL AT ALL. The 24->5 V buck is for the SENSORS and any 5 V peripherals only. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "24 V is inside the board's 8-28 V range."
+   },
+   {
+    "the_module": "the PD1002 (the CHARGE-AND-DISCHARGE board)",
+    "the_voltage_v": 16.8,
+    "the_input_v": [
+     9.0,
+     35.0
+    ],
+    "the_nominal": "4S 16.8 V CC/CV, USB-C PD in",
+    "the_current_a": 4.0,
+    "the_current_kind": "the pack's charge current",
+    "the_total_a": 4.0,
+    "the_power_w": 67.2,
+    "the_fed_by": "the shore 24 V AND the M12 Type-C PD -- TWO INDEPENDENT INPUTS, and the Type-C is NOT fed from the 24 V rail",
+    "the_source_of_the_motor_bus": "the shore / PD",
+    "the_the_motor_bus_note": "*** IT IS A CHARGE-AND-DISCHARGE BOARD, SO IT CAN CHARGE THE PACK WHILE IT ALSO SUPPLIES THE LOAD -- THE USER's EXPLICIT REQUIREMENT. *** *** AND ITS OUTPUT FEEDS THE PACK ONLY; THE BUS IS NEVER FED FROM IT. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the charge path is entirely separate from the bus; there is no path from the bus back to the pack except through the BMS's charge port."
+   },
+   {
+    "the_module": "the 4S40A BMS",
+    "the_voltage_v": 16.8,
+    "the_nominal": "4S40A, 16.8 V-40 V",
+    "the_current_a": 40.0,
+    "the_current_kind": "the protection's rating",
+    "the_total_a": 2.7,
+    "the_power_w": 0.0,
+    "the_fed_by": "the pack (the cells)",
+    "the_source_of_the_motor_bus": "the cells",
+    "the_the_motor_bus_note": "it passes the pack's power to F_BAT and to D2",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the pack's discharge is 2.68 A at the holding point; 40 A is a 14.9x margin."
+   },
+   {
+    "the_module": "the dual-channel ideal diode module",
+    "the_voltage_v": 24.0,
+    "the_nominal": "24.5x16x10 mm, 20 g, ONE module with TWO dies (the user's candidate, 2026-11-27)",
+    "the_current_a": 30.0,
+    "the_current_kind": "the required rating, PER CHANNEL",
+    "the_total_a": 30.0,
+    "the_power_w": 0.1,
+    "the_fed_by": "the shore (D1) and the pack (D2)",
+    "the_source_of_the_motor_bus": "n/a -- they ARE the sources",
+    "the_the_motor_bus_note": "*** THE DROP IS THE WHOLE POINT: < 5 mV at 15 A. A Schottky at 15 A drops 0.5 V = 7.5 W, which is a heat source in a SEALED bay. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "*** THE SELECTION IS MADE, AND THE TWO CHANNELS ARE NOT INTERCHANGEABLE: D1 carries up to 30 A (the motor bus) and D2 at most the pack's 2.68 A. *** THE REMAINING GAPS ARE THE DEVICE's DATA, NOT THE ARCHITECTURE: whether the 30 A is per channel or the module's total (if total, the part does not work), the Vf curve at 15 A and 30 A, the thermal resistance to the case, and the M3508's stall current for the 150 A @ 0.5 ms SOA. ***"
+   },
+   {
+    "the_module": "the switching capacitor",
+    "the_voltage_v": 35.0,
+    "the_nominal": "2200 uF / 35 V low-ESR, electrolytic",
+    "the_current_a": 0.0,
+    "the_current_kind": "n/a -- it is a reservoir",
+    "the_total_a": 0.0,
+    "the_power_w": 0.0,
+    "the_fed_by": "the OR node",
+    "the_source_of_the_motor_bus": "the OR node",
+    "the_the_motor_bus_note": "*** IT GIVES THE NODE A 9.89 ms TRANSITION, WHICH IS INSIDE THE 20 ms START-UP SPEC. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "*** IT MUST BE 35 V, NEVER 16 V: the node reaches 24.0 V with the shore present. ***"
+   }
+  ],
+  "the_summary": {
+   "the_logic_bus_demand_w": 34.95,
+   "the_logic_bus_demand_i": 1.46,
+   "the_motor_bus_demand_at_holding_w": 9.9,
+   "the_motor_bus_demand_at_rated_w": 720.0,
+   "the_two_buses_are_separate": true,
+   "the_why_separate": "*** THE WHOLE POINT. *** If the motor bus and the logic bus were ONE bus, the battery's buck-boost would have to carry 30 A, and the 15 A module could not -- even with the shore present. Splitting them by VOLTAGE rather than by POWER makes the battery's job small and the shore's job big, and each source is used for what it is good at."
+  }
+ },
+ "the_architecture_checks": [
+  {
+   "the_check": "the OR node's two inputs must both be one-way (two ideal diodes), so there is no un-controlled parallel feed",
+   "the_expect": "both edges into the OR node are one-way",
+   "the_got": "shore_input->or_node via ideal diode D1, battery_4s1p->or_node via BMS -> F_BAT -> ideal diode D2",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the motor bus must be fed by the shore, and the battery's path to it must be the current-limited one",
+   "the_expect": "the shore feeds the motor bus",
+   "the_got": "2 edges into the motor bus; the shore feeds it: True",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the motor bus and the logic bus must be DIFFERENT nodes (if they were one, the 15 A module would have to carry 30 A)",
+   "the_expect": "different nodes",
+   "the_got": "different nodes",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "every logic-side module must have a source that can carry it",
+   "the_expect": "none unserved",
+   "the_got": "none unserved",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the motors' RATED point must be marked as NOT carried by the battery's path (the shore cable's own limit is ~15 A, so 30 A is out of reach)",
+   "the_expect": "False",
+   "the_got": "False",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the logic bus's demand must fit the 15 A buck-boost",
+   "the_expect": "< 15.0 A",
+   "the_got": "1.46 A",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the motors' rated demand must EXCEED the buck-boost's rating (so check 6 is not vacuous)",
+   "the_expect": "> 15.0 A",
+   "the_got": "30.0 A",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the logic bus's demand must be the power budget's OWN bus power (holding + electronics + motor idle), not a transcribed constant",
+   "the_expect": "34.95 W",
+   "the_got": "34.95 W",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the motor bus's holding demand must come from the FIXED N=42 torque (0.7800 N*m), not the N=54 ceiling's 1.6579 N*m",
+   "the_expect": "0.780 N*m",
+   "the_got": "0.7800 N*m",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the logic bus's CURRENT must be the bus's power over 24 V -- NOT the pack's draw (which would overstate it by the boost's efficiency factor)",
+   "the_expect": "1.46 A",
+   "the_got": "1.46 A",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the pack's draw must be LARGER than the bus's demand (the boost loses some), so the two cannot be the same number by accident",
+   "the_expect": "> 34.95 W",
+   "the_got": "39.72 W",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "every edge's endpoints must exist as nodes",
+   "the_expect": "no dangling edges",
+   "the_got": "no dangling edges",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: every node must have a path from a source (otherwise a module is unpowered)",
+   "the_expect": "all reachable",
+   "the_got": "all reachable",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the charge path must NEVER feed the bus (it is a separate channel)",
+   "the_expect": "no charge -> bus edges",
+   "the_got": "none",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the Type-C must be an INDEPENDENT input to the PD1002 -- it is NOT fed from the 24 V rail, and it goes straight to the PD stage",
+   "the_expect": "type_c_pd -> pd_input_stage, and nothing feeds type_c_pd",
+   "the_got": "1 edges out of type_c_pd; direct to the PD stage: True; edges INTO type_c_pd: 0",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the Type-C must NOT reach the OR node -- if it did, it would be feeding the motor bus directly",
+   "the_expect": "no path type_c_pd -> or_node",
+   "the_got": "not reachable",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the Type-C must reach the pack THROUGH the PD1002's charge stage (it is the PD board that charges, not the bus)",
+   "the_expect": "a path type_c_pd -> charge_node",
+   "the_got": "reachable",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the Type-C's ONLY edge must be into the PD stage (no bypass path to the pack)",
+   "the_expect": "the only edge out of type_c_pd is pd_input_stage",
+   "the_got": "none",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "with the 24 V shore present, the pack must be charged BY THE PD1002 WHILE the load runs off the shore -- so the shore must reach BOTH the PD stage and the OR node",
+   "the_expect": "the shore reaches the PD stage AND the OR node",
+   "the_got": "PD stage: True, OR node: True",
+   "the_pass": true,
+   "the_kind": "pos"
+  }
+ ],
+ "the_new_bay_layout": {
+  "the_deleted": {
+   "the_ups": {
+    "the_aabb": [
+     8,
+     23,
+     -25,
+     25,
+     -198,
+     -98
+    ],
+    "the_size": [
+     100,
+     50,
+     15
+    ],
+    "the_note": "*** DELETED. *** Its 100 x 50 x 15 mm footprint goes back to the bay."
+   }
+  },
+  "the_added": {
+   "the_ideal_diode_module": {
+    "the_size": [
+     24.5,
+     16.0,
+     10.0
+    ],
+    "the_aabb": [
+     -35.0,
+     -10.5,
+     -9.0,
+     7.0,
+     -215.0,
+     -205.0
+    ],
+    "the_note": "*** ONE DUAL-CHANNEL MODULE, AT THE DEVICE's REAL SIZE. *** It carries BOTH dies -- D1 is the shore's and D2 is the pack's -- and it is the power-switching part of the architecture. ***",
+    "the_channels": 2,
+    "the_channel_roles": {
+     "D1": "the shore's die: prevents the pack from back-feeding the shore; it carries the motor bus's rated point",
+     "D2": "the pack's die: prevents the shore from charging the pack (a safety edge, not an efficiency one)"
+    },
+    "the_centre": [
+     -22.75,
+     -1.0,
+     -210.0
+    ],
+    "the_candidates": 32698
+   },
+   "the_switching_capacitor": {
+    "the_size": [
+     35,
+     35,
+     50
+    ],
+    "the_aabb": [
+     5.0,
+     40.0,
+     -17.0,
+     18.0,
+     -93.0,
+     -43.0
+    ],
+    "the_note": "*** IT STANDS UPRIGHT (its axis along Z). *** A 35 mm diameter standing is 35 mm across and 50 mm tall, which fits; lying down it would be 50 mm long and that does not.",
+    "the_centre": [
+     22.5,
+     0.5,
+     -68.0
+    ],
+    "the_candidates": 912,
+    "the_axis_clearance": 22.994
+   }
+  },
+  "the_shelves": {
+   "the_ups_shelf_reused": {
+    "the_aabb": [
+     5,
+     7,
+     -26,
+     26,
+     -200,
+     -96
+    ],
+    "the_note": "the v24's UPS backing is KEPT and re-used as the mounting for the two diode boards and the capacitor. *** IT IS A PART, NOT A BODY -- the repo's own audit excludes it from the overlap set because it is a backing plate. ***"
+   }
+  },
+  "the_cad_audit": {
+   "the_generator": "generate_dual_diode_bay.py",
+   "the_hardware_overlaps": [],
+   "the_shell_overlaps": {},
+   "the_body_count": 14
+  }
+ },
+ "the_bay_checks": [
+  {
+   "the_check": "the NEGATIVE CONTROL: the boolean test must find a planted overlap and not report the separated pair",
+   "the_expect": "1 overlap, a/b only",
+   "the_got": "1 overlaps, [['a', 'b']]",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the NEW bay (the UPS deleted, the two diode boards and the capacitor added) must have NO volume overlap",
+   "the_expect": "no overlaps",
+   "the_got": "none",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the UPS's slot must be too narrow for a cell (so the space could never have held one)",
+   "the_expect": "< 21.55 mm",
+   "the_got": "15.0 mm wide",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "every part of the NEW bay must be INSIDE the dry cavity (r = 63)",
+   "the_expect": "all inside",
+   "the_got": "all inside",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the capacitor's AXIS must be far enough from the cavity's axis for its RADIUS to fit (a cylinder's extent is its radius, not its diagonal)",
+   "the_expect": "centre r + 17.5 <= 63.0",
+   "the_got": "centre r = 22.5, so it reaches 40.0",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the capacitor's position must come from a search that found MANY candidates (a search that finds almost nothing is usually a filter artefact, not a geometric fact)",
+   "the_expect": "> 100 candidates",
+   "the_got": "912 candidates",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the ideal diode module's position must also come from a search with many candidates",
+   "the_expect": "> 100 candidates",
+   "the_got": "32698 candidates",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the capacitor's voltage rating must be 35 V (the OR node reaches 24.0 V with the shore present)",
+   "the_expect": "35 V",
+   "the_got": "35 V",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the ideal diode module must be modelled at the DEVICE's real size, not at a placeholder's -- the old check was about two boards not sharing a z band, which is vacuous for one module",
+   "the_expect": "24.5 x 16.0 x 10.0",
+   "the_got": "24.5 x 16.0 x 10.0",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the NEGATIVE CONTROL: the UPS must NOT be among the new bay's parts (it is deleted)",
+   "the_expect": "no 'ups' in the parts",
+   "the_got": "no 'ups' in the parts",
+   "the_pass": true,
+   "the_kind": "neg"
+  },
+  {
+   "the_check": "the cell count must be unchanged at 4 (this change is about the power path)",
+   "the_expect": "4",
+   "the_got": "4",
+   "the_pass": true,
+   "the_kind": "pos"
+  },
+  {
+   "the_check": "the new parts must be SMALLER than the UPS they replace (so the bay's free volume grows)",
+   "the_expect": "< 75000 mm^3",
+   "the_got": "50986 mm^3",
+   "the_pass": true,
+   "the_kind": "pos"
+  }
+ ],
+ "the_new_bay_solids": [
+  "v24_21700_cell_1",
+  "v24_21700_cell_2",
+  "v24_21700_cell_3",
+  "v24_21700_cell_4",
+  "v24_controller_envelope",
+  "v24_regulator_envelope",
+  "v24_pd1002_envelope",
+  "v24_bms_envelope",
+  "v24_C620_000_envelope",
+  "v24_C620_120_envelope",
+  "v24_C620_240_envelope",
+  "v25_buck_5v_envelope",
+  "v26_switching_capacitor",
+  "v26_ideal_diode_module"
+ ],
+ "the_constants": {
+  "the_cavity_r": 63.0,
+  "the_cavity_z": [
+   -227.0,
+   -26.0
+  ],
+  "the_vol_tol_mm3": 0.02
+ }
+}

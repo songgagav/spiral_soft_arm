@@ -1,0 +1,21 @@
+  n=22 the len  1000 the tip  6.0: the core  25.7025 MPa, the margin  0.8007x, the balanced  1.0586x, the d/D  6.001
+  n=22 the len  1000 the tip  7.0: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=22 the len  1000 the tip  8.0: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=22 the len  1000 the tip  8.8: FAILED no solution for p: the span 1000.0 mm is outside t
+  n=22 the len  1050 the tip  6.0: the core  24.6399 MPa, the margin  0.8352x, the balanced  1.2921x, the d/D  6.280
+  n=22 the len  1050 the tip  7.0: the core  23.5674 MPa, the margin  0.8732x, the balanced  1.1023x, the d/D  7.032
+  n=22 the len  1050 the tip  8.0: FAILED no solution for p: the span 1050.0 mm is outside t
+  n=22 the len  1050 the tip  8.8: the core  22.1784 MPa, the margin  0.9279x, the balanced  1.0797x, the d/D  8.272
+  n=22 the len  1100 the tip  6.0: the core  23.6793 MPa, the margin  0.8691x, the balanced  1.3336x, the d/D  6.558
+  n=22 the len  1100 the tip  7.0: the core  22.6646 MPa, the margin  0.9080x, the balanced  1.3170x, the d/D  7.339
+  n=22 the len  1100 the tip  8.0: FAILED no solution for p: the span 1100.0 mm is outside t
+  n=22 the len  1100 the tip  8.8: FAILED no solution for p: the span 1100.0 mm is outside t
+  n=22 the len  1200 the tip  6.0: the core  22.0066 MPa, the margin  0.9352x, the balanced  1.6188x, the d/D  7.107
+  n=22 the len  1200 the tip  7.0: the core  21.0884 MPa, the margin  0.9759x, the balanced  1.3445x, the d/D  7.949
+  n=22 the len  1200 the tip  8.0: the core  20.3569 MPa, the margin  1.0110x, the balanced  1.3336x, the d/D  8.744
+  n=22 the len  1200 the tip  8.8: the core  19.8680 MPa, the margin  1.0358x, the balanced  1.3264x, the d/D  9.352
+  n=22 the len  1300 the tip  6.0: the core  20.4099 MPa, the margin  1.0083x, the balanced  1.6483x, the d/D  7.784
+  n=22 the len  1300 the tip  7.0: the core  19.7602 MPa, the margin  1.0415x, the balanced  1.6562x, the d/D  8.576
+  n=22 the len  1300 the tip  8.0: the core  19.0830 MPa, the margin  1.0784x, the balanced  1.4914x, the d/D  9.406
+  n=22 the len  1300 the tip  8.8: the core  18.6335 MPa, the margin  1.1045x, the balanced  1.4750x, the d/D 10.058
+SHARD 1/7 DONE: 14 rows -> _v30_space_shard1.json

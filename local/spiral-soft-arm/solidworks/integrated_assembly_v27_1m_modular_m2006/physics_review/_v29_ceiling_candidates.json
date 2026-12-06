@@ -1,0 +1,27 @@
+{
+  "A the full disc r 72..128, z -8..-6": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": false,
+    "the_trapped_L": 5316.362
+  },
+  "B the bridging ring r 89.5..90.5, z -10..-8": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_trapped_L": 1862.1527
+  },
+  "C the bridging ring r 89.5..90.5, z -8..-6": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_trapped_L": 1862.1527
+  },
+  "D the bridging ring r 89.0..91.0, z -10..-8": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_trapped_L": 1862.1527
+  },
+  "E nothing (the control)": {
+    "the_bay_reaches_the_sea": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_trapped_L": 1862.1527
+  }
+}

@@ -1,0 +1,20 @@
+THE MOTOR's SELECTION vs THE ARM's LENGTH
+======================================================================================================================
+
+PART ONE: THE LAW, AS THE REPO WRITES IT
+
+  tau_root = t_tip * e^(mu * dTheta * (n-1)) * r_spool
+
+  *** dTheta*(n-1) IS THE TOTAL CURL, FIXED AT 1230 deg. ***
+  *** AND t_tip IS SET BY THE MOTOR's 0.78 N*m. ***
+  *** SO tau_root IS 0.78 N*m AT EVERY LENGTH. ***
+
+  the len    n the tip   the turn   the growth    the tip F the root tau the M2006
+
+     500   24    4.5    53.4783    13.145848     3.890775     0.780000   100.00%
+     500   38    4.5    33.2432    13.145848     3.890775     0.780000   100.00%
+
+     700   24    4.5    53.4783    13.145848     3.890775     0.780000   100.00%
+     700   38    4.5    33.2432    13.145848     3.890775     0.780000   100.00%
+
+    1000   24    4.5    53.4783    13.145848     3.890775     0.780000   100.00%

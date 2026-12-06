@@ -1,0 +1,51 @@
+{
+  "the_ok": true,
+  "the_n_checks": 5,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "this module's tip tension agrees with v30_layout's own tensions",
+      "the_expect": "the difference under 0.001 N",
+      "the_got": "the difference 0.000000 N",
+      "the_pass": true
+    },
+    {
+      "the_check": "the tip can hold a force worth grasping",
+      "the_expect": "the grip is over 1 N",
+      "the_got": "15.663 N",
+      "the_pass": true
+    },
+    {
+      "the_check": "the motor's cost at the root IS the motor's full torque -- the tension profile is DEFINED at saturation, so this is an identity and NOT a measure of headroom",
+      "the_expect": "the duty is exactly 1.0000",
+      "the_got": "1.000000",
+      "the_pass": true
+    },
+    {
+      "the_check": "the friction's growth is what leaves the tip so much less force than the root",
+      "the_expect": "the tip is under a quarter of the root",
+      "the_got": "the tip 7.8314 N, the root 51.1475 N, the ratio 6.5311",
+      "the_pass": true
+    },
+    {
+      "the_check": "the friction's growth is inside the exponent",
+      "the_expect": "the growth is e^(mu*theta*(n-1)), so it is NOT the 42-unit point's growth",
+      "the_got": "6.5311 at 33 units and 28.0000 deg",
+      "the_pass": true
+    }
+  ],
+  "the_payload": {
+    "the_t_tip_n": 7.831361715329703,
+    "the_t_root_n": 51.14754098360656,
+    "the_grip_n": 15.662723430659407,
+    "the_motor_nm": 0.78,
+    "the_duty": 1.0
+  },
+  "the_growth": 6.531117172571211,
+  "the_t_tip_own_n": 7.831361715329703,
+  "the_t_tip_prod_n": 7.831361715329703,
+  "the_n_units": 33,
+  "the_dtheta_deg": 28.0,
+  "the_finger_compression_strength": null,
+  "the_finger_strength_is_measured": false
+}

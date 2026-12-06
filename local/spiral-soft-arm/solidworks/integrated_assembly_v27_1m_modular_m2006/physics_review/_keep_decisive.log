@@ -1,0 +1,53 @@
+==============================================================================
+KEEPING THE M3508: THE DECISIVE TEST
+==============================================================================
+  the shaft's tip at z -37.2 -> the flange's face at z -81.20,
+  the can's bottom at z -135.60 (27.6 mm below the drive plate)
+  the M3508's shaft: Ø10 with a flat 8.00 mm across
+  the new socket:    Ø10.2 with a flat 8.00 mm across
+  the obstacles: 134 (the grown wall and three new shafts included)
+
+  CONTROL 1: the M2006 in place must be clear -> PASSES (0.000 mm3)
+  CONTROL 2: the OLD Ø6.2 socket must catch the motor -> PASSES (538.7 mm3)
+
+  THE SWEEP (the casing and the shaft, WITHOUT the conductors,
+  because they are a CAD simplification -- see below)
+     rot   0: the body       0.0   the conductors     131.1
+     rot  15: the body       0.0   the conductors     111.3
+     rot  30: the body       0.0   the conductors     100.1
+     rot  45: the body       0.0   the conductors      95.3
+     rot  60: the body       0.0   the conductors      96.0
+     rot  75: the body       0.0   the conductors     102.7
+     rot  90: the body       0.0   the conductors     118.0
+     rot 105: the body       0.0   the conductors     117.9
+     rot 120: the body       0.0   the conductors     151.6
+     rot 135: the body       0.0   the conductors     178.9
+     rot 150: the body       0.0   the conductors     203.5
+     rot 165: the body       0.0   the conductors      18.9
+     rot 180: the body       0.0   the conductors       0.0
+     rot 195: the body       0.0   the conductors       0.0
+     rot 210: the body       0.0   the conductors     209.4
+     rot 225: the body       0.0   the conductors     549.1
+     rot 240: the body       0.1   the conductors     563.1
+     rot 255: the body       0.0   the conductors     145.1
+     rot 270: the body       0.0   the conductors     404.4
+     rot 285: the body       0.0   the conductors       0.0
+     rot 300: the body       0.0   the conductors       0.0
+     rot 315: the body       0.0   the conductors      90.8
+     rot 330: the body       0.0   the conductors     209.1
+     rot 345: the body       0.0   the conductors     163.4
+     the best rotation: 0 deg, the body hits 0.0 mm3
+        the motor's solid   3: [('the new shaft -14.7692', 0.05)]
+
+  CONTROL 3: the body must be hit-free -> PASSES (0.0 mm3)
+
+  THE CONDUCTORS (the STEP draws them as straight, free-ended rods)
+     they hit 131.1 mm3
+        the conductor 0: [(124, 15.99), ('the grown wall', 28.88)]
+        the conductor 1: [(124, 15.99), ('the grown wall', 27.65)]
+        the conductor 2: [(124, 15.99), ('the grown wall', 26.6)]
+     the conductor 4 reaches r 159.06 at (132.66, -87.76)
+     the conductor 5 reaches r 156.57 at (128.84, -88.96)
+     the conductor 6 reaches r 154.14 at (125.03, -90.16)
+
+  written: _v29_m3508_keep_decisive.json   (79.6 s)

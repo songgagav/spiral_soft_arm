@@ -1,0 +1,61 @@
+==============================================================================
+V30's CAD: THE ARM ON A CURVED SPINE
+==============================================================================
+
+  THE SPINE: 51 spans
+
+     unit             x            y  the heading      the sag
+
+     0           0.0000       0.0000       0.0000       1.5662
+     1          10.0773       2.0708      24.1176       1.6062
+     2          18.8795       8.3658      48.2353       1.6628
+     5          22.1388      42.1278     120.5882       1.8917
+     10        -39.2763      39.2641     241.1765       2.4296
+     20         49.6567      65.1815     482.3529       4.1604
+     30         16.2340     -86.2009     723.5294       7.1710
+     40       -179.0641      84.4865     964.7059      12.3008
+     50        228.0761     233.8545    1205.8824      24.2159
+     51        129.8418     323.8856    1230.0000       0.0000
+
+  THE SPINE's SHAPE
+
+     the tip's position: x 14.0467, y 390.7400
+     the tip's heading:  1230.0000 deg
+     the arc length:     2646.7791 mm
+     the axial extent:  2600.0000 mm
+
+  BUILDING THE DRUMS (the V30's truncated barrels on the spine)
+
+     the drum  0: the volume      291.1 mm^3, r_bore  2.7969
+     the drum  7: the volume      658.2 mm^3, r_bore  4.4554
+     the drum 14: the volume     1570.6 mm^3, r_bore  6.3508
+     the drum 21: the volume     4116.6 mm^3, r_bore  8.9132
+     the drum 28: the volume     9006.8 mm^3, r_bore 12.4559
+     the drum 35: the volume    19256.1 mm^3, r_bore 17.3963
+     the drum 42: the volume    43790.0 mm^3, r_bore 24.3216
+     the drum 49: the volume   105294.9 mm^3, r_bore 33.6310
+     the drum 51: the volume   286371.5 mm^3, r_bore 15.2924
+
+     the total volume  1305704.1 mm^3  (1579.90 g in TPU 85A)
+
+  THE DRUMS MUST NOT TOUCH (the spine's spacing)
+
+     the worst drum-to-drum interference: 0.000000 mm3 (at -1)
+
+  THE SELF-CHECK
+  -------------
+
+    [FAIL] 1   every drum is one solid
+           1 drums are split, up to 2 pieces
+    [PASS] 1b  the split-drum check catches a cut drum
+    [PASS] 2   every drum has its cable channels
+
+    [PASS] 3   the channel check catches a filled channel
+
+    [PASS] 4   the drums never touch: 0.000000 mm^3
+    [PASS] 5   no drum silently failed to hollow: 35 hollowed, 17 solid by design
+    [PASS] 6   the cavity's plan agrees with the cut
+
+    7 checks, 1 failures
+
+  written: _v30_cad.json

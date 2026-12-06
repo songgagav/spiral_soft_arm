@@ -1,0 +1,220 @@
+{
+  "the_ok": false,
+  "the_n_checks": 4,
+  "the_n_failures": 1,
+  "the_self_check": [
+    {
+      "the_check": "the bore is the hole on the axis",
+      "the_expect": "the offset is under 0.1 mm",
+      "the_got": "0.0025 .. 0.0627 mm",
+      "the_pass": true,
+      "the_how": "the threshold 0.1"
+    },
+    {
+      "the_check": "every drum has exactly three cable holes",
+      "the_expect": "three on every drum",
+      "the_got": "[3]",
+      "the_pass": true,
+      "the_how": "the measurement is finite"
+    },
+    {
+      "the_check": "the bore follows the core's law",
+      "the_expect": "the residual under 0.02 mm",
+      "the_got": "max 0.01803 mm",
+      "the_pass": true,
+      "the_how": "the threshold 0.02"
+    },
+    {
+      "the_check": "the cable hole passes the filament",
+      "the_expect": "the hole's radius over 0.875 everywhere",
+      "the_got": "the smallest hole is 0.5369 mm, so 20 of 20 drums are too small",
+      "the_pass": false,
+      "the_how": "the threshold 0.875"
+    }
+  ],
+  "the_rows": [
+    {
+      "the_unit": 0,
+      "the_x": -382.73170471191406,
+      "the_bore_r": 0.48782438027529335,
+      "the_hole_r": 0.5368842097271714,
+      "the_c": 2.7450216022584955,
+      "the_bore_c": 0.06273024869102063,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 1,
+      "the_x": -377.1976013183594,
+      "the_bore_r": 0.5198224120213948,
+      "the_hole_r": 0.5451066000058897,
+      "the_c": 3.022390725170534,
+      "the_bore_c": 0.05986409079348963,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 2,
+      "the_x": -371.2425537109375,
+      "the_bore_r": 0.5542671653202917,
+      "the_hole_r": 0.5543370179388488,
+      "the_c": 3.328057372629615,
+      "the_bore_c": 0.056708585317844715,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 3,
+      "the_x": -364.8345489501953,
+      "the_bore_r": 0.5913212806848949,
+      "the_hole_r": 0.5642133264855385,
+      "the_c": 3.644371115965662,
+      "the_bore_c": 0.05372953685044827,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 4,
+      "the_x": -357.93919372558594,
+      "the_bore_r": 0.6311909804344781,
+      "the_hole_r": 0.5750857870700651,
+      "the_c": 3.987963924558957,
+      "the_bore_c": 0.05030914495991861,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 5,
+      "the_x": -350.51934814453125,
+      "the_bore_r": 0.6740972538110497,
+      "the_hole_r": 0.5866165613665202,
+      "the_c": 4.359622132340263,
+      "the_bore_c": 0.046393344059813255,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 6,
+      "the_x": -342.53515625,
+      "the_bore_r": 0.7203308530674277,
+      "the_hole_r": 0.5989506056160425,
+      "the_c": 4.694173432233454,
+      "the_bore_c": 0.03874732021905777,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 7,
+      "the_x": -333.9436798095703,
+      "the_bore_r": 0.7700019082022904,
+      "the_hole_r": 0.6122928566049479,
+      "the_c": 5.190819007420996,
+      "the_bore_c": 0.038618224669389536,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 8,
+      "the_x": -324.6987609863281,
+      "the_bore_r": 0.8234246549697404,
+      "the_hole_r": 0.6270062664008408,
+      "the_c": 5.660232215877906,
+      "the_bore_c": 0.03352804181923069,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 9,
+      "the_x": -314.7506561279297,
+      "the_bore_r": 0.8809861923311993,
+      "the_hole_r": 0.6421246879563889,
+      "the_c": 6.147435738897392,
+      "the_bore_c": 0.028639368903526738,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 10,
+      "the_x": -304.04588317871094,
+      "the_bore_r": 0.9429038617108186,
+      "the_hole_r": 0.65854355044618,
+      "the_c": 6.689531340025885,
+      "the_bore_c": 0.023364377438461356,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 11,
+      "the_x": -292.5269317626953,
+      "the_bore_r": 1.0095350152705023,
+      "the_hole_r": 0.6766124265824502,
+      "the_c": 7.266625668925398,
+      "the_bore_c": 0.01755844325178157,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 12,
+      "the_x": -280.1318359375,
+      "the_bore_r": 1.0812080478514594,
+      "the_hole_r": 0.6956935605798158,
+      "the_c": 7.898987374934861,
+      "the_bore_c": 0.011594677607040879,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 13,
+      "the_x": -266.7939758300781,
+      "the_bore_r": 1.1583463695983225,
+      "the_hole_r": 0.7160636221534804,
+      "the_c": 8.5653390890283,
+      "the_bore_c": 0.004711703953601053,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 14,
+      "the_x": -252.44161987304688,
+      "the_bore_r": 1.2413924993678267,
+      "the_hole_r": 0.738964004756023,
+      "the_c": 9.281039834125057,
+      "the_bore_c": 0.002524005675710427,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 15,
+      "the_x": -236.9976348876953,
+      "the_bore_r": 1.3306901834885971,
+      "the_hole_r": 0.7626785342519667,
+      "the_c": 10.047453349568668,
+      "the_bore_c": 0.010607979891542288,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 16,
+      "the_x": -220.3789825439453,
+      "the_bore_r": 1.4267702271870606,
+      "the_hole_r": 0.7883168073492184,
+      "the_c": 10.883467731476344,
+      "the_bore_c": 0.018809665517940884,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 17,
+      "the_x": -202.4963150024414,
+      "the_bore_r": 1.5301706471955145,
+      "the_hole_r": 0.8163766935528738,
+      "the_c": 11.817908906949919,
+      "the_bore_c": 0.028315551642544907,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 18,
+      "the_x": -183.25347900390625,
+      "the_bore_r": 1.6415083135994233,
+      "the_hole_r": 0.8465568949618532,
+      "the_c": 12.748321164551475,
+      "the_bore_c": 0.03770634358195569,
+      "the_n_cables": 3
+    },
+    {
+      "the_unit": 19,
+      "the_x": -165.86769104003906,
+      "the_bore_r": 1.7426450425136155,
+      "the_hole_r": 0.8739613716158809,
+      "the_c": 13.63805908835088,
+      "the_bore_c": 0.050686011097958485,
+      "the_n_cables": 3
+    }
+  ],
+  "the_too_small": 20,
+  "the_n": 20,
+  "the_n_rows": null
+}

@@ -1,0 +1,318 @@
+{
+  "status": "v28_drive_design",
+  "evidence_class": "analytic_model",
+  "paper_cross_check": {
+    "paper_max_actuation_force_n": 100.0,
+    "m2006_continuous_nm": 1.0,
+    "implied_drum_radius_mm": 10.0,
+    "v27_spool_effective_radius_mm": 10.25,
+    "verdict": "the paper's 100 N maximum actuation force implies a 10 mm drum at 1.00 N*m continuous, which matches the V27 spool's radius. The V27 spool's errors were its CAPACITY and its EXIT, not its radius."
+  },
+  "v27_spool_defect": {
+    "core_radius_mm": 10.0,
+    "flange_radius_mm": 12.0,
+    "tendon_diameter_mm": 0.5,
+    "max_layers": 4,
+    "capacity_mm": 276.5,
+    "required_travel_mm": 470.0,
+    "tangent_sink_per_layer_mm": 0.5,
+    "exit_tilt_after_4_layers_deg": 1.39,
+    "verdict": "capacity short by 1.7x AND the exit is misaligned by up to 1.39 deg"
+  },
+  "spools": [
+    {
+      "core_radius_mm": 10.0,
+      "wound_radius_mm": 10.25,
+      "groove_width_mm": 6.0,
+      "groove_pitch_mm": 0.5,
+      "turns_capacity": 12.0,
+      "capacity_mm": 772.8,
+      "tangent_point": [
+        10.25,
+        0.0
+      ],
+      "exit_angle_deg": 90.0,
+      "exit_is_fixed": true,
+      "fits": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 10.0,
+      "wound_radius_mm": 10.25,
+      "groove_width_mm": 8.0,
+      "groove_pitch_mm": 0.5,
+      "turns_capacity": 16.0,
+      "capacity_mm": 1030.4,
+      "tangent_point": [
+        10.25,
+        0.0
+      ],
+      "exit_angle_deg": 90.0,
+      "exit_is_fixed": true,
+      "fits": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 10.0,
+      "wound_radius_mm": 10.25,
+      "groove_width_mm": 12.0,
+      "groove_pitch_mm": 0.5,
+      "turns_capacity": 24.0,
+      "capacity_mm": 1545.7,
+      "tangent_point": [
+        10.25,
+        0.0
+      ],
+      "exit_angle_deg": 90.0,
+      "exit_is_fixed": true,
+      "fits": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 12.5,
+      "wound_radius_mm": 12.75,
+      "groove_width_mm": 8.0,
+      "groove_pitch_mm": 0.5,
+      "turns_capacity": 16.0,
+      "capacity_mm": 1281.8,
+      "tangent_point": [
+        12.75,
+        0.0
+      ],
+      "exit_angle_deg": 90.0,
+      "exit_is_fixed": true,
+      "fits": true,
+      "notes": []
+    },
+    {
+      "core_radius_mm": 15.0,
+      "wound_radius_mm": 15.25,
+      "groove_width_mm": 8.0,
+      "groove_pitch_mm": 0.5,
+      "turns_capacity": 16.0,
+      "capacity_mm": 1533.1,
+      "tangent_point": [
+        15.25,
+        0.0
+      ],
+      "exit_angle_deg": 90.0,
+      "exit_is_fixed": true,
+      "fits": true,
+      "notes": []
+    }
+  ],
+  "guides": [
+    {
+      "root_hole_radius_mm": 52.0,
+      "root_hole_azimuth_deg": 0.0,
+      "tangent_point": [
+        2.0204,
+        10.0489
+      ],
+      "roller_centre": [
+        53.379,
+        2.783
+      ],
+      "straight_run_mm": 52.59,
+      "deflection_at_drum_deg": 0.0,
+      "deflection_at_roller_deg": 30.0,
+      "ok": true
+    },
+    {
+      "root_hole_radius_mm": 52.0,
+      "root_hole_azimuth_deg": 30.0,
+      "tangent_point": [
+        -3.2747,
+        9.7128
+      ],
+      "roller_centre": [
+        44.837,
+        29.1
+      ],
+      "straight_run_mm": 52.59,
+      "deflection_at_drum_deg": 0.0,
+      "deflection_at_roller_deg": 30.0,
+      "ok": true
+    },
+    {
+      "root_hole_radius_mm": 45.0,
+      "root_hole_azimuth_deg": 15.0,
+      "tangent_point": [
+        -0.328,
+        10.2448
+      ],
+      "roller_centre": [
+        44.174,
+        14.671
+      ],
+      "straight_run_mm": 45.42,
+      "deflection_at_drum_deg": 0.0,
+      "deflection_at_roller_deg": 30.0,
+      "ok": true
+    }
+  ],
+  "duties": [
+    {
+      "spool_radius_mm": 6.0,
+      "tension_n": 10.0,
+      "torque_nm": 0.1498,
+      "current_a": 0.524,
+      "power_w": 12.6,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 6.0,
+      "tension_n": 50.0,
+      "torque_nm": 0.4288,
+      "current_a": 1.128,
+      "power_w": 27.1,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 6.0,
+      "tension_n": 100.0,
+      "torque_nm": 0.7777,
+      "current_a": 1.884,
+      "power_w": 45.2,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 7.5,
+      "tension_n": 10.0,
+      "torque_nm": 0.1672,
+      "current_a": 0.562,
+      "power_w": 13.5,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 7.5,
+      "tension_n": 50.0,
+      "torque_nm": 0.516,
+      "current_a": 1.317,
+      "power_w": 31.6,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 7.5,
+      "tension_n": 100.0,
+      "torque_nm": 0.9521,
+      "current_a": 2.261,
+      "power_w": 54.3,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 10.0,
+      "tension_n": 10.0,
+      "torque_nm": 0.1963,
+      "current_a": 0.625,
+      "power_w": 15.0,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 10.0,
+      "tension_n": 50.0,
+      "torque_nm": 0.6614,
+      "current_a": 1.632,
+      "power_w": 39.2,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 10.0,
+      "tension_n": 100.0,
+      "torque_nm": 1.2428,
+      "current_a": 2.891,
+      "power_w": 69.4,
+      "within_continuous": false,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 10.25,
+      "tension_n": 10.0,
+      "torque_nm": 0.1992,
+      "current_a": 0.631,
+      "power_w": 15.1,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 10.25,
+      "tension_n": 50.0,
+      "torque_nm": 0.6759,
+      "current_a": 1.663,
+      "power_w": 39.9,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 10.25,
+      "tension_n": 100.0,
+      "torque_nm": 1.2719,
+      "current_a": 2.954,
+      "power_w": 70.9,
+      "within_continuous": false,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 12.5,
+      "tension_n": 10.0,
+      "torque_nm": 0.2253,
+      "current_a": 0.688,
+      "power_w": 16.5,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 12.5,
+      "tension_n": 50.0,
+      "torque_nm": 0.8067,
+      "current_a": 1.947,
+      "power_w": 46.7,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 12.5,
+      "tension_n": 100.0,
+      "torque_nm": 1.5335,
+      "current_a": 3.52,
+      "power_w": 84.5,
+      "within_continuous": false,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 15.0,
+      "tension_n": 10.0,
+      "torque_nm": 0.2544,
+      "current_a": 0.751,
+      "power_w": 18.0,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 15.0,
+      "tension_n": 50.0,
+      "torque_nm": 0.9521,
+      "current_a": 2.261,
+      "power_w": 54.3,
+      "within_continuous": true,
+      "within_stall": true
+    },
+    {
+      "spool_radius_mm": 15.0,
+      "tension_n": 100.0,
+      "torque_nm": 1.8242,
+      "current_a": 4.149,
+      "power_w": 99.6,
+      "within_continuous": false,
+      "within_stall": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "the_collar": {
+    "the_bore_radius_mm": 8.723096134170568,
+    "the_core_radius_mm": 8.703096134170568,
+    "the_clearance_mm": 0.019999999999999574,
+    "the_collar_radius_mm": 9.923096134170567,
+    "the_collar_diameter_mm": 19.846192268341134,
+    "the_collar_length_mm": 3.0,
+    "the_lip_mm": 1.2,
+    "the_core_half_angle_deg": 0.46757115453938103,
+    "the_taper_can_retain": false
+  },
+  "the_bearing": {
+    "the_tip_tension_n": 3.9,
+    "the_root_tension_n": 51.26880764201661,
+    "the_root_moment_arm_mm": 53.34083866224739,
+    "the_tendon_moment_nmm": 2734.721196838604,
+    "the_weight_moment_nmm": 3916.80599999905,
+    "the_total_moment_nmm": 6651.527196837655,
+    "the_bearing_area_mm2": 70.29448877717195,
+    "the_bearing_stress_mpa": 94.62373669040367,
+    "the_yield_mpa": 20.0,
+    "the_margin": 0.3698860478794593
+  },
+  "the_stiffness_effect": {
+    "the_root_stiffness_before_nm_per_rad": 11647.176362054754,
+    "the_root_stiffness_after_nm_per_rad": 482293.071214441,
+    "the_arm_compliance_before": 0.29968117196539645,
+    "the_arm_compliance_after": 0.29959738767407446,
+    "the_shape_change": -0.00027957809552237104,
+    "the_shape_change_percent": -0.027957809552237103
+  }
+}

@@ -1,0 +1,183 @@
+{
+ "the_m3508_casing_len": 73.1,
+ "the_m2006_casing_len": 47.8,
+ "the_m3508_casing_bottom_z": -135.6,
+ "the_r1_straight": [
+  {
+   "the_rotation_deg": 0,
+   "the_conductor_mm3": 135.9,
+   "the_casing_mm3": 8542.4,
+   "the_other_mm3": 1001.6,
+   "the_total_mm3": 9679.9
+  },
+  {
+   "the_rotation_deg": 15,
+   "the_conductor_mm3": 112.6,
+   "the_casing_mm3": 8486.5,
+   "the_other_mm3": 1035.5,
+   "the_total_mm3": 9634.6
+  },
+  {
+   "the_rotation_deg": 30,
+   "the_conductor_mm3": 97.0,
+   "the_casing_mm3": 8339.2,
+   "the_other_mm3": 1042.4,
+   "the_total_mm3": 9478.6
+  },
+  {
+   "the_rotation_deg": 45,
+   "the_conductor_mm3": 88.8,
+   "the_casing_mm3": 8593.0,
+   "the_other_mm3": 840.8,
+   "the_total_mm3": 9522.6
+  },
+  {
+   "the_rotation_deg": 60,
+   "the_conductor_mm3": 86.9,
+   "the_casing_mm3": 8740.4,
+   "the_other_mm3": 775.2,
+   "the_total_mm3": 9602.5
+  },
+  {
+   "the_rotation_deg": 75,
+   "the_conductor_mm3": 97.1,
+   "the_casing_mm3": 8500.2,
+   "the_other_mm3": 942.3,
+   "the_total_mm3": 9539.6
+  },
+  {
+   "the_rotation_deg": 90,
+   "the_conductor_mm3": 116.0,
+   "the_casing_mm3": 8405.2,
+   "the_other_mm3": 973.8,
+   "the_total_mm3": 9495.0
+  },
+  {
+   "the_rotation_deg": 105,
+   "the_conductor_mm3": 120.4,
+   "the_casing_mm3": 8331.0,
+   "the_other_mm3": 997.0,
+   "the_total_mm3": 9448.4
+  },
+  {
+   "the_rotation_deg": 120,
+   "the_conductor_mm3": 171.7,
+   "the_casing_mm3": 8281.6,
+   "the_other_mm3": 1017.9,
+   "the_total_mm3": 9471.1
+  },
+  {
+   "the_rotation_deg": 135,
+   "the_conductor_mm3": 313.7,
+   "the_casing_mm3": 8411.5,
+   "the_other_mm3": 904.4,
+   "the_total_mm3": 9629.6
+  },
+  {
+   "the_rotation_deg": 150,
+   "the_conductor_mm3": 466.3,
+   "the_casing_mm3": 8391.5,
+   "the_other_mm3": 922.3,
+   "the_total_mm3": 9780.1
+  },
+  {
+   "the_rotation_deg": 165,
+   "the_conductor_mm3": 511.3,
+   "the_casing_mm3": 8204.2,
+   "the_other_mm3": 1057.6,
+   "the_total_mm3": 9773.1
+  },
+  {
+   "the_rotation_deg": 180,
+   "the_conductor_mm3": 807.5,
+   "the_casing_mm3": 8297.0,
+   "the_other_mm3": 1017.6,
+   "the_total_mm3": 10122.2
+  },
+  {
+   "the_rotation_deg": 195,
+   "the_conductor_mm3": 435.2,
+   "the_casing_mm3": 8306.6,
+   "the_other_mm3": 1014.4,
+   "the_total_mm3": 9756.3
+  },
+  {
+   "the_rotation_deg": 210,
+   "the_conductor_mm3": 413.7,
+   "the_casing_mm3": 8204.5,
+   "the_other_mm3": 1059.6,
+   "the_total_mm3": 9677.8
+  },
+  {
+   "the_rotation_deg": 225,
+   "the_conductor_mm3": 708.6,
+   "the_casing_mm3": 8369.0,
+   "the_other_mm3": 952.4,
+   "the_total_mm3": 10030.0
+  },
+  {
+   "the_rotation_deg": 240,
+   "the_conductor_mm3": 713.2,
+   "the_casing_mm3": 8390.4,
+   "the_other_mm3": 941.3,
+   "the_total_mm3": 10044.9
+  },
+  {
+   "the_rotation_deg": 255,
+   "the_conductor_mm3": 313.1,
+   "the_casing_mm3": 8280.0,
+   "the_other_mm3": 1038.7,
+   "the_total_mm3": 9631.8
+  },
+  {
+   "the_rotation_deg": 270,
+   "the_conductor_mm3": 634.4,
+   "the_casing_mm3": 8537.0,
+   "the_other_mm3": 953.2,
+   "the_total_mm3": 10124.6
+  },
+  {
+   "the_rotation_deg": 285,
+   "the_conductor_mm3": 713.4,
+   "the_casing_mm3": 8701.4,
+   "the_other_mm3": 896.3,
+   "the_total_mm3": 10311.1
+  },
+  {
+   "the_rotation_deg": 300,
+   "the_conductor_mm3": 798.0,
+   "the_casing_mm3": 8612.3,
+   "the_other_mm3": 916.5,
+   "the_total_mm3": 10326.7
+  },
+  {
+   "the_rotation_deg": 315,
+   "the_conductor_mm3": 335.4,
+   "the_casing_mm3": 8778.9,
+   "the_other_mm3": 787.6,
+   "the_total_mm3": 9901.9
+  },
+  {
+   "the_rotation_deg": 330,
+   "the_conductor_mm3": 227.6,
+   "the_casing_mm3": 8737.6,
+   "the_other_mm3": 776.4,
+   "the_total_mm3": 9741.5
+  },
+  {
+   "the_rotation_deg": 345,
+   "the_conductor_mm3": 174.2,
+   "the_casing_mm3": 8478.6,
+   "the_other_mm3": 953.3,
+   "the_total_mm3": 9606.2
+  }
+ ],
+ "the_r1_best": {
+  "the_rotation_deg": 105,
+  "the_conductor_mm3": 120.4,
+  "the_casing_mm3": 8331.0,
+  "the_other_mm3": 997.0,
+  "the_total_mm3": 9448.4
+ },
+ "the_r2_gap_occupied_mm3": 3302.72
+}

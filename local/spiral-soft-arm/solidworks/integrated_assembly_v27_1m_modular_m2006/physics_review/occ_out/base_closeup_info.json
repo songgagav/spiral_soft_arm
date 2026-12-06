@@ -1,0 +1,19 @@
+{
+  "source": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\ascii_2.step",
+  "bbox_mm": [
+    -166.0000001000286,
+    -143.76021712820074,
+    -316.5,
+    166.0000001000242,
+    143.76021712821304,
+    1000.0000001
+  ],
+  "base_closeup_z_range_mm": [
+    -316.5,
+    64.0
+  ],
+  "base_solid_count": 144,
+  "png": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\occ_out\\ascii_2_base_drive_closeup.png",
+  "topview_png": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\physics_review\\occ_out\\ascii_2_base_drive_topview.png",
+  "note": "Rendered with OpenCASCADE tessellation + VTK offscreen. NOT a SolidWorks screenshot - SolidWorks cannot import this STEP on this machine."
+}

@@ -1,0 +1,72 @@
+THE ROOT's DIAMETER IS A PARAMETER -- AND THE 500 mm ARM IS REACHABLE
+
+*** (2026-12-02) *** THE USER's REQUIREMENT: *** "之前的设计目标为兼容
+*** 500mm至1600mm的长度" -- the arm must work across the 500-1600 mm
+*** band, with 500-1000 mm preferred. ***
+
+*** *** AND THE FIRST THING THAT BLOCKED IT WAS A GLOBAL. *** The
+*** root's diameter was `v29_arm.BASE_DIA_MM` -- a module constant --
+*** and a global is INVISIBLE to the layout's cache, so it could not be
+*** swept. *** BUT IT IS A REAL LEVER: *** the base sets the TAPER, and
+*** the taper sets how fast the arm's radius falls, and that is what
+*** makes a SHORT arm reachable at all. *** IT IS NOW A PARAMETER --
+*** `base_dia_mm` -- threaded through `v29_arm.solve` and
+*** `v30_layout.the_layout`, and it is in the design's stamp. ***
+
+*** *** AND THE 500 mm ARM IS REACHABLE. *** Measured, with the unit
+*** count and the tip unchanged: *** the layout's span has a FLOOR, and
+*** the floor falls from 920.4 mm at the 120 mm base to 647.3 mm at the
+*** 30 mm base. *** AND THE FLOOR IS NOT THE BASE ALONE: *** it follows
+*** the TIP's diameter too, because the layout derives the length's
+*** scale from it -- `a = (tip_dia/2)/h_j`. *** THE TWO TOGETHER REACH
+*** 500 mm: *** the 80 mm base with the 3.5 mm tip gives a floor of
+*** 459.5 mm at 54 units, and the 50 mm base with the 4.5 mm tip gives
+*** 415.6 mm. ***
+
+*** *** AND THE DESIGN POINT'S STAMP HAD THE SAME DEFECT TWICE. *** The
+*** READER's default stamp carried SEVEN keys and the WRITER's carried
+*** FOUR, so the reader could never read back what the writer wrote.
+*** The first fix patched the reader alone -- and left the writer's
+*** short stamp in place, so it still did not match. *** THE STAMP IS
+*** NOW ONE FUNCTION, `the_design_stamp`, CALLED BY BOTH SIDES, so it
+*** cannot drift again. *** And the total curl is now computed from the
+*** turn and the joint count, so a swept layout is not stamped with the
+*** design's curl. ***
+
+*** *** AND THE SOLVER IS 7.3x FASTER, WITH THE SAME ANSWER. *** The
+*** profile said the inner solve called `the_bracket` only TWICE -- so
+*** the bracket was NOT the cost -- but it made 1805 BUILDS, because
+*** the warm bracket was a FIXED +-1e-6 WINDOW and the bisection had to
+*** walk it down to 1e-13 on every round, 30 builds a round, 60 rounds,
+*** for a root that BARELY MOVES. *** THE CONVERGED BRACKET IS KEPT
+*** INSTEAD, *** widened fourfold -- and if it no longer straddles, the
+*** code re-brackets, so a stale bracket can only cost TIME.
+*** *** 1805 builds became 625, the inner solve 9.6 s became 3.9 s, and
+*** the full layout 595 s became 81.5 s. *** THE ANSWER DID NOT MOVE:
+*** the regression test against the committed design point agrees to
+*** 2.4e-10 on every quantity, and `p` agrees to all twelve digits.
+
+*** *** AND TWO MORE LAWS WERE MEASURED, NOT ASSUMED. *** The bore's
+*** law is PIECEWISE-CONSTANT PER UNIT, so the cache's key is the
+*** UNIT -- 24 keys instead of millions -- and the cache is keyed on
+*** the holder's own MONOTONE VERSION, so it cannot answer with a stale
+*** law. *** And `the_unit_at` found the unit by a LINEAR SCAN over the
+*** spans; it is now a BISECTION. *** *** THE BISECTION'S FIRST VERSION
+*** WAS WRONG, *** and the test caught it: *** it found the LAST unit
+*** whose START is at or before x, but the law asks for the FIRST unit
+*** that CONTAINS x, and at a unit's end face the two differ -- 7487 of
+*** 491460 positions. *** The right bisection finds the first unit whose
+*** END is at or after x, and then checks the containment, because x
+*** can lie in the gap before that unit's start. *** The unit lookup is
+*** now 491460 positions, 0 differences; the bore cache is 542
+*** positions, 0 differences and 0 stale answers.
+
+*** *** AND THE OUTER FIXED POINT DOES CONVERGE. *** It was recorded as
+*** not converging, and that was WRONG -- the measurement was taken
+*** part-way through the loop. *** Measured per iteration: *** the
+*** residual falls by half every round, and at iteration 33 it is
+*** 5.167e-10 with the core's own change at 0.000000 mm and `p` at
+*** 0.198382122 -- the committed value. ***
+
+*** SEE [[the-solver-was-a-nested-fixed-point]] AND
+*** [[a-check-must-measure-against-the-law-it-verifies]]. ***

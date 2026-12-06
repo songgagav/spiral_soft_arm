@@ -1,0 +1,135 @@
+{
+  "the_premise": {
+    "the_core_mass_g": 332.8010790947709,
+    "the_old_quote_g": 274.0,
+    "the_drums_mass_g": 746.2801633762391,
+    "the_arm_mass_g": 1079.08124247101,
+    "the_core_share_pct": 30.841151342106826,
+    "the_author_arm_g": 100.6
+  },
+  "the_sweep": [
+    {
+      "the_wall_mm": 1.0,
+      "the_core_mass_g": 88.40915925234187,
+      "the_core_saving_g": 244.39191984242902,
+      "the_drum_added_g": 495.69655122909114,
+      "the_NET_saving_g": -251.30463138666212,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 41
+    },
+    {
+      "the_wall_mm": 0.8,
+      "the_core_mass_g": 76.2298033155893,
+      "the_core_saving_g": 256.57127577918163,
+      "the_drum_added_g": 620.4736455670618,
+      "the_NET_saving_g": -363.90236978788016,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 41
+    },
+    {
+      "the_wall_mm": 0.6,
+      "the_core_mass_g": 62.94877191513904,
+      "the_core_saving_g": 269.8523071796319,
+      "the_drum_added_g": 809.8745215993619,
+      "the_NET_saving_g": -540.02221441973,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 41
+    },
+    {
+      "the_wall_mm": 0.5,
+      "the_core_mass_g": 55.750777523461785,
+      "the_core_saving_g": 277.0503015713091,
+      "the_drum_added_g": 948.6013375144399,
+      "the_NET_saving_g": -671.5510359431308,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 41
+    },
+    {
+      "the_wall_mm": 0.4,
+      "the_core_mass_g": 48.04861855263591,
+      "the_core_saving_g": 284.752460542135,
+      "the_drum_added_g": 1140.7036234833722,
+      "the_NET_saving_g": -855.9511629412373,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 42
+    },
+    {
+      "the_wall_mm": 0.3,
+      "the_core_mass_g": 39.665466019967354,
+      "the_core_saving_g": 293.13561307480353,
+      "the_drum_added_g": 1429.6139525229185,
+      "the_NET_saving_g": -1136.4783394481149,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 42
+    },
+    {
+      "the_wall_mm": 0.2,
+      "the_core_mass_g": 30.271379996000455,
+      "the_core_saving_g": 302.52969909877044,
+      "the_drum_added_g": 1931.0516802601676,
+      "the_NET_saving_g": -1628.5219811613972,
+      "the_units_where_the_bore_binds": 42,
+      "the_units_where_the_waist_binds": 42
+    }
+  ],
+  "the_best": {
+    "the_wall_mm": 1.0,
+    "the_core_mass_g": 88.40915925234187,
+    "the_core_saving_g": 244.39191984242902,
+    "the_drum_added_g": 495.69655122909114,
+    "the_NET_saving_g": -251.30463138666212,
+    "the_units_where_the_bore_binds": 42,
+    "the_units_where_the_waist_binds": 41
+  },
+  "the_self_check": [
+    {
+      "the_check": "the NEGATIVE CONTROL: the tube's second moment of area must EQUAL the solid rod's to 1e-9 -- the whole lever rests on it",
+      "the_expect": "< 1e-9",
+      "the_got": "1.43e-14",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the tube's outer radius must FALL as the wall grows -- a thicker wall needs less radius for the same stiffness (the first control asserted the opposite, and IT was the control that was wrong)",
+      "the_expect": "r(1 mm) > r(2 mm)",
+      "the_got": "10.5711 > 8.9583",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the hollowed core must never be HEAVIER than the solid rod -- a hollow core that is heavier is a sign the tube's radius was solved wrongly",
+      "the_expect": "<= the solid's 332.8 g",
+      "the_got": "88.4 g",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the NET saving must be reported explicitly -- a core's saving that is cancelled by the drum's growth is not a saving, and the first version of this script reported only the core's",
+      "the_expect": "the NET is computed and reported",
+      "the_got": "the best NET is -251.3 g",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the lever must be PRICED, not asserted -- the NET saving is what the user actually gets, and it includes the drum's growth",
+      "the_expect": "the NET is <= the core's saving",
+      "the_got": "the NET -251.3 g vs the core's 244.4 g",
+      "the_pass": true
+    },
+    {
+      "the_check": "the PREMISE: the CAD's total must BE the drums' volume (the sum of the 42 drum volumes) -- it is NOT the arm's volume, so the core must NOT be subtracted from it",
+      "the_expect": "the CAD's total 616760.5 == the drums' sum 616760.5",
+      "the_got": "the difference 0.000000000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the PREMISE: the drums' mass must be the CAD's total, and the arm must be the drums PLUS the core -- the core must not cancel itself out",
+      "the_expect": "the drums 746.3 g, the arm 1079.1 g",
+      "the_got": "the drums 746.3 g, the arm 1079.1 g",
+      "the_pass": true
+    }
+  ],
+  "the_ok": false,
+  "the_n_checks": 7,
+  "the_n_failures": 0,
+  "the_void": true,
+  "the_void_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": true
+}

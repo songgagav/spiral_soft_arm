@@ -1,0 +1,13 @@
+{
+    "A_opendoc6_ref":  {
+                           "ok":  false,
+                           "hr":  "0x80131501",
+                           "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“类型不匹配。 (异常来自 HRESULT:0x80020005 (DISP_E_TYPEMISMATCH))”"
+                       },
+    "model_null":  true,
+    "B_opendoc6_4":  {
+                         "ok":  false,
+                         "hr":  "0x80131501",
+                         "err":  "使用“5”个参数调用“InvokeMember”时发生异常:“非选择性的参数。 (异常来自 HRESULT:0x8002000F (DISP_E_PARAMNOTOPTIONAL))”"
+                     }
+}

@@ -1,0 +1,13 @@
+{
+  "a": 3.33263455959038,
+  "b": 0.1432,
+  "dtheta_deg": 31.0,
+  "p": 0.5,
+  "unit_count": 42,
+  "tip_outer_radius_mm": 2.4100596832824523,
+  "tip_bore_radius_mm": 0.0,
+  "root_outer_radius_mm": 57.75884017898446,
+  "root_bore_radius_mm": 0.0,
+  "length_mm": 1000.0,
+  "gamma": 1.0805591689245082
+}

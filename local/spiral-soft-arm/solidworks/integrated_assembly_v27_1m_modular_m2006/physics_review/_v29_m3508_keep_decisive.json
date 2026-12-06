@@ -1,0 +1,330 @@
+{
+ "the_control_1_m2006_clear": true,
+ "the_control_1_hit_mm3": 0.0,
+ "the_control_2_old_socket_caught": true,
+ "the_control_2_hit_mm3": 538.7,
+ "the_control_3_body_clear": true,
+ "the_best_rotation_deg": 0,
+ "the_body_hit_mm3": 0.0,
+ "the_conductor_hit_mm3": 131.1,
+ "the_rows": [
+  {
+   "the_rotation_deg": 0,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 131.1,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 15,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 111.3,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 30,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 100.1,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 45,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 95.3,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 60,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 96.0,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 75,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 102.7,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 90,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 118.0,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 105,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 117.9,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 120,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 151.6,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 135,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 178.9,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 150,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 203.5,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 165,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 18.9,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 180,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 0.0,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 195,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 0.0,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 210,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 209.4,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 225,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 549.1,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 240,
+   "the_body_hit_mm3": 0.1,
+   "the_conductor_hit_mm3": 563.1,
+   "the_hits": {
+    "2": [
+     [
+      "the grown wall",
+      0.07
+     ]
+    ],
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 255,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 145.1,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 270,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 404.4,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 285,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 0.0,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 300,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 0.0,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 315,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 90.8,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 330,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 209.1,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "the_rotation_deg": 345,
+   "the_body_hit_mm3": 0.0,
+   "the_conductor_hit_mm3": 163.4,
+   "the_hits": {
+    "3": [
+     [
+      "the new shaft -14.7692",
+      0.05
+     ]
+    ]
+   }
+  }
+ ]
+}

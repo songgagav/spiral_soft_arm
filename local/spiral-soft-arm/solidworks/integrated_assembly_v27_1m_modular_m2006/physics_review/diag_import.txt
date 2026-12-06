@@ -1,0 +1,23 @@
+== HKLM:\SOFTWARE\SolidWorks\SOLIDWORKS 2026\AddIns ==
+  {11EE348E-E286-4860-AEB9-1A6ED4138EAE}
+  {25790e12-81a6-4505-a99a-fda8b90f9bab}
+  {55538dde-a626-43e7-a1f6-ca686dbddd51}
+  {85914DF7-BA25-4A2A-808A-769E28ADDA94}
+  {8F51A412-D180-4363-90AA-A2E9588F29AF}
+  {8fc35696-5c94-4093-ab24-77641f0f507f}
+  {B4D933F9-F4A9-4555-B4C7-8A06D0115CDC}
+  {B5AD3CD9-179D-4054-82FE-D51E4CAFA09A}
+  {C306A4E5-6CAB-4401-A6D1-76C48BA8987C}
+  {C85BDF5B-A1E0-4ED3-B6C4-258B7A0369C1}
+  {CCAC6208-0E19-6455-2022-2026CEB541FA}
+  {D6A25270-A29D-492D-B603-A94540871473}
+  {d984e7c5-3ad6-4335-9942-fed5f5976560}
+  {DF1AD3B3-B3BB-4436-898B-86A1D99C282B}
+  {edc6832a-71bf-41f3-b1c9-38742ec78988}
+  {FA413F01-8AFF-4C14-9784-3E6A8CA9A4ED}
+== HKLM:\SOFTWARE\SolidWorks\SOLIDWORKS 2026\Performance ==
+== sldstepu.dll ==
+  LOAD FAILED: 使用“1”个参数调用“LoadFrom”时发生异常:“未能加载文件或程序集“file:///D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\sldstepu.dll”或它的某一个依赖项。该模块应包含一个程序集清单。”
+== sldimporttabu.dll ==
+  LOAD FAILED: 使用“1”个参数调用“LoadFrom”时发生异常:“未能加载文件或程序集“file:///D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\sldimporttabu.dll”或它的某一个依赖项。该模块应包含一个程序集清单。”
+== Application event log (SolidWorks errors, last 20) ==

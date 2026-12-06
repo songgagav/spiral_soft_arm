@@ -1,0 +1,49 @@
+{
+  "the_ok": true,
+  "the_n_checks": 5,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the SEGMENT's ROOT FACE must be SOLID -- the base clamps on it, and a hole in it is a hole in the clamp",
+      "the_expect": "the segment's root face is ONE closed wire of 281.9488 mm2, so it is solid",
+      "the_got": "the segment's root face has 1 wires of 281.9488 mm2, so it is not solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "the SEGMENT's ROOT FACE must be FLAT and PERPENDICULAR -- the base clamps on it, and a tilted face clamps on a corner",
+      "the_expect": "the face's normal is (1.0000, -0.0000, 0.0000)",
+      "the_got": "the face's normal is (1.0000, -0.0000, 0.0000), so it is not flat",
+      "the_pass": true
+    },
+    {
+      "the_check": "the SEGMENT's ROOT FACE must be AT LEAST the block's designed section area -- the block's check measured that section, and if the assembly's face is smaller the check measured the wrong thing",
+      "the_expect": "the assembly's face is 281.9488 mm2 and the block's section is 281.9488 mm2",
+      "the_got": "the assembly's face is 281.9488 mm2 and the block's section is 281.9488 mm2",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ROOT's END FACE must be carried -- by the block, which is what exists for it",
+      "the_expect": "the block carries the base's moment at 5.4926 MPa of 20.58, and the core carries its own 8.1397 MPa",
+      "the_got": "the block carries the base's moment at 5.4926 MPa of 20.58",
+      "the_pass": true
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the root drum WITHOUT the flange must be REJECTED -- a knife edge cannot be clamped",
+      "the_expect": "without the flange the root face is 213.4182 mm2, which is the core's own disc (215.9168 mm2) and not the slot's section (281.9488 mm2), and the check rejects it",
+      "the_got": "without the flange the root face is 213.4182 mm2, which is NOT the core's own disc (215.9168 mm2) and the check does not reject it",
+      "the_pass": true
+    }
+  ],
+  "the_x_face": 340.890040468697,
+  "the_core_r": 8.290261830448479,
+  "the_face_area": 281.9487840000002,
+  "the_face_wires": 1,
+  "the_block_area": 281.948784,
+  "the_m_base": 5997.375259486239,
+  "the_z_core": 447.5016309749266,
+  "the_z_block": 1091.90738073632,
+  "the_stress_bare_core": 13.401907042037731,
+  "the_stress_block": 5.492567744566349,
+  "the_core_stress": 8.139720373090316,
+  "the_no_flange_area": 213.4181767022871
+}

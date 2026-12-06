@@ -1,0 +1,5 @@
+THE UNIT's LOOKUP: THE BISECTION AGAINST THE SCAN
+========================================================================================
+  n = 24, the tip 4.5, the base 55, the length 500: 993 positions, 0 DIFFER
+  n = 30, the tip 8.8, the base 120, the length 800: NO LAYOUT (no solution for p: the span 800.0 mm is outside the layout's)
+  n = 42, the tip 8.8, the base 120, the length 1000: 1749 positions, 0 DIFFER

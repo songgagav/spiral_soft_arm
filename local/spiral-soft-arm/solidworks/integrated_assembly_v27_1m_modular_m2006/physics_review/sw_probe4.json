@@ -1,0 +1,7 @@
+{
+    "compile_err":  "无法添加类型。出现编译错误。",
+    "interop_loaded":  false,
+    "compiled":  false,
+    "interop_err":  "无法将“GetTypedObjectForIUnknown”的参数“pUnk”(其值为“System.__ComObject”)转换为类型“System.IntPtr”:“无法将“System.__ComObject”类型的“System.__ComObject”值转换为“System.IntPtr”类型。”",
+    "isldworks_type":  true
+}

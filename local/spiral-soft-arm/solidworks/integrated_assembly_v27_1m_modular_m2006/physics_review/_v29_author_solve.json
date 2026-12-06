@@ -1,0 +1,11 @@
+{
+  "the_mu_implied": 0.29607979112898014,
+  "the_b_measured": 0.14803989556449007,
+  "the_mu_assumed": 0.12,
+  "the_tip_tension_n": 0.6789503763707144,
+  "the_root_tension_n": 264.1307063163845,
+  "the_root_torque_nm": 4.027993271324863,
+  "the_worst_stress_mpa": 83.04913241583255,
+  "the_kappa": 0.5358983848622454,
+  "the_margin": 0.4214372743203706
+}

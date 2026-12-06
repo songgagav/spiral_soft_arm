@@ -1,0 +1,288 @@
+{
+  "the_local": {
+    "the_total": 462.0,
+    "the_worst": 16.034697672532527
+  },
+  "the_accumulated": {
+    "the_total": 462.0,
+    "the_worst": 26.145610697182043
+  },
+  "the_rows": [
+    {
+      "j": 0,
+      "m_acc": 47.885866215891724,
+      "l_free": 4.122130227787951,
+      "r": 1.525351883227299,
+      "the_stress": 17.179374168081267
+    },
+    {
+      "j": 1,
+      "m_acc": 101.04746452894574,
+      "l_free": 4.014708375887962,
+      "r": 1.8263442212228735,
+      "the_stress": 21.119694654941508
+    },
+    {
+      "j": 2,
+      "m_acc": 160.0806664840909,
+      "l_free": 4.049604418689409,
+      "r": 2.0534098926200923,
+      "the_stress": 23.54084525422081
+    },
+    {
+      "j": 3,
+      "m_acc": 225.65173077352256,
+      "l_free": 4.182980225049997,
+      "r": 2.255635383951818,
+      "the_stress": 25.034682707055925
+    },
+    {
+      "j": 4,
+      "m_acc": 298.5059193626696,
+      "l_free": 4.400347244446042,
+      "r": 2.449896587871414,
+      "the_stress": 25.847575213421905
+    },
+    {
+      "j": 5,
+      "m_acc": 379.47737677247636,
+      "l_free": 4.694535417506575,
+      "r": 2.643823180180183,
+      "the_stress": 26.145610697182043
+    },
+    {
+      "j": 6,
+      "m_acc": 469.5003824532945,
+      "l_free": 5.060789932009902,
+      "r": 2.841196976520907,
+      "the_stress": 26.064058245284635
+    },
+    {
+      "j": 7,
+      "m_acc": 569.6221620611292,
+      "l_free": 5.495626677504303,
+      "r": 3.043959037461627,
+      "the_stress": 25.714648072301205
+    },
+    {
+      "j": 8,
+      "m_acc": 681.0174834873905,
+      "l_free": 5.9966902929323656,
+      "r": 3.253158690767679,
+      "the_stress": 25.18561924506881
+    },
+    {
+      "j": 9,
+      "m_acc": 805.0053027506183,
+      "l_free": 6.562777447556163,
+      "r": 3.469440015047042,
+      "the_stress": 24.54317309687021
+    },
+    {
+      "j": 10,
+      "m_acc": 943.0677691950659,
+      "l_free": 7.193806309881012,
+      "r": 3.693288122207499,
+      "the_stress": 23.834906526597575
+    },
+    {
+      "j": 11,
+      "m_acc": 1096.871950870878,
+      "l_free": 7.890724748648705,
+      "r": 3.9251475314182724,
+      "the_stress": 23.093943283676282
+    },
+    {
+      "j": 12,
+      "m_acc": 1268.2947009545605,
+      "l_free": 8.65539526359937,
+      "r": 4.16547516453056,
+      "the_stress": 22.34275113766654
+    },
+    {
+      "j": 13,
+      "m_acc": 1459.4511562074322,
+      "l_free": 9.490486256037261,
+      "r": 4.414761901081312,
+      "the_stress": 21.59622411041073
+    },
+    {
+      "j": 14,
+      "m_acc": 1672.7274406545753,
+      "l_free": 10.399383507446348,
+      "r": 4.673540091118448,
+      "the_stress": 20.86399079328102
+    },
+    {
+      "j": 15,
+      "m_acc": 1910.8182441257366,
+      "l_free": 11.386125195135355,
+      "r": 4.942385446108277,
+      "the_stress": 20.152069930784762
+    },
+    {
+      "j": 16,
+      "m_acc": 2176.770058651603,
+      "l_free": 12.455358750558638,
+      "r": 5.221917156350138,
+      "the_stress": 19.464028904345714
+    },
+    {
+      "j": 17,
+      "m_acc": 2474.030989037275,
+      "l_free": 13.612316192085718,
+      "r": 5.512797875286087,
+      "the_stress": 18.801783400963437
+    },
+    {
+      "j": 18,
+      "m_acc": 2806.5082108785837,
+      "l_free": 14.862804482134042,
+      "r": 5.815734194610399,
+      "the_stress": 18.166145510099728
+    },
+    {
+      "j": 19,
+      "m_acc": 3178.634334148793,
+      "l_free": 16.213207975422748,
+      "r": 6.13147779128533,
+      "the_stress": 17.557198130309935
+    },
+    {
+      "j": 20,
+      "m_acc": 3595.4441483562223,
+      "l_free": 17.67050067361881,
+      "r": 6.460827250499547,
+      "the_stress": 16.974550332073164
+    },
+    {
+      "j": 21,
+      "m_acc": 4062.6634821898874,
+      "l_free": 19.242266596560402,
+      "r": 6.804630509577559,
+      "the_stress": 16.417511338022084
+    },
+    {
+      "j": 22,
+      "m_acc": 4586.812213678679,
+      "l_free": 20.93672706743464,
+      "r": 7.163787858138926,
+      "the_stress": 15.885208854865308
+    },
+    {
+      "j": 23,
+      "m_acc": 5175.323824662561,
+      "l_free": 22.762774088262045,
+      "r": 7.5392554384787855,
+      "the_stress": 15.376669289372837
+    },
+    {
+      "j": 24,
+      "m_acc": 5836.684315856665,
+      "l_free": 24.730009270076213,
+      "r": 7.932049203825533,
+      "the_stress": 14.890871797766678
+    },
+    {
+      "j": 25,
+      "m_acc": 6580.59379789169,
+      "l_free": 26.848787999821468,
+      "r": 8.343249305514854,
+      "the_stress": 14.42678433208359
+    },
+    {
+      "j": 26,
+      "m_acc": 7418.154663563344,
+      "l_free": 29.130268689214944,
+      "r": 8.774004891251117,
+      "the_stress": 13.983387280839006
+    },
+    {
+      "j": 27,
+      "m_acc": 8362.090943847832,
+      "l_free": 31.586467123993977,
+      "r": 9.225539308873696,
+      "the_stress": 13.55968854138135
+    },
+    {
+      "j": 28,
+      "m_acc": 9427.004275678612,
+      "l_free": 34.2303148587051,
+      "r": 9.699155633023919,
+      "the_stress": 13.154733021921661
+    },
+    {
+      "j": 29,
+      "m_acc": 10629.672865181985,
+      "l_free": 37.075750114498085,
+      "r": 10.196244474558972,
+      "the_stress": 12.767600873173294
+    },
+    {
+      "j": 30,
+      "m_acc": 11989.401540091401,
+      "l_free": 40.13713911556994,
+      "r": 10.7182469346833,
+      "the_stress": 12.397563713885194
+    },
+    {
+      "j": 31,
+      "m_acc": 13528.417091362067,
+      "l_free": 43.44613479661351,
+      "r": 11.267752812498193,
+      "the_stress": 12.040517962918228
+    },
+    {
+      "j": 32,
+      "m_acc": 15272.781369410033,
+      "l_free": 47.72192674986458,
+      "r": 11.89040930815109,
+      "the_stress": 11.567455546795006
+    }
+  ],
+  "the_self_check": [
+    {
+      "the_check": "the ACCUMULATED model's hub must fit inside EVERY drum's outer radius -- the check that used to be a tautology",
+      "the_expect": ">= 0 mm",
+      "the_got": "0.6272 mm (at the joint 1)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ACCUMULATED model must give a FATTER core at EVERY joint -- that is the finding this module exists to make",
+      "the_expect": "33 of 33 joints fatter",
+      "the_got": "32 of 33 joints fatter",
+      "the_pass": false
+    },
+    {
+      "the_check": "the ACCUMULATED model's core must be HEAVIER than the local model's -- the cost of getting the law right",
+      "the_expect": "the accumulated > the local",
+      "the_got": "143728.6 mm3 against 50032.8 mm3 (2.87x)",
+      "the_pass": true
+    },
+    {
+      "the_check": "both models must reach exactly 1230 deg over the 41 joints",
+      "the_expect": "1230 deg and 1230 deg",
+      "the_got": "462.0000 deg and 462.0000 deg",
+      "the_pass": false
+    },
+    {
+      "the_check": "the accumulated model's worst stress must be BELOW TPU 85A's 35 MPa, with a margin above 1",
+      "the_expect": "< 35 MPa, the margin > 1",
+      "the_got": "26.15 MPa, the margin 0.79x",
+      "the_pass": false
+    },
+    {
+      "the_check": "the NEGATIVE CONTROL: the fit check must be able to FAIL -- fattening the hub by 0.6282 mm must make at least one joint infeasible",
+      "the_expect": "at least one joint infeasible",
+      "the_got": "1 joints infeasible",
+      "the_pass": true
+    }
+  ],
+  "the_ok": false,
+  "the_n_checks": 6,
+  "the_n_failures": 3,
+  "the_void": true,
+  "the_void_reason": "THE **CURVED-CORE** TOPOLOGY IS **VOID**: *** IT BUILDS **A DIFFERENT MACHINE** -- *** THE CORE IS A **CURVE** AND THE DRUMS ARE **STRAIGHT** *** (*** THE CORE IS BONDED AT **ONE** END FACE ***), *** AND THE FREE SPAN IS **THE ARC's LENGTH** `R*Theta`. *** *** BUT THE AUTHOR's OWN 3-CABLE STL IS **STRAIGHT** (*** THE CORE's CENTRELINE DEVIATES BY 0.00004 mm ***), *** EACH DRUM IS A **BARREL SLEEVE** TAPERING TO THE CORE's OWN RADIUS, *** AND THE BORE IS A **PRESS FIT** -- *** SO THE GAP IS THE **PIVOT CLEARANCE**, *** NOT A BEND, *** AND THE CORE's BEND IS TAKEN UP OVER **THE WHOLE CELL** (`L_drum + L_gap`). *** *** SEE [[the-authors-arm-is-a-straight-barrel-sleeve-arm]] *** AND [[the-cell-law-is-the-law-that-fits-the-author]]. *** *** AND THIS BRANCH SIZES THE CORE AGAINST **THE MOTOR AT STALL** (*** THE ROOT's STALL TENSION IS **51.1475 N** ***) *** WHILE THE DESIGN's OWN DUTY IS **3.02 %** (*** THE ROOT's TENSION IS **1.55 N** ***) -- *** AND THE STRESS GOES AS `M^(1/4)`, *** SO THE DUTY's FACTOR IS **0.4169**. *** *** THE **32.3849 MPa** BELOW IS THEREFORE THE **STALL** CASE OVER THE **ARC** SPAN, *** NOT THE DESIGN's CASE: *** ON THIS BRANCH's OWN GEOMETRY, *** WITH THE **DESIGN's LOAD CASE** AND THE **CELL** SPAN, THE WORST STRESS IS **10.4490 MPa** -- A MARGIN OF **1.9696**. *** SEE [[the-v30-core-fails-because-it-is-sized-for-the-motor-at-stall]].",
+  "the_void_by": "_v30_design3.json",
+  "the_was_ok": false
+}

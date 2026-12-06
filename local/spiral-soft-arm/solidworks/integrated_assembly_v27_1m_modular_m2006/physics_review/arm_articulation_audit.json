@@ -1,0 +1,152 @@
+{
+  "candidate_id": "V27-1M-M2006",
+  "segment_01_face_count": 39,
+  "segment_01_plane_face_count": 7,
+  "segment_01_smallest_20_plane_areas_mm2": [
+    89.578,
+    90.318,
+    96.0,
+    120.0,
+    165.41,
+    6076.326,
+    11309.734
+  ],
+  "segment_01_total_plane_area_mm2": 17947.37,
+  "segment_01_total_surface_area_mm2": 133686.05,
+  "channel_path_is_straight_radial": {
+    "note": "the tendon channel is a straight line at constant azimuth (0/120/240 deg) from root to tip; it does not wrap helically, so it cannot produce or follow a spiral bend",
+    "units": [
+      {
+        "unit_from_root": 1,
+        "z_min_mm": -0.0,
+        "z_max_mm": 8.092,
+        "outer_radius_mm": 60.0,
+        "channel_radius_0.55R_mm": 33.0
+      },
+      {
+        "unit_from_root": 11,
+        "z_min_mm": 522.346,
+        "z_max_mm": 560.749,
+        "outer_radius_mm": 28.153,
+        "channel_radius_0.55R_mm": 15.484
+      },
+      {
+        "unit_from_root": 21,
+        "z_min_mm": 802.049,
+        "z_max_mm": 820.068,
+        "outer_radius_mm": 13.21,
+        "channel_radius_0.55R_mm": 7.266
+      },
+      {
+        "unit_from_root": 31,
+        "z_min_mm": 933.291,
+        "z_max_mm": 941.747,
+        "outer_radius_mm": 6.198,
+        "channel_radius_0.55R_mm": 3.409
+      },
+      {
+        "unit_from_root": 42,
+        "z_min_mm": 998.841,
+        "z_max_mm": 1000.0,
+        "outer_radius_mm": 2.697,
+        "channel_radius_0.55R_mm": 1.483
+      }
+    ]
+  },
+  "segment_01_horizontal_slices": [
+    {
+      "area_mm2": 6413.41,
+      "xmin": -45.368,
+      "xmax": 45.368,
+      "ymin": -45.368,
+      "ymax": 45.368,
+      "zmin": 1.975,
+      "zmax": 2.025,
+      "z_mm": 2.0
+    },
+    {
+      "area_mm2": 9719.87,
+      "xmin": -55.627,
+      "xmax": 55.627,
+      "ymin": -55.627,
+      "ymax": 55.627,
+      "zmin": 49.975,
+      "zmax": 50.025,
+      "z_mm": 50.0
+    },
+    {
+      "area_mm2": 8354.59,
+      "xmin": -51.574,
+      "xmax": 51.574,
+      "ymin": -51.574,
+      "ymax": 51.574,
+      "zmin": 119.975,
+      "zmax": 120.025,
+      "z_mm": 120.0
+    },
+    {
+      "area_mm2": 7181.05,
+      "xmin": -47.815,
+      "xmax": 47.815,
+      "ymin": -47.815,
+      "ymax": 47.815,
+      "zmin": 199.975,
+      "zmax": 200.025,
+      "z_mm": 200.0
+    },
+    {
+      "area_mm2": 6172.33,
+      "xmin": -44.33,
+      "xmax": 44.33,
+      "ymin": -44.33,
+      "ymax": 44.33,
+      "zmin": 248.975,
+      "zmax": 249.025,
+      "z_mm": 249.0
+    }
+  ],
+  "unit_slice_axis_offset": [
+    {
+      "unit_from_root": 1,
+      "z_mm": 4.046,
+      "slice_center_x_mm": 0.0,
+      "slice_center_y_mm": 0.0,
+      "offset_from_axis_mm": 0.0
+    },
+    {
+      "unit_from_root": 11,
+      "z_mm": 541.548,
+      "slice_center_x_mm": NaN,
+      "slice_center_y_mm": NaN,
+      "offset_from_axis_mm": NaN
+    },
+    {
+      "unit_from_root": 21,
+      "z_mm": 811.059,
+      "slice_center_x_mm": NaN,
+      "slice_center_y_mm": NaN,
+      "offset_from_axis_mm": NaN
+    },
+    {
+      "unit_from_root": 31,
+      "z_mm": 937.519,
+      "slice_center_x_mm": NaN,
+      "slice_center_y_mm": NaN,
+      "offset_from_axis_mm": NaN
+    },
+    {
+      "unit_from_root": 42,
+      "z_mm": 999.42,
+      "slice_center_x_mm": NaN,
+      "slice_center_y_mm": NaN,
+      "offset_from_axis_mm": NaN
+    }
+  ],
+  "paper_spiral": {
+    "b": 0.14022201593239375,
+    "delta_theta_deg": 30.918497752014332,
+    "theta0_turns": 3.607158071068339,
+    "tangent_angle_psi_deg": 82.0179139407725,
+    "note": "the paper design is a 2D logarithmic spiral in the arm plane; the CAD revolved it about Z, which destroys the spiral form and leaves a straight tapered tube"
+  }
+}
