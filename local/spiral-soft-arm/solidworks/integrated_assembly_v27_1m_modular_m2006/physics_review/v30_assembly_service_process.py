@@ -313,7 +313,11 @@ def _the_sealing_section(contract) -> str:
     add("2. **G3 核心烟囱盖**在**臂体模块插进去之前**装——"
         "它的位置在根部接收座的中心孔里，插了臂就够不着。")
     add("3. **G2 M28 封堵**装在下服务板那一侧，"
-        "**在装回服务板之前**。")
+        "**在装回服务板之前**。"
+        "**但 G2 是可拆的堵头，不是固定封堵件**——"
+        "它填的 M28 插座戳进电子仓内部，"
+        "**不拆 G2 就抽不出电子仓**（实测挡 16869 mm³）。"
+        "**M28 插头拧下之后**，G2 沿 −Z 抽 45 mm 脱离。")
     add("4. **G4/G5/G7**（内槽环 / 外槽壁 / 舱顶盖）"
         "随顶部结构一起装，**在臂体模块插入之前**——"
         "舱顶盖 G7 从**根部孔（r %.1f）** 起算，不是从根部座的外径。"
@@ -389,6 +393,10 @@ def _the_electronics_service(contract):
             _elec.the_individual_boards_are_trapped(components),
         "the_drive_module":
             _elec.the_drive_module_does_not_obstruct(components),
+        "the_sealing_kit_in_the_path":
+            _elec.the_sealing_kit_interaction(components),
+        "the_bay_withdrawal_after_the_m28_family":
+            _elec.the_bay_withdrawal_after_the_m28_family(components),
     }
 
 
@@ -536,11 +544,53 @@ def the_process_document(contract) -> str:
         "插头拔线的弯曲半径和应力释放**需要实物验证**"
         "（这是装配审查自己写的限制）。")
     add("")
+    add("**M28 一族和 G2 都挡在电子仓的抽出行程里**——这是实测的，"
+        "**不是推测**：")
+    add("")
+    add("| 件 | 挡住的体积 |")
+    add("| --- | ---: |")
+    # *** AND *** **THE **THREE **GLANDS **ARE **THREE **SEPARATE **PARTS**, *** **AND
+    # *** **A **TABLE **THAT **PRINTS **THE **SAME **NAME **THREE **TIMES **IS
+    # *** **UNREADABLE** *** *** *** *** *** -- *** **SO **THEY **GET **THEIR
+    # *** **OWN **NUMBERS** *** *** *** *** ***.
+    gland_count = 0
+    for row in _bay.get("the_sealing_kit_in_the_path", []):
+        # *** AND *** **THE **TABLE **MUST **NAME **THE **PART**, *** **NOT **PRINT
+        # *** **A **RAW **IDENTIFIER** *** *** *** *** ***.
+        try:
+            label = _zh.the_component(row["the_closure"])
+        except KeyError:
+            label = row["the_closure"]
+        if row["the_closure"] == "G1 the motor-port glands":
+            gland_count += 1
+            label = "%s（%d 号）" % (label, gland_count)
+        add("| %s | %.1f mm³ |"
+            % (label, row["the_overlap_mm3"]))
+    add("")
+    add("**这张表每台机器都不一样**——"
+        "**M3508 的电子仓比 v27 的大，挡路的件数和体积都不同**，"
+        "**表里没有的件不代表它不存在**，"
+        "**而是自己量出来的**。")
+    add("")
+    add("**所以顺序是：拔 M28 线 → 拧下 M28 插头 → "
+        "**抽出 G2 封堵件** → 抽电子仓。**")
+    add("")
+    add("**G2 必须是可拆件**：它填的是 M28 插座，"
+        "而插座**戳进电子仓内部**（z −245..−206.5，高于底盖的 −240..−227），"
+        "**所以「封住插座」和「抽出电子仓」这两件事，"
+        "只有先拆 G2 才能同时成立**。"
+        "G2 是**堵头不是封堵**，装的时候要记得它装在哪、装多深。")
+    add("")
+    add("**G2 自己必须能拔出来**（实测）："
+        "**M28 插头拧下之后**，G2 沿 −Z 抽 **45 mm** 即完全脱离"
+        "（**10 mm 时还卡着插座和底盖，25 mm 时只剩底盖，45 mm 净空**）。"
+        "**插头没拧下就抽不动 G2**——螺纹件互相咬合，**这是顺序的第一约束**。")
+    add("")
     add("**工具**：M28 面板插头的**扳手**（螺纹件）；内六角扳手组；"
         "防静电手环（电子仓是干侧，但带电板卡）。")
     add("")
-    add("**顺序**：拔 M28 线 → 松开 M28 插头 → 抽电子仓（−Z）→ "
-        "装回 → 恢复 M28 → **零位标定**。")
+    add("**顺序**：拔 M28 线 → 拧下 M28 插头 → **抽出 G2 封堵件** → "
+        "抽电子仓（−Z）→ 装回 → **装回 G2** → 恢复 M28 → **零位标定**。")
     add("")
 
     # ---------- 4. THE COVER's FASTENER RECEIVER ----------
@@ -723,23 +773,45 @@ def the_process_document(contract) -> str:
         % (counts.get("M5", 6),
            THE_FASTENER_SCHEDULE["M5"]["the_socket_mm"],
            THE_FASTENER_SCHEDULE["M5"]["the_torque_nm"]))
-    add("| M3 | %d | %.1f mm | %.1f | 下服务板 %d 个 + 包覆面板 |"
-        % (counts.get("M3", 24),
+    add("| M3（**下服务板**） | %d | %.1f mm | %.1f | 六片下服务板，每片 4 个 |"
+        % (service["lower_cover_removal"]
+           ["independent_fastener_removal_required"],
            THE_FASTENER_SCHEDULE["M3"]["the_socket_mm"],
-           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"],
-           24))
+           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"]))
+    add("| M3（**包覆面板**） | %d | %.1f mm | %.1f | 全部包覆面板上的孔位（**与上面是不同的数**） |"
+        % (counts.get("M3", 0),
+           THE_FASTENER_SCHEDULE["M3"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"]))
     add("| M2.5 | 2 | %.1f mm | %.1f | 输出支撑卡匣 |"
         % (THE_FASTENER_SCHEDULE["M2.5"]["the_socket_mm"],
            THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"]))
     add("| Ø3 mm 销 | %d | — | — | 燕尾榫横销（可拆） |"
         % (int(contract.arm.segment_count) - 1))
-    add("| O 形圈 | %d | — | — | 电机端口压盖的密封圈（3 个，"
-        "槽在压盖靠舱壁那一侧） |" % 3)
     add("| Ø6 mm 销 | 3 | — | — | 电机输出轴横销（可拆） |")
+    add("| Ø2.5 mm 销 | 3 | — | — | 线盘径向驱动销（可拆） |")
+    add("| O 形圈 | 3 | — | — | 电机端口压盖的密封圈"
+        "（槽在压盖靠舱壁那一侧，r 71） |")
+    add("")
+    add("**按作业分组的工具清单**：")
+    add("")
+    add("| 作业 | 需要的工具 |")
+    add("| --- | --- |")
+    add("| 换臂体模块 | M5 内六角（4.0 mm）**扭矩扳手**、Ø3 拔销工具 |")
+    add("| 换驱动模块 | M3 内六角（2.5 mm）**扭矩扳手**、Ø6 拔销工具 |")
+    add("| 换电子仓 | **M28 扳手**（螺纹件）、内六角组、防静电手环、"
+        "**G2 拔塞器**（Ø27.8 堵头，靠拉出来） |")
+    add("| 换线盘 | M2.5 内六角（2.0 mm）、Ø2.5 拔销工具、卡尺 |")
+    add("| 拆装密封件 | **O 形圈挑钩**、硅脂、M28 塞（**G2**，Ø27.8）、"
+        "**G2 拔塞器** |")
+    add("| 包覆件 | M3 内六角（2.5 mm）、**热熔嵌件烙铁**、"
+        "**Ø4.6 铰刀**、M3 丝锥或嵌件压装枪 |")
     add("")
     add("**通用工具**：内六角组（1.5 / 2 / 2.5 / 4 / 5 mm）、"
-        "拔销工具（Ø3 与 Ø6）、卡尺、游标卡尺、"
+        "拔销工具（Ø2.5 / Ø3 / Ø6）、卡尺、游标卡尺、"
         "内六角扳手扭矩扳手或查表扳手。")
+    add("")
+    add("**「要拆的螺钉在哪」和「螺钉有多紧」是两回事**——"
+        "上表的数量是**这一台机器自己的**，不是通用手册上的。")
     add("")
     add("**密封件专用工具**：**O 形圈挑钩**（从压盖的槽里把圈挑出来，"
         "不要用螺丝刀硬撬——槽只有 1.6 mm 宽，撬坏了压盖就漏了）；"
@@ -760,16 +832,24 @@ def the_process_document(contract) -> str:
     add("")
     add("1. **断电并卸载拉索**（先松张力，否则拉索会把臂体往回拽）")
     add("2. 拆 24 个 M3 下服务板 → **湿侧检修口打开**")
-    add("3. 拆 6 个 M5 → 拔出**整根臂体模块**（+Z %.1f mm）"
+    add("3. 拆三个拉索端头的调张件与二次保持件、拆三根燕尾榫锁")
+    add("4. 拆六边形根部护罩 → 拆 6 个 M5")
+    add("5. 拔出**整根臂体模块**（+Z %.1f mm）"
         % service["arm_removal_sweep"]["travel_mm"])
-    add("4. 拆三个拉索端头的调张与二次保持件")
-    add("5. 拔三个电机横销 → **拆下 G6 舱底盖板**（下移 5 mm 即脱离）"
+    add("6. 拔三个电机横销 → **拆下 G6 舱底盖板**（下移 5 mm 即脱离）"
         "→ 抽出**驱动模块**（−Z %.1f mm）"
         % service["drive_sweep_travel_mm"])
-    add("6. 装新驱动模块 → 插横销 → **装回 G6 舱底盖板** → "
-        "**装 G1 电机端口压盖（3 个，带 O 形圈）** → "
-        "装回臂体 → 插燕尾销 → 拧 6 个 M5")
-    add("7. 装回下服务板 → 恢复拉索张力 → **零位标定**")
+    add("7. 装新驱动模块 → 插横销 → **装回 G6 舱底盖板** → "
+        "**装 G1 电机端口压盖（3 个，带 O 形圈）**")
+    add("8. 装回臂体 → 插燕尾销 → 拧 6 个 M5 → 装回六边形根部护罩")
+    add("9. 装回下服务板 → 恢复拉索张力 → **零位标定**")
+    add("")
+    add("**第 3、4 步为什么必须在第 5 步之前**——"
+        "这是实测的：臂体往上抽 %.1f mm 的扫掠体，"
+        "**会撞到根部护罩（85290 mm³）、三根燕尾榫锁、"
+        "三个拉索端头调张件和三个二次保持件**。"
+        "**先拔臂体再拆这些件，是拿不到的。**"
+        % service["arm_removal_sweep"]["travel_mm"])
     add("")
     add("**顺序里没有「打开湿腔」这一步**——"
         "这是模块化设计的直接收益，也是它必须成立的原因。")

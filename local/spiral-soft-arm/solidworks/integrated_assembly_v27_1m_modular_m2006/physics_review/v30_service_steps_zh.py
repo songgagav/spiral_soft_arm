@@ -127,6 +127,15 @@ THE_COMPONENTS = {
     "fixed_root_receiver": "根部接收座",
     "fixed_common_motor_chamber": "共用电机舱",
     "fixed_root_guard_hex": "六边形根部护罩",
+    # *** AND *** **THE **SEALING **KIT's **PARTS **ARE **NAMED **TOO** *** *** *** *** *** --
+    # *** **THE **DOCUMENT **TALKS **ABOUT **THEM **BY **NAME** *** *** *** *** ***.
+    "G1 the motor-port glands": "电机端口压盖（G1）",
+    "G2 the M28's blank": "M28 堵头（G2）",
+    "G3 the core chimney cap": "核心烟囱盖（G3）",
+    "G4 the inner land ring": "内槽环（G4）",
+    "G5 the outer land wall": "外槽壁（G5）",
+    "G6 the hull floor": "舱底检修盖板（G6）",
+    "G7 the chamber top cap": "舱顶盖（G7）",
 }
 
 

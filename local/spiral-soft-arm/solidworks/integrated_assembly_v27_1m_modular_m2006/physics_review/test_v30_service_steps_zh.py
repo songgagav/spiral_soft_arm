@@ -95,6 +95,21 @@ class TestEveryComponentIsNamed(unittest.TestCase):
         self.assertEqual(zh.the_component("v30_C620_controller_03_backing"),
                          "电调载板 03")
 
+    def test_the_sealing_kit_parts_are_named(self) -> None:
+        """THE **SEALING **KIT's **PARTS **MUST **BE **NAMED** *** *** *** *** *** --
+        *** **THE **DOCUMENT **TALKS **ABOUT **THEIR **NAMES** *** *** *** *** ***.
+        """
+        for name in ("G1 the motor-port glands",
+                     "G2 the M28's blank",
+                     "G3 the core chimney cap",
+                     "G4 the inner land ring",
+                     "G5 the outer land wall",
+                     "G6 the hull floor",
+                     "G7 the chamber top cap"):
+            label = zh.the_component(name)
+            self.assertTrue(any("一" <= ch <= "鿿" for ch in label),
+                            "the %s is not named in Chinese: %s" % (name, label))
+
     def test_an_unknown_component_is_refused(self) -> None:
         """THE **NEGATIVE **CONTROL** *** *** *** *** ***.
         """

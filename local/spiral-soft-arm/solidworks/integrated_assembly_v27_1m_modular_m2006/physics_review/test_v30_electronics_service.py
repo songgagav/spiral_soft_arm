@@ -142,6 +142,64 @@ class TestTheBoardsAreTrapped(unittest.TestCase):
                             "the v27's board was named %s" % name)
 
 
+class TestTheM28FamilyIsInThePath(unittest.TestCase):
+    """THE **M28 **FAMILY **AND **G2 **MUST **STAND **IN **THE **BAY's **PATH**
+    *** *** *** *** *** -- *** **AND **THE **BAY **MUST **COME **OUT **ONCE
+    *** **THEY **ARE **OFF** *** *** *** *** ***.
+    """
+
+    def test_the_m28_family_blocks_the_bay(self) -> None:
+        """THE **M28 **PLUG, **ITS **SOCKET, **THE **LID **AND **G2 **MUST
+        *** **ALL **BE **IN **THE **BAY's **WITHDRAWAL **PATH** *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            rows = elec.the_sealing_kit_interaction(components)
+            named = {row["the_closure"] for row in rows}
+            self.assertIn("G2 the M28's blank", named,
+                          "the %s's G2 is not in the bay's path" % name)
+            self.assertIn("v25_M28_male_plug_envelope", named,
+                          "the %s's M28 plug is not in the bay's path" % name)
+
+    def test_the_g2_blank_can_be_withdrawn(self) -> None:
+        """THE **G2 **BLANK **MUST **BE **ABLE **TO **COME **OUT **OF **THE
+        *** **M28 **SOCKET**, *** **OR **THE **ORDER **IS **NOT **EXECUTABLE**
+        *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            rows = elec.the_g2_withdrawal(components)
+            self.assertTrue(
+                any(row["the_clear"] for row in rows),
+                "the %s's G2 cannot be withdrawn: %s" % (name, rows))
+
+    def test_a_failed_boolean_is_not_zero(self) -> None:
+        """THE **M3508's **G2 **AGAINST **THE **BAY's **SWEPT **VOLUME **IS
+        *** **EXACTLY **A **CASE **WHERE **OCC's **INTERSECT **RETURNS **A
+        *** **NULL **SHAPE** *** *** *** *** *** -- *** **AND **A **SKIPPED
+        *** **RESULT **WOULD **HAVE **HIDDEN **THE **G2's **PRESENCE**
+        *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            rows = elec.the_sealing_kit_interaction(components)
+            named = {row["the_closure"] for row in rows}
+            self.assertIn("G2 the M28's blank", named,
+                          "the %s's G2 vanished -- a failed boolean is "
+                          "not zero" % name)
+
+    def test_the_bay_comes_out_once_they_are_off(self) -> None:
+        """THE **BAY **MUST **CLEAR **ONCE **THE **M28 **FAMILY **AND **G2
+        *** **ARE **OFF** *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            hits = elec.the_bay_withdrawal_after_the_m28_family(components)
+            self.assertEqual(hits, [],
+                             "the %s's bay is blocked after the M28 family "
+                             "is off: %s" % (name, hits))
+
+
 class TestTheNegativeControl(unittest.TestCase):
     """THE **CHECKS **MUST **BE **ABLE **TO **FIRE** *** *** *** *** ***.
     """

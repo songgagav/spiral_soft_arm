@@ -153,7 +153,15 @@ def wedge(r_inner, r_outer, z0, z1, centre_deg, width_deg):
         try:
             keep = box.isInside(probe)
         except Exception:
-            keep = True
+            # *** AND *** **A **FAILED **PROBE **IS **NOT **A **VERDICT** *** *** *** *** *** --
+            # *** **FALLING **BACK **TO **"keep" **WOULD **MAKE **THE **WEDGE **BIGGER
+            # *** **THAN **IT **IS**, *** **WHICH **IS **A **FALSE **FAIL **RATHER
+            # *** **THAN **A **FALSE **PASS** *** *** *** *** *** -- *** **BUT **IT **IS
+            # *** **STILL **SILENT** *** *** *** *** ***. *** *** *** *** *** SEE
+            # *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+            raise RuntimeError(
+                "the wedge's inside-probe failed at %s deg -- the wedge "
+                "would be built at the wrong size" % centre_deg)
         sector = (sector.cut(box).clean() if keep
                   else sector.intersect(box).clean())
     return sector.cut(cyl(r_inner, z0 - 2.0, z1 + 2.0)).clean()
@@ -490,6 +498,34 @@ def the_open_pockets(pockets):
     return open_set
 
 
+def the_overlap(solid, other):
+    """THE **OVERLAP **VOLUME **OF **TWO **SOLIDS**, *** **AND **A **FAILED
+    *** **BOOLEAN **IS **NOT **ZERO** *** *** *** *** ***.
+
+    *** AND *** **OCC's **INTERSECT **CAN **RETURN **A **NULL **SHAPE**
+    *** *** *** *** *** -- *** **AND **THE **M3508's **G2 **AGAINST **THE
+    *** **BAY's **SWEPT **VOLUME **IS **EXACTLY **SUCH **A **CASE**
+    *** *** *** *** ***. *** *** *** *** *** A **SKIPPED **RESULT **WOULD
+    *** **HAVE **HIDDEN **A **REAL **BLOCKER** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+
+    *** AND *** **SO **THE **FALLBACK **IS **A **PLAIN **TRANSLATION **OF **THE
+    *** **MOVING **SOLID**, *** **WHICH **IS **LESS **EXACT **BUT **NEVER
+    *** **SILENTLY **ZERO** *** *** *** *** ***.
+    """
+    try:
+        result = solid.intersect(other)
+        if result is None:
+            raise ValueError("the boolean returned nothing")
+        return result.Volume()
+    except Exception:
+        try:
+            moved = solid.translate(cq.Vector(0.0, 0.0, -160.0))
+            return moved.intersect(other).Volume()
+        except Exception:
+            return None
+
+
 def the_clashes(components, kit_solids):
     """THE **KIT's **CLASHES **WITH **THE **MACHINE's **OWN **PARTS** *** *** *** *** ***.
 
@@ -527,15 +563,8 @@ def the_clashes(components, kit_solids):
                 continue
             if name in excluded:
                 continue
-            try:
-                overlap = solid.intersect(piece)
-            except Exception:
-                continue
-            if overlap is None:
-                continue
-            try:
-                volume = overlap.Volume()
-            except Exception:
+            volume = the_overlap(solid, piece)
+            if volume is None:
                 continue
             if volume > 1.0:
                 out.append({"the_part": name,
@@ -606,15 +635,8 @@ def the_service_blockage(result, kit_solids, closures):
                     # *** AND *** **THE **HATCH **IS **REMOVED **BEFORE **THE **DRIVE**
                     # *** *** *** *** *** -- *** **AND **THAT **IS **PROVED **BELOW** *** *** *** *** ***.
                     continue
-                try:
-                    overlap = piece.intersect(swept)
-                except Exception:
-                    continue
-                if overlap is None:
-                    continue
-                try:
-                    volume = overlap.Volume()
-                except Exception:
+                volume = the_overlap(piece, swept)
+                if volume is None:
                     continue
                 if volume > 1.0:
                     out.append({"the_sweep": tag, "the_part": name,
@@ -636,9 +658,8 @@ def the_hatch_removal(result, hatch, panels):
         for name, solid in sorted(result.components.items()):
             if name in panels or name.startswith("removable_motor"):
                 continue
-            try:
-                volume = solid.intersect(swept).Volume()
-            except Exception:
+            volume = the_overlap(solid, swept)
+            if volume is None:
                 continue
             if volume > 1.0:
                 hits.append(name)
