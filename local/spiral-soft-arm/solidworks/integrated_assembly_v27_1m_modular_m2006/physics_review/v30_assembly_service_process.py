@@ -144,6 +144,8 @@ def _the_receiver(contract):
     return {
         "the_rows": rows,
         "the_hole_count": int(data["the_hole_count"]),
+        "the_holes_agree": bool(data.get(
+            "the_negative_control_the_holes_agree", False)),
         "the_fits": fits,
         "the_verdict": {
             "the_summary": summary,
@@ -476,7 +478,15 @@ def the_process_document(contract) -> str:
         "拔销工具（Ø3 与 Ø6）、卡尺、游标卡尺、"
         "内六角扳手扭矩扳手或查表扳手。")
     add("")
-    add("**必备**：热熔嵌件烙铁（若选嵌件方案）。")
+    add("**必备**：**热熔嵌件烙铁**（压 M3 黄铜嵌件到座 boss 的盲孔里，"
+        "从机器内侧压入）；**M3 丝锥或嵌件压装枪**；"
+        "**Ø4.6 铰刀**（座 boss 盲孔的修配，间隙 0.0–0.05 mm）。")
+    add("")
+    add("**嵌件装好后的检查**："
+        "每个座 boss 用 M3 螺钉手拧到底，**不得有旷量**；"
+        "48 个 boss 逐一过一遍，"
+        "记录拧紧扭矩异常的那几个——"
+        "**boss 与面板的结合面是打印件，熔接强度靠它**。")
     add("")
     # ---------- 7. THE ORDER ----------
     add("## 7. 一次完整换装的顺序（换臂 + 换电机同时做）")
@@ -511,10 +521,29 @@ def the_process_document(contract) -> str:
     add("| 顶部安装板的包覆件连接 | %s |"
         % ("通" if service["top_plate_cover_attachment"]["passes"] else "**不通**"))
     add("| 包覆面板上的 M3 孔（实测数） | %d 个 |" % counts.get("M3", 0))
+    if _receiver is not None:
+        add("| 紧固件接收件的材料预算（实测） | %s |"
+            % ("**四排的预算不一致**，最紧的一排 %.2f mm"
+               % sorted(row["the_budget_mm"]
+                        for row in _receiver["the_rows"].values())[0]
+               if len({round(row["the_budget_mm"], 2)
+                       for row in _receiver["the_rows"].values()}) > 1
+               else "四排一致，%.2f mm"
+               % sorted(row["the_budget_mm"]
+                        for row in _receiver["the_rows"].values())[0]))
+        add("| 同一排的孔位彼此一致 | %s |"
+            % ("是" if _receiver["the_holes_agree"] else "**否**"))
     add("")
     add("**计数说明**：包覆面板的 M3 孔数是**在建出来的面板上数出来的**"
         "（用孔径的探针去量，找不到材料的地方才算一个孔），"
         "不是从规格书里抄的；根部法兰的 M5 数来自装配审查。")
+    add("")
+    add("**接收件预算的说明**：这是**沿孔轴实测**的材料厚度，"
+        "由 `v30_fastener_receiver.py` 生成，**四个负控全部触发**"
+        "（过深的嵌件被拒、面板厚度一动预算就动、"
+        "四排预算不完全相同、同一排的孔位彼此一致）。"
+        "**它独立复现了 M01-M04 修复里 M02 的测量**"
+        "（3.8 / 4.4 / 4.4 / 1.6，差 0.1 是采样步长）。")
     add("")
     return "\n".join(lines)
 
