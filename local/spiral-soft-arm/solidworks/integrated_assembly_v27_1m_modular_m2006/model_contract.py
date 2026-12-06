@@ -214,6 +214,37 @@ class V27Contract:
         return self.output_directory.parent / (
             self.output_directory.name + self.output_directory_suffix)
 
+    @property
+    def the_manifest_law(self) -> str:
+        """THE **LAW **THE **DELIVERY **MANIFEST **OF **THIS **DIRECTORY **FOLLOWS** *** *** *** *** ***.
+
+        *** *** *** *** *** AND **THERE **ARE **TWO **LAWS** *** *** *** *** ***, *** **AND **THEY
+        *** *** *** *** *** **ARE **NOT **INTERCHANGEABLE** *** *** *** *** *** -- *** **SO **THE
+        *** *** *** *** *** **LAW **IS **A **PROPERTY **OF **THE **DIRECTORY's **ROLE** *** *** *** *** ***,
+        *** *** *** *** *** **NOT **OF **THE **WRITER** *** *** *** *** ***. *** *** *** *** *** SEE
+        *** *** *** *** *** [[v27-delivery-manifest-has-two-conflicting-laws]] *** *** *** *** ***.
+
+        *** *** *** *** *** **"inventory"** *** *** *** *** *** -- *** **EVERY **FILE **UNDER **THE
+        *** *** *** *** *** **DIRECTORY **IS **LIVE** *** *** *** *** ***, *** **AND **THE **SOURCES
+        *** *** *** *** *** **ARE **LISTED **AS **WELL** *** *** *** *** ***. *** *** *** *** *** **THIS
+        *** *** *** *** *** **IS **THE **v27's **OWN **DIRECTORY** *** *** *** *** ***, *** **WHICH
+        *** *** *** *** *** **ALSO **HOLDS **THE **SOURCE**, *** **THE **TESTS**, *** **AND **THE
+        *** *** *** *** *** **`physics_review/` **WORKING **FILES** *** *** *** *** ***. *** *** *** *** *** AND
+        *** *** *** *** *** **IT **IS **WHAT **THE **v27's **MANIFEST **ON **DISK **ALREADY **IS**
+        *** *** *** *** *** (*** 1213 **ROWS** ***) *** *** *** *** ***. *** *** *** *** *** SEE
+        *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+
+        *** *** *** *** *** **"produced"** *** *** *** *** *** -- *** **ONLY **WHAT **THIS **BUILD
+        *** *** *** *** *** **PRODUCED **IS **LIVE** *** *** *** *** ***, *** **AND **EVERYTHING
+        *** *** *** *** *** **ELSE **ON **DISK **IS **SUPERSEDED** *** *** *** *** *** (*** VOID, **NOT
+        *** *** *** *** *** **DELETED** ***) *** *** *** *** ***. *** *** *** *** *** **THIS **IS **THE
+        *** *** *** *** *** **CANDIDATE **DELIVERY **DIRECTORIES**' **LAW** *** *** *** *** ***, *** **FOR
+        *** *** *** *** *** **THOSE **ARE **PURE **DELIVERABLES** *** *** *** *** *** AND **A **STALE
+        *** *** *** *** *** **FILE **IN **ONE **OF **THEM **IS **A **DEFECT** *** *** *** *** ***. *** *** *** *** *** SEE
+        *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** ***.
+        """
+        return "inventory" if not self.output_directory_suffix else "produced"
+
 
 def _tupled(data: dict[str, Any], key: str) -> tuple[Any, ...]:
     return tuple(data[key])

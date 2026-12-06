@@ -2149,8 +2149,33 @@ def _write_delivery_manifest(contract: V27Contract,
         and path != _sidecar
         and path.suffix.lower() in included_suffixes
     }
-    superseded = sorted(swept - produced_resolved)
-    paths = set(produced_resolved)
+    # *** *** *** *** *** AND **THE **MANIFEST **HAS **TWO **LAWS** *** *** *** *** ***, *** **AND **THE
+    # *** *** *** *** *** **LAW **IS **THE **DIRECTORY's **ROLE** *** *** *** *** *** -- *** **NOT **A
+    # *** *** *** *** *** **CHOICE **OF **THE **WRITER** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **v27's **OWN **DIRECTORY **IS **A **WORKING **DIRECTORY** (*** IT
+    # *** *** *** *** **ALSO **HOLDS **THE **SOURCE**, *** **THE **TESTS**, *** **AND **THE
+    # *** *** *** *** **`physics_review/` ***) *** *** *** *** ***, *** **SO **EVERYTHING **IN **IT
+    # *** *** *** *** *** **IS **LIVE** *** *** *** *** ***; *** **AND **A **CANDIDATE's
+    # *** *** *** *** *** **DELIVERY **DIRECTORY **IS **A **PURE **DELIVERABLE **SET** *** *** *** *** ***,
+    # *** *** *** *** *** **SO **ONLY **WHAT **THE **BUILD **PRODUCED **IS **LIVE** *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **REST **IS **SUPERSEDED** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **ONE **WRITER **CANNOT **SATISFY **BOTH**, *** **AND **THEY **CONFLICTED**
+    # *** *** *** *** *** **UNTIL **NOW** *** *** *** *** *** -- *** **THE **v27's **MANIFEST **ON
+    # *** *** *** *** *** **DISK **HAD **1213 **ROWS **AND **THE **WRITER **PRODUCED **66** *** *** *** *** ***,
+    # *** *** *** *** *** **SO **THE **WRITER **COULD **NOT **REPRODUCE **THE **FILE **IT **OVERWRITES**
+    # *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v27-delivery-manifest-has-two-conflicting-laws]] *** *** *** *** ***.
+    if contract.the_manifest_law == "inventory":
+        paths = set(swept)
+        # *** *** *** *** *** AND **THE **SIDECAR **IS **A **RECORD**, *** **AND **IN **THIS
+        # *** *** *** *** *** **LAW **IT **IS **LIVE **TOO** *** *** *** *** *** -- *** **IT **RECORDS
+        # *** *** *** *** *** **THE **STORY **OF **THE **DIRECTORY** *** *** *** *** ***. *** *** *** *** ***
+        if _sidecar.is_file():
+            paths.add(_sidecar)
+        superseded = []
+    else:
+        superseded = sorted(swept - produced_resolved)
+        paths = set(produced_resolved)
     paths.add(repo_root / "README.md")
     for spec in contract.source_specs.values():
         paths.add((directory / spec["path"]).resolve())

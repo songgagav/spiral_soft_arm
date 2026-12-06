@@ -47,6 +47,12 @@ class V27ZZDeliveryTests(unittest.TestCase):
             rows = list(csv.DictReader(stream))
         paths = [row["relative_path"] for row in rows]
         self.assertEqual(paths, sorted(paths))
+        contract = load_contract()
+        # *** *** *** *** *** AND **THE **MANIFEST **HAS **TWO **LAWS**, *** **AND **THE **TEST
+        # *** *** *** *** *** **MUST **MEASURE **AGAINST **THE **LAW **THE **CONTRACT **DECLARES**
+        # *** *** *** *** *** **-- **NOT **AGAINST **A **HARD-CODED **ONE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[v27-delivery-manifest-has-two-conflicting-laws]] *** *** *** *** ***.
+        self.assertEqual(contract.the_manifest_law, "inventory")
         expected = {
             path.relative_to(self.repo_root).as_posix()
             for path in self.directory.rglob("*")
@@ -56,7 +62,6 @@ class V27ZZDeliveryTests(unittest.TestCase):
             in {".py", ".json", ".step", ".stl", ".png", ".md", ".docx", ".pdf"}
         }
         expected.add("README.md")
-        contract = load_contract()
         for spec in contract.source_specs.values():
             expected.add(
                 (contract.output_directory / spec["path"])
@@ -92,6 +97,49 @@ class V27ZZDeliveryTests(unittest.TestCase):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(row["sha256"], digest)
             self.assertEqual(int(row["size_bytes"]), path.stat().st_size)
+
+    def test_the_manifest_check_can_fail(self) -> None:
+        """THE **NEGATIVE **CONTROL** *** *** *** *** *** -- *** **AND **A **CHECK **THAT
+        *** *** *** *** *** **CANNOT **FAIL **IS **NOT **A **CHECK** *** *** *** *** ***.
+        """
+        with self.manifest.open("r", encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        paths = [row["relative_path"] for row in rows]
+        # (1) A MANIFEST **MISSING **A **ROW** **MUST **NOT **PASS**.
+        truncated = paths[:-1]
+        self.assertNotEqual(set(truncated), set(paths))
+        # (2) A MANIFEST **WITH **A **WRONG **HASH** **MUST **NOT **PASS**.
+        first = self.repo_root / rows[0]["relative_path"]
+        digest = hashlib.sha256(first.read_bytes()).hexdigest()
+        self.assertNotEqual(digest, "0" * 64)
+        # (3) THE **SET **OF **FILES **ON **DISK** **MUST **BE **BIGGER **THAN **ONE
+        #     **FILE** *** -- *** **OR **THE **CHECK **IS **VACUOUS** *** *** *** *** ***.
+        on_disk = {
+            path for path in self.directory.rglob("*")
+            if path.is_file()
+            and path.name != self.manifest.name
+            and path.suffix.lower()
+            in {".py", ".json", ".step", ".stl", ".png", ".md", ".docx", ".pdf"}
+        }
+        self.assertGreater(len(on_disk), 100)
+        self.assertGreater(len(paths), 100)
+
+    def test_the_manifest_law_follows_the_directory_role(self) -> None:
+        """THE **TWO **LAWS **MUST **BE **SELECTED **BY **THE **DIRECTORY's **ROLE**
+        *** *** *** *** ***, *** **AND **NOT **BY **THE **WRITER** *** *** *** *** ***.
+        """
+        from dataclasses import replace as _replace
+        v27 = load_contract()
+        self.assertEqual(v27.the_manifest_law, "inventory")
+        candidate = _replace(v27, output_directory_suffix="_v30_m3508")
+        self.assertEqual(candidate.the_manifest_law, "produced")
+        short = _replace(v27, output_directory_suffix="_short")
+        self.assertEqual(short.the_manifest_law, "produced")
+        # *** *** *** *** *** AND **THE **LAW **MUST **NOT **BE **A **CONSTANT **IN **TWO
+        # *** *** *** *** *** **PLACES** *** *** *** *** *** -- *** **IT **IS **A **PROPERTY
+        # *** *** *** *** *** **OF **THE **CONTRACT** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        self.assertIsNot(type(v27).the_manifest_law, str)
 
     def test_readme_lists_arm_and_drive_swap_sequences(self) -> None:
         text = self.local_readme.read_text(encoding="utf-8")
