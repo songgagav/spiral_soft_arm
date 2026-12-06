@@ -2479,6 +2479,16 @@ if __name__ == "__main__":
         _out_dir.mkdir(parents=True, exist_ok=True)
         active_contract = replace(
             active_contract, output_directory=_out_dir)
+    elif active_contract.output_directory_suffix:
+        # *** (2026-12-06) *** AND **THE **CONTRACT's **OWN **DECLARED **SUFFIX **IS
+        # *** *** *** *** *** **USED **WHEN **THE **FLAG **IS **NOT **GIVEN** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **SO **THE **BUILD **GOES **WHERE **THE **CONTRACT **SAYS** *** *** *** *** ***.
+        # *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        _out_dir = active_contract.delivery_directory
+        _out_dir.mkdir(parents=True, exist_ok=True)
+        active_contract = replace(
+            active_contract, output_directory=_out_dir)
     assembly_result = build_v27_assembly(active_contract)
     exported = export_v27(assembly_result)
     write_engineering_report(

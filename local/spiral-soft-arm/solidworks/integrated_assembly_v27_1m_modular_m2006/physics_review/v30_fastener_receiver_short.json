@@ -1,0 +1,417 @@
+{
+  "the_note": "MEASURED by v30_fastener_receiver.py on the BUILT cover solids: the material along each hole's axis is profiled with a disc of a given radius, and the four fastener rows are measured separately.",
+  "the_candidate": "V30-SHORT-M2006",
+  "the_hole_count": 48,
+  "the_rows": {
+    "-232.0": {
+      "the_holes": 12,
+      "the_row_z_mm": -232.0,
+      "the_built_z_mm": -232.0,
+      "the_kind": "rib",
+      "the_panels": [
+        "fixed_cover_lower_panel_01",
+        "fixed_cover_lower_panel_02",
+        "fixed_cover_lower_panel_03",
+        "fixed_cover_lower_panel_04",
+        "fixed_cover_lower_panel_05",
+        "fixed_cover_lower_panel_06"
+      ],
+      "the_counterbore": {
+        "the_radius_mm": 4.0,
+        "the_mouth_mm": 0.1,
+        "the_floor_mm": 2.1,
+        "the_depth_mm": 2.0
+      },
+      "the_bands": {
+        "2.0": [
+          [
+            6.0,
+            2.1
+          ]
+        ],
+        "2.75": [
+          [
+            6.0,
+            2.1
+          ]
+        ],
+        "3.5": [
+          [
+            6.0,
+            2.1
+          ]
+        ]
+      },
+      "the_budget_by_radius": {
+        "2.0": 3.9,
+        "2.75": 3.9,
+        "3.5": 3.9
+      },
+      "the_consistent": true,
+      "the_mismatched_z_mm": [],
+      "the_receivers": {
+        "hex_nut_M3": {
+          "the_length_mm": 2.4,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 3.9,
+          "the_fits": true,
+          "the_margin_mm": 1.5,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_long": {
+          "the_length_mm": 5.7,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 3.9,
+          "the_fits": false,
+          "the_margin_mm": -1.8,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_short": {
+          "the_length_mm": 3.6,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 3.9,
+          "the_fits": true,
+          "the_margin_mm": 0.3,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "clinch_nut_M3": {
+          "the_length_mm": 3.0,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 3.9,
+          "the_fits": true,
+          "the_margin_mm": 0.9,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "plastic_insert_M3": {
+          "the_length_mm": 4.0,
+          "the_radius_mm": 2.3,
+          "the_budget_mm": 3.9,
+          "the_fits": false,
+          "the_margin_mm": -0.1,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        }
+      }
+    },
+    "-84.0": {
+      "the_holes": 12,
+      "the_row_z_mm": -84.0,
+      "the_built_z_mm": -84.0,
+      "the_kind": "pad",
+      "the_panels": [
+        "fixed_cover_lower_panel_01",
+        "fixed_cover_lower_panel_02",
+        "fixed_cover_lower_panel_03",
+        "fixed_cover_lower_panel_04",
+        "fixed_cover_lower_panel_05",
+        "fixed_cover_lower_panel_06"
+      ],
+      "the_counterbore": {
+        "the_radius_mm": 4.0,
+        "the_mouth_mm": 0.1,
+        "the_floor_mm": 2.1,
+        "the_depth_mm": 2.0
+      },
+      "the_bands": {
+        "2.0": [
+          [
+            6.5,
+            2.1
+          ]
+        ],
+        "2.75": [
+          [
+            6.5,
+            2.1
+          ]
+        ],
+        "3.5": [
+          [
+            6.5,
+            2.1
+          ]
+        ]
+      },
+      "the_budget_by_radius": {
+        "2.0": 4.4,
+        "2.75": 4.4,
+        "3.5": 4.4
+      },
+      "the_consistent": true,
+      "the_mismatched_z_mm": [],
+      "the_receivers": {
+        "hex_nut_M3": {
+          "the_length_mm": 2.4,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 2.0,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_long": {
+          "the_length_mm": 5.7,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 4.4,
+          "the_fits": false,
+          "the_margin_mm": -1.3,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_short": {
+          "the_length_mm": 3.6,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 0.8,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "clinch_nut_M3": {
+          "the_length_mm": 3.0,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 1.4,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "plastic_insert_M3": {
+          "the_length_mm": 4.0,
+          "the_radius_mm": 2.3,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 0.4,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        }
+      }
+    },
+    "-76.0": {
+      "the_holes": 12,
+      "the_row_z_mm": -76.0,
+      "the_built_z_mm": -76.0,
+      "the_kind": "pad",
+      "the_panels": [
+        "fixed_cover_upper_panel_01",
+        "fixed_cover_upper_panel_02",
+        "fixed_cover_upper_panel_03",
+        "fixed_cover_upper_panel_04",
+        "fixed_cover_upper_panel_05",
+        "fixed_cover_upper_panel_06"
+      ],
+      "the_counterbore": {
+        "the_radius_mm": 4.0,
+        "the_mouth_mm": 0.1,
+        "the_floor_mm": 2.1,
+        "the_depth_mm": 2.0
+      },
+      "the_bands": {
+        "2.0": [
+          [
+            6.5,
+            2.1
+          ]
+        ],
+        "2.75": [
+          [
+            6.5,
+            2.1
+          ]
+        ],
+        "3.5": [
+          [
+            6.5,
+            2.1
+          ]
+        ]
+      },
+      "the_budget_by_radius": {
+        "2.0": 4.4,
+        "2.75": 4.4,
+        "3.5": 4.4
+      },
+      "the_consistent": true,
+      "the_mismatched_z_mm": [],
+      "the_receivers": {
+        "hex_nut_M3": {
+          "the_length_mm": 2.4,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 2.0,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_long": {
+          "the_length_mm": 5.7,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 4.4,
+          "the_fits": false,
+          "the_margin_mm": -1.3,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_short": {
+          "the_length_mm": 3.6,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 0.8,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "clinch_nut_M3": {
+          "the_length_mm": 3.0,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 1.4,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "plastic_insert_M3": {
+          "the_length_mm": 4.0,
+          "the_radius_mm": 2.3,
+          "the_budget_mm": 4.4,
+          "the_fits": true,
+          "the_margin_mm": 0.4,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        }
+      }
+    },
+    "60.0": {
+      "the_holes": 12,
+      "the_row_z_mm": 60.0,
+      "the_built_z_mm": 61.749,
+      "the_kind": "rib",
+      "the_panels": [
+        "fixed_cover_upper_panel_01",
+        "fixed_cover_upper_panel_02",
+        "fixed_cover_upper_panel_03",
+        "fixed_cover_upper_panel_04",
+        "fixed_cover_upper_panel_05",
+        "fixed_cover_upper_panel_06"
+      ],
+      "the_counterbore": {
+        "the_radius_mm": 4.0,
+        "the_mouth_mm": 0.1,
+        "the_floor_mm": 2.1,
+        "the_depth_mm": 2.0
+      },
+      "the_bands": {
+        "2.0": [
+          [
+            3.6,
+            2.1
+          ]
+        ],
+        "2.75": [
+          [
+            3.6,
+            2.1
+          ]
+        ],
+        "3.5": [
+          [
+            3.6,
+            2.1
+          ]
+        ]
+      },
+      "the_budget_by_radius": {
+        "2.0": 1.5,
+        "2.75": 1.5,
+        "3.5": 1.5
+      },
+      "the_consistent": true,
+      "the_mismatched_z_mm": [],
+      "the_receivers": {
+        "hex_nut_M3": {
+          "the_length_mm": 2.4,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 1.5,
+          "the_fits": false,
+          "the_margin_mm": -0.9,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_long": {
+          "the_length_mm": 5.7,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 1.5,
+          "the_fits": false,
+          "the_margin_mm": -4.2,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "heat_insert_M3_short": {
+          "the_length_mm": 3.6,
+          "the_radius_mm": 2.0,
+          "the_budget_mm": 1.5,
+          "the_fits": false,
+          "the_margin_mm": -2.1,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "clinch_nut_M3": {
+          "the_length_mm": 3.0,
+          "the_radius_mm": 2.75,
+          "the_budget_mm": 1.5,
+          "the_fits": false,
+          "the_margin_mm": -1.5,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        },
+        "plastic_insert_M3": {
+          "the_length_mm": 4.0,
+          "the_radius_mm": 2.3,
+          "the_budget_mm": 1.5,
+          "the_fits": false,
+          "the_margin_mm": -2.5,
+          "the_recess_mm": 2.0,
+          "the_head_is_recessed": true
+        }
+      }
+    }
+  },
+  "the_rulers": {
+    "hex_nut_M3": {
+      "the_name": "M3 六角螺母",
+      "the_across_flats_mm": 5.5,
+      "the_thickness_mm": 2.4
+    },
+    "heat_insert_M3_long": {
+      "the_name": "M3 热熔嵌件（标准长 5.7）",
+      "the_outer_diameter_mm": 4.0,
+      "the_length_mm": 5.7
+    },
+    "heat_insert_M3_short": {
+      "the_name": "M3 热熔嵌件（短 3.6）",
+      "the_outer_diameter_mm": 4.0,
+      "the_length_mm": 3.6
+    },
+    "clinch_nut_M3": {
+      "the_name": "M3 压铆螺母",
+      "the_across_flats_mm": 5.5,
+      "the_thickness_mm": 3.0
+    },
+    "plastic_insert_M3": {
+      "the_name": "M3 塑料螺纹嵌件（自攻）",
+      "the_outer_diameter_mm": 4.6,
+      "the_length_mm": 4.0
+    }
+  },
+  "the_budget_mm": 1.5,
+  "the_budget_rib_mm": 1.5,
+  "the_budget_pad_mm": 4.4,
+  "the_negative_control_too_deep_rejected": true,
+  "the_negative_control_the_budget_moves": true,
+  "the_negative_control_the_rows_differ": true,
+  "the_negative_control_the_holes_agree": true
+}

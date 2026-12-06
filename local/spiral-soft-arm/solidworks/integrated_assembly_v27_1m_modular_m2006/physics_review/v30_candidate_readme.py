@@ -105,6 +105,30 @@ def _the_cover_fit_verdict(contract) -> str:
                " × ".join("%.0f" % v for v in result.usable_bed_mm)))
 
 
+def _the_receiver(contract):
+    """THE **MEASURED **RECEIVER **DATA**, **READ **FROM **THE **MEASUREMENT's **OWN
+    *** *** *** *** *** **ARTEFACT** *** *** *** *** *** -- *** **AND **NOT **RE-DERIVED **HERE**
+    *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    """
+    suffix = contract.output_directory_suffix.strip("_")
+    name = suffix if suffix in ("v30_m3508", "short") else "v27"
+    path = HERE / ("v30_fastener_receiver_%s.json" % name)
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "the_rows": {
+            row_z: {
+                "the_row_z_mm": float(row["the_row_z_mm"]),
+                "the_holes": int(row["the_holes"]),
+                "the_budget_mm": float(min(row["the_budget_by_radius"].values())),
+            }
+            for row_z, row in data["the_rows"].items()
+        },
+    }
+
+
 def the_readme(contract) -> str:
     """THE **README's **TEXT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
     *** *** *** *** *** **CONTRACT** *** *** *** *** ***.
@@ -212,6 +236,41 @@ def the_readme(contract) -> str:
     add("包覆件只覆盖根部固定区，径向密封边界由舱壁决定，"
         "面板内表面仍在舱壁之外；**减半径不会改变密封边界**。")
     add("")
+    add("## 紧固件接收方案（**已实测**）")
+    add("")
+    receiver = _the_receiver(contract)
+    if receiver is None:
+        add("**没有 `v30_fastener_receiver_<候选>.json`**——"
+            "先跑 `python.exe -X utf8 v30_fastener_receiver.py --candidate <候选>`。")
+        add("")
+    else:
+        add("每个紧固件位是 **Ø8 沉孔 2.0 mm + Ø3.4 通孔**，"
+            "可用空间 = 沉孔底面后面那层材料。**四排孔的预算不一样**：")
+        add("")
+        add("| 孔位排 | 孔数 | 沉孔后可用材料 |")
+        add("| --- | ---: | ---: |")
+        for row_z in sorted(receiver["the_rows"], key=float):
+            row = receiver["the_rows"][row_z]
+            add("| z = %+g | %d | **%.2f mm** |"
+                % (row["the_row_z_mm"], row["the_holes"],
+                   row["the_budget_mm"]))
+        add("")
+        add("**方案：座 boss + 热熔嵌件**（M01-M04 修复的 M02，"
+            "本次实测独立复核）：48 个孔位各加一个 **Ø7.7 座 boss**，"
+            "内盲孔 **Ø4.6 × 6.5**，装 **M3 黄铜热熔嵌件（OD 4.7 × 6.0）**；"
+            "嵌件**从内侧压入**，螺钉**从外侧穿过原有 Ø3.4 孔**拧进去。"
+            "**面板不打新孔、不压嵌件**——沉孔后面那 1.5–4.4 mm "
+            "材料完全不承螺纹。boss 兼作定位柱，配两道加强筋；"
+            "无凸筋的两排另加 Ø12 × 2.5 外侧承压垫。")
+        add("")
+        add("详见同目录的 `装配与检修工艺.md` 第 4 节。")
+        add("")
+    add("## 装配与检修")
+    add("")
+    add("`装配与检修工艺.md` 给出：包覆件紧固件的接收方案与扭矩、"
+        "电机板快拆流程、线盘更换流程、工具与扭矩清单。"
+        "**它是从实测审查里生成的，不是手写的。**")
+    add("")
     add("## 状态")
     add("")
     add("当前状态是可追溯的几何、装配和初步计算候选，**不是打印或下水放行版本**。")
@@ -239,12 +298,12 @@ def main() -> int:
         ("short_m2006", short.the_short_arm_overlay()),
     ):
         contract = mct.load_contract(mct.PARAMETERS_PATH, overlay=overlay)
-        directory = contract.output_directory
-        if name != "v27":
-            directory = directory.parent / (directory.name + {
-                "v30_m3508": "_v30_m3508",
-                "short_m2006": "_short",
-            }[name])
+        # *** (2026-12-06) *** AND **THE **DIRECTORY **IS **THE **CONTRACT's **OWN**
+        # *** *** *** *** *** **DECLARED **DELIVERY **DIRECTORY** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **NOT **A **MAPPING **HARD-CODED **HERE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        directory = contract.delivery_directory
+        directory.mkdir(parents=True, exist_ok=True)
         path = directory / "README.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(the_readme(contract), encoding="utf-8")

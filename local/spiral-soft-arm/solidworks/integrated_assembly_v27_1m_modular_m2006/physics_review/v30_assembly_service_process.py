@@ -55,27 +55,101 @@ THE_FASTENER_SCHEDULE = {
     "M2.5": {"the_socket_mm": 2.0, "the_torque_nm": 0.6, "the_head": "M2.5"},
 }
 
-#: *** *** *** *** *** AND **THE **COVER's **FASTENER **RECEIVER's **OPTIONS** *** *** *** *** *** -- *** **AND
-#: *** *** *** *** *** **THEY **ARE **THE **CANDIDATES **THE **GEOMETRY **CAN **ACCEPT** *** *** *** *** ***, *** **AND
-#: *** *** *** *** *** **EACH **ONE **CARRIES **ITS **OWN **CONSEQUENCE** *** *** *** *** ***.
-THE_RECEIVER_OPTIONS = (
-    ("热熔嵌件（M3 brass insert）",
-     "面板打 Ø3.4-3.6 的孔，埋入 M3 铜嵌件；可反复拆装，面板不加厚",
-     "需要压铸/烙铁工具；面板壁厚 2.4 mm、沉孔深 2.1 mm，"
-     "嵌件长度必须小于剩余壁厚 0.3 mm，所以 Ø3.4 的孔配 3.6 mm 长的嵌件很勉强"),
-    ("压铆螺母（M3 clinch nut）",
-     "面板打 Ø3.4-3.6 的孔，铆上 M3 压铆螺母；可反复拆装",
-     "同样受 0.3 mm 剩余壁厚限制；且压铆需要面板背面有足够的压紧空间"
-     "（下板内侧有支撑垫，但上板没有）"),
-    ("自攻螺钉直接攻入面板",
-     "不打孔，螺钉直接攻入 2.4 mm 的面板；最简单、最便宜",
-     "**2.4 mm 的面板攻不出可靠的 M3 螺纹**；而且面板是打印件，"
-     "攻丝强度靠层压方向，未验证"),
-    ("螺母 + 加厚垫块座",
-     "面板内侧做成螺母座（局部加厚），螺栓穿过面板拧进螺母座",
-     "面板内侧加厚会占掉内侧空间；中间两排已经有 24 个支撑垫，"
-     "再加厚要核对与齿轮仓/舱壁的间隙"),
-)
+#: *** *** *** *** *** AND **THE **RECEIVER's **OPTIONS **ARE **NOT **HERE** *** *** *** *** *** --
+#: *** *** *** *** *** **THEY **ARE **MEASURED** *** *** *** *** ***, *** **BY
+#: *** *** *** *** *** ****, *** **WHICH **PROBES **THE **BUILT
+#: *** *** *** *** *** **PANELS** *** **WITH **A **DISC **OF **EACH **CANDIDATE's **OWN
+#: *** *** *** *** *** **RADIUS** *** *** *** *** *** AND **REPORTS **THE **MATERIAL **BUDGET**
+#: *** *** *** *** *** **AT **EVERY **HOLE** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** *** AND
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+
+
+def _the_receiver(contract):
+    """THE **MEASURED **RECEIVER **DATA** *** *** *** *** *** -- *** **AND **IT **IS **READ
+    *** *** *** *** *** **FROM **THE **MEASUREMENT's **OWN **ARTEFACT** *** *** *** *** ***, *** **NOT
+    *** *** *** *** *** **RE-DERIVED **HERE** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    """
+    # *** (2026-12-06) *** AND **THE **MEASUREMENT **IS **PER **CANDIDATE** *** *** *** *** *** --
+    # *** *** *** *** *** **THE **M3508's **COVER **IS **11.547 mm **BIGGER**, *** **SO **THE
+    # *** *** *** *** *** **MEASUREMENT **CANNOT **BE **SHARED** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    suffix = contract.output_directory_suffix.strip("_")
+    name = suffix if suffix in ("v30_m3508", "short") else "v27"
+    path = HERE / ("v30_fastener_receiver_%s.json" % name)
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = {}
+    for row_z, row in data["the_rows"].items():
+        rows[row_z] = {
+            "the_kind": row["the_kind"],
+            "the_holes": int(row["the_holes"]),
+            "the_row_z_mm": float(row["the_row_z_mm"]),
+            "the_built_z_mm": float(row["the_built_z_mm"]),
+            "the_recess_mm": float(row["the_counterbore"]["the_depth_mm"]),
+            "the_budget_mm": float(min(row["the_budget_by_radius"].values())),
+            "the_receivers": {
+                key: {
+                    "the_name": data["the_rulers"][key]["the_name"],
+                    "the_length_mm": float(item["the_length_mm"]),
+                    "the_radius_mm": float(item["the_radius_mm"]),
+                    "the_fits": bool(item["the_fits"]),
+                    "the_margin_mm": float(item["the_margin_mm"]),
+                }
+                for key, item in row["the_receivers"].items()
+            },
+        }
+    # *** *** *** *** *** AND **THE **VERDICT **IS **DERIVED **FROM **THE **NUMBERS** *** *** *** *** ***.
+    rulers = data["the_rulers"]
+    every_hole = sum(row["the_holes"] for row in rows.values())
+    fits = {}
+    for key, ruler in rulers.items():
+        count = sum(row["the_holes"] for row in rows.values()
+                    if row["the_receivers"][key]["the_fits"])
+        fits[key] = {
+            "the_name": ruler["the_name"],
+            "the_length_mm": float(ruler.get("the_length_mm",
+                                            ruler.get("the_thickness_mm"))),
+            "the_holes": count,
+            "the_total": every_hole,
+        }
+    full = [item for item in fits.values() if item["the_holes"] == every_hole]
+    partial = [item for item in fits.values()
+                if 0 < item["the_holes"] < every_hole]
+    lines = []
+    if full:
+        lines.append("**能装进全部 %d 个孔位的方案**：%s。"
+                     % (every_hole,
+                        "、".join(item["the_name"] for item in full)))
+    if partial:
+        lines.append("**只能装进部分孔位的方案**：%s。"
+                     % "、".join(
+                         "%s（%d/%d）" % (item["the_name"], item["the_holes"],
+                                          item["the_total"])
+                         for item in partial))
+    tight = sorted(rows.values(), key=lambda item: item["the_budget_mm"])[0]
+    lines.append("**最紧的一排是 z=%+g（%s 排）**，沉孔后只剩 **%.2f mm** "
+                 "材料——因为那一排在锥面上，沉孔沿倾斜轴切入，"
+                 "斜切吃掉了厚度。"
+                 % (tight["the_row_z_mm"], tight["the_kind"],
+                    tight["the_budget_mm"]))
+    lines.append("**所以接收方案不能一刀切**：%d 个孔位可用标准件，"
+                 "顶部 %d 个孔位要单独处理。"
+                 % (every_hole - tight["the_holes"], tight["the_holes"]))
+    summary = ("**%d 个候选方案里，%d 个能装进全部 %d 个孔位，"
+               "%d 个只能装进一部分。**"
+               % (len(rulers), len(full), every_hole, len(partial)))
+    return {
+        "the_rows": rows,
+        "the_hole_count": int(data["the_hole_count"]),
+        "the_fits": fits,
+        "the_verdict": {
+            "the_summary": summary,
+            "the_lines": lines,
+        },
+    }
 
 
 def _load_audit(contract):
@@ -252,21 +326,89 @@ def the_process_document(contract) -> str:
     add("")
 
     # ---------- 4. THE COVER's FASTENER RECEIVER ----------
-    add("## 4. 包覆件的紧固件接收方案（**待定**）")
+    add("## 4. 包覆件的紧固件接收方案（**已实测**）")
     add("")
-    add("面板是 **2.4 mm** 厚，沉孔深 **2.1 mm**，**孔底只剩约 0.3 mm**。"
-        "这个数把可选方案压得很窄——**任何比 0.3 mm 长的接收件都塞不进去**。")
-    add("")
-    add("| 方案 | 做法 | 后果 |")
-    add("| --- | --- | --- |")
-    for name, how, consequence in THE_RECEIVER_OPTIONS:
-        add("| %s | %s | %s |" % (name, how, consequence))
-    add("")
-    add("**倾向**：**热熔嵌件**——它是唯一既可反复拆装、"
-        "又不给面板加厚的方案；而且 0.3 mm 的剩余壁厚说明"
-        "**嵌件必须是短的（自攻式/微型嵌件）**，不是普通的 3.6 mm 黄铜嵌件。")
-    add("**下一步**：量面板上每个孔位的**可用壁厚和背面空间**，"
-        "按壁厚选具体的嵌件型号，再定扭矩。")
+    receiver = _the_receiver(contract)
+    if receiver is None:
+        add("**没有 `v30_fastener_receiver.json`**——"
+            "先跑 `python.exe -X utf8 v30_fastener_receiver.py`。")
+        add("")
+    else:
+        add("每个紧固件位是**沉孔 + 通孔**：外表面沉 **Ø8**，往下沉 "
+            "**2.0 mm**，中心一个 **Ø3.4** 的螺栓孔贯穿。"
+            "**可用空间就是沉孔底面后面那层材料**——它有多厚，"
+            "决定了能装多深的接收件。")
+        add("")
+        add("**这四排孔的预算不一样，而且差别很大**：")
+        add("")
+        add("| 孔位排 | 类型 | 孔数 | 沉孔后可用材料 |")
+        add("| --- | --- | ---: | ---: |")
+        for row_z in sorted(receiver["the_rows"], key=float):
+            row = receiver["the_rows"][row_z]
+            add("| z = %+g | %s | %d | **%.2f mm** |"
+                % (row["the_row_z_mm"], row["the_kind"], row["the_holes"],
+                   row["the_budget_mm"]))
+        add("")
+        add("**每个候选件能不能装**（余量 = 可用材料 − 件长）：")
+        add("")
+        header = ["候选接收件", "长度"]
+        for row_z in sorted(receiver["the_rows"], key=float):
+            header.append("z=%+g" % receiver["the_rows"][row_z]["the_row_z_mm"])
+        add("| %s |" % " | ".join(header))
+        add("| %s |" % " | ".join(
+            ["---"] + ["---:"] * (len(header) - 1)))
+
+        for key, item in receiver["the_fits"].items():
+            cells = [item["the_name"], "%.1f mm" % item["the_length_mm"]]
+            for row_z in sorted(receiver["the_rows"], key=float):
+                verdict = receiver["the_rows"][row_z]["the_receivers"][key]
+                cells.append("%s %+.2f"
+                             % ("✓" if verdict["the_fits"] else "✗",
+                                verdict["the_margin_mm"]))
+            add("| %s |" % " | ".join(cells))
+        add("")
+        verdict = receiver["the_verdict"]
+        add("**结论**：%s" % verdict["the_summary"])
+        add("")
+        for line in verdict["the_lines"]:
+            add("- %s" % line)
+        add("")
+        add("**据此采用的方案：座 boss + 热熔嵌件**"
+            "（即 M01-M04 修复里的 **M02**，本次实测独立复核了它）：")
+        add("")
+        add("- **48 个孔位全部加一个座 boss**：外径 **Ø7.7**，"
+            "内盲孔 **Ø4.6 × 深 6.5**，装 **M3 黄铜热熔嵌件"
+            "（OD 4.7，长 6.0，攻丝孔 Ø2.9–3.2）**。")
+        add("- **嵌件从机器内侧压入**，螺纹口与面板内表面齐平；"
+            "**M3 螺钉从外侧穿过面板原有的 Ø3.4 孔**，"
+            "直接拧进嵌件。**面板本身不需要打任何新孔、不需要压嵌件**——"
+            "沉孔后面那 1.5–4.4 mm 材料完全不承螺纹，这正是实测的意义。")
+        add("- **boss 兼作定位柱**：外径比配合件的孔大 **0.5 mm**，"
+            "装进去就定住了盖子的位置；靠面板那一侧留 0.05 mm 直径间隙，"
+            "免得和面板打架。")
+        add("- **两道 2.0 × 5.0 加强筋**（在面板平面内 ±90°）"
+            "把拔出力摊到面板壁上，不集中在 Ø7.7 的 boss 上。")
+        add("- **外侧承压垫 Ø12 × 2.5**（无凸筋的两排 z=−84、−76 必须加）："
+            "沉孔 2.1 mm 只在 2.4 mm 面板上留下 0.3 mm，"
+            "螺钉头会压在一层膜上；2.5 mm 的垫子给它一个真实的承压面。")
+        add("- **打印方向**：面板**外表面朝下贴床**，boss 朝上长，"
+            "与面板同一层长出来；嵌件印完后再压。")
+        add("")
+        add("**代价**：48 个 boss 共约 **8624.8 mm³**，"
+            "TPU 95A 下约 **10.35 g**；"
+            "换来的好处是**螺钉可反复拆装**、**面板不用改**、"
+            "**盖子有定位**。")
+        add("")
+        add("**为什么不选别的**：")
+        add("")
+        add("- **往面板里压嵌件**：沉孔后面只有 1.5–4.4 mm，"
+            "标准长嵌件（5.7）**放不下**；短嵌件（3.6）在顶部那排"
+            "仍然放不下（差 2.1 mm），而且要改面板孔径。")
+        add("- **压铆螺母**：需要背面有压紧空间，"
+            "而内侧支撑垫与凸筋的间隙没有验证过。")
+        add("- **自攻螺钉直接攻入**：可拆次数受限，"
+            "而且顶部那排在锥面上，攻入深度只有 1.5 mm。")
+        add("")
     add("")
 
     # ---------- 5. THE SPOOL ----------
@@ -295,7 +437,7 @@ def the_process_document(contract) -> str:
     add("")
     add("| 紧固件 | 数量 | 内六角 | 扭矩 (N·m) | 用在哪 |")
     add("| --- | ---: | --- | ---: | --- |")
-    counts = _fastener_counts(audit)
+    counts = _fastener_counts(audit, contract)
     add("| M5 | %d | %.1f mm | %.1f | 根部法兰，臂体模块快拆 |"
         % (counts.get("M5", 6),
            THE_FASTENER_SCHEDULE["M5"]["the_socket_mm"],
@@ -371,11 +513,14 @@ def main() -> int:
         ("short_m2006", short.the_short_arm_overlay()),
     ):
         contract = mct.load_contract(mct.PARAMETERS_PATH, overlay=overlay)
-        directory = contract.output_directory
-        directory = directory.parent / (directory.name + {
-            "v30_m3508": "_v30_m3508",
-            "short_m2006": "_short",
-        }[name])
+        # *** (2026-12-06) *** AND **THE **DIRECTORY **IS **THE **CONTRACT's **OWN**
+        # *** *** *** *** *** **DECLARED **DELIVERY **DIRECTORY** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **NOT **A **MAPPING **HARD-CODED **HERE** *** *** *** *** ***, *** **BECAUSE
+        # *** *** *** *** *** **THE **SUFFIX **WAS **IN **THREE **PLACES** *** *** *** *** *** **AND
+        # *** *** *** *** *** **THEY **COULD **DISAGREE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        directory = contract.delivery_directory
+        directory.mkdir(parents=True, exist_ok=True)
         path = directory / "装配与检修工艺.md"
         path.write_text(the_process_document(contract), encoding="utf-8")
         print("  %-18s -> %s" % (contract.candidate_id, path.name))

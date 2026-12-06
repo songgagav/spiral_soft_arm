@@ -205,6 +205,15 @@ class V27Contract:
     # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
     output_directory_suffix: str = ""
 
+    @property
+    def delivery_directory(self) -> Path:
+        """THE **DIRECTORY **THIS **CANDIDATE's **DELIVERY **GOES **INTO** *** *** *** *** ***.
+        """
+        if not self.output_directory_suffix:
+            return self.output_directory
+        return self.output_directory.parent / (
+            self.output_directory.name + self.output_directory_suffix)
+
 
 def _tupled(data: dict[str, Any], key: str) -> tuple[Any, ...]:
     return tuple(data[key])
@@ -307,7 +316,8 @@ def load_contract(path: Path | None = None,
         # *** *** *** *** *** **STAMP **THAT **DISAGREES **WITH **THE **GEOMETRY **IS
         # *** *** *** *** *** **WORSE **THAN **NO **STAMP** *** *** *** *** ***. *** *** *** *** *** SEE
         # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
-        for key in ("candidate_id", "release_status"):
+        for key in ("candidate_id", "release_status",
+                    "output_directory_suffix"):
             if key in _ov:
                 raw[key] = _ov[key]
         # *** (2026-12-05) *** AND *** **THE "sources" **SECTION **IS **A **DICT
@@ -390,6 +400,13 @@ def load_contract(path: Path | None = None,
         integration=dict(raw["integration"]),
         environment=environment,
         source_specs=raw["sources"],
+        # *** (2026-12-06) *** AND **THE **SUFFIX **IS **READ **FROM **THE **RAW
+        # *** *** *** *** *** **CONTRACT** *** *** *** *** ***, *** **SO **A **CANDIDATE **DECLARES
+        # *** *** *** *** *** **WHERE **ITS **OWN **DELIVERY **GOES** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **THE **BUILD **AND **THE **DOCUMENT **GENERATORS **THEN **AGREE**
+        # *** *** *** *** *** **BY **CONSTRUCTION** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        output_directory_suffix=str(raw.get("output_directory_suffix", "")),
     )
     validate_contract(contract)
     return contract

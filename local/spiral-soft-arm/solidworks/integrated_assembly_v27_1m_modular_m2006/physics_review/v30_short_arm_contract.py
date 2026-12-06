@@ -92,6 +92,10 @@ def the_short_arm_overlay(base=None):
     raw["arm"]["unit_count"] = THE_SHORT_ARM_UNITS
     raw["arm"]["nominal_length_mm"] = length
     raw["candidate_id"] = THE_SHORT_ARM_ID
+    # *** (2026-12-06) *** AND **THE **DELIVERY **SUFFIX **IS **DECLARED **HERE** *** *** *** *** ***.
+    # *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    raw["output_directory_suffix"] = "_short"
     raw["release_status"] = (
         "v30 short-arm candidate: the M2006 drive with a %d-unit spiral at "
         "%.4f deg per joint; the segmentation is searched for the printer's "

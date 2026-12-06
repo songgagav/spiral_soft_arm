@@ -234,6 +234,12 @@ def the_v30_machine_contract(base=None):
     # *** *** *** *** *** **WORSE **THAN **NO **STAMP** *** *** *** *** ***. *** *** *** *** *** SEE
     # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
     c["candidate_id"] = "V27-1M-M3508"
+    # *** (2026-12-06) *** AND **THE **DELIVERY **SUFFIX **IS **DECLARED **HERE**, *** **AND
+    # *** *** *** *** *** **THE **BUILD **AND **THE **DOCUMENT **GENERATORS **BOTH **READ **IT**
+    # *** *** *** *** *** **FROM **THE **CONTRACT** *** *** *** *** *** -- *** **SO **THEY **CANNOT
+    # *** *** *** *** *** **DISAGREE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    c["output_directory_suffix"] = "_v30_m3508"
     drive["motor_model"] = "DJI RoboMaster M3508 P19"
     drive["motor_count"] = int(drive.get("motor_count", 3))
     # *** AND **THE M2006's KEYS** ARE **REPLACED BY **THE M3508's**, *** NOT
