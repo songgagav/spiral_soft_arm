@@ -1,0 +1,128 @@
+{
+  "the_candidate_id": "V27-1M-M2006",
+  "the_note": "Every radius is measured on this candidate's OWN built solids. Nothing is copied from another machine.",
+  "the_geometry": {
+    "the_chamber_wall_inner_r_mm": 68.5,
+    "the_chamber_wall_outer_r_mm": 132.0,
+    "the_chamber_inner_r_mm": 72.0,
+    "the_chamber_outer_r_mm": 128.0,
+    "the_plate_outer_r_mm": 125.0,
+    "the_plate_inner_r_mm": 90.25,
+    "the_receiver_outer_r_mm": 90.0,
+    "the_receiver_bore_r_mm": 40.0,
+    "the_cover_inner_r_mm": 137.89611541307906,
+    "the_m28_bore_r_mm": 13.9,
+    "the_canister_r_min_mm": 44.7102,
+    "the_ports": [
+      {
+        "the_azimuth_deg": 1.0,
+        "the_span_deg": 4,
+        "the_z_min_mm": -80.0,
+        "the_z_max_mm": -74
+      },
+      {
+        "the_azimuth_deg": 120.0,
+        "the_span_deg": 6,
+        "the_z_min_mm": -80.0,
+        "the_z_max_mm": -74
+      },
+      {
+        "the_azimuth_deg": 240.0,
+        "the_span_deg": 6,
+        "the_z_min_mm": -80.0,
+        "the_z_max_mm": -74
+      },
+      {
+        "the_azimuth_deg": 358.0,
+        "the_span_deg": 2,
+        "the_z_min_mm": -80.0,
+        "the_z_max_mm": -74
+      }
+    ]
+  },
+  "the_necessary_closures": [
+    "G1 the motor-port glands",
+    "G2 the M28's blank",
+    "G3 the core chimney cap",
+    "G4 the inner slot ring",
+    "G5 the outer slot wall",
+    "G6 the hull floor",
+    "G7 the chamber's ceiling"
+  ],
+  "the_negative_control_fired": true,
+  "the_boundary_is_closed": false,
+  "the_results": {
+    "as_built": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 0.9365,
+      "the_pockets": 5
+    },
+    "the_complete_kit": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1869.1521,
+      "the_pockets": 11
+    },
+    "without G1 the motor-port glands": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 74.9593,
+      "the_pockets": 9
+    },
+    "without G2 the M28's blank": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1869.7349,
+      "the_pockets": 11
+    },
+    "without G3 the core chimney cap": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1806.6305,
+      "the_pockets": 10
+    },
+    "without G4 the inner slot ring": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1869.1521,
+      "the_pockets": 11
+    },
+    "without G5 the outer slot wall": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1857.6509,
+      "the_pockets": 8
+    },
+    "without G6 the hull floor": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1869.1521,
+      "the_pockets": 11
+    },
+    "without G7 the chamber's ceiling": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1869.1521,
+      "the_pockets": 11
+    }
+  }
+}
