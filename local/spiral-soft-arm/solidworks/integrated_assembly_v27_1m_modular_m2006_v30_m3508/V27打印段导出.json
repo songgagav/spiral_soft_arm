@@ -1,0 +1,270 @@
+{
+  "candidate_id": "V27-1M-M3508",
+  "coordinate_frame": "each part translated so local zmin equals 0; XY remains arm-centered",
+  "dovetail_interfaces": [
+    {
+      "boundary_z_mm": 180.93364339500823,
+      "clearance_per_side_mm": 0.3,
+      "engagement_mm": 12.0,
+      "lock_pin_azimuth_deg": 30.0,
+      "lock_pin_length_mm": 97.63012617389798,
+      "minimum_tendon_clearance_mm": 19.941226862578286,
+      "name": "dovetail_01",
+      "profile_rotation_deg": 8.0,
+      "split_joint_unit": 4
+    },
+    {
+      "boundary_z_mm": 362.06766183504845,
+      "clearance_per_side_mm": 0.3,
+      "engagement_mm": 12.0,
+      "lock_pin_azimuth_deg": 30.0,
+      "lock_pin_length_mm": 78.20934193363037,
+      "minimum_tendon_clearance_mm": 14.233905158476446,
+      "name": "dovetail_02",
+      "profile_rotation_deg": 8.0,
+      "split_joint_unit": 7
+    },
+    {
+      "boundary_z_mm": 572.5515762128683,
+      "clearance_per_side_mm": 0.3,
+      "engagement_mm": 12.0,
+      "lock_pin_azimuth_deg": 30.0,
+      "lock_pin_length_mm": 54.20322690201756,
+      "minimum_tendon_clearance_mm": 7.639488771586954,
+      "name": "dovetail_03",
+      "profile_rotation_deg": 8.0,
+      "split_joint_unit": 12
+    },
+    {
+      "boundary_z_mm": 784.330650064701,
+      "clearance_per_side_mm": 0.3,
+      "engagement_mm": 12.0,
+      "lock_pin_azimuth_deg": 30.0,
+      "lock_pin_length_mm": 30.497054307216427,
+      "minimum_tendon_clearance_mm": 1.2518527259700436,
+      "name": "dovetail_04",
+      "profile_rotation_deg": 8.0,
+      "split_joint_unit": 20
+    }
+  ],
+  "global_segment_boundary_planes_mm": [
+    180.93364339500823,
+    362.06766183504845,
+    572.5515762128683,
+    784.330650064701
+  ],
+  "lock_pins": [
+    {
+      "axis_azimuth_deg": 30.0,
+      "center_z_mm": 186.93364339500823,
+      "diameter_mm": 3.0,
+      "hole_diameter_mm": 3.3,
+      "length_mm": 97.63012617389798,
+      "minimum_tendon_clearance_mm": 11.494111763816427,
+      "name": "dovetail_lock_01",
+      "split_joint_unit": 4
+    },
+    {
+      "axis_azimuth_deg": 30.0,
+      "center_z_mm": 368.06766183504845,
+      "diameter_mm": 3.0,
+      "hole_diameter_mm": 3.3,
+      "length_mm": 78.20934193363037,
+      "minimum_tendon_clearance_mm": 8.629930097233292,
+      "name": "dovetail_lock_02",
+      "split_joint_unit": 7
+    },
+    {
+      "axis_azimuth_deg": 30.0,
+      "center_z_mm": 578.5515762128683,
+      "diameter_mm": 3.0,
+      "hole_diameter_mm": 3.3,
+      "length_mm": 54.20322690201756,
+      "minimum_tendon_clearance_mm": 5.301653201134016,
+      "name": "dovetail_lock_03",
+      "split_joint_unit": 12
+    },
+    {
+      "axis_azimuth_deg": 30.0,
+      "center_z_mm": 790.330650064701,
+      "diameter_mm": 3.0,
+      "hole_diameter_mm": 3.3,
+      "length_mm": 30.497054307216427,
+      "minimum_tendon_clearance_mm": 1.9528965958519153,
+      "name": "dovetail_lock_04",
+      "split_joint_unit": 20
+    }
+  ],
+  "max_segment_height_mm": 256.0,
+  "segmentation_policy": "cut through the actual CAD profiles at the split units 4, 7, 12, 20; neighboring print segments share the split unit; ideal spiral arc intervals remain mathematical reference data",
+  "segments": [
+    {
+      "angular_tolerance_rad": 0.1,
+      "degenerate_stl_facets_removed": 12,
+      "file": "SpiRobs_v27_打印段01_单元01-04.stl",
+      "finished_print_height_mm": 192.93364339500835,
+      "global_body_z_range_mm": [
+        0.0,
+        180.93364339500823
+      ],
+      "local_bounds_mm": {
+        "x": [
+          -60.0,
+          60.0
+        ],
+        "y": [
+          -60.0,
+          60.0
+        ],
+        "z": [
+          0.0,
+          192.93364339500835
+        ]
+      },
+      "split_joint_units": [
+        4
+      ],
+      "step_file": "SpiRobs_v27_打印段01_单元01-04.step",
+      "triangulation_tolerance_mm": 0.08,
+      "unit_range_in_arm": [
+        1,
+        4
+      ]
+    },
+    {
+      "angular_tolerance_rad": 0.1,
+      "degenerate_stl_facets_removed": 0,
+      "file": "SpiRobs_v27_打印段02_单元04-07.stl",
+      "finished_print_height_mm": 193.13401854004022,
+      "global_body_z_range_mm": [
+        180.93364339500823,
+        362.06766183504845
+      ],
+      "local_bounds_mm": {
+        "x": [
+          -47.81506318694897,
+          47.81506318694901
+        ],
+        "y": [
+          -47.81506318694899,
+          47.815063186949
+        ],
+        "z": [
+          -1.1245356010622415e-14,
+          193.13401854004022
+        ]
+      },
+      "split_joint_units": [
+        4,
+        7
+      ],
+      "step_file": "SpiRobs_v27_打印段02_单元04-07.step",
+      "triangulation_tolerance_mm": 0.08,
+      "unit_range_in_arm": [
+        4,
+        7
+      ]
+    },
+    {
+      "angular_tolerance_rad": 0.1,
+      "degenerate_stl_facets_removed": 0,
+      "file": "SpiRobs_v27_打印段03_单元07-12.stl",
+      "finished_print_height_mm": 222.48391447781987,
+      "global_body_z_range_mm": [
+        362.06766183504845,
+        572.5515762128683
+      ],
+      "local_bounds_mm": {
+        "x": [
+          -38.10467106681514,
+          38.10467106681523
+        ],
+        "y": [
+          -38.104671066815186,
+          38.104671066815186
+        ],
+        "z": [
+          1.825442351048034e-14,
+          222.4839144778199
+        ]
+      },
+      "split_joint_units": [
+        7,
+        12
+      ],
+      "step_file": "SpiRobs_v27_打印段03_单元07-12.step",
+      "triangulation_tolerance_mm": 0.08,
+      "unit_range_in_arm": [
+        7,
+        12
+      ]
+    },
+    {
+      "angular_tolerance_rad": 0.1,
+      "degenerate_stl_facets_removed": 0,
+      "file": "SpiRobs_v27_打印段04_单元12-20.stl",
+      "finished_print_height_mm": 223.77907395183266,
+      "global_body_z_range_mm": [
+        572.5515762128683,
+        784.330650064701
+      ],
+      "local_bounds_mm": {
+        "x": [
+          -26.101613551008718,
+          26.10161355100885
+        ],
+        "y": [
+          -26.101613551008782,
+          26.101613551008782
+        ],
+        "z": [
+          -3.7256388259088986e-14,
+          223.77907395183263
+        ]
+      },
+      "split_joint_units": [
+        12,
+        20
+      ],
+      "step_file": "SpiRobs_v27_打印段04_单元12-20.step",
+      "triangulation_tolerance_mm": 0.08,
+      "unit_range_in_arm": [
+        12,
+        20
+      ]
+    },
+    {
+      "angular_tolerance_rad": 0.1,
+      "degenerate_stl_facets_removed": 0,
+      "file": "SpiRobs_v27_打印段05_单元20-42.stl",
+      "finished_print_height_mm": 215.55358158543262,
+      "global_body_z_range_mm": [
+        784.330650064701,
+        1000.0
+      ],
+      "local_bounds_mm": {
+        "x": [
+          -14.248527253608126,
+          14.248527253608302
+        ],
+        "y": [
+          -14.248527253608213,
+          14.248527253608213
+        ],
+        "z": [
+          -6.322432568142586e-14,
+          215.55358158543257
+        ]
+      },
+      "split_joint_units": [
+        20
+      ],
+      "step_file": "SpiRobs_v27_打印段05_单元20-42.step",
+      "triangulation_tolerance_mm": 0.08,
+      "unit_range_in_arm": [
+        20,
+        42
+      ]
+    }
+  ]
+}
