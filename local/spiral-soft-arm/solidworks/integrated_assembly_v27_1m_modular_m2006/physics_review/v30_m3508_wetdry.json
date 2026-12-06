@@ -41,5 +41,16 @@
     100.0,
     0.0,
     -60.0
-  ]
+  ],
+  "the_sealing_kit": {
+    "the_note": "the kit closes the boundary; proven by the flood fill with and without each closure",
+    "the_result": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6113.2632,
+      "the_pockets": 20
+    }
+  }
 }

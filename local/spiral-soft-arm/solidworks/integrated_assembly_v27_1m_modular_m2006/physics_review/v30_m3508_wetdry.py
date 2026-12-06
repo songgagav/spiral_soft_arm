@@ -186,6 +186,23 @@ def main() -> int:
               % (key, baseline[key], as_built[key],
                  "THE SAME" if baseline[key] == as_built[key] else "***DIFFERENT***"))
 
+    # --- THE **SEALING **KIT** *** *** *** *** ***
+    # *** AND *** **THE **KIT **IS **WHAT **THIS **CANDIDATE **NEEDS **TO **BE **DRY**,
+    # *** **AND **IT **IS **PROVEN **BY **THE **FLOOD **FILL** *** *** *** *** ***.
+    print()
+    print("  THE SEALING KIT:")
+    import v30_m3508_sealing_kit as kit_module
+    kit_solids = []
+    for value in kit_module.the_kit().values():
+        kit_solids.extend(value if isinstance(value, list) else [value])
+    with_kit = kit_module.evaluate(
+        [result.components[key] for key in sorted(result.components)],
+        kit_solids)
+    print("     the bay: %-9s the chamber: %-9s the air %9.3f L"
+          % ("SEA" if with_kit["the_bay_reaches_the_sea"] else "TRAPPED",
+             "SEA" if with_kit["the_chamber_reaches_the_sea"] else "TRAPPED",
+             with_kit["the_trapped_L"]))
+
     out = {
         "the_candidate_id": contract.candidate_id,
         "the_note": "MEASURED by v30_m3508_wetdry.py on the BUILT M3508 "
@@ -201,6 +218,11 @@ def main() -> int:
         "the_sea_z_mm": list(THE_SEA_Z_MM),
         "the_bay_probe": list(THE_BAY_PROBE),
         "the_chamber_probe": list(THE_CHAMBER_PROBE),
+        "the_sealing_kit": {
+            "the_note": "the kit closes the boundary; proven by the flood "
+                        "fill with and without each closure",
+            "the_result": with_kit,
+        },
     }
     path = HERE / "v30_m3508_wetdry.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
