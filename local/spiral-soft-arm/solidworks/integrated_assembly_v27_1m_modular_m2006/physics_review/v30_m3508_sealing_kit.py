@@ -54,6 +54,7 @@ import cadquery as cq  # noqa: E402
 import model_contract as mct  # noqa: E402
 import generate_v27_assembly as gen  # noqa: E402
 import v30_machine_contract as mc  # noqa: E402
+import v30_sealing_kit  # noqa: E402
 
 
 #: THE **SEA** *** *** *** *** ***.
@@ -64,9 +65,16 @@ THE_SEA_Z_MM = (-260.0, 80.0)
 THE_BAY_PROBE = (0.0, 0.0, -150.0)
 THE_CHAMBER_PROBE = (100.0, 0.0, -60.0)
 
-#: THE **MOTOR **PORT **AZIMUTHS** *** *** *** *** *** -- *** **NOT **0/120/240**
-#: *** *** *** *** *** (*** SEE [[v30-the-m3508-leak-paths-are-not-the-v27s]] ***) ***.
-THE_PORT_AZIMUTHS = (0.0, 115.65, 235.65)
+#: THE **MOTOR **PORT **AZIMUTHS** *** *** *** *** *** -- *** **MEASURED **ON **THE
+#: *** **CANDIDATE's **OWN **SOLIDS** *** *** *** *** ***, *** **NOT **HARDCODED** *** *** *** *** ***.
+#:
+#: *** AND *** **THE **PREVIOUS **VALUE **(*** 0 / 115.65 / 235.65 ***) **WAS **STALE**
+#: *** *** *** *** *** -- *** **THE **MEASURED **PORTS **ARE **AT **0 / 120 / 240** *** *** *** *** ***.
+#: *** **IT **HAPPENED **TO **CLOSE **THE **BOUNDARY **ANYWAY** *** *** *** *** ***, *** **BECAUSE
+#: *** **A **GLAND **AT **az 115.65 **STILL **OVERLAPS **A **PORT **AT **az 120** *** *** *** *** *** --
+#: *** **AND **THE **STALE **NUMBER **LOOKED **MEASURED** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+THE_PORT_AZIMUTHS = None
 
 #: THE **M3508's **OWN **INTERFACE **RADII** *** *** *** *** *** -- *** **MEASURED **ON
 #: *** **ITS **OWN **SOLIDS**, *** **NOT **COPIED **FROM **THE v27** *** *** *** *** ***.
@@ -130,12 +138,23 @@ def the_gland(centre_deg):
     return body.fuse(flange).clean()
 
 
-def the_kit():
+def the_kit(components=None):
     """THE **KIT's **SEVEN **CLOSURES** *** *** *** *** ***.
     """
+    if components is None:
+        import generate_v27_assembly as _gen
+        import model_contract as _mct
+        import v30_machine_contract as _mc
+        contract = _mct.load_contract(overlay=_mc.the_v30_machine_contract())
+        components = _gen.build_v27_assembly(contract).components
+    azimuths = THE_PORT_AZIMUTHS
+    if azimuths is None:
+        import v30_sealing_kit as _sk
+        azimuths = tuple(port["the_azimuth_deg"]
+                         for port in _sk.the_ports(components))
     return {
         "G1 the three motor-port glands": [
-            the_gland(a) for a in THE_PORT_AZIMUTHS],
+            the_gland(a) for a in azimuths],
         "G2 the M28's blank": cyl(THE_M28_BORE_R, -250.0, -206.0),
         "G3 the core chimney cap": cyl(THE_ROOT_RECEIVER_INNER_R + 0.25,
                                        -8.0, -6.0),
@@ -243,7 +262,7 @@ def main() -> int:
     print("=" * 78)
     print("  the components: %d" % len(base))
 
-    kit = the_kit()
+    kit = the_kit(result.components)
     everything = []
     for value in kit.values():
         everything.extend(value if isinstance(value, list) else [value])
@@ -307,7 +326,9 @@ def main() -> int:
             "the_chamber_outer": THE_CHAMBER_OUTER_R,
             "the_cover_inner": THE_COVER_INNER_R,
         },
-        "the_port_azimuths_deg": list(THE_PORT_AZIMUTHS),
+        "the_port_azimuths_deg": [port["the_azimuth_deg"]
+                                  for port in v30_sealing_kit.the_ports(
+                                      result.components)],
         "the_negative_control_fired": control_fired,
         "the_results": results,
     }

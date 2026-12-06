@@ -11,8 +11,8 @@
   },
   "the_port_azimuths_deg": [
     0.0,
-    115.65,
-    235.65
+    120.0,
+    240.0
   ],
   "the_negative_control_fired": true,
   "the_results": {

@@ -59,7 +59,25 @@ THE_CHAMBER_PROBE = (100.0, 0.0, -60.0)
 
 #: THE **SCAN **BAND **FOR **THE **PORTS** *** *** *** *** ***.
 THE_PORT_SCAN_RADII = (66.0, 70.0, 74.0)
-THE_PORT_SCAN_STEP_DEG = 2
+# *** AND *** **THE **SCAN's **STEP **IS **THE **MEASUREMENT's **RESOLUTION** *** *** *** *** *** --
+# *** **A **2° **STEP **MEASURES **A **12° **WINDOW **AS **4°** *** *** *** *** ***, *** **AND
+# *** **THE **GLAND **THEN **COVERS **ONLY **PART **OF **THE **WINDOW** *** *** *** *** *** --
+# *** **LEAVING **A **SLIVER **THROUGH **WHICH **THE **CHAMBER **BREATHES** *** *** *** *** ***. *** *** *** *** *** SEE
+# *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]] *** *** *** *** ***.
+THE_PORT_SCAN_STEP_DEG = 1
+
+#: THE **GLAND's **OVER-COVER**, *** **IN **DEGREES** *** *** *** *** *** -- *** **ON **EACH
+#: *** **SIDE **OF **THE **PORT's **SPAN** *** *** *** *** ***.
+THE_GLAND_OVERLAP_DEG = 6.0
+
+#: THE **GLAND's **z **OVER-COVER**, *** **IN **MILLIMETRES** *** *** *** *** ***.
+THE_GLAND_OVERLAP_MM = 3.0
+
+#: THE **z **SAMPLES **OF **THE **PORT **SCAN** *** *** *** *** *** -- *** **THE **SCAN
+#: *** **RUNS **ON **A **2 mm **GRID** *** *** *** *** ***, *** **AND **THE **RANGE **IS
+#: *** **WIDER **THAN **THE **PORT** *** *** *** *** ***, *** **SO **THE **PORT's **z
+#: *** **EXTENT **IS **MEASURED, **NOT **ASSUMED** *** *** *** *** ***.
+THE_PORT_Z_SAMPLES = tuple(float(z) for z in range(-84, -68, 2))
 
 
 def the_overlay(name):
@@ -97,7 +115,17 @@ def cyl(radius, z0, z1, x=0.0, y=0.0):
 
 def annulus(r_inner, r_outer, z0, z1):
     """THE **ANNULUS** *** *** *** *** ***.
+
+    *** AND *** **AN **ANNULUS **WITH **r_outer < r_inner **IS **NOT **AN **ANNULUS**
+    *** *** *** *** *** -- *** **IT **IS **A **DISC** *** *** *** *** ***, *** **AND **IT **IS
+    *** *** *** *** *** **NOT **AN **ERROR** *** *** *** *** *** -- *** **SO **IT **MUST **BE
+    *** *** *** *** *** **REFUSED **HERE** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
     """
+    if r_outer <= r_inner:
+        raise ValueError(
+            "an annulus needs r_outer > r_inner, got %r and %r"
+            % (r_inner, r_outer))
     return cyl(r_outer, z0, z1).cut(cyl(r_inner, z0 - 1.0, z1 + 1.0)).clean()
 
 
@@ -201,51 +229,199 @@ def the_vertical_face_distances(solid):
     return out
 
 
-def the_ports(components, z_samples):
-    """THE **PORT **WINDOWS**, *** **FOUND **BY **SCANNING **THE **CANISTER's
-    *** **WALL **FOR **THE **FREE **SPANS** *** *** *** *** ***.
+def the_free_spans(components, z):
+    """THE **FREE **SPANS **OF **AZIMUTH**, *** **AT **ONE **z** *** *** *** *** ***.
+
+    *** AND *** **THE **SPAN **WRAPS **AT **az 0** *** *** *** *** *** -- *** **A **PORT
+    *** **AT **az 358 **AND **az 1 **IS **ONE **PORT**, *** **NOT **TWO** *** *** *** *** ***,
+    *** **AND **SPLITTING **IT **LEAVES **A **SLIVER** *** *** *** *** ***.
+
+    *** AND *** **THE **WRAPPED **SPAN **IS **RETURNED **UNWRAPPED** *** *** *** *** *** --
+    *** **ITS **AZIMUTHS **ARE **SHIFTED **PAST **360** *** *** *** *** ***, *** **SO **THE
+    *** **ARITHMETIC **CENTRE **IS **MEANINGFUL** *** *** *** *** ***. *** **A **SPAN **OF
+    *** **[358, 359, 0, 1, 2] **COMES **BACK **AS **[358, 359, 360, 361, 362]** *** *** *** *** ***.
     """
     solids = list(components.values())
-    found = {}
-    for z in z_samples:
-        free = []
-        for azimuth in range(0, 360, THE_PORT_SCAN_STEP_DEG):
-            angle = math.radians(azimuth)
-            blocked = False
-            for radius in THE_PORT_SCAN_RADII:
-                point = cq.Vector(radius * math.cos(angle),
-                                  radius * math.sin(angle), float(z))
-                for solid in solids:
-                    try:
-                        if solid.isInside(point):
-                            blocked = True
-                            break
-                    except Exception:
-                        continue
-                if blocked:
-                    break
-            if not blocked:
-                free.append(azimuth)
-        groups = []
-        for azimuth in free:
-            if groups and azimuth - groups[-1][-1] <= THE_PORT_SCAN_STEP_DEG:
-                groups[-1].append(azimuth)
-            else:
-                groups.append([azimuth])
-        for group in groups:
-            centre = (group[0] + group[-1]) / 2.0
-            key = round(centre, 1)
-            if key not in found:
-                found[key] = {
-                    "the_azimuth_deg": centre,
-                    "the_span_deg": len(group) * THE_PORT_SCAN_STEP_DEG,
-                    "the_z_min_mm": float(z),
-                    "the_z_max_mm": float(z),
-                }
-            else:
-                found[key]["the_z_min_mm"] = min(found[key]["the_z_min_mm"], z)
-                found[key]["the_z_max_mm"] = max(found[key]["the_z_max_mm"], z)
-    return [found[key] for key in sorted(found)]
+    free = []
+    for azimuth in range(0, 360, THE_PORT_SCAN_STEP_DEG):
+        angle = math.radians(azimuth)
+        blocked = False
+        for radius in THE_PORT_SCAN_RADII:
+            point = cq.Vector(radius * math.cos(angle),
+                              radius * math.sin(angle), float(z))
+            for solid in solids:
+                try:
+                    if solid.isInside(point):
+                        blocked = True
+                        break
+                except Exception:
+                    continue
+            if blocked:
+                break
+        if not blocked:
+            free.append(azimuth)
+    if not free:
+        return []
+    groups = []
+    for azimuth in free:
+        if groups and azimuth - groups[-1][-1] <= THE_PORT_SCAN_STEP_DEG:
+            groups[-1].append(azimuth)
+        else:
+            groups.append([azimuth])
+    # *** AND *** **THE **WRAP** *** *** *** *** *** -- *** **THE **GROUP **THAT **CROSSES
+    # *** *** **az 0 **IS **THE **ONE **WHOSE **LOW **END **IS **NEAR **360** *** *** *** *** ***,
+    # *** **AND **THE **OTHER **GROUP **IS **SHIFTED **UP **BY **360** *** *** *** *** ***, *** **SO
+    # *** **THE **ARC **IS **MONOTONIC** *** *** *** *** ***.
+    if len(groups) > 1 and (360 - groups[-1][-1] + groups[0][0]) <= THE_PORT_SCAN_STEP_DEG:
+        groups[0] = groups[-1] + [a + 360 for a in groups[0]]
+        groups.pop()
+    return groups
+
+
+def the_wire_extent(wire):
+    """THE **EXTENT **OF **A **WIRE**: *** **ITS **UNWRAPPED **AZIMUTH **ARC**, *** **ITS
+    *** **z **BAND**, *** **AND **ITS **RADIAL **BAND** *** *** *** *** ***.
+    """
+    points = []
+    for edge in wire.Edges():
+        steps = max(2, int(edge.Length() / 2.0) + 2)
+        points += [edge.positionAt(k / (steps - 1.0)) for k in range(steps)]
+    if not points:
+        return None
+    azimuths = [math.degrees(math.atan2(p.y, p.x)) % 360.0 for p in points]
+    unwrapped = [azimuths[0]]
+    for angle in azimuths[1:]:
+        previous = unwrapped[-1]
+        while angle - previous > 180.0:
+            angle -= 360.0
+        while angle - previous < -180.0:
+            angle += 360.0
+        unwrapped.append(angle)
+    zs = [p.z for p in points]
+    rr = [math.hypot(p.x, p.y) for p in points]
+    return {
+        "the_azimuth_min_deg": min(unwrapped),
+        "the_azimuth_max_deg": max(unwrapped),
+        "the_span_deg": max(unwrapped) - min(unwrapped),
+        "the_z_min_mm": min(zs),
+        "the_z_max_mm": max(zs),
+        "the_r_min_mm": min(rr),
+        "the_r_max_mm": max(rr),
+    }
+
+
+def the_ports(components):
+    """THE **MOTOR **PORTS**, *** **READ **FROM **THE **HOLE **WIRES **OF **BOTH
+    *** **SOLIDS **THE **MOTOR **PASSES **THROUGH** *** *** *** *** ***.
+
+    *** AND *** **A **PORT **IS **A **HOLE **IN **TWO **WALLS** *** *** *** *** *** -- *** **IN
+    *** **THE **CANISTER's **WALL **(*** r 63 ***) **AND **IN **THE **CHAMBER's **INNER
+    *** **FACE **(*** r 72 ***) *** *** *** *** *** -- *** **AND **THE **TWO **HOLE'S **ARE
+    *** **NOT **THE **SAME **SIZE** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **GLAND **MUST **COVER **THE **UNION **OF **BOTH** *** *** *** *** ***, *** **OR
+    *** **A **SLIVER **OPENS **WHEREVER **THE **SMALLER **HOLE **IS** *** *** *** *** ***.
+
+    *** AND *** **THE **FIRST **METHOD **WAS **A **FREE-SPACE **SCAN** *** *** *** *** *** --
+    *** **AND **IT **MEASURED **THE **PORTS **AT **z -80..-72** *** *** *** *** ***, *** **WHILE
+    *** **THE **HOLE's **OWN **WIRE **SAYS **z -83.5..-68.5** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **DIFFERENCE **IS **A **LIP **AT **EACH **END** *** *** *** *** ***, *** **AND **A
+    *** **GLAND **BUILT **ON **THE **SCAN's **z **BAND **LEAVES **A **SLIVER **THROUGH
+    *** **WHICH **THE **CHAMBER **BREATHES** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]] *** *** *** *** ***.
+
+    *** AND *** **THE **SCAN **IS **NOT **WRONG** *** *** *** *** *** -- *** **IT **IS **JUST
+    *** **COARSER **THAN **THE **FEATURE** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **A **HOLE **IS **A **HOLE** *** *** *** *** *** -- *** **ITS **EDGE **IS **WHERE
+    *** **THE **GEOMETRY **SAYS **IT **IS** *** *** *** *** ***.
+    """
+    chamber = components["fixed_common_motor_chamber"]
+    chamber_z = the_radial_extent(chamber)
+    # *** AND *** **THE **PORTS **ARE **INSIDE **THE **CHAMBER's **z **RANGE** *** *** *** *** *** --
+    # *** **BUT **NOT **AT **ITS **ENDS** *** *** *** *** ***, *** **OR **THE **TOP **PLATE's
+    # *** **OWN **FEATURES **AT **z -20..-8 **ARE **PICKED **UP** *** *** *** *** ***.
+    z_lo = chamber_z["the_z_min_mm"] + 5.0
+    z_hi = chamber_z["the_z_max_mm"] - 5.0
+
+    candidates = []
+    for name in ("v24_central_electronics_canister",
+                 "fixed_common_motor_chamber"):
+        solid = components[name]
+        for face in solid.Faces():
+            if face.geomType() != "CYLINDER":
+                continue
+            for wire in face.Wires():
+                extent = the_wire_extent(wire)
+                if extent is None:
+                    continue
+                if extent["the_span_deg"] < 1.0 or extent["the_span_deg"] > 90.0:
+                    continue
+                if (extent["the_z_max_mm"] - extent["the_z_min_mm"]) > 30.0:
+                    continue
+                if not (z_lo <= extent["the_z_min_mm"]
+                        and extent["the_z_max_mm"] <= z_hi):
+                    continue
+                candidates.append(extent)
+
+    # *** AND *** **THE **CANDIDATES **ARE **GROUPED **BY **THEIR **PORT** *** *** *** *** ***.
+    #
+    # *** AND *** **THE **GROUPING **IS **CIRCULAR** *** *** *** *** *** -- *** **A **PORT
+    # *** **AT **az 0 **APPEARS **ONCE **AS **360 **AND **ONCE **AS **0** *** *** *** *** ***,
+    # *** **AND **AVERAGING **THOSE **TWO **GIVES **180** *** *** *** *** ***, *** **WHICH
+    # *** **IS **A **PORT **THAT **DOES **NOT **EXIST** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]] *** *** *** *** ***.
+    #
+    # *** AND *** **THE **UNION **IS **DONE **IN **A **RELATIVE **FRAME** *** *** *** *** *** --
+    # *** **EVERY **ARC **IS **EXPRESSED **AS **A **CENTRE **AND **A **HALF-SPAN, *** **AND
+    # *** **THE **GROUP's **CENTRE **IS **THE **REFERENCE** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** **AN **ARC **THAT **WRAPS **az 0 **IS **A **PAIR **OF **ARCS **THEREFORE**
+    # *** *** *** *** *** -- *** **WHOSE **SPAN **IS **THE **MEASURED **ARC's **SPAN** *** *** *** *** ***.
+    groups = []
+    for candidate in candidates:
+        centre = (candidate["the_azimuth_min_deg"]
+                  + candidate["the_span_deg"] / 2.0) % 360.0
+        half = candidate["the_span_deg"] / 2.0
+        for entry in groups:
+            delta = ((centre - entry["the_centre_deg"] + 180.0) % 360.0) - 180.0
+            if abs(delta) >= 20.0:
+                continue
+            low = min(entry["the_low_deg"], delta - half)
+            high = max(entry["the_high_deg"], delta + half)
+            entry["the_low_deg"] = low
+            entry["the_high_deg"] = high
+            entry["the_centre_deg"] = (entry["the_centre_deg"]
+                                       + (low + high) / 2.0) % 360.0
+            entry["the_z_min_mm"] = min(entry["the_z_min_mm"],
+                                        candidate["the_z_min_mm"])
+            entry["the_z_max_mm"] = max(entry["the_z_max_mm"],
+                                        candidate["the_z_max_mm"])
+            entry["the_r_min_mm"] = min(entry["the_r_min_mm"],
+                                         candidate["the_r_min_mm"])
+            entry["the_r_max_mm"] = max(entry["the_r_max_mm"],
+                                         candidate["the_r_max_mm"])
+            break
+        else:
+            groups.append({
+                "the_centre_deg": centre,
+                "the_low_deg": -half,
+                "the_high_deg": half,
+                "the_z_min_mm": candidate["the_z_min_mm"],
+                "the_z_max_mm": candidate["the_z_max_mm"],
+                "the_r_min_mm": candidate["the_r_min_mm"],
+                "the_r_max_mm": candidate["the_r_max_mm"],
+            })
+
+    ports = []
+    for entry in groups:
+        ports.append({
+            "the_azimuth_deg": round(entry["the_centre_deg"] % 360.0, 3),
+            "the_span_deg": round(entry["the_high_deg"] - entry["the_low_deg"], 3),
+            "the_z_min_mm": round(entry["the_z_min_mm"], 3),
+            "the_z_max_mm": round(entry["the_z_max_mm"], 3),
+            "the_wall_r_mm": round(entry["the_r_min_mm"], 3),
+            "the_outer_r_mm": round(entry["the_r_max_mm"], 3),
+        })
+    ports.sort(key=lambda item: item["the_azimuth_deg"])
+    return ports
 
 
 def the_free_space(solids):
@@ -336,14 +512,28 @@ def the_kit(components):
     # *** **(*** r 132 ***) *** *** *** *** *** -- *** **AND **THE **CAVITY **IS
     # *** **BETWEEN **THE **MIDDLE **TWO** *** *** *** *** ***. *** *** *** *** *** SEE
     # *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+    #
+    # *** AND *** **THE **FOUR **RADII **ARE **SORTED, *** **AND **THE **SORT **IS **THE
+    # *** **WHOLE **DIFFICULTY** *** *** *** *** *** -- *** **THE **KIT **NEEDS **THE
+    # *** **WALL's **INNER **FACE **(*** THE **CAVITY's **OUTER **BOUND ***) *** **AND
+    # *** **THE **WALL's **OUTER **FACE**, *** **AND **THOSE **ARE **THE **LAST **TWO**
+    # *** *** *** *** ***. *** **AND **THE **FIRST **TWO **ARE **THE **CAVITY's **OWN
+    # *** **INNER **BOUND **AND **THE **WALL's **INNER **FACE** *** *** *** *** *** -- *** **AND
+    # *** **THEY **ARE **NOT **WHAT **THE **KIT **NEEDS** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** **ASSIGNING **THE **WRONG **ONE **IS **SILENT** *** *** *** *** *** -- *** **IT
+    # *** **MAKES **AN **ANNULUS **WITH **r_outer < r_inner** *** *** *** *** ***, *** **WHICH
+    # *** **IS **NOT **AN **ERROR, *** **IT **IS **A **DISC** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
     walls = the_cylindrical_faces(chamber)
     radii = sorted({face["the_radius_mm"] for face in walls})
     if len(radii) < 4:
         raise ValueError("the chamber's four walls were not found: %s" % radii)
+    cavity_inner = radii[1]
     chamber_wall_inner = radii[0]
-    chamber_inner = radii[1]
-    chamber_outer = radii[-2]
-    chamber_wall_outer = radii[-1]
+    # *** AND *** **THE **KIT's **"chamber_inner" **IS **THE **WALL's **INNER **FACE**
+    # *** *** *** *** *** -- *** **WHICH **IS **THE **CAVITY's **OUTER **BOUND** *** *** *** *** ***.
+    chamber_inner = radii[-2]
+    chamber_outer = radii[-1]
 
     plate_extent = the_radial_extent(plate)
     receiver_extent = the_radial_extent(receiver)
@@ -400,13 +590,28 @@ def the_kit(components):
     if cover_inner is None:
         raise ValueError("the cover's apothem was not found")
 
-    # *** THE **PORTS **ARE **MEASURED **BY **SCANNING *** *** *** *** ***.
-    ports = the_ports(components, (-80, -77, -74))
+    # *** THE **PORTS **ARE **MEASURED **FROM **THE **CANISTER's **OWN **WIRES** *** *** *** *** ***.
+    ports = the_ports(components)
     port_parts = []
     for port in ports:
+        # *** AND *** **THE **GLAND **MUST **OVER-COVER **THE **PORT** *** *** *** *** *** --
+        # *** **IT **IS **A **SEAL, *** **NOT **A **FILL** *** *** *** *** *** -- *** **A
+        # *** **GLAND **THE **SAME **SIZE **AS **THE **WINDOW **LEAVES **A **SLIVER
+        # *** **AROUND **IT** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]] *** *** *** *** ***.
+        #
+        # *** AND *** **THE **OVER-COVER **IS **ON **BOTH **SIDES** *** *** *** *** *** --
+        # *** **AND **THE **z **BAND **MUST **OVER-COVER **ON **BOTH **ENDS** *** *** *** *** ***,
+        # *** **FOR **A **GLAND **THAT **ENDS **EXACTLY **ON **THE **HOLE's **EDGE **IS
+        # *** **A **HAIRLINE** *** *** *** *** ***. *** *** *** *** ***.
+        wall_r = port["the_wall_r_mm"]
+        outer_r = port.get("the_outer_r_mm", wall_r + 10.0)
         port_parts.append(the_gland(
-            port["the_azimuth_deg"], max(port["the_span_deg"], 6.0),
-            63.0, 73.0, port["the_z_min_mm"] - 3.0, port["the_z_max_mm"] + 3.0))
+            port["the_azimuth_deg"],
+            port["the_span_deg"] + 2.0 * THE_GLAND_OVERLAP_DEG,
+            wall_r - 3.0, max(outer_r + 3.0, wall_r + 10.0),
+            port["the_z_min_mm"] - THE_GLAND_OVERLAP_MM,
+            port["the_z_max_mm"] + THE_GLAND_OVERLAP_MM))
 
     # *** THE **M28's **BORE **IS **MEASURED **FROM **THE **SOCKET **SOLID** *** *** *** *** ***.
     m28_bore = None
@@ -430,14 +635,16 @@ def the_kit(components):
                                           plate_z[0], plate_z[1]),
         "G5 the outer slot wall": annulus(chamber_outer, cover_inner,
                                           plate_z[0], 64.0),
-        "G6 the hull floor": annulus(72.0, chamber_outer,
+        "G6 the hull floor": annulus(cavity_inner, chamber_outer,
                                      -114.0, -110.0),
         "G7 the chamber's ceiling": annulus(receiver_bore, chamber_inner,
                                             plate_z[0], plate_z[0] + 2.0),
     }
     geometry = {
         "the_chamber_wall_inner_r_mm": chamber_wall_inner,
-        "the_chamber_wall_outer_r_mm": chamber_wall_outer,
+        "the_chamber_wall_outer_r_mm": chamber_outer,
+        "the_cavity_inner_r_mm": cavity_inner,
+        "the_cavity_outer_r_mm": chamber_inner,
         "the_chamber_inner_r_mm": chamber_inner,
         "the_chamber_outer_r_mm": chamber_outer,
         "the_plate_outer_r_mm": plate_outer,
