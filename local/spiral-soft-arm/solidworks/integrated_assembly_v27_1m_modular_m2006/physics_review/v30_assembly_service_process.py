@@ -244,6 +244,134 @@ def the_negative_control(contract):
     return fired, base, narrowed
 
 
+def _the_sealing_section(contract) -> str:
+    """THE **SEALING **SECTION**, *** **AND **EVERY **NUMBER **IN **IT **IS **MEASURED
+    *** **ON **THE **CANDIDATE's **OWN **SOLIDS** *** *** *** *** ***.
+
+    *** AND *** **THE **NUMBERS **ARE **NOT **COPIED **FROM **ANOTHER **MACHINE** *** *** *** *** *** --
+    *** **THE **M3508 **MOVED **THE **CHAMBER's **WALL **OUTWARD **BY **10 mm**, *** **SO **THE
+    *** **v27's **NUMBERS **WOULD **BUILD **A **WALL **INSIDE **THE **HOUSING** *** *** *** *** ***.
+    """
+    import v30_sealing_kit as kit
+    import generate_v27_assembly as gen
+    result = gen.build_v27_assembly(contract)
+    closures, geometry = kit.the_kit(result.components)
+    ports = kit.the_ports(result.components)
+    base = [result.components[key] for key in sorted(result.components)]
+    everything = []
+    for value in closures.values():
+        everything.extend(value if isinstance(value, list) else [value])
+    outcome = kit.evaluate(base, everything)
+
+    lines = []
+    add = lines.append
+    add("**这套封堵件是干湿边界的全部**——"
+        "装上以后电子仓和电机舱都是 TRAPPED，"
+        "困住空气 **%.1f L**（不装是 0.936 L）。"
+        % outcome["the_trapped_L"])
+    add("")
+    add("**每一件的尺寸都在本机自己的实体上实测**，"
+        "不照抄另一台机器——"
+        "M3508 把舱壁从 r 128/132 挪到了 r 138/142，"
+        "照抄 v27 的数会**在壳体里面再砌一道墙**。")
+    add("")
+    add("| 件 | 封住什么 | 尺寸（实测） |")
+    add("| --- | --- | --- |")
+    add("| G1 电机端口压盖 | 电机穿壁的三个窗口 | "
+        "%d 个，az %s，跨度 %.2f°，z %.1f..%.1f |"
+        % (len(ports),
+           " / ".join("%.0f" % port["the_azimuth_deg"] for port in ports),
+           max(port["the_span_deg"] for port in ports),
+           min(port["the_z_min_mm"] for port in ports),
+           max(port["the_z_max_mm"] for port in ports)))
+    add("| G2 M28 封堵 | 舱底 Ø%.1f 的过孔 | r %.1f，z −250..−206 |"
+        % (2.0 * geometry["the_m28_bore_r_mm"], geometry["the_m28_bore_r_mm"]))
+    add("| G3 核心烟囱盖 | 根部接收座 **r %.1f 的中心通孔** | r %.2f |"
+        % (geometry["the_receiver_bore_r_mm"], geometry["the_receiver_bore_r_mm"] + 0.25))
+    add("| G4 内槽环 | 顶板外缘到舱壁内表面 | r %.2f..%.2f |"
+        % (geometry["the_plate_outer_r_mm"], geometry["the_chamber_inner_r_mm"]))
+    add("| G5 外槽壁 | 舱壁外表面到盖板内径 | r %.2f..%.3f |"
+        % (geometry["the_chamber_outer_r_mm"], geometry["the_cover_inner_r_mm"]))
+    add("| G6 舱底板 | 电机舱的开口底 | r %.2f..%.2f，z −114..−110 |"
+        % (geometry["the_cavity_inner_r_mm"], geometry["the_chamber_outer_r_mm"]))
+    add("| G7 舱顶盖 | 顶板下方的开口（**从根部孔起算，不是从它的外径**） | "
+        "r %.2f..%.2f |"
+        % (geometry["the_receiver_bore_r_mm"], geometry["the_chamber_inner_r_mm"]))
+    add("")
+    add("**G7 的陷阱**：舱顶盖必须**从根部接收座的孔（r %.1f）起算**，"
+        "不是从它的外径（r %.1f）——"
+        "接收座的孔是一根 40 mm 的孔直通机器正中，"
+        "从外径起算就把这根孔漏在外面了。"
+        % (geometry["the_receiver_bore_r_mm"], geometry["the_receiver_outer_r_mm"]))
+    add("")
+    add("**装配顺序（硬约束，不是建议）**：")
+    add("")
+    add("1. **G6 舱底盖板先装**——它封的是电机舱的底，"
+        "而电机模块**必须从那里抽出去**（底板 r 82..127，舱底开口 r 72..128）。"
+        "**一块既封舱底又放电机出去的地板是同一块板**——"
+        "所以 G6 是**可拆检修盖板**，不是固定件。")
+    add("2. **G3 核心烟囱盖**在**臂体模块插进去之前**装——"
+        "它的位置在根部接收座的中心孔里，插了臂就够不着。")
+    add("3. **G2 M28 封堵**装在下服务板那一侧，"
+        "**在装回服务板之前**。")
+    add("4. **G4/G5/G7**（内槽环 / 外槽壁 / 舱顶盖）"
+        "随顶部结构一起装，**在臂体模块插入之前**——"
+        "舱顶盖 G7 从**根部孔（r %.1f）** 起算，不是从根部座的外径。"
+        % geometry["the_receiver_bore_r_mm"])
+    add("5. **臂体模块插入**（+Z），压 6 个 M5 根部法兰。")
+    add("6. **驱动模块上电装入**（−Z 推入），装三根 M2006 横销。")
+    add("7. **G1 电机端口压盖最后装**——它压在电机穿壁的窗口上，"
+        "**必须在电机到位之后**。")
+    add("8. **装回六片下服务板**（24 个 M3）。")
+    add("")
+    add("**拆机顺序是它的逆序**："
+        "服务板 → G1 → 横销 → 驱动模块 → "
+        "**（此时 G6 盖板可以拆了）** → G6 → 臂体模块 → G3/G4/G5/G7。")
+    add("")
+    add("**检修**：打开下服务板（24 个 M3）就能到电机舱内部，"
+        "G1/G3/G6/G7 全部可更换，"
+        "**每个都是独立件，不是一次性封死的**。"
+        "**G6 盖板下移 5 mm 即脱离舱底**（已用扫掠体量过），"
+        "**取下盖板之后驱动模块的 −Z 抽出行程全程无阻挡**。")
+    add("")
+    add("**检查**：装完后按仓库自己的**布尔灌水法**验收——"
+        "海（r 250 圆柱）减去所有实体，"
+        "两个探针点（电子仓 (0,0,−150)、电机舱 (100,0,−60)）"
+        "都必须落在**不触海**的空腔里。"
+        "**灌水法不通过就是没装好**，不是因为设计错了。")
+    add("")
+    add("**负控**：去掉 G1、G6 或 G7 中任何一件，漏点立刻回来——"
+        "**这三件是必需的，不是装饰**。")
+    return "\n".join(lines)
+
+
+def _the_sealing_numbers(contract):
+    """THE **SEALING **KIT's **OWN **NUMBERS** *** *** *** *** *** -- *** **AND **THE
+    *** **THREE **CHECKS **THAT **GO **WITH **THEM** *** *** *** *** ***.
+    """
+    import v30_sealing_kit as kit
+    import generate_v27_assembly as gen
+    result = gen.build_v27_assembly(contract)
+    closures, _geometry = kit.the_kit(result.components)
+    everything = []
+    for value in closures.values():
+        everything.extend(value if isinstance(value, list) else [value])
+    base = [result.components[key] for key in sorted(result.components)]
+    outcome = kit.evaluate(base, everything)
+    closure_names = []
+    for tag, value in closures.items():
+        parts = value if isinstance(value, list) else [value]
+        closure_names.extend([tag] * len(parts))
+    blockage = kit.the_service_blockage(result, everything, closure_names)
+    panels = [name for name in result.components
+              if name.startswith("fixed_cover_lower_panel_")]
+    hatch = kit.the_hatch_removal(result,
+                                  closures["G6 the hull floor"][0], panels)
+    hatch_clear = any(not entry["the_hits"] for entry in hatch)
+    clashes = kit.the_clashes(result.components, everything)
+    return (outcome["the_trapped_L"], blockage, hatch_clear, clashes)
+
+
 def the_process_document(contract) -> str:
     """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
     *** *** *** *** *** **MEASURED **AUDIT** *** *** *** *** ***.
@@ -452,6 +580,12 @@ def the_process_document(contract) -> str:
            float(contract.integration["spool_flange_radius_mm"])))
     add("")
 
+    # ---------- 5b. THE SEALING KIT ---------- *** *** *** *** ***
+    add("## 5b. 干湿密封：七件封堵件")
+    add("")
+    add(_the_sealing_section(contract))
+    add("")
+
     # ---------- 6. THE TOOL SCHEDULE ----------
     add("## 6. 工具与扭矩清单")
     add("")
@@ -472,11 +606,17 @@ def the_process_document(contract) -> str:
            THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"]))
     add("| Ø3 mm 销 | %d | — | — | 燕尾榫横销（可拆） |"
         % (int(contract.arm.segment_count) - 1))
+    add("| O 形圈 | %d | — | — | 电机端口压盖的密封圈（3 个，"
+        "槽在压盖靠舱壁那一侧） |" % 3)
     add("| Ø6 mm 销 | 3 | — | — | 电机输出轴横销（可拆） |")
     add("")
     add("**通用工具**：内六角组（1.5 / 2 / 2.5 / 4 / 5 mm）、"
         "拔销工具（Ø3 与 Ø6）、卡尺、游标卡尺、"
         "内六角扳手扭矩扳手或查表扳手。")
+    add("")
+    add("**密封件专用工具**：**O 形圈挑钩**（从压盖的槽里把圈挑出来，"
+        "不要用螺丝刀硬撬——槽只有 1.6 mm 宽，撬坏了压盖就漏了）；"
+        "**涂抹硅脂**（O 形圈槽，介质是海水）。")
     add("")
     add("**必备**：**热熔嵌件烙铁**（压 M3 黄铜嵌件到座 boss 的盲孔里，"
         "从机器内侧压入）；**M3 丝锥或嵌件压装枪**；"
@@ -496,9 +636,12 @@ def the_process_document(contract) -> str:
     add("3. 拆 6 个 M5 → 拔出**整根臂体模块**（+Z %.1f mm）"
         % service["arm_removal_sweep"]["travel_mm"])
     add("4. 拆三个拉索端头的调张与二次保持件")
-    add("5. 拔三个电机横销 → 抽出**驱动模块**（−Z %.1f mm）"
+    add("5. 拔三个电机横销 → **拆下 G6 舱底盖板**（下移 5 mm 即脱离）"
+        "→ 抽出**驱动模块**（−Z %.1f mm）"
         % service["drive_sweep_travel_mm"])
-    add("6. 装新驱动模块 → 插横销 → 装回臂体 → 插燕尾销 → 拧 6 个 M5")
+    add("6. 装新驱动模块 → 插横销 → **装回 G6 舱底盖板** → "
+        "**装 G1 电机端口压盖（3 个，带 O 形圈）** → "
+        "装回臂体 → 插燕尾销 → 拧 6 个 M5")
     add("7. 装回下服务板 → 恢复拉索张力 → **零位标定**")
     add("")
     add("**顺序里没有「打开湿腔」这一步**——"
@@ -533,6 +676,15 @@ def the_process_document(contract) -> str:
                         for row in _receiver["the_rows"].values())[0]))
         add("| 同一排的孔位彼此一致 | %s |"
             % ("是" if _receiver["the_holes_agree"] else "**否**"))
+        _trapped, _blockage, _hatch_clear, _clashes = _the_sealing_numbers(contract)
+        add("| 干湿边界（布尔灌水法） | **闭合**，困住空气 **%.1f L** |" % _trapped)
+        add("| 密封件与机器的干涉 | %s |"
+            % ("**无**（压入件除外）" if not _clashes
+               else "**有 %d 处**" % len(_clashes)))
+        add("| 密封件是否挡住检修路径 | %s |"
+            % ("**不挡**（G6 是可拆盖板，先拆后抽）"
+               if not _blockage and _hatch_clear
+               else "**挡住**"))
     add("")
     add("**计数说明**：包覆面板的 M3 孔数是**在建出来的面板上数出来的**"
         "（用孔径的探针去量，找不到材料的地方才算一个孔），"

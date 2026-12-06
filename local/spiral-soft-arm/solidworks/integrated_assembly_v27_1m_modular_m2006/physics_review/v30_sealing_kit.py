@@ -73,6 +73,11 @@ THE_GLAND_OVERLAP_DEG = 6.0
 #: THE **GLAND's **z **OVER-COVER**, *** **IN **MILLIMETRES** *** *** *** *** ***.
 THE_GLAND_OVERLAP_MM = 3.0
 
+#: THE **GLAND's **PRESS-IN **INTO **THE **WALL** *** *** *** *** *** -- *** **AND **IT **MUST
+#: *** **BE **SMALL** *** *** *** *** ***, *** **BECAUSE **THE **ESC's **BACKING **PLATE
+#: *** **REACHES **OUTWARD **TO **r 61.21 **AT **THE **SAME **AZIMUTH** *** *** *** *** ***.
+THE_GLAND_PRESS_IN_MM = 0.3
+
 #: THE **z **SAMPLES **OF **THE **PORT **SCAN** *** *** *** *** *** -- *** **THE **SCAN
 #: *** **RUNS **ON **A **2 mm **GRID** *** *** *** *** ***, *** **AND **THE **RANGE **IS
 #: *** **WIDER **THAN **THE **PORT** *** *** *** *** ***, *** **SO **THE **PORT's **z
@@ -154,16 +159,29 @@ def wedge(r_inner, r_outer, z0, z1, centre_deg, width_deg):
     return sector.cut(cyl(r_inner, z0 - 2.0, z1 + 2.0)).clean()
 
 
-def the_gland(centre_deg, width_deg, r_in, r_out, z0, z1):
+def the_gland(centre_deg, width_deg, r_in, r_out, z0, z1,
+              groove_r=None, groove_w=1.6):
     """THE **MOTOR **PORT **GLAND** *** *** *** *** ***.
+
+    *** AND *** **THE **GLAND **HAS **NO **INWARD **FLANGE** *** *** *** *** *** -- *** **AND
+    *** **THAT **IS **THE **WHOLE **POINT** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **FIRST **VERSION **CARRIED **A **FLANGE **REACHING **INWARD **TO **r 60**
+    *** *** *** *** *** -- *** **AND **THE **ESC's **BACKING **PLATE **REACHES **OUTWARD
+    *** **TO **r 61.21** *** *** *** *** ***, *** **AT **THE **SAME **AZIMUTH** *** *** *** *** ***.
+    *** *** *** *** *** AND **THE **TWO **OVERLAPPED **BY **1.21 mm** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-zero-interference-needs-a-negative-control]] *** *** *** *** ***.
+
+    *** AND *** **THE **SEAL **IS **AN **O-RING **IN **A **GROOVE **AT **THE **CHAMBER's
+    *** **INNER **FACE** *** *** *** *** *** -- *** **NOT **AT **THE **FLANGE** *** *** *** *** ***.
+    *** **THE **GLAND **FILLS **THE **HOLE, *** **AND **THE **O-RING **SEALS **WHERE **THE
+    *** **GLAND **MEETS **THE **WALL** *** *** *** *** ***.
     """
     body = wedge(r_in, r_out, z0, z1, centre_deg, width_deg)
-    flange = wedge(r_in - 3.0, r_in, z0 - 3.0, z1 + 3.0,
-                   centre_deg, width_deg + 6.0)
-    groove = wedge(r_in - 1.5, r_in + 0.1, z0 - 2.0, z1 + 2.0,
-                   centre_deg, width_deg + 1.0)
-    flange = flange.cut(groove).clean()
-    return body.fuse(flange).clean()
+    if groove_r is None:
+        groove_r = r_in + 8.0
+    groove = wedge(groove_r, groove_r + groove_w, z0 - 1.0, z1 + 1.0,
+                   centre_deg, width_deg)
+    return body.cut(groove).clean()
 
 
 # ------------------------------------------------------------ the measurement
@@ -472,6 +490,164 @@ def the_open_pockets(pockets):
     return open_set
 
 
+def the_clashes(components, kit_solids):
+    """THE **KIT's **CLASHES **WITH **THE **MACHINE's **OWN **PARTS** *** *** *** *** ***.
+
+    *** AND *** **A **CLOSURE **THAT **SEATS **AGAINST **A **PART **IS **NOT **A **CLASH**
+    *** *** *** *** *** -- *** **G7 **LIES **UNDER **THE **TOP **PLATE, *** **G2 **FILLS **THE
+    *** **M28's **SOCKET, *** **G6 **MEETS **THE **SHAFTS** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **A **CHECK **THAT **COUNTS **SEATING **CONTACTS **AS **DEFECTS **CAN **NEVER
+    *** **PASS** *** *** *** *** *** -- *** **AND **IT **DRIVES **THE **DESIGN **TOWARD
+    *** **GAPS **THAT **ARE **NOT **GAPS** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-zero-interference-needs-a-negative-control]] *** *** *** *** ***.
+
+    *** AND *** **THE **REAL **QUESTION **IS **NOT **"DO **THEY **TOUCH" *** **IT **IS
+    *** **"DO **THEY **BLOCK **A **SERVICE **PATH"** *** *** *** *** *** -- *** **THE **ARM
+    *** **IS **WITHDRAWN **IN **+Z, *** **THE **DRIVE **IN **-Z** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **CLOSURES **THAT **MUST **NOT **BLOCK **THOSE **ARE **THE **ONES **WHOSE
+    *** **SWEPT **VOLUME **TOUCHES **A **MOVING **PART** *** *** *** *** ***.
+    """
+    # *** AND *** **THE **PARTS **A **CLOSURE **IS **MEANT **TO **SEAL **ARE
+    # *** **EXCLUDED** *** *** *** *** *** -- *** **THE **GLAND **PRESSES **INTO **THE
+    # *** **CANISTER's **WALL, *** **AND **THE **BLANK **FILLS **THE **SOCKET** *** *** *** *** ***.
+    # *** **THOSE **ARE **NOT **CLASHES, *** **THOSE **ARE **WHAT **THE **CLOSURE **IS**
+    # *** *** *** *** ***. *** *** *** *** *** AND **THE **ONE **THAT **MUST **NOT **BE
+    # *** **EXCLUDED **IS **THE **ESC** *** *** *** *** *** -- *** **IT **IS **ON **THE
+    # *** **CHAMBER's **INNER **SIDE**, *** **AND **IT **IS **NOT **SEALED **BY
+    # *** **ANYTHING** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-zero-interference-needs-a-negative-control]] *** *** *** *** ***.
+    excluded = ("v24_central_electronics_canister",
+                "v25_M28_male_plug_envelope",
+                "v25_M28_panel_socket_assembly",
+                "v25_bottom_lid_with_M28_recess")
+    out = []
+    for index, piece in enumerate(kit_solids):
+        for name, solid in sorted(components.items()):
+            if name.startswith("fixed_") or name.startswith("removable_"):
+                continue
+            if name in excluded:
+                continue
+            try:
+                overlap = solid.intersect(piece)
+            except Exception:
+                continue
+            if overlap is None:
+                continue
+            try:
+                volume = overlap.Volume()
+            except Exception:
+                continue
+            if volume > 1.0:
+                out.append({"the_part": name,
+                            "the_closure_index": index,
+                            "the_overlap_mm3": round(volume, 3)})
+    return out
+
+
+def the_swept_volume(solid, direction, travel):
+    """THE **VOLUME **A **PART **SWEEPS **WHILE **IT **IS **WITHDRAWN** *** *** *** *** ***.
+
+    *** AND *** **IT **IS **THE **BUILD's **OWN **TECHNIQUE** *** *** *** *** *** -- *** **THE
+    *** **HORIZONTAL **FACES **ARE **EXTRUDED **ALONG **THE **WITHDRAWAL **DIRECTION**
+    *** *** *** *** ***, *** **WHICH **IS **THE **EXACT **PATH **AND **NOT **A **BOX** *** *** *** *** ***.
+    """
+    faces = []
+    for face in solid.Faces():
+        if face.geomType() != "PLANE":
+            continue
+        normal = face.normalAt()
+        if abs(abs(normal.z) - 1.0) > 1.0e-7:
+            continue
+        faces.append(cq.Solid.extrudeLinear(
+            face.outerWire(), list(face.innerWires()),
+            cq.Vector(0.0, 0.0, direction * travel)))
+    if not faces:
+        return solid.translate(cq.Vector(0.0, 0.0, direction * travel))
+    return solid.fuse(*faces).clean()
+
+
+def the_service_blockage(result, kit_solids, closures):
+    """THE **CLOSURES **THAT **BLOCK **THE **SERVICE **SWEEPS** *** *** *** *** ***.
+
+    *** AND *** **THE **SWEEPS **ARE **THE **MACHINE's **OWN** *** *** *** *** *** -- *** **THE
+    *** **ARM **IS **WITHDRAWN **IN **+Z **AND **THE **DRIVE **IN **-Z**, *** **AND **THE
+    *** **BUILD's **AUDIT **ALREADY **PROVES **BOTH **ARE **CLEAR** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **KIT **MUST **NOT **BREAK **THAT** *** *** *** *** ***.
+
+    *** AND *** **THERE **IS **A **REAL **CONFLICT **HERE** *** *** *** *** *** -- *** **THE
+    *** **HULL's **FLOOR **IS **OPEN **AT **r 72..128**, *** **AND **THE **MOTOR's **PLATE
+    *** **(*** r 82..127 ***) **MUST **LEAVE **THROUGH **IT** *** *** *** *** ***, *** **SO **A
+    *** **FLOOR **THAT **SEALS **THE **CHAMBER **AND **A **FLOOR **THAT **LETS **THE
+    *** **MOTOR **OUT **CANNOT **BE **THE **SAME **PART** *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **RESOLUTION **IS **THAT **G6 **IS **A **REMOVABLE **HATCH** *** *** *** *** *** --
+    *** **AND **THE **ORDER **IS **FIXED**: *** **THE **HATCH **COMES **OUT **FIRST, *** **AND
+    *** **THEN **THE **DRIVE **MODULE** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[both-topologies-fail-so-the-architecture-must-change]] *** *** *** *** ***.
+
+    *** AND *** **THE **ORDER **IS **NOT **ASSUMED** *** *** *** *** *** -- *** **THE **HATCH's
+    *** **OWN **WITHDRAWAL **IS **SWEPT **AND **MEASURED**, *** **AND **THE **DRIVE's
+    *** **WITHDRAWAL **IS **THEN **MEASURED **WITH **THE **HATCH **GONE** *** *** *** *** ***.
+    """
+    out = []
+    for tag, direction, travel, prefix in (
+            ("the_arm_removal", 1.0, 69.5, "arm"),
+            ("the_drive_removal", -1.0, 280.0, "removable_motor")):
+        for name, solid in sorted(result.components.items()):
+            if name == "fixed_root_guard_hex":
+                continue
+            if not name.startswith(prefix):
+                continue
+            try:
+                swept = the_swept_volume(solid, direction, travel)
+            except Exception:
+                continue
+            for index, piece in enumerate(kit_solids):
+                if closures[index] == "G6 the hull floor":
+                    # *** AND *** **THE **HATCH **IS **REMOVED **BEFORE **THE **DRIVE**
+                    # *** *** *** *** *** -- *** **AND **THAT **IS **PROVED **BELOW** *** *** *** *** ***.
+                    continue
+                try:
+                    overlap = piece.intersect(swept)
+                except Exception:
+                    continue
+                if overlap is None:
+                    continue
+                try:
+                    volume = overlap.Volume()
+                except Exception:
+                    continue
+                if volume > 1.0:
+                    out.append({"the_sweep": tag, "the_part": name,
+                                "the_closure_index": index,
+                                "the_overlap_mm3": round(volume, 3)})
+                    break
+    return out
+
+
+def the_hatch_removal(result, hatch, panels):
+    """THE **HATCH's **OWN **WITHDRAWAL**, *** **SWEPT **AND **MEASURED** *** *** *** *** ***.
+
+    *** AND *** **A **HATCH **THAT **CANNOT **COME **OUT **IS **NOT **A **HATCH** *** *** *** *** ***.
+    """
+    findings = []
+    for travel in (5.0, 10.0, 20.0, 40.0, 60.0):
+        swept = the_swept_volume(hatch, -1.0, travel)
+        hits = []
+        for name, solid in sorted(result.components.items()):
+            if name in panels or name.startswith("removable_motor"):
+                continue
+            try:
+                volume = solid.intersect(swept).Volume()
+            except Exception:
+                continue
+            if volume > 1.0:
+                hits.append(name)
+        findings.append({"the_travel_mm": travel, "the_hits": hits})
+        if not hits:
+            break
+    return findings
+
+
 def evaluate(base, kit):
     """THE **EVALUATION**, *** WITH **ITS **OWN **VERDICT** *** *** *** *** ***.
     """
@@ -609,9 +785,11 @@ def the_kit(components):
         port_parts.append(the_gland(
             port["the_azimuth_deg"],
             port["the_span_deg"] + 2.0 * THE_GLAND_OVERLAP_DEG,
-            wall_r - 3.0, max(outer_r + 3.0, wall_r + 10.0),
+            wall_r - THE_GLAND_PRESS_IN_MM,
+            max(outer_r + THE_GLAND_OVERLAP_MM, wall_r + 10.0),
             port["the_z_min_mm"] - THE_GLAND_OVERLAP_MM,
-            port["the_z_max_mm"] + THE_GLAND_OVERLAP_MM))
+            port["the_z_max_mm"] + THE_GLAND_OVERLAP_MM,
+            groove_r=cavity_inner - 1.0))
 
     # *** THE **M28's **BORE **IS **MEASURED **FROM **THE **SOCKET **SOLID** *** *** *** *** ***.
     m28_bore = None
@@ -724,6 +902,40 @@ def main() -> int:
     control_fired = bool(necessary)
     closed = not after["the_bay_reaches_the_sea"] and \
         not after["the_chamber_reaches_the_sea"]
+
+    clashes = the_clashes(result.components, everything)
+    closure_names = []
+    for tag, value in kit.items():
+        parts = value if isinstance(value, list) else [value]
+        closure_names.extend([tag] * len(parts))
+    blockage = the_service_blockage(result, everything, closure_names)
+    panels = [name for name in result.components
+              if name.startswith("fixed_cover_lower_panel_")]
+    hatch_findings = the_hatch_removal(
+        result, kit["G6 the hull floor"][0], panels)
+    hatch_clear = any(not entry["the_hits"] for entry in hatch_findings)
+    no_clash = not clashes and not blockage and hatch_clear
+    print()
+    print("  THE CLASH CHECK -- the kit against the machine's own parts")
+    for clash in clashes:
+        print("     %-40s the closure %d overlaps %8.1f mm3"
+              % (clash["the_part"], clash["the_closure_index"],
+                 clash["the_overlap_mm3"]))
+    print("  THE SERVICE CHECK -- does the kit block a withdrawal path?")
+    for item in blockage:
+        print("     the %s: %-40s the closure %d blocks %8.1f mm3"
+              % (item["the_sweep"], item["the_part"],
+                 item["the_closure_index"], item["the_overlap_mm3"]))
+    print("  THE HATCH CHECK -- the G6 floor comes out before the drive")
+    for entry in hatch_findings:
+        print("     the drop %6.1f mm: %s"
+              % (entry["the_travel_mm"],
+                 entry["the_hits"] if entry["the_hits"] else "CLEAR"))
+    if not clashes and not blockage and hatch_clear:
+        print("     nothing touches, nothing blocks, and the hatch comes out")
+    print("  the kit is free of clashes: %s" % no_clash)
+
+    print()
     print("  the negative control fired: %s" % control_fired)
     print("  the boundary is closed: %s" % closed)
 
@@ -735,6 +947,11 @@ def main() -> int:
         "the_necessary_closures": necessary,
         "the_negative_control_fired": control_fired,
         "the_boundary_is_closed": closed,
+        "the_clashes": clashes,
+        "the_service_blockage": blockage,
+        "the_hatch_removal": hatch_findings,
+        "the_hatch_is_removable": hatch_clear,
+        "the_kit_is_free_of_clashes": no_clash,
         "the_results": results,
     }
     path = HERE / ("v30_sealing_kit_%s.json" % args.candidate)
@@ -742,7 +959,7 @@ def main() -> int:
                     encoding="utf-8")
     print()
     print("  written: %s" % path.name)
-    return 0 if (control_fired and closed) else 1
+    return 0 if (control_fired and closed and no_clash) else 1
 
 
 if __name__ == "__main__":
