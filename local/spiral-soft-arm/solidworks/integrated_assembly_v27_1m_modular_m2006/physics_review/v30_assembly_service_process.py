@@ -265,7 +265,19 @@ def the_process_document(contract) -> str:
            int(contract.arm.unit_count),
            int(contract.arm.segment_count)))
     add("| 任务抓取力 | %.2f N |" % float(contract.drive.task_grasp_n))
-    add("| 紧固件接收 | **未定**（见第 4 节） |")
+    _receiver = _the_receiver(contract)
+    if _receiver is None:
+        add("| 紧固件接收 | **未定**（见第 4 节） |")
+    else:
+        _tight = sorted(_receiver["the_rows"].values(),
+                        key=lambda item: item["the_budget_mm"])[0]
+        add("| 紧固件接收 | **座 boss + M3 热熔嵌件**（实测：沉孔后可用 "
+            "%.2f–%.2f mm；最紧的一排是 z=%+g，只有 %.2f mm） |"
+            % (min(row["the_budget_mm"]
+                   for row in _receiver["the_rows"].values()),
+               max(row["the_budget_mm"]
+                   for row in _receiver["the_rows"].values()),
+               _tight["the_row_z_mm"], _tight["the_budget_mm"]))
     add("")
 
     # ---------- 1. THE THREE MODULES ----------
@@ -427,9 +439,15 @@ def the_process_document(contract) -> str:
         % THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"])
     add("")
     add("**线盘本体**：线芯 r **%.2f mm**（这是 v27 自己的数，"
-        "不是 v29 那台的 15.25）；**没有槽**，"
-        "所以换线盘时**不能沿用 v29 的槽宽**。"
-        % float(contract.drive.spool_core_radius_mm))
+        "不是 v29 那台的 15.25）；"
+        "**没有绕线槽**——契约里没有 `spool_groove_depth_mm`，"
+        "所以缆线是**直接叠在线芯上**的。"
+        "线盘的三个轴向段是**线芯（r %.2f，5 mm）和两端两片法兰"
+        "（r %.2f，1 mm）**，**不是槽**；"
+        "换线盘时**不能沿用 v29 的槽宽**。"
+        % (float(contract.drive.spool_core_radius_mm),
+           float(contract.drive.spool_core_radius_mm),
+           float(contract.integration["spool_flange_radius_mm"])))
     add("")
 
     # ---------- 6. THE TOOL SCHEDULE ----------
