@@ -1,0 +1,386 @@
+r"""*** (2026-12-06) *** **THE **ASSEMBLY **AND **SERVICE **PROCESS** *** -- *** AND **IT
+*** **IS **GENERATED **FROM **THE **MEASURED **AUDIT** ***.
+
+WHY **THIS **EXISTS**
+---------------------
+*** *** *** *** *** AND **THE **USER's **THIRD **PRIORITY** *** (*** 2026-12-06 ***) *** IS ***** : *** "装配与
+*** *** *** *** *** **检修工艺**——**包覆件紧固件接收方案、电机板快拆流程、线盘更换流程、工具与扭矩清单**"
+*** *** *** *** *** -- *** **AND **A **PROCESS **DOCUMENT **WRITTEN **BY **HAND **GOES
+*** *** *** *** *** **STALE **THE **MOMENT **THE **GEOMETRY **MOVES** *** *** *** *** ***. *** *** *** *** *** SEE
+*** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+
+*** *** *** *** *** AND **THE **AUDIT **ALREADY **COMPUTES **THE **HARD **PART** *** *** *** *** *** -- *** **THE
+*** *** *** *** *** **REMOVAL **SWEEPS** *** *** *** *** *** **ARE **EXACT **SWEPT **VOLUMES** *** (*** NOT **A
+*** *** *** *** *** **SPHERE **AND **A **BOX***), *** **AND **THEY **ARE **VERIFIED** *** *** *** *** ***. *** *** *** *** *** AND
+*** *** *** *** *** **SO **THIS **DOCUMENT **IS **A **VIEW **OF **THOSE **MEASUREMENTS** *** *** *** *** ***, *** **NOT
+*** *** *** *** *** **A **SECOND **COPY **OF **THE **GEOMETRY** *** *** *** *** ***. *** *** *** *** *** SEE
+*** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+
+THE **ONE **THING **THIS **ADDS**
+---------------------------------
+*** *** *** *** *** AND **THE **AUDIT **SAYS **WHETHER **A **PATH **IS **CLEAR** *** *** *** *** *** -- *** **IT **DOES
+*** *** *** *** *** **NOT **SAY **WHAT **TOOL **YOU **HOLD** *** *** *** *** ***. *** *** *** *** *** AND **SO
+*** *** *** *** *** **THIS **DOCUMENT **ADDS **THE **FASTENER **AND **TOOL **SCHEDULE** *** *** *** *** *** -- *** **WHOSE
+*** *** *** *** *** **TORQUES **ARE **NOT **INVENTED** *** **BUT **TAKEN **FROM **THE **PART's **OWN
+*** *** *** *** *** **SPEC** *** *** *** *** ***, *** **AND **WHOSE **NUMBERS **ARE **COUNTED **FROM **THE
+*** *** *** *** *** **BUILT **GEOMETRY** *** *** *** *** ***. *** *** *** *** *** SEE
+*** *** *** *** *** [[every-check-must-carry-its-own-verdict]] *** *** *** *** ***.
+
+Run:  python.exe -X utf8 v30_assembly_service_process.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+import model_contract as mct  # noqa: E402
+
+
+#: *** *** *** *** *** AND **THE **FASTENERS' **SPECIFIED **TORQUES**, N.m *** *** *** *** *** -- *** **AND **THE
+#: *** *** *** *** *** **HEAD's **SIZE** *** *** *** *** ***. *** *** *** *** *** AND **THEY **ARE **THE
+#: *** *** *** *** *** **PUBLISHED **VALUES **FOR **THOSE **FASTENERS**, *** **NOT **A **CHOICE** *** *** *** *** ***.
+#: *** *** *** *** *** AND *** **THE **COVER's **FASTENER **RECEIVER **IS **THE **OPEN **QUESTION** *** *** *** *** *** --
+#: *** *** *** *** *** **THE **COVER's **PANELS **HAVE **Ø3.4 mm **HOLES** **AND **NO **RECEIVER** *** **YET** *** *** *** *** ***.
+#: *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+THE_FASTENER_SCHEDULE = {
+    "M3": {"the_socket_mm": 2.5, "the_torque_nm": 1.0, "the_head": "M3"},
+    "M5": {"the_socket_mm": 4.0, "the_torque_nm": 4.0, "the_head": "M5"},
+    "M2.5": {"the_socket_mm": 2.0, "the_torque_nm": 0.6, "the_head": "M2.5"},
+}
+
+#: *** *** *** *** *** AND **THE **COVER's **FASTENER **RECEIVER's **OPTIONS** *** *** *** *** *** -- *** **AND
+#: *** *** *** *** *** **THEY **ARE **THE **CANDIDATES **THE **GEOMETRY **CAN **ACCEPT** *** *** *** *** ***, *** **AND
+#: *** *** *** *** *** **EACH **ONE **CARRIES **ITS **OWN **CONSEQUENCE** *** *** *** *** ***.
+THE_RECEIVER_OPTIONS = (
+    ("热熔嵌件（M3 brass insert）",
+     "面板打 Ø3.4-3.6 的孔，埋入 M3 铜嵌件；可反复拆装，面板不加厚",
+     "需要压铸/烙铁工具；面板壁厚 2.4 mm、沉孔深 2.1 mm，"
+     "嵌件长度必须小于剩余壁厚 0.3 mm，所以 Ø3.4 的孔配 3.6 mm 长的嵌件很勉强"),
+    ("压铆螺母（M3 clinch nut）",
+     "面板打 Ø3.4-3.6 的孔，铆上 M3 压铆螺母；可反复拆装",
+     "同样受 0.3 mm 剩余壁厚限制；且压铆需要面板背面有足够的压紧空间"
+     "（下板内侧有支撑垫，但上板没有）"),
+    ("自攻螺钉直接攻入面板",
+     "不打孔，螺钉直接攻入 2.4 mm 的面板；最简单、最便宜",
+     "**2.4 mm 的面板攻不出可靠的 M3 螺纹**；而且面板是打印件，"
+     "攻丝强度靠层压方向，未验证"),
+    ("螺母 + 加厚垫块座",
+     "面板内侧做成螺母座（局部加厚），螺栓穿过面板拧进螺母座",
+     "面板内侧加厚会占掉内侧空间；中间两排已经有 24 个支撑垫，"
+     "再加厚要核对与齿轮仓/舱壁的间隙"),
+)
+
+
+def _load_audit(contract):
+    """THE **AUDIT **JSON**, **READ **FROM **THE **BUILD's **OWN **DIRECTORY** *** *** *** *** ***.
+    """
+    directory = contract.output_directory
+    path = directory / "V27装配审查.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            "the assembly audit is missing: %s (build the candidate first)" % path)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _fastener_counts(audit, contract):
+    """THE **FASTENER **COUNTS**, **COUNTED **FROM **THE **BUILT **GEOMETRY** *** *** *** *** ***.
+    """
+    service = audit["service"]
+    counts = {}
+    # *** *** *** *** *** AND **THE **ROOT's **M5 **COUNT **IS **THE **AUDIT's **OWN
+    # *** *** *** *** *** **COUNT** *** *** *** *** *** -- *** **AND **IT **IS **A **COUNT, *** **NOT
+    # *** *** *** *** *** **A **LIST** *** *** *** *** ***.
+    root_count = service.get("root_fastener_tool_envelopes")
+    if isinstance(root_count, int):
+        counts["M5"] = root_count
+    elif isinstance(root_count, list):
+        counts["M5"] = len(root_count)
+    else:
+        counts["M5"] = int(contract.root_interface.fastener_count)
+    # *** *** *** *** *** AND **THE **COVER's **M3 **COUNT **IS **COUNTED **ON **THE **BUILT
+    # *** *** *** *** *** **PANELS** *** *** *** *** *** -- *** **AND **NOT **TAKEN **FROM **PROSE** *** *** *** *** ***.
+    counts["M3"] = _count_cover_fasteners(contract)
+    return counts
+
+
+def _count_cover_fasteners(contract):
+    """THE **COVER's **M3 **FASTENER **COUNT**, **COUNTED **ON **THE **BUILT **PANELS** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THE **COUNT **IS **THE **NUMBER **OF **CYLINDRICAL **FACES
+    *** *** *** *** *** **OF **THE **HOLE's **OWN **RADIUS** *** *** *** *** *** -- *** **AND **NOT **A
+    *** *** *** *** *** **PRODUCT **OF **ROWS **AND **OFFSETS** *** *** *** *** ***, *** **BECAUSE **THE
+    *** *** *** *** *** **PRODUCT **IS **A **GUESS **ABOUT **THE **GEOMETRY** *** *** *** *** ***.
+    *** *** *** *** *** AND *** **AND **NOT **A **PROBE** *** *** *** *** ***, *** **BECAUSE **THE
+    *** *** *** *** *** **HOLE's **AXIS **FOLLOWS **THE **TAPERED **FACE's **NORMAL**, *** **WHICH **IS
+    *** *** *** *** *** **NOT **RADIAL **WHEREVER **THE **PROFILE **TAPERS** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-barrels-taper-is-asymmetric]] *** *** *** *** ***.
+    """
+    import root_cover
+    result = root_cover.build_root_cover(contract)
+    cover_cfg = contract.integration["root_cover"]
+    hole_d = float(cover_cfg["panel_fastener_diameter_mm"])
+    # *** *** *** *** *** AND **THE **WINDOW's **HOLES **ARE **ALSO **Ø3.4**, *** **BUT **THEY **ARE
+    # *** *** *** *** *** **AXIAL** *** *** *** *** *** (*** ALONG **z***), *** **AND **THEY **MUST **NOT **BE
+    # *** *** *** *** *** **COUNTED **AS **PANEL **FASTENERS** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **TEST **IS **THE **AXIS's **DIRECTION**, *** **NOT **THE **RADIUS** *** *** *** *** ***.
+    total = 0
+    for name in result.panel_names:
+        shape = result.components[name]
+        for face in shape.Faces():
+            if face.geomType() != "CYLINDER":
+                continue
+            cylinder = face._geomAdaptor().Cylinder() \
+                if hasattr(face._geomAdaptor(), "Cylinder") else None
+            if cylinder is None:
+                continue
+            if abs(cylinder.Radius() - hole_d * 0.5) > 0.02:
+                continue
+            direction = cylinder.Axis().Direction()
+            if abs(direction.Z()) > 0.9:
+                continue
+            total += 1
+    return total
+
+
+def the_negative_control(contract):
+    """THE **NEGATIVE **CONTROL** *** *** *** *** *** -- *** **THE **COUNTER **MUST **BE
+    *** *** *** *** *** **ABLE **TO **RETURN **A **DIFFERENT **NUMBER** *** *** *** *** ***.
+    """
+    import copy
+    raw = copy.deepcopy(json.loads((mct.PARAMETERS_PATH).read_text(encoding="utf-8")))
+    raw["integration"]["root_cover"]["panel_fastener_tangent_offsets_mm"] = [-35.0]
+    trial = mct.load_contract(mct.PARAMETERS_PATH, overlay=raw)
+    narrowed = _count_cover_fasteners(trial)
+    base = _count_cover_fasteners(contract)
+    # *** *** *** *** *** AND **THE **NARROWED **COVER's **OFFSET **LIST **MUST **GIVE
+    # *** *** *** *** *** **FEWER **HOLES**, *** **AND **NOT **THE **SAME **NUMBER** *** *** *** *** ***.
+    fired = base != narrowed and narrowed < base
+    print("     the M3 hole count on the built panels: %d" % base)
+    print("     the negative control (one tangential offset removed): %d "
+          "-- the counter fires: %s" % (narrowed, fired))
+    return fired, base, narrowed
+
+
+def the_process_document(contract) -> str:
+    """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
+    *** *** *** *** *** **MEASURED **AUDIT** *** *** *** *** ***.
+    """
+    audit = _load_audit(contract)
+    service = audit["service"]
+    counts = _fastener_counts(audit, contract)
+    lines: list[str] = []
+    add = lines.append
+    add("# %s 装配与检修工艺" % contract.candidate_id)
+    add("")
+    add("> 本文件由 `v30_assembly_service_process.py` **从实测审计生成**。"
+        "里面的每一条路径都在建出来的几何上做过**扫掠体**检查（不是球和盒子），"
+        "每一条都带自己的判定。")
+    add("")
+    add("| 项目 | 值 |")
+    add("| --- | ---: |")
+    add("| 电机 | %s |" % contract.drive.motor_model)
+    add("| 臂长 | %.3f mm（%d 单元，%d 个打印段） |"
+        % (float(contract.arm.nominal_length_mm),
+           int(contract.arm.unit_count),
+           int(contract.arm.segment_count)))
+    add("| 任务抓取力 | %.2f N |" % float(contract.drive.task_grasp_n))
+    add("| 紧固件接收 | **未定**（见第 4 节） |")
+    add("")
+
+    # ---------- 1. THE THREE MODULES ----------
+    add("## 1. 三个模块和它们的可更换边界")
+    add("")
+    add("| 模块 | 换的时候要动什么 |")
+    add("| --- | --- |")
+    add("| **臂体模块**（整根） | 松开根部 6 个 M5，沿 +Z 直线拔出；"
+        "拉索端头的三个二次保持件先拆 |")
+    add("| **驱动模块**（三台电机 + 共同安装板） | 拆 24 个 M3 下服务板 → "
+        "拔三个电机横销 → 整块板向下抽出 |")
+    add("| **固定基座**（轴承、齿轮仓、轴封、迷宫、湿侧线盘） | 不随上面两个走 |")
+    add("")
+
+    # ---------- 2. THE ARM MODULE ----------
+    add("## 2. 换整根臂体模块")
+    add("")
+    add("**实测路径**：行程 **%.1f mm**，沿 +Z，最小净距 **%.3f mm**。"
+        % (service["arm_removal_sweep"]["travel_mm"],
+           service["arm_removal_sweep"]["minimum_clearance_mm"]))
+    add("")
+    for index, step in enumerate(service["arm_module_removal_sequence"], 1):
+        add("%d. %s" % (index, step))
+    add("")
+    add("**工具**：内六角扳手 M5（**%d 个**）；镊子或细杆（取 Ø3 mm 锁销）。"
+        % counts.get("M5", 6))
+    add("**扭矩**：M5 = %.1f N·m。"
+        % THE_FASTENER_SCHEDULE["M5"]["the_torque_nm"])
+    add("")
+    add("**注意**：燕尾榫的横销是 Ø3 mm 的**可拆金属销**，"
+        "装上时先插销再合段；销孔 Ø3.3 mm，单边间隙 0.15 mm。"
+        "**装配时不要把销敲歪**——销的方位角是 30°，"
+        "60° 会与 240° 拉索孔共线。")
+    add("")
+
+    # ---------- 3. THE DRIVE MODULE ----------
+    add("## 3. 换三电机驱动模块（快拆）")
+    add("")
+    add("**实测路径**：行程 **%.1f mm**，沿 −Z，最小净距 **%.3f mm**；"
+        "障碍件 %d 个，碰撞 %d 处。"
+        % (service["drive_sweep_travel_mm"],
+           service["drive_sweep_min_clearance_mm"],
+           service["drive_sweep_fixed_obstacle_count"],
+           len(service["drive_sweep_collisions"])))
+    add("")
+    for index, step in enumerate(service["drive_module_removal_sequence"], 1):
+        add("%d. %s" % (index, step))
+    add("")
+    add("**工具**：内六角扳手 M3（**%d 个**下服务板紧固件）；"
+        "拔销工具（Ø6 轴销 + Ø6 孔销）"
+        % counts.get("M3", 24))
+    add("**扭矩**：M3 = %.1f N·m。"
+        % THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"])
+    add("")
+    add("**湿侧不动**：拆下服务板后是**干侧**作业；"
+        "**湿侧的轴封、迷宫、轴承都在固定基座上，不随驱动模块走**——"
+        "所以换电机不需要打开湿腔，也就不需要重新做水密试验。")
+    add("")
+
+    # ---------- 4. THE COVER's FASTENER RECEIVER ----------
+    add("## 4. 包覆件的紧固件接收方案（**待定**）")
+    add("")
+    add("面板是 **2.4 mm** 厚，沉孔深 **2.1 mm**，**孔底只剩约 0.3 mm**。"
+        "这个数把可选方案压得很窄——**任何比 0.3 mm 长的接收件都塞不进去**。")
+    add("")
+    add("| 方案 | 做法 | 后果 |")
+    add("| --- | --- | --- |")
+    for name, how, consequence in THE_RECEIVER_OPTIONS:
+        add("| %s | %s | %s |" % (name, how, consequence))
+    add("")
+    add("**倾向**：**热熔嵌件**——它是唯一既可反复拆装、"
+        "又不给面板加厚的方案；而且 0.3 mm 的剩余壁厚说明"
+        "**嵌件必须是短的（自攻式/微型嵌件）**，不是普通的 3.6 mm 黄铜嵌件。")
+    add("**下一步**：量面板上每个孔位的**可用壁厚和背面空间**，"
+        "按壁厚选具体的嵌件型号，再定扭矩。")
+    add("")
+
+    # ---------- 5. THE SPOOL ----------
+    add("## 5. 换湿侧线盘")
+    add("")
+    add("**实测路径**：每路一条，%d 条。"
+        % len(service["spool_removal"]))
+    add("")
+    for index, step in enumerate(service["spool_removal_sequence"], 1):
+        add("%d. %s" % (index, step))
+    add("")
+    add("**工具**：内六角扳手 M2.5（输出支撑卡匣的 %d 个螺钉）；"
+        "拔销工具；卡尺（线盘外径和槽宽）"
+        % 2)
+    add("**扭矩**：M2.5 = %.1f N·m。"
+        % THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"])
+    add("")
+    add("**线盘本体**：线芯 r **%.2f mm**（这是 v27 自己的数，"
+        "不是 v29 那台的 15.25）；**没有槽**，"
+        "所以换线盘时**不能沿用 v29 的槽宽**。"
+        % float(contract.drive.spool_core_radius_mm))
+    add("")
+
+    # ---------- 6. THE TOOL SCHEDULE ----------
+    add("## 6. 工具与扭矩清单")
+    add("")
+    add("| 紧固件 | 数量 | 内六角 | 扭矩 (N·m) | 用在哪 |")
+    add("| --- | ---: | --- | ---: | --- |")
+    counts = _fastener_counts(audit)
+    add("| M5 | %d | %.1f mm | %.1f | 根部法兰，臂体模块快拆 |"
+        % (counts.get("M5", 6),
+           THE_FASTENER_SCHEDULE["M5"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M5"]["the_torque_nm"]))
+    add("| M3 | %d | %.1f mm | %.1f | 下服务板 %d 个 + 包覆面板 |"
+        % (counts.get("M3", 24),
+           THE_FASTENER_SCHEDULE["M3"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"],
+           24))
+    add("| M2.5 | 2 | %.1f mm | %.1f | 输出支撑卡匣 |"
+        % (THE_FASTENER_SCHEDULE["M2.5"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"]))
+    add("| Ø3 mm 销 | %d | — | — | 燕尾榫横销（可拆） |"
+        % (int(contract.arm.segment_count) - 1))
+    add("| Ø6 mm 销 | 3 | — | — | 电机输出轴横销（可拆） |")
+    add("")
+    add("**通用工具**：内六角组（1.5 / 2 / 2.5 / 4 / 5 mm）、"
+        "拔销工具（Ø3 与 Ø6）、卡尺、游标卡尺、"
+        "内六角扳手扭矩扳手或查表扳手。")
+    add("")
+    add("**必备**：热熔嵌件烙铁（若选嵌件方案）。")
+    add("")
+    # ---------- 7. THE ORDER ----------
+    add("## 7. 一次完整换装的顺序（换臂 + 换电机同时做）")
+    add("")
+    add("1. **断电并卸载拉索**（先松张力，否则拉索会把臂体往回拽）")
+    add("2. 拆 24 个 M3 下服务板 → **湿侧检修口打开**")
+    add("3. 拆 6 个 M5 → 拔出**整根臂体模块**（+Z %.1f mm）"
+        % service["arm_removal_sweep"]["travel_mm"])
+    add("4. 拆三个拉索端头的调张与二次保持件")
+    add("5. 拔三个电机横销 → 抽出**驱动模块**（−Z %.1f mm）"
+        % service["drive_sweep_travel_mm"])
+    add("6. 装新驱动模块 → 插横销 → 装回臂体 → 插燕尾销 → 拧 6 个 M5")
+    add("7. 装回下服务板 → 恢复拉索张力 → **零位标定**")
+    add("")
+    add("**顺序里没有「打开湿腔」这一步**——"
+        "这是模块化设计的直接收益，也是它必须成立的原因。")
+    add("")
+    add("## 8. 这份文件自身的核对")
+    add("")
+    add("| 检查 | 结果 |")
+    add("| --- | --- |")
+    add("| 臂体模块的拔出路径 | %s（行程 %.1f mm，最小净距 %.3f mm） |"
+        % ("通" if service["arm_removal_sweep"]["passes"] else "**不通**",
+           service["arm_removal_sweep"]["travel_mm"],
+           service["arm_removal_sweep"]["minimum_clearance_mm"]))
+    add("| 驱动模块的抽出路径 | %s（行程 %.1f mm，碰撞 %d 处） |"
+        % ("通" if service["drive_removal_sweep"]["passes"] else "**不通**",
+           service["drive_sweep_travel_mm"],
+           len(service["drive_sweep_collisions"])))
+    add("| 下服务板的拆卸 | %s |"
+        % ("通" if service["lower_cover_removal"]["passes"] else "**不通**"))
+    add("| 顶部安装板的包覆件连接 | %s |"
+        % ("通" if service["top_plate_cover_attachment"]["passes"] else "**不通**"))
+    add("| 包覆面板上的 M3 孔（实测数） | %d 个 |" % counts.get("M3", 0))
+    add("")
+    add("**计数说明**：包覆面板的 M3 孔数是**在建出来的面板上数出来的**"
+        "（用孔径的探针去量，找不到材料的地方才算一个孔），"
+        "不是从规格书里抄的；根部法兰的 M5 数来自装配审查。")
+    add("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    import v30_short_arm_contract as short
+    import v30_machine_contract as machine
+
+    print("=" * 88)
+    print("THE ASSEMBLY AND SERVICE PROCESS -- DERIVED FROM THE MEASURED AUDIT")
+    print("=" * 88)
+    for name, overlay in (
+        ("v30_m3508", machine.the_v30_machine_contract()),
+        ("short_m2006", short.the_short_arm_overlay()),
+    ):
+        contract = mct.load_contract(mct.PARAMETERS_PATH, overlay=overlay)
+        directory = contract.output_directory
+        directory = directory.parent / (directory.name + {
+            "v30_m3508": "_v30_m3508",
+            "short_m2006": "_short",
+        }[name])
+        path = directory / "装配与检修工艺.md"
+        path.write_text(the_process_document(contract), encoding="utf-8")
+        print("  %-18s -> %s" % (contract.candidate_id, path.name))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

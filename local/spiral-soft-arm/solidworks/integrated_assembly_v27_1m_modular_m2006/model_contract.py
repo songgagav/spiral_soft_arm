@@ -195,6 +195,15 @@ class V27Contract:
     integration: dict[str, Any]
     environment: EnvironmentContract
     source_specs: dict[str, dict[str, str]]
+    # *** (2026-12-06) *** AND **THE **DELIVERY **DIRECTORY's **SUFFIX** *** *** *** *** *** -- *** **AND
+    # *** *** *** *** *** **IT **IS **A **FIELD **AND **NOT **A **COMMAND-LINE **FLAG** *** *** *** *** ***,
+    # *** *** *** *** *** **BECAUSE **THE **SUFFIX **WAS **IN **THREE **PLACES** *** (*** THE **BUILD's
+    # *** *** *** *** *** **`--output-suffix` **FLAG***, *** THE **README's **GENERATOR***, *** AND **THE
+    # *** *** *** *** *** **PROCESS **DOCUMENT's **GENERATOR***) *** **AND **THEY **COULD **DISAGREE** *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **THE **DEFAULT **IS **EMPTY**, *** **WHICH **IS **THE v27's **OWN
+    # *** *** *** *** *** **DIRECTORY** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    output_directory_suffix: str = ""
 
 
 def _tupled(data: dict[str, Any], key: str) -> tuple[Any, ...]:

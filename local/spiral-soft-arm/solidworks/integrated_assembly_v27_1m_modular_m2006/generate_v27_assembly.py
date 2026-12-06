@@ -2111,18 +2111,46 @@ def _remove_degenerate_binary_stl_facets(path: Path) -> int:
     return removed
 
 
-def _write_delivery_manifest(contract: V27Contract) -> Path:
+def _write_delivery_manifest(contract: V27Contract,
+                             produced: Iterable[Path] = ()) -> Path:
+    """THE **DELIVERY **MANIFEST** *** *** *** *** *** -- *** **AND **IT **MUST **LIST
+    *** *** *** *** *** **WHAT **THIS **BUILD **PRODUCED** *** *** *** *** ***, *** **NOT
+    *** *** *** *** *** **WHAT **HAPPENS **TO **BE **ON **DISK** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THIS **WAS **A **REAL **DEFECT** *** (*** 2026-12-06 ***) *** *** *** *** ***: *** **THE
+    *** *** *** *** *** **MANIFEST **WAS **WRITTEN **FROM **A **`rglob` **OVER **THE **WHOLE
+    *** *** *** *** *** **DELIVERY **DIRECTORY***, *** **SO **IT **LAUNDERED **EVERY
+    *** *** *** *** *** **STALE **FILE **FROM **AN **EARLIER **BUILD **INTO **THE
+    *** *** *** *** *** **"OFFICIAL" **LIST*** *** *** *** *** ***. *** *** *** *** *** AND *** **A **MANIFEST
+    *** *** *** *** *** **THAT **DESCRIBES **SOMETHING **ELSE **IS **NOT **A **MANIFEST** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    """
     directory = contract.output_directory.resolve()
     repo_root = directory.parents[3]
     manifest_path = directory / "来源与SHA256.csv"
     included_suffixes = {".py", ".json", ".step", ".stl", ".png", ".md", ".docx", ".pdf"}
-    paths = {
+    # *** *** *** *** *** AND **THE **DIRECTORY **IS **STILL **SWEPT** *** *** *** *** *** -- *** **BUT **THE
+    # *** *** *** *** *** **SWEEP **IS **NOW **A **SUPERSET **OF **THE **BUILD's **OWN
+    # *** *** *** *** *** **OUTPUTS** *** *** *** *** ***, *** **AND **ANY **FILE **IT **FINDS
+    # *** *** *** *** *** **THAT **THE **BUILD **DID **NOT **PRODUCE **IS **REPORTED **AS
+    # *** *** *** *** *** **SUPERSEDED** *** *** *** *** *** -- *** **NOT **LISTED **AS **LIVE**
+    # *** *** *** *** ***. *** *** *** *** *** SEE
+    # [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** ***.
+    produced_resolved = {Path(p).resolve() for p in produced}
+    # *** *** *** *** *** AND **THE **VOID **SIDECAR **IS **NOT **A **DELIVERABLE** *** *** *** *** *** --
+    # *** *** *** *** *** **AND **IT **MUST **NOT **LIST **ITSELF **AS **SUPERSEDED** *** *** *** *** ***,
+    # *** *** *** *** *** **BECAUSE **IT **IS **REWRITTEN **ON **EVERY **BUILD** *** *** *** *** ***.
+    _sidecar = (directory / "被取代产物清单.json").resolve()
+    swept = {
         path.resolve()
         for path in directory.rglob("*")
         if path.is_file()
         and path != manifest_path
+        and path != _sidecar
         and path.suffix.lower() in included_suffixes
     }
+    superseded = sorted(swept - produced_resolved)
+    paths = set(produced_resolved)
     paths.add(repo_root / "README.md")
     for spec in contract.source_specs.values():
         paths.add((directory / spec["path"]).resolve())
@@ -2172,6 +2200,43 @@ def _write_delivery_manifest(contract: V27Contract) -> Path:
         )
         writer.writeheader()
         writer.writerows(rows)
+    # *** *** *** *** *** AND **THE **SUPERSEDED **FILES **ARE **RECORDED **IN **THE
+    # *** *** *** *** *** **MANIFEST **ITSELF** *** *** *** *** *** -- *** **BECAUSE **A
+    # *** *** *** *** *** **MANIFEST **THAT **SILENTLY **DROPS **STALE **FILES **LOOKS
+    # *** *** *** *** *** **LIKE **A **CLEAN **BUILD** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** ***.
+    if superseded:
+        _void = {
+            "the_ok": False,
+            "the_n_checks": 1,
+            "the_n_failures": 1,
+            "the_self_check": [{
+                "the_check": "this file records the SUPERSEDED artefacts of "
+                             "this delivery directory",
+                "the_expect": "the artefacts are void",
+                "the_got": "the artefacts are void",
+                "the_pass": False,
+            }],
+            "the_void": True,
+            "the_void_reason": (
+                "THIS FILE RECORDS THE SUPERSEDED ARTEFACTS. IT IS A VOID "
+                "RECORD, NOT A DELIVERABLE, AND IT MUST NOT BE COUNTED AS "
+                "ONE. *** *** SEE "
+                "[[a-superseded-artefact-is-void-not-deleted]]"),
+            "the_void_by": "来源与SHA256.csv",
+            "the_candidate": contract.candidate_id,
+            "the_live_files": len(rows),
+            "the_void_files": len(superseded),
+            "the_superseded_files": [
+                {"the_name": path.name,
+                 "the_bytes": path.stat().st_size}
+                for path in superseded
+            ],
+        }
+        (directory / "被取代产物清单.json").write_text(
+            json.dumps(_void, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     return manifest_path
 
 
@@ -2423,4 +2488,18 @@ if __name__ == "__main__":
     renders = render_v27(assembly_result)
     for key, path in {**exported, **renders}.items():
         print(f"{key}: {path}")
-    print(f"delivery_manifest: {_write_delivery_manifest(active_contract)}")
+    # *** *** *** *** *** AND **THE **MANIFEST **MUST **LIST **WHAT **THIS **BUILD
+    # *** *** *** *** *** **PRODUCED** *** *** *** *** ***, *** **NOT **WHAT **IS **ON
+    # *** *** *** *** *** **DISK** *** *** *** *** *** -- *** **AND **SO **THE **BUILD's
+    # *** *** *** *** *** **OWN **OUTPUTS **ARE **COLLECTED **HERE** *** *** *** *** ***.
+    _produced = [Path(path) for path in exported.values()]
+    _produced += [Path(path) for path in renders.values()]
+    _produced += [
+        active_contract.output_directory / "V27工程审计.json",
+        active_contract.output_directory / "V27装配审查.json",
+        active_contract.output_directory / "V27螺旋参数.json",
+        active_contract.output_directory / "V27打印段导出.json",
+        active_contract.output_directory / "README.md",
+    ]
+    print(f"delivery_manifest: "
+          f"{_write_delivery_manifest(active_contract, _produced)}")
