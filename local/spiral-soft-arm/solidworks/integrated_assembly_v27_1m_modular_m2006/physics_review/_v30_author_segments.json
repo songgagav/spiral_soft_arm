@@ -1,6 +1,6 @@
 {
   "the_ok": true,
-  "the_n_checks": 9,
+  "the_n_checks": 21,
   "the_n_failures": 0,
   "the_self_check": [
     {
@@ -55,6 +55,78 @@
       "the_check": "the NEGATIVE CONTROL: a misalignment that leaves the joint as a LINE must be rejected -- a tolerance check that accepts a line is not a tolerance check",
       "the_expect": "a misalignment of 98 % of the radius leaves 0.0 % of the contact, and the check rejected it",
       "the_got": "a misalignment of 98 % of the radius leaves 0.0 % of the contact, and the check ACCEPTED it",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
+      "the_expect": "the segment is a single solid of 41034.7 mm3",
+      "the_got": "the segment is not a single solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
+      "the_expect": "the segment is 222.61 mm long and 31.38 mm across",
+      "the_got": "the segment is 222.61 mm long and 31.38 mm across",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
+      "the_expect": "the segment is a single solid of 191816.5 mm3",
+      "the_got": "the segment is not a single solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
+      "the_expect": "the segment is 226.04 mm long and 56.00 mm across",
+      "the_got": "the segment is 226.04 mm long and 56.00 mm across",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
+      "the_expect": "the segment is a single solid of 457086.7 mm3",
+      "the_got": "the segment is not a single solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
+      "the_expect": "the segment is 223.06 mm long and 80.80 mm across",
+      "the_got": "the segment is 223.06 mm long and 80.80 mm across",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be ONE solid -- a segment that is a pile of pieces cannot be printed",
+      "the_expect": "the segment is a single solid of 164030.0 mm3",
+      "the_got": "the segment is not a single solid",
+      "the_pass": true
+    },
+    {
+      "the_check": "every segment must be within the bed's footprint -- the printed piece must lie on the bed",
+      "the_expect": "the segment is 54.44 mm long and 86.99 mm across",
+      "the_got": "the segment is 54.44 mm long and 86.99 mm across",
+      "the_pass": true
+    },
+    {
+      "the_check": "two neighbouring segments must not OVERLAP -- a butt joint meets at a plane, and a pile of overlapping parts cannot be assembled",
+      "the_expect": "the interference is 0.000000 mm3",
+      "the_got": "the interference is 0.000000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "two neighbouring segments must not OVERLAP -- a butt joint meets at a plane, and a pile of overlapping parts cannot be assembled",
+      "the_expect": "the interference is 0.000000 mm3",
+      "the_got": "the interference is 0.000000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "two neighbouring segments must not OVERLAP -- a butt joint meets at a plane, and a pile of overlapping parts cannot be assembled",
+      "the_expect": "the interference is 0.000000 mm3",
+      "the_got": "the interference is 0.000000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "the STEP files must be written -- an export that silently produces nothing is not an export",
+      "the_expect": "the 4 segment files and the arm file are on disk",
+      "the_got": "they are not on disk",
       "the_pass": true
     }
   ],
@@ -149,6 +221,6 @@
   "the_splice_len_mm": 12.0,
   "the_splice_form": "a butt: the two core ends share a full disc",
   "the_splice_clear_mm": 0.15,
-  "the_geometry_built": false,
-  "the_geometry_note": "the geometry was NOT BUILT -- this artefact carries the DESIGN's numbers only, and the GEOMETRY's checks DID NOT RUN"
+  "the_geometry_built": true,
+  "the_geometry_note": "the geometry was BUILT and its checks RAN"
 }

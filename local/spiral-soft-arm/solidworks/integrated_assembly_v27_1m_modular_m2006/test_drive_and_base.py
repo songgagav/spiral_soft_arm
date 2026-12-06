@@ -50,7 +50,7 @@ class V27DriveAndBaseTests(unittest.TestCase):
     def test_three_motors_share_one_removable_plate(self) -> None:
         _, axes, module, _ = self.build()
         self.assertEqual(len(axes), 3)
-        self.assertEqual(module.motor_names, ("removable_M2006_01", "removable_M2006_02", "removable_M2006_03"))
+        self.assertEqual(module.motor_names, ("removable_motor_01", "removable_motor_02", "removable_motor_03"))
         self.assertEqual(module.plate_name, "removable_motor_plate")
         self.assertTrue(module.components[module.plate_name].isValid())
         self.assertEqual(module.positioning_source, "plate_register_and_dowels")
@@ -103,13 +103,13 @@ class V27DriveAndBaseTests(unittest.TestCase):
         socket_depth_mm = 13.0
         socket_radius_mm = 6.2 / 2.0
         motor_flat_from_axis_mm = self.contract.integration[
-            "m2006_motor_d6_flat_from_axis_mm"
+            "motor_d_flat_from_axis_mm"
         ]
         socket_flat_from_axis_mm = self.contract.integration[
-            "m2006_input_shaft_socket_flat_from_axis_mm"
+            "input_shaft_socket_flat_from_axis_mm"
         ]
         collar_radius_mm = 15.0 / 2.0
-        socket_start_z = self.contract.drive.m2006_output_tip_z_mm - socket_depth_mm
+        socket_start_z = self.contract.drive.motor_output_tip_z_mm - socket_depth_mm
         socket_probe = drive._vertical_d_bore(
             axis.motor_center,
             socket_radius_mm - 0.1,
@@ -121,17 +121,17 @@ class V27DriveAndBaseTests(unittest.TestCase):
         self.assertLess(shaft.intersect(socket_probe).Volume(), 1e-4)
         circular_only_probe = drive._vertical_cylinder(
             axis.motor_center,
-            self.contract.drive.m2006_output_shaft_diameter_mm / 2.0,
+            self.contract.drive.motor_output_shaft_diameter_mm / 2.0,
             socket_start_z + 0.1,
             socket_start_z + 2.0,
         )
         self.assertGreater(shaft.intersect(circular_only_probe).Volume(), 0.0)
-        motor = module.components["removable_M2006_01"]
+        motor = module.components["removable_motor_01"]
         radial = drive._unit_radial(axis.angle_deg)
         flat_point = __import__("cadquery").Vertex.makeVertex(
             axis.motor_center[0] + radial[0] * 2.7,
             axis.motor_center[1] + radial[1] * 2.7,
-            self.contract.drive.m2006_output_tip_z_mm - 2.0,
+            self.contract.drive.motor_output_tip_z_mm - 2.0,
         )
         self.assertAlmostEqual(motor.distance(flat_point), 0.2, places=5)
         self.assertAlmostEqual(socket_flat_from_axis_mm - motor_flat_from_axis_mm, 0.1, places=6)
@@ -145,8 +145,8 @@ class V27DriveAndBaseTests(unittest.TestCase):
         self.assertAlmostEqual(shaft.distance(collar_surface), 0.01, places=5)
 
         crosshole_z = (
-            self.contract.drive.m2006_output_tip_z_mm
-            - self.contract.drive.m2006_crosshole_center_from_tip_mm
+            self.contract.drive.motor_output_tip_z_mm
+            - self.contract.drive.motor_crosshole_center_from_tip_mm
         )
         pin_probe = drive._radial_cylinder_at(
             axis.motor_center,
@@ -157,7 +157,7 @@ class V27DriveAndBaseTests(unittest.TestCase):
             crosshole_z,
         )
         self.assertLess(shaft.intersect(pin_probe).Volume(), 1e-4)
-        self.assertTrue(module.components["removable_M2006_cross_pin_01"].isValid())
+        self.assertTrue(module.components["removable_motor_cross_pin_01"].isValid())
 
     def test_input_shaft_is_single_fixed_part_without_loose_coupler(self) -> None:
         _, _, module, base = self.build()
@@ -286,7 +286,7 @@ class V27DriveAndBaseTests(unittest.TestCase):
                 0.0,
                 places=8,
             )
-            motor = module.components[f"removable_M2006_{axis.axis_index:02d}"]
+            motor = module.components[f"removable_motor_{axis.axis_index:02d}"]
             motor_bounds = motor.BoundingBox()
             self.assertGreater(motor_bounds.zlen, 2.0 * max(motor_bounds.xlen, motor_bounds.ylen))
             spool = base.components[f"fixed_wet_spool_{axis.axis_index:02d}"]

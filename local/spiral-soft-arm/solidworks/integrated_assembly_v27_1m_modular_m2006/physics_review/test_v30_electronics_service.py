@@ -1,0 +1,140 @@
+"""THE **ELECTRONICS **BAY's **SERVICE **PATH's **REGRESSION **TESTS**.
+
+WHAT THESE PROTECT
+------------------
+Each of these is a bug that was found, made worse by being silent, and
+then fixed. A test that fails is a bug that has come back.
+
+  1. THE BAY COMES OUT IN -Z. The three ESC boards are trapped
+     individually, so it is tempting to say the electronics bay cannot
+     be serviced. It can: the whole bay, canister and all, withdraws in
+     -Z with no blocker at any travel from 60 mm upward. The canister
+     was always open at its -Z end.
+
+  2. THE DRIVE MODULE DOES NOT OBSTRUCT THE BAY. The motor plate, the
+     three motors and the three cradles must each report 0.0 mm3
+     against the bay's swept volume. If one of them obstructs, the bay
+     is NOT serviceable in one move and the document must not say so.
+
+  3. THE BOARDS ARE TRAPPED INDIVIDUALLY. The finding is only
+     meaningful if the individual trap is real. A check that cannot
+     fail is not a check.
+
+  4. A PLANTED BLOCKER IS FOUND. The withdrawal check is given a
+     blocker in the bay's path and it must report it.
+
+  5. THE M3508 HAS NO ESC BACKING PLATES. The board names were
+     hardcoded to the v27's, and the module crashed on the M3508
+     candidate. The boards are now discovered.
+
+Run: python test_v30_electronics_service.py
+"""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+import cadquery as cq  # noqa: E402
+import generate_v27_assembly as gen  # noqa: E402
+import v30_electronics_service as elec  # noqa: E402
+import v30_sealing_kit as kit  # noqa: E402
+
+
+def _the_components(name):
+    """THE **COMPONENTS **OF **ONE **CANDIDATE** *** *** *** *** ***.
+    """
+    contract = kit.the_contract(name)
+    return gen.build_v27_assembly(contract).components
+
+
+class TestTheBayComesOut(unittest.TestCase):
+    """THE **BAY **MUST **WITHDRAW **IN **-Z** *** *** *** *** ***.
+    """
+
+    def test_the_bay_withdraws_with_no_blocker(self) -> None:
+        """THE **BAY's **-Z **WITHDRAWAL **MUST **BE **CLEAR** *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            rows = elec.the_bay_withdrawal(components)
+            for row in rows:
+                self.assertTrue(
+                    row["the_clear"],
+                    "the %s's bay is blocked at %s mm by %s"
+                    % (name, row["the_travel_mm"], row["the_blockers"]))
+
+    def test_the_drive_module_does_not_obstruct(self) -> None:
+        """THE **DRIVE **MODULE **MUST **REPORT **ZERO** *** *** *** *** ***.
+        """
+        for name in ("v27", "v30_m3508", "short"):
+            components = _the_components(name)
+            for row in elec.the_drive_module_does_not_obstruct(components):
+                self.assertLessEqual(
+                    row["the_overlap_mm3"], 1.0,
+                    "the %s's %s obstructs the bay by %s mm3"
+                    % (name, row["the_part"], row["the_overlap_mm3"]))
+
+
+class TestTheBoardsAreTrapped(unittest.TestCase):
+    """THE **BOARDS **MUST **REALLY **BE **TRAPPED** *** *** *** *** ***.
+    """
+
+    def test_the_v27_boards_are_trapped(self) -> None:
+        """THE **v27's **THREE **ESC **BACKINGS **MUST **BE **TRAPPED**
+        *** *** *** *** ***.
+        """
+        components = _the_components("v27")
+        entries = elec.the_individual_boards_are_trapped(components)
+        self.assertEqual(len(entries), 3,
+                         "the v27's ESC backings were %d" % len(entries))
+        for entry in entries:
+            for label, hits in entry["the_ways_out"].items():
+                self.assertTrue(
+                    hits,
+                    "the %s is not trapped going %s -- the finding is vacuous"
+                    % (entry["the_board"], label))
+
+    def test_the_m3508_has_no_esc_backings(self) -> None:
+        """THE **M3508 **MUST **NOT **BE **MEASURED **WITH **THE **v27's
+        *** **BOARD **NAMES** *** *** *** *** ***.
+        """
+        components = _the_components("v30_m3508")
+        self.assertEqual(elec.the_board_names(components), [],
+                         "the M3508 grew ESC backings")
+
+
+class TestTheNegativeControl(unittest.TestCase):
+    """THE **CHECKS **MUST **BE **ABLE **TO **FIRE** *** *** *** *** ***.
+    """
+
+    def test_a_planted_blocker_is_found(self) -> None:
+        """A **PLANTED **BLOCKER **IN **THE **BAY's **PATH **MUST **BE
+        *** **REPORTED** *** *** *** *** ***.
+        """
+        components = dict(_the_components("v27"))
+        planted = components["fixed_common_motor_chamber"].translate(
+            cq.Vector(0.0, 0.0, -120.0))
+        components["a_planted_blocker"] = planted
+        rows = elec.the_bay_withdrawal(components)
+        self.assertTrue(any(not row["the_clear"] for row in rows),
+                        "the withdrawal check cannot fire")
+
+    def test_the_module_reports_its_own_control(self) -> None:
+        """THE **MODULE's **OWN **CONTROL **MUST **PASS** *** *** *** *** ***.
+        """
+        control = elec.the_negative_control(_the_components("v27"))
+        self.assertTrue(control["the_ok"], "the control failed: %s" % control)
+
+
+if __name__ == "__main__":
+    unittest.main()

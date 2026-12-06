@@ -1,0 +1,88 @@
+{
+  "the_ok": true,
+  "the_n_checks": 9,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE BOOLEAN: *** the pin-sized probe, frozen at the motor's axis azimuth and at the crosshole's depth, must PASS THROUGH **THE MOTOR's SHAFT** -- that is the crosshole, and it is what the pin goes through",
+      "the_expect": "the probe meets no material",
+      "the_got": "the probe meets 0.000000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the SAME probe, 4 mm to one side, MUST hit the shaft -- otherwise the probe is passing through the motor because it is too short or too far away, and the check would prove nothing",
+      "the_expect": "the control hits the shaft",
+      "the_got": "the control meets 20.484148 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** at a roll 90 deg away, the SAME probe must HIT the shaft -- the hole is only there at the right roll",
+      "the_expect": "the wrong roll hits the shaft",
+      "the_got": "the wrong roll meets 18.911217 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE D-FLAT MUST POINT **RADIALLY AT **THE MOTOR's AXISAZIMUTH** *** WHEN THE MOTOR IS PLACED: *** the input shaft's socket is cut with its flat at that azimuth, and the motor's flat has to meet it",
+      "the_expect": "the flat's normal is at -14.7692 deg",
+      "the_got": "the flat's normal is at -14.7692 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE THREE MOTORS' ROLLS MUST DIFFER BY 120 deg: *** one roll does NOT fit all three motors -- the crosshole's azimuth is not a multiple of 90 deg from the flat's, so each motor has to be rolled into place",
+      "the_expect": "the rolls differ by 120 deg",
+      "the_got": "the differences are 120.0000 and 120.0000 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSSHOLE MUST BE **AT **THE CROSS PIN's DEPTH**: *** the input shaft's own pin hole is cut at `motor_tip_z - m2006_crosshole_center_from_tip_mm`, and that number is the M2006's 9.0 mm -- the M3508's is 10.000 mm",
+      "the_expect": "the pin's depth is 10.000 mm",
+      "the_got": "the pin's depth is 10.000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE PIN MUST FIT **THE MOTOR's OWN HOLE**: *** the pin is Ø2.3 mm (*** the motor's hole Ø2.5 mm ***), and a pin of the v27's Ø2.8 mm would NOT fit",
+      "the_expect": "the pin is 0.2 mm smaller than the hole",
+      "the_got": "the pin Ø2.3 in a Ø2.5000 hole",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE MOUNT TAB MUST BE **CHECKED AT **THE COUPLING's OWN ROLL** *** NOT **AT **A LEAST-INTERFERENCE ROLL**: *** the axial check swept the roll and reported 165.0 deg, which is 67.9895 deg away from the coupling's 232.9895 deg -- and at the coupling's own roll the tab still blocks (551.860 mm3), so the two rolls are NOT interchangeable and the tab has to go either way",
+      "the_expect": "the tab's hit at the coupling's roll is reported, and it is not zero",
+      "the_got": "the tab's hits are 551.860, 538.686, 539.194 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE AXIAL CHECK's ROLL AND **THE COUPLING's ROLL** MUST **BE DIFFERENT ROLLS**: *** they are 67.9895 deg apart, and a report that quoted one roll for both would be hiding a real conflict",
+      "the_expect": "the two rolls differ",
+      "the_got": "they differ by 67.9895 deg",
+      "the_pass": true
+    }
+  ],
+  "the_flat_azimuth_in_the_step_deg": 112.24126694581484,
+  "the_crosshole_depth_from_tip_mm": 9.999999988453467,
+  "the_crosshole_diameter_mm": 2.5,
+  "the_motor_axis_radius_mm": 113.75851616472501,
+  "the_motor_azimuths_deg": [
+    -14.7692,
+    105.2308,
+    225.2308
+  ],
+  "the_rolls_deg": [
+    232.98953305418516,
+    352.98953305418513,
+    112.98953305418515
+  ],
+  "the_roll_law": "rot = (axis_azimuth - 112.2413) mod 360",
+  "the_probe_at_the_hole_mm3": 0.0,
+  "the_probe_4mm_above_mm3": 20.484147671443615,
+  "the_probe_at_the_wrong_roll_mm3": 18.91121749746734,
+  "the_mount_tab_solid": 68,
+  "the_mount_tab_hits_at_the_coupling_rolls_mm3": [
+    551.8597020337977,
+    538.686053986921,
+    539.1942965564484
+  ],
+  "the_axial_check_best_roll_deg": 165.0,
+  "the_roll_difference_deg": 67.98953305418516,
+  "the_verdict": "the roll is a LAW, and it is DIFFERENT for each of the three motors: the axial check's 15 deg sweep found a least-interference roll, which is not this one"
+}

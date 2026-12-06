@@ -322,8 +322,8 @@ def _root_review(result: Any, path: Path) -> None:
 def _drive_section_review(result: Any, path: Path) -> None:
     figure, ax = _figure("V27 单路传动方向审查｜竖直电机轴 × 水平切向线盘轴")
     names = [
-        "removable_M2006_01",
-        "removable_M2006_cross_pin_01",
+        "removable_motor_01",
+        "removable_motor_cross_pin_01",
         "fixed_shaft_01",
         "fixed_output_shaft_01",
         "fixed_bevel_pod_01",
@@ -445,8 +445,8 @@ def _drive_details_sheet(result: Any, path: Path) -> None:
         (
             "01  M2006 电机与一体输入轴",
             [
-                ("removable_M2006_01", "#315d78", 0.66),
-                ("removable_M2006_cross_pin_01", "#cf5548", 1.0),
+                ("removable_motor_01", "#315d78", 0.66),
+                ("removable_motor_cross_pin_01", "#cf5548", 1.0),
                 ("fixed_shaft_01", "#d3a53a", 0.82),
             ],
             "发布外形代理：电机壳 Ø24.4 × 47.8；D6 轴伸 17 mm\n"
@@ -850,12 +850,20 @@ def _cover_comparison(before_path: Path, after_path: Path, output_path: Path) ->
 
 
 def _dovetail_review(result: Any, path: Path) -> None:
-    figure = plt.figure(figsize=(15, 6.5), dpi=130, facecolor="#eef3f6")
+    # *** *** *** *** *** AND *** **THE **PANEL **COUNT **FOLLOWS **THE **JOINT **COUNT** *** *** *** *** *** --
+    # *** *** *** *** *** **BECAUSE **A **FIVE-SEGMENT **ARM **HAS **FOUR **JOINTS**, *** **AND **A
+    # *** *** *** *** *** **HARD-CODED **"1, 3"** *** **ASKED **MATPLOTLIB **FOR **A **FOURTH
+    # *** *** *** *** *** **PANEL **IN **A **THREE-PANEL **GRID** *** *** *** *** *** -- *** **WHICH
+    # *** *** *** *** *** **CRASHED **THE **RENDER** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    _joint_count = len(result.arm.dovetails)
+    figure = plt.figure(
+        figsize=(5.0 * max(3, _joint_count), 6.5), dpi=130, facecolor="#eef3f6")
     segment_shapes = tuple(result.arm.print_segments.values())
     for index, (joint, lock) in enumerate(
         zip(result.arm.dovetails, result.arm.lock_features), start=1
     ):
-        ax = figure.add_subplot(1, 3, index, projection="3d")
+        ax = figure.add_subplot(1, max(3, _joint_count), index, projection="3d")
         boundary = joint.boundary_z_mm
         crop = cq.Solid.makeBox(
             180.0,
@@ -887,13 +895,50 @@ def _dovetail_review(result: Any, path: Path) -> None:
     _save(figure, path)
 
 
+def _the_source_directory(result: Any) -> Path:
+    """*** WHERE **THE v27's OWN REFERENCE IMAGES** LIVE** -- *** **AND **NOT **WHERE
+    *** **THIS BUILD **IS **WRITING** (*** THE OVERLAID BUILD WRITES **ELSEWHERE** ***).
+    *** SEE *** [[the-output-suffix-was-declared-but-never-used]]."""
+    directory = result.contract.output_directory
+    candidate = directory.parent / "integrated_assembly_v27_1m_modular_m2006"
+    if candidate.is_dir():
+        return candidate
+    return directory
+
+
 def render_v27(result: Any) -> dict[str, Path]:
     directory = result.contract.output_directory
+    # *** (2026-12-05) *** AND *** **THE "SIMPLIFIED-COVER BASELINE" IS **A FIXED
+    # *** *** **REFERENCE IMAGE**, *** **NOT **AN OUTPUT** -- *** *** **SO *** **IT IS
+    # *** *** **READ FROM **THE SOURCE DIRECTORY** *** *** *** **AND **NOT **FROM
+    # *** *** **WHATEVER DIRECTORY **THIS BUILD **IS **WRITING TO**. *** *** *** **WHY
+    # *** *** *** **IT MATTERS**: *** *** *** *** **THE OVERLAID BUILD WRITES TO **ITS
+    # *** *** *** *** **OWN DIRECTORY** (*** `..._v30_m3508` ***), *** *** *** *** **AND
+    # *** *** *** *** **THE BASELINE LIVES **IN **THE v27's OWN DIRECTORY** -- *** *** ***
+    # *** *** *** *** **SO *** **READING IT FROM **THE OUTPUT DIRECTORY** *** *** *** *** **MADE
+    # *** *** *** *** **THE OVERLAID BUILD **DIE** *** *** *** *** **AT *** **THE LAST
+    # *** *** *** *** **RENDER** *** *** *** *** (*** `FileNotFoundError: simplified-cover
+    # *** *** *** *** **baseline is missing` ***). *** *** *** *** *** AND *** **A BASELINE
+    # *** *** *** *** **IS **A THING **THAT **SHOULD NOT BE **REGENERATED** *** *** *** *** **AND
+    # *** *** *** *** **MOVED**: *** *** *** *** **IF **IT WERE **REGENERATED **FROM
+    # *** *** *** *** **THE CURRENT GEOMETRY**, *** *** *** *** **THE COMPARISON **WOULD
+    # *** *** *** *** **COMPARE **A THING **WITH **ITSELF***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** **AND
+    # *** *** *** *** *** [[the-output-suffix-was-declared-but-never-used]].
+    source_directory = _the_source_directory(result)
+    # *** *** *** *** *** AND *** **THE **RENDER's **NAMES **CARRY **THE **MOTOR** *** *** *** *** *** --
+    # *** *** *** *** *** **BECAUSE **THE **DRIVE's **SECTION **ON **AN **M3508's **BUILD **MUST
+    # *** *** *** *** *** **NOT **SAY **"M2006"** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+    _motor_code = next(
+        token for token in str(result.contract.drive.motor_model).split()
+        if token.startswith("M") and token[1:].isdigit()
+    )
     paths = {
         "full_transparent": directory / "V27_总装半透明审查.png",
         "exploded_modules": directory / "V27_三模块分解审查.png",
         "root_quick_change": directory / "V27_根部快换近景.png",
-        "drive_section": directory / "V27_M2006传动密封剖视.png",
+        "drive_section": directory / ("V27_%s传动密封剖视.png" % _motor_code),
         "drive_details": directory / "V27_传动系统细节图.png",
         "electronics_bay": directory / "V27_电子仓半透明布局.png",
         "dovetail_joints": directory / "V27_燕尾榫装配近景.png",
@@ -918,7 +963,7 @@ def render_v27(result: Any) -> dict[str, Path]:
     )
     _top_plate_cover_joint_review(result, paths["top_plate_cover_joint"])
     _cover_comparison(
-        directory / "V27_简化版包覆基线.png",
+        source_directory / "V27_简化版包覆基线.png",
         paths["root_cover_only"],
         paths["cover_comparison"],
     )

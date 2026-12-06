@@ -1,0 +1,80 @@
+{
+  "the_ok": true,
+  "the_n_checks": 11,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE V27's CONTRACT MUST NOT BE MUTATED: *** the overlay copies it, because the V27 is a different candidate with its own verification",
+      "the_expect": "the base's chamber inner radius is still 128.0 mm",
+      "the_got": "the base's is 128.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CHAMBER's INNER WALL MUST BE IN THE CONTRACT: *** it was a LITERAL in `drive_and_base.py` and not in the contract at all, so moving it without putting it here would repeat the mistake",
+      "the_expect": "the base contract does NOT carry the wall",
+      "the_got": "the base contract does NOT carry it",
+      "the_pass": true
+    },
+    {
+      "the_check": "the overlay must carry the wall's new radius",
+      "the_expect": "138.0 mm",
+      "the_got": "138.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEW WALL MUST CLEAR THE M3508's CASING: *** the motor's axis is at r 113.7585 mm and the casing is r 21.000 mm, so the wall must be at least r 134.7585 mm",
+      "the_expect": "the wall clears the casing by at least 1.0 mm",
+      "the_got": "the wall is r 138.0000 mm and it clears the casing by 3.2415 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the superseded wall's radius must be recorded, so the change has a history and not just a new number",
+      "the_expect": "the superseded radius 128.0 mm is recorded",
+      "the_got": "the recorded value is 128.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CONTRACT MUST CARRY **ONE** MOTOR: *** the M3508's keys replace the M2006's, because a contract with both is a contract with two motors in it",
+      "the_expect": "no m2006_ key survives",
+      "the_got": "the surviving keys are []",
+      "the_pass": true
+    },
+    {
+      "the_check": "the ESC must be the C620 -- a C610 cannot drive an M3508 (the CAN protocol differs)",
+      "the_expect": "DJI RoboMaster C620",
+      "the_got": "DJI RoboMaster C620",
+      "the_pass": true
+    },
+    {
+      "the_check": "the C620's volume ratio must be the REAL one -- the risk document claimed 5.2x, which came from a C610 envelope (22 x 12 x 6.7) this assembly does not use",
+      "the_expect": "the ratio is between 1.5x and 2.5x",
+      "the_got": "the ratio is 1.83x",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the SUPERSEDED wall (r 128.0 mm) must NOT clear the M3508's casing -- otherwise the wall check would pass for any radius",
+      "the_expect": "the superseded wall must NOT clear the casing",
+      "the_got": "the superseded wall is 6.7585 mm SHORT of the casing",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE MOUNTING INTERFACE MUST BE IN THE CONTRACT: *** the four M4 holes are the MOTOR's OWN assembly screws, so the machine needs its own hardware -- and that fact has to be IN the contract, or the next reader will assume the motor's screws are usable",
+      "the_expect": "the mounting interface is recorded, on a 35.0002 mm circle",
+      "the_got": "recorded: True",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SHAFT INTERFACE MUST BE IN THE CONTRACT: *** the v27's socket is cut for a Ø6 mm M2006 shaft and the M3508's shaft is Ø10 mm -- so the coupling numbers have to be in the contract, or the CAD will keep building a M2006 socket",
+      "the_expect": "the shaft interface is recorded, and the v27's numbers are marked superseded",
+      "the_got": "recorded: True",
+      "the_pass": true
+    }
+  ],
+  "the_chamber_inner_r_mm": 138.0,
+  "the_chamber_inner_r_superseded_mm": 128.0,
+  "the_m3508_casing_outer_extent_mm": 134.758516164725,
+  "the_wall_clearance_mm": 3.2414838352750053,
+  "the_c620_to_c610_volume_ratio": 1.825277708592777,
+  "the_esc_model": "DJI RoboMaster C620",
+  "the_motor_model": "DJI RoboMaster M3508 P19"
+}

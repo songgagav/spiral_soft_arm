@@ -1,0 +1,119 @@
+{
+  "the_ok": true,
+  "the_n_checks": 7,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "*** THE M3508's BACK MUST BE BELOW **THE SHELL's FLOOR**: *** the motor's output tip stays where it is (it drives the bevel pair), so the M3508's 98.40 mm puts its back below the shell -- this is the fact the whole rearrangement exists for",
+      "the_expect": "the M3508's back is below the shell's floor (z -110)",
+      "the_got": "the M3508's back is at z -135.60, which is 25.60 mm below the floor",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CANISTER's LEGS MUST BE IDENTIFIED BY **THEIR OWN GEOMETRY**: *** a solid number is not a name, and the answer the decision needs is 'the legs must move', not 'solids 114 and 124 must move'",
+      "the_expect": "at least three legs, each reaching below z -200 and out at r > 100",
+      "the_got": "6 legs found",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE MOTOR's BACK MUST LAND IN **THE LEGS'** Z BAND: *** this is what makes the conflict a STRUCTURAL one and not a clearance one",
+      "the_expect": "the motor's back is inside the legs' z band",
+      "the_got": "the back at z -135.60 is inside 6 legs' z bands",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE HANG-DOWN PLACEMENT MUST BE **CLEAR OF **THE LEGS** AGAINST **THE DECIDED MACHINE**: *** the legs clear entirely once the superseded wall and the superseded motor plate are removed -- so **THE LEGS ARE NOT THE BLOCKER**, and the answer the decision needs is 'the mounting interface changes', not 'the legs move'",
+      "the_expect": "the legs account for none of the hits against the DECIDED machine",
+      "the_got": "the legs account for 0.0 mm3 of 538.7 mm3 (0.0 %)",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SURVIVING BLOCKER MUST BE **THE M2006's OWN MOUNT TAB**: *** it sits on the motor's own axis (r 113.7585 at -14.7692 deg), and the M3508's own flange replaces it -- so the swap needs a different mounting interface, NOT a moved leg and NOT a moved wall",
+      "the_expect": "the surviving blocker is on the motor's axis",
+      "the_got": "the solid 68 is at r 113.75, the angle -14.77 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the REAL M2006 -- the motor that IS on the machine -- must be CLEAR of the same obstacle set, or the obstacle set is not the machine",
+      "the_expect": "the M2006's hit volume is below 0.01 mm3",
+      "the_got": "the M2006's hit volume is 0.000 mm3",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL, THE SECOND FORM: *** the M3508 standing on the drive plate must be CAUGHT -- otherwise the check cannot fail and proves nothing",
+      "the_expect": "the on-plate placement hits something",
+      "the_got": "the on-plate placement hits 17951.8 mm3",
+      "the_pass": true
+    }
+  ],
+  "the_m3508_back_z": -135.60000000000002,
+  "the_m2006_back_z": -102.0,
+  "the_shell_floor_z": -110.0,
+  "the_back_below_the_floor_mm": 25.600000000000023,
+  "the_n_legs": 6,
+  "the_legs": [
+    {
+      "the_solid": 120,
+      "the_radius_mm": 139.7,
+      "the_angle_deg": -150.0,
+      "the_z_min": -236.0,
+      "the_z_max": -80.0,
+      "the_volume_mm3": 50933.8,
+      "the_distance_to_the_motor_axis_mm": 218.194
+    },
+    {
+      "the_solid": 122,
+      "the_radius_mm": 139.39,
+      "the_angle_deg": -90.0,
+      "the_z_min": -236.0,
+      "the_z_max": -80.0,
+      "the_volume_mm3": 61248.2,
+      "the_distance_to_the_motor_axis_mm": 113.223
+    },
+    {
+      "the_solid": 124,
+      "the_radius_mm": 139.25,
+      "the_angle_deg": -30.0,
+      "the_z_min": -236.0,
+      "the_z_max": -80.0,
+      "the_volume_mm3": 63698.8,
+      "the_distance_to_the_motor_axis_mm": 24.15
+    },
+    {
+      "the_solid": 114,
+      "the_radius_mm": 139.7,
+      "the_angle_deg": 30.0,
+      "the_z_min": -236.0,
+      "the_z_max": -80.0,
+      "the_volume_mm3": 50933.8,
+      "the_distance_to_the_motor_axis_mm": 57.144
+    },
+    {
+      "the_solid": 116,
+      "the_radius_mm": 139.25,
+      "the_angle_deg": 90.0,
+      "the_z_min": -236.0,
+      "the_z_max": -80.0,
+      "the_volume_mm3": 63698.8,
+      "the_distance_to_the_motor_axis_mm": 169.751
+    },
+    {
+      "the_solid": 118,
+      "the_radius_mm": 139.25,
+      "the_angle_deg": 150.0,
+      "the_z_min": -236.0,
+      "the_z_max": -80.0,
+      "the_volume_mm3": 63698.8,
+      "the_distance_to_the_motor_axis_mm": 243.661
+    }
+  ],
+  "the_hangdown_best_roll_deg": 165,
+  "the_hangdown_hit_mm3": 538.6844284872697,
+  "the_leg_share_mm3": 0,
+  "the_other_share_mm3": 538.684,
+  "the_hits_by_solid": {
+    "68": 538.684
+  },
+  "the_control_m2006_hit_mm3": 0.0,
+  "the_control_on_plate_hit_mm3": 17951.8177407934
+}

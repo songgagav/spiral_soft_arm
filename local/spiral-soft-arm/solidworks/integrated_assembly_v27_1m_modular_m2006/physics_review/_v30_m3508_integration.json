@@ -1,0 +1,97 @@
+{
+  "the_ok": true,
+  "the_n_checks": 13,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the M3508 must develop the root's tension at the V27's own spool radius -- the drive's torque is the tension times the spool's moment arm",
+      "the_expect": "the torque 1.122 N.m <= the M3508's 3.00 N.m, with a margin of 2.67x",
+      "the_got": "the torque is 1.122 N.m against the M3508's 3.00 N.m",
+      "the_pass": true
+    },
+    {
+      "the_check": "the M3508's DUTY at the DECIDED spool (r 10.25 mm) must be below the robustness floor of 1.40 -- the stall tension is 292.683 N and the arm demands 109.489 N",
+      "the_expect": "the duty 0.3741 is below the floor 1.40",
+      "the_got": "the duty is 0.3741 against the floor 1.40",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SPOOL's RADIUS MUST BE **THE V27's**: *** the two numbers in the repo (the design's 15.25 mm and the contract's 10.25 mm) are **TWO MACHINES' SPOOLS** -- the v29's built spool is r 15.25 mm with a 4.725 mm groove, and the v27's is r 10.25 mm with no groove at all -- and the arm goes into **the v27's** chamber",
+      "the_expect": "the design says 10.2500 mm and the contract says 10.2500 mm",
+      "the_got": "the design says 10.2500 mm and the contract says 10.2500 mm -- a 1.0000x difference",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE M3508's BODY MUST FIT **THE DECIDED** CHAMBER: *** the motor's axis is at r 113.7585 mm and the casing is r 21.000 mm, so the casing's outer extent is r 134.7585 mm, and the DECIDED wall (moved from r 128.0 mm to r 138.0 mm) must clear it",
+      "the_expect": "the casing clears the decided wall by at least 1.0 mm",
+      "the_got": "the casing clears the decided wall by 3.2415 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CROSS-VALIDATION: *** the repo's own OCC boolean against the OFFICIAL M3508 STEP must agree -- a hit at the r 128.0 wall and none at the r 134.76 wall",
+      "the_expect": "the boolean hit at r 128.0 and cleared at r 134.76",
+      "the_got": "the boolean data is consistent",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE M2006 -- THE MOTOR THIS SWAP REPLACES -- must FAIL at the V27's own spool: the M2006's 0.78 N.m cannot develop the 1.122 N.m the spool needs, so the swap is REQUIRED and not merely convenient",
+      "the_expect": "the M2006's 0.78 N.m must be BELOW the required 1.122 N.m",
+      "the_got": "the M2006's 0.78 N.m against the required 1.122 N.m",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ESC MUST BE ABLE TO DRIVE THE MOTOR: *** the V27's electronics carry the C610, and a C610 cannot drive an M3508 -- so the swap needs the C620, and the DECIDED contract carries it",
+      "the_expect": "the ESC must be the C620",
+      "the_got": "the ESC is the DJI RoboMaster C620",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CHAMBER's INNER WALL MUST BE IN **THE V30's** CONTRACT: *** in the V27's it is a LITERAL in `drive_and_base.py`, and the M3508 swap moves it to r 138.0 mm -- so it must be a CONTRACT NUMBER, or the next change makes the same mistake again",
+      "the_expect": "the v30's contract carries the wall at r 138.0 mm",
+      "the_got": "the v30's contract carries it at r 138.0 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE CORD's PATH MUST FIT ITS BORES: *** the receiver's capture bore is Ø0.80 (a clearance of 0.150 mm) and the arm's root hole is Ø3.2357 (a clearance of 1.368 mm), and the tighter one governs",
+      "the_expect": "the governing clearance is >= 0",
+      "the_got": "the governing clearance is 0.150 mm (the receiver's bore)",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ROOT's REDIRECTION MUST RESPECT THE CORD's BEND RADIUS: *** a turn that crosses d of radius has a minimum radius of d/2, which must be >= the 0.5 mm cord's 3.00 mm",
+      "the_expect": "the turn's minimum radius 26.69 mm >= the cord's 3.00 mm",
+      "the_got": "the turn's minimum radius is 26.69 mm against the cord's 3.00 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SPOOL MUST HOLD THE CORD's TAKE-UP: *** a full curl takes up 1.671 mm, and the built spool holds 193.2 mm of cord in 3 whole wraps -- so the spool is not the constraint",
+      "the_expect": "the spool holds 193.2 mm of cord, which is >= the 1.671 mm take-up",
+      "the_got": "the spool holds 193.2 mm and the take-up is 1.671 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL, THE SECOND FORM: *** the M2006 at the V27's own spool has a margin of 0.695, so it fails EVEN THE BARE TEST (1.0), let alone the project's robustness floor of 1.40 -- so the M3508 swap is REQUIRED at this spool",
+      "the_expect": "the M2006's margin 0.695 at the V27's spool is BELOW 1.0",
+      "the_got": "the M2006's margin 0.695 against 1.0 and the floor 1.40",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL, THE THIRD FORM: *** the repo's own proposal (a wall at r 134.760) must be ACCEPTED by the pierce check -- otherwise the check rejects the fix and cannot guide it",
+      "the_expect": "the casing clears the proposed wall by 0.0015 mm",
+      "the_got": "the casing clears it by 0.0015 mm",
+      "the_pass": true
+    }
+  ],
+  "the_hardware_file": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\parameters.json",
+  "the_motor_axis_radius_mm": 113.75851616472501,
+  "the_m3508_case_radius_mm": 21.0,
+  "the_chamber_inner_radius_mm": 128.0,
+  "the_casing_outer_extent_mm": 134.758516164725,
+  "the_pierce_mm": -3.2414838352750053,
+  "the_spool_radius_v27_mm": 10.25,
+  "the_spool_radius_built_mm": 10.25,
+  "the_root_tension_N": 109.48916644871572,
+  "the_torque_at_the_v27_spool_Nm": 1.1222639560993362,
+  "the_takeup_mm": 1.6710996067785118,
+  "the_root_radial_crossing_mm": 53.382168920964126
+}

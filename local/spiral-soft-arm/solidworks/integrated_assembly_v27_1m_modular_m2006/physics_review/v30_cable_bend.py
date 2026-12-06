@@ -187,7 +187,11 @@ def the_author_anchor():
     # *** INTEGRATION GIVES **29.4 - 30.7 deg**, *** AND THE LAW IS
     # *** **THE AUTHOR's OWN 30 deg**. *** SEE
     # *** [[the-authors-arm-is-a-straight-barrel-sleeve-arm]].
-    th = math.radians(30.0)
+    # *** AND **THE TURN IS **THE ANCHOR'S OWN** -- *** THIS FUNCTION
+    # *** *** MEASURES **THE AUTHOR'S OWN ARM**. *** *** SEE
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import v30_const as _vc
+    th = math.radians(_vc.DTHETA_ANCHOR)
 
     # *** THE CURL: *** THE SPINE's STATIONS, *** WITH THE DRUM's LENGTH
     # *** AND THE **MEASURED** GAP. *** AND EACH HOLE's CENTRE IS AT `c`

@@ -1,0 +1,144 @@
+{
+  "the_note": "COMPUTED by v30_length_torque_table.py from the repo's own laws: v29_length_budget for arm A, v30_equilibrium for arm B, and v30_const for both motors' usable torques.",
+  "the_spool_radius_mm": 10.25,
+  "the_usable_torque_m2006_nm": 0.78,
+  "the_usable_torque_m3508_nm": 2.5,
+  "the_margin_drive": 1.2,
+  "the_margin_robustness": 1.4,
+  "the_m2006_ceiling_units": 30,
+  "the_m2006_first_failing_units": 31,
+  "the_arm_a": [
+    {
+      "the_arm": "A_the_v27s_own_arm",
+      "the_unit_count": 26,
+      "the_length_mm": 428.103,
+      "the_friction_growth": 4.81048,
+      "the_root_tension_n": 18.7166,
+      "the_torque_nm": 0.19185,
+      "the_grasp_m2006_n": 15.8191,
+      "the_grasp_m3508_n": 50.7023
+    },
+    {
+      "the_arm": "A_the_v27s_own_arm",
+      "the_unit_count": 30,
+      "the_length_mm": 544.98,
+      "the_friction_growth": 6.18498,
+      "the_root_tension_n": 24.0645,
+      "the_torque_nm": 0.24666,
+      "the_grasp_m2006_n": 12.3036,
+      "the_grasp_m3508_n": 39.4346
+    },
+    {
+      "the_arm": "A_the_v27s_own_arm",
+      "the_unit_count": 34,
+      "the_length_mm": 679.282,
+      "the_friction_growth": 7.95222,
+      "the_root_tension_n": 30.9405,
+      "the_torque_nm": 0.31714,
+      "the_grasp_m2006_n": 9.5693,
+      "the_grasp_m3508_n": 30.671
+    },
+    {
+      "the_arm": "A_the_v27s_own_arm",
+      "the_unit_count": 38,
+      "the_length_mm": 830.966,
+      "the_friction_growth": 10.22442,
+      "the_root_tension_n": 39.7812,
+      "the_torque_nm": 0.40776,
+      "the_grasp_m2006_n": 7.4427,
+      "the_grasp_m3508_n": 23.8549
+    },
+    {
+      "the_arm": "A_the_v27s_own_arm",
+      "the_unit_count": 42,
+      "the_length_mm": 1000.0,
+      "the_friction_growth": 13.14585,
+      "the_root_tension_n": 51.1479,
+      "the_torque_nm": 0.52427,
+      "the_grasp_m2006_n": 5.7887,
+      "the_grasp_m3508_n": 18.5536
+    }
+  ],
+  "the_arm_b": [
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 24,
+      "the_root_tension_n": 22.7863,
+      "the_worst_share": 0.29423,
+      "the_duty_m2006": 0.29944,
+      "the_duty_m3508": 0.09342,
+      "the_margin_m3508": 10.7039,
+      "the_verdict": "VIABLE"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 28,
+      "the_root_tension_n": 41.6373,
+      "the_worst_share": 0.41549,
+      "the_duty_m2006": 0.54716,
+      "the_duty_m3508": 0.17071,
+      "the_margin_m3508": 5.8578,
+      "the_verdict": "VIABLE"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 30,
+      "the_root_tension_n": 56.9997,
+      "the_worst_share": 0.49067,
+      "the_duty_m2006": 0.74904,
+      "the_duty_m3508": 0.2337,
+      "the_margin_m3508": 4.279,
+      "the_verdict": "VIABLE"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 31,
+      "the_root_tension_n": 66.8983,
+      "the_worst_share": 0.53265,
+      "the_duty_m2006": 0.87911,
+      "the_duty_m3508": 0.27428,
+      "the_margin_m3508": 3.6459,
+      "the_verdict": "VIABLE"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 32,
+      "the_root_tension_n": 78.677,
+      "the_worst_share": 0.57789,
+      "the_duty_m2006": 1.0339,
+      "the_duty_m3508": 0.32258,
+      "the_margin_m3508": 3.1,
+      "the_verdict": "VIABLE"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 34,
+      "the_root_tension_n": 109.4892,
+      "the_worst_share": 0.67933,
+      "the_duty_m2006": 1.4388,
+      "the_duty_m3508": 0.44891,
+      "the_margin_m3508": 2.2276,
+      "the_verdict": "VIABLE"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 37,
+      "the_root_tension_n": 182.4932,
+      "the_worst_share": 0.86393,
+      "the_duty_m2006": 2.39815,
+      "the_duty_m3508": 0.74822,
+      "the_margin_m3508": 1.3365,
+      "the_verdict": "NO-GO"
+    },
+    {
+      "the_arm": "B_the_v30s_design_point",
+      "the_unit_count": 39,
+      "the_root_tension_n": 259.132,
+      "the_worst_share": 1.01331,
+      "the_duty_m2006": 3.40526,
+      "the_duty_m3508": 1.06244,
+      "the_margin_m3508": 0.9412,
+      "the_verdict": "NO-GO"
+    }
+  ]
+}

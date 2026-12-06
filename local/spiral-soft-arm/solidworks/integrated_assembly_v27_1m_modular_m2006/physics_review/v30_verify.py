@@ -518,16 +518,36 @@ def main() -> int:
     # *** *** THE CONTROL: *** THE OLD, WRONG EXPECTATION (30 deg) MUST
     # *** FAIL AGAINST THIS SPINE. *** If it ever passes, the check has
     # *** stopped testing anything. ***
+    # *** (2026-12-05) *** AND **THE CONTROL's OWN EXPECTATION WAS **A
+    # *** *** HARD-CODED 30 DEGREES** -- *** AND **THAT IS **A SECOND COPY
+    # *** *** OF **A TURN**, *** AND **IT IS **THE ONE** THAT **THE CONSTANT
+    # *** *** SCANNER FLAGGED**. *** *** BUT THE CONTROL **NEEDS** A TURN
+    # *** *** THAT IS **NOT THE LAYOUT's** -- *** OTHERWISE IT IS VACUOUS.
+    # *** *** *** AND **A HARDCODED "WRONG" NUMBER** IS **NOT THE SAME AS
+    # *** *** *** A **DERIVED** ONE**: *** THE HARDCODED 30 IS **CORRECT
+    # *** *** *** ONLY** *** WHILE **THE LAYOUT's TURN IS **14***, *** AND
+    # *** *** *** THE DAY **THE LAYOUT MOVES TO 30** *** THE CONTROL
+    # *** *** *** **STOPS FIRING** *** AND *** **THE CHECK DIES SILENTLY**.
+    # *** *** *** SEE
+    # *** *** *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
+    # ***
+    # *** *** SO THE CONTROL's TURN IS **DERIVED**: *** A TURN THAT IS
+    # *** *** *** **GUARANTEED DIFFERENT** *** FROM **THE LAYOUT's** -- *** THE
+    # *** *** *** LAID-OVER-ONE IS **THE DESIGN's OWN TURN PLUS ONE DEGREE**,
+    # *** *** *** WHICH **IS DIFFERENT BY CONSTRUCTION** *** AND **WILL
+    # *** *** *** STAY DIFFERENT** *** WHATEVER **THE POINT BECOMES**.
+    _ctrl_turn = the_turn_deg + 1.0
     ctrl_worst = 0.0
     for j in range(n - 1):
         a = spine.the_drum(j)["ang"]
         b = spine.the_drum(j + 1)["ang"]
-        ctrl_worst = max(ctrl_worst, abs(math.degrees(b - a) - 30.0))
+        ctrl_worst = max(ctrl_worst, abs(math.degrees(b - a) - _ctrl_turn))
     ctrl_fired = ctrl_worst > 1e-6
     say(ctrl_fired, "the NEGATIVE CONTROL for the turn fired",
         "" if ctrl_fired else "the test is BROKEN",
-        "the old 30 deg expectation FAILS against this spine "
-        "(the error %.6f deg)" % ctrl_worst)
+        "a wrong expectation (%.1f deg against the layout's %.1f) FAILS "
+        "against this spine (the error %.6f deg)"
+        % (_ctrl_turn, the_turn_deg, ctrl_worst))
     worst = 0.0
     for j in range(n - 1):
         u = spine.spans[j]
@@ -592,14 +612,33 @@ def main() -> int:
         # exactly once, by the caller. ***
         return vc.build_the_drum_cached(lay, j, rf, rb)
 
-    # *** AND THE DRUMS ARE CACHED, BECAUSE 41 JOINTS x 3 ROLLS x TWO
-    #     DRUMS IS 246 BUILDS AND EACH ONE IS A BOOLEAN. ***
+    # *** AND THE DRUMS ARE CACHED **ON DISK**, BY THE PRODUCER: *** SEE
+    # *** `v30_cad.build_the_drum_cached`. *** *** SO **THIS MODULE'S OWN
+    # *** IN-MEMORY `_drum_cache`** WAS **REDUNDANT** *** AND WAS **THE
+    # *** MEMORY LEAK**: *** IT HELD **EVERY** DRUM -- **EACH** ONE **A
+    # *** BOOLEAN-HEAVY SOLID** WITH **ITS** CAVITY AND **ITS** CHANNEL --
+    # *** *** ALIVE FOR THE WHOLE SECTION, *** AND THE SECTION THEN RAN
+    # *** **TWO** FULL PASSES (*** THE MEASUREMENT *** AND **THE NEGATIVE
+    # *** CONTROL ***), *** AND **THAT** IS WHAT WINDOWS KILLED AT **5.59
+    # *** GB**. *** *** SEE
+    # *** *** [[the-oom-killer-leaves-no-trace-in-the-log]] *** AND
+    # *** *** [[a-stale-cache-hides-the-fix-it-was-built-by]].
     _drum_cache = {}
 
     def the_cached_drum(j):
-        if j not in _drum_cache:
-            _drum_cache[j] = the_v30_drum(j)
-        return _drum_cache[j]
+        """THE DRUM, FROM THE **ON-DISK** CACHE, **NOT HELD** FOREVER.
+
+        *** AND THE SLIDING WINDOW IS THE POINT: *** ONLY **TWO** DRUMS
+        *** ARE ALIVE AT ONCE (*** THE ONE BEING MEASURED *** AND **THE ONE
+        *** IT IS MEASURED AGAINST ***), *** AND BOTH ARE **DROPPED** AS
+        *** SOON AS THE JOINT IS DONE. *** *** THE ON-DISK CACHE MAKES
+        *** THAT FREE: *** RE-READING A BREP IS **CHEAP** NEXT TO A
+        *** BOOLEAN. *** *** AND **THE MEASUREMENT AND THE CONTROL ARE
+        *** NOW **ONE PASS**: *** THEY SHARE **THE SAME** TWO DRUMS, *** SO
+        *** THE CONTROL'S SECOND SET OF BOOLEANS IS **GONE**, *** AND THE
+        *** PEAK IS **HALVED** AGAIN.
+        """
+        return the_v30_drum(j)
 
     worst = 0.0
     worst_j = -1
@@ -608,9 +647,23 @@ def main() -> int:
     # *** A NaN in here means "not measured", and the verdict below
     # *** treats it as a failure, not as a zero.
     all_vals = []
+    # *** AND THE **CONTROL's** RESULTS ARE COLLECTED **HERE**, *** IN THE
+    # *** SAME LOOP, *** SO **ONE** PAIR OF DRUMS SERVES **BOTH**.
+    ctrl_vals = []
     for j in range(n - 1):
         st = vk.the_state(lay, spine, j)
         vals = []
+        # *** (2026-12-05) *** AND THE **TWO** DRUMS ARE **BUILT ONCE PER
+        # *** JOINT**, *** AND THE **THREE** ROLLS **REUSE** THEM, *** AND
+        # *** THE **CONTROL** **REUSES** THEM TOO. *** *** THE OLD CODE
+        # *** BUILT **TWO** DRUMS **PER ROLL** (*** SIX PER JOINT ***) ***
+        # *** AND THEN RAN **A SECOND PASS** FOR THE CONTROL (*** TWO MORE
+        # *** ***), *** AND HELD **EVERYTHING** IN `_drum_cache`. *** *** NOW
+        # *** **TWO** DRUMS ARE ALIVE AT ONCE, *** AND THEY ARE **DROPPED**
+        # *** AT THE END OF THE JOINT. *** *** SEE
+        # *** *** [[the-oom-killer-leaves-no-trace-in-the-log]].
+        _dj = the_cached_drum(j)
+        _dj1 = the_cached_drum(j + 1)
         for roll in (0.0, 120.0, 240.0):
             # *** BOTH DRUMS ARE PLACED ON THE SPINE. *** The first
             # version left drum j in the LAYOUT's frame and put drum
@@ -623,9 +676,9 @@ def main() -> int:
             # [[v30-the-interference-check-mixed-two-frames]].
             d0 = spine.the_drum(j)
             d1 = spine.the_drum(j + 1)
-            a = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j)]),
+            a = vk.place(cq.Workplane("XY").newObject([_dj]),
                          st["u0"], d0["p_tip"], d0["ang"], 0.0).val()
-            b = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j + 1)]),
+            b = vk.place(cq.Workplane("XY").newObject([_dj1]),
                          st["u1"], d1["p_tip"], d1["ang"], roll).val()
             # *** THE BOOLEAN MUST BE GUARDED. *** This is THE check --
             # *** the 3D joint interference, the whole reason the verify
@@ -652,9 +705,52 @@ def main() -> int:
                 worst = _v
                 worst_j = j
                 worst_roll = roll
+            # *** AND THE **PLACED** SOLIDS ARE **DROPPED** AT ONCE: *** THEY
+            # *** ARE **THE BOOLEAN's** INPUTS, *** AND THE BOOLEAN IS
+            # *** **DONE** WITH THEM.
+            del a, b, inter
+        # ---- AND THE NEGATIVE CONTROL, **IN THE SAME LOOP** ----------
+        # *** THE CONTROL: *** **flatten the joint** -- put drum j+1 at
+        # *** drum j's own angle, *** so the two drums are COAXIAL and
+        # *** overlap heavily. *** That must produce a large
+        # *** interference at EVERY joint. *** *** AND IT **SHARES** THE
+        # *** **TWO** DRUMS *** WITH THE MEASUREMENT ABOVE, *** SO IT COSTS
+        # *** **ONE** BOOLEAN, *** NOT **A SECOND PASS**. *** *** SEE
+        # *** *** [[v30-the-interference-check-mixed-two-frames]].
+        # *** *** OCCT CAN RETURN A NULL SHAPE FOR TWO COINCIDENT SOLIDS.
+        # *** The first version of this control put drum j+1 exactly on
+        # *** top of drum j -- perfectly coaxial, perfectly overlapping --
+        # *** and OCCT's `intersect` raised "Null TopoDS_Shape object"
+        # *** instead of returning the overlap. So the control is now
+        # *** **slightly rotated** (1 deg instead of 30), which still
+        # *** overlaps heavily but is not a degenerate coincidence.
+        a = vk.place(cq.Workplane("XY").newObject([_dj]),
+                     st["u0"], d0["p_tip"], d0["ang"], 0.0).val()
+        b = vk.place(cq.Workplane("XY").newObject([_dj1]),
+                     st["u1"], d0["p_tip"], d0["ang"] + math.radians(1.0),
+                     0.0).val()
+        try:
+            inter = a.intersect(b)
+            _cv = inter.Volume() if inter is not None else 0.0
+            if inter is None:
+                _cv = float("nan")
+        except Exception:
+            # *** A FAILED BOOLEAN IS NOT A SMALL NUMBER. *** It is a gap
+            # *** in the evidence. *** `nan` compares false against
+            # *** everything, so the control FAILs, which is right: a
+            # *** control that could not be measured has not fired. *** SEE
+            # *** [[a-failed-occt-boolean-is-not-zero]].
+            _cv = float("nan")
+        ctrl_vals.append(_cv)
+        # *** AND THE JOINT IS DONE: *** THE TWO DRUMS AND THE PLACED
+        # *** SOLIDS ARE **DROPPED**, *** SO THE MEMORY DOES NOT GROW WITH
+        # *** THE ARM's LENGTH. *** *** THIS IS THE WHOLE FIX.
+        del a, b, inter, _dj, _dj1
         if j % 8 == 0 or j == n - 2:
             print("     %-5d %14.6f %14.6f %14.6f" % (j, vals[0], vals[1],
                                                       vals[2]))
+        if j % 6 == 0:
+            _the_report_memory("in section 5, the joint %d" % j)
     print()
     # *** A NaN IS NOT A PASS. *** If any boolean failed, the number it
     # *** would have produced is UNKNOWN -- and an unknown is not zero.
@@ -683,37 +779,16 @@ def main() -> int:
     # own angle, so the two drums are COAXIAL and overlap heavily.
     # That must produce a large interference at EVERY joint.
     print()
+    # *** (2026-12-05) *** AND THE CONTROL's BOOLEANS **WERE ALREADY
+    # *** RUN**, *** IN THE **SAME LOOP** AS THE MEASUREMENT, *** ON **THE
+    # *** SAME TWO DRUMS. *** *** THE OLD CODE RAN **A SECOND FULL PASS**
+    # *** FOR THE CONTROL, *** WHICH BUILT **EVERY** DRUM **AGAIN** AND
+    # *** HELD **EVERYTHING** -- *** AND **THAT** SECOND PASS IS **WHY
+    # *** WINDOWS KILLED THE VERIFY AT **5.59 GB**. *** *** SEE
+    # *** *** [[the-oom-killer-leaves-no-trace-in-the-log]].
     ctrl_ok = True
     ctrl_worst = float("inf")
-    for j in range(n - 1):
-        st = vk.the_state(lay, spine, j)
-        d0 = spine.the_drum(j)
-        a = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j)]),
-                     st["u0"], d0["p_tip"], d0["ang"], 0.0).val()
-        # *** OCCT CAN RETURN A NULL SHAPE FOR TWO COINCIDENT SOLIDS. ***
-        # The first version of this control put drum j+1 exactly on
-        # top of drum j -- perfectly coaxial, perfectly overlapping --
-        # and OCCT's `intersect` raised "Null TopoDS_Shape object"
-        # instead of returning the overlap. So the control is now
-        # **slightly rotated** (1 deg instead of 30), which still
-        # overlaps heavily but is not a degenerate coincidence.
-        b = vk.place(cq.Workplane("XY").newObject([the_cached_drum(j + 1)]),
-                     st["u1"], d0["p_tip"], d0["ang"] + math.radians(1.0),
-                     0.0).val()
-        try:
-            inter = a.intersect(b)
-            v = inter.Volume() if inter is not None else 0.0
-            if inter is None:
-                v = float("nan")
-        except Exception:
-            # *** A FAILED BOOLEAN IS NOT A SMALL NUMBER. *** It is a
-            # *** gap in the evidence. *** `nan` compares false against
-            # *** everything, so `v <= 1e-6` is True for it -- which
-            # *** makes the control FAIL, which is right: a control that
-            # *** could not be measured has not fired. *** (The old
-            # *** `-1.0` did the same thing by accident, but by a route
-            # *** that reads as "a negative volume".)
-            v = float("nan")
+    for j, v in enumerate(ctrl_vals):
         if v == v:
             ctrl_worst = min(ctrl_worst, v)
         if not ((v == v) and (v > 1e-6)):
@@ -786,9 +861,14 @@ def main() -> int:
         b1, r1 = the_face_radii(j + 1, tip=True)
         # *** (2026-12-03) *** IT USED TO SAY "math.radians(30.0)",
         # *** *** WHICH IS THE OLD DESIGN's TURN. *** THE DESIGN
-        # *** *** POINT'S TURN IS 42.41 DEGREES, *** so A HARDCODED
-        # *** *** ANGLE IS A STALE CONSTANT *** AND THE CRITERION WAS
-        # *** *** BEING EVALUATED AT THE WRONG JOINT. *** SEE
+        # *** *** POINT'S TURN WAS 42.41 DEGREES WHEN THIS WAS WRITTEN,
+        # *** *** AND IT IS **NOT** 42.41 NOW (*** THE LIVE POINT's TURN
+        # *** *** IS 14 DEGREES ***) -- *** AND **A COMMENT THAT NAMES THE
+        # *** *** NUMBER IS **THE SAME STALE CONSTANT** *** THE COMMENT IS
+        # *** *** COMPLAINING ABOUT, *** JUST IN PROSE ***. *** *** SO THE
+        # *** *** COMMENT NAMES NO NUMBER: *** THE TURN IS
+        # *** *** `lay.dtheta_deg`, *** AND THE PROSE MUST NOT BECOME A
+        # *** *** SECOND COPY OF IT. *** SEE
         # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
         if vd.the_joint_overlaps(d0["p_root"], d1["p_tip"],
                                  math.radians(lay.dtheta_deg), r0, r1,
@@ -846,9 +926,13 @@ def main() -> int:
     # *** ***       so it no longer tests the annulus logic.
     #
     # *** AND THE TURN MUST BE THE LAYOUT's, *** NOT THE HARDCODED 30
-    # *** *** DEGREES: *** THE DESIGN POINT's TURN IS 42.41, *** so A
+    # *** *** DEGREES: *** THE DESIGN POINT's TURN IS **NOT A CONSTANT**
+    # *** *** (*** IT HAS BEEN 42.41 AND IT IS 14 NOW ***), *** so A
     # *** *** HARD-CODED ANGLE IS A STALE CONSTANT *** AND THE CRITERION
-    # *** *** MUST BE EVALUATED AT THE ARM's OWN TURN. ***
+    # *** *** MUST BE EVALUATED AT THE ARM's OWN TURN. *** *** AND NOTE
+    # *** *** THAT **THE COMMENT ABOVE USED TO NAME 42.41** *** AND **IT
+    # *** *** WAS ALREADY STALE** *** -- *** SEE
+    # *** *** [[the-design-point-is-a-parameter-not-a-constant]].
     ctrl_bad = []
     for j in range(n - 1):
         d0 = spine.the_drum(j)

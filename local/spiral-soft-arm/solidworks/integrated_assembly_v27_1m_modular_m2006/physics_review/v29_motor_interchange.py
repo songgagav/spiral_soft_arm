@@ -571,8 +571,17 @@ def main() -> int:
     print("      C. THE AXIAL LENGTH. +33.6 mm: the motor's back moves")
     print("         down, and the bevel pod's Z bounds were laid out")
     print("         around the M2006.")
-    print("      D. THE ESC. C610 -> C620, and the C620 is 5.2x the")
-    print("         C610's volume.")
+    # *** (2026-12-05) *** AND **THE RATIO WAS **5.2x**, *** WHICH IS
+    # *** *** WRONG**: *** IT WAS COMPUTED FROM **A C610 ENVELOPE
+    # *** *** (22 x 12 x 6.7) THAT **THIS ASSEMBLY DOES NOT USE** -- *** THE
+    # *** *** ASSEMBLY's C610 PROXY IS **22 x 7.3 x 50** (*** SEE
+    # *** *** `M01_M04工程修复.json` ***), *** AND **THE REAL
+    # *** *** RATIO IS **1.83x** (*** 8 030 -> 14 657 mm^3 ***). *** *** SEE
+    # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]] *** AND
+    # *** *** [[the-c610-cannot-drive-an-m3508]].
+    print("      D. THE ESC. C610 -> C620, and the C620 is 1.83x the")
+    print("         C610's volume (8 030 -> 14 657 mm3, the C610 proxy is")
+    print("         22 x 7.3 x 50).")
     print()
     print("    *** WHAT IS NOT A BLOCKER: ***")
     print("      THE WET SIDE. The motor's output drives the bevel PAIR,")

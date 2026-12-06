@@ -1,0 +1,118 @@
+{
+  "the_ok": true,
+  "the_n_checks": 10,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the arm must be cut into more than one segment -- a single segment has no seam, and then this module is measuring nothing",
+      "the_expect": "at least 2 segments",
+      "the_got": "4 segments",
+      "the_pass": true
+    },
+    {
+      "the_check": "every cut must be checked -- a seam that is not listed is a seam nobody checked",
+      "the_expect": "3 seams (one per cut between segments)",
+      "the_got": "3 seams",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE SEAM's FACE BEARING MUST BE UNDER THE MATERIAL's STRENGTH -- a butt joint's moment path is BEARING on the core's end disc, and the limit is the STRENGTH, not a yield (TPU has no yield point)",
+      "the_expect": "the face bearing <= 20.58 MPa at every seam",
+      "the_got": "the worst face bearing is 6.3427 MPa",
+      "the_pass": true
+    },
+    {
+      "the_check": "the seam's bond must carry the shear -- and the limit is **THE BOND's**, not TPU's, because TPU's shear strength says nothing about an adhesive joint",
+      "the_expect": "the shear is stated and under its own limit",
+      "the_got": "the worst bond shear is 0.0831 MPa",
+      "the_pass": true
+    },
+    {
+      "the_check": "the two faces at every seam must COINCIDE -- a butt whose faces do not meet is a joint with a gap in it",
+      "the_expect": "the worst gap between the two faces is 0.000000 mm",
+      "the_got": "the worst gap between the two faces is 0.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** doubling the seam's moment must double the face bearing -- or the check is not measuring the moment",
+      "the_expect": "the control's worst face bearing is twice the real one (12.6854)",
+      "the_got": "the control's worst face bearing is 12.6854 MPa",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE JOINT MUST REALLY BE **A BUTT**: *** the segment's core must RUN OUT at the cut and the next one's core must RUN IN at the SAME cut, with no neck and no gap -- and a hinge is not a butt, so this is what keeps the hinge out",
+      "the_expect": "the two core ends meet at every cut, to 0.000000 mm",
+      "the_got": "the worst mismatch between the two core ends is 0.000000 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "the arm's total curl must be recomputed WITH the seams, and the seams must cost **NO** curl -- because the cell's bending is taken over the cell, and the splice is at the cell's END",
+      "the_expect": "the seams cost 0 deg, so the arm curls 462.0 deg",
+      "the_got": "the arm curls 462.0 deg, a loss of 0.0 deg (0.00%)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the curl computed here must MATCH the design module's own curl -- two independent routes to the same number",
+      "the_expect": "the design module's curl",
+      "the_got": "the design module's curl is 462.0, this module computes 462.0 deg",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE ANCHOR's LIMIT: *** the author's arm has ONE rod spanning the WHOLE arm and NO print seam, so it CANNOT witness how a print seam behaves -- and a module that claims the anchor proves the seam is claiming something the anchor does not say",
+      "the_expect": "the author's rod spans the whole arm, and it has no seam",
+      "the_got": "the author's rod spans 231.290 mm across a 226.327 mm arm, in 1 piece",
+      "the_pass": true
+    }
+  ],
+  "the_n_units": 34,
+  "the_theta_deg": 14.0,
+  "the_n_segments": 4,
+  "the_rows": [
+    {
+      "the_cut": 19,
+      "the_x": -162.64913776437433,
+      "the_moment_nmm": 156.44621973586953,
+      "the_r_core": 3.1550048343367285,
+      "the_bond_area_mm2": 31.271587646953265,
+      "the_shear_mpa": 0.06830606691973307,
+      "the_face_mpa": 6.342713650903673,
+      "the_axial_margin": 41.80311623882311,
+      "the_strain_margin": 2.936854453353008
+    },
+    {
+      "the_cut": 27,
+      "the_x": 63.39070991682738,
+      "the_moment_nmm": 789.2914549809702,
+      "the_r_core": 5.460233025871099,
+      "the_bond_area_mm2": 93.66389795257224,
+      "the_shear_mpa": 0.08305655043995616,
+      "the_face_mpa": 6.173251738287394,
+      "the_axial_margin": 38.102951743674026,
+      "the_strain_margin": 3.010107455227891
+    },
+    {
+      "the_cut": 32,
+      "the_x": 286.44941477120824,
+      "the_moment_nmm": 2219.877650602577,
+      "the_r_core": 7.735058549212777,
+      "the_bond_area_mm2": 187.96504085079985,
+      "the_shear_mpa": 0.04923278106796338,
+      "the_face_mpa": 6.107287169397585,
+      "the_axial_margin": 33.965203016157076,
+      "the_strain_margin": 3.0396258253902526
+    }
+  ],
+  "the_worst_face_mpa": 6.342713650903673,
+  "the_worst_shear_mpa": 0.08305655043995616,
+  "the_worst_face_gap_mm": 0.0,
+  "the_curl_model_deg": 462.0,
+  "the_curl_real_deg": 462.0,
+  "the_curl_loss_deg": 0.0,
+  "the_author": {
+    "the_n_units": 20,
+    "the_core_span_mm": 231.28973388671875,
+    "the_arm_span_mm": 226.32708740234375,
+    "the_n_rods": 1,
+    "the_has_print_seam": false
+  }
+}

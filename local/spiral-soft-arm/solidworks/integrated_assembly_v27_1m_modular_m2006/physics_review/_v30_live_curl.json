@@ -1,0 +1,45 @@
+{
+  "the_ok": true,
+  "the_n_checks": 4,
+  "the_n_failures": 0,
+  "the_self_check": [
+    {
+      "the_check": "the arc-hinge clearance must be POSITIVE at every joint -- the live arm's core is straight and the joint is an arc hinge, not a pivot",
+      "the_expect": "the clearance > 0 at every joint",
+      "the_got": "the smallest 0.0483 mm (the joint 0)",
+      "the_pass": true
+    },
+    {
+      "the_check": "the clearance must GROW towards the root -- the root's disc is the biggest, so the root must be the slackest",
+      "the_expect": "the root's clearance is larger than the tip's",
+      "the_got": "the tip 0.0483 mm against the root 0.4824 mm",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE BOOLEAN: *** the live arm's drums must not touch in the curled state -- the real interference, measured on the producer's own solids",
+      "the_expect": "no interference at any measured joint",
+      "the_got": "the worst 0.000000 mm3 (the joint -1)",
+      "the_pass": true
+    },
+    {
+      "the_check": "*** THE NEGATIVE CONTROL: *** the same two drums, placed on top of each other, MUST interfere -- otherwise the boolean is not measuring anything",
+      "the_expect": "the control interferes",
+      "the_got": "the control's volume is 143.668903 mm3",
+      "the_pass": true
+    }
+  ],
+  "the_n_units": 34,
+  "the_theta_deg": 14.0,
+  "the_length_mm": 726.1541601743779,
+  "the_worst_clearance_mm": 0.048279391546668826,
+  "the_worst_clearance_joint": 0,
+  "the_tip_clearance_mm": 0.048279391546668826,
+  "the_root_clearance_mm": 0.48235186376291495,
+  "the_worst_interference_mm3": 0.0,
+  "the_measured_joints": [
+    0,
+    17,
+    32
+  ],
+  "the_control_mm3": 143.6689030134538
+}

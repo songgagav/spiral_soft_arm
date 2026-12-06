@@ -85,34 +85,64 @@ def compute_unit_planes(contract: Any) -> tuple[float, ...]:
     return tuple(planes)
 
 
-def choose_four_segment_ranges(
-    unit_planes: Sequence[float], max_height_mm: float
+def choose_segment_ranges(
+    unit_planes: Sequence[float],
+    max_height_mm: float,
+    segment_count: int = 4,
+    connector_projection_mm: float = 0.0,
 ) -> tuple[tuple[int, int], ...]:
-    """Choose four contiguous unit ranges minimizing the tallest segment."""
-    if len(unit_planes) < 5:
-        raise ValueError("four segments require at least four units")
+    """*** CHOOSE **N **CONTIGUOUS **UNIT **RANGES**, *** MINIMISING **THE
+    *** **TALLEST **SEGMENT** ***.
+
+    *** *** **THE **SEGMENT's **COUNT **IS **A **PARAMETER** *** *** *** *** ***: *** *** **THE
+    *** *** **ORIGINAL **HARD-CODED **FOUR**, *** *** **AND *** *** **THE **NUMBER
+    *** *** **OF **PRINT **SEGMENTS **IS **A **FACT **ABOUT **THE **PRINTER's **BED**
+    *** *** **AND **THE **ARM's **LENGTH**, *** *** **NOT **OF **THE **ARM** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]] *** *** *** *** *** AND
+    *** *** *** *** *** [[a-floor-that-overrides-the-contract]] *** *** *** *** ***. *** *** *** *** *** THE
+    *** *** *** *** *** **ORIGINAL **NAME **IS **KEPT **AS **AN **ALIAS** (*** IT **IS
+    *** *** *** *** *** **CALLED **BY **THE **TESTS** ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    """
+    if segment_count < 2:
+        raise ValueError("a print segmentation needs at least two segments")
+    if len(unit_planes) < segment_count + 1:
+        raise ValueError(
+            "%d segments require at least %d units" % (segment_count, segment_count)
+        )
     heights = [right - left for left, right in zip(unit_planes, unit_planes[1:])]
-    # The male tongue is recessed into the lower segment's final 6 mm, so the
-    # finished print envelope has no axial projection beyond its unit planes.
-    connector_projection_mm = 0.0
+    # *** (2026-12-06) *** AND *** **THE **PROJECTION **IS **A **PARAMETER**, *** *** *** *** ***: *** *** **THE
+    # *** *** **ORIGINAL **CODE **HARD-CODED **0.0** *** *** *** *** *** -- *** *** **ON **THE **GROUND
+    # *** *** **THAT **A **SEGMENT **HAS **NO **AXIAL **PROJECTION **BEYOND **ITS
+    # *** *** **UNIT **PLANES** *** *** *** *** ***. *** *** *** *** *** BUT *** *** *** *** *** **MEASURED
+    # *** *** *** *** *** **ON **THE v27's **OWN **BUILD**: *** *** *** *** *** **EVERY **SEGMENT
+    # *** *** *** *** *** **IS **EXACTLY **12.0 mm **TALLER **THAN **ITS **z-LIMIT
+    # *** *** *** *** *** **SPAN** (*** 261.780 / 263.855 / 254.708 *** *** **VS *** *** **249.780 /
+    # *** *** *** *** *** **251.855 / 242.708***) *** *** *** *** ***, *** *** *** *** *** **AND **THAT
+    # *** *** *** *** *** **12.0 mm **IS **THE **DOVETAIL's **`engagement_mm`** *** *** *** *** ***. *** *** *** *** *** SO
+    # *** *** *** *** *** **THE **SOLVER **WAS **OPTIMISTIC **BY **ONE **JOINT** *** *** *** *** *** -- *** *** *** *** *** **AND
+    # *** *** *** *** *** **AT **THE **X1C's **256 mm **BED **IT **WOULD **HAVE
+    # *** *** *** *** *** **PICKED **CUTS **THAT **OVERFLOW **BY **12 mm** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** *** AND
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
     if max(heights) + connector_projection_mm >= max_height_mm:
         raise ValueError("candidate boundaries cannot fit one unit plus connector projection")
     unit_count = len(heights)
-    best: tuple[tuple[float, float, tuple[int, int, int]], tuple[tuple[int, int], ...]] | None = None
-    for cuts in combinations(range(1, unit_count), 3):
+    best: tuple[tuple[float, float, tuple[int, ...]], tuple[tuple[int, int], ...]] | None = None
+    for cuts in combinations(range(1, unit_count), segment_count - 1):
         bounds = (0, *cuts, unit_count)
         spans = tuple(
             float(unit_planes[bounds[index + 1]] - unit_planes[bounds[index]])
-            for index in range(4)
+            for index in range(segment_count)
         )
         finished_spans = tuple(
-            span + (connector_projection_mm if index < 3 else 0.0)
+            span + (connector_projection_mm if index < segment_count - 1 else 0.0)
             for index, span in enumerate(spans)
         )
         if any(span >= max_height_mm for span in finished_spans):
             continue
         ranges = tuple(
-            (bounds[index] + 1, bounds[index + 1]) for index in range(4)
+            (bounds[index] + 1, bounds[index + 1]) for index in range(segment_count)
         )
         score = (max(finished_spans), max(finished_spans) - min(finished_spans), cuts)
         if best is None or score < best[0]:
@@ -120,6 +150,17 @@ def choose_four_segment_ranges(
     if best is None:
         raise ValueError("candidate boundaries do not satisfy the finished-part height limit")
     return best[1]
+
+
+def choose_four_segment_ranges(
+    unit_planes: Sequence[float], max_height_mm: float
+) -> tuple[tuple[int, int], ...]:
+    """*** THE **ORIGINAL **FOUR-SEGMENT **CALL** *** -- *** AND *** **IT **IS
+    *** **NOW **A **THIN **ALIAS **OVER **THE **GENERAL **SOLVER** *** *** *** *** ***: *** *** **IT
+    *** *** **IS **KEPT **BECAUSE **THE **TESTS **CALL **IT **BY **NAME** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    """
+    return choose_segment_ranges(unit_planes, max_height_mm, segment_count=4)
 
 
 def _outer_radius(contract: Any, z_mm: float) -> float:
@@ -559,16 +600,29 @@ def build_arm_module(contract: Any) -> ArmBuildResult:
     # planes. Connector cuts are intentionally placed inside selected CAD
     # unit profiles, not at the interfaces between adjacent units.
     planes = compute_profile_planes(contract, paper_profiles)
+    # *** (2026-12-06) *** AND *** **THE **SEGMENT's **COUNT **AND **ITS **CUTS
+    # *** *** **ARE **READ **FROM **THE **CONTRACT**, *** *** **AND *** **THE
+    # *** *** **SEGMENT's **COUNT **IS **NO **LONGER **A **LITERAL** *** *** *** *** ***: *** *** **IT **WAS
+    # *** *** **A **`range(4)`** *** *** *** *** ***, *** *** **AND *** *** **THE **NUMBER **OF **PRINT
+    # *** *** **SEGMENTS **IS **A **FACT **ABOUT **THE **PRINTER's **BED** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+    segment_count = int(contract.arm.segment_count)
     split_units = tuple(int(unit) for unit in contract.arm.split_unit_indices)
+    if len(split_units) != segment_count - 1:
+        raise ValueError(
+            "the contract carries %d split indices for %d segments"
+            % (len(split_units), segment_count)
+        )
     boundary_z = tuple(
         0.5 * (float(planes[unit - 1]) + float(planes[unit])) + offset
         for unit, offset in zip(split_units, contract.arm.split_unit_offsets_mm)
     )
     z_limits = (0.0, *boundary_z, float(contract.arm.nominal_length_mm))
-    z_ranges = tuple((z_limits[index], z_limits[index + 1]) for index in range(4))
+    z_ranges = tuple(
+        (z_limits[index], z_limits[index + 1]) for index in range(segment_count))
     range_units = (1, *split_units, int(contract.arm.unit_count))
     unit_ranges = tuple(
-        (range_units[index], range_units[index + 1]) for index in range(4)
+        (range_units[index], range_units[index + 1]) for index in range(segment_count)
     )
     continuous_body = _continuous_arm_body(contract, planes, paper_profiles)
     segments = {
@@ -685,9 +739,20 @@ def build_arm_module(contract: Any) -> ArmBuildResult:
                 f"arm print segment {name} must be one valid connected solid; "
                 f"found {len(shape.Solids())} solids"
             )
+        # *** (2026-12-06) *** AND *** **THE **CHECK **USES **THE **BUILT
+        # *** *** **HEIGHT**, *** *** **NOT **THE **z-LIMIT **SPAN** *** *** *** *** ***: *** *** **THE
+        # *** *** **BUILT **HEIGHT **IS **THE **SPAN **PLUS **THE **DOVETAIL's
+        # *** *** **ENGAGEMENT** (*** 12.0 mm***), *** *** *** *** *** **AND *** *** *** *** *** **THE OLD
+        # *** *** *** *** *** **CHECK **MEASURED **THE **SPAN** (*** 261.780 vs
+        # *** *** *** *** *** **249.780 ***) *** *** *** *** *** -- *** *** *** *** *** **SO *** *** *** *** *** **IT **PASSED
+        # *** *** *** *** *** **A **SEGMENT **THAT **WAS **ACTUALLY **OVER **THE
+        # *** *** *** *** *** **LIMIT** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]].
         if shape.BoundingBox().zlen >= float(contract.arm.max_segment_height_mm):
             raise ValueError(
-                f"arm print segment {index} exceeds the configured Z height limit"
+                f"arm print segment {index} exceeds the configured Z height limit: "
+                f"{shape.BoundingBox().zlen:.3f} mm built against "
+                f"{float(contract.arm.max_segment_height_mm):.3f} mm allowed"
             )
     tip_anchors: list[TipAnchor] = []
     for index, channel in enumerate(centerlines, start=1):

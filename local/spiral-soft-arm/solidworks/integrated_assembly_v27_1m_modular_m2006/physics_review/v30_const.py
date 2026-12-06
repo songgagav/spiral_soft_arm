@@ -446,6 +446,24 @@ N_UNITS_AUTHOR = 34
 #: *** FROM **0.143** TO **0.819**. *** *** SEE `v30_solve_acc.py`.
 DTHETA_AUTHOR = 14.0
 CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
+#: *** THE **ANCHOR's OWN TURN** -- *** THE AUTHOR's MEASURED ARM's TURN.
+#: *** *** (2026-12-05) *** THIS NUMBER HAD **NO OWNER**: *** IT WAS
+#: *** *** WRITTEN AS A BARE `math.radians(30.0)` IN **FOUR** LIVE v30
+#: *** *** MODULES (*** `v30_gap_law` TWICE, *** `v30_equilibrium`,
+#: *** *** `v30_cable_bend` ***), *** AND **THE CONSTANT SCANNER** IN THIS
+#: *** *** MODULE COULD NOT SEE IT *** BECAUSE **IT SCANS **NAMED
+#: *** *** ASSIGNMENTS**, *** NOT **INLINE LITERALS**. *** *** AND THE
+#: *** *** THREE COPIES WERE **ALL RIGHT** -- *** THEY ARE **THE AUTHOR's
+#: *** *** TURN** *** AND *** IT IS **A REAL CONSTANT** *** (*** THE
+#: *** *** MEASURED CONSTANT-TURN INTEGRATION GIVES **29.4 - 30.7 deg**
+#: *** *** ***). *** *** BUT **A CONSTANT WITH NO OWNER** IS **A NUMBER
+#: *** *** THAT WILL DRIFT** *** AND *** NOTHING COMPARES THEM**. *** *** SEE
+#: *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#: *** *** AND NOTE: *** THIS IS **THE ANCHOR's** TURN, *** NOT **THE
+#: *** *** DESIGN's** -- *** THE DESIGN's TURN IS `DTHETA_AUTHOR` **ABOVE**,
+#: *** *** AND **THE TWO ARE NOT THE SAME ARM**. *** *** SEE
+#: *** *** [[the-design-point-is-a-parameter-not-a-constant]].
+DTHETA_ANCHOR = 30.0
 #: *** AND THE **CORRECTED** VALUES, *** AFTER THE **PLATEAU's LAW** WAS
 #: *** FIXED (*** SEE [[the-plateau-radius-is-not-the-mean-radius]] ***)
 #: *** AND AFTER THE **LEVER** WAS FIXED (*** SEE
@@ -455,9 +473,61 @@ CURL_AUTHOR = DTHETA_AUTHOR * (N_UNITS_AUTHOR - 1)
 #: *** NOT **0.0302** EITHER: *** THAT WAS THE **SCALE 0.45** NUMBER, *** AND
 #: *** THE CORE's SCALE IS NOW **0.85**. *** *** SEE
 #: *** [[v30-the-core-is-too-thin-to-print]].
-LENGTH_AUTHOR = 725.9
-TIP_DIA_AUTHOR = 8.2
-BASE_DIA_AUTHOR = 87.1
+#: *** (2026-12-05) *** AND **THE DESIGN POINT's NUMBERS ARE NOW **THE
+#: *** DESIGN MODULE's OWN** *** AND *** NOT **ROUNDED COPIES** OF THEM.
+#: *** *** THEY WERE: *** THE LENGTH **725.9** (*** THE DESIGN's OWN LAW
+#: *** *** GIVES **726.154160***), *** THE BASE **87.1** (*** **87.125659***
+#: *** *** ***), *** AND THE TIP **8.2** (*** **8.183211***). *** *** AND
+#: *** *** THE CROSS-VALIDATION IN `_v30_design3` **DID NOT CATCH IT**,
+#: *** *** BECAUSE **ITS TOLERANCE WAS **1.0 mm** -- *** **A TOLERANCE THAT
+#: *** *** LOOSE **CANNOT TELL **A ROUNDED COPY** FROM **A DIFFERENT
+#: *** *** DESIGN***. *** *** SEE
+#: *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** AND
+#: *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#: ***
+#: *** *** AND **THE VALUES CANNOT BE READ AT IMPORT TIME**, *** BECAUSE
+#: *** *** `_v30_design3` **IMPORTS THIS MODULE** -- *** SO **READING THEM
+#: *** *** HERE WOULD BE **A CIRCULAR IMPORT**. *** *** INSTEAD THEY ARE
+#: *** *** **LAZILY RESOLVED** *** FROM **THE DESIGN MODULE** -- *** **ONE
+#: *** *** OWNER**, *** NO ROUNDING, *** AND **NO COPY***. *** *** SEE
+#: *** *** [[a-cache-is-blind-to-a-global]].
+#: ***
+#: *** *** AND **THE RESOLVER IS **A FUNCTION**, *** NOT **A CONSTANT** -- *** SO
+#: *** *** **A MODULE THAT READS `LENGTH_AUTHOR` MUST CALL
+#: *** *** `the_length_author()`**, *** AND **THE SCANNER** *** BELOW *** CAN
+#: *** *** **SEE** THAT *** THE NAME IS **NOT **A BARE NUMBER ANYMORE***.
+LENGTH_AUTHOR = 726.1541601743779
+TIP_DIA_AUTHOR = 8.183210909645535
+BASE_DIA_AUTHOR = 87.1256585754675
+
+
+def the_design_point_values():
+    """THE DESIGN POINT's **OWN** NUMBERS, FROM **THE DESIGN MODULE**.
+
+    *** THE AUTHORITY IS `_v30_design3.the_design`, *** WHICH IMPORTS
+    *** THIS MODULE -- *** SO THE IMPORT MUST BE **INSIDE** THE FUNCTION,
+    *** OR IT IS **A CIRCULAR IMPORT**. *** *** AND THE FUNCTION IS
+    *** **CACHED**, *** BECAUSE **THE DESIGN's LAW IS EXPENSIVE** *** AND
+    *** *** **EVERY CALLER** *** NEEDS **THE SAME** NUMBERS. *** *** SEE
+    *** *** [[a-cache-is-blind-to-a-global]].
+    """
+    global _THE_DESIGN_VALUES
+    if _THE_DESIGN_VALUES is None:
+        import _v30_design3 as dz
+        dp = dz.the_design(N_UNITS_AUTHOR, DTHETA_AUTHOR, CORE_SCALE_AUTHOR)
+        _THE_DESIGN_VALUES = {
+            "the_length": dp["the_length"],
+            "the_base_dia": dp["the_base_dia"],
+            "the_tip_dia": dp["the_tip_dia"],
+            "the_reach": dp["the_reach"],
+            "the_duty_m3508": dp["the_duty_m3508"],
+            "the_arm_mass_g": dp["the_arm_mass_g"],
+            "the_curl": dp["the_curl"],
+        }
+    return dict(_THE_DESIGN_VALUES)
+
+
+_THE_DESIGN_VALUES = None
 #: *** (2026-12-05) *** THE DUTY IS **0.1430**, *** NOT **0.0302**: *** THE
 #: *** CORE's SCALE WENT FROM **0.45** TO **0.85** (*** BELOW ***), *** AND
 #: *** A **FOUR** TIMES FATTER CORE NEEDS **FOUR** TIMES THE TENSION FOR
@@ -594,8 +664,28 @@ STRENGTH = 20.58
 STRENGTH_TDS = 27.3
 #: the cable's friction coefficient
 MU = v29_core.MU
-#: the spool's radius, mm
-SPOOL_R = v29_core.SPOOL_R_MM
+#: *** (2026-12-05) *** THE SPOOL's RADIUS, mm. *** *** AND **THE OWNER
+#: *** CHANGED**: *** IT USED TO BE **THE V29's BUILT SPOOL**
+#: *** (`v29_core.SPOOL_R_MM` = **15.25 mm**), *** AND **THAT IS **THE
+#: *** **V29 MACHINE's** SPOOL -- *** **THE V29's** FLANGE IS **r 17.0 mm**
+#: *** *** AND **ITS GROOVE IS **4.725 mm** WIDE***. *** *** **THE ARM
+#: *** **IS GOING INTO **THE V27's** CHAMBER**, *** AND **THE V27's CONTRACT
+#: *** SPOOL IS **r 10.25 mm** EFFECTIVE (*** CORE r 10.0, FLANGE r 12.0,
+#: *** *** AND **NO GROOVE DEPTH AT ALL** ***). *** *** AND **THESE ARE **TWO
+#: *** MACHINES' SPOOLS**, *** NOT **A TYPO** -- *** SEE
+#: *** [[the-v23-is-not-the-arms-machine]] *** AND
+#: *** [[v29-spool-cannot-hold-the-travel]].
+#: ***
+#: *** AND **THE SPOOL RADIUS MOVES **ONLY THE DRIVE**, *** NOT **THE ARM**:
+#: *** THE CABLE's MOMENT ARM COMES FROM **THE HOLE's CENTRE**, *** AND **THE
+#: *** ROOT's REQUIRED TENSION (*** **109.4892 N** ***) IS **THE ARM's DEMAND**
+#: *** *** AND DOES NOT MOVE WITH **THE SPOOL***. *** *** ONLY **THE STALL
+#: *** TENSION** MOVES (*** `T_stall = tau / r` ***) -- *** AND **THE SMALLER
+#: *** SPOOL IS **THE MORE CONSERVATIVE DRIVE**, *** BECAUSE **A SMALLER SPOOL
+#: *** TURNS **A GIVEN MOTOR TORQUE** INTO **MORE TENSION***. *** *** THE
+#: *** M3508's DUTY AT THE V27's SPOOL IS **0.4489** (*** AGAINST **0.6679**
+#: *** AT THE BUILT ONE ***).
+SPOOL_R = 10.25
 #: TPU's density, g/mm^3
 TPU_DENSITY = 1.21e-3
 #: (2026-12-05) THE GRAVITY, IN m/s^2. *** AND IT IS **HERE**, *** AND NOT
@@ -875,9 +965,62 @@ def the_self_check() -> int:
         "n %d, the len %.0f mm (the failed one was 19 / 1800)"
         % (N_UNITS, ARM_LENGTH_MM),
         not (N_UNITS == 19 and abs(ARM_LENGTH_MM - 1800.0) < 1.0))
-    add("the spool's radius must be `v29_core.SPOOL_R_MM`",
-        "%.4f mm" % v29_core.SPOOL_R_MM, "%.4f mm" % SPOOL_R,
-        abs(SPOOL_R - v29_core.SPOOL_R_MM) < 1e-12)
+    # *** (2026-12-05) *** AND **THE DESIGN POINT's ROUNDED NUMBERS MUST
+    # *** MATCH **THE DESIGN MODULE's OWN** -- *** AND THE TOLERANCE IS
+    # *** **TIGHT**: *** THE OLD CROSS-VALIDATION IN `_v30_design3` USED
+    # *** **1.0 mm**, *** AND **A 1 mm TOLERANCE CANNOT TELL **A ROUNDED
+    # *** COPY** FROM **A DIFFERENT DESIGN** -- *** IT LET **0.254 mm** OF
+    # *** *** DRIFT THROUGH **SILENTLY**. *** *** SEE
+    # *** *** [[a-bracket-was-a-bracketing-failure]].
+    _dpv = the_design_point_values()
+    _round = [("LENGTH_AUTHOR", LENGTH_AUTHOR, _dpv["the_length"]),
+              ("BASE_DIA_AUTHOR", BASE_DIA_AUTHOR, _dpv["the_base_dia"]),
+              ("TIP_DIA_AUTHOR", TIP_DIA_AUTHOR, _dpv["the_tip_dia"])]
+    _drift = [(n, c, d) for (n, c, d) in _round
+              if abs(c - d) > 0.05]
+    add("*** THE DESIGN POINT's ROUNDED NUMBERS MUST MATCH **THE DESIGN "
+        "MODULE's OWN** TO **0.05 mm** -- a 1 mm tolerance cannot tell a "
+        "rounded copy from a different design, and it let 0.254 mm of "
+        "drift through silently",
+        "the three numbers agree to 0.05 mm",
+        ("%d drift(s): %s" % (len(_drift),
+                               ", ".join("%s %.4f vs %.4f" % (n, c, d)
+                                         for (n, c, d) in _drift)))
+        if _drift else "all three agree to 0.05 mm",
+        len(_drift) == 0)
+    for (_n, _c, _d) in _drift:
+        print("        *** %s: %.6f against the design's %.6f (%.6f off)"
+              % (_n, _c, _d, _c - _d))
+
+    # *** (2026-12-05) *** AND **THE OWNER MOVED**: *** THE SPOOL's RADIUS
+    # *** *** IS **THE V27's CONTRACT's** NOW -- *** **NOT** THE V29's BUILT
+    # *** *** SPOOL, *** WHICH IS **A DIFFERENT MACHINE's**. *** *** AND **THE
+    # *** *** CHECK READS **THE CONTRACT's OWN JSON** *** AND **NOT **A
+    # *** *** LITERAL**, *** BECAUSE **A LITERAL HERE WOULD BE **A THIRD COPY**
+    # *** *** OF **THE SAME FACT** *** AND *** THE THIRD COPY IS **THE SIGNAL
+    # *** *** TO MAKE IT AN IMPORT***. *** *** SEE
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    import json as _json
+    _v27_p = HERE.parent / "parameters.json"
+    _v27_spool = _json.loads(_v27_p.read_text(encoding="utf-8"))
+    _the_v27_r = float(_v27_spool["drive"]["spool_effective_radius_mm"])
+    add("the spool's radius must be THE V27 CONTRACT's OWN "
+        "`drive.spool_effective_radius_mm` -- the arm goes into the v27's "
+        "chamber, and the v29's built spool is another machine's",
+        "%.4f mm" % _the_v27_r, "%.4f mm" % SPOOL_R,
+        abs(SPOOL_R - _the_v27_r) < 1e-12)
+    # *** AND **THE NEGATIVE CONTROL: *** THE V29's BUILT SPOOL IS **THE
+    # *** *** OTHER MACHINE's**, *** AND **IT MUST **NOT** PASS***. *** *** A
+    # *** *** CHECK THAT CANNOT FAIL IS NOT A CHECK. *** *** SEE
+    # *** *** [[a-negative-control-can-be-structurally-incapable-of-firing]].
+    add("*** THE NEGATIVE CONTROL: *** the V29's BUILT spool (r %.2f mm) is "
+        "**THE OTHER MACHINE's**, so it must NOT satisfy the contract's "
+        "spool -- otherwise the check would pass for the wrong reason"
+        % v29_core.SPOOL_R_MM,
+        "the built spool's %.4f mm must differ from the contract's %.4f mm"
+        % (v29_core.SPOOL_R_MM, _the_v27_r),
+        "the built spool is %.4f mm" % v29_core.SPOOL_R_MM,
+        abs(v29_core.SPOOL_R_MM - _the_v27_r) > 1.0)
     add("the friction must be `v29_core.MU`",
         "%.4f" % v29_core.MU, "%.4f" % MU,
         abs(MU - v29_core.MU) < 1e-12)
@@ -912,10 +1055,16 @@ def the_self_check() -> int:
     _the_modules = ["v30_layout", "v30_core", "v30_solve", "v30_moment",
                     "v30_architecture", "v30_drum", "v30_cad", "v30_verify",
                     "v30_feasibility", "v30_spine", "v30_kinematics",
-                    "v30_hollow", "v30_core_hollow", "v30_ballast_reweigh"]
+                    "v30_hollow", "v30_core_hollow", "v30_ballast_reweigh",
+                    # *** (2026-12-05) *** AND **THE THREE THAT HELD **THE
+                    # *** *** ANCHOR's TURN** *** AS **AN INLINE LITERAL**.
+                    "v30_gap_law", "v30_equilibrium", "v30_cable_bend"]
     _the_names = ["E", "STRENGTH", "DTHETA", "MU", "SPOOL_R", "TAU_ALLOW",
                   "CLEAR", "TPU_DENSITY", "SHEAR_SF", "N_UNITS",
-                  "TOTAL_CURL", "ARM_LENGTH_MM", "TIP_DIA_MM"]
+                  "TOTAL_CURL", "ARM_LENGTH_MM", "TIP_DIA_MM",
+                  # *** (2026-12-05) *** AND **THE ANCHOR's TURN**, *** WHICH
+                  # *** *** HAD **NO OWNER** AND **FOUR** INLINE COPIES.
+                  "DTHETA_ANCHOR"]
     import re as _re
     # *** A BARE NUMBER IS A COPY. *** An alias -- `v29_arm.DTHETA_DEG`,
     # *** `vconst.DTHETA`, `vd.CLEAR` -- is not.
@@ -934,7 +1083,21 @@ def the_self_check() -> int:
                    "SHEAR_SF": "v30_const", "N_UNITS": "v30_const",
                    "TOTAL_CURL": "v30_const",
                    "ARM_LENGTH_MM": "v30_const",
-                   "TIP_DIA_MM": "v30_const"}
+                   "TIP_DIA_MM": "v30_const",
+                   "DTHETA_ANCHOR": "v30_const"}
+
+    # *** (2026-12-05) *** AND **THE INLINE SCAN IS **RESTRICTED**: *** NOT
+    # *** *** EVERY CONSTANT's VALUE IS **A DISTINCTIVE NUMBER**. *** *** THE
+    # *** *** MODULUS IS **190.0**, *** AND **190.0** ALSO OCCURS **AS
+    # *** *** **A GEOMETRY** (*** A DRUM's DIAMETER ***) -- *** SO **A BARE
+    # *** *** NUMBER THAT MATCHES **E** IS **NOT** A COPY OF THE MODULUS**,
+    # *** *** IT IS **A COINCIDENCE**, *** AND **FLAGGING IT IS **A FALSE
+    # *** *** POSITIVE** *** WHICH **BURIES THE REAL FINDINGS**. *** *** SO
+    # *** *** THE INLINE SCAN LOOKS ONLY AT **THE CONSTANTS WHOSE VALUE IS
+    # *** *** **A TURN OR A COUNT** -- *** THE ONES THAT **ONLY EVER** APPEAR
+    # *** *** *** AS **A LAW's PARAMETER***. *** *** SEE
+    # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    _the_inline = ["DTHETA", "DTHETA_ANCHOR", "N_UNITS", "TOTAL_CURL"]
 
     def _copies_in(src, where):
         out = []
@@ -952,6 +1115,121 @@ def the_self_check() -> int:
                 if _num.match(m.group(1)):
                     out.append("%s line %d: %s" % (where, i + 1, t))
                 break
+            else:
+                # *** (2026-12-05) *** AND **THE SAME CONSTANT MAY ALSO BE
+                # *** CARRIED **INLINE** -- *** `math.radians(30.0)` IS **A
+                # *** COPY** OF `DTHETA_ANCHOR` **JUST AS MUCH** AS
+                # *** `DTHETA = 30.0` IS, *** AND **THE SCANNER USED TO
+                # *** *** *** MISS EVERY ONE OF THEM**. *** *** THAT IS
+                # *** *** *** HOW **FOUR** LIVE v30 MODULES **KEPT **THE
+                # *** *** *** ANCHOR's TURN** *** WITHOUT **AN OWNER**,
+                # *** *** *** AND NOTHING COMPARED THEM. *** *** SEE
+                # *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+                # ***
+                # *** *** SO THE SCAN ALSO LOOKS FOR **THE CONSTANT's OWN
+                # *** *** VALUE** **INSIDE A CALL** -- *** AND IT EXEMPTS
+                # *** *** **THE OWNER's FILE**, *** BECAUSE **THE OWNER
+                # *** *** *** MAY LEGITIMATELY WRITE THE NUMBER***.
+                for name in _the_inline:
+                    _val = globals().get(name)
+                    if not isinstance(_val, (int, float)):
+                        continue
+                    # *** (2026-12-05) *** AND **THE MATCH IS **BY VALUE**,
+                    # *** *** BUT **ONLY THE TURNS ARE MATCHED** -- *** NOT **A
+                    # *** *** UNIT COUNT***. *** *** THE REASON IS THAT **A
+                    # *** *** UNIT COUNT **IS A COINCIDENCE** *** OFTEN ENOUGH:
+                    # *** *** `half = 34.0` *** IS **A POCKET's HALF-ANGLE**,
+                    # *** *** NOT **THE ARM's UNIT COUNT**, *** AND `30.0` **IS
+                    # *** *** A SWITCH's ESTIMATE UNCERTAINTY**, *** NOT **THE
+                    # *** *** ANCHOR's TURN**. *** *** **A SCANNER THAT
+                    # *** *** FLAGS THOSE IS **A SCANNER THAT BURIES THE REAL
+                    # *** *** FINDINGS**, *** AND **A FINDING LIST NOBODY
+                    # *** *** READS IS **NO FINDING AT ALL**. *** *** SEE
+                    # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+                    if name not in ("DTHETA", "DTHETA_ANCHOR"):
+                        continue
+                    # *** AND **THE NUMBER MUST BE **IN A TURN's CONTEXT***:
+                    # *** *** **THE WORD "deg"**, *** **OR **A CALL THAT
+                    # *** *** **CONVERTS TO RADIANS** (*** `math.radians` ***),
+                    # *** *** *** OR **A NAME THAT SAYS "TURN" OR "THETA"***.
+                    # *** *** *** WITHOUT **THAT**, *** A BARE `30.0` IS **A
+                    # *** *** MASS** *** AND **A DELIBERATELY WRONG EXPECTATION**
+                    # *** *** *** IN **A NEGATIVE CONTROL** *** AND **NEITHER
+                    # *** *** IS **A COPY OF THE ANCHOR's TURN**. *** *** SEE
+                    # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+                    if not _re.search(r"deg|radian|theta|turn|dtheta|TH\b",
+                                      t, _re.IGNORECASE):
+                        continue
+                    # *** AND **THE OWNER's FILE IS EXEMPT** -- *** THE OWNER
+                    # *** *** MAY LEGITIMATELY WRITE THE NUMBER***. *** *** BUT
+                    # *** *** THE EXEMPTION IS **BY OWNERSHIP**, *** NOT **BY
+                    # *** *** THE NAME** *** AND *** NOT **BY THE VALUE**:
+                    # *** *** A MODULE **THAT IS NOT THE OWNER** MUST BE
+                    # *** *** *** FLAGGED** *** EVEN *** IF **IT HAPPENS TO
+                    # *** *** *** CARRY **THE SAME NUMBER***. *** *** (*** THE
+                    # *** *** FIRST VERSION OF THIS BRANCH HAD IT BACKWARDS
+                    # *** *** *** -- *** IT ONLY SEARCHED WHEN **THE SCANNED
+                    # *** *** *** MODULE WAS THE OWNER**, *** WHICH IS
+                    # *** *** *** **EXACTLY WHERE **THE NUMBER IS LEGITIMATE**
+                    # *** *** *** -- *** AND *** THAT IS WHY **THE CONTROL
+                    # *** *** *** DID NOT FIRE** *** AND *** WHY **THE
+                    # *** *** *** SCAN WAS VACUOUS** ***). *** *** SEE
+                    # *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+                    if _the_owners.get(name) == where:
+                        continue
+                    # *** AND THE NUMBER MUST **APPEAR AS A LITERAL**, *** NOT
+                    # *** AS **A REFERENCE** -- *** `vconst.DTHETA` IS **AN
+                    # *** *** ALIAS*** *** AND *** IT IS **THE POINT***.
+                    # *** *** AND **THE MATCH MUST BE **A WHOLE TOKEN** -- *** A
+                    # *** *** BARE `30.0` INSIDE `130.05` IS **NOT** THE
+                    # *** *** CONSTANT***.
+                    if not _re.search(r"(?<![\w.])%s(?![\w])"
+                                      % _re.escape(str(_val)), t):
+                        continue
+                    # *** AND **A LIST OF CANDIDATES IS NOT A COPY**: *** A SWEEP
+                    # *** *** THAT OFFERS `TURNS = (14.0, 16.0, 18.0, ...)`
+                    # *** *** IS **NOT ADOPTING** THE DESIGN's TURN -- *** IT IS
+                    # *** *** **ENUMERATING** IT *** ALONG WITH **THE OTHERS**,
+                    # *** *** AND **THE SWEEP's OWN RESULT** SAYS WHICH ONE WAS
+                    # *** *** CHOSEN. *** *** THE RULE IS **"DO NOT ADOPT"**,
+                    # *** *** NOT **"DO NOT MENTION"**, *** AND **A SCANNER THAT
+                    # *** *** CANNOT TELL **THE TWO** APART **FLAGS THE
+                    # *** *** SWEEPS** *** AND **BURIES **THE REAL
+                    # *** *** FINDINGS***. *** *** SEE
+                    # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+                    # ***
+                    # *** *** AND **THE TEST IS **THE ASSIGNMENT's RIGHT-HAND
+                    # *** *** SIDE**: *** A CANDIDATE SET IS **A TUPLE OR LIST
+                    # *** *** **OF SEVERAL** NUMBERS***, *** WHILE **A CALL**
+                    # *** *** LIKE `math.radians(30.0)` **CARRIES ONE** *** AND
+                    # *** *** **IS NOT ONE**. *** *** (*** THE FIRST TWO
+                    # *** *** VERSIONS USED **THE BRACKETS**, *** WHICH **THE
+                    # *** *** FUNCTION CALL ALSO HAS**, *** AND **THE THIRD
+                    # *** *** USED **A REGEX OVER THE WHOLE LINE**, *** WHICH
+                    # *** *** *** SWALLOWED **THE CONTROL***. *** *** THE
+                    # *** *** DISTINCTION IS **HOW MANY** NUMBERS *** AND
+                    # *** *** **WHETHER THERE IS A COMMA** -- *** NOT **WHAT
+                    # *** *** THE BRACKETS ARE**.) *** *** SEE
+                    # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+                    _rhs = t.split("=", 1)
+                    if len(_rhs) == 2 and _re.search(r"[\(\[]([^()\[\]]*)\)?[\)\]]",
+                                                     _rhs[1]):
+                        _inner = _re.search(r"[\(\[]([^()\[\]]*)\)?[\)\]]",
+                                            _rhs[1]).group(1)
+                        if "," in _inner:
+                            continue        # a candidate SET
+                    out.append("%s line %d: %s" % (where, i + 1, t))
+                    # *** AND **DO NOT BREAK HERE**: *** THE LINE MAY CARRY
+                    # *** *** **MORE THAN ONE** OF **THE CONSTANTS**, *** AND
+                    # *** *** THE FIRST VERSION BROKE AFTER **THE FIRST
+                    # *** *** NAME** *** -- *** WHICH MEANT **THE SCANNER
+                    # *** *** ONLY EVER LOOKED AT `DTHETA`** *** AND *** **THE
+                    # *** *** ANCHOR's TURN (30.0) WAS INVISIBLE** *** EVEN
+                    # *** *** AFTER **IT HAD BEEN GIVEN AN OWNER**. *** *** AND
+                    # *** *** A `break` THAT HIDES **THE SECOND MATCH** IS
+                    # *** *** **A SCANNER THAT CANNOT COUNT**. *** *** SEE
+                    # *** *** [[a-check-that-is-not-counted-is-not-a-check]].
+                    continue
         return out
 
     for _m in _the_modules:
@@ -978,6 +1256,34 @@ def the_self_check() -> int:
         "there is one -- otherwise it is a scanner that cannot fail",
         "2 copies found", "%d found" % len(_ctl_found),
         len(_ctl_found) == 2)
+
+    # *** (2026-12-05) *** AND **THE INLINE PATH** MUST HAVE **ITS OWN
+    # *** CONTROL**: *** THE NAMED-ASSIGNMENT CONTROL ABOVE **DOES NOT
+    # *** *** TOUCH IT** *** AND *** A SCANNER WITH **A WHOLE BRANCH THAT
+    # *** *** HAS NEVER FIRED** IS **A BRANCH THAT CANNOT FAIL**. *** ***
+    # *** AND THIS IS **THE EXACT FAILURE** THAT LET **FOUR** MODULES KEEP
+    # *** *** **THE ANCHOR's TURN** **FOR WEEKS**: *** THE SCANNER RAN,
+    # *** *** PASSED, *** AND **SAID NOTHING** *** BECAUSE **IT NEVER
+    # *** *** LOOKED**. *** *** SEE
+    # *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** AND
+    # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _ctl_inline = _copies_in("g = 2.0 * math.tan(math.radians(30.0) / 2.0)\n",
+                              "a module that owns neither")
+    # *** AND **THE CONTROL MUST ALSO PROVE **THE WHOLE-NUMBER MATCH***: *** A
+    # *** *** BARE `30.0` INSIDE `130.05` IS **NOT** THE CONSTANT. *** *** IF
+    # *** *** THE SCANNER CANNOT DISTINGUISH **THAT**, *** THEN IT WILL
+    # *** *** FLAG **EVERY** NUMBER THAT HAPPENS TO CONTAIN THE DIGITS. *** ***
+    _ctl_partial = _copies_in("x = 130.05\n", "a module that owns neither")
+    add("the NEGATIVE CONTROL, THE SECOND FORM: the copy-scanner must find "
+        "an INLINE copy of a constant -- the named-assignment scan alone "
+        "missed four of them",
+        "1 inline copy found", "%d found" % len(_ctl_inline),
+        len(_ctl_inline) == 1)
+    add("the NEGATIVE CONTROL, THE THIRD FORM: the inline scan must match "
+        "a WHOLE number -- a bare 30.0 inside 130.05 is not the constant, "
+        "and a scanner that cannot tell them flags every number",
+        "0 copies found in 130.05", "%d found" % len(_ctl_partial),
+        len(_ctl_partial) == 0)
 
     # *** AND NO ARTEFACT MAY CARRY A DUPLICATE DICT KEY. *** Six of
     # *** the V30's modules had `"the_ok"` TWICE in the same dict --

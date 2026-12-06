@@ -1,0 +1,92 @@
+{
+  "the_candidate_id": "V27-1M-M3508",
+  "the_note": "Every closure is built from the M3508's OWN measured interface radii, measured on its own built solids. The v27's L1-L6 numbers are NOT reused.",
+  "the_interface_radii_mm": {
+    "the_top_plate_edge": 125.0,
+    "the_root_receiver_outer": 90.0,
+    "the_root_receiver_inner": 40.0,
+    "the_chamber_inner": 138.0,
+    "the_chamber_outer": 142.0,
+    "the_cover_inner": 146.789
+  },
+  "the_port_azimuths_deg": [
+    0.0,
+    120.0,
+    240.0
+  ],
+  "the_negative_control_fired": true,
+  "the_results": {
+    "as_built": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 0.9365,
+      "the_pockets": 5
+    },
+    "the_complete_kit": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6113.2632,
+      "the_pockets": 20
+    },
+    "without G1 the three motor-port glands": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 95.8093,
+      "the_pockets": 17
+    },
+    "without G2 the M28's blank": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6113.8461,
+      "the_pockets": 20
+    },
+    "without G3 the core chimney cap": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6123.3163,
+      "the_pockets": 19
+    },
+    "without G4 the inner slot ring": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6113.2101,
+      "the_pockets": 17
+    },
+    "without G5 the outer slot wall": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6113.2632,
+      "the_pockets": 20
+    },
+    "without G6 the hull floor": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1862.2782,
+      "the_pockets": 19
+    },
+    "without G7 the chamber's ceiling": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 1829.9271,
+      "the_pockets": 8
+    }
+  }
+}

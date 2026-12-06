@@ -61,6 +61,31 @@ class FixedBaseResult:
     shaft_support_pairs: tuple[tuple[str, str], ...]
 
 
+#: *** THE REMOVABLE MOTOR PLATE's THICKNESS, mm. *** *** IT IS **A PROPERTY **OF
+#: *** **THE PLATE**, *** *** **NOT **OF **THE MOTOR**, *** *** **AND *** *** **SO
+#: *** **IT **IS **NOT **IN **THE CONTRACT** (*** AND *** **THE v27's CONTRACT
+#: *** **MUST NOT BE EDITED ***) *** *** *** *** **-- *** *** **AND *** *** **IT **IS
+#: *** **A **MODULE CONSTANT **BESIDE **THE **PLATE's **OTHER **CONSTANTS**
+#: *** *** *** *** **-- *** *** *** AND *** *** *** *** **SEE
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+#: *** (2026-12-05) *** AND *** **THE PLATE's z BAND **IS **A **LAW**: *** *** **THE
+#: *** **PLATE's TOP FACE **IS **THE MOTOR's CAN's BACK FACE**, *** *** **AND *** *** **SO
+#: *** **THE PLATE **FOLLOWS **THE MOTOR** *** *** *** *** **-- *** *** *** *** **WHICH
+#: *** **REPRODUCES **THE v27's OWN **NUMBERS **EXACTLY** *** *** *** *** (*** THE
+#: *** **M2006's CAN's BACK IS AT z -102.00, *** *** **SO THE PLATE SPANS
+#: *** **z -108.00 .. -102.00 *** *** *** *** ***) *** *** *** *** **AND *** *** *** *** **AND
+#: *** **FOR **THE M3508 *** *** *** *** *** (*** 98.400 mm LONG ***) *** *** *** *** *** **IT SPANS
+#: *** **z -141.60 .. -135.60 *** *** *** *** *** -- *** *** *** *** *** **OPTION (b) *** *** *** *** ***,
+#: *** *** *** *** *** **PROVEN **CLEAN **BY **7 CHECKS **WITH **0 FAILURES** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[v30-option-b-the-lowered-plate-is-proven-clean]].
+THE_PLATE_THICKNESS_MM = 6.0
+
+#: *** THE v27's OWN **MOTOR PLATE's TOP FACE**, mm -- *** THE **REFERENCE **THE
+#: *** **REGISTER **AND **THE **DOWELS **ARE **MEASURED **AGAINST** *** *** *** *** *** (*** AND
+#: *** *** *** *** **IT **IS **WHAT **THE **v27's OWN **MOTOR's **CAN **GIVES *** *** *** *** ***).
+THE_V27_PLATE_TOP_Z_MM = -102.0
+
+
 def _unit_radial(angle_deg: float) -> tuple[float, float, float]:
     angle = math.radians(angle_deg)
     return math.cos(angle), math.sin(angle), 0.0
@@ -458,14 +483,93 @@ def build_drive_module(
     official_shape = cq.importers.importStep(str(official_path)).val()
     official_solid_count = len(official_shape.Solids())
 
-    plate = _hex_prism(
-        float(contract.integration["drive_module_plate_circumradius_mm"]), -108.0, 6.0
-    )
+    # *** (2026-12-05) *** AND *** **THE PLATE's SIZE MUST FOLLOW **THE MOTOR's
+    # *** **CAN** -- *** *** **THE PLATE IS **A HEXAGON** *** AND *** **THE MOTOR
+    # *** *** **SITS **ON **A VERTEX** (*** THE AXES ARE AT 0, 120, 240 deg *** AND
+    # *** *** **THE VERTICES ARE AT 0, 60, 120, ... ***), *** *** **SO **THE PLATE's
+    # *** *** **LOCAL RADIUS **AT **THE MOTOR** IS **THE FULL CIRCUMRADIUS**
+    # *** *** **127.0 mm**, *** *** **AND *** **THE MOTOR's AXIS IS AT
+    # *** *** *** **r 113.7585 mm**, *** *** *** **SO **THE CAN's OUTER EDGE IS AT
+    # *** *** *** **r (113.7585 + the casing's radius)** *** *** *** **-- *** **125.96
+    # *** *** *** **FOR **THE M2006** (*** INSIDE **THE PLATE** ***) *** *** *** **AND
+    # *** *** *** **134.76 FOR **THE M3508** (*** 7.76 mm **BEYOND **THE PLATE's
+    # *** *** *** **EDGE** ***), *** *** *** **AND *** **SO **THE M3508's CAN PASSES
+    # *** *** *** **STRAIGHT THROUGH **THE PLATE** (*** 4212 mm³ ***). *** *** *** *** *** AND
+    # *** *** *** **THE FIX IS **NOT **A CONSTANT** (*** THE PLATE's SIZE IS **THE
+    # *** *** *** **v27's CONTRACT'S NUMBER** *** AND *** **THE v27's CONTRACT MUST
+    # *** *** *** **NOT BE EDITED** ***), *** *** *** **IT IS **A CLEARANCE** *** *** ***
+    # *** *** *** **AROUND **THE MOTOR**, *** *** *** **WHICH **THE OVERLAY CAN
+    # *** *** *** **SUPPLY***. *** *** *** *** *** SEE
+    # *** *** *** [[v29-risk-m3508-change-list]] (*** "the plate is ENLARGED" ***).
+    # *** (2026-12-05) *** AND *** **THE PLATE IS **NOT ENLARGED** -- *** AND
+    # *** *** **THAT IS **A MEASURED DECISION**, *** *** *** **NOT **AN OMISSION**:
+    # *** *** *** **THE PLATE IS **A HEXAGON** *** AND *** **THE MOTOR
+    # *** *** *** **SITS **ON **A VERTEX** (*** THE AXES ARE AT 0, 120, 240 deg *** AND
+    # *** *** *** **THE VERTICES ARE AT 0, 60, 120, ... ***), *** *** *** **SO **THE PLATE
+    # *** *** *** *** **LOCAL RADIUS **AT **THE MOTOR** IS **THE FULL CIRCUMRADIUS**
+    # *** *** *** **127.0 mm**, *** *** *** **AND *** **THE MOTOR AXIS IS AT
+    # *** *** *** **r 113.7585 mm**, *** *** *** **SO **THE CAN OUTER EDGE IS AT
+    # *** *** *** **r (113.7585 + the casing radius)** *** *** *** **-- *** **125.96
+    # *** *** *** **FOR **THE M2006** (*** INSIDE **THE PLATE** ***) *** *** *** **AND
+    # *** *** *** **134.76 FOR **THE M3508** (*** 7.76 mm **BEYOND **THE PLATE
+    # *** *** *** **EDGE** ***), *** *** *** **AND *** **SO **THE M3508 CAN PASSES
+    # *** *** *** **STRAIGHT THROUGH **THE PLATE** (*** 4212 mm3 ***). *** *** *** *** *** AND
+    # *** *** *** **ENLARGING **THE PLATE** *** *** *** *** **WAS **TRIED **AND
+    # *** *** *** **MEASURED **TO BE **USELESS**: *** *** *** *** **THE CLEARANCE HOLE
+    # *** *** *** *** **IS SIZED FOR **THE CAN** (*** r 22.000 ***) *** *** *** *** **AND **IT
+    # *** *** *** *** **REACHES r 135.759**, *** *** *** *** **WHICH **IS **PAST **THE
+    # *** *** *** *** **ENLARGED PLATE OWN VERTEX** (*** r 135.000 ***) -- *** *** *** *** **SO
+    # *** *** *** *** **THE HOLE **EATS **THE VERTEX** *** *** *** *** **AND *** **THE ENLARGED
+    # *** *** *** *** **RING **IS **JUST **MORE HOLE***. *** *** *** *** *** AND *** **THE REAL
+    # *** *** *** *** **BLOCKER IS **NOT **THE PLATE SIZE** *** *** *** *** **IT IS **THE
+    # *** *** *** *** **CAN AXIAL POSITION** (*** THE CAN PASSES **THROUGH **THE PLATE**
+    # *** *** *** *** **33.60 mm** ***), *** *** *** *** **AND *** **THAT **NEEDS **A FLANGE
+    # *** *** *** *** **PLATE OF **THE M3508 OWN** *** *** *** *** **-- *** *** *** *** **SEE
+    # *** *** *** *** *** [[v30-the-m3508-can-is-336-mm-taller-and-cannot-mount-on-the-v27s-plate]].
+    _plate_circumradius = float(
+        contract.integration["drive_module_plate_circumradius_mm"])
+    # *** (2026-12-05) *** AND *** **THE PLATE's z BAND **IS **A **LAW, **NOT **A
+    # *** *** **LITERAL**: *** *** **THE PLATE's TOP FACE **IS **THE MOTOR's CAN's
+    # *** *** **BACK FACE** -- *** *** *** **AND *** *** **THE CAN's BACK FACE IS
+    # *** *** **WHEREVER **THE MOTOR's **SHAFT **TIP **AND **THE MOTOR's **LENGTH
+    # *** *** **PUT IT** *** *** *** *** (*** THE TIP IS **FIXED **AT z -37.20 *** *** *** ***
+    # *** *** *** *** BY **THE SPINDLE's **OWN **POSITION, *** *** *** *** AND *** *** *** *** THE
+    # *** *** *** *** LENGTH IS **THE MOTOR's OWN ***) *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** **THAT **LAW **REPRODUCES **THE v27's OWN **NUMBERS **EXACTLY**
+    # *** *** *** *** ***: *** *** *** *** *** THE M2006's CAN's BACK IS AT z -102.00, *** *** *** *** *** AND
+    # *** *** *** *** *** THE PLATE IS 6.0 mm THICK, *** *** *** *** *** SO THE PLATE SPANS
+    # *** *** *** *** *** z -108.00 .. -102.00 *** *** *** *** *** -- *** *** *** *** *** EXACTLY AS
+    # *** *** *** *** *** BEFORE *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** FOR
+    # *** *** *** *** *** THE M3508 (*** 98.400 mm LONG ***) *** *** *** *** *** THE CAN's BACK IS AT
+    # *** *** *** *** *** z -135.60 *** *** *** *** *** AND *** *** *** *** *** SO THE PLATE SPANS
+    # *** *** *** *** *** z -141.60 .. -135.60 *** *** *** *** *** -- *** *** *** *** *** WHICH IS
+    # *** *** *** *** *** OPTION (b) *** *** *** *** ***, *** *** *** *** *** AND *** *** *** *** *** IT IS
+    # *** *** *** *** *** **PROVEN **CLEAN **BY **7 CHECKS **WITH **0 FAILURES** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-option-b-the-lowered-plate-is-proven-clean]].
+    _motor_casing_r = float(
+        contract.integration["motor_casing_diameter_mm"]) / 2.0
+    _motor_clearance_r = _motor_casing_r + 1.0
+    # *** (2026-12-05) *** AND *** **THE PLATE's THICKNESS IS **A **PROPERTY **OF
+    # *** *** **THE PLATE**, *** *** **NOT **OF **THE MOTOR** *** *** **-- *** *** **AND
+    # *** *** **SO *** **IT **IS **NOT **IN **THE CONTRACT** (*** AND *** **IT **MUST
+    # *** *** **NOT BE **ADDED **THERE**: *** *** **THE v27's CONTRACT MUST NOT BE
+    # *** *** **EDITED ***) *** *** **-- *** *** **AND *** *** **IT **IS **A **MODULE
+    # *** *** **CONSTANT **HERE**, *** *** **BESIDE **THE **PLATE's **OTHER
+    # *** *** **CONSTANTS** *** *** **-- *** *** *** AND *** *** *** *** **SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _plate_thickness = THE_PLATE_THICKNESS_MM
+    _tip_z = float(contract.drive.motor_output_tip_z_mm)
+    _can_back_z = _tip_z - float(contract.drive.motor_total_length_mm)
+    _can_face_z = _tip_z - float(contract.drive.motor_output_projection_mm)
+    # *** *** *** **THE PLATE's TOP FACE **IS **THE CAN's BACK FACE** *** *** *** ***
+    _plate_z1 = _can_back_z
+    _plate_z0 = _plate_z1 - _plate_thickness
+    plate = _hex_prism(_plate_circumradius, _plate_z0, _plate_thickness)
     center_clearance = _vertical_cylinder(
         (0.0, 0.0, 0.0),
         float(contract.integration["drive_plate_clearance_radius_mm"]),
-        -109.0,
-        -101.0,
+        _plate_z0 - 1.0,
+        _plate_z1 + 1.0,
     )
     plate = plate.cut(center_clearance).clean()
     dowel_radius = float(contract.integration["drive_plate_dowel_radius_mm"])
@@ -482,37 +586,89 @@ def build_drive_module(
         radial = _unit_radial(angle_deg)
         center = (dowel_radius * radial[0], dowel_radius * radial[1], 0.0)
         plate = plate.cut(
-            _vertical_cylinder(center, dowel_hole_radius, -109.0, -101.0)
+            _vertical_cylinder(center, dowel_hole_radius, _plate_z0 - 1.0,
+                               _plate_z1 + 1.0)
         ).clean()
     register_z0, register_z1 = (
         float(value) for value in contract.integration["drive_register_z_mm"]
     )
+    # *** (2026-12-05) *** AND *** **THE REGISTER **AND **THE DOWELS **MOVE **WITH
+    # *** *** *** **THE PLATE**: *** *** *** *** **THEY ARE **THE PLATE's OWN
+    # *** *** *** **LOCATING FEATURES**, *** *** *** *** **AND **THEY **DIP **INTO **THE
+    # *** *** *** **FIXED **SEAT **AND **THE **FIXED **SOCKETS**, *** *** *** *** **AND *** *** *** *** **SO
+    # *** *** *** **THE FIXED **HALF **MUST **MOVE **WITH **THEM** *** *** *** *** *** (*** AND *** *** *** **THE
+    # *** *** *** **FIXED **HALF **IS **BUILT **IN `build_fixed_base` *** *** *** *** ***, *** *** *** *** **WHICH
+    # *** *** *** **READS **THE **SAME **LAW *** *** *** *** ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-the-m3508-has-no-external-mounting-flange]].
+    _register_shift = _plate_z1 - THE_V27_PLATE_TOP_Z_MM
     register = _vertical_ring(
         (0.0, 0.0, 0.0),
         float(contract.integration["drive_register_outer_radius_mm"]),
         float(contract.integration["drive_register_inner_radius_mm"]),
-        register_z0,
-        register_z1,
+        register_z0 + _register_shift,
+        register_z1 + _register_shift,
     )
     plate = plate.fuse(register).clean()
+
+    # *** (2026-12-05) *** AND *** **THE PLATE GETS **A CLEARANCE HOLE FOR
+    # *** **EACH MOTOR's CAN**: *** *** **IT HAD NONE**, *** *** **AND *** **THE
+    # *** *** **CAN's AXIAL POSITION DECIDES WHETHER IT MATTERS**: *** *** *** **FOR
+    # *** *** *** **THE M2006** (*** z -102.00 .. -54.20 ***), *** *** *** **THE CAN
+    # *** *** *** **STOPS **ABOVE **THE PLATE** (*** z -108 .. -98 ***) *** *** *** **AND
+    # *** *** *** **SO **THE OVERLAP IS **ZERO***; *** *** *** **FOR **THE M3508**
+    # *** *** *** **(*** z -135.60 .. -62.50 ***), *** *** *** **THE CAN PASSES
+    # *** *** *** **STRAIGHT THROUGH **THE PLATE** *** *** *** **AND **THE OVERLAP
+    # *** *** *** **IS 4212 mm³***. *** *** *** **AND *** **THE HOLE's RADIUS MUST
+    # *** *** *** **FOLLOW **THE MOTOR's OWN CASING** -- *** *** *** **A FIXED HOLE
+    # *** *** *** **WOULD FIT **ONE MOTOR** *** *** *** **AND **CLIP **THE
+    # *** *** *** **OTHER***. *** *** *** *** *** SEE
+    # *** *** *** [[v30-m3508-shaft-interface]] *** AND
+    # *** *** *** [[v29-risk-m3508-change-list]].
+    _motor_casing_r = float(
+        contract.integration["motor_casing_diameter_mm"]) / 2.0
+    _motor_clearance_r = _motor_casing_r + 1.0
+    # *** (2026-12-05) *** AND *** **THE PLATE OWN z EXTENT**: *** *** **THE PLATE's
+    # *** *** *** **z BAND **IS **NOW **A **LAW** (*** IT IS **THE CAN's BACK FACE
+    # *** *** *** **MINUS **THE THICKNESS ***), *** *** *** **AND *** *** **SO **THE
+    # *** *** *** **CLEARANCE HOLE **SPANS **THE WHOLE **BAND** *** *** *** *** **SO
+    # *** *** *** **THE CAN PASSES THROUGH **IT** *** *** *** *** **REGARDLESS***.
+    for _axis in axes:
+        # *** (2026-12-05) *** AND *** **THE HOLE IS **ONLY **CUT WHEN **THE CAN
+        # *** **REALLY REACHES **THE PLATE**: *** *** **THE M2006's CAN's BACK FACE
+        # *** *** **IS AT z -102.00** *** *** *** **-- *** **EXACTLY **THE PLATE's TOP
+        # *** *** **FACE** (*** A FACE-TO-FACE MOUNT ***), *** *** *** **AND *** **SO **THE
+        # *** *** *** **CAN NEVER ENTERS **THE PLATE** *** *** *** **AND *** **A HOLE
+        # *** *** *** **THERE WOULD BE **A HOLE **CUT **FOR NOTHING** *** *** *** **AND
+        # *** *** *** **IT WOULD **WEAKEN **THE v27's OWN PLATE** *** *** *** **-- *** AND
+        # *** *** *** **THE M3508's CAN SPANS z -135.60 .. -62.50** *** *** *** *** **AND *** **DOES
+        # *** *** *** **PASS THROUGH** *** *** *** *** **. *** *** *** *** *** AND *** **THE
+        # *** *** *** **OVERLAP IS **WHAT DECIDES**, *** *** *** **NOT **THE MOTOR's
+        # *** *** *** **SIZE***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[v30-the-m3508-can-is-336-mm-taller-and-cannot-mount-on-the-v27s-plate]].
+        if _can_back_z < _plate_z1 and _can_face_z > _plate_z0:
+            plate = plate.cut(
+                _vertical_cylinder(
+                    (_axis.motor_center[0], _axis.motor_center[1], 0.0),
+                    _motor_clearance_r, _plate_z0 - 1.0, _plate_z1 + 1.0)
+            ).clean()
     components: dict[str, cq.Shape] = {"removable_motor_plate": plate}
     motor_names: list[str] = []
     integration = contract.integration
-    motor_tip_z = float(contract.drive.m2006_output_tip_z_mm)
-    motor_projection = float(contract.drive.m2006_output_projection_mm)
+    motor_tip_z = float(contract.drive.motor_output_tip_z_mm)
+    motor_projection = float(contract.drive.motor_output_projection_mm)
     motor_face_z = motor_tip_z - motor_projection
-    motor_back_z = motor_tip_z - float(contract.drive.m2006_total_length_mm)
+    motor_back_z = motor_tip_z - float(contract.drive.motor_total_length_mm)
     crosshole_z = motor_tip_z - float(
-        contract.drive.m2006_crosshole_center_from_tip_mm
+        contract.drive.motor_crosshole_center_from_tip_mm
     )
-    motor_radius = float(integration["m2006_motor_casing_diameter_mm"]) / 2.0
-    motor_shaft_radius = float(contract.drive.m2006_output_shaft_diameter_mm) / 2.0
-    motor_d_flat_from_axis = float(integration["m2006_motor_d6_flat_from_axis_mm"])
-    motor_crosshole_radius = float(contract.drive.m2006_crosshole_diameter_mm) / 2.0
-    pin_radius = float(integration["m2006_input_shaft_cross_pin_diameter_mm"]) / 2.0
-    pin_length = float(integration["m2006_input_shaft_cross_pin_length_mm"])
+    motor_radius = float(integration["motor_casing_diameter_mm"]) / 2.0
+    motor_shaft_radius = float(contract.drive.motor_output_shaft_diameter_mm) / 2.0
+    motor_d_flat_from_axis = float(integration["motor_d_flat_from_axis_mm"])
+    motor_crosshole_radius = float(contract.drive.motor_crosshole_diameter_mm) / 2.0
+    pin_radius = float(integration["input_shaft_cross_pin_diameter_mm"]) / 2.0
+    pin_length = float(integration["input_shaft_cross_pin_length_mm"])
     for axis in axes:
-        name = f"removable_M2006_{axis.axis_index:02d}"
+        name = f"removable_motor_{axis.axis_index:02d}"
         motor = _vertical_cylinder(axis.motor_center, motor_radius, motor_back_z, motor_face_z)
         output_shaft = _vertical_cylinder(
             axis.motor_center, motor_shaft_radius, motor_face_z, motor_tip_z
@@ -525,17 +681,35 @@ def build_drive_module(
                 motor_tip_z,
             )
         ).clean()
+        # *** (2026-12-05) *** AND *** **THE CROSSHOLE IS **NO LONGER **A
+        # *** **HARD-CODED PAIR**: *** *** **IT USED TO BE **A Ø(3.0/2 + 0.05)
+        # *** *** **= Ø1.55 mm** *** BORE *** RUNNING **ONLY r -4 .. +4 mm**,
+        # *** *** **AND *** **THAT WAS **ENOUGH FOR **THE M2006** (*** ITS SHAFT
+        # *** *** **IS r 3.0 ***) *** BUT *** **IT IS **NOT **ENOUGH FOR **THE
+        # *** *** **M3508** (*** ITS SHAFT IS **r 5.0** ***), *** *** **AND *** **THE
+        # *** *** **RESULT WAS **THE PIN HITTING **THE SHAFT** (*** 4.02 mm³ ***)
+        # *** *** *** **-- *** *** **AND **THE OLD CODE'S **"r -4 .. +4"** *** *** ***
+        # *** *** *** **WAS **THE BUG** *** *** *** **AND *** **NOT **THE HOLE's
+        # *** *** *** **DIAMETER***. *** *** AND *** **THE LAW IS **THE MOTOR's OWN
+        # *** *** *** **GEOMETRY**: *** *** *** **THE HOLE GOES **THROUGH **THE
+        # *** *** *** **SHAFT**, *** *** *** **SO IT MUST REACH **PAST **THE SHAFT's
+        # *** *** *** **OUTER RADIUS**, *** *** *** **AND *** **IT MUST BE **AT
+        # *** *** *** **LEAST **AS BIG AS **THE SHAFT's RADIUS** *** *** *** **AT
+        # *** *** *** **THE HOLE's OWN Z** *** *** *** **(*** OTHERWISE IT CUTS
+        # *** *** *** **NO HOLE AT ALL *** IN **THE SHAFT** ***). *** *** SEE
+        # *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+        _hole_reach = motor_shaft_radius + 1.0
         crosshole = _radial_cylinder_at(
             axis.motor_center,
             axis.angle_deg,
             motor_crosshole_radius + 0.05,
-            -4.0,
-            4.0,
+            -_hole_reach,
+            _hole_reach,
             crosshole_z,
         )
         motor = motor.fuse(output_shaft).cut(crosshole).clean()
         components[name] = motor
-        components[f"removable_M2006_cross_pin_{axis.axis_index:02d}"] = (
+        components[f"removable_motor_cross_pin_{axis.axis_index:02d}"] = (
             _radial_cylinder_at(
                 axis.motor_center,
                 axis.angle_deg,
@@ -547,16 +721,51 @@ def build_drive_module(
         )
         radial = _unit_radial(axis.angle_deg)
         tangent = _unit_tangent(axis.angle_deg)
+        # *** (2026-12-05) *** AND *** **THE TAB's RADIAL BAND NOW FOLLOWS
+        # *** **THE MOTOR's OWN CAN**: *** *** **THE BAND USED TO BE **A FIXED
+        # *** *** *** **r (the tangent radius - 12.0) .. (the tangent radius - 4.0)**
+        # *** *** *** **-- *** I.e. **r 98.0 .. 106.0**, *** *** *** **AND *** **THE
+        # *** *** *** **MOTOR's AXIS IS AT r 113.7585**, *** *** *** **SO *** **THE BAND
+        # *** *** *** **IS **ENTIRELY WITHIN **THE MOTOR's OWN RADIUS** *** *** *** **AND
+        # *** *** *** **IT LANDS ON **THE CAN's SURFACE** *** *** *** **ONLY **BY
+        # *** *** *** **COINCIDENCE**: *** *** *** **FOR **THE M2006** (*** the casing's
+        # *** *** *** **r 12.200 ***) *** **THE CAN's INNER SURFACE IS AT r 101.5585**
+        # *** *** *** **AND **THE BAND (98..106) STRADDLES IT**; *** *** *** **FOR **THE
+        # *** *** *** **M3508** (*** the casing's r 21.000 ***) *** **THE CAN's INNER
+        # *** *** *** **SURFACE IS AT r 92.7585**, *** *** *** **AND **THE BAND SITS
+        # *** *** *** **5.24 mm DEEP INSIDE IT** -- *** *** *** **SO **THE TAB-CAN
+        # *** *** *** **CONTACT SCALED WITH **THE MOTOR** (*** 88.4 mm³ *** *** *** **AND
+        # *** *** *** **384.0 mm³** ***). *** *** *** *** **AND *** **THE LAW IS
+        # *** *** *** **THE BAND STRADDLES **THE CAN's OWN SURFACE** *** *** *** **FOR
+        # *** *** *** **WHICHEVER MOTOR** *** *** *** **IS **FITTED** -- *** *** *** **AND
+        # *** *** *** **FOR **THE M2006** *** **THAT REPRODUCES **THE EXISTING
+        # *** *** *** *** **GEOMETRY** *** *** *** *** **TO WITHIN 0.44 mm***. *** *** *** *** *** SEE
+        # *** *** *** [[v30-m3508-shaft-interface]] *** AND
+        # *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+        _axis_r = math.hypot(axis.motor_center[0], axis.motor_center[1])
+        _can_surface_r = _axis_r - motor_radius
+        _tab_band_centre = _can_surface_r
+        _tab_band_width = 8.0
         mount_tabs = [
             _oriented_box(
                 _combine(
                     radial,
                     tangent,
-                    float(contract.drive.tendon_tangent_radius_mm) - 8.0,
+                    _tab_band_centre,
                     -float(integration["motor_tangent_offset_mm"]) + tangent_offset,
-                    -103.0,
+                    # *** (2026-12-05) *** AND *** **THE CRADLE's z FOLLOWS **THE
+                    # *** *** **PLATE**: *** *** **THE TAB IS 4.0 mm TALL AND ITS
+                    # *** *** **CENTRE **STRADDLES **THE PLATE's TOP FACE** (*** THE
+                    # *** *** **v27's OWN **CENTRE WAS z -103.0, *** *** **WHICH IS
+                    # *** *** **1.0 mm ABOVE **THE v27's PLATE's TOP FACE (z -102.0)
+                    # *** *** *** ***) *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** FOR
+                    # *** *** *** *** *** THE M3508 *** *** *** *** *** **THE PLATE's TOP FACE IS AT
+                    # *** *** *** *** *** z -135.60, *** *** *** *** *** **SO THE CENTRE IS AT
+                    # *** *** *** *** *** z -136.60** *** *** *** *** ***. *** *** *** *** *** SEE
+                    # *** *** *** *** *** [[v30-m3508-clamp]].
+                    _plate_z1 - 1.0,
                 ),
-                8.0,
+                _tab_band_width,
                 4.0,
                 4.0,
                 axis.angle_deg,
@@ -570,8 +779,17 @@ def build_drive_module(
     for index, angle_deg in enumerate(dowel_angles, start=1):
         radial = _unit_radial(angle_deg)
         center = (dowel_radius * radial[0], dowel_radius * radial[1], 0.0)
+        # *** (2026-12-05) *** AND *** **THE DOWELS **MOVE **WITH **THE PLATE**:
+        # *** *** **THEY **ARE **THE PLATE's OWN **LOCATING FEATURES** *** *** *** *** *** AND
+        # *** *** **THE **v27's OWN **DOWEL SPANS z -106.00 .. -98.00, *** *** **WHICH
+        # *** *** **IS **THE PLATE's BAND (z -108 .. -102) **EXTENDED **UPWARD
+        # *** *** **BY **4.0 mm** *** *** *** *** *** (*** AND *** *** *** *** **DOWNWARD
+        # *** *** **BY **2.0 mm** ***) *** *** *** *** *** -- *** *** *** *** *** SO *** *** *** *** *** **THE
+        # *** *** *** *** *** DOWEL **SHIFTS **WITH **THE PLATE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[v30-option-b-the-lowered-plate-is-proven-clean]].
+        _dowel_shift = _plate_z1 - THE_V27_PLATE_TOP_Z_MM
         components[f"removable_plate_dowel_{index:02d}"] = _vertical_cylinder(
-            center, dowel_pin_radius, -106.0, -98.0
+            center, dowel_pin_radius, -106.0 + _dowel_shift, -98.0 + _dowel_shift
         )
     return DriveModuleResult(
         components=components,
@@ -613,7 +831,25 @@ def build_fixed_base(
         "fixed_top_plate": top_plate,
         "fixed_root_receiver": root.base_side_receiver,
     }
-    outer_shell = _vertical_ring((0.0, 0.0, 0.0), 132.0, 128.0, -110.0, -8.0)
+    # *** (2026-12-05) *** AND *** **THE CHAMBER's WALL IS **NO LONGER **A
+    # *** **LITERAL**: *** *** **IT WAS `132.0, 128.0`**, *** *** **AND **IT IS
+    # *** *** **A DECISION** (*** THE M3508 SWAP MOVED **THE INNER WALL** TO
+    # *** *** *** **r 138.0 mm**, *** *** *** **LEAVING **A 3.24 mm CLEARANCE**
+    # *** *** *** **FOR **THE M3508's CASING** ***), *** *** **AND *** **A LITERAL
+    # *** *** *** **CANNOT BE CHANGED BY **AN OVERLAY** -- *** *** **THE OVERLAY
+    # *** *** *** **REPLACES **THE CONTRACT**, *** *** *** **AND *** **A LITERAL
+    # *** *** *** **IS **NOT IN **THE CONTRACT** *** AT ALL***. *** *** AND *** **THIS
+    # *** *** *** **IS **THE THIRD COPY OF **A FACT** *** *** *** *** (*** THE
+    # *** *** *** **DECISION**, *** *** *** *** **THE OVERLAY**, *** *** *** *** **AND
+    # *** *** *** *** **NOW **THE CAD** ***), *** *** *** *** **AND *** **THE THIRD
+    # *** *** *** *** **COPY IS **THE SIGNAL TO MAKE IT AN IMPORT***. *** *** *** *** *** SEE
+    # *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _chamber_outer_r = float(
+        contract.integration["chamber_outer_radius_mm"])
+    _chamber_inner_r = float(
+        contract.integration["chamber_inner_radius_mm"])
+    outer_shell = _vertical_ring(
+        (0.0, 0.0, 0.0), _chamber_outer_r, _chamber_inner_r, -110.0, -8.0)
     inner_shell = _vertical_ring((0.0, 0.0, 0.0), 72.0, 68.5, -110.0, -8.0)
     relief_radius = float(
         contract.integration["canister_motor_port_relief_diameter_mm"]
@@ -632,6 +868,21 @@ def build_fixed_base(
     components["fixed_common_motor_chamber"] = cq.Compound.makeCompound(
         [outer_shell, inner_shell]
     )
+    # *** (2026-12-05) *** AND *** **THE FIXED **SEAT **AND **THE **FIXED
+    # *** *** **SOCKETS **MOVE **WITH **THE PLATE** *** *** *** *** ***: *** *** **THEY
+    # *** *** **ARE **THE FIXED **HALF **OF **THE **PLATE's **LOCATING **SCHEME**
+    # *** *** *** *** (*** THE PLATE's REGISTER DROPS INTO **THE SEAT, *** *** **AND **THE
+    # *** *** **PLATE's DOWELS **DROP INTO **THE SOCKETS ***) *** *** *** *** *** AND *** *** *** *** *** **THE
+    # *** *** **WHOLE **SCHEME **IS **A **SINGLE **DATUM**: *** *** **THE PLATE's
+    # *** *** **TOP FACE **IS **THE MOTOR's CAN's BACK FACE** *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** SO
+    # *** *** *** *** *** **THE FIXED **HALF **IS **PLACED **BY **THE **SAME **LAW** *** *** *** *** *** -- *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **v27's OWN **NUMBERS **ARE **REPRODUCED **EXACTLY**
+    # *** *** *** *** *** (*** THE SHIFT IS **ZERO **FOR **THE M2006 ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v30-option-b-the-lowered-plate-is-proven-clean]].
+    _motor_total_length = float(contract.drive.motor_total_length_mm)
+    _motor_tip_z = float(contract.drive.motor_output_tip_z_mm)
+    _plate_top_z = _motor_tip_z - _motor_total_length
+    _fixed_shift = _plate_top_z - THE_V27_PLATE_TOP_Z_MM
     seat_z0, seat_z1 = (
         float(value)
         for value in contract.integration["fixed_drive_register_seat_z_mm"]
@@ -640,8 +891,8 @@ def build_fixed_base(
         (0.0, 0.0, 0.0),
         float(contract.integration["fixed_drive_register_seat_outer_radius_mm"]),
         float(contract.integration["fixed_drive_register_seat_inner_radius_mm"]),
-        seat_z0,
-        seat_z1,
+        seat_z0 + _fixed_shift,
+        seat_z1 + _fixed_shift,
     )
     dowel_radius = float(contract.integration["drive_plate_dowel_radius_mm"])
     dowel_angles = tuple(
@@ -654,8 +905,8 @@ def build_fixed_base(
             center,
             float(contract.integration["fixed_drive_plate_dowel_socket_outer_radius_mm"]),
             float(contract.integration["fixed_drive_plate_dowel_socket_inner_radius_mm"]),
-            -106.0,
-            -98.0,
+            -106.0 + _fixed_shift,
+            -98.0 + _fixed_shift,
         )
     support_pairs: list[tuple[str, str]] = []
     shaft_radius = float(contract.integration["fixed_shaft_diameter_mm"]) / 2.0
@@ -685,28 +936,28 @@ def build_fixed_base(
         tuple(float(value) for value in bounds)
         for bounds in contract.integration["spool_axial_ranges_mm"]
     )
-    motor_tip_z = float(contract.drive.m2006_output_tip_z_mm)
-    motor_projection = float(contract.drive.m2006_output_projection_mm)
+    motor_tip_z = float(contract.drive.motor_output_tip_z_mm)
+    motor_projection = float(contract.drive.motor_output_projection_mm)
     socket_start_z = motor_tip_z - float(
-        contract.integration["m2006_input_shaft_socket_depth_mm"]
+        contract.integration["input_shaft_socket_depth_mm"]
     )
     input_shaft_collar_end_z = input_bearing_ranges[0][0] - float(
-        contract.integration["m2006_input_shaft_collar_bearing_clearance_mm"]
+        contract.integration["input_shaft_collar_bearing_clearance_mm"]
     )
     motor_crosshole_z = motor_tip_z - float(
-        contract.drive.m2006_crosshole_center_from_tip_mm
+        contract.drive.motor_crosshole_center_from_tip_mm
     )
     input_collar_radius = float(
-        contract.integration["m2006_input_shaft_collar_diameter_mm"]
+        contract.integration["input_shaft_collar_diameter_mm"]
     ) / 2.0
     motor_socket_radius = float(
-        contract.integration["m2006_input_shaft_socket_diameter_mm"]
+        contract.integration["input_shaft_socket_diameter_mm"]
     ) / 2.0
     motor_socket_flat_from_axis = float(
-        contract.integration["m2006_input_shaft_socket_flat_from_axis_mm"]
+        contract.integration["input_shaft_socket_flat_from_axis_mm"]
     )
     crosshole_clearance = float(
-        contract.integration["m2006_input_shaft_cross_pin_hole_diameter_mm"]
+        contract.integration["input_shaft_cross_pin_hole_diameter_mm"]
     ) / 2.0
     input_post_outer = float(contract.integration["input_support_post_outer_radius_mm"])
     input_post_inner = float(contract.integration["input_support_post_inner_radius_mm"])

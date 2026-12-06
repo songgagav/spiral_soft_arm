@@ -1,0 +1,23 @@
+{
+  "the_ok": false,
+  "the_n_checks": 1,
+  "the_n_failures": 1,
+  "the_self_check": [
+    {
+      "the_check": "this file records a SUPERSEDED artefact",
+      "the_expect": "the artefact is void",
+      "the_got": "the artefact is void",
+      "the_pass": false
+    }
+  ],
+  "the_void": true,
+  "the_void_reason": "THE ARM FILE OF **THE SUPERSEDED DESIGN POINT** (the 708 mm point). IT IS **KEPT ON DISK** -- IT IS THE RECORD OF THE EXPLORED AND REJECTED POINT -- BUT IT IS **VOID**: IT MUST NOT BE PRINTED, AND IT MUST NOT BE MEASURED AS THE ARM.",
+  "the_void_by": "_v30_author_artefact.json",
+  "the_superseded_files": [
+    {
+      "the_name": "SpiRobs_v30_708mm_臂体.step",
+      "the_bytes": 242895287,
+      "the_point_mm": "708"
+    }
+  ]
+}

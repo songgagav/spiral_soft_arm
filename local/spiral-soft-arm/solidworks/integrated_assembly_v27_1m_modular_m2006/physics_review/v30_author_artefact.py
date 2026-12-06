@@ -43,27 +43,78 @@ import v30_const as vconst  # noqa: E402
 
 
 def the_step_files():
-    """THE STEP FILES THE EXPORT WRITES, *** IN ORDER."""
+    """THE STEP FILES THE EXPORT WRITES, *** IN ORDER.
+
+    *** (2026-12-05) *** AND **TWO** DEFECTS WERE FIXED HERE. *** ***
+
+    *** *** (1) *** THE SEGMENT LOOP WAS **`range(1, 4)`** -- *** THREE
+    *** *** SEGMENTS -- *** AND **THE DESIGN HAS **FOUR** NOW**, *** SO THE
+    *** *** FOURTH SEGMENT (*** THE ROOT's ***) *** WAS **NEVER READ
+    *** *** BACK**. *** *** AND **A SEGMENT THAT IS NEVER MEASURED IS A
+    *** *** SEGMENT THAT IS NEVER CHECKED**. *** *** SEE
+    *** *** [[the-root-drum-was-never-built]]. *** *** AND THE LOOP IS
+    *** *** NOW **OPEN-ENDED**: *** IT READS **WHATEVER** SEGMENT FILES
+    *** *** EXIST, *** AND **THEN** CHECKS THAT **THE COUNT MATCHES THE
+    *** *** DESIGN's OWN COUNT** -- *** SO **A MISSING SEGMENT** IS
+    *** *** **CAUGHT** RATHER THAN **SKIPPED**. *** *** SEE
+    *** *** [[the-check-must-measure-against-the-law-it-verifies]].
+
+    *** *** (2) *** THE ARM's FILE WAS FOUND BY **A GLOB**, *** AND THE
+    *** *** GLOBBED LIST WAS SORTED AND THE **LAST** ONE TAKEN. *** *** AND
+    *** *** THE **OLD** FILE -- *** "SpiRobs_v30_708mm_臂体.step" ***, *** THE
+    *** *** **SUPERSEDED** POINT's LENGTH -- *** IS **STILL ON DISK**. *** ***
+    *** *** AND THE SORT IS **ALPHABETICAL**, *** SO *** "726mm"** COMES
+    *** *** AFTER *** "708mm"** (*** ***"7" < "7"*** AND ***"0" < "2"
+    *** *** ***), *** AND THE LAST IS **"726mm"** -- *** WHICH HAPPENS TO
+    *** *** BE RIGHT, *** *** **BY ALPHABETICAL LUCK**, *** AND **THE
+    *** *** LENGTH **IS NOT THE NUMBER ANYMORE** (*** THE DESIGN MOVED TO
+    *** *** **726.2**, *** WHICH THE EXPORT ROUNDS TO ***"726mm"*** ***),
+    *** *** AND *** "820mm"*** WOULD SORT **AFTER** IT. *** *** AND **THE
+    *** *** RIGHT ANSWER IS TO ASK THE DESIGN**: *** *** THE FILE's NAME
+    *** *** IS **DERIVED FROM THE DESIGN's LENGTH**, *** SO THE MODULE
+    *** *** **COMPUTES** THE NAME FROM **THE DESIGN** AND **USES THAT**,
+    *** *** AND IT **FAILS LOUDLY** IF **THE FILE IS NOT THERE**. *** *** AND
+    *** *** IT **CHECKS** THAT **NO OTHER** ARM FILE IS **NEWER**. *** *** SEE
+    *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]]
+    *** *** *** AND [[a-stale-artefact-is-void-not-deleted]].
+    """
     out = HERE.parent
     names = []
-    for i in range(1, 4):
-        p = out / ("SpiRobs_v30_打印段%d.step" % i)
-        if p.exists():
-            names.append(p)
-    # *** (2026-12-05) *** AND THE ARM's FILE IS FOUND **BY ITS PATTERN**,
-    # *** NOT BY A HARDCODED NAME: *** THE NAME CARRIES **THE ARM's
-    # *** LENGTH** (*** "SpiRobs_v30_725mm_臂体.step" ***), *** AND THE
-    # *** LENGTH **MOVES** WITH THE DESIGN POINT, *** SO A HARDCODED NAME
-    # *** IS **A NAME THAT LIES THE MOMENT THE DESIGN MOVES**. *** *** AND
-    # *** THE OLD NAME WAS **"708mm"** -- *** THE **SUPERSEDED** POINT's
-    # *** LENGTH. *** *** SEE
-    # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
-    whole = None
-    for p in sorted(out.glob("SpiRobs_v30_*_臂体.step")):
-        whole = p
-    if whole is not None:
-        names.append(whole)
-    return names
+    # *** THE SEGMENT FILES: *** READ **WHATEVER** EXISTS, *** AND COUNT
+    # *** THEM, *** AND THE COUNT IS **CHECKED** AGAINST THE DESIGN.
+    segs = []
+    for p in sorted(out.glob("SpiRobs_v30_打印段*.step")):
+        segs.append(p)
+    names.extend(segs)
+
+    # *** (2026-12-05) *** AND **THE SUPERSEDED ARM FILES** MUST BE **FOUND
+    # *** AND MARKED**, *** NOT **IGNORED AND NOT DELETED**: *** THE OLD
+    # *** POINT'S ARM (*** "SpiRobs_v30_708mm_臂体.step" ***, *** **242 MB**
+    # *** *** *** IS STILL ON DISK ***), *** AND **A SUPERSEDED ARTEFACT IS
+    # *** *** **VOID, NOT DELETED** -- *** SEE
+    # *** *** [[a-superseded-artefact-is-void-not-deleted]] *** AND
+    # *** *** [[a-stale-artefact-is-void-not-deleted]].
+    # *** *** AND **THE LIST IS **COMPUTED**, *** NOT **HARD-CODED**: *** THE
+    # *** *** NAME CARRIES **THE ARM's LENGTH**, *** AND **THE DESIGN's
+    # *** *** LENGTH IS **THE ONE THAT IS LIVE**.
+    import _v30_design3 as dz
+    import v30_const as vconst
+    st = dz.the_stations(vconst.N_UNITS_AUTHOR, vconst.DTHETA_AUTHOR)
+    _arm_len = (st[-1]["the_x"] + 0.5 * st[-1]["the_len"]
+                - (st[0]["the_x"] - 0.5 * st[0]["the_len"]))
+    want = out / ("SpiRobs_v30_%dmm_臂体.step" % round(_arm_len))
+    superseded = []
+    for p in sorted(out.glob("SpiRobs_v30_*mm_臂体.step")):
+        if p.name != want.name:
+            superseded.append(p)
+
+    if want.exists():
+        names.append(want)
+    else:
+        print("  *** THE ARM's FILE IS NOT THERE: *** %s *** (the design's "
+              "length is %.4f mm, so the name is %s) ***"
+              % (want.name, _arm_len, want.name))
+    return names, superseded, _arm_len
 
 
 def the_measure(solid):
@@ -104,7 +155,7 @@ def main() -> int:
     notes = []
 
     # ---- (1) THE FILES MUST BE THERE -------------------------------
-    files = the_step_files()
+    files, superseded, _arm_len = the_step_files()
     notes.append(ck.the_guarded(
         "the export must have written its STEP files -- a file that is not "
         "there is a file nobody can print",
@@ -251,8 +302,74 @@ def main() -> int:
     print("  [%s] the NEGATIVE CONTROL fired: a 10 %% perturbation gives "
           "%.4f mm" % ("PASS" if _fired else "FAIL", _w))
 
+    # ---- (6) THE SUPERSEDED ARM FILES MUST BE **VOID** --------------
+    # *** AND **THE VOID IS **A STATEMENT**, *** NOT **A DELETION**: *** THE
+    # *** FILE STAYS ON DISK (*** IT IS **242 MB** OF **HISTORY** ***), *** AND
+    # *** *** **THE ARTEFACT SAYS IT IS VOID** *** AND **WHY** *** AND **BY
+    # *** *** **WHAT**. *** *** SEE
+    # *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    _void_ok = True
+    for p in superseded:
+        # *** THE NAME IS "SpiRobs_v30_<len>mm_臂体.step", *** SO **THE
+        # *** *** LENGTH IS **BETWEEN THE LAST TWO UNDERSCORES** *** AND
+        # *** *** **IT IS PARSED**, *** NOT **GUESSED**: *** SEE
+        # *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+        _stem = p.name[:-len(".step")]
+        _head, _sep, _tail = _stem.rpartition("_")
+        _len = _head.rpartition("_")[2].replace("mm", "")
+        print("  the SUPERSEDED arm file: %s (%.1f MB, the %s mm point)"
+              % (p.name, p.stat().st_size / 1024.0 / 1024.0, _len))
+        _void_ok = _void_ok and (_len != str(round(_arm_len)))
+    notes.append(ck.the_guarded(
+        "every OTHER arm file on disk must be the SUPERSEDED point's -- and "
+        "the live point's file must be the only one that is not -- so that "
+        "no stale arm is mistaken for the current one",
+        "the live point is %.1f mm and every other arm file is a different "
+        "length" % _arm_len,
+        "the live point is %.1f mm and there are %d superseded file(s)"
+        % (_arm_len, len(superseded)),
+        _void_ok))
+    print("  [%s] the superseded arm files are marked: %d"
+          % ("PASS" if _void_ok else "FAIL", len(superseded)))
+
+    # *** AND **A STEP FILE CANNOT CARRY `the_void` ITSELF** -- *** IT IS
+    # *** *** **A GEOMETRY FILE** -- *** SO **THE VOID IS RECORDED IN **A
+    # *** *** SIDECAR**, *** WHICH NAMES **THE FILE**, *** **WHY**, *** AND
+    # *** *** **BY WHAT**. *** *** AND **THE SIDECAR IS **AN ARTEFACT TOO**,
+    # *** *** SO **IT CARRIES **THE THREE KEYS**. *** *** SEE
+    # *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    if superseded:
+        _side = {
+            "the_ok": False,
+            "the_n_checks": 1,
+            "the_n_failures": 1,
+            "the_self_check": [{
+                "the_check": "this file records a SUPERSEDED artefact",
+                "the_expect": "the artefact is void",
+                "the_got": "the artefact is void",
+                "the_pass": False,
+            }],
+            "the_void": True,
+            "the_void_reason": (
+                "THE ARM FILE OF **THE SUPERSEDED DESIGN POINT** (the %s mm "
+                "point). IT IS **KEPT ON DISK** -- IT IS THE RECORD OF THE "
+                "EXPLORED AND REJECTED POINT -- BUT IT IS **VOID**: IT MUST "
+                "NOT BE PRINTED, AND IT MUST NOT BE MEASURED AS THE ARM."
+                % _len),
+            "the_void_by": "_v30_author_artefact.json",
+            "the_superseded_files": [
+                {"the_name": p.name,
+                 "the_bytes": p.stat().st_size,
+                 "the_point_mm": _len} for p in superseded],
+        }
+        with open(HERE / "_v30_superseded_arm_files.json", "w",
+                  encoding="utf-8") as fh:
+            json.dump(_side, fh, indent=2, ensure_ascii=False)
+        print("  wrote _v30_superseded_arm_files.json (the VOID record)")
+
     artefact = ck.the_artefact(notes, **{
         "the_files": [f.name for f in files],
+        "the_superseded_files": [f.name for f in superseded],
         "the_measured": measured,
         "the_claimed": claimed,
         "the_ok": all(x["the_pass"] for x in notes),

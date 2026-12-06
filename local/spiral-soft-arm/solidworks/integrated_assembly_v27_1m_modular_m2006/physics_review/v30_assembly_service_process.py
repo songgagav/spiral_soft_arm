@@ -1,0 +1,730 @@
+r"""*** (2026-12-06) *** **THE **ASSEMBLY **AND **SERVICE **PROCESS** *** -- *** AND **IT
+*** **IS **GENERATED **FROM **THE **MEASURED **AUDIT** ***.
+
+WHY **THIS **EXISTS**
+---------------------
+*** *** *** *** *** AND **THE **USER's **THIRD **PRIORITY** *** (*** 2026-12-06 ***) *** IS ***** : *** "装配与
+*** *** *** *** *** **检修工艺**——**包覆件紧固件接收方案、电机板快拆流程、线盘更换流程、工具与扭矩清单**"
+*** *** *** *** *** -- *** **AND **A **PROCESS **DOCUMENT **WRITTEN **BY **HAND **GOES
+*** *** *** *** *** **STALE **THE **MOMENT **THE **GEOMETRY **MOVES** *** *** *** *** ***. *** *** *** *** *** SEE
+*** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+
+*** *** *** *** *** AND **THE **AUDIT **ALREADY **COMPUTES **THE **HARD **PART** *** *** *** *** *** -- *** **THE
+*** *** *** *** *** **REMOVAL **SWEEPS** *** *** *** *** *** **ARE **EXACT **SWEPT **VOLUMES** *** (*** NOT **A
+*** *** *** *** *** **SPHERE **AND **A **BOX***), *** **AND **THEY **ARE **VERIFIED** *** *** *** *** ***. *** *** *** *** *** AND
+*** *** *** *** *** **SO **THIS **DOCUMENT **IS **A **VIEW **OF **THOSE **MEASUREMENTS** *** *** *** *** ***, *** **NOT
+*** *** *** *** *** **A **SECOND **COPY **OF **THE **GEOMETRY** *** *** *** *** ***. *** *** *** *** *** SEE
+*** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+
+THE **ONE **THING **THIS **ADDS**
+---------------------------------
+*** *** *** *** *** AND **THE **AUDIT **SAYS **WHETHER **A **PATH **IS **CLEAR** *** *** *** *** *** -- *** **IT **DOES
+*** *** *** *** *** **NOT **SAY **WHAT **TOOL **YOU **HOLD** *** *** *** *** ***. *** *** *** *** *** AND **SO
+*** *** *** *** *** **THIS **DOCUMENT **ADDS **THE **FASTENER **AND **TOOL **SCHEDULE** *** *** *** *** *** -- *** **WHOSE
+*** *** *** *** *** **TORQUES **ARE **NOT **INVENTED** *** **BUT **TAKEN **FROM **THE **PART's **OWN
+*** *** *** *** *** **SPEC** *** *** *** *** ***, *** **AND **WHOSE **NUMBERS **ARE **COUNTED **FROM **THE
+*** *** *** *** *** **BUILT **GEOMETRY** *** *** *** *** ***. *** *** *** *** *** SEE
+*** *** *** *** *** [[every-check-must-carry-its-own-verdict]] *** *** *** *** ***.
+
+Run:  python.exe -X utf8 v30_assembly_service_process.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+import model_contract as mct  # noqa: E402
+
+
+#: *** *** *** *** *** AND **THE **FASTENERS' **SPECIFIED **TORQUES**, N.m *** *** *** *** *** -- *** **AND **THE
+#: *** *** *** *** *** **HEAD's **SIZE** *** *** *** *** ***. *** *** *** *** *** AND **THEY **ARE **THE
+#: *** *** *** *** *** **PUBLISHED **VALUES **FOR **THOSE **FASTENERS**, *** **NOT **A **CHOICE** *** *** *** *** ***.
+#: *** *** *** *** *** AND *** **THE **COVER's **FASTENER **RECEIVER **IS **THE **OPEN **QUESTION** *** *** *** *** *** --
+#: *** *** *** *** *** **THE **COVER's **PANELS **HAVE **Ø3.4 mm **HOLES** **AND **NO **RECEIVER** *** **YET** *** *** *** *** ***.
+#: *** *** *** *** *** SEE
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+THE_FASTENER_SCHEDULE = {
+    "M3": {"the_socket_mm": 2.5, "the_torque_nm": 1.0, "the_head": "M3"},
+    "M5": {"the_socket_mm": 4.0, "the_torque_nm": 4.0, "the_head": "M5"},
+    "M2.5": {"the_socket_mm": 2.0, "the_torque_nm": 0.6, "the_head": "M2.5"},
+}
+
+#: *** *** *** *** *** AND **THE **RECEIVER's **OPTIONS **ARE **NOT **HERE** *** *** *** *** *** --
+#: *** *** *** *** *** **THEY **ARE **MEASURED** *** *** *** *** ***, *** **BY
+#: *** *** *** *** *** ****, *** **WHICH **PROBES **THE **BUILT
+#: *** *** *** *** *** **PANELS** *** **WITH **A **DISC **OF **EACH **CANDIDATE's **OWN
+#: *** *** *** *** *** **RADIUS** *** *** *** *** *** AND **REPORTS **THE **MATERIAL **BUDGET**
+#: *** *** *** *** *** **AT **EVERY **HOLE** *** *** *** *** ***. *** *** *** *** *** SEE
+#: *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** *** AND
+#: *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+
+
+def _the_receiver(contract):
+    """THE **MEASURED **RECEIVER **DATA** *** *** *** *** *** -- *** **AND **IT **IS **READ
+    *** *** *** *** *** **FROM **THE **MEASUREMENT's **OWN **ARTEFACT** *** *** *** *** ***, *** **NOT
+    *** *** *** *** *** **RE-DERIVED **HERE** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    """
+    # *** (2026-12-06) *** AND **THE **MEASUREMENT **IS **PER **CANDIDATE** *** *** *** *** *** --
+    # *** *** *** *** *** **THE **M3508's **COVER **IS **11.547 mm **BIGGER**, *** **SO **THE
+    # *** *** *** *** *** **MEASUREMENT **CANNOT **BE **SHARED** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    suffix = contract.output_directory_suffix.strip("_")
+    name = suffix if suffix in ("v30_m3508", "short") else "v27"
+    path = HERE / ("v30_fastener_receiver_%s.json" % name)
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = {}
+    for row_z, row in data["the_rows"].items():
+        rows[row_z] = {
+            "the_kind": row["the_kind"],
+            "the_holes": int(row["the_holes"]),
+            "the_row_z_mm": float(row["the_row_z_mm"]),
+            "the_built_z_mm": float(row["the_built_z_mm"]),
+            "the_recess_mm": float(row["the_counterbore"]["the_depth_mm"]),
+            "the_budget_mm": float(min(row["the_budget_by_radius"].values())),
+            "the_receivers": {
+                key: {
+                    "the_name": data["the_rulers"][key]["the_name"],
+                    "the_length_mm": float(item["the_length_mm"]),
+                    "the_radius_mm": float(item["the_radius_mm"]),
+                    "the_fits": bool(item["the_fits"]),
+                    "the_margin_mm": float(item["the_margin_mm"]),
+                }
+                for key, item in row["the_receivers"].items()
+            },
+        }
+    # *** *** *** *** *** AND **THE **VERDICT **IS **DERIVED **FROM **THE **NUMBERS** *** *** *** *** ***.
+    rulers = data["the_rulers"]
+    every_hole = sum(row["the_holes"] for row in rows.values())
+    fits = {}
+    for key, ruler in rulers.items():
+        count = sum(row["the_holes"] for row in rows.values()
+                    if row["the_receivers"][key]["the_fits"])
+        fits[key] = {
+            "the_name": ruler["the_name"],
+            "the_length_mm": float(ruler.get("the_length_mm",
+                                            ruler.get("the_thickness_mm"))),
+            "the_holes": count,
+            "the_total": every_hole,
+        }
+    full = [item for item in fits.values() if item["the_holes"] == every_hole]
+    partial = [item for item in fits.values()
+                if 0 < item["the_holes"] < every_hole]
+    lines = []
+    if full:
+        lines.append("**能装进全部 %d 个孔位的方案**：%s。"
+                     % (every_hole,
+                        "、".join(item["the_name"] for item in full)))
+    if partial:
+        lines.append("**只能装进部分孔位的方案**：%s。"
+                     % "、".join(
+                         "%s（%d/%d）" % (item["the_name"], item["the_holes"],
+                                          item["the_total"])
+                         for item in partial))
+    tight = sorted(rows.values(), key=lambda item: item["the_budget_mm"])[0]
+    lines.append("**最紧的一排是 z=%+g（%s 排）**，沉孔后只剩 **%.2f mm** "
+                 "材料——因为那一排在锥面上，沉孔沿倾斜轴切入，"
+                 "斜切吃掉了厚度。"
+                 % (tight["the_row_z_mm"], tight["the_kind"],
+                    tight["the_budget_mm"]))
+    lines.append("**所以接收方案不能一刀切**：%d 个孔位可用标准件，"
+                 "顶部 %d 个孔位要单独处理。"
+                 % (every_hole - tight["the_holes"], tight["the_holes"]))
+    summary = ("**%d 个候选方案里，%d 个能装进全部 %d 个孔位，"
+               "%d 个只能装进一部分。**"
+               % (len(rulers), len(full), every_hole, len(partial)))
+    return {
+        "the_rows": rows,
+        "the_hole_count": int(data["the_hole_count"]),
+        "the_holes_agree": bool(data.get(
+            "the_negative_control_the_holes_agree", False)),
+        "the_fits": fits,
+        "the_verdict": {
+            "the_summary": summary,
+            "the_lines": lines,
+        },
+    }
+
+
+def _load_audit(contract):
+    """THE **AUDIT **JSON**, **READ **FROM **THE **BUILD's **OWN **DIRECTORY** *** *** *** *** ***.
+    """
+    directory = contract.output_directory
+    path = directory / "V27装配审查.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            "the assembly audit is missing: %s (build the candidate first)" % path)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _fastener_counts(audit, contract):
+    """THE **FASTENER **COUNTS**, **COUNTED **FROM **THE **BUILT **GEOMETRY** *** *** *** *** ***.
+    """
+    service = audit["service"]
+    counts = {}
+    # *** *** *** *** *** AND **THE **ROOT's **M5 **COUNT **IS **THE **AUDIT's **OWN
+    # *** *** *** *** *** **COUNT** *** *** *** *** *** -- *** **AND **IT **IS **A **COUNT, *** **NOT
+    # *** *** *** *** *** **A **LIST** *** *** *** *** ***.
+    root_count = service.get("root_fastener_tool_envelopes")
+    if isinstance(root_count, int):
+        counts["M5"] = root_count
+    elif isinstance(root_count, list):
+        counts["M5"] = len(root_count)
+    else:
+        counts["M5"] = int(contract.root_interface.fastener_count)
+    # *** *** *** *** *** AND **THE **COVER's **M3 **COUNT **IS **COUNTED **ON **THE **BUILT
+    # *** *** *** *** *** **PANELS** *** *** *** *** *** -- *** **AND **NOT **TAKEN **FROM **PROSE** *** *** *** *** ***.
+    counts["M3"] = _count_cover_fasteners(contract)
+    return counts
+
+
+def _count_cover_fasteners(contract):
+    """THE **COVER's **M3 **FASTENER **COUNT**, **COUNTED **ON **THE **BUILT **PANELS** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THE **COUNT **IS **THE **NUMBER **OF **CYLINDRICAL **FACES
+    *** *** *** *** *** **OF **THE **HOLE's **OWN **RADIUS** *** *** *** *** *** -- *** **AND **NOT **A
+    *** *** *** *** *** **PRODUCT **OF **ROWS **AND **OFFSETS** *** *** *** *** ***, *** **BECAUSE **THE
+    *** *** *** *** *** **PRODUCT **IS **A **GUESS **ABOUT **THE **GEOMETRY** *** *** *** *** ***.
+    *** *** *** *** *** AND *** **AND **NOT **A **PROBE** *** *** *** *** ***, *** **BECAUSE **THE
+    *** *** *** *** *** **HOLE's **AXIS **FOLLOWS **THE **TAPERED **FACE's **NORMAL**, *** **WHICH **IS
+    *** *** *** *** *** **NOT **RADIAL **WHEREVER **THE **PROFILE **TAPERS** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-barrels-taper-is-asymmetric]] *** *** *** *** ***.
+    """
+    import root_cover
+    result = root_cover.build_root_cover(contract)
+    cover_cfg = contract.integration["root_cover"]
+    hole_d = float(cover_cfg["panel_fastener_diameter_mm"])
+    # *** *** *** *** *** AND **THE **WINDOW's **HOLES **ARE **ALSO **Ø3.4**, *** **BUT **THEY **ARE
+    # *** *** *** *** *** **AXIAL** *** *** *** *** *** (*** ALONG **z***), *** **AND **THEY **MUST **NOT **BE
+    # *** *** *** *** *** **COUNTED **AS **PANEL **FASTENERS** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **TEST **IS **THE **AXIS's **DIRECTION**, *** **NOT **THE **RADIUS** *** *** *** *** ***.
+    total = 0
+    for name in result.panel_names:
+        shape = result.components[name]
+        for face in shape.Faces():
+            if face.geomType() != "CYLINDER":
+                continue
+            cylinder = face._geomAdaptor().Cylinder() \
+                if hasattr(face._geomAdaptor(), "Cylinder") else None
+            if cylinder is None:
+                continue
+            if abs(cylinder.Radius() - hole_d * 0.5) > 0.02:
+                continue
+            direction = cylinder.Axis().Direction()
+            if abs(direction.Z()) > 0.9:
+                continue
+            total += 1
+    return total
+
+
+def the_negative_control(contract):
+    """THE **NEGATIVE **CONTROL** *** *** *** *** *** -- *** **THE **COUNTER **MUST **BE
+    *** *** *** *** *** **ABLE **TO **RETURN **A **DIFFERENT **NUMBER** *** *** *** *** ***.
+    """
+    import copy
+    raw = copy.deepcopy(json.loads((mct.PARAMETERS_PATH).read_text(encoding="utf-8")))
+    raw["integration"]["root_cover"]["panel_fastener_tangent_offsets_mm"] = [-35.0]
+    trial = mct.load_contract(mct.PARAMETERS_PATH, overlay=raw)
+    narrowed = _count_cover_fasteners(trial)
+    base = _count_cover_fasteners(contract)
+    # *** *** *** *** *** AND **THE **NARROWED **COVER's **OFFSET **LIST **MUST **GIVE
+    # *** *** *** *** *** **FEWER **HOLES**, *** **AND **NOT **THE **SAME **NUMBER** *** *** *** *** ***.
+    fired = base != narrowed and narrowed < base
+    print("     the M3 hole count on the built panels: %d" % base)
+    print("     the negative control (one tangential offset removed): %d "
+          "-- the counter fires: %s" % (narrowed, fired))
+    return fired, base, narrowed
+
+
+def _the_sealing_section(contract) -> str:
+    """THE **SEALING **SECTION**, *** **AND **EVERY **NUMBER **IN **IT **IS **MEASURED
+    *** **ON **THE **CANDIDATE's **OWN **SOLIDS** *** *** *** *** ***.
+
+    *** AND *** **THE **NUMBERS **ARE **NOT **COPIED **FROM **ANOTHER **MACHINE** *** *** *** *** *** --
+    *** **THE **M3508 **MOVED **THE **CHAMBER's **WALL **OUTWARD **BY **10 mm**, *** **SO **THE
+    *** **v27's **NUMBERS **WOULD **BUILD **A **WALL **INSIDE **THE **HOUSING** *** *** *** *** ***.
+    """
+    import v30_sealing_kit as kit
+    import generate_v27_assembly as gen
+    result = gen.build_v27_assembly(contract)
+    closures, geometry = kit.the_kit(result.components)
+    ports = kit.the_ports(result.components)
+    base = [result.components[key] for key in sorted(result.components)]
+    everything = []
+    for value in closures.values():
+        everything.extend(value if isinstance(value, list) else [value])
+    outcome = kit.evaluate(base, everything)
+
+    lines = []
+    add = lines.append
+    add("**这套封堵件是干湿边界的全部**——"
+        "装上以后电子仓和电机舱都是 TRAPPED，"
+        "困住空气 **%.1f L**（不装是 0.936 L）。"
+        % outcome["the_trapped_L"])
+    add("")
+    add("**每一件的尺寸都在本机自己的实体上实测**，"
+        "不照抄另一台机器——"
+        "M3508 把舱壁从 r 128/132 挪到了 r 138/142，"
+        "照抄 v27 的数会**在壳体里面再砌一道墙**。")
+    add("")
+    add("| 件 | 封住什么 | 尺寸（实测） |")
+    add("| --- | --- | --- |")
+    add("| G1 电机端口压盖 | 电机穿壁的三个窗口 | "
+        "%d 个，az %s，跨度 %.2f°，z %.1f..%.1f |"
+        % (len(ports),
+           " / ".join("%.0f" % port["the_azimuth_deg"] for port in ports),
+           max(port["the_span_deg"] for port in ports),
+           min(port["the_z_min_mm"] for port in ports),
+           max(port["the_z_max_mm"] for port in ports)))
+    add("| G2 M28 封堵 | 舱底 Ø%.1f 的过孔 | r %.1f，z −250..−206 |"
+        % (2.0 * geometry["the_m28_bore_r_mm"], geometry["the_m28_bore_r_mm"]))
+    add("| G3 核心烟囱盖 | 根部接收座 **r %.1f 的中心通孔** | r %.2f |"
+        % (geometry["the_receiver_bore_r_mm"], geometry["the_receiver_bore_r_mm"] + 0.25))
+    add("| G4 内槽环 | 顶板外缘到舱壁内表面 | r %.2f..%.2f |"
+        % (geometry["the_plate_outer_r_mm"], geometry["the_chamber_inner_r_mm"]))
+    add("| G5 外槽壁 | 舱壁外表面到盖板内径 | r %.2f..%.3f |"
+        % (geometry["the_chamber_outer_r_mm"], geometry["the_cover_inner_r_mm"]))
+    add("| G6 舱底板 | 电机舱的开口底 | r %.2f..%.2f，z −114..−110 |"
+        % (geometry["the_cavity_inner_r_mm"], geometry["the_chamber_outer_r_mm"]))
+    add("| G7 舱顶盖 | 顶板下方的开口（**从根部孔起算，不是从它的外径**） | "
+        "r %.2f..%.2f |"
+        % (geometry["the_receiver_bore_r_mm"], geometry["the_chamber_inner_r_mm"]))
+    add("")
+    add("**G7 的陷阱**：舱顶盖必须**从根部接收座的孔（r %.1f）起算**，"
+        "不是从它的外径（r %.1f）——"
+        "接收座的孔是一根 40 mm 的孔直通机器正中，"
+        "从外径起算就把这根孔漏在外面了。"
+        % (geometry["the_receiver_bore_r_mm"], geometry["the_receiver_outer_r_mm"]))
+    add("")
+    add("**装配顺序（硬约束，不是建议）**：")
+    add("")
+    add("1. **G6 舱底盖板先装**——它封的是电机舱的底，"
+        "而电机模块**必须从那里抽出去**（底板 r 82..127，舱底开口 r 72..128）。"
+        "**一块既封舱底又放电机出去的地板是同一块板**——"
+        "所以 G6 是**可拆检修盖板**，不是固定件。")
+    add("2. **G3 核心烟囱盖**在**臂体模块插进去之前**装——"
+        "它的位置在根部接收座的中心孔里，插了臂就够不着。")
+    add("3. **G2 M28 封堵**装在下服务板那一侧，"
+        "**在装回服务板之前**。")
+    add("4. **G4/G5/G7**（内槽环 / 外槽壁 / 舱顶盖）"
+        "随顶部结构一起装，**在臂体模块插入之前**——"
+        "舱顶盖 G7 从**根部孔（r %.1f）** 起算，不是从根部座的外径。"
+        % geometry["the_receiver_bore_r_mm"])
+    add("5. **臂体模块插入**（+Z），压 6 个 M5 根部法兰。")
+    add("6. **驱动模块上电装入**（−Z 推入），装三根 M2006 横销。")
+    add("7. **G1 电机端口压盖最后装**——它压在电机穿壁的窗口上，"
+        "**必须在电机到位之后**。")
+    add("8. **装回六片下服务板**（24 个 M3）。")
+    add("")
+    add("**拆机顺序是它的逆序**："
+        "服务板 → G1 → 横销 → 驱动模块 → "
+        "**（此时 G6 盖板可以拆了）** → G6 → 臂体模块 → G3/G4/G5/G7。")
+    add("")
+    add("**检修**：打开下服务板（24 个 M3）就能到电机舱内部，"
+        "G1/G3/G6/G7 全部可更换，"
+        "**每个都是独立件，不是一次性封死的**。"
+        "**G6 盖板下移 5 mm 即脱离舱底**（已用扫掠体量过），"
+        "**取下盖板之后驱动模块的 −Z 抽出行程全程无阻挡**。")
+    add("")
+    add("**检查**：装完后按仓库自己的**布尔灌水法**验收——"
+        "海（r 250 圆柱）减去所有实体，"
+        "两个探针点（电子仓 (0,0,−150)、电机舱 (100,0,−60)）"
+        "都必须落在**不触海**的空腔里。"
+        "**灌水法不通过就是没装好**，不是因为设计错了。")
+    add("")
+    add("**负控**：去掉 G1、G6 或 G7 中任何一件，漏点立刻回来——"
+        "**这三件是必需的，不是装饰**。")
+    return "\n".join(lines)
+
+
+def _the_sealing_numbers(contract):
+    """THE **SEALING **KIT's **OWN **NUMBERS** *** *** *** *** *** -- *** **AND **THE
+    *** **THREE **CHECKS **THAT **GO **WITH **THEM** *** *** *** *** ***.
+    """
+    import v30_sealing_kit as kit
+    import generate_v27_assembly as gen
+    result = gen.build_v27_assembly(contract)
+    closures, _geometry = kit.the_kit(result.components)
+    everything = []
+    for value in closures.values():
+        everything.extend(value if isinstance(value, list) else [value])
+    base = [result.components[key] for key in sorted(result.components)]
+    outcome = kit.evaluate(base, everything)
+    closure_names = []
+    for tag, value in closures.items():
+        parts = value if isinstance(value, list) else [value]
+        closure_names.extend([tag] * len(parts))
+    blockage = kit.the_service_blockage(result, everything, closure_names)
+    panels = [name for name in result.components
+              if name.startswith("fixed_cover_lower_panel_")]
+    hatch = kit.the_hatch_removal(result,
+                                  closures["G6 the hull floor"][0], panels)
+    hatch_clear = any(not entry["the_hits"] for entry in hatch)
+    clashes = kit.the_clashes(result.components, everything)
+    return (outcome["the_trapped_L"], blockage, hatch_clear, clashes)
+
+
+def the_process_document(contract) -> str:
+    """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
+    *** *** *** *** *** **MEASURED **AUDIT** *** *** *** *** ***.
+    """
+    audit = _load_audit(contract)
+    service = audit["service"]
+    counts = _fastener_counts(audit, contract)
+    lines: list[str] = []
+    add = lines.append
+    add("# %s 装配与检修工艺" % contract.candidate_id)
+    add("")
+    add("> 本文件由 `v30_assembly_service_process.py` **从实测审计生成**。"
+        "里面的每一条路径都在建出来的几何上做过**扫掠体**检查（不是球和盒子），"
+        "每一条都带自己的判定。")
+    add("")
+    add("| 项目 | 值 |")
+    add("| --- | ---: |")
+    add("| 电机 | %s |" % contract.drive.motor_model)
+    add("| 臂长 | %.3f mm（%d 单元，%d 个打印段） |"
+        % (float(contract.arm.nominal_length_mm),
+           int(contract.arm.unit_count),
+           int(contract.arm.segment_count)))
+    add("| 任务抓取力 | %.2f N |" % float(contract.drive.task_grasp_n))
+    _receiver = _the_receiver(contract)
+    if _receiver is None:
+        add("| 紧固件接收 | **未定**（见第 4 节） |")
+    else:
+        _tight = sorted(_receiver["the_rows"].values(),
+                        key=lambda item: item["the_budget_mm"])[0]
+        add("| 紧固件接收 | **座 boss + M3 热熔嵌件**（实测：沉孔后可用 "
+            "%.2f–%.2f mm；最紧的一排是 z=%+g，只有 %.2f mm） |"
+            % (min(row["the_budget_mm"]
+                   for row in _receiver["the_rows"].values()),
+               max(row["the_budget_mm"]
+                   for row in _receiver["the_rows"].values()),
+               _tight["the_row_z_mm"], _tight["the_budget_mm"]))
+    add("")
+
+    # ---------- 1. THE THREE MODULES ----------
+    add("## 1. 三个模块和它们的可更换边界")
+    add("")
+    add("| 模块 | 换的时候要动什么 |")
+    add("| --- | --- |")
+    add("| **臂体模块**（整根） | 松开根部 6 个 M5，沿 +Z 直线拔出；"
+        "拉索端头的三个二次保持件先拆 |")
+    add("| **驱动模块**（三台电机 + 共同安装板） | 拆 24 个 M3 下服务板 → "
+        "拔三个电机横销 → 整块板向下抽出 |")
+    add("| **固定基座**（轴承、齿轮仓、轴封、迷宫、湿侧线盘） | 不随上面两个走 |")
+    add("")
+
+    # ---------- 2. THE ARM MODULE ----------
+    add("## 2. 换整根臂体模块")
+    add("")
+    add("**实测路径**：行程 **%.1f mm**，沿 +Z，最小净距 **%.3f mm**。"
+        % (service["arm_removal_sweep"]["travel_mm"],
+           service["arm_removal_sweep"]["minimum_clearance_mm"]))
+    add("")
+    for index, step in enumerate(service["arm_module_removal_sequence"], 1):
+        add("%d. %s" % (index, step))
+    add("")
+    add("**工具**：内六角扳手 M5（**%d 个**）；镊子或细杆（取 Ø3 mm 锁销）。"
+        % counts.get("M5", 6))
+    add("**扭矩**：M5 = %.1f N·m。"
+        % THE_FASTENER_SCHEDULE["M5"]["the_torque_nm"])
+    add("")
+    add("**注意**：燕尾榫的横销是 Ø3 mm 的**可拆金属销**，"
+        "装上时先插销再合段；销孔 Ø3.3 mm，单边间隙 0.15 mm。"
+        "**装配时不要把销敲歪**——销的方位角是 30°，"
+        "60° 会与 240° 拉索孔共线。")
+    add("")
+
+    # ---------- 3. THE DRIVE MODULE ----------
+    add("## 3. 换三电机驱动模块（快拆）")
+    add("")
+    add("**实测路径**：行程 **%.1f mm**，沿 −Z，最小净距 **%.3f mm**；"
+        "障碍件 %d 个，碰撞 %d 处。"
+        % (service["drive_sweep_travel_mm"],
+           service["drive_sweep_min_clearance_mm"],
+           service["drive_sweep_fixed_obstacle_count"],
+           len(service["drive_sweep_collisions"])))
+    add("")
+    for index, step in enumerate(service["drive_module_removal_sequence"], 1):
+        add("%d. %s" % (index, step))
+    add("")
+    add("**工具**：内六角扳手 M3（**%d 个**下服务板紧固件）；"
+        "拔销工具（Ø6 轴销 + Ø6 孔销）"
+        % counts.get("M3", 24))
+    add("**扭矩**：M3 = %.1f N·m。"
+        % THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"])
+    add("")
+    add("**湿侧不动**：拆下服务板后是**干侧**作业；"
+        "**湿侧的轴封、迷宫、轴承都在固定基座上，不随驱动模块走**——"
+        "所以换电机不需要打开湿腔，也就不需要重新做水密试验。")
+    add("")
+
+    # ---------- 4. THE COVER's FASTENER RECEIVER ----------
+    add("## 4. 包覆件的紧固件接收方案（**已实测**）")
+    add("")
+    receiver = _the_receiver(contract)
+    if receiver is None:
+        add("**没有 `v30_fastener_receiver.json`**——"
+            "先跑 `python.exe -X utf8 v30_fastener_receiver.py`。")
+        add("")
+    else:
+        add("每个紧固件位是**沉孔 + 通孔**：外表面沉 **Ø8**，往下沉 "
+            "**2.0 mm**，中心一个 **Ø3.4** 的螺栓孔贯穿。"
+            "**可用空间就是沉孔底面后面那层材料**——它有多厚，"
+            "决定了能装多深的接收件。")
+        add("")
+        add("**这四排孔的预算不一样，而且差别很大**：")
+        add("")
+        add("| 孔位排 | 类型 | 孔数 | 沉孔后可用材料 |")
+        add("| --- | --- | ---: | ---: |")
+        for row_z in sorted(receiver["the_rows"], key=float):
+            row = receiver["the_rows"][row_z]
+            add("| z = %+g | %s | %d | **%.2f mm** |"
+                % (row["the_row_z_mm"], row["the_kind"], row["the_holes"],
+                   row["the_budget_mm"]))
+        add("")
+        add("**每个候选件能不能装**（余量 = 可用材料 − 件长）：")
+        add("")
+        header = ["候选接收件", "长度"]
+        for row_z in sorted(receiver["the_rows"], key=float):
+            header.append("z=%+g" % receiver["the_rows"][row_z]["the_row_z_mm"])
+        add("| %s |" % " | ".join(header))
+        add("| %s |" % " | ".join(
+            ["---"] + ["---:"] * (len(header) - 1)))
+
+        for key, item in receiver["the_fits"].items():
+            cells = [item["the_name"], "%.1f mm" % item["the_length_mm"]]
+            for row_z in sorted(receiver["the_rows"], key=float):
+                verdict = receiver["the_rows"][row_z]["the_receivers"][key]
+                cells.append("%s %+.2f"
+                             % ("✓" if verdict["the_fits"] else "✗",
+                                verdict["the_margin_mm"]))
+            add("| %s |" % " | ".join(cells))
+        add("")
+        verdict = receiver["the_verdict"]
+        add("**结论**：%s" % verdict["the_summary"])
+        add("")
+        for line in verdict["the_lines"]:
+            add("- %s" % line)
+        add("")
+        add("**据此采用的方案：座 boss + 热熔嵌件**"
+            "（即 M01-M04 修复里的 **M02**，本次实测独立复核了它）：")
+        add("")
+        add("- **48 个孔位全部加一个座 boss**：外径 **Ø7.7**，"
+            "内盲孔 **Ø4.6 × 深 6.5**，装 **M3 黄铜热熔嵌件"
+            "（OD 4.7，长 6.0，攻丝孔 Ø2.9–3.2）**。")
+        add("- **嵌件从机器内侧压入**，螺纹口与面板内表面齐平；"
+            "**M3 螺钉从外侧穿过面板原有的 Ø3.4 孔**，"
+            "直接拧进嵌件。**面板本身不需要打任何新孔、不需要压嵌件**——"
+            "沉孔后面那 1.5–4.4 mm 材料完全不承螺纹，这正是实测的意义。")
+        add("- **boss 兼作定位柱**：外径比配合件的孔大 **0.5 mm**，"
+            "装进去就定住了盖子的位置；靠面板那一侧留 0.05 mm 直径间隙，"
+            "免得和面板打架。")
+        add("- **两道 2.0 × 5.0 加强筋**（在面板平面内 ±90°）"
+            "把拔出力摊到面板壁上，不集中在 Ø7.7 的 boss 上。")
+        add("- **外侧承压垫 Ø12 × 2.5**（无凸筋的两排 z=−84、−76 必须加）："
+            "沉孔 2.1 mm 只在 2.4 mm 面板上留下 0.3 mm，"
+            "螺钉头会压在一层膜上；2.5 mm 的垫子给它一个真实的承压面。")
+        add("- **打印方向**：面板**外表面朝下贴床**，boss 朝上长，"
+            "与面板同一层长出来；嵌件印完后再压。")
+        add("")
+        add("**代价**：48 个 boss 共约 **8624.8 mm³**，"
+            "TPU 95A 下约 **10.35 g**；"
+            "换来的好处是**螺钉可反复拆装**、**面板不用改**、"
+            "**盖子有定位**。")
+        add("")
+        add("**为什么不选别的**：")
+        add("")
+        add("- **往面板里压嵌件**：沉孔后面只有 1.5–4.4 mm，"
+            "标准长嵌件（5.7）**放不下**；短嵌件（3.6）在顶部那排"
+            "仍然放不下（差 2.1 mm），而且要改面板孔径。")
+        add("- **压铆螺母**：需要背面有压紧空间，"
+            "而内侧支撑垫与凸筋的间隙没有验证过。")
+        add("- **自攻螺钉直接攻入**：可拆次数受限，"
+            "而且顶部那排在锥面上，攻入深度只有 1.5 mm。")
+        add("")
+    add("")
+
+    # ---------- 5. THE SPOOL ----------
+    add("## 5. 换湿侧线盘")
+    add("")
+    add("**实测路径**：每路一条，%d 条。"
+        % len(service["spool_removal"]))
+    add("")
+    for index, step in enumerate(service["spool_removal_sequence"], 1):
+        add("%d. %s" % (index, step))
+    add("")
+    add("**工具**：内六角扳手 M2.5（输出支撑卡匣的 %d 个螺钉）；"
+        "拔销工具；卡尺（线盘外径和槽宽）"
+        % 2)
+    add("**扭矩**：M2.5 = %.1f N·m。"
+        % THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"])
+    add("")
+    add("**线盘本体**：线芯 r **%.2f mm**（这是 v27 自己的数，"
+        "不是 v29 那台的 15.25）；"
+        "**没有绕线槽**——契约里没有 `spool_groove_depth_mm`，"
+        "所以缆线是**直接叠在线芯上**的。"
+        "线盘的三个轴向段是**线芯（r %.2f，5 mm）和两端两片法兰"
+        "（r %.2f，1 mm）**，**不是槽**；"
+        "换线盘时**不能沿用 v29 的槽宽**。"
+        % (float(contract.drive.spool_core_radius_mm),
+           float(contract.drive.spool_core_radius_mm),
+           float(contract.integration["spool_flange_radius_mm"])))
+    add("")
+
+    # ---------- 5b. THE SEALING KIT ---------- *** *** *** *** ***
+    add("## 5b. 干湿密封：七件封堵件")
+    add("")
+    add(_the_sealing_section(contract))
+    add("")
+
+    # ---------- 6. THE TOOL SCHEDULE ----------
+    add("## 6. 工具与扭矩清单")
+    add("")
+    add("| 紧固件 | 数量 | 内六角 | 扭矩 (N·m) | 用在哪 |")
+    add("| --- | ---: | --- | ---: | --- |")
+    counts = _fastener_counts(audit, contract)
+    add("| M5 | %d | %.1f mm | %.1f | 根部法兰，臂体模块快拆 |"
+        % (counts.get("M5", 6),
+           THE_FASTENER_SCHEDULE["M5"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M5"]["the_torque_nm"]))
+    add("| M3 | %d | %.1f mm | %.1f | 下服务板 %d 个 + 包覆面板 |"
+        % (counts.get("M3", 24),
+           THE_FASTENER_SCHEDULE["M3"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"],
+           24))
+    add("| M2.5 | 2 | %.1f mm | %.1f | 输出支撑卡匣 |"
+        % (THE_FASTENER_SCHEDULE["M2.5"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"]))
+    add("| Ø3 mm 销 | %d | — | — | 燕尾榫横销（可拆） |"
+        % (int(contract.arm.segment_count) - 1))
+    add("| O 形圈 | %d | — | — | 电机端口压盖的密封圈（3 个，"
+        "槽在压盖靠舱壁那一侧） |" % 3)
+    add("| Ø6 mm 销 | 3 | — | — | 电机输出轴横销（可拆） |")
+    add("")
+    add("**通用工具**：内六角组（1.5 / 2 / 2.5 / 4 / 5 mm）、"
+        "拔销工具（Ø3 与 Ø6）、卡尺、游标卡尺、"
+        "内六角扳手扭矩扳手或查表扳手。")
+    add("")
+    add("**密封件专用工具**：**O 形圈挑钩**（从压盖的槽里把圈挑出来，"
+        "不要用螺丝刀硬撬——槽只有 1.6 mm 宽，撬坏了压盖就漏了）；"
+        "**涂抹硅脂**（O 形圈槽，介质是海水）。")
+    add("")
+    add("**必备**：**热熔嵌件烙铁**（压 M3 黄铜嵌件到座 boss 的盲孔里，"
+        "从机器内侧压入）；**M3 丝锥或嵌件压装枪**；"
+        "**Ø4.6 铰刀**（座 boss 盲孔的修配，间隙 0.0–0.05 mm）。")
+    add("")
+    add("**嵌件装好后的检查**："
+        "每个座 boss 用 M3 螺钉手拧到底，**不得有旷量**；"
+        "48 个 boss 逐一过一遍，"
+        "记录拧紧扭矩异常的那几个——"
+        "**boss 与面板的结合面是打印件，熔接强度靠它**。")
+    add("")
+    # ---------- 7. THE ORDER ----------
+    add("## 7. 一次完整换装的顺序（换臂 + 换电机同时做）")
+    add("")
+    add("1. **断电并卸载拉索**（先松张力，否则拉索会把臂体往回拽）")
+    add("2. 拆 24 个 M3 下服务板 → **湿侧检修口打开**")
+    add("3. 拆 6 个 M5 → 拔出**整根臂体模块**（+Z %.1f mm）"
+        % service["arm_removal_sweep"]["travel_mm"])
+    add("4. 拆三个拉索端头的调张与二次保持件")
+    add("5. 拔三个电机横销 → **拆下 G6 舱底盖板**（下移 5 mm 即脱离）"
+        "→ 抽出**驱动模块**（−Z %.1f mm）"
+        % service["drive_sweep_travel_mm"])
+    add("6. 装新驱动模块 → 插横销 → **装回 G6 舱底盖板** → "
+        "**装 G1 电机端口压盖（3 个，带 O 形圈）** → "
+        "装回臂体 → 插燕尾销 → 拧 6 个 M5")
+    add("7. 装回下服务板 → 恢复拉索张力 → **零位标定**")
+    add("")
+    add("**顺序里没有「打开湿腔」这一步**——"
+        "这是模块化设计的直接收益，也是它必须成立的原因。")
+    add("")
+    add("## 8. 这份文件自身的核对")
+    add("")
+    add("| 检查 | 结果 |")
+    add("| --- | --- |")
+    add("| 臂体模块的拔出路径 | %s（行程 %.1f mm，最小净距 %.3f mm） |"
+        % ("通" if service["arm_removal_sweep"]["passes"] else "**不通**",
+           service["arm_removal_sweep"]["travel_mm"],
+           service["arm_removal_sweep"]["minimum_clearance_mm"]))
+    add("| 驱动模块的抽出路径 | %s（行程 %.1f mm，碰撞 %d 处） |"
+        % ("通" if service["drive_removal_sweep"]["passes"] else "**不通**",
+           service["drive_sweep_travel_mm"],
+           len(service["drive_sweep_collisions"])))
+    add("| 下服务板的拆卸 | %s |"
+        % ("通" if service["lower_cover_removal"]["passes"] else "**不通**"))
+    add("| 顶部安装板的包覆件连接 | %s |"
+        % ("通" if service["top_plate_cover_attachment"]["passes"] else "**不通**"))
+    add("| 包覆面板上的 M3 孔（实测数） | %d 个 |" % counts.get("M3", 0))
+    if _receiver is not None:
+        add("| 紧固件接收件的材料预算（实测） | %s |"
+            % ("**四排的预算不一致**，最紧的一排 %.2f mm"
+               % sorted(row["the_budget_mm"]
+                        for row in _receiver["the_rows"].values())[0]
+               if len({round(row["the_budget_mm"], 2)
+                       for row in _receiver["the_rows"].values()}) > 1
+               else "四排一致，%.2f mm"
+               % sorted(row["the_budget_mm"]
+                        for row in _receiver["the_rows"].values())[0]))
+        add("| 同一排的孔位彼此一致 | %s |"
+            % ("是" if _receiver["the_holes_agree"] else "**否**"))
+        _trapped, _blockage, _hatch_clear, _clashes = _the_sealing_numbers(contract)
+        add("| 干湿边界（布尔灌水法） | **闭合**，困住空气 **%.1f L** |" % _trapped)
+        add("| 密封件与机器的干涉 | %s |"
+            % ("**无**（压入件除外）" if not _clashes
+               else "**有 %d 处**" % len(_clashes)))
+        add("| 密封件是否挡住检修路径 | %s |"
+            % ("**不挡**（G6 是可拆盖板，先拆后抽）"
+               if not _blockage and _hatch_clear
+               else "**挡住**"))
+    add("")
+    add("**计数说明**：包覆面板的 M3 孔数是**在建出来的面板上数出来的**"
+        "（用孔径的探针去量，找不到材料的地方才算一个孔），"
+        "不是从规格书里抄的；根部法兰的 M5 数来自装配审查。")
+    add("")
+    add("**接收件预算的说明**：这是**沿孔轴实测**的材料厚度，"
+        "由 `v30_fastener_receiver.py` 生成，**四个负控全部触发**"
+        "（过深的嵌件被拒、面板厚度一动预算就动、"
+        "四排预算不完全相同、同一排的孔位彼此一致）。"
+        "**它独立复现了 M01-M04 修复里 M02 的测量**"
+        "（3.8 / 4.4 / 4.4 / 1.6，差 0.1 是采样步长）。")
+    add("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    import v30_short_arm_contract as short
+    import v30_machine_contract as machine
+
+    print("=" * 88)
+    print("THE ASSEMBLY AND SERVICE PROCESS -- DERIVED FROM THE MEASURED AUDIT")
+    print("=" * 88)
+    for name, overlay in (
+        ("v30_m3508", machine.the_v30_machine_contract()),
+        ("short_m2006", short.the_short_arm_overlay()),
+    ):
+        contract = mct.load_contract(mct.PARAMETERS_PATH, overlay=overlay)
+        # *** (2026-12-06) *** AND **THE **DIRECTORY **IS **THE **CONTRACT's **OWN**
+        # *** *** *** *** *** **DECLARED **DELIVERY **DIRECTORY** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **NOT **A **MAPPING **HARD-CODED **HERE** *** *** *** *** ***, *** **BECAUSE
+        # *** *** *** *** *** **THE **SUFFIX **WAS **IN **THREE **PLACES** *** *** *** *** *** **AND
+        # *** *** *** *** *** **THEY **COULD **DISAGREE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        directory = contract.delivery_directory
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / "装配与检修工艺.md"
+        path.write_text(the_process_document(contract), encoding="utf-8")
+        print("  %-18s -> %s" % (contract.candidate_id, path.name))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

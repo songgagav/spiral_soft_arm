@@ -1,0 +1,133 @@
+{
+  "the_ok": false,
+  "the_n_checks": 1,
+  "the_n_failures": 1,
+  "the_self_check": [
+    {
+      "the_check": "this file records the SUPERSEDED artefacts of this delivery directory",
+      "the_expect": "the artefacts are void",
+      "the_got": "the artefacts are void",
+      "the_pass": false
+    }
+  ],
+  "the_void": true,
+  "the_void_reason": "THIS FILE RECORDS THE SUPERSEDED ARTEFACTS. IT IS A VOID RECORD, NOT A DELIVERABLE, AND IT MUST NOT BE COUNTED AS ONE.",
+  "the_void_by": "来源与SHA256.csv",
+  "the_candidate": "V27-1M-M3508",
+  "the_live_files": 30,
+  "the_void_files": 20,
+  "the_superseded_files": [
+    {
+      "the_name": "SpiRobs_v27_1m_四段臂体模块.step",
+      "the_bytes": 7223711
+    },
+    {
+      "the_name": "SpiRobs_v27_1m模块化总装.step",
+      "the_bytes": 15756673
+    },
+    {
+      "the_name": "SpiRobs_v27_M2006三电机驱动模块.step",
+      "the_bytes": 312194
+    },
+    {
+      "the_name": "SpiRobs_v27_M3508三电机驱动模块.step",
+      "the_bytes": 312194
+    },
+    {
+      "the_name": "SpiRobs_v27_固定传动密封基座.step",
+      "the_bytes": 6822240
+    },
+    {
+      "the_name": "SpiRobs_v27_开放式六边形包覆附件.step",
+      "the_bytes": 3911471
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段01_单元01-04.stl",
+      "the_bytes": 5304784
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段01_单元01-05.step",
+      "the_bytes": 601225
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段01_单元01-05.stl",
+      "the_bytes": 5526584
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段02_单元04-07.stl",
+      "the_bytes": 870684
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段02_单元05-10.step",
+      "the_bytes": 872602
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段02_单元05-10.stl",
+      "the_bytes": 1312884
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段03_单元07-12.stl",
+      "the_bytes": 1311484
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段03_单元10-18.step",
+      "the_bytes": 1306321
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段03_单元10-18.stl",
+      "the_bytes": 1964984
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段04_单元12-20.stl",
+      "the_bytes": 1868584
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段04_单元18-42.step",
+      "the_bytes": 3733981
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段04_单元18-42.stl",
+      "the_bytes": 5449884
+    },
+    {
+      "the_name": "SpiRobs_v27_打印段05_单元20-42.stl",
+      "the_bytes": 5008884
+    },
+    {
+      "the_name": "V27_M2006传动密封剖视.png",
+      "the_bytes": 276850
+    }
+  ],
+  "the_live_file_names": [
+    "README.md",
+    "README.md",
+    "SpiRobs_1000mm_5段臂体模块.step",
+    "SpiRobs_1000mm模块化总装.step",
+    "SpiRobs_M3508三电机驱动模块.step",
+    "SpiRobs_v27_打印段01_单元01-04.step",
+    "SpiRobs_v27_打印段02_单元04-07.step",
+    "SpiRobs_v27_打印段03_单元07-12.step",
+    "SpiRobs_v27_打印段04_单元12-20.step",
+    "SpiRobs_v27_打印段05_单元20-42.step",
+    "SpiRobs_固定传动密封基座.step",
+    "SpiRobs_开放式六边形包覆附件.step",
+    "V27_M3508传动密封剖视.png",
+    "V27_三模块分解审查.png",
+    "V27_传动系统细节图.png",
+    "V27_六边形包覆附件.png",
+    "V27_包覆件改版前后对比.png",
+    "V27_半透明包覆件总装与拆卸.png",
+    "V27_总装半透明审查.png",
+    "V27_根部快换近景.png",
+    "V27_燕尾榫装配近景.png",
+    "V27_电子仓半透明布局.png",
+    "V27_阶梯护甲外观.png",
+    "V27_顶板包覆固定耳连接细节.png",
+    "V27工程审计.json",
+    "V27打印段导出.json",
+    "V27螺旋参数.json",
+    "V27装配审查.json",
+    "装配与检修工艺.md",
+    "装配与检修工艺.md"
+  ]
+}

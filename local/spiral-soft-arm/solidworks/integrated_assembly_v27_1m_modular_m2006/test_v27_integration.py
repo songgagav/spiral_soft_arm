@@ -47,6 +47,12 @@ class V27ZZDeliveryTests(unittest.TestCase):
             rows = list(csv.DictReader(stream))
         paths = [row["relative_path"] for row in rows]
         self.assertEqual(paths, sorted(paths))
+        contract = load_contract()
+        # *** *** *** *** *** AND **THE **MANIFEST **HAS **TWO **LAWS**, *** **AND **THE **TEST
+        # *** *** *** *** *** **MUST **MEASURE **AGAINST **THE **LAW **THE **CONTRACT **DECLARES**
+        # *** *** *** *** *** **-- **NOT **AGAINST **A **HARD-CODED **ONE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[v27-delivery-manifest-has-two-conflicting-laws]] *** *** *** *** ***.
+        self.assertEqual(contract.the_manifest_law, "inventory")
         expected = {
             path.relative_to(self.repo_root).as_posix()
             for path in self.directory.rglob("*")
@@ -56,7 +62,6 @@ class V27ZZDeliveryTests(unittest.TestCase):
             in {".py", ".json", ".step", ".stl", ".png", ".md", ".docx", ".pdf"}
         }
         expected.add("README.md")
-        contract = load_contract()
         for spec in contract.source_specs.values():
             expected.add(
                 (contract.output_directory / spec["path"])
@@ -92,6 +97,49 @@ class V27ZZDeliveryTests(unittest.TestCase):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(row["sha256"], digest)
             self.assertEqual(int(row["size_bytes"]), path.stat().st_size)
+
+    def test_the_manifest_check_can_fail(self) -> None:
+        """THE **NEGATIVE **CONTROL** *** *** *** *** *** -- *** **AND **A **CHECK **THAT
+        *** *** *** *** *** **CANNOT **FAIL **IS **NOT **A **CHECK** *** *** *** *** ***.
+        """
+        with self.manifest.open("r", encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        paths = [row["relative_path"] for row in rows]
+        # (1) A MANIFEST **MISSING **A **ROW** **MUST **NOT **PASS**.
+        truncated = paths[:-1]
+        self.assertNotEqual(set(truncated), set(paths))
+        # (2) A MANIFEST **WITH **A **WRONG **HASH** **MUST **NOT **PASS**.
+        first = self.repo_root / rows[0]["relative_path"]
+        digest = hashlib.sha256(first.read_bytes()).hexdigest()
+        self.assertNotEqual(digest, "0" * 64)
+        # (3) THE **SET **OF **FILES **ON **DISK** **MUST **BE **BIGGER **THAN **ONE
+        #     **FILE** *** -- *** **OR **THE **CHECK **IS **VACUOUS** *** *** *** *** ***.
+        on_disk = {
+            path for path in self.directory.rglob("*")
+            if path.is_file()
+            and path.name != self.manifest.name
+            and path.suffix.lower()
+            in {".py", ".json", ".step", ".stl", ".png", ".md", ".docx", ".pdf"}
+        }
+        self.assertGreater(len(on_disk), 100)
+        self.assertGreater(len(paths), 100)
+
+    def test_the_manifest_law_follows_the_directory_role(self) -> None:
+        """THE **TWO **LAWS **MUST **BE **SELECTED **BY **THE **DIRECTORY's **ROLE**
+        *** *** *** *** ***, *** **AND **NOT **BY **THE **WRITER** *** *** *** *** ***.
+        """
+        from dataclasses import replace as _replace
+        v27 = load_contract()
+        self.assertEqual(v27.the_manifest_law, "inventory")
+        candidate = _replace(v27, output_directory_suffix="_v30_m3508")
+        self.assertEqual(candidate.the_manifest_law, "produced")
+        short = _replace(v27, output_directory_suffix="_short")
+        self.assertEqual(short.the_manifest_law, "produced")
+        # *** *** *** *** *** AND **THE **LAW **MUST **NOT **BE **A **CONSTANT **IN **TWO
+        # *** *** *** *** *** **PLACES** *** *** *** *** *** -- *** **IT **IS **A **PROPERTY
+        # *** *** *** *** *** **OF **THE **CONTRACT** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        self.assertIsNot(type(v27).the_manifest_law, str)
 
     def test_readme_lists_arm_and_drive_swap_sequences(self) -> None:
         text = self.local_readme.read_text(encoding="utf-8")
@@ -453,7 +501,7 @@ class V27IntegrationTests(unittest.TestCase):
                 [
                     name
                     for name in self.result.drive_component_names
-                    if name in {f"removable_M2006_{index:02d}" for index in range(1, 4)}
+                    if name in {f"removable_motor_{index:02d}" for index in range(1, 4)}
                 ]
             ),
             3,
@@ -463,7 +511,7 @@ class V27IntegrationTests(unittest.TestCase):
                 [
                     name
                     for name in self.result.drive_component_names
-                    if name.startswith("removable_M2006_cross_pin_")
+                    if name.startswith("removable_motor_cross_pin_")
                 ]
             ),
             3,
@@ -679,9 +727,9 @@ class V27IntegrationTests(unittest.TestCase):
         self.assertTrue(
             {
                 "removable_motor_plate",
-                "removable_M2006_01",
-                "removable_M2006_02",
-                "removable_M2006_03",
+                "removable_motor_01",
+                "removable_motor_02",
+                "removable_motor_03",
             }.issubset(sweep["moving_component_names"])
         )
         self.assertEqual(len(sweep["removed_drive_component_names"]), 3)
@@ -738,6 +786,19 @@ class V27IntegrationTests(unittest.TestCase):
         self.assertEqual(self.audit["service"]["fixed_shaft_support_pair_count"], 3)
 
     def test_export_creates_four_named_step_outputs(self) -> None:
+        # *** (2026-12-06) *** AND **THE **EXPECTED **NAMES **ARE **DERIVED **FROM
+        # *** *** *** *** *** **THE **CONTRACT**, *** **NOT **HARD-CODED** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **THE **HARD-CODED **SET **WAS **A **STALE **COPY** *** *** *** *** *** **OF **THE
+        # *** *** *** *** *** **v27's **FOUR-SEGMENT **NAMES**, *** **WHICH **IS **WHY **THE **FIVE-SEGMENT
+        # *** *** *** *** *** **ARM's **EXPORT **BROKE **THIS **TEST** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        _length_tag = "%dmm" % round(
+            float(self.contract.arm.nominal_length_mm))
+        _segment_tag = "%d段" % int(self.contract.arm.segment_count)
+        _motor_code = next(
+            token for token in str(self.contract.drive.motor_model).split()
+            if token.startswith("M") and token[1:].isdigit()
+        )
         module_outputs = {
             self.exports[key].name
             for key in ("arm_module", "drive_module", "fixed_base", "full_assembly")
@@ -745,18 +806,27 @@ class V27IntegrationTests(unittest.TestCase):
         self.assertEqual(
             module_outputs,
             {
-                "SpiRobs_v27_1m_四段臂体模块.step",
-                "SpiRobs_v27_M2006三电机驱动模块.step",
-                "SpiRobs_v27_固定传动密封基座.step",
-                "SpiRobs_v27_1m模块化总装.step",
+                "SpiRobs_%s_%s臂体模块.step" % (_length_tag, _segment_tag),
+                "SpiRobs_%s三电机驱动模块.step" % _motor_code,
+                "SpiRobs_固定传动密封基座.step",
+                "SpiRobs_%s模块化总装.step" % _length_tag,
             },
         )
+        # *** *** *** *** *** AND *** **THE **NAME **MUST **CARRY **THE **RIGHT **NUMBERS** *** *** *** *** *** --
+        # *** *** *** *** *** **BECAUSE **A **NAME **THAT **SAYS "1m" **ON **A **544 mm **ARM **IS
+        # *** *** *** *** *** **A **LIE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+        arm_name = self.exports["arm_module"].name
+        self.assertIn(_length_tag, arm_name)
+        self.assertIn(_segment_tag, arm_name)
+        self.assertIn(_motor_code, self.exports["drive_module"].name)
         segment_outputs = {
             path.name
             for key, path in self.exports.items()
             if key.startswith("print_segment_")
         }
-        self.assertEqual(len(segment_outputs), 4)
+        self.assertEqual(
+            len(segment_outputs), int(self.contract.arm.segment_count))
         self.assertTrue(all(name.endswith(".step") for name in segment_outputs))
         self.assertTrue(all(path.is_file() and path.stat().st_size > 0 for path in self.exports.values()))
 

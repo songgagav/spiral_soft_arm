@@ -1,0 +1,51 @@
+{
+  "the_note": "COMPUTED by v30_arm_configurations.py: each arm is a REAL build, measured on the built solid, and selected by the repo's own laws (the spiral's own form, the friction law, the bed's arithmetic).",
+  "the_printer_bed_z_mm": 256.0,
+  "the_joint_angle_deg": 30.918498,
+  "the_task_grasp_n": 3.8908,
+  "the_spool_radius_mm": 10.25,
+  "the_margin_floor": 1.5,
+  "the_lengths": {
+    "20": 279.499,
+    "24": 372.648,
+    "26": 425.513,
+    "28": 482.581,
+    "30": 543.856,
+    "34": 679.042,
+    "38": 831.087,
+    "42": 1000.0
+  },
+  "the_selections": {
+    "M2006": {
+      "the_unit_count": 41,
+      "the_length_mm": 956.19,
+      "the_margin": 1.5843,
+      "the_torque_nm": 0.49234,
+      "the_growth": 12.3453,
+      "the_segments": 3
+    },
+    "M3508": {
+      "the_unit_count": 42,
+      "the_length_mm": 1000.0,
+      "the_margin": 4.7686,
+      "the_torque_nm": 0.52427,
+      "the_growth": 13.1458,
+      "the_segments": 4
+    }
+  },
+  "the_tip_integrity": {
+    "M2006": {
+      "the_measured_boundaries": 240,
+      "the_sound_boundaries": 104,
+      "the_highest_sound_z_mm": 794.0847
+    },
+    "M3508": {
+      "the_measured_boundaries": 246,
+      "the_sound_boundaries": 110,
+      "the_highest_sound_z_mm": 838.5193
+    }
+  },
+  "the_negative_control_hard_task_rejected": true,
+  "the_negative_control_bed_rejected": true,
+  "the_negative_control_tip_rejected": true
+}

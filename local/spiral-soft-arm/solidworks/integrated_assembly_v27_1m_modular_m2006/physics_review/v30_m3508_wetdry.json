@@ -1,0 +1,56 @@
+{
+  "the_candidate_id": "V27-1M-M3508",
+  "the_note": "MEASURED by v30_m3508_wetdry.py on the BUILT M3508 assembly with the C620; not inherited from the v27's cached pickle.",
+  "the_method": "the sea cylinder minus every solid; the connected pockets that touch the sea's boundary are the leak paths",
+  "the_negative_control_fired": true,
+  "the_m3508": {
+    "the_case": "the M3508, as built",
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_bay_is_in_a_solid": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_chamber_is_in_a_solid": false,
+    "the_trapped_L": 0.9365,
+    "the_pocket_count": 5,
+    "the_open_pocket_count": 1
+  },
+  "the_v27_baseline": {
+    "the_case": "the v27, as built",
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_bay_is_in_a_solid": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_chamber_is_in_a_solid": false,
+    "the_trapped_L": 0.9365,
+    "the_pocket_count": 5,
+    "the_open_pocket_count": 1
+  },
+  "the_sea_radius_mm": 250.0,
+  "the_sea_z_mm": [
+    -260.0,
+    80.0
+  ],
+  "the_bay_probe": [
+    0.0,
+    0.0,
+    -150.0
+  ],
+  "the_chamber_probe": [
+    100.0,
+    0.0,
+    -60.0
+  ],
+  "the_sealing_kit": {
+    "the_note": "the kit closes the boundary; proven by the flood fill with and without each closure",
+    "the_result": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 6113.2632,
+      "the_pockets": 20
+    }
+  }
+}

@@ -308,7 +308,12 @@ def the_author_anchor():
         m_acc += m_per_mm / 1000.0 * cl.G * 0.5 * max(0.0, xm - core[0])
         r = vconst.K_CORE * xm + vconst.C_CORE
         i_sec = math.pi * r ** 4 / 4.0
-        m_cell = vconst.E * i_sec * (math.radians(30.0) / l_free)
+        # *** AND **THE TURN IS **THE ANCHOR'S OWN** -- *** THIS
+        # *** *** FUNCTION MEASURES **THE AUTHOR'S OWN STL**, *** SO
+        # *** *** IT IS **THE AUTHOR'S ARM** *** AND *** NOT **THE
+        # *** *** DESIGN's**. *** *** SEE
+        # *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+        m_cell = vconst.E * i_sec * (math.radians(vconst.DTHETA_ANCHOR) / l_free)
         shares.append(m_acc / m_cell if m_cell > 0 else 9e9)
         sigs.append(m_cell * r / i_sec)
     return {"the_n_gaps": len(shares),

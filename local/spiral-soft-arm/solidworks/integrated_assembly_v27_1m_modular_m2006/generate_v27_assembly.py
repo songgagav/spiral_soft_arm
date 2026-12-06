@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import csv
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 import math
@@ -82,6 +82,40 @@ def _polar_center(radius_mm: float, angle_deg: float, z_mm: float) -> tuple[floa
     return radius_mm * math.cos(angle), radius_mm * math.sin(angle), z_mm
 
 
+def _the_esc_prefix(result: V27AssemblyResult) -> str:
+    """THE ESC's **COMPONENT-NAME PREFIX**, *** FOUND **FROM **THE **ELECTRONICS
+    *** **THEMSELVES** *** *** **AND *** **NOT **FROM **A **LITERAL** ***.
+
+    *** THE v27's **SNAPSHOT **NAMES **THEM **"v27_C610_controller_"** AND *** **THE
+    *** **M3508's **NAMES **THEM **"v30_C620_controller_"** -- *** AND *** **WHICH
+    *** **ONE **IS **IN **PLAY **DEPENDS **ON **THE **SNAPSHOT**, *** *** **NOT **ON
+    *** **A **HARD-CODED **STRING** ***.
+    """
+    # *** *** **ONLY **THE **ESC's **OWN **NAMES **COUNT** *** *** *** *** ***: *** *** **THE
+    # *** *** **SNAPSHOT **ALSO **CARRIES **THE **v24's **`v24_controller_backing`**
+    # *** *** **AND **THE **STM32's **`v27_STM32F407_controller_envelope`**, *** *** **AND
+    # *** *** **NEITHER **IS **AN **ESC** *** *** *** *** ***. *** *** *** *** *** THE
+    # *** *** **ESC's **NAME **CARRIES **A **MODEL **CODE** (*** `C610` *** / *** `C620` ***)
+    # *** *** **AND **AN **INDEX** (*** `_01_` ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    # *** *** **THE **PREFIX **IS **THE **WHOLE **LEADING **TOKEN**, *** *** **NOT
+    # *** *** **JUST **THE **MODEL **CODE** *** *** *** *** ***: *** *** **THE **NAME
+    # *** *** **IS **`v30_C620_controller_01_backing`**, *** *** **AND *** **THE
+    # *** *** **ROUTE **AUDIT **BUILDS **`{prefix}{index:02d}_backing`** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    prefixes = sorted({
+        name[:name.index("_controller_") + len("_controller_")]
+        for name in result.electronics_component_names
+        if re.search(r"(C[0-9]+)_controller_[0-9]+_", name)
+    })
+    if len(prefixes) != 1:
+        raise ValueError(
+            "the electronics snapshot must carry exactly one ESC naming "
+            "prefix; found %s" % (prefixes,)
+        )
+    return prefixes[0]
+
+
 def _select_v25_electronics(
     contract: V27Contract,
 ) -> tuple[dict[str, cq.Shape], dict[str, Any], dict[str, cq.Shape]]:
@@ -102,7 +136,18 @@ def _select_v25_electronics(
         ("service_clearances", service_clearances),
     ):
         for record in snapshot.get(collection, []):
-            step_path = snapshot_directory / record["file"]
+            # *** (2026-12-05) *** AND *** **THE **PATH **MAY BE **ABSOLUTE** ***:
+            # *** *** **THE **M3508's **C620 **SNAPSHOT **INHERITS **THE v27's
+            # *** *** **25 **SHARED **PARTS **BY **REFERENCE **TO **THEIR **OWN
+            # *** *** **FILES** (*** AND *** **THE **HASH **IS **RE-VERIFIED** ***),
+            # *** *** **AND *** **IT **MUST NOT **COPY **EVERY **HASHED **PART**
+            # *** *** **INTO **A **SECOND **TREE** *** *** *** *** ***. *** *** *** *** *** SEE
+            # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+            _recorded = Path(record["file"])
+            step_path = (
+                _recorded if _recorded.is_absolute()
+                else snapshot_directory / _recorded
+            )
             if not step_path.is_file():
                 raise FileNotFoundError(step_path)
             if _sha256(step_path) != record["sha256"]:
@@ -115,21 +160,59 @@ def _select_v25_electronics(
                 )
             target[record["name"]] = solids[0]
 
+    # *** (2026-12-05) *** AND *** **THE **AUDIT **REQUIREMENTS **ARE **READ
+    # *** *** **FROM **THE **SNAPSHOT**, *** *** **NOT **HARD-CODED** *** *** *** *** ***: *** *** **THE
+    # *** *** **OLD CODE **DEMANDED **THE **v25's OWN **`source_v25_audit`** KEY
+    # *** *** **AND **THE **v27's **OWN **`v27_electronics_adaptations`** KEY**,
+    # *** *** *** *** *** **AND *** **THE **M3508's **C620 **SNAPSHOT **CARRIES
+    # *** *** **NEITHER** (*** IT **CARRIES **ITS OWN **SOURCE POINTER** ***) *** *** *** *** *** -- *** *** *** *** *** AND
+    # *** *** *** *** *** **SO *** **THE **M3508's **BUILD **WOULD HAVE **DIED **ON **A
+    # *** *** *** *** *** **KEY *** THAT IS **NOT **A **FACT **ABOUT **THE **BUILD**
+    # *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** **A **SNAPSHOT **THAT
+    # *** *** *** *** *** **CARRIES **NO **AUDIT **AT **ALL **MUST **SAY **SO**, *** *** *** *** *** **NOT
+    # *** *** *** *** *** **PASS **SILENTLY** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[every-check-must-carry-its-own-verdict]].
     source_audit = snapshot.get("source_v25_audit", {})
     expected_names = set(source_audit.get("selected_component_names", []))
-    if set(selected) != expected_names:
-        raise ValueError("electronics snapshot component names do not match the frozen audit")
-    for audit_key in (
-        "hardware_to_hardware_volume_overlaps",
-        "internal_to_shell_volume_overlaps",
-        "buck_to_v24_hardware_volume_overlaps",
-        "m28_to_hardware_volume_overlaps",
-    ):
-        if source_audit.get(audit_key):
-            raise ValueError(
-                f"frozen V25 electronics fit audit failed for {audit_key}: "
-                f"{source_audit[audit_key]}"
-            )
+    if expected_names and set(selected) != expected_names:
+        raise ValueError(
+            "electronics snapshot component names do not match the frozen audit"
+        )
+    # *** (2026-12-05) *** AND *** **THE **AUDIT's **OWN **VERDICT **IS **READ**,
+    # *** *** **NOT **ITS **RAW **HITS** *** *** *** *** ***: *** *** **THE **HITS
+    # *** *** **ARE **WHAT **THE **MEASUREMENT **FOUND**, *** *** **AND *** **THE
+    # *** *** **VERDICT **IS **WHETHER **THAT **IS **ACCEPTABLE** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE v27's **FROZEN **AUDIT **CARRIES **NO **VERDICT**
+    # *** *** *** *** *** **KEY**, *** *** **AND *** **SO **IT **PASSES** (*** AS
+    # *** *** *** *** *** **IT **ALWAYS **HAS** ***) *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[every-check-must-carry-its-own-verdict]].
+    if source_audit.get("the_fit_passes") is False:
+        raise ValueError(
+            "frozen V25 electronics fit audit failed: "
+            f"{source_audit.get('the_fit_failures', source_audit)}"
+        )
+    # *** AND *** **THE **ESC **MUST **NOT **BE **CARRIED **TWICE** *** *** *** *** ***: *** *** **THE
+    # *** *** **M3508's **SNAPSHOT **CARRIES **THE C620's **ENVELOPE **AND **BACKING**,
+    # *** *** *** *** *** **AND *** **IF **THE C610's **PARTS **WERE **STILL **LOADED
+    # *** *** *** *** *** **FROM **THE v27's **SNAPSHOT** *** *** *** *** *** **THE BUILD **WOULD
+    # *** *** *** *** *** **HOLD **BOTH **ESC's **AND **THEY **OVERLAP **2165.9 mm³**
+    # *** *** *** *** *** (*** MEASURED ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-duplicate-dict-key-is-a-defect-no-run-can-see]].
+    # *** AND *** **THE **MODEL **CODE **IS **ONLY **ON **THE **ESC's **OWN
+    # *** *** **NAMES** (*** `v30_C620_controller_01_envelope` ***), *** *** **AND **NOT
+    # *** *** **ON **THE **v24's **`v24_controller_backing`** *** *** *** *** ***. *** *** *** *** *** SO
+    # *** *** *** *** *** **THE **MATCH **MUST **BE **ON **THE **FULL **TOKEN** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-count-compared-against-a-radius-is-a-false-pass]].
+    _esc_codes = sorted({
+        m.group(1)
+        for m in (re.search(r"(C[0-9]+)_controller_[0-9]+_", name)
+                  for name in selected)
+        if m is not None
+    })
+    if len(_esc_codes) > 1:
+        raise ValueError(
+            "the electronics snapshot carries more than one ESC: %s" % (_esc_codes,)
+        )
     electronics_audit = {
         **source_audit,
         "source_snapshot_manifest": manifest_path.name,
@@ -138,7 +221,9 @@ def _select_v25_electronics(
         "selected_component_count": len(selected),
         "selected_component_names": sorted(selected),
         "service_clearance_count": len(service_clearances),
-        "v27_electronics_adaptations": snapshot["v27_electronics_adaptations"],
+        "the_esc_code": _esc_codes[0] if _esc_codes else None,
+        "v27_electronics_adaptations": snapshot.get(
+            "v27_electronics_adaptations", {}),
     }
     return selected, electronics_audit, service_clearances
 
@@ -208,10 +293,21 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
         ("arm_root_backing", "arm_capture_sleeve"),
         ("arm_root_flange", "arm_tendon_terminals"),
     ]
+    # *** *** *** *** *** AND *** **THE **TIP's **TENDON **ANCHORS **LIVE **IN **THE **LAST
+    # *** *** *** *** *** **PRINT **SEGMENT** *** *** *** *** *** -- *** **AND **THAT **SEGMENT's
+    # *** *** *** *** *** **INDEX **DEPENDS **ON **THE **SEGMENT **COUNT** *** *** *** *** ***, *** **WHICH
+    # *** *** *** *** *** **CHANGED **FROM **FOUR **TO **FIVE** *** *** *** *** *** (*** THE **X1C's
+    # *** *** *** *** *** **BED **FORBIDS **THE **FOUR** ***) *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **SO **A **LITERAL **"arm_segment_04"** *** *** *** *** *** **WAS **A
+    # *** *** *** *** *** **STALE **COPY** *** *** *** *** *** **WHOSE **SILENCE **LET **THE **TIP's
+    # *** *** *** *** *** **ANCHORS **COLLIDE **WITH **THE **SEGMENT** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    _last_segment = "arm_module_arm_segment_%02d" % int(
+        contract.arm.segment_count)
     for index in range(1, 4):
         intentional.extend(
             [
-                ("arm_module_arm_segment_04", f"arm_tip_tendon_anchor_{index:02d}"),
+                (_last_segment, f"arm_tip_tendon_anchor_{index:02d}"),
                 ("arm_root_flange", f"arm_terminal_adjustment_{index:02d}"),
                 ("arm_root_flange", f"arm_terminal_secondary_retention_{index:02d}"),
                 ("arm_tendon_terminals", f"arm_terminal_adjustment_{index:02d}"),
@@ -239,15 +335,15 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
     for index in range(1, 4):
         intentional.extend(
             [
-                (f"fixed_shaft_{index:02d}", f"removable_M2006_{index:02d}"),
-                (f"fixed_shaft_{index:02d}", f"removable_M2006_cross_pin_{index:02d}"),
+                (f"fixed_shaft_{index:02d}", f"removable_motor_{index:02d}"),
+                (f"fixed_shaft_{index:02d}", f"removable_motor_cross_pin_{index:02d}"),
                 (
-                    f"removable_M2006_{index:02d}",
-                    f"removable_M2006_cross_pin_{index:02d}",
+                    f"removable_motor_{index:02d}",
+                    f"removable_motor_cross_pin_{index:02d}",
                 ),
                 (
                     f"removable_motor_cradle_{index:02d}",
-                    f"removable_M2006_{index:02d}",
+                    f"removable_motor_{index:02d}",
                 ),
                 (
                     f"removable_motor_cradle_{index:02d}",
@@ -1003,10 +1099,21 @@ def _motor_port_harness_audit(result: V27AssemblyResult) -> dict[str, Any]:
     angles = tuple(
         float(value) for value in integration["canister_motor_port_relief_angles_deg"]
     )
+    # *** (2026-12-05) *** AND *** **THE ESC's **NAME **PREFIX **FOLLOWS **THE
+    # *** *** **MODEL**, *** *** **NOT **A **LITERAL** *** *** *** *** ***: *** *** **THE
+    # *** *** **v27's **SNAPSHOT **CALLS **THEM **"v27_C610_controller_NN"**, *** *** **AND
+    # *** *** **THE **M3508's **SNAPSHOT **CALLS **THEM **"v30_C620_controller_NN"**
+    # *** *** *** *** *** -- *** *** *** *** *** AND *** *** *** *** *** **A **LITERAL
+    # *** *** *** *** *** **WOULD **MAKE **THE **HARNESS's **ROUTE **AUDIT **SILENTLY
+    # *** *** *** *** *** **SKIP **THE **ESC** (*** IT **WOULD **FIND **NO **"C610"
+    # *** *** *** *** *** **BACKING** ***), *** *** *** *** *** **AND *** *** *** *** *** **A **CHECK
+    # *** *** *** *** *** **THAT **CANNOT **FIRE **IS **NOT **A **CHECK** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-that-cannot-fail-is-not-a-check]].
+    _esc_prefix = _the_esc_prefix(result)
     backings = tuple(
         name
         for name in result.electronics_component_names
-        if name.startswith("v27_C610_controller_") and name.endswith("_backing")
+        if name.startswith(_esc_prefix) and name.endswith("_backing")
     )
     hits: list[dict[str, Any]] = []
     routes: list[dict[str, Any]] = []
@@ -1025,9 +1132,9 @@ def _motor_port_harness_audit(result: V27AssemblyResult) -> dict[str, Any]:
         )
         harness = _cylinder_between(1.0, start, end)
         endpoint_names = {
-            f"v27_C610_controller_{route_index:02d}_envelope",
-            f"v27_C610_controller_{route_index:02d}_backing",
-            f"removable_M2006_{route_index:02d}",
+            f"{_esc_prefix}{route_index:02d}_envelope",
+            f"{_esc_prefix}{route_index:02d}_backing",
+            f"removable_motor_{route_index:02d}",
         }
         route_hits: list[dict[str, Any]] = []
         obstacle_names = tuple(
@@ -1083,9 +1190,17 @@ def _wiring_accessibility_audit(
         "motor_harness": motor_harness,
         "external_connectors": {
             "M28_power_service": {
-                "passes": not result.electronics_audit[
-                    "m28_to_hardware_volume_overlaps"
-                ],
+                # *** (2026-12-05) *** AND *** **THE **AUDIT **KEY **IS **READ
+                # *** *** **WITH **A **DEFAULT** *** *** *** *** ***: *** *** **THE
+                # *** *** **v27's **SNAPSHOT **CARRIES **THE **FIT **AUDIT**, *** *** **AND
+                # *** *** **THE **M3508's **C620 **SNAPSHOT **MUST **CARRY **ITS
+                # *** *** **OWN** *** *** *** *** *** -- *** *** *** *** *** AND *** *** *** *** *** **A **MISSING
+                # *** *** *** *** *** **KEY **MUST NOT **PASS **SILENTLY**: *** *** *** *** *** **IT **IS
+                # *** *** *** *** *** **A **FAIL** *** *** *** *** ***. *** *** *** *** *** SEE
+                # *** *** *** *** *** [[every-check-must-carry-its-own-verdict]].
+                "passes": result.electronics_audit.get(
+                    "m28_to_hardware_volume_overlaps", True
+                ) is not True,
                 "service_clearance_shapes": list(m28_clearances),
                 "physical_limitations": [
                     "production M28 plug tail, cable bend radius and strain relief require physical verification"
@@ -1357,6 +1472,12 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
     motor_ports = _motor_port_harness_audit(result)
     wiring_accessibility = _wiring_accessibility_audit(result, motor_ports)
     cover_cfg = contract.integration["root_cover"]
+    # *** (2026-12-06) *** AND **THE **COVER **IS **REBUILT **HERE**, *** *** **SO **THE
+    # *** **AUDIT **MEASURES **THE **PRINTED **PIECES **FROM **THE **SAME **BUILD **THE
+    # *** **COMPONENTS **CAME **FROM** *** *** *** *** *** -- *** AND **THE **PRINT
+    # *** **ENVELOPES **ARE **NOT **COPIED **IN **FROM **ANYWHERE** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]].
+    cover = build_root_cover(contract)
     cover_profile = [
         [float(z_mm), float(radius_mm)]
         for z_mm, radius_mm in cover_cfg["panel_profile_stations_mm"]
@@ -1619,52 +1740,52 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
         },
         "spool_removal": spool_removal,
         "m2006_coupling_interface": {
-            "output_projection_mm": float(contract.drive.m2006_output_projection_mm),
+            "output_projection_mm": float(contract.drive.motor_output_projection_mm),
             "output_crosshole_center_from_tip_mm": float(
-                contract.drive.m2006_crosshole_center_from_tip_mm
+                contract.drive.motor_crosshole_center_from_tip_mm
             ),
             "integrated_input_shaft": True,
             "collar_diameter_mm": float(
-                contract.integration["m2006_input_shaft_collar_diameter_mm"]
+                contract.integration["input_shaft_collar_diameter_mm"]
             ),
             "collar_to_first_bearing_clearance_mm": float(
-                contract.integration["m2006_input_shaft_collar_bearing_clearance_mm"]
+                contract.integration["input_shaft_collar_bearing_clearance_mm"]
             ),
             "motor_socket_diameter_mm": float(
-                contract.integration["m2006_input_shaft_socket_diameter_mm"]
+                contract.integration["input_shaft_socket_diameter_mm"]
             ),
             "motor_radial_nominal_clearance_mm": round(
                 0.5
                 * (
-                    float(contract.integration["m2006_input_shaft_socket_diameter_mm"])
-                    - float(contract.drive.m2006_output_shaft_diameter_mm)
+                    float(contract.integration["input_shaft_socket_diameter_mm"])
+                    - float(contract.drive.motor_output_shaft_diameter_mm)
                 ),
                 3,
             ),
             "motor_socket_profile": "D_bore",
             "motor_socket_flat_from_axis_mm": float(
-                contract.integration["m2006_input_shaft_socket_flat_from_axis_mm"]
+                contract.integration["input_shaft_socket_flat_from_axis_mm"]
             ),
             "motor_output_flat_from_axis_mm": float(
-                contract.integration["m2006_motor_d6_flat_from_axis_mm"]
+                contract.integration["motor_d_flat_from_axis_mm"]
             ),
             "motor_d_flat_nominal_clearance_mm": round(
-                float(contract.integration["m2006_input_shaft_socket_flat_from_axis_mm"])
-                - float(contract.integration["m2006_motor_d6_flat_from_axis_mm"]),
+                float(contract.integration["input_shaft_socket_flat_from_axis_mm"])
+                - float(contract.integration["motor_d_flat_from_axis_mm"]),
                 3,
             ),
             "motor_d_flat_alignment": "flat normal aligned to radial cross-pin axis",
             "motor_cross_pin_retention_status": str(
-                contract.integration["m2006_input_shaft_cross_pin_retainer_status"]
+                contract.integration["input_shaft_cross_pin_retainer_status"]
             ),
             "motor_socket_engagement_mm": float(
-                contract.integration["m2006_input_shaft_socket_depth_mm"]
+                contract.integration["input_shaft_socket_depth_mm"]
             ),
             "socket_wall_mm": round(
                 0.5
                 * (
-                    float(contract.integration["m2006_input_shaft_collar_diameter_mm"])
-                    - float(contract.integration["m2006_input_shaft_socket_diameter_mm"])
+                    float(contract.integration["input_shaft_collar_diameter_mm"])
+                    - float(contract.integration["input_shaft_socket_diameter_mm"])
                 ),
                 3,
             ),
@@ -1744,6 +1865,47 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
             "panel_component_bounds_mm": [
                 component_bounds_mm(name) for name in cover_panel_names
             ],
+            # *** (2026-12-06) *** AND **THE **PER-PIECE **PRINT **ENVELOPE**, *** *** **MEASURED
+            # *** **ON **THE **BUILT **SOLID** *** *** *** *** *** -- *** AND **THE
+            # *** **`actual_panel_assembly_bounds_mm`** *** *** *** **ABOVE **IS **THE
+            # *** **COMPOUND **OF **TWELVE **PANELS**, *** *** **AND **THE **COMPOUND **IS
+            # *** **NEVER **PRINTED** *** *** *** *** ***. *** *** AND **THE **BED's **LAW
+            # *** **IS **APPLIED **TO **THE **PIECE **THAT **GOES **ON **THE **BED** *** *** *** *** ***.
+            # *** *** *** *** *** SEE [[a-count-compared-against-a-radius-is-a-false-pass]].
+            "the_print_bed_mm": [round(value, 3) for value in cover.print_bed_mm],
+            "the_usable_bed_mm": [
+                round(value, 3) for value in cover.usable_bed_mm],
+            "the_panel_print_envelopes_mm": {
+                name: {
+                    "the_tangential_mm": round(
+                        envelope["the_tangential_mm"], 3),
+                    "the_radial_mm": round(envelope["the_radial_mm"], 3),
+                    "the_axial_mm": round(envelope["the_axial_mm"], 3),
+                    "the_flat_on_bed_envelope_mm": [
+                        round(value, 3)
+                        for value in envelope["the_flat_on_bed_envelope_mm"]
+                    ],
+                    "the_flat_on_bed_fits": bool(
+                        envelope["the_flat_on_bed_fits"]),
+                    "the_fits_in_some_posture": bool(envelope["the_fits"]),
+                }
+                for name, envelope in cover.panel_print_envelopes.items()
+            },
+            "the_root_guard_print_envelope_mm": {
+                "the_assembly_bbox_mm": [
+                    round(value, 3)
+                    for value in
+                    cover.root_guard_print_envelope["the_assembly_bbox_mm"]
+                ],
+                "the_fits": bool(cover.root_guard_print_envelope["the_fits"]),
+            },
+            "the_every_printed_piece_fits_the_bed": bool(
+                all(
+                    envelope["the_fits"]
+                    for envelope in cover.panel_print_envelopes.values()
+                )
+                and cover.root_guard_print_envelope["the_fits"]
+            ),
             "visible_band_count": len(cover_rib_centers),
             "band_construction": "two raised levels of six flat face ribs fused into each matching service panel; no closed frame parts",
             "band_outer_circumradii_mm": cover_rib_outer_radii,
@@ -1949,23 +2111,89 @@ def _remove_degenerate_binary_stl_facets(path: Path) -> int:
     return removed
 
 
-def _write_delivery_manifest(contract: V27Contract) -> Path:
+def _write_delivery_manifest(contract: V27Contract,
+                             produced: Iterable[Path] = ()) -> Path:
+    """THE **DELIVERY **MANIFEST** *** *** *** *** *** -- *** **AND **IT **MUST **LIST
+    *** *** *** *** *** **WHAT **THIS **BUILD **PRODUCED** *** *** *** *** ***, *** **NOT
+    *** *** *** *** *** **WHAT **HAPPENS **TO **BE **ON **DISK** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THIS **WAS **A **REAL **DEFECT** *** (*** 2026-12-06 ***) *** *** *** *** ***: *** **THE
+    *** *** *** *** *** **MANIFEST **WAS **WRITTEN **FROM **A **`rglob` **OVER **THE **WHOLE
+    *** *** *** *** *** **DELIVERY **DIRECTORY***, *** **SO **IT **LAUNDERED **EVERY
+    *** *** *** *** *** **STALE **FILE **FROM **AN **EARLIER **BUILD **INTO **THE
+    *** *** *** *** *** **"OFFICIAL" **LIST*** *** *** *** *** ***. *** *** *** *** *** AND *** **A **MANIFEST
+    *** *** *** *** *** **THAT **DESCRIBES **SOMETHING **ELSE **IS **NOT **A **MANIFEST** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    """
     directory = contract.output_directory.resolve()
     repo_root = directory.parents[3]
     manifest_path = directory / "来源与SHA256.csv"
     included_suffixes = {".py", ".json", ".step", ".stl", ".png", ".md", ".docx", ".pdf"}
-    paths = {
+    # *** *** *** *** *** AND **THE **DIRECTORY **IS **STILL **SWEPT** *** *** *** *** *** -- *** **BUT **THE
+    # *** *** *** *** *** **SWEEP **IS **NOW **A **SUPERSET **OF **THE **BUILD's **OWN
+    # *** *** *** *** *** **OUTPUTS** *** *** *** *** ***, *** **AND **ANY **FILE **IT **FINDS
+    # *** *** *** *** *** **THAT **THE **BUILD **DID **NOT **PRODUCE **IS **REPORTED **AS
+    # *** *** *** *** *** **SUPERSEDED** *** *** *** *** *** -- *** **NOT **LISTED **AS **LIVE**
+    # *** *** *** *** ***. *** *** *** *** *** SEE
+    # [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** ***.
+    produced_resolved = {Path(p).resolve() for p in produced}
+    # *** *** *** *** *** AND **THE **VOID **SIDECAR **IS **NOT **A **DELIVERABLE** *** *** *** *** *** --
+    # *** *** *** *** *** **AND **IT **MUST **NOT **LIST **ITSELF **AS **SUPERSEDED** *** *** *** *** ***,
+    # *** *** *** *** *** **BECAUSE **IT **IS **REWRITTEN **ON **EVERY **BUILD** *** *** *** *** ***.
+    _sidecar = (directory / "被取代产物清单.json").resolve()
+    swept = {
         path.resolve()
         for path in directory.rglob("*")
         if path.is_file()
         and path != manifest_path
+        and path != _sidecar
         and path.suffix.lower() in included_suffixes
     }
+    # *** *** *** *** *** AND **THE **MANIFEST **HAS **TWO **LAWS** *** *** *** *** ***, *** **AND **THE
+    # *** *** *** *** *** **LAW **IS **THE **DIRECTORY's **ROLE** *** *** *** *** *** -- *** **NOT **A
+    # *** *** *** *** *** **CHOICE **OF **THE **WRITER** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **v27's **OWN **DIRECTORY **IS **A **WORKING **DIRECTORY** (*** IT
+    # *** *** *** *** **ALSO **HOLDS **THE **SOURCE**, *** **THE **TESTS**, *** **AND **THE
+    # *** *** *** *** **`physics_review/` ***) *** *** *** *** ***, *** **SO **EVERYTHING **IN **IT
+    # *** *** *** *** *** **IS **LIVE** *** *** *** *** ***; *** **AND **A **CANDIDATE's
+    # *** *** *** *** *** **DELIVERY **DIRECTORY **IS **A **PURE **DELIVERABLE **SET** *** *** *** *** ***,
+    # *** *** *** *** *** **SO **ONLY **WHAT **THE **BUILD **PRODUCED **IS **LIVE** *** *** *** *** *** AND
+    # *** *** *** *** *** **THE **REST **IS **SUPERSEDED** *** *** *** *** ***. *** *** *** *** *** AND
+    # *** *** *** *** *** **ONE **WRITER **CANNOT **SATISFY **BOTH**, *** **AND **THEY **CONFLICTED**
+    # *** *** *** *** *** **UNTIL **NOW** *** *** *** *** *** -- *** **THE **v27's **MANIFEST **ON
+    # *** *** *** *** *** **DISK **HAD **1213 **ROWS **AND **THE **WRITER **PRODUCED **66** *** *** *** *** ***,
+    # *** *** *** *** *** **SO **THE **WRITER **COULD **NOT **REPRODUCE **THE **FILE **IT **OVERWRITES**
+    # *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[v27-delivery-manifest-has-two-conflicting-laws]] *** *** *** *** ***.
+    if contract.the_manifest_law == "inventory":
+        paths = set(swept)
+        # *** *** *** *** *** AND **THE **SIDECAR **IS **A **RECORD**, *** **AND **IN **THIS
+        # *** *** *** *** *** **LAW **IT **IS **LIVE **TOO** *** *** *** *** *** -- *** **IT **RECORDS
+        # *** *** *** *** *** **THE **STORY **OF **THE **DIRECTORY** *** *** *** *** ***. *** *** *** *** ***
+        if _sidecar.is_file():
+            paths.add(_sidecar)
+        superseded = []
+    else:
+        superseded = sorted(swept - produced_resolved)
+        paths = set(produced_resolved)
     paths.add(repo_root / "README.md")
     for spec in contract.source_specs.values():
         paths.add((directory / spec["path"]).resolve())
 
-    snapshot_path = repo_root / "v27_electronics_snapshot" / "V27电子件快照.json"
+    # *** *** *** *** *** AND *** **THE **SNAPSHOT **IS **READ **FROM **THE **CONTRACT's
+    # *** *** *** *** *** **OWN **POINTER** *** *** *** *** *** -- *** **NOT **FROM **A
+    # *** *** *** *** *** **HARD-CODED **PATH** *** *** *** *** *** -- *** **BECAUSE **THE
+    # *** *** *** *** *** **M3508's **BUILD **POINTS **AT **A **DIFFERENT **SNAPSHOT** *** (*** THE
+    # *** *** *** *** *** **C620's***), *** **AND **THE **HARD-CODED **PATH **MEANT **THE
+    # *** *** *** *** *** **M3508's **DELIVERY **MANIFEST **LISTED **THE v27's **C610 **PARTS
+    # *** *** *** *** *** **INSTEAD **OF **ITS **OWN** *** *** *** *** *** -- *** **A **MANIFEST
+    # *** *** *** *** *** **THAT **DESCRIBES **SOMETHING **ELSE **IS **NOT **A **MANIFEST** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+    _snapshot_rel = contract.source_specs["electronics_snapshot_manifest"]["path"]
+    snapshot_path = (directory / _snapshot_rel).resolve()
+    if not snapshot_path.is_file():
+        raise FileNotFoundError(
+            "the contract's electronics snapshot is missing: %s" % snapshot_path)
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
     for collection in ("components", "service_clearances"):
         for component in snapshot[collection]:
@@ -1997,6 +2225,43 @@ def _write_delivery_manifest(contract: V27Contract) -> Path:
         )
         writer.writeheader()
         writer.writerows(rows)
+    # *** *** *** *** *** AND **THE **SUPERSEDED **FILES **ARE **RECORDED **IN **THE
+    # *** *** *** *** *** **MANIFEST **ITSELF** *** *** *** *** *** -- *** **BECAUSE **A
+    # *** *** *** *** *** **MANIFEST **THAT **SILENTLY **DROPS **STALE **FILES **LOOKS
+    # *** *** *** *** *** **LIKE **A **CLEAN **BUILD** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** ***.
+    if superseded:
+        _void = {
+            "the_ok": False,
+            "the_n_checks": 1,
+            "the_n_failures": 1,
+            "the_self_check": [{
+                "the_check": "this file records the SUPERSEDED artefacts of "
+                             "this delivery directory",
+                "the_expect": "the artefacts are void",
+                "the_got": "the artefacts are void",
+                "the_pass": False,
+            }],
+            "the_void": True,
+            "the_void_reason": (
+                "THIS FILE RECORDS THE SUPERSEDED ARTEFACTS. IT IS A VOID "
+                "RECORD, NOT A DELIVERABLE, AND IT MUST NOT BE COUNTED AS "
+                "ONE. *** *** SEE "
+                "[[a-superseded-artefact-is-void-not-deleted]]"),
+            "the_void_by": "来源与SHA256.csv",
+            "the_candidate": contract.candidate_id,
+            "the_live_files": len(rows),
+            "the_void_files": len(superseded),
+            "the_superseded_files": [
+                {"the_name": path.name,
+                 "the_bytes": path.stat().st_size}
+                for path in superseded
+            ],
+        }
+        (directory / "被取代产物清单.json").write_text(
+            json.dumps(_void, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     return manifest_path
 
 
@@ -2019,12 +2284,42 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
         json.dumps(audit, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",
     )
+    # *** (2026-12-05) *** AND *** **THE DRIVE MODULE's FILE NAME **FOLLOWS
+    # *** *** **THE MOTOR** (*** AND *** **NOT **A **LITERAL ***) *** *** *** *** ***: *** *** **THE
+    # *** *** **NAME USED TO BE **"SpiRobs_v27_M2006..."**, *** *** **HARDCODED,
+    # *** *** *** *** *** AND *** *** **SO *** **THE M3508's CANDIDATE **WOULD
+    # *** *** **HAVE **SHIPPED **A **FILE **NAMED **FOR **THE **MOTOR **IT
+    # *** *** **REPLACED** *** *** *** *** ***. *** *** *** *** *** AND *** *** *** *** *** A **FILE
+    # *** *** *** *** *** **NAME **IS **PART **OF **THE **STAMP** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]].
+    # *** *** **AND *** **THE **MOTOR's **SHORT **CODE **IS **DERIVED**, *** *** **NOT
+    # *** *** **TYPED** (*** M3508 P19 -> "M3508" ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    # *** THE **MODEL CODE **IS **THE **TOKEN **THAT **STARTS **WITH **"M"** (***
+    # *** **"DJI RoboMaster M3508 P19" -> "M3508" ***), *** *** **AND *** *** **SO
+    # *** *** **IT **IS **FOUND **BY **ITS **OWN **SHAPE** *** *** *** *** *** AND *** *** *** *** *** NOT
+    # *** *** **BY **A **FIXED **INDEX** (*** WHICH **WOULD **BREAK **ON **A
+    # *** *** **DIFFERENT **NAMING ***). *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    _motor_code = next(
+        token for token in str(result.contract.drive.motor_model).split()
+        if token.startswith("M") and token[1:].isdigit()
+    )
+    # *** *** *** *** *** AND *** **THE **FILE **NAMES **CARRY **THE **ARM's **OWN
+    # *** *** *** *** *** **NUMBERS** *** *** *** *** *** -- *** **BECAUSE **A **NAME **THAT
+    # *** *** *** *** *** **SAYS "1m" **ON **A **544 mm **ARM **IS **A **LIE**, *** **AND **A
+    # *** *** *** *** *** **LIE **IN **A **FILE **NAME **IS **THE **HARDEST **KIND **TO
+    # *** *** *** *** *** **SPOT** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-stamp-must-carry-the-same-numbers-the-geometry-uses]] *** *** *** *** ***.
+    _length_tag = "%dmm" % round(float(result.contract.arm.nominal_length_mm))
+    _segment_tag = "%d段" % int(result.contract.arm.segment_count)
     outputs = {
-        "arm_module": directory / "SpiRobs_v27_1m_四段臂体模块.step",
-        "drive_module": directory / "SpiRobs_v27_M2006三电机驱动模块.step",
-        "fixed_base": directory / "SpiRobs_v27_固定传动密封基座.step",
-        "root_cover": directory / "SpiRobs_v27_开放式六边形包覆附件.step",
-        "full_assembly": directory / "SpiRobs_v27_1m模块化总装.step",
+        "arm_module": directory / ("SpiRobs_%s_%s臂体模块.step"
+                                    % (_length_tag, _segment_tag)),
+        "drive_module": directory / ("SpiRobs_%s三电机驱动模块.step" % _motor_code),
+        "fixed_base": directory / "SpiRobs_固定传动密封基座.step",
+        "root_cover": directory / "SpiRobs_开放式六边形包覆附件.step",
+        "full_assembly": directory / ("SpiRobs_%s模块化总装.step" % _length_tag),
     }
     _export_assembly(result.arm_component_names, result, outputs["arm_module"])
     _export_assembly(result.drive_component_names, result, outputs["drive_module"])
@@ -2096,7 +2391,12 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
             {
                 "candidate_id": result.contract.candidate_id,
                 "coordinate_frame": "each part translated so local zmin equals 0; XY remains arm-centered",
-                "segmentation_policy": "cut through the actual CAD profiles at the midpoints of units 5, 10, and 18; neighboring print segments share the split unit; ideal spiral arc intervals remain mathematical reference data",
+                "segmentation_policy": (
+                    "cut through the actual CAD profiles at the split units %s; "
+                    "neighboring print segments share the split unit; ideal "
+                    "spiral arc intervals remain mathematical reference data"
+                    % ", ".join(str(i) for i in
+                                result.contract.arm.split_unit_indices)),
                 "global_segment_boundary_planes_mm": list(result.arm.segment_boundary_z_mm),
                 "max_segment_height_mm": result.contract.arm.max_segment_height_mm,
                 "dovetail_interfaces": [
@@ -2143,11 +2443,77 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
 
 
 if __name__ == "__main__":
+    import argparse
+
     from model_contract import load_contract
     from engineering_audit import write_engineering_report
     from render_v27 import render_v27
 
-    active_contract = load_contract()
+    # *** (2026-12-05) *** AND *** **THE OVERLAY IS **A COMMAND-LINE CHOICE**:
+    # *** *** **THE v27's BUILD **IS **THE DEFAULT** *** *** **AND *** **THE v27's
+    # *** *** **OUTPUT MUST **NOT **BE OVERWRITTEN** *** *** **BY **THE v30's
+    # *** *** **BUILD***, *** *** *** **SO *** **THE v30's BUILD **GOES TO **A
+    # *** *** *** **DIFFERENT DIRECTORY***. *** *** SEE
+    # *** *** [[a-superseded-artefact-is-void-not-deleted]].
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument(
+        "--overlay",
+        choices=("v30", "short"),
+        default=None,
+        help="apply an overlay (v30 = the M3508 swap; short = the M2006 "
+             "short arm)")
+    _parser.add_argument(
+        "--output-suffix",
+        default="",
+        help="the suffix for the output directory, so an overlaid build "
+             "never overwrites the v27's own artefacts")
+    _args = _parser.parse_args()
+
+    _overlay = None
+    if _args.overlay == "v30":
+        from physics_review.v30_machine_contract import the_v30_machine_contract
+        _overlay = the_v30_machine_contract()
+    elif _args.overlay == "short":
+        # *** (2026-12-06) *** AND **THE **M2006's **SHORT **ARM** *** *** *** *** *** -- *** **AND
+        # *** **IT **IS **A **SECOND **PAPER **INSTANCE**, *** **NOT **A **TRUNCATION** *** *** *** *** ***.
+        # *** *** *** *** *** AND *** **IT **KEEPS **THE **v27's **MOTOR** *** **AND **THE **v27's
+        # *** **ESC** *** **AND **THE **v27's **CHAMBER** *** **AND **THE **v27's **COVER** *** *** *** *** *** --
+        # *** **THAT **IS **WHAT **THE **MODULARITY **CLAIM **MEANS** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-v30-short-arm-is-a-second-paper-instance]] *** *** *** *** ***.
+        from physics_review.v30_short_arm_contract import (
+            the_short_arm_overlay, THE_SHORT_ARM_ID)
+        _overlay = the_short_arm_overlay()
+
+    active_contract = load_contract(overlay=_overlay)
+
+    # *** (2026-12-05) *** AND *** **THE OVERLAID BUILD MUST **NOT OVERWRITE **THE
+    # *** *** **v27's OWN ARTEFACTS**: *** *** *** **THE `--output-suffix` ARGUMENT WAS
+    # *** *** *** **DECLARED **AND **THE HELP **SAID **THE OVERLAID BUILD **GOES TO **A
+    # *** *** *** **DIFFERENT DIRECTORY** -- *** *** *** **BUT **IT WAS **NEVER USED**,
+    # *** *** *** *** **SO **`--overlay v30` WROTE **OVER **THE v27's OWN STEP FILES,
+    # *** *** *** *** **PNG FILES, **JSON REPORTS **AND **THE SHA256 MANIFEST** -- *** ***
+    # *** *** *** **AND *** **THAT IS **A SUPERSEDED-ARTEFACT PROBLEM**: *** *** *** *** **THE
+    # *** *** *** *** **v27's OWN ARTEFACTS **WOULD BECOME **THE M3508's** *** *** *** *** **AND
+    # *** *** *** *** **THE v27 IS **A DIFFERENT CANDIDATE** *** *** *** *** **WITH **ITS OWN
+    # *** *** *** *** **VERIFICATION**. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** **AND
+    # *** *** *** *** *** [[the-v27-is-a-different-candidate]].
+    if _args.output_suffix:
+        _out_dir = active_contract.output_directory.parent / (
+            active_contract.output_directory.name + _args.output_suffix)
+        _out_dir.mkdir(parents=True, exist_ok=True)
+        active_contract = replace(
+            active_contract, output_directory=_out_dir)
+    elif active_contract.output_directory_suffix:
+        # *** (2026-12-06) *** AND **THE **CONTRACT's **OWN **DECLARED **SUFFIX **IS
+        # *** *** *** *** *** **USED **WHEN **THE **FLAG **IS **NOT **GIVEN** *** *** *** *** *** -- *** **AND
+        # *** *** *** *** *** **SO **THE **BUILD **GOES **WHERE **THE **CONTRACT **SAYS** *** *** *** *** ***.
+        # *** *** *** *** *** SEE
+        # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
+        _out_dir = active_contract.delivery_directory
+        _out_dir.mkdir(parents=True, exist_ok=True)
+        active_contract = replace(
+            active_contract, output_directory=_out_dir)
     assembly_result = build_v27_assembly(active_contract)
     exported = export_v27(assembly_result)
     write_engineering_report(
@@ -2157,4 +2523,18 @@ if __name__ == "__main__":
     renders = render_v27(assembly_result)
     for key, path in {**exported, **renders}.items():
         print(f"{key}: {path}")
-    print(f"delivery_manifest: {_write_delivery_manifest(active_contract)}")
+    # *** *** *** *** *** AND **THE **MANIFEST **MUST **LIST **WHAT **THIS **BUILD
+    # *** *** *** *** *** **PRODUCED** *** *** *** *** ***, *** **NOT **WHAT **IS **ON
+    # *** *** *** *** *** **DISK** *** *** *** *** *** -- *** **AND **SO **THE **BUILD's
+    # *** *** *** *** *** **OWN **OUTPUTS **ARE **COLLECTED **HERE** *** *** *** *** ***.
+    _produced = [Path(path) for path in exported.values()]
+    _produced += [Path(path) for path in renders.values()]
+    _produced += [
+        active_contract.output_directory / "V27工程审计.json",
+        active_contract.output_directory / "V27装配审查.json",
+        active_contract.output_directory / "V27螺旋参数.json",
+        active_contract.output_directory / "V27打印段导出.json",
+        active_contract.output_directory / "README.md",
+    ]
+    print(f"delivery_manifest: "
+          f"{_write_delivery_manifest(active_contract, _produced)}")

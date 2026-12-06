@@ -3,13 +3,13 @@
     {
       "the_check": "EVERY V30 CHECK ARTEFACT must carry `the_ok`, `the_n_checks`, `the_n_failures` and `the_self_check`, and its tally must agree with the list -- a missing key reads as a silent PASS",
       "the_expect": "0 artefact(s) incomplete",
-      "the_got": "all 71 check artefact(s) are complete",
+      "the_got": "all 83 check artefact(s) are complete",
       "the_pass": true
     },
     {
       "the_check": "the SUPERSEDED artefacts are VOID and they SAY WHAT REPLACES THEM -- a superseded model keeps reporting its own verdict, and a model that disappears leaves no trace of why it was wrong",
       "the_expect": "every void artefact carries `the_void`, `the_void_reason` and `the_void_by`, and says `the_ok` is False",
-      "the_got": "14 void artefact(s), all with a successor",
+      "the_got": "18 void artefact(s), all with a successor",
       "the_pass": true
     },
     {

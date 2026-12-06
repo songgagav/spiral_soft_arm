@@ -1,0 +1,136 @@
+{
+  "the_candidate_id": "V27-1M-M2006",
+  "the_note": "Every radius is measured on this candidate's OWN built solids. Nothing is copied from another machine.",
+  "the_geometry": {
+    "the_chamber_wall_inner_r_mm": 68.5,
+    "the_chamber_wall_outer_r_mm": 132.0,
+    "the_cavity_inner_r_mm": 72.0,
+    "the_cavity_outer_r_mm": 128.0,
+    "the_chamber_inner_r_mm": 128.0,
+    "the_chamber_outer_r_mm": 132.0,
+    "the_plate_outer_r_mm": 125.0,
+    "the_plate_inner_r_mm": 90.25,
+    "the_receiver_outer_r_mm": 90.0,
+    "the_receiver_bore_r_mm": 40.0,
+    "the_cover_inner_r_mm": 137.89611541307906,
+    "the_m28_bore_r_mm": 13.9,
+    "the_canister_r_min_mm": 44.7102,
+    "the_ports": [
+      {
+        "the_azimuth_deg": 0.0,
+        "the_span_deg": 12.572,
+        "the_z_min_mm": -83.5,
+        "the_z_max_mm": -68.5,
+        "the_wall_r_mm": 63.0,
+        "the_outer_r_mm": 76.315
+      },
+      {
+        "the_azimuth_deg": 120.0,
+        "the_span_deg": 12.572,
+        "the_z_min_mm": -83.5,
+        "the_z_max_mm": -68.5,
+        "the_wall_r_mm": 63.0,
+        "the_outer_r_mm": 76.322
+      },
+      {
+        "the_azimuth_deg": 240.0,
+        "the_span_deg": 12.572,
+        "the_z_min_mm": -83.5,
+        "the_z_max_mm": -68.5,
+        "the_wall_r_mm": 63.0,
+        "the_outer_r_mm": 76.322
+      }
+    ]
+  },
+  "the_necessary_closures": [
+    "G1 the motor-port glands",
+    "G6 the hull floor",
+    "G7 the chamber's ceiling"
+  ],
+  "the_negative_control_fired": true,
+  "the_boundary_is_closed": true,
+  "the_clashes": [],
+  "the_service_blockage": [],
+  "the_hatch_removal": [
+    {
+      "the_travel_mm": 5.0,
+      "the_hits": []
+    }
+  ],
+  "the_hatch_is_removable": true,
+  "the_kit_is_free_of_clashes": true,
+  "the_results": {
+    "as_built": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 0.9365,
+      "the_pockets": 5
+    },
+    "the_complete_kit": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 5257.4409,
+      "the_pockets": 26
+    },
+    "without G1 the motor-port glands": {
+      "the_bay_reaches_the_sea": true,
+      "the_bay_is_trapped": false,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 106.6985,
+      "the_pockets": 20
+    },
+    "without G2 the M28's blank": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 5258.0237,
+      "the_pockets": 26
+    },
+    "without G3 the core chimney cap": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 5267.4939,
+      "the_pockets": 25
+    },
+    "without G4 the inner slot ring": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 5257.3877,
+      "the_pockets": 23
+    },
+    "without G5 the outer slot wall": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 5245.9397,
+      "the_pockets": 23
+    },
+    "without G6 the hull floor": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 2093.8395,
+      "the_pockets": 25
+    },
+    "without G7 the chamber's ceiling": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": true,
+      "the_chamber_is_trapped": false,
+      "the_trapped_L": 2062.1003,
+      "the_pockets": 14
+    }
+  }
+}
