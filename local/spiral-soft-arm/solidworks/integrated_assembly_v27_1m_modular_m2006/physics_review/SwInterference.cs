@@ -148,17 +148,32 @@ namespace SwI
                         }
                         else
                         {
+                            // *** AND **THE **SETTING **THAT **DECIDES **WHETHER **THE **CHECK
+                            // *** *** *** *** *** **CAN **FIRE **AT **ALL**: *** **WITH
+                            // *** *** *** *** *** **`TREATSUBASSEMBLIESASCOMPONENTS` **SET **TO **TRUE**, *** **THE
+                            // *** *** *** *** *** **COUNT **IS **ZERO **ON **AN **ASSEMBLY **WITH **A **KNOWN
+                            // *** *** *** *** *** **4000 mm3 **OVERLAP**, *** **BECAUSE **THE **SUB-ASSEMBLIES
+                            // *** *** *** *** *** **ARE **TREATED **AS **ONE **BODY EACH** *** *** *** *** ***.
+                            // *** *** *** *** *** **WITH **IT **FALSE**, *** **THE **COUNT **IS **ONE** *** *** *** *** ***.
                             mgr.TreatCoincidenceAsInterference = false;
-                            mgr.TreatSubAssembliesAsComponents = true;
+                            mgr.TreatSubAssembliesAsComponents = false;
                             mgr.IncludeMultibodyPartInterferences = true;
                             mgr.IgnoreHiddenBodies = false;
                             mgr.ShowIgnoredInterferences = false;
                             // *** AND **THE **COUNT **IS **ONLY **VALID **AFTER **THE **UPDATE**,
                             // *** *** *** *** *** **AND **WITHOUT **IT **THE **MANAGER **REPORTS **ZERO
                             // *** *** *** *** *** **ON **AN **ASSEMBLY **WITH **A **KNOWN **OVERLAP** *** *** *** *** ***.
+                            // *** AND **`Update()` **IS **NOT **ON **THIS **INTEROP **VERSION**, *** **SO **IT
+                            // *** *** *** *** *** **IS **CALLED **THROUGH **REFLECTION**, *** **WHICH **WORKS
+                            // *** *** *** *** *** **ON **THE **COM **OBJECT **WHATEVER **THE **TYPED **WRAPPER
+                            // *** *** *** *** *** **DOES **NOT **CARRY** *** *** *** *** ***.
                             try
                             {
-                                mgr.Update();
+                                object mgrRaw = mgr;
+                                mgrRaw.GetType().InvokeMember("Update",
+                                    System.Reflection.BindingFlags.InvokeMethod
+                                    | System.Reflection.BindingFlags.OptionalParamBinding,
+                                    null, mgrRaw, null);
                                 AppendLine(sb, "  the manager's Update ran");
                             }
                             catch (Exception ex)
