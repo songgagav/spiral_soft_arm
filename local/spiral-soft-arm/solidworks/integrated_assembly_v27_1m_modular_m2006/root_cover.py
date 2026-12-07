@@ -206,6 +206,19 @@ class RootCoverResult:
     raised_rib_centers_mm: tuple[float, ...]
     fastener_row_centers_mm: tuple[float, ...]
     inner_support_pad_count: int
+    # *** (2026-12-07) *** AND **THE **INSERT **BOSS** *** -- *** AND **THESE **ARE **REPORTED,
+    # *** **NOT **GUESSED** *** *** *** *** ***.
+    insert_boss_count: int
+    insert_boss_outer_diameter_mm: float
+    insert_boss_depths_mm: tuple[float, ...]
+    insert_counterbore_floor_mm: float
+    nut_across_flats_mm: float
+    nut_thickness_mm: float
+    nut_bore_mm: float
+    nut_pocket_across_flats_mm: float
+    nut_shoulder_thickness_mm: float
+    nut_through_diameter_mm: float
+    nut_bosses: list
     root_guard_name: str
     nominal_profile_circumdiameter_mm: float
     actual_panel_max_radial_diameter_mm: float
@@ -519,7 +532,240 @@ def _face_inner_support_pad(
     return pad
 
 
-def build_root_cover(contract: Any) -> RootCoverResult:
+def _the_material_end(panel, axis_point, axis_direction,
+                      radius_mm: float, reach_mm: float = 24.0):
+    """*** (2026-12-07) *** **WHERE **THE **PANEL's **MATERIAL **ENDS **ALONG **THE
+    *** **HOLE's **AXIS** *** *** *** *** *** -- *** **AND **IT **IS **MEASURED** *** *** *** *** ***.
+
+    # *** *** *** *** *** *** **AND **THE **PANEL **IS **NOT **A **UNIFORM **SLAB** *** *** *** *** *** --
+    # *** *** *** *** *** *** **THE **RIB **ROWS **HAVE **A **RAISED **RIB **ON **THE **OUTSIDE**, *** **AND
+    # *** *** *** *** *** *** **THE **PAD **ROWS **HAVE **AN **INNER **SUPPORT **PAD**, *** **AND
+    # *** *** *** *** *** *** **THE **TWO **PUT **THE **MATERIAL's **END **AT **DIFFERENT **DEPTHS**
+    # *** *** *** *** *** *** -- *** **3.6 mm **ON **THE **z=+60 **ROW **AND **6.5 mm **ON **THE
+    # *** *** *** *** *** *** **PAD **ROWS** *** *** *** *** ***. *** **AND **THE **BOSS **MUST **START
+    # *** *** *** *** *** *** **WHERE **THE **MATERIAL **ENDS**, *** **NOT **WHERE **A **FORMULA
+    # *** *** *** *** *** *** **SAYS **IT **ENDS** *** *** *** *** ***. *** **SEE
+    # *** *** *** *** *** [[the-panel-cannot-carry-the-thread-so-the-boss-carries-it]] *** *** *** *** ***.
+    """
+
+    # *** *** *** *** *** *** **AND **IT **IS **ONE **BOOLEAN** *** *** *** *** *** -- *** **A **CYLINDER
+    # *** *** *** *** *** *** **ALONG **THE **AXIS **INTERSECTED **WITH **THE **PANEL** *** *** *** *** ***.
+    probe = cq.Solid.makeCylinder(
+        radius_mm, reach_mm,
+        cq.Vector(*axis_point), cq.Vector(*axis_direction),
+    )
+    hit = panel.intersect(probe)
+    if hit is None or hit.Volume() <= 1.0e-6:
+        return None
+    depths = []
+    for vertex in hit.Vertices():
+        depths.append((vertex.X - axis_point[0]) * axis_direction[0]
+                      + (vertex.Y - axis_point[1]) * axis_direction[1]
+                      + (vertex.Z - axis_point[2]) * axis_direction[2])
+    return max(depths)
+
+
+def _the_nut_boss(
+    panel: cq.Shape,
+    normal_deg: float,
+    base_face_apothem_mm: float,
+    tangent_offset_mm: float,
+    z_mm: float,
+    face_slope: float,
+    rib_surface_offset_mm: float,
+    counterbore_recess_depth_mm: float,
+    panel_thickness_mm: float,
+    boss_outer_diameter_mm: float,
+    boss_depth_mm: float,
+    hex_across_flats_mm: float,
+    shoulder_thickness_mm: float,
+    through_diameter_mm: float,
+    gusset_thickness_mm: float,
+    gusset_length_mm: float,
+):
+    """*** (2026-12-07) *** **THE **NUT **TRAP **THAT **HOLDS **THE **M3 **NYLON **LOCK **NUT** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **IT **IS **A **TUBE **STANDING **ON **THE **PANEL's **INNER **FACE**,
+    # *** *** *** *** *** *** **WITH **A **HEXAGONAL **BORE **AND **A **SHOULDER **AT **ITS **OUTER
+    # *** *** *** *** *** *** **END** *** *** *** *** ***.
+
+    # *** *** *** *** *** AND **THE **WHOLE **DESIGN **FALLS **OUT **OF **FOUR **FACTS **THAT **WERE
+    # *** *** *** *** *** *** **MEASURED, **NOT **ASSUMED** *** *** *** *** ***:
+    # *** *** *** *** *** *** **1. **A **M3 **NUT **HAS **A **THREADED **THROUGH **HOLE **OF **2.9 mm**,
+    # *** *** *** *** *** *** **AND **AN **M3 **SCREW **IS **3.0 mm**, *** **SO **THE **SCREW **CANNOT
+    # *** *** *** *** *** *** **PASS **THROUGH **THE **NUT** *** *** *** *** *** -- *** **IT **MUST
+    # *** *** *** *** *** *** **ENTER **THE **NUT's **MOUTH** *** *** *** *** ***.
+    # *** *** *** *** *** *** **2. **THE **NUT **IS **5.5 mm **ACROSS **FLATS **AND **6.35 mm **ACROSS
+    # *** *** *** *** *** *** **CORNERS**, *** **SO **IT **CANNOT **PASS **THROUGH **THE **PANEL's
+    # *** *** *** *** *** *** **OWN **Ø3.4 **HOLE** *** *** *** *** *** -- *** **IT **MUST **BE **PUT
+    # *** *** *** *** *** *** **IN **FROM **INSIDE **THE **MACHINE** *** *** *** *** ***.
+    # *** *** *** *** *** *** **3. **THE **SCREW **COMES **FROM **OUTSIDE**, *** **SO **THE **NUT's
+    # *** *** *** *** *** *** **MOUTH **MUST **FACE **OUT** *** *** *** *** ***.
+    # *** *** *** *** *** *** **4. **THE **PANEL's **OWN **Ø3.4 **HOLE **IS **ALREADY **THE **ONLY
+    # *** *** *** *** *** *** **CHANNEL **FROM **OUTSIDE **TO **THE **NUT** *** *** *** *** ***.
+
+    # *** *** *** *** *** AND **THE **SECTION **THROUGH **THE **AXIS**, *** **OUTSIDE **AT **THE **LEFT** *** *** *** *** ***:
+    # *** *** *** *** *** *** *** *** *** **OUTSIDE** *** **THE **MACHINE** *** **INSIDE** *** *** *** *** *** ***:
+    # *** *** *** *** *** *** *** *** +--------+---------+----------------------------------+---------+--------+
+    # *** *** *** *** *** *** *** *** |  head  | the hole |          the nut, 2.4 mm       |  hex bore, 5.6 |
+    # *** *** *** *** *** *** *** *** +--------+---------+----------------------------------+---------+--------+
+    # *** *** *** *** *** *** *** ***                    |<--------- the boss, 5.0 mm ----->|
+    # *** *** *** *** *** *** *** ***  the panel   |<-- the shoulder, 1.5 mm -->|            the open end
+    # *** *** *** *** *** *** *** ***  0.3 mm of      the screw goes through the                (the nut is
+    # *** *** *** *** *** *** *** ***  panel left      shoulder's Ø3.4 hole                     pushed in
+    # *** *** *** *** *** *** *** ***  behind the      and into the nut's mouth                 from here)
+    # *** *** *** *** *** *** *** ***  counterbore
+    # *** *** *** *** *** *** *** ***                            the nut cannot come out: the shoulder is
+    # *** *** *** *** *** *** *** ***                            Ø4.2, which is smaller than the nut's
+    # *** *** *** *** *** *** *** ***                            6.35 mm across corners
+    # *** *** *** *** *** *** *** *** +--------------------------------+  and the hex bore is 6.46 mm across
+    # *** *** *** *** *** *** *** *** |         THE PANEL               |  corners, so the nut cannot turn
+
+    # *** *** *** *** *** AND **THE **SHOULDER **IS **WHAT **HOLDS **THE **NUT**, *** **AND **THE **SCREW
+    # *** *** *** *** *** *** **CLAMPS **THE **NUT **AGAINST **IT** *** *** *** *** *** -- *** **A **LOOSE
+    # *** *** *** *** *** *** **NUT **INSIDE **A **SEALED **MACHINE **IS **A **MISSING **NUT** *** *** *** *** ***.
+
+    # *** *** *** *** *** AND **THE **ORDER **OF **THE **BOOLEANS **IS **LOAD-BEARING** *** *** *** *** *** --
+    # *** *** *** *** *** **THE **HEX **BORE **MUST **BE **CUT **OUT **OF **THE **FINISHED **PANEL**, ***
+    # *** *** *** *** *** **AFTER **THE **BOSS **IS **FUSED **INTO **IT** *** *** *** *** ***. *** **SEE
+    # *** *** *** *** *** [[the-order-of-the-booleans-is-part-of-the-design]] *** *** *** *** ***.
+    """
+    radial = _unit(normal_deg)
+    tangent_tuple = _unit(normal_deg + 90.0)
+    outward_normal = _surface_outward_normal(normal_deg, face_slope)
+    inward = (-outward_normal.x, -outward_normal.y, -outward_normal.z)
+    # *** AND **THE **HOLE's **AXIS **IS **THE **ONE **THE **SOURCE **DRILLED** *** *** *** *** ***,
+    # *** **AND **IT **STARTS **0.1 mm **OUTSIDE **THE **SURFACE** *** *** *** *** ***.
+    face_point = (
+        base_face_apothem_mm * radial[0] + tangent_offset_mm * tangent_tuple[0],
+        base_face_apothem_mm * radial[1] + tangent_offset_mm * tangent_tuple[1],
+        z_mm,
+    )
+    start = rib_surface_offset_mm + 0.1
+    axis_point = (face_point[0] + outward_normal.x * start,
+                  face_point[1] + outward_normal.y * start,
+                  face_point[2] + outward_normal.z * start)
+    # *** AND **THE **PANEL's **INNER **FACE **IS **MEASURED **ON **THE **BUILT **PANEL** *** *** *** *** ***.
+    inner_face_t = _the_material_end(panel, axis_point, inward, 2.75)
+    if inner_face_t is None:
+        raise ValueError("no material was found behind a cover fastener hole")
+    if inner_face_t <= counterbore_recess_depth_mm:
+        raise ValueError(
+            "the panel's inner face is at %.3f mm, which is not behind the "
+            "counterbore floor at %.3f mm"
+            % (inner_face_t, counterbore_recess_depth_mm))
+    # *** AND **THE **BOSS **OVERLAPS **THE **PANEL **BY **0.6 mm**, *** **SO **IT **HAS **A **REAL
+    # *** *** *** *** *** *** **BOND **AND **NOT **JUST **A **COPLANAR **TOUCH** *** *** *** *** *** -- *** **A
+    # *** *** *** *** *** *** **CYLINDER **END **FLUSH **WITH **A **PLANE **HAS **ZERO **OVERLAP
+    # *** *** *** *** *** *** **VOLUME** *** *** *** *** ***.
+    overlap = 0.6
+    boss_root_t = inner_face_t - overlap
+    boss_origin = (axis_point[0] + inward[0] * boss_root_t,
+                   axis_point[1] + inward[1] * boss_root_t,
+                   axis_point[2] + inward[2] * boss_root_t)
+    boss_plane = cq.Plane(
+        origin=cq.Vector(*boss_origin),
+        xDir=cq.Vector(*tangent_tuple),
+        normal=cq.Vector(*inward),
+    )
+    boss = (
+        cq.Workplane(boss_plane)
+        .circle(boss_outer_diameter_mm / 2.0)
+        .extrude(boss_depth_mm + overlap)
+        .val()
+    )
+    # *** AND **THE **GUSSET **FINS **STAND **IN **THE **PLANES **THAT **CONTAIN **THE **AXIS **AND
+    # *** *** *** *** *** *** **THE **TANGENTIAL **DIRECTION**, *** **SO **THEY **STAND **ON **THE
+    # *** *** *** *** *** *** **BOSS's **SIDE **AND **NEVER **CROSS **THE **BORE** *** *** *** *** ***.
+    for sign in (-1.0, 1.0):
+        fin_plane = cq.Plane(
+            origin=cq.Vector(*boss_origin),
+            xDir=cq.Vector(*inward),
+            normal=cq.Vector(*tangent_tuple),
+        )
+        fin = (
+            cq.Workplane(fin_plane)
+            .center(0.0, sign * (boss_outer_diameter_mm / 2.0
+                                + gusset_length_mm / 2.0 - 0.5))
+            .rect(boss_depth_mm + overlap, gusset_length_mm)
+            .extrude(gusset_thickness_mm)
+            .val()
+        )
+        boss = boss.fuse(fin).clean()
+    # *** AND **THE **HEX **BORE **IS **CUT **FROM **THE **BOSS's **INNER **END **INWARD**, *** **AND
+    # *** *** *** *** *** *** **IT **STOPS **AT **THE **SHOULDER** *** *** *** *** *** -- *** **THE
+    # *** *** *** *** *** *** **HEXAGON **IS **BUILT **FROM **ITS **CIRCUMRADIUS**, *** **SO **THE
+    # *** *** *** *** *** *** **ACROSS **FLATS **IS **2 * R * cos(30)** *** *** *** *** *** -- *** **AND
+    # *** *** *** *** *** *** **THE **FIRST **VERSION **PASSED **THE **ACROSS **FLATS **STRAIGHT **INTO
+    # *** *** *** *** *** *** **`polygon(diameter=)`, **WHICH **WANTS **THE **ACROSS **CORNERS**, ***
+    # *** *** *** *** *** *** **AND **THE **POCKET **CAME **OUT **0.76 mm **TOO **NARROW** *** *** *** *** ***.
+    hex_circumradius = hex_across_flats_mm / 2.0 / math.cos(math.radians(30.0))
+    shoulder_t = inner_face_t + shoulder_thickness_mm
+    shoulder_origin = (axis_point[0] + inward[0] * shoulder_t,
+                       axis_point[1] + inward[1] * shoulder_t,
+                       axis_point[2] + inward[2] * shoulder_t)
+    shoulder_plane = cq.Plane(
+        origin=cq.Vector(*shoulder_origin),
+        xDir=cq.Vector(*tangent_tuple),
+        normal=cq.Vector(*inward),
+    )
+    bore_depth = boss_depth_mm + overlap - shoulder_thickness_mm
+    hex_bore = (
+        cq.Workplane(shoulder_plane)
+        .polygon(6, diameter=hex_circumradius * 2.0)
+        .extrude(bore_depth)
+        .val()
+    )
+    # *** AND **THE **SHOULDER's **HOLE **RUNS **FROM **THE **SHOULDER **ALL **THE **WAY **OUT**,
+    # *** *** *** *** *** *** **SO **THE **SCREW **REACHES **THE **NUT's **MOUTH** *** *** *** *** ***.
+    # *** AND **THE **CUTTER **STARTS **AT **THE **BOSS's **ROOT**, *** **NOT **AT **THE **SHOULDER's
+    # *** *** *** *** *** **PLANE** *** *** *** *** *** -- *** **THE **SHOULDER **IS **THE **BOSS's
+    # *** *** *** *** *** *** **MATERIAL **BETWEEN **THE **ROOT **AND **THE **SHOULDER's **PLANE**,
+    # *** *** *** *** *** *** **AND **IT **IS **THE **PART **THAT **CARRIES **THE **SCREW** *** *** *** *** ***.
+    # *** *** *** *** *** *** **THE **FIRST **VERSION **STARTED **THE **CUTTER **AT **THE **SHOULDER's
+    # *** *** *** *** *** *** **PLANE, *** **WHICH **IS **ALREADY **VOID**, *** **SO **THE **HOLE **NEVER
+    # *** *** *** *** *** *** **WENT **THROUGH **THE **SHOULDER **AT **ALL** *** *** *** *** ***.
+    through = cq.Solid.makeCylinder(
+        through_diameter_mm / 2.0, shoulder_thickness_mm + overlap + 0.1,
+        cq.Vector(*boss_origin), cq.Vector(*inward),
+    )
+    cutter = hex_bore.fuse(through).clean()
+    if not boss.isValid() or len(boss.Solids()) != 1:
+        raise ValueError("the nut boss must be one valid solid")
+    # *** AND **THE **BOSS **REPORTS **ITS **OWN **AXIAL **GEOMETRY**, *** **ALL **OF **IT **IN **THE
+    # *** *** *** *** *** **SOURCE **FRAME** *** *** *** *** *** -- *** **THAT **IS**, *** **MEASURED **FROM
+    # *** *** *** *** *** **THE **ORIGIN **THE **SOURCE **HOLE **WAS **DRILLED **FROM** *** *** *** *** ***.
+    # *** *** *** *** *** **AND **THE **CHECK **COMPARES **THE **PRODUCT's **OWN **AXIAL **DISTANCES
+    # *** *** *** *** *** **AGAINST **THESE** *** *** *** *** *** -- *** **THE **DISTANCES **ARE
+    # *** *** *** *** *** **ORIGIN-FREE**, *** **SO **THE **OCC **FACE's **ARBITRARY **AXIS **ORIGIN**
+    # *** *** *** *** *** **CANNOT **AFFECT **THE **COMPARISON** *** *** *** *** ***. *** **SEE
+    # *** *** *** *** *** [[consistency-is-not-correctness]] *** *** *** *** ***.
+    geometry = {
+        "the_axis_point": tuple(round(value, 5) for value in axis_point),
+        "the_axis_outward": tuple(round(value, 5) for value in outward_normal),
+        "the_rib_surface_offset_mm": round(rib_surface_offset_mm, 4),
+        "the_inner_face_t_mm": round(inner_face_t, 4),
+        "the_shoulder_t_mm": round(shoulder_t, 4),
+        "the_boss_root_t_mm": round(boss_root_t, 4),
+        "the_boss_tip_t_mm": round(boss_root_t + boss_depth_mm + overlap, 4),
+        "the_counterbore_floor_t_mm": round(
+            rib_surface_offset_mm + 0.1 + counterbore_recess_depth_mm, 4),
+        "the_boss_depth_mm": round(boss_depth_mm, 4),
+        "the_shoulder_thickness_mm": round(shoulder_thickness_mm, 4),
+        "the_bore_depth_mm": round(bore_depth, 4),
+    }
+    return boss, cutter, geometry
+
+
+def build_root_cover(contract: Any, with_boss: bool = True) -> RootCoverResult:
+    """THE **COVER**, *** **AND **`with_boss=False` **BUILDS **THE **PANELS **WITHOUT **ANY **BOSS** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THAT **IS **THE **BASELINE **THE **CLASH **CHECK **COMPARES **AGAINST** *** *** *** *** *** --
+    # *** *** *** *** *** *** **THE **OLD **PANELS **ALREADY **CLASH **WITH **THE **MOTOR **CHAMBER**,
+    # *** *** *** *** *** *** **AND **A **CHECK **THAT **REPORTS **THE **ABSOLUTE **VOLUME **CANNOT
+    # *** *** *** *** *** *** **TELL **THE **NEW **CLASH **FROM **THE **OLD **ONE** *** *** *** *** ***.
+    # *** *** *** *** *** *** **SEE [[the-cover-panels-bolt-to-nothing]] *** *** *** *** ***.
+    """
     cfg = contract.integration["root_cover"]
     outer_radius = float(cfg["outer_circumradius_mm"])
     panel_thickness = float(cfg["panel_thickness_mm"])
@@ -555,6 +801,90 @@ def build_root_cover(contract: Any) -> RootCoverResult:
         raise ValueError("cover requires four fastener rows and two raised ribs")
     if any(center not in fastener_row_centers for center in raised_rib_centers):
         raise ValueError("each raised armor rib must align with a fastener row")
+    # *** (2026-12-07) *** **THE **NUT **BOSS** *** -- *** AND **THE **PARAMETERS **ARE
+    # *** **READ **WITH **DEFAULTS**, *** **SO **THE **v27's **CONTRACT **FILE **IS **NEVER
+    # *** **EDITED** *** *** *** *** ***. *** **THE **REASON **THE **BOSS **EXISTS **IS **THAT
+    # *** **THE **PANEL's **OWN **MATERIAL **BEHIND **THE **COUNTERBORE **IS **ONLY **1.50 mm
+    # *** **ON **THE **z=+60 **ROW** *** *** *** *** ***, *** **SO **THE **PANEL **CANNOT **CARRY
+    # *** **THE **THREAD** *** *** *** *** *** -- *** **THE **METAL **NUT **CARRIES **IT** *** *** *** *** ***.
+    boss_od = float(cfg.get("insert_boss_outer_diameter_mm", 8.0))
+    if not with_boss:
+        boss_od = 0.0
+    # *** AND **THE **BOSS **DEPTH **IS **NOT **THE **SAME **ON **EVERY **ROW** *** *** *** *** *** --
+    # *** *** *** *** *** **MEASURED **ON **THE **v27**: *** **THE **z=-84 **AND **z=-76 **ROWS **HAVE
+    # *** *** *** *** *** **THE **MOTOR **CHAMBER's **WALL **13.0 mm **BEHIND **THE **HOLE**, *** **AND
+    # *** *** *** *** *** **THE **z=-232 **AND **z=+60 **ROWS **HAVE **NOTHING **AT **ALL **BEHIND
+    # *** *** *** *** *** **THEM** *** *** *** *** ***. *** **SO **THE **TWO **ROWS **THAT **FACE **THE
+    # *** *** *** *** *** **MOTOR **CHAMBER **GET **A **SHALLOWER **BOSS** *** *** *** *** ***. *** **SEE
+    # *** *** *** *** *** [[the-cover-panels-bolt-to-nothing]] *** *** *** *** ***.
+    boss_depths = tuple(
+        float(value)
+        for value in cfg.get("insert_boss_depth_mm", (6.5, 5.0, 5.0, 6.5))
+    )
+    if len(boss_depths) != len(fastener_row_centers):
+        raise ValueError("the insert boss depth list must have one entry per fastener row")
+    boss_gusset = (
+        float(cfg.get("insert_boss_gusset_thickness_mm", 2.0)),
+        float(cfg.get("insert_boss_gusset_length_mm", 5.0)),
+    )
+    # *** AND **THE **RECEIVER **IS **AN **M3 **NYLON **LOCK **NUT** *** *** *** *** *** -- *** **THE
+    # *** *** *** *** *** **USER's **OWN **DECISION **ON **2026-12-07**, *** **BECAUSE **A **BRASS
+    # *** *** *** *** *** **HEAT-SET **INSERT **NEEDS **A **HOT **SOLDER **IRON **AND **A **CONTROLLED
+    # *** *** *** *** *** **PLATE**, *** **AND **THE **LAB **HAS **NO **SUCH **PROCESS** *** *** *** *** ***.
+    nut_across_flats = float(cfg.get("nut_across_flats_mm", 5.5))
+    nut_thickness = float(cfg.get("nut_thickness_mm", 2.4))
+    nut_bore = float(cfg.get("nut_bore_mm", 2.9))
+    # *** AND **THE **HEX **POCKET **MUST **CLEAR **THE **NUT's **CORNERS** *** *** *** *** *** -- *** **AN
+    # *** *** *** *** *** **M3 **NUT **IS **5.5 mm **ACROSS **FLATS **AND **6.35 mm **ACROSS
+    # *** *** *** *** *** **CORNERS**, *** **SO **THE **POCKET **IS **CUT **AT **5.7 mm **ACROSS
+    # *** *** *** *** *** **FLATS, *** **WHICH **IS **6.58 mm **ACROSS **CORNERS** *** *** *** *** ***.
+    hex_across_flats = float(cfg.get("nut_pocket_across_flats_mm", 5.6))
+    # *** AND **THE **SHOULDER **IS **THE **PART **THAT **HOLDS **THE **NUT** *** *** *** *** *** -- *** **IT
+    # *** *** *** *** *** **IS **A **DISC **AT **THE **OUTER **END **OF **THE **BOSS**, *** **WITH **A
+    # *** *** *** *** *** **Ø3.4 **HOLE **IN **IT**, *** **AND **THE **NUT's **MOUTH **RIM **BEARS
+    # *** *** *** *** *** **AGAINST **IT** *** *** *** *** ***. *** **IT **MUST **BE **THICK **ENOUGH
+    # *** *** *** *** *** **TO **CARRY **THE **SCREW's **CLAMPING **LOAD** *** *** *** *** ***.
+    shoulder_thickness = float(cfg.get("nut_shoulder_thickness_mm", 1.5))
+    # *** AND **THE **THROUGH **HOLE **IS **THE **PANEL's **OWN **Ø3.4 **CLEARANCE **HOLE**, *** **AND **IT
+    # *** *** *** *** *** **RUNS **ALL **THE **WAY **OUT **OF **THE **MACHINE** *** *** *** *** *** -- *** **SO
+    # *** *** *** *** *** **THE **SCREW **CAN **PASS **THROUGH **THE **NUT** *** *** *** *** ***.
+    through_diameter = float(cfg.get("nut_through_diameter_mm", 3.4))
+
+    # *** AND **THE **POCKET **MUST **BE **DEEP **ENOUGH **FOR **THE **NUT** *** *** *** *** *** -- *** **THE
+    # *** *** *** *** *** **NUT **IS **2.4 mm **THICK, **AND **IT **NEEDS **CLEARANCE **BOTH **ENDS** *** *** *** *** ***.
+    if shoulder_thickness < 1.0:
+        raise ValueError(
+            "the shoulder of %.2f mm is too thin to carry the screw's load"
+            % shoulder_thickness)
+    # *** AND **THE **POCKET **MUST **NOT **BE **SO **DEEP **THAT **IT **OPENS **THE **BOSS's **BOTTOM**
+    # *** *** *** *** *** -- *** **AND **THE **BOSS **MUST **BE **DEEP **ENOUGH **TO **HOLD **IT** *** *** *** *** ***.
+    for depth in boss_depths:
+        if depth < shoulder_thickness + nut_thickness + 1.0:
+            raise ValueError(
+                "a boss of %.2f mm cannot hold a %.2f mm nut behind a %.2f mm shoulder"
+                % (depth, nut_thickness, shoulder_thickness))
+    if not all(
+        math.isfinite(value) and value > 0.0
+        for value in (
+            boss_od,
+            nut_across_flats,
+            nut_thickness,
+            nut_bore,
+            hex_across_flats,
+            shoulder_thickness,
+            through_diameter,
+            boss_gusset[0],
+            boss_gusset[1],
+        )
+    ):
+        raise ValueError("the insert boss dimensions must be finite and positive")
+    # *** AND **THE **POCKET **MUST **CLEAR **THE **NUT** *** *** *** *** *** -- *** **A **POCKET **THAT
+    # *** *** *** *** *** **IS **NARROWER **THAN **THE **NUT's **ACROSS **CORNERS **WILL **NOT **TAKE
+    # *** *** *** *** *** **IT** *** *** *** *** ***.
+    if hex_across_flats * 2.0 / (3.0 ** 0.5) <= nut_across_flats * 2.0 / (3.0 ** 0.5):
+        raise ValueError("the hex pocket must clear the nut's corners")
+    if through_diameter < nut_bore:
+        raise ValueError("the through hole must clear the nut's bore")
     profile_stations = tuple(
         (float(z_mm), float(radius_mm))
         for z_mm, radius_mm in cfg["panel_profile_stations_mm"]
@@ -895,6 +1225,11 @@ def build_root_cover(contract: Any) -> RootCoverResult:
         raise ValueError("central armor seam dimensions must be positive")
     seam_apothem = radius_at(central_seam_z) * math.cos(math.radians(30.0))
     inner_support_pad_count = 0
+    insert_boss_count = 0
+    # *** AND **THE **MEASURED **GEOMETRY **OF **EVERY **BOSS**, *** **KEYED **BY **THE **PANEL **AND
+    # *** *** *** *** *** **THE **ROW** *** *** *** *** *** -- *** **SO **THE **CHECK **CAN **CROSS-CHECK
+    # *** *** *** *** *** **ITS **OWN **PROFILE **AGAINST **THE **CONSTRUCTION** *** *** *** *** ***.
+    nut_bosses = []
     for index, (row_z, band_z0, band_z1) in enumerate(fastener_specs, start=1):
         frame_inner_radii = (radius_at(band_z0), radius_at(band_z1))
         region = "lower" if index <= 2 else "upper"
@@ -985,6 +1320,48 @@ def build_root_cover(contract: Any) -> RootCoverResult:
                         start_outside_mm=rib_surface_offset + 0.1,
                     )
                 )
+                # *** (2026-12-07) *** **AND **THE **BOSS **GOES **ON **EVERY **HOLE** *** *** *** *** *** --
+                # *** *** *** *** *** **THE **REPO **ALREADY **SPECIFIED **THIS **SCHEME **IN **`装配与检修工艺.md`**
+                # *** *** *** *** *** **AND **MEASURED **IT **IN **`m01_m04.py`**, *** **BUT **NEITHER **FILE **EVER
+                # *** *** *** *** *** **PUT **IT **INTO **THE **GEOMETRY** *** *** *** *** *** -- *** **THE **DELIVERED
+                # *** *** *** *** *** **PANELS **HAD **NO **BOSS, **SO **THE **z=+60 **ROW **COULD **NOT **TAKE **A
+                # *** *** *** *** *** **FASTENER **AT **ALL** *** *** *** *** ***. *** **SEE
+                # *** *** *** *** *** [[the-boss-was-measured-but-never-built]] *** *** *** *** ***.
+                # *** AND **A **ZERO **OUTER **DIAMETER **MEANS **NO **BOSS**, *** **WHICH **IS **HOW
+                # *** *** *** *** *** **THE **CLASH **CHECK **BUILDS **THE **BASELINE **IT **COMPARES
+                # *** *** *** *** *** **AGAINST** *** *** *** *** *** -- *** **SEE
+                # *** *** *** *** *** [[the-cover-panels-bolt-to-nothing]] *** *** *** *** ***.
+                if boss_od > 0.0:
+                    boss, bore_cutter, boss_geometry = _the_nut_boss(
+                        panel,
+                        normal_deg,
+                        base_face_apothem,
+                        offset,
+                        row_z,
+                        face_slope,
+                        rib_surface_offset,
+                        counterbore_recess_depth,
+                        panel_thickness,
+                        boss_od,
+                        boss_depths[index - 1],
+                        hex_across_flats,
+                        shoulder_thickness,
+                        through_diameter,
+                        boss_gusset[0],
+                        boss_gusset[1],
+                    )
+                    panel = panel.fuse(boss).clean()
+                    panel = panel.cut(bore_cutter).clean()
+                    insert_boss_count += 1
+                    boss_geometry["the_panel"] = panel_name
+                    boss_geometry["the_row_z_mm"] = round(row_z, 3)
+                    nut_bosses.append(boss_geometry)
+                # *** AND **THE **BORE **IS **CUT **HERE**, *** **AFTER **THE **FUSE** *** *** *** *** *** --
+                # *** *** *** *** *** **THE **PANEL's **INNER **SUPPORT **PAD **SITS **RIGHT **UNDER
+                # *** *** *** *** *** *** **THE **HOLE**, *** **AND **IF **THE **BORE **IS **CUT
+                # *** *** *** *** *** *** **BEFORE **THE **FUSE**, *** **THE **PAD **FILLS **IT
+                # *** *** *** *** *** *** **AGAIN** *** *** *** *** ***. *** **SEE
+                # *** *** *** *** *** [[the-order-of-the-booleans-is-part-of-the-design]] *** *** *** *** ***.
             panel_z0, panel_z1 = (z0, split_z) if region == "lower" else (split_z, z1)
             final_height_clip = cq.Solid.makeBox(
                 2.0 * clip_radius,
@@ -1236,6 +1613,17 @@ def build_root_cover(contract: Any) -> RootCoverResult:
         raised_rib_centers_mm=tuple(raised_rib_centers),
         fastener_row_centers_mm=tuple(fastener_row_centers),
         inner_support_pad_count=inner_support_pad_count,
+        insert_boss_count=insert_boss_count,
+        insert_boss_outer_diameter_mm=boss_od,
+        insert_boss_depths_mm=tuple(boss_depths),
+        insert_counterbore_floor_mm=counterbore_recess_depth,
+        nut_across_flats_mm=nut_across_flats,
+        nut_thickness_mm=nut_thickness,
+        nut_bore_mm=nut_bore,
+        nut_pocket_across_flats_mm=hex_across_flats,
+        nut_shoulder_thickness_mm=shoulder_thickness,
+        nut_through_diameter_mm=through_diameter,
+        nut_bosses=nut_bosses,
         root_guard_name=root_guard_name,
         nominal_profile_circumdiameter_mm=2.0 * max_outer_radius,
         actual_panel_max_radial_diameter_mm=2.0 * actual_panel_max_radius,

@@ -1,0 +1,86 @@
+{
+  "v27": {
+    "the_candidate_id": "V27-1M-M2006",
+    "the_boss_count": 48,
+    "the_checks": [
+      {
+        "the_check": "the cover has its 48 bosses",
+        "the_expect": 48,
+        "the_got": 48,
+        "the_pass": true
+      },
+      {
+        "the_check": "the cover panels clash with nothing inside the machine",
+        "the_expect": 0,
+        "the_got": 12,
+        "the_pass": false
+      }
+    ],
+    "the_clashes": [
+      {
+        "the_panel": "fixed_cover_lower_panel_01",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_upper_panel_01",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_lower_panel_02",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_upper_panel_02",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_lower_panel_03",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_upper_panel_03",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_lower_panel_04",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_upper_panel_04",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_lower_panel_05",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_upper_panel_05",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_lower_panel_06",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      },
+      {
+        "the_panel": "fixed_cover_upper_panel_06",
+        "the_other": "fixed_common_motor_chamber",
+        "the_volume_mm3": 16.117
+      }
+    ],
+    "the_findings": [
+      "12 panel-to-machine clashes: [{'the_panel': 'fixed_cover_lower_panel_01', 'the_other': 'fixed_common_motor_chamber', 'the_volume_mm3': 16.117}, {'the_panel': 'fixed_cover_upper_panel_01', 'the_other': 'fixed_common_motor_chamber', 'the_volume_mm3': 16.117}, {'the_panel': 'fixed_cover_lower_panel_02', 'the_other': 'fixed_common_motor_chamber', 'the_volume_mm3': 16.117}, {'the_panel': 'fixed_cover_upper_panel_02', 'the_other': 'fixed_common_motor_chamber', 'the_volume_mm3': 16.117}, {'the_panel': 'fixed_cover_lower_panel_03', 'the_other': 'fixed_common_motor_chamber', 'the_volume_mm3': 16.117}, {'the_panel': 'fixed_cover_upper_panel_03', 'the_other': 'fixed_common_motor_chamber', 'the_volume_mm3': 16.117}]"
+    ],
+    "the_ok": false
+  }
+}

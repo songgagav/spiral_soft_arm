@@ -1,42 +1,78 @@
-"""Where exactly is the axial gap between consecutive units?"""
-import math, sys
+import sys
+sys.path.insert(0, '..')
+sys.path.insert(0, '.')
+import math
 import cadquery as cq
-from v28_build import CORE_SCALE, Dovetail, build_arm
-from v28_design import core_profile_uniform_curl, solve_for_target
+import v30_insert_boss_check as m
+import root_cover
 
-FROZEN = dict(length_mm=1000.0, root_drum_radius_mm=60.0, tip_drum_radius_mm=2.5,
-              dtheta_deg=30, p=0.5, elastic_percent=1.0)
+contract = m._the_contract('v27')
+cover = root_cover.build_root_cover(contract)
+holes = m._the_holes(cover)
+hole = holes[0]
+panel = cover.components[hole['the_panel']]
+out = hole['the_direction']
+origin = hole['the_origin']
+inw = m._the_inward(hole)
 
-lay = solve_for_target(**FROZEN)
-dw = Dovetail(width_mm=12.0, height_mm=4.0, length_mm=16.0, clearance_mm=0.2)
-core_radii = core_profile_uniform_curl(lay, scale=CORE_SCALE)
-armb = build_arm(layout=lay, segment_target_mm=250.0, wall_thickness_mm=1.2,
-                 dovetail=dw, core_radii=core_radii)
-arm = armb.arm
-arm2d = arm.arm2d
-units = arm.unit_bodies
 
-print("=== the unit polygon's own x extent vs the arm2d unit's x extent ===")
-for j in (0, 1, 21, 42):
-    u = arm2d.units[j]
-    px = [p[0] for p in u.poly]
-    print("  j=%2d arm2d x %8.3f..%8.3f   polygon x %8.3f..%8.3f" %
-          (j, u.x_start, u.x_end, min(px), max(px)))
+def along(p):
+    d = (p[0] - origin[0], p[1] - origin[1], p[2] - origin[2])
+    return d[0] * inw[0] + d[1] * inw[1] + d[2] * inw[2]
 
-print("\n=== the unit polygon's radial profile ===")
-for j in (0, 21, 42):
-    u = arm2d.units[j]
-    print("  j=%2d poly (x,r):" % j)
-    for p in u.poly:
-        print("      x=%9.4f  y=%9.4f" % (p[0], p[1]))
 
-print("\n=== the core column radius actually built, per unit ===")
-for j in (0, 1, 21, 42):
-    u = arm2d.units[j]
-    # sample the body's radius along the axis near the unit's ends
-    for tag, x in (("start", u.x_start + 0.05), ("end", u.x_end - 0.05)):
-        cyl = (cq.Workplane("XY").circle(3.0).extrude(0.1).val()
-               .rotate((0,0,0),(0,1,0),90).translate((x-0.05,0,0)))
-        inter = units[j].intersect(cyl)
-        print("  j=%2d %-5s x=%8.3f  material within r=3: %8.4f mm3"
-              % (j, tag, x, inter.Volume()))
+def perp(p):
+    d = (p[0] - origin[0], p[1] - origin[1], p[2] - origin[2])
+    t = along(p)
+    return math.sqrt(max(0.0, d[0]**2 + d[1]**2 + d[2]**2 - t * t))
+
+
+print('the hole:', hole['the_panel'], tuple(round(v, 3) for v in origin))
+print('the direction:', tuple(round(v, 4) for v in out))
+print('the inward:', tuple(round(v, 4) for v in inw))
+print('the reported boss depths:', cover.insert_boss_depths_mm)
+print('the reported panel inner faces:', cover.nut_panel_inner_face_mm)
+print('the reported bore starts:', cover.nut_bore_start_mm)
+print()
+
+print('=== THE FACES NEAR THE AXIS, WITH THEIR OWN AXIAL EXTENTS ===')
+for face in panel.Faces():
+    c = face.Center()
+    if perp((c.x, c.y, c.z)) > 8.5:
+        continue
+    pts = []
+    for vert in face.Vertices():
+        pts.append((vert.X, vert.Y, vert.Z))
+    for u in (0.0, 0.25, 0.5, 0.75, 1.0):
+        try:
+            p = face.positionAt(u, 0.5)
+            pts.append((p.x, p.y, p.z))
+        except Exception:
+            pass
+    tvals = [along(p) for p in pts]
+    kind = face.geomType()
+    extra = ''
+    if kind == 'CYLINDER':
+        cyl = face._geomAdaptor().Cylinder()
+        extra = 'r=%.3f' % cyl.Radius()
+    elif kind == 'PLANE':
+        n = face.normalAt()
+        extra = 'n=(%.2f,%.2f,%.2f)' % (n.x, n.y, n.z)
+    print('  %-9s %-26s the span %8.3f .. %8.3f  (the length %6.3f)  the offset %6.3f'
+          % (kind, extra, min(tvals), max(tvals), max(tvals) - min(tvals),
+             perp((c.x, c.y, c.z))))
+
+print()
+print('=== THE PROFILES, IN THE SAME FRAME ===')
+for label, radius, af in (("the nut's hexagon", None, cover.nut_across_flats_mm),
+                           ("r=1.45 (the screw)", 1.45, None),
+                           ("r=2.00", 2.00, None),
+                           ("r=2.70", 2.70, None),
+                           ("r=3.00", 3.00, None),
+                           ("r=4.20", 4.20, None)):
+    prof = m._the_profile(panel, hole, radius, across_flats_mm=af, reach_mm=24.0)
+    bands = m._the_bands(prof)
+    text = ''.join('.' if c else '#' for c in prof)
+    print('  %-20s %s' % (label, text))
+    print('  %-20s the bands: %s' % ('', [(round(a * 0.2, 2), round(b * 0.2, 2))
+                                          for a, b in bands]))

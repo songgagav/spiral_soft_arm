@@ -1,41 +1,87 @@
-"""Where are the hexagonal flats, measured?"""
-import math, sys
+import sys
+sys.path.insert(0, '..')
+sys.path.insert(0, '.')
+import math
 import cadquery as cq
-from v28_build import CORE_SCALE, Dovetail, build_arm
-from v28_design import core_profile_uniform_curl, solve_for_target
+import v30_insert_boss_check as m
+import root_cover
 
-FROZEN = dict(length_mm=1000.0, root_drum_radius_mm=60.0, tip_drum_radius_mm=2.5,
-              dtheta_deg=30, p=0.5, elastic_percent=1.0)
+contract = m._the_contract('v27')
+cover = root_cover.build_root_cover(contract)
+holes = m._the_holes(cover)
+hole = holes[0]
+panel = cover.components[hole['the_panel']]
+out = hole['the_direction']
+origin = hole['the_origin']
+inw = m._the_inward(hole)
 
-lay = solve_for_target(**FROZEN)
-dw = Dovetail(width_mm=12.0, height_mm=4.0, length_mm=16.0, clearance_mm=0.2)
-core_radii = core_profile_uniform_curl(lay, scale=CORE_SCALE)
-armb = build_arm(layout=lay, segment_target_mm=250.0, wall_thickness_mm=1.2,
-                 dovetail=dw, core_radii=core_radii)
-arm = armb.arm
-u = arm.arm2d.units[30]
-x = (u.x_start + u.x_end) / 2.0
-body = arm.unit_bodies[30]
-bb = body.BoundingBox()
-size = max(bb.xlen, bb.ylen, bb.zlen) * 4
-box = cq.Workplane("XY").box(size, size, size, centered=(True,)*3).translate((x, 0, 0))
-sec = body.intersect(box.val())
-print("section volume %.2f  solids %d" % (sec.Volume(), len(sec.Solids())))
-# outer radius vs azimuth, by ray casting: intersect a thin wedge
-print("\n  az    vol(mm3)   r_max")
-for i in range(72):
-    az0 = i * 5.0
-    w = (cq.Workplane("XY").polyline([
-            (60*math.cos(math.radians(az0)), 60*math.sin(math.radians(az0))),
-            (60*math.cos(math.radians(az0+5)), 60*math.sin(math.radians(az0+5))),
-            (0.05*math.cos(math.radians(az0+5)), 0.05*math.sin(math.radians(az0+5))),
-            (0.05*math.cos(math.radians(az0)), 0.05*math.sin(math.radians(az0))),
-        ]).close().extrude(0.6).val()
-         .rotate((0,0,0),(0,1,0),90).translate((x-0.3,0,0)))
-    inter = sec.intersect(w)
-    v = inter.Volume()
-    rm = 0.0
-    for f in inter.Faces():
-        for vv in f.Vertices():
-            rm = max(rm, math.hypot(vv.Y, vv.Z))
-    print("  %5.1f  %9.2f  %7.3f" % (az0, v, rm))
+
+def along(point):
+    d = (point[0] - origin[0], point[1] - origin[1], point[2] - origin[2])
+    return d[0] * inw[0] + d[1] * inw[1] + d[2] * inw[2]
+
+
+def perp(point):
+    d = (point[0] - origin[0], point[1] - origin[1], point[2] - origin[2])
+    t = along(point)
+    return math.sqrt(max(0.0, d[0]**2 + d[1]**2 + d[2]**2 - t * t))
+
+
+print('the hole:', hole['the_panel'], tuple(round(v, 2) for v in origin))
+print('the direction:', tuple(round(v, 3) for v in out))
+print('the inward:', tuple(round(v, 3) for v in inw))
+print()
+print('=== EVERY FACE WITHIN 8 mm OF THE AXIS ===')
+for face in panel.Faces():
+    c = face.Center()
+    if perp((c.x, c.y, c.z)) > 8.0:
+        continue
+    bb = face.BoundingBox()
+    ts = []
+    for v in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax):
+        ts.append(along((v, 0, 0)) if False else None)
+    # the axial span of the face's own points
+    tvals = []
+    for u0, u1, v0, v1 in face.Vertices() and [] or []:
+        pass
+    pts = []
+    for vert in face.Vertices():
+        pts.append((vert.X, vert.Y, vert.Z))
+    for u in (0.0, 0.25, 0.5, 0.75, 1.0):
+        try:
+            p = face.positionAt(u, 0.5)
+            pts.append((p.x, p.y, p.z))
+        except Exception:
+            pass
+    for p in pts:
+        tvals.append(along(p))
+    extra = ''
+    if face.geomType() == 'CYLINDER':
+        cyl = face._geomAdaptor().Cylinder()
+        extra = 'r=%.3f' % cyl.Radius()
+    elif face.geomType() == 'PLANE':
+        n = face.normalAt()
+        extra = 'n=(%.2f,%.2f,%.2f)' % (n.x, n.y, n.z)
+    elif face.geomType() == 'CONE':
+        extra = 'cone'
+    print('  %-10s %-34s the axial span %7.3f .. %7.3f   the offset %6.3f'
+          % (face.geomType(), extra, min(tvals), max(tvals), perp((c.x, c.y, c.z))))
+
+print()
+print('=== THE MATERIAL END, PROBED AT SEVERAL RADII ===')
+for radius in (1.0, 1.6, 1.8, 2.5, 2.9, 3.5, 4.0, 4.5, 5.0):
+    t = None
+    # probe inward from far outside
+    start = -8.0
+    for i in range(400):
+        tt = start + i * 0.05
+        p = (origin[0] + inw[0] * tt, origin[1] + inw[1] * tt, origin[2] + inw[2] * tt)
+        disc = cq.Solid.makeCylinder(radius, 0.045,
+                                     cq.Vector(p[0] - inw[0] * 0.0225,
+                                               p[1] - inw[1] * 0.0225,
+                                               p[2] - inw[2] * 0.0225),
+                                     cq.Vector(*inw))
+        if panel.intersect(disc).Volume() > 0.002:
+            t = tt
+            break
+    print('  r=%4.2f  the material starts at %8.3f' % (radius, t if t is not None else -1))

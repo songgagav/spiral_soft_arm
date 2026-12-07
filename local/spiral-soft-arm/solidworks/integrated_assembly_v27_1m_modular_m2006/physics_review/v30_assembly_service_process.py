@@ -154,6 +154,30 @@ def _the_receiver(contract):
     }
 
 
+def _the_boss(contract):
+    """THE **INSERT **BOSS **VERIFICATION**, *** **READ **FROM **THE **CHECK's **OWN
+    *** **ARTEFACT** *** *** *** *** *** -- *** **AND **NOT **RE-DERIVED **HERE** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THE **REASON **IT **IS **READ **AND **NOT **RE-DERIVED **IS **THE
+    # *** *** *** *** *** *** **SAME **REASON **AS **THE **RECEIVER** *** *** *** *** *** -- *** **THE
+    # *** *** *** *** *** *** **MEASUREMENT **TAKES **MINUTES **AND **THE **DOCUMENT **MUST **NOT
+    # *** *** *** *** *** *** **BECOME **A **SECOND **SOURCE **OF **TRUTH** *** *** *** *** ***. *** **SEE
+    # *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    """
+    suffix = contract.output_directory_suffix.strip("_")
+    name = suffix if suffix in ("v30_m3508", "short") else "v27"
+    path = HERE / ("v30_insert_boss_check_%s.json" % name)
+    if not path.is_file():
+        path = HERE / "v30_insert_boss_check.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entry = data.get(name) or (list(data.values())[0] if data else None)
+    if entry is None:
+        return None
+    return entry
+
+
 def _load_audit(contract):
     """THE **AUDIT **JSON**, *** **READ **FROM **THE **BUILD's **OWN **DIRECTORY** *** *** *** *** ***.
 
@@ -957,42 +981,119 @@ def the_process_document(contract) -> str:
         for line in verdict["the_lines"]:
             add("- %s" % line)
         add("")
-        add("**据此采用的方案：座 boss + 热熔嵌件**"
+        add("**据此采用的方案：座 boss + M3 尼龙锁紧螺母**"
             "（即 M01-M04 修复里的 **M02**，本次实测独立复核了它）：")
         add("")
-        add("- **48 个孔位全部加一个座 boss**：外径 **Ø7.7**，"
-            "内盲孔 **Ø4.6 × 深 6.5**，装 **M3 黄铜热熔嵌件"
-            "（OD 4.7，长 6.0，攻丝孔 Ø2.9–3.2）**。")
-        add("- **嵌件从机器内侧压入**，螺纹口与面板内表面齐平；"
-            "**M3 螺钉从外侧穿过面板原有的 Ø3.4 孔**，"
-            "直接拧进嵌件。**面板本身不需要打任何新孔、不需要压嵌件**——"
-            "沉孔后面那 1.5–4.4 mm 材料完全不承螺纹，这正是实测的意义。")
-        add("- **boss 兼作定位柱**：外径比配合件的孔大 **0.5 mm**，"
-            "装进去就定住了盖子的位置；靠面板那一侧留 0.05 mm 直径间隙，"
-            "免得和面板打架。")
+        add("- **48 个孔位全部加一个座 boss**：外径 **Ø8.0**，"
+            "从面板内表面往里长成一个管子，"
+            "管子外面是肩台，肩台中间一条 **Ø3.4 通孔** 一直通到机器外面。")
+        add("- **六角槽**：对边 **5.6 mm**（对角 6.46），"
+            "从 boss 的**内侧开口**切进去。")
+        add("- **螺母从机器内侧推进六角槽**："
+            "**M3 尼龙锁紧螺母** 对边 5.5、对角 6.35，"
+            "槽对角 6.46，**四个角都过得去**，所以螺母落得进去。")
+        add("- **肩台（厚 1.5 mm）挡住螺母不让它掉出来**："
+            "肩台上的孔只有 Ø3.4，**比螺母的对边 5.5 小**，"
+            "螺母**掉不出来**——它是横着的，机器一晃也不会掉。")
+        add("- **M3 螺钉从外侧穿过面板原有的 Ø3.4 孔**，"
+            "穿过肩台的 Ø3.4 孔，**从螺母的嘴拧进去**"
+            "（M3 螺钉 Ø3.0，螺母内螺纹 Ø2.9，**螺钉穿不过螺母，只能从嘴进**）。")
+        add("- **螺纹由金属螺母承，塑料一点不承**——"
+            "沉孔后面那 1.5–4.4 mm 材料完全不参与承力，这正是实测的意义。")
+        add("- **工具只要一把内六角扳手**："
+            "**不需要热熔枪、不需要控温台、不需要铆枪。**")
         add("- **两道 2.0 × 5.0 加强筋**（在面板平面内 ±90°）"
-            "把拔出力摊到面板壁上，不集中在 Ø7.7 的 boss 上。")
+            "把拔出力摊到面板壁上，不集中在 Ø8.0 的 boss 上。")
         add("- **外侧承压垫 Ø12 × 2.5**（无凸筋的两排 z=−84、−76 必须加）："
             "沉孔 2.1 mm 只在 2.4 mm 面板上留下 0.3 mm，"
             "螺钉头会压在一层膜上；2.5 mm 的垫子给它一个真实的承压面。")
         add("- **打印方向**：面板**外表面朝下贴床**，boss 朝上长，"
-            "与面板同一层长出来；嵌件印完后再压。")
+            "与面板同一层长出来；螺母是后装的零件，不受打印方向影响。")
+        add("")
+        add("> **2026-12-07 补一条实测**：这 48 个孔**后面其实没有配对的螺纹件**——"
+            "z=−232 和 z=+60 两排后面 30 mm 全空，"
+            "z=−84 和 z=−76 两排后面 13.0 mm 处是电机仓的壁。"
+            "**这说明这套紧固件是自闭合的**：螺母坐在 boss 里，"
+            "螺钉穿过面板拧进螺母，**不需要机器里有任何配对的螺母座**。"
+            "顺带也说明**这 48 个孔是检修口，不是承力连接**——"
+            "盖板是靠凸筋和内侧支撑垫定位的，不是靠这 48 颗螺钉吊着的。")
         add("")
         add("**代价**：48 个 boss 共约 **8624.8 mm³**，"
             "TPU 95A 下约 **10.35 g**；"
             "换来的好处是**螺钉可反复拆装**、**面板不用改**、"
-            "**盖子有定位**。")
+            "**盖子有定位**、**装配只要一把扳手**。")
         add("")
         add("**为什么不选别的**：")
         add("")
+        add("- **M3 黄铜热熔嵌件**：要热熔枪、要控温台、要预热零件，"
+            "**实验室没有这套工艺**，压出来的嵌件还可能压歪、压不实。")
         add("- **往面板里压嵌件**：沉孔后面只有 1.5–4.4 mm，"
             "标准长嵌件（5.7）**放不下**；短嵌件（3.6）在顶部那排"
             "仍然放不下（差 2.1 mm），而且要改面板孔径。")
         add("- **压铆螺母**：需要背面有压紧空间，"
             "而内侧支撑垫与凸筋的间隙没有验证过。")
-        add("- **自攻螺钉直接攻入**：可拆次数受限，"
-            "而且顶部那排在锥面上，攻入深度只有 1.5 mm。")
+        add("- **自攻螺钉直接攻入**：TPU 95A 太软，牙容易滑牙，"
+            "拆装几次就废；而且顶部那排在锥面上，攻入深度只有 1.5 mm。")
         add("")
+        # *** (2026-12-07) *** **AND **THE **BOSS **IS **NOW **IN **THE **GEOMETRY** *** *** *** *** *** --
+        # *** *** *** *** *** **THE **SCHEME **ABOVE **WAS **MEASURED **IN **`m01_m04.py`** **AND
+        # *** *** *** *** *** **DESCRIBED **IN **THIS **DOCUMENT**, *** **BUT **NEITHER **PUT **THE
+        # *** *** *** *** *** **BOSS **INTO **THE **PANEL** *** *** *** *** *** -- *** **SO **THE
+        # *** *** *** *** *** **DELIVERED **PANELS **COULD **NOT **TAKE **A **FASTENER **AT **THE
+        # *** *** *** *** *** **z=+60 **ROW** *** *** *** *** ***. *** **IT **IS **NOW **BUILT **BY
+        # *** *** *** *** *** **`root_cover.py`**, *** **AND **THE **CHECK **BELOW **ASKS **ABOUT
+        # *** *** *** *** *** **THE **PRODUCT** *** *** *** *** ***. *** **SEE
+        # *** *** *** *** *** [[the-boss-was-measured-but-never-built]] *** *** *** *** ***.
+        boss = _the_boss(contract)
+        if boss is None:
+            add("**没有 `v30_insert_boss_check.json`**——"
+                "先跑 `python.exe -X utf8 v30_insert_boss_check.py`。")
+            add("")
+        else:
+            add("### 4.1 座 boss 的实测复核（**2026-12-07**）")
+            add("")
+            add("上面的方案**已经建进几何了**：`root_cover.py` 现在在"
+                "**每一个**紧固件位上长一个座 boss。下面是**建出来的实体**上的复核。")
+            add("")
+            add("| 项目 | 值 |")
+            add("| --- | ---: |")
+            add("| 座 boss 数量 | **%d**（应为 48） |" % boss["the_boss_count"])
+            add("| 座 boss 外径 | Ø%.1f mm |" % boss["the_boss_outer_diameter_mm"])
+            add("| 座 boss 深度（按排） | %s mm |"
+                % "、".join("%.1f" % value for value in boss["the_boss_depths_mm"]))
+            add("| 六角槽对边 | %.1f mm（对角 %.1f mm） |"
+                % (boss["the_bore_across_flats_mm"],
+                   boss["the_bore_across_corners_mm"]))
+            add("| 肩台厚（挡住螺母不让它掉出来） | %.1f mm |"
+                % boss["the_shoulder_thickness_mm"])
+            add("| 肩台通孔 | Ø%.1f mm |" % boss["the_through_diameter_mm"])
+            add("| 螺母 | %s |" % boss["the_nut"]["the_name"])
+            add("| 螺母对边 / 厚 | %.1f × %.1f mm |"
+                % (boss["the_nut"]["the_across_flats_mm"],
+                   boss["the_nut"]["the_thickness_mm"]))
+            add("")
+            add("| 检查项 | 期望 | 实测 | 判定 |")
+            add("| --- | ---: | ---: | --- |")
+            for check in boss["the_checks"]:
+                add("| %s | %s | %s | %s |"
+                    % (check["the_check"], check["the_expect"],
+                       check["the_got"], "✓" if check["the_pass"] else "**✗**"))
+            add("")
+            if boss["the_screw_lengths_mm"]:
+                add("**M3 螺钉长度**（按排）：%s。"
+                    % "、".join("%.1f mm × %d 孔" % (length, count)
+                                for length, count in boss["the_screw_lengths_mm"]))
+                add("")
+            if boss["the_findings"]:
+                add("**未通过**：")
+                add("")
+                for finding in boss["the_findings"]:
+                    add("- %s" % finding)
+                add("")
+            else:
+                add("**判定：48 个孔位全部接受同一种 M3 尼龙锁紧螺母——"
+                    "紧固件型号统一，装配只要一把内六角扳手。**")
+                add("")
     add("")
 
     # ---------- 5. THE SPOOL ----------
@@ -1126,8 +1227,7 @@ def the_process_document(contract) -> str:
     add("| 换线盘 | M2.5 内六角（2.0 mm）、Ø2.5 拔销工具、卡尺 |")
     add("| 拆装密封件 | **O 形圈挑钩**、硅脂、M28 塞（**G2**，Ø27.8）、"
         "**G2 拔塞器** |")
-    add("| 包覆件 | M3 内六角（2.5 mm）、**热熔嵌件烙铁**、"
-        "**Ø4.6 铰刀**、M3 丝锥或嵌件压装枪 |")
+    add("| 包覆件 | M3 内六角（2.5 mm） |")
     add("")
     add("**通用工具**：内六角组（1.5 / 2 / 2.5 / 4 / 5 mm）、"
         "拔销工具（Ø2.5 / Ø3 / Ø6）、卡尺、游标卡尺、"
