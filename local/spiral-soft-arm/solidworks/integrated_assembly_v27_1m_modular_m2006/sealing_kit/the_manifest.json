@@ -1,0 +1,123 @@
+{
+  "the_candidate_id": "V27-1M-M2006",
+  "the_note": "EVERY RING IS BUILT FROM THIS CANDIDATE's OWN SOLIDS. NOTHING IS COPIED FROM ANOTHER MACHINE.",
+  "the_material": "316L stainless steel",
+  "the_geometry": {
+    "the_chamber_wall_inner_r_mm": 68.5,
+    "the_chamber_wall_outer_r_mm": 132.0,
+    "the_cavity_inner_r_mm": 72.0,
+    "the_cavity_outer_r_mm": 128.0,
+    "the_chamber_inner_r_mm": 128.0,
+    "the_chamber_outer_r_mm": 132.0,
+    "the_plate_outer_r_mm": 125.0,
+    "the_plate_inner_r_mm": 90.25,
+    "the_receiver_outer_r_mm": 90.0,
+    "the_receiver_bore_r_mm": 40.0,
+    "the_cover_inner_r_mm": 137.89611541307906,
+    "the_m28_bore_r_mm": 13.9,
+    "the_canister_r_min_mm": 44.7102,
+    "the_ports": [
+      {
+        "the_azimuth_deg": 0.0,
+        "the_span_deg": 12.572,
+        "the_z_min_mm": -83.5,
+        "the_z_max_mm": -68.5,
+        "the_wall_r_mm": 63.0,
+        "the_outer_r_mm": 76.315
+      },
+      {
+        "the_azimuth_deg": 120.0,
+        "the_span_deg": 12.572,
+        "the_z_min_mm": -83.5,
+        "the_z_max_mm": -68.5,
+        "the_wall_r_mm": 63.0,
+        "the_outer_r_mm": 76.322
+      },
+      {
+        "the_azimuth_deg": 240.0,
+        "the_span_deg": 12.572,
+        "the_z_min_mm": -83.5,
+        "the_z_max_mm": -68.5,
+        "the_wall_r_mm": 63.0,
+        "the_outer_r_mm": 76.322
+      }
+    ]
+  },
+  "the_parts": [
+    {
+      "the_name": "G1_01.step",
+      "the_tag": "G1 the motor-port glands",
+      "the_bytes": 39306,
+      "the_volume_mm3": 60665.065137843354,
+      "the_sha256": "1a90a9878822d3b0f7f6a453bcde58c68085b73875294cdc9be58e78c8287583",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G1_02.step",
+      "the_tag": "G1 the motor-port glands",
+      "the_bytes": 38194,
+      "the_volume_mm3": 60696.69508407406,
+      "the_sha256": "a9211eef31aeba2577c5f0df49df67b82c246216d697fb377c218d7fc36d3e27",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G1_03.step",
+      "the_tag": "G1 the motor-port glands",
+      "the_bytes": 38153,
+      "the_volume_mm3": 60696.69508407413,
+      "the_sha256": "d99791bf776e3dd770400cbf7620e4aaa902bd32067628fba84807bc6348cf0e",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G2_04.step",
+      "the_tag": "G2 the M28's blank",
+      "the_bytes": 5690,
+      "the_volume_mm3": 26707.433130403697,
+      "the_sha256": "d3f6e63d5774cb80a4a3ce894d40064251584b6d882f1c7744b26631f9b66735",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G3_05.step",
+      "the_tag": "G3 the core chimney cap",
+      "the_bytes": 5684,
+      "the_volume_mm3": 10179.152896712629,
+      "the_sha256": "a44f88aa64fd488612df67bf3b21cf2a91122d1a7c61d4e257d71834767b039d",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G4_06.step",
+      "the_tag": "G4 the inner slot ring",
+      "the_bytes": 9336,
+      "the_volume_mm3": 19075.75059259715,
+      "the_sha256": "64f9d1b38568e37e4e075b6a39900f4dfd7695866d394f569e5eb82b7b56b364",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G5_07.step",
+      "the_tag": "G5 the outer slot wall",
+      "the_bytes": 9428,
+      "the_volume_mm3": 359952.3215784873,
+      "the_sha256": "6e4d0ca6a23973e90eae04633efc0cb2cd84e62c8ee73b309b4cab5141ac8d26",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G6_08.step",
+      "the_tag": "G6 the hull floor",
+      "the_bytes": 9361,
+      "the_volume_mm3": 153812.37631975632,
+      "the_sha256": "0fad03b1ca27e4f152e47fae35a5129a85986d74abd0e6a861033fa36fcf3c41",
+      "the_status": "exported"
+    },
+    {
+      "the_name": "G7_09.step",
+      "the_tag": "G7 the chamber's ceiling",
+      "the_bytes": 9333,
+      "the_volume_mm3": 92890.61158134301,
+      "the_sha256": "0c9859734c89c0cc5a24ae1ae192940c9a46685330456226346f60d4b5a87634",
+      "the_status": "exported"
+    }
+  ],
+  "the_n_parts": 9,
+  "the_n_empty": 0,
+  "the_total_volume_mm3": 844676.1014052916
+}

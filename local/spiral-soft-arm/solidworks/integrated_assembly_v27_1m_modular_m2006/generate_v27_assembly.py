@@ -2348,6 +2348,7 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
     _export_assembly(result.components, result, outputs["full_assembly"])
     segment_export_records = []
     segment_step_paths: list[Path] = []
+    segment_stl_paths: list[Path] = []
     for index, ((first_unit, last_unit), z_range, component_name) in enumerate(
         zip(
             result.arm.segment_ranges,
@@ -2378,6 +2379,7 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
             angularTolerance=0.10,
         )
         removed_degenerate_facets = _remove_degenerate_binary_stl_facets(stl_path)
+        segment_stl_paths.append(stl_path)
         segment_export_records.append(
             {
                 "file": stl_path.name,
@@ -2453,6 +2455,23 @@ def export_v27(result: V27AssemblyResult) -> dict[str, Path]:
     )
     outputs.update(
         {f"print_segment_{index:02d}": path for index, path in enumerate(segment_step_paths, start=1)}
+    )
+    # *** *** *** *** *** AND **THE **STL **PATHS **MUST **BE **RETURNED **TOO** *** *** *** *** *** --
+    # *** *** *** *** *** AND **THIS **WAS **A **REAL **DEFECT** *** (*** 2026-12-07 ***) *** *** *** *** ***:
+    # *** **ONLY **THE **STEP **PATHS **WERE **RETURNED**, *** **SO **THE **STL **FILES **WERE **NEVER
+    # *** **IN **THE **BUILD's **OWN **`produced` **LIST** *** *** *** *** ***, *** **AND **THE
+    # *** **SWEEPER **THEREFORE **REPORTED **EVERY **PRINTABLE **STL **AS **SUPERSEDED** *** *** *** *** ***.
+    # *** *** *** *** *** AND **THAT **IS **NOT **A **COSMETIC **PROBLEM** *** *** *** *** *** -- *** **THE
+    # *** **STL **IS **THE **FILE **YOU **SLICE**, *** **SO **A **DELIVERY **THAT **CALLS **ITS **OWN
+    # *** **PRINTABLE **PARTS **VOID **IS **A **DELIVERY **WITH **NOTHING **TO **PRINT** *** *** *** *** ***.
+    # *** **THE **v27's **OWN **DIRECTORY **HID **THIS**, *** **BECAUSE **ITS **LAW **IS **"INVENTORY"**
+    # *** *** *** *** *** -- *** **EVERYTHING **ON **DISK **IS **LIVE** *** *** *** *** *** -- *** **WHILE
+    # *** **THE **M3508's **AND **THE **SHORT **ARM's **LAW **IS **"PRODUCED"**, *** **AND **THERE **THE
+    # *** **STL **WAS **DEAD** *** *** *** *** ***. *** **SEE
+    # *** [[v27-delivery-manifest-has-two-conflicting-laws]] *** *** *** *** ***.
+    outputs.update(
+        {f"print_segment_stl_{index:02d}": path
+         for index, path in enumerate(segment_stl_paths, start=1)}
     )
     return outputs
 

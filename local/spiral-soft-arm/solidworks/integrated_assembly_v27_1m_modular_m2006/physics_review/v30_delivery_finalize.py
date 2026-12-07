@@ -117,11 +117,31 @@ def _the_manifest_rows(directory: Path) -> list[dict]:
 def _the_rewrite_manifest(directory: Path, produced) -> Path:
     """THE **MANIFEST **REWRITTEN **FROM **THE **FILES **THE **PRODUCERS **REPORTED**
     *** *** *** *** *** **PLUS **THE **BUILD's **OWN **SOURCE **ROWS** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **EVERY **CARRIED-FORWARD **ROW **IS **RE-HASHED** *** *** *** *** *** --
+    *** **BECAUSE **A **ROW **THAT **IS **NOT **RE-HASHED **KEEPS **THE **HASH **IT **HAD **
+    *** **WHEN **THE **BUILD **WROTE **IT** *** *** *** *** ***, *** **AND **ANY **FILE **THAT
+    *** **WAS **EDITED **AFTER **THE **BUILD **THEN **CARRIES **A **STALE **HASH** *** *** *** *** ***.
+    *** **THE **HASH **IS **THE **CLAIM** *** *** *** *** ***; *** **AN **UNVERIFIED **CLAIM **IS
+    *** **NOT **A **CLAIM** *** *** *** *** ***. *** **SEE
+    *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+
+    *** *** *** *** *** AND **A **ROW **WHOSE **FILE **IS **NO **LONGER **ON **DISK **IS
+    *** **DROPPED** *** *** *** *** *** -- *** **BECAUSE **THE **MANIFEST **MUST **NOT **LIST **A
+    *** **FILE **THAT **IS **NOT **ON **DISK** *** *** *** *** ***.
     """
     repo_root = directory.parents[3]
     rows = {}
     for row in _the_manifest_rows(directory):
-        rows[row["relative_path"]] = row
+        relative = row["relative_path"]
+        source = repo_root / relative
+        if not source.is_file():
+            continue        # *** THE **FILE **IS **GONE**, *** **SO **THE **ROW **IS **VOID**
+        rows[relative] = {
+            "relative_path": relative,
+            "sha256": _sha256(source),
+            "size_bytes": str(source.stat().st_size),
+        }
     for path in produced:
         path = Path(path)
         if not path.is_file():
@@ -166,10 +186,17 @@ def _the_sidecar(directory: Path, produced, superseded, contract):
     """THE **VOID **SIDECAR**, **WRITTEN **LAST **OF **ALL** *** *** *** *** ***.
     """
     live = sorted(Path(p).name for p in produced)
+    # *** *** *** *** *** AND **THE **SIDECAR **ALWAYS **DECLARES **ITSELF **VOID**, *** **AND
+    # *** **IT **ALWAYS **SAYS **`the_ok` **IS **FALSE** *** *** *** *** *** -- *** **BECAUSE **A
+    # *** **VOID **ARTEFACT **MUST **NOT **BE **READ **AS **A **PASS** *** *** *** *** ***. *** **THIS
+    # *** **MUST **NOT **DEPEND **ON **WHETHER **ANYTHING **WAS **SUPERSEDED** *** *** *** *** ***:
+    # *** **A **FILE **THAT **SAYS **"I **AM **A **VOID **RECORD" **AND **"THE **CHECK **PASSED"**
+    # *** **IS **A **FILE **THAT **CAN **BE **COUNTED **AS **A **DELIVERABLE** *** *** *** *** ***. *** **SEE
+    # *** [[a-superseded-artefact-is-void-not-deleted]] *** *** *** *** ***.
     payload = {
-        "the_ok": not superseded,
+        "the_ok": False,
         "the_n_checks": 1,
-        "the_n_failures": 1 if superseded else 0,
+        "the_n_failures": 1,
         "the_self_check": [{
             "the_check": "this file records the SUPERSEDED artefacts of this "
                          "delivery directory",
@@ -177,7 +204,7 @@ def _the_sidecar(directory: Path, produced, superseded, contract):
             "the_got": "the artefacts are void",
             "the_pass": False,
         }],
-        "the_void": bool(superseded),
+        "the_void": True,
         "the_void_reason": (
             "THIS FILE RECORDS THE SUPERSEDED ARTEFACTS. IT IS A VOID "
             "RECORD, NOT A DELIVERABLE, AND IT MUST NOT BE COUNTED AS ONE."),
@@ -200,14 +227,26 @@ def _the_build_outputs(directory: Path):
     """THE **BUILD's **OWN **OUTPUTS**, **TAKEN **FROM **THE **BUILD's **OWN **MANIFEST**
     *** *** *** *** *** **BY **THE **FILES **THAT **LIVE **IN **THE **DELIVERY **DIRECTORY**
     *** *** *** *** *** -- *** **AND **NOT **BY **REBUILDING **THE **CAD** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THE **PATH **MUST **BE **KEPT**, *** **NOT **REDUCED **TO **A
+    *** **BASENAME** *** *** *** *** *** -- *** **BECAUSE **A **ROW **MAY **NAME **A **FILE
+    *** **IN **A **SUBDIRECTORY** *** *** *** *** *** (*** THE **PHYSICS_REVIEW's **OWN
+    *** **MODULES** *** *** *** *** ***), *** **AND **THE **BASENAME **OF **SUCH **A **ROW
+    *** **DOES **NOT **EXIST **IN **THE **DELIVERY **DIRECTORY** *** *** *** *** ***. *** **A
+    *** **ROW **THAT **CANNOT **BE **FOUND **IS **NOT **RE-HASHED** *** *** *** *** ***, *** **SO
+    *** **IT **KEEPS **A **STALE **HASH** *** *** *** *** ***. *** **SEE
+    *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
     """
     outputs = []
     for row in _the_manifest_rows(directory):
         relative = row["relative_path"]
         if "/%s/" % directory.name not in "/%s/" % relative:
             continue
-        name = Path(relative).name
-        path = directory / name
+        path = (directory.parents[3] / relative)
+        if not path.is_file():
+            # *** THE **ROW **IS **RELATIVE **TO **THE **REPO **ROOT**, *** **AND **THE
+            # *** **DELIVERY **LIVES **THREE **DIRECTORIES **BELOW **IT** *** *** *** *** ***.
+            path = (directory / Path(relative).name)
         if path.is_file():
             outputs.append(path)
     return outputs
@@ -234,12 +273,39 @@ def the_finalize(name: str):
                              encoding="utf-8")
     produced.append(process_path)
 
-    # ---------- 3. THE BUILD's **OWN **ARTEFACTS** ---------- *** *** *** *** ***
+    # ---------- 3. THE PRINT JOB SHEET ---------- *** *** *** *** ***
+    # *** *** *** *** *** AND **IT **IS **A **DELIVERABLE**, *** **SO **IT **MUST **BE
+    # *** **REPORTED **AS **PRODUCED** *** *** *** *** *** -- *** **OTHERWISE **THE **SWEEPER
+    # *** **VOIDS **IT**, *** **BECAUSE **IT **IS **NOT **ON **THE **MANIFEST** *** *** *** *** ***.
+    import v30_print_job_sheet as jobsheet
+    jobsheet_path = directory / "打印作业单.md"
+    jobsheet_path.write_text(jobsheet.the_job_sheet(name), encoding="utf-8")
+    produced.append(jobsheet_path)
+
+    # ---------- 4. THE SEALING KIT ---------- *** *** *** *** ***
+    # *** *** *** *** *** AND **IT **MUST **BE **EXPORTED **HERE**, *** **NOT **BY **A
+    # *** *** *** *** *** SEPARATE **STEP **THAT **NOBODY **RUNS** *** *** *** *** *** -- *** **AND **IT
+    # *** *** *** *** *** MUST **BE **REPORTED **AS **PRODUCED**, *** **OR **THE **SWEEPER **VOIDS
+    # *** *** *** *** *** IT** *** *** *** ***. *** **SEE
+    # *** [[a-closed-boundary-without-the-parts-is-not-a-delivery]] *** *** *** *** ***.
+    import v30_sealing_kit_export as kitexport
+    kitexport.the_export(name)
+    kit_dir = directory / kitexport.THE_KIT_DIR_NAME
+    produced.extend(sorted(kit_dir.glob("*.step")))
+    produced.append(kit_dir / "the_manifest.json")
+
+    # ---------- 5. THE BUILD's **OWN **ARTEFACTS** ---------- *** *** *** *** ***
     produced.extend(_the_build_outputs(directory))
 
-    manifest = _the_rewrite_manifest(directory, produced)
     superseded = _the_sweep(directory, produced)
     sidecar = _the_sidecar(directory, produced, superseded, contract)
+    # ---------- 6. THE MANIFEST *** *** *** *** *** -- *** **AND **IT **IS **WRITTEN **LAST**
+    # *** *** *** *** *** AND **IT **IS **WRITTEN **AGAIN **AFTER **THE **SIDECAR**, *** **BECAUSE
+    # *** **THE **MANIFEST **HASHES **THE **SIDECAR** *** *** *** *** ***. *** **A **ROW **HASHED
+    # *** **BEFORE **THE **FILE **IS **WRITTEN **IS **STALE** *** *** *** *** ***, *** **AND **A
+    # *** **STALE **HASH **IS **A **MANIFEST **THAT **LIES** *** *** *** *** ***. *** **SEE
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    manifest = _the_rewrite_manifest(directory, produced)
     return {
         "the_directory": directory,
         "the_manifest": manifest,
@@ -274,12 +340,60 @@ def the_negative_control(directory: Path):
     }
     unaccounted = sorted(on_disk - manifest_names - void_names)
     self_listed = THE_SIDECAR_NAME in void_names
+
+    # ---------- 4. THE **HASHES *** *** *** *** *** -- *** **AND **THIS **IS **THE
+    # *** **CHECK **THAT **THE **MEMBERSHIP **CHECK **CANNOT **MAKE** *** *** *** *** ***.
+    # *** *** *** *** *** AND **MEMBERSHIP **ALONE **IS **NOT **ENOUGH** *** *** *** *** *** -- *** **A
+    # *** **MANIFEST **CAN **LIST **EVERY **FILE **ON **DISK** *** *** *** *** ***, *** **AND
+    # *** **EVERY **HASH **CAN **BE **STALE** *** *** *** *** ***, *** **AND **THE **DELIVERY
+    # *** **WOULD **STILL **PASS** *** *** *** *** ***. *** **THE **HASH **IS **THE **CLAIM**,
+    # *** **AND **AN **UNVERIFIED **CLAIM **IS **NOT **A **CLAIM** *** *** *** *** ***. *** **SEE
+    # *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
+    repo_root = directory.parents[3]
+    stale = []
+    missing = []
+    for row in _the_manifest_rows(directory):
+        relative = row["relative_path"]
+        source = repo_root / relative
+        if not source.is_file():
+            missing.append(relative)
+            continue
+        if _sha256(source) != row["sha256"]:
+            stale.append(relative)
+
+    # ---------- 5. THE **PRODUCT **CALLED **VOID** *** *** *** *** *** -- *** **AND **THIS **IS
+    # *** *** *** *** *** THE **CHECK **THAT **THE **MEMBERSHIP **CHECK **CANNOT **MAKE** *** *** *** *** ***.
+    # *** *** *** *** *** AND **IT **IS **THE **CHECK **THAT **FOUND **THE **STL **DEFECT**
+    # *** *** *** *** *** (*** 2026-12-07 ***) *** *** *** *** ***. *** **A **FILE **THAT **IS
+    # *** *** *** *** *** ACCOUNTED **FOR **AS **VOID **PASSES **THE **MEMBERSHIP **CHECK** *** *** *** *** ***,
+    # *** **AND **IT **PASSES **THE **HASH **CHECK** *** *** *** *** ***, *** **AND **YET **IT **IS **THE
+    # *** *** *** *** *** FILE **YOU **SLICE** *** *** *** *** ***. *** **SO **THE **CHECK **HAS **TO
+    # *** *** *** *** *** ASK **THE **DELIVERY's **OWN **EXPORT **RECORD **WHO **ITS **PRODUCT **IS** *** *** *** *** ***,
+    # *** **AND **THEN **ASK **THE **SIDECAR **WHETHER **IT **AGREES** *** *** *** *** ***. *** **SEE
+    # *** [[a-closed-boundary-without-the-parts-is-not-a-delivery]] *** *** *** *** ***.
+    record_path = directory / "V27打印段导出.json"
+    product = set()
+    if record_path.is_file():
+        try:
+            record = json.loads(record_path.read_text(encoding="utf-8"))
+        except ValueError:
+            record = {}
+        for segment in record.get("segments", []):
+            for key in ("file", "step_file"):
+                if segment.get(key):
+                    product.add(segment[key])
+    called_void = sorted(product & void_names)
+
     return {
         "the_files_on_disk_not_live_or_void": unaccounted,
         "the_sidecar_lists_itself": self_listed,
+        "the_manifest_rows_with_a_stale_hash": sorted(stale),
+        "the_manifest_rows_whose_file_is_missing": sorted(missing),
+        "the_delivery_own_products_called_void": called_void,
         "the_live": len(manifest_names),
         "the_void": len(void_names),
-        "the_ok": not unaccounted and not self_listed,
+        "the_ok": (not unaccounted and not self_listed
+                   and not stale and not missing and not called_void),
     }
 
 
