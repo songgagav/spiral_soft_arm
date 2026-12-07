@@ -157,7 +157,7 @@ def main() -> int:
     print("=" * 78)
     print("THE PER-PART VOLUME TABLE — THE REFERENCE FOR SOLIDWORKS")
     print("=" * 78)
-    target = ASSEMBLY / "SpiRobs_v27_1m模块化总装.step"
+    target = ASSEMBLY / "SpiRobs_1000mm模块化总装.step"
     if not target.exists():
         print("   the assembly is missing: %s" % target)
         return 1

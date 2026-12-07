@@ -476,7 +476,7 @@ def main() -> int:
     if len(sys.argv) > 1:
         step_path = Path(sys.argv[1]).resolve()
     else:
-        step_path = (ASSEMBLY / "SpiRobs_v27_1m模块化总装.step").resolve()
+        step_path = (ASSEMBLY / "SpiRobs_1000mm模块化总装.step").resolve()
     if not step_path.exists():
         print("THE STEP FILE DOES NOT EXIST: %s" % step_path)
         return 1

@@ -39,7 +39,7 @@ TESTS = [
     ("the drive base",
      ASSEMBLY / "SpiRobs_v27_固定传动密封基座.step"),
     ("the whole V27 assembly",
-     ASSEMBLY / "SpiRobs_v27_1m模块化总装.step"),
+     ASSEMBLY / "SpiRobs_1000mm模块化总装.step"),
     ("a print segment (STL)",
      ASSEMBLY / "SpiRobs_v27_打印段01_单元01-05.stl"),
 ]

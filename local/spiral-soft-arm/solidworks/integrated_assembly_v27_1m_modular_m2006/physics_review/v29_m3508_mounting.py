@@ -60,7 +60,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "_v29_m3508_mounting.json"
 
-ASSEMBLY = ROOT / "SpiRobs_v27_1m模块化总装.step"
+ASSEMBLY = ROOT / "SpiRobs_1000mm模块化总装.step"
 M3508 = (ROOT.parent / "electronics_enclosure_v18" / "references"
          / "official" / "DJI_M3508_P19_official.stp")
 

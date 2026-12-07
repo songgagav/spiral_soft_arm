@@ -97,7 +97,7 @@ def main() -> int:
                  "SpiRobs_v27_M2006三电机驱动模块.step",
                  "SpiRobs_v27_固定传动密封基座.step",
                  "SpiRobs_v27_开放式六边形包覆附件.step",
-                 "SpiRobs_v27_1m模块化总装.step"):
+                 "SpiRobs_1000mm模块化总装.step"):
         src = v27_dir / name
         dst = THE_V30_DIR / name
         if dst.exists():

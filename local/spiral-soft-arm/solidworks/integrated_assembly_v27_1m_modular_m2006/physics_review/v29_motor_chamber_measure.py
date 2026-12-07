@@ -51,7 +51,7 @@ OUT = HERE / "_v29_motor_chamber_measure.json"
 BASE = ROOT / "SpiRobs_v27_固定传动密封基座.step"
 COVER = ROOT / "SpiRobs_v27_开放式六边形包覆附件.step"
 DRIVE = ROOT / "SpiRobs_v27_M2006三电机驱动模块.step"
-ASSEMBLY = ROOT / "SpiRobs_v27_1m模块化总装.step"
+ASSEMBLY = ROOT / "SpiRobs_1000mm模块化总装.step"
 
 RHO_SEA = 1.025
 

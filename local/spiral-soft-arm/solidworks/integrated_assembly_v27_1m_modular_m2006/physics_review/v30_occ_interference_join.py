@@ -64,7 +64,7 @@ def _the_named_parts():
 
 
 def main() -> int:
-    step = (HERE.parent / "SpiRobs_v27_1m模块化总装.step").resolve()
+    step = (HERE.parent / "SpiRobs_1000mm模块化总装.step").resolve()
     if not step.exists():
         print("THE STEP FILE DOES NOT EXIST: %s" % step)
         return 1

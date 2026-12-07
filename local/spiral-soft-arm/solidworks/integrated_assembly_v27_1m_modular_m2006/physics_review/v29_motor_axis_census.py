@@ -60,7 +60,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "_v29_motor_axis_census.json"
 
-ASSEMBLY = ROOT / "SpiRobs_v27_1m模块化总装.step"
+ASSEMBLY = ROOT / "SpiRobs_1000mm模块化总装.step"
 
 #: the machine's own motor axis, from `optimize_drive_axes`
 MOTOR_R = math.hypot(110.0, 29.0)

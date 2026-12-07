@@ -41,7 +41,7 @@ is 4.85 mm PAST the cover.** So the chamber alone cannot absorb the
 M3508; **the cover has to grow too, or the wall has to get thinner.**
 
 *** THIS SCRIPT MEASURES ALL OF IT ON THE REAL EXPORTED STEP. *** Not
-from the parameters: from `SpiRobs_v27_1m模块化总装.step`, with OCC
+from the parameters: from `SpiRobs_1000mm模块化总装.step`, with OCC
 booleans and exact distances. Then it computes what each option costs
 -- the cover's growth in drag and buoyancy -- because the cover is
 the machine's biggest single hydrodynamic surface.
@@ -71,7 +71,7 @@ sys.path.insert(0, str(HERE))
 OUT = HERE / "_v29_motor_chamber_budget.json"
 
 #: the assembly STEP, exported from this machine's own generator
-ASSEMBLY = HERE.parent / "SpiRobs_v27_1m模块化总装.step"
+ASSEMBLY = HERE.parent / "SpiRobs_1000mm模块化总装.step"
 DRIVE = HERE.parent / "SpiRobs_v27_M2006三电机驱动模块.step"
 
 #: the machine's own numbers, from parameters.json

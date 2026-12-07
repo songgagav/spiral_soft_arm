@@ -81,7 +81,7 @@ def main() -> int:
          ASSEMBLY / "SpiRobs_v27_固定传动密封基座.step",
          OUT / "SpiRobs_v27_固定传动密封基座_from_sw.step"),
         ("the whole V27 assembly",
-         ASSEMBLY / "SpiRobs_v27_1m模块化总装.step",
+         ASSEMBLY / "SpiRobs_1000mm模块化总装.step",
          OUT / "SpiRobs_v27_1m模块化总装_from_sw.step"),
     ]
 

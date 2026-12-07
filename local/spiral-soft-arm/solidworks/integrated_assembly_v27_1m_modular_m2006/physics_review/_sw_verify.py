@@ -232,7 +232,7 @@ def main() -> int:
     print("=" * 78)
     print("THE WHOLE V27 ASSEMBLY")
     print("=" * 78)
-    target = ASSEMBLY / "SpiRobs_v27_1m模块化总装.step"
+    target = ASSEMBLY / "SpiRobs_1000mm模块化总装.step"
     subprocess.Popen([SW_EXE, str(target)])
     title = wait_for_a_document(sw, "1m模块化总装")
     if title:
