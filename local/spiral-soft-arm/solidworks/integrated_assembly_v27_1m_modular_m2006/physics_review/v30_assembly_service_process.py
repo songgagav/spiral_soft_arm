@@ -155,14 +155,35 @@ def _the_receiver(contract):
 
 
 def _load_audit(contract):
-    """THE **AUDIT **JSON**, **READ **FROM **THE **BUILD's **OWN **DIRECTORY** *** *** *** *** ***.
+    """THE **AUDIT **JSON**, *** **READ **FROM **THE **BUILD's **OWN **DIRECTORY** *** *** *** *** ***.
+
+    *** AND *** **THE **AUDIT **MUST **BE **THE **CANDIDATE's **OWN** *** *** *** *** *** --
+    *** **THE **BUILD **WRITES **ITS **AUDIT **INTO **ITS **OWN **DELIVERY
+    *** **DIRECTORY**, *** **AND **THE **v27's **AUDIT **IS **A **DIFFERENT
+    *** **CANDIDATE's **AUDIT** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-v27-is-a-different-candidate]] *** *** *** *** ***.
+
+    *** AND *** **READING **THE **v27's **AUDIT **FOR **THE **M3508 **WAS **A
+    *** **SILENT **WRONG **NUMBER** *** *** *** *** *** -- *** **THE **M3508's
+    *** **OWN **AUDIT **HAS **AN **EMPTY **`v27_electronics_adaptations`**,
+    *** **SO **THE **M28 **ROW **WAS **PRINTING **THE **v27's **M28 **CLEARANCE
+    *** **IN **THE **M3508's **DOCUMENT** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-cross-validation-that-reads-a-file-is-stale-by-design]] *** *** *** *** ***.
     """
-    directory = contract.output_directory
+    directory = contract.delivery_directory
     path = directory / "V27装配审查.json"
     if not path.is_file():
         raise FileNotFoundError(
             "the assembly audit is missing: %s (build the candidate first)" % path)
-    return json.loads(path.read_text(encoding="utf-8"))
+    audit = json.loads(path.read_text(encoding="utf-8"))
+    # *** AND *** **THE **AUDIT **MUST **NAME **THE **CANDIDATE **IT **IS** *** *** *** *** *** --
+    # *** **SO **A **STALE **FILE **IN **THE **WRONG **DIRECTORY **IS **A
+    # *** **FAILURE**, *** **AND **NOT **A **SILENT **WRONG **NUMBER** *** *** *** *** ***.
+    if audit.get("candidate_id") != contract.candidate_id:
+        raise ValueError(
+            "the assembly audit in %s belongs to %r, not to %r"
+            % (path, audit.get("candidate_id"), contract.candidate_id))
+    return audit
 
 
 def _fastener_counts(audit, contract):
@@ -489,42 +510,99 @@ def _the_acceptance_criteria(audit) -> list:
 
     arm = service.get("arm_removal_sweep") or {}
     if arm.get("minimum_clearance_mm") is not None:
+        # *** AND *** **THE **SWEEP **RUNS **THE **ARM **PAST **EVERY **FIXED
+        # *** **PART**, *** **AND **THE **ROW **MUST **NAME **THE **SET**, *** **NOT
+        # *** **A **HANDFUL **OF **EXAMPLES** *** *** *** *** *** -- *** **IT
+        # *** **IS **A **DISTANCE **TO **THE **NEAREST **OF **%d **PARTS** *** *** *** *** ***.
+        obstacles = arm.get("fixed_obstacle_count")
+        obstacle_text = ("（对 %d 个固定件）" % int(obstacles)
+                         if obstacles is not None else "")
         rows.append([
             "拔臂体（%s %.1f mm）"
             % (_the_direction(arm.get("direction", "positive_z")),
                float(arm["travel_mm"])),
-            "臂体与护罩/燕尾榫的最小净距",
+            "臂体在拔出行程中对固定件的最小净距%s" % obstacle_text,
             "≥ %.3f mm（实测最小）" % float(arm["minimum_clearance_mm"]),
             "塞尺或通止规"])
 
     drive = service.get("drive_removal_sweep") or {}
     if drive.get("minimum_clearance_mm") is not None:
+        # *** AND *** **THE **SAME **GOES **FOR **THE **DRIVE **SWEEP** *** *** *** *** *** --
+        # *** **IT **IS **NOT **"THE **MOTOR's **PLATE **AGAINST **THE **BAY's
+        # *** **WALL"**, *** **IT **IS **THE **WHOLE **DRIVE **MODULE **AGAINST
+        # *** **EVERY **FIXED **PART** *** *** *** *** ***.
+        obstacles = drive.get("fixed_obstacle_count")
+        obstacle_text = ("（对 %d 个固定件）" % int(obstacles)
+                         if obstacles is not None else "")
         rows.append([
             "抽驱动模块（%s %.1f mm）"
             % (_the_direction(drive.get("direction", "negative_z")),
                float(drive["travel_mm"])),
-            "电机底板与舱壁的最小净距",
+            "驱动模块在抽出行程中对固定件的最小净距%s" % obstacle_text,
             "≥ %.3f mm（实测最小）" % float(drive["minimum_clearance_mm"]),
             "塞尺或通止规"])
 
     coupling = service.get("m2006_coupling_interface") or {}
     if coupling.get("motor_radial_nominal_clearance_mm") is not None:
+        # *** AND *** **THE **THREE **NUMBERS **BELOW **ARE **THREE **DIFFERENT
+        # *** **FITS**, *** **AND **EACH **ONE **MUST **BE **NAMED **BY **THE
+        # *** **FACE **IT **IS **MEASURED **ON** *** *** *** *** *** -- *** **A
+        # *** **ROW **THAT **SAYS **"RADIAL / AXIAL / D-FLAT" **AND **PUTS
+        # *** **THE **COLLAR's **CLEARANCE **UNDER **"AXIAL" **IS **A **NUMBER
+        # *** **ON **THE **RIGHT **FIT **AND **THE **WRONG **FACE** *** *** *** *** ***.
+        # *** **THE **COLLAR's **CLEARANCE **IS **AN **AXIAL **GAP **BETWEEN
+        # *** **THE **COLLAR **AND **THE **FIRST **BEARING**, *** **AND **IT
+        # *** **HAS **NOTHING **TO **DO **WITH **THE **MOTOR's **AXIAL **FIT**
+        # *** **IN **THE **SOCKET** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
         rows.append([
             "装电机",
-            "电机轴与 D 形窝的径向/轴向配合间隙",
-            "径向 %.2f mm、轴向 %.2f mm、D 形 %.2f mm（名义）"
+            "电机输出轴与 D 形窝的配合（径向 / D 形面）",
+            "径向 %.2f mm、D 形 %.2f mm（名义）"
             % (float(coupling["motor_radial_nominal_clearance_mm"]),
-               float(coupling["motor_d_flat_nominal_clearance_mm"]),
-               float(coupling["collar_to_first_bearing_clearance_mm"])),
-            "卡尺"])
+               float(coupling["motor_d_flat_nominal_clearance_mm"])),
+            "卡尺或塞尺"])
+        if coupling.get("motor_socket_engagement_mm") is not None:
+            rows.append([
+                "装电机",
+                "电机输出轴在 D 形窝里的插入深度",
+                "≥ %.1f mm（名义）"
+                % float(coupling["motor_socket_engagement_mm"]),
+                "深度尺或卡尺"])
+    if coupling.get("collar_to_first_bearing_clearance_mm") is not None:
+        rows.append([
+            "装输入轴",
+            "输入轴套（collar）与第一只轴承的轴向间隙",
+            "%.2f mm（名义）"
+            % float(coupling["collar_to_first_bearing_clearance_mm"]),
+            "塞尺"])
 
     cartridge = service.get("output_support_cartridge_interface") or {}
     if cartridge.get("radial_clearance_mm") is not None:
+        # *** AND *** **THE **CLEARANCE **HERE **IS **BETWEEN **THE **CARTRIDGE's
+        # *** **OUTER **DIAMETER **AND **THE **FIXED **LAND's **BORE** *** *** *** *** *** --
+        # *** **IT **IS **NOT **THE **BEARING's **CLEARANCE** *** *** *** *** ***.
+        # *** **THE **BEARING's **OWN **FIT **IS **A **DIFFERENT **NUMBER**,
+        # *** **AND **IT **IS **MEASURED **ON **THE **BEARING**, *** **NOT **ON
+        # *** **THE **CARTRIDGE** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
         rows.append([
             "装输出支撑卡匣",
-            "轴承与卡匣的径向间隙",
+            "卡匣外径与固定支撑台的孔径（单边）",
             "%.2f mm（名义）" % float(cartridge["radial_clearance_mm"]),
             "塞尺或卡尺"])
+    if cartridge.get("bearing_nominal_radial_clearance_mm") is not None:
+        # *** AND *** **THIS **IS **THE **BEARING's **OUTER **RING **IN **THE
+        # *** **CARTRIDGE's **BORE**, *** **AND **NOT **THE **SHAFT's **FIT**
+        # *** *** *** *** *** -- *** **IT **IS **(bore − bearing's **OUTER**
+        # *** **diameter) / 2**, *** **AND **THE **SHAFT **SIDE **IS **A
+        # *** **DIFFERENT **NUMBER **WITH **A **DIFFERENT **NAME** *** *** *** *** ***.
+        rows.append([
+            "装输出支撑卡匣",
+            "轴承外圈与卡匣内孔的配合（单边）",
+            "%.2f mm（名义）"
+            % float(cartridge["bearing_nominal_radial_clearance_mm"]),
+            "卡尺"])
 
     panels = service.get("lower_cover_removal") or {}
     removals = panels.get("panel_removals") if isinstance(panels, dict) else None
@@ -533,23 +611,57 @@ def _the_acceptance_criteria(audit) -> list:
         # *** **MUST **MEASURE **EVERY **PANEL** *** *** *** *** *** --
         # *** **READING **ONLY **THE **FIRST **ONE **IS **A **LAW **ABOUT
         # *** **ONE **PANEL **PRINTED **AS **A **LAW **ABOUT **ALL** *** *** *** *** ***.
-        gaps = [row.get("initial_release_gap_mm") for row in removals]
-        gaps = [float(g) for g in gaps if g is not None]
-        if gaps:
-            rows.append([
-                "拆下服务板（%d 片）" % len(removals),
-                "每片沿法向抽出的起始释放间隙（取 %d 片中最差）" % len(gaps),
-                "≥ %.2f mm（实测）" % min(gaps),
-                "塞尺或通止规"])
+        # *** **AND *** **THE **THRESHOLD **MUST **BE **A **MEASUREMENT** *** *** *** *** *** --
+        # *** **`initial_release_gap_mm` **IS **THE **SWEEP's **INPUT, *** **NOT **A
+        # *** **MEASUREMENT**, *** **SO **PRINTING **IT **AS **"MEASURED" **IS
+        # *** **PRINTING **THE **MODEL's **ASSUMPTION **AS **AN **ACCEPTANCE
+        # *** **CRITERION** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+        # *** **THE **MEASURED **RESULT **IS **THE **INTERFERENCE **CHECK**, *** **AND
+        # *** **IT **IS **PER **PANEL** *** *** *** *** ***.
+        failed = [row for row in removals
+                  if not row.get("passes")
+                  or row.get("collisions")]
+        if failed:
+            raise ValueError(
+                "the lower service panel removal sweep failed for %d panel(s): %s"
+                % (len(failed),
+                   ", ".join(str(row.get("component")) for row in failed)))
+        travels = {float(row["travel_mm"]) for row in removals
+                   if row.get("travel_mm") is not None}
+        # *** AND *** **THE **THRESHOLD **MUST **CARRY **A **NUMBER** *** *** *** *** *** --
+        # *** **"NO **INTERFERENCE" **IS **A **VERDICT, *** **AND **THE **NUMBER
+        # *** **THAT **MAKES **IT **CHECKABLE **IS **THE **TRAVEL** *** *** *** *** ***.
+        travel_text = ("%.1f mm" % min(travels)) if travels else ""
+        rows.append([
+            "拆下服务板（%d 片）" % len(removals),
+            "每片沿法向抽出的行程中是否与固定件干涉（%d 片逐片实测）"
+            % len(removals),
+            "行程 %.1f mm 全程无干涉（实测）" % min(travels)
+            if travels else "全程无干涉（实测）",
+            "手动试抽；干涉处用塞尺定位"])
 
     electronics = audit.get("electronics") or {}
     adaptations = electronics.get("v27_electronics_adaptations") or {}
     if adaptations.get("m28_body_clearance_nominal_mm") is not None:
+        # *** AND *** **THIS **IS **A **RADIAL **CLEARANCE, *** **NOT **A **THREAD
+        # *** **FIT** *** *** *** *** *** -- *** **THE **M28's **BODY **IS
+        # *** **Ø%.1f **AND **THE **PANEL's **CUTOUT **IS **%.1f × %.1f**, *** **SO
+        # *** **THE **NUMBER **IS **THE **RADIAL **PLAY **OF **THE **BODY **IN
+        # *** **THE **OPENING**, *** **AND **THE **M28's **THREAD **SEALS **ON
+        # *** **THE **UNDERSIDE **OF **THE **LID** *** *** *** *** ***.
+        # *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+        cutout = adaptations.get("m28_panel_cutout_bounds_mm") or []
+        cutout_text = ("%.1f × %.1f mm" % (float(cutout[0]), float(cutout[1]))
+                       if len(cutout) >= 2 else "")
         rows.append([
             "装 M28 堵头/插座",
-            "M28 螺纹体的配合间隙",
-            "%.2f mm（名义）" % float(adaptations["m28_body_clearance_nominal_mm"]),
-            "螺纹规或塞尺"])
+            "M28 本体与面板开口的径向配合%s"
+            % ("（开口 %s）" % cutout_text if cutout_text else ""),
+            "单边 %.2f mm（名义）"
+            % float(adaptations["m28_body_clearance_nominal_mm"]),
+            "塞尺或卡尺"])
 
     cover = audit.get("cover_layout") or {}
     interface = cover.get("panel_fastener_interface") or {}
@@ -564,11 +676,32 @@ def _the_acceptance_criteria(audit) -> list:
 
     spool = service.get("wet_spool_interface") or {}
     if spool.get("nominal_side_clearance_mm") is not None:
+        # *** AND *** **THIS **CLEARANCE **IS **AXIAL**, *** **NOT **RADIAL**
+        # *** *** *** *** *** -- *** **IT **IS **THE **GAP **BETWEEN **THE
+        # *** **SPOOL's **END **FACE **AND **THE **SHOULDER's **FACE** (*** **AND
+        # *** **THE **RETAINER **GROOVE's **FACE**), *** **AND **THE **RADIAL
+        # *** **FIT **IS **A **DIFFERENT **NUMBER**: *** **THE **SPOOL's **BORE
+        # *** **ON **THE **SHAFT** *** *** *** *** ***. *** *** *** *** *** SEE
+        # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
         rows.append([
             "装湿侧线盘",
-            "线盘与内侧台肩的单边间隙",
+            "线盘端面与内侧台肩端面的轴向间隙",
             "%.2f mm（名义）" % float(spool["nominal_side_clearance_mm"]),
             "塞尺"])
+    if spool.get("bore_diameter_mm") is not None:
+        # *** AND *** **THE **AUDIT **CARRIES **THE **BORE **AND **THE **SHAFT's
+        # *** **DIAMETERS**, *** **SO **THE **FIT **IS **A **MEASUREMENT **AND
+        # *** **NOT **A **HAND-PICKED **OFFSET** *** *** *** *** ***.
+        clearance = spool.get("bore_to_shaft_radial_clearance_mm")
+        shaft = spool.get("shaft_diameter_mm")
+        if clearance is not None and shaft is not None:
+            rows.append([
+                "装湿侧线盘",
+                "线盘中心孔与固定轴的配合（单边）",
+                "Ø%.1f mm 孔 / Ø%.1f mm 轴，单边 %.2f mm（名义）"
+                % (float(spool["bore_diameter_mm"]), float(shaft),
+                   float(clearance)),
+                "卡尺或塞尺"])
     if spool.get("radial_drive_pin_diameter_mm") is not None:
         rows.append([
             "装线盘驱动销",
@@ -888,7 +1021,14 @@ def the_process_document(contract) -> str:
     add("| 内侧台肩 | Ø%.1f mm，宽 %.1f mm |"
         % (_wet["inboard_shoulder_diameter_mm"],
            _wet["inboard_shoulder_width_mm"]))
-    add("| 单边间隙 | %.2f mm |" % _wet["nominal_side_clearance_mm"])
+    # *** AND *** **THE **CLEARANCE **HERE **IS **THE **AXIAL **GAP **BETWEEN
+    # *** **THE **SPOOL's **END **FACE **AND **THE **SHOULDER** *** *** *** *** *** --
+    # *** **IT **IS **NOT **A **RADIAL **"SIDE" **CLEARANCE**, *** **AND **THE
+    # *** **TABLE's **OWN **HEADING **ALREADY **SAYS **"轴向"** *** *** *** *** ***.
+    # *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-number-must-be-labelled-by-what-it-measures]] *** *** *** *** ***.
+    add("| 轴向间隙（端面到台肩） | %.2f mm |"
+        % _wet["nominal_side_clearance_mm"])
     add("| 径向驱动销 | Ø%.1f mm，销孔 Ø%.1f mm，长 %.1f mm |"
         % (_wet["radial_drive_pin_diameter_mm"],
            _wet["radial_drive_pin_hole_diameter_mm"],

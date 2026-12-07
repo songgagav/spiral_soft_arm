@@ -1708,6 +1708,21 @@ def audit_v27_assembly(result: V27AssemblyResult) -> dict[str, Any]:
             "bore_diameter_mm": float(
                 contract.integration["wet_spool_bore_diameter_mm"]
             ),
+            # *** AND *** **THE **SPOOL **RUNS **ON **THE **FIXED **SHAFT**, *** **SO
+            # *** **THE **FIT **IS **THE **BORE **AGAINST **THE **SHAFT**, *** **AND
+            # *** **IT **IS **DERIVED **FROM **THE **TWO **CONTRACT's **OWN
+            # *** **DIAMETERS** *** *** *** *** *** -- *** **AND **IT **MUST **BE
+            # *** **WRITTEN **DOWN**, *** **BECAUSE **A **FIT **THAT **IS **ONLY
+            # *** **IMPLIED **BY **TWO **NUMBERS **CANNOT **BE **ACCEPTED**
+            # *** *** *** *** ***. *** *** *** *** *** SEE
+            # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+            "shaft_diameter_mm": float(
+                contract.integration["fixed_shaft_diameter_mm"]
+            ),
+            "bore_to_shaft_radial_clearance_mm": 0.5 * (
+                float(contract.integration["wet_spool_bore_diameter_mm"])
+                - float(contract.integration["fixed_shaft_diameter_mm"])
+            ),
             "radial_drive_pin_diameter_mm": float(
                 contract.integration["wet_spool_drive_pin_diameter_mm"]
             ),

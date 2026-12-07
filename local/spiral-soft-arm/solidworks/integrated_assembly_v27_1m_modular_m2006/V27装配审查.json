@@ -19778,6 +19778,7 @@
       "axial_retention": "integral inboard shoulder plus removable external retaining-ring envelope",
       "bore_diameter_mm": 10.1,
       "bore_shape": "circular_clearance_bore",
+      "bore_to_shaft_radial_clearance_mm": 0.04999999999999982,
       "inboard_shoulder_diameter_mm": 10.8,
       "inboard_shoulder_width_mm": 0.8,
       "nominal_side_clearance_mm": 0.2,
@@ -19787,7 +19788,8 @@
       "radial_drive_pin_length_mm": 19.0,
       "retainer_groove_diameter_mm": 9.6,
       "retainer_groove_width_mm": 1.0,
-      "retainer_outer_diameter_mm": 16.0
+      "retainer_outer_diameter_mm": 16.0,
+      "shaft_diameter_mm": 10.0
     },
     "wiring_accessibility": {
       "external_connectors": {

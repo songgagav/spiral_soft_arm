@@ -111,6 +111,16 @@ THE_CANDIDATE_SPECIFIC_PATTERNS = (
     ("the_dovetail_pin_count",
      r"\| Ø3 mm 销 \| (\d+) \|",
      "the dovetail cross-pin count"),
+    # *** AND *** **THE **MOTOR's **SOCKET **ENGAGEMENT **DIFFERS **BETWEEN
+    # *** **THE **M2006 **AND **THE **M3508** *** *** *** *** *** -- *** **THE
+    # *** **M3508's **SHAFT **IS **LONGER, *** **SO **IT **SITS **DEEPER **IN
+    # *** **THE **SOCKET** *** *** *** *** ***. *** *** *** *** *** AND **IT
+    # *** **MUST **BE **CHECKED **AGAINST **THE **CAD**, *** **NOT **AGAINST
+    # *** **THE **OTHER **CANDIDATES** *** *** *** *** ***. *** *** *** *** *** SEE
+    # *** *** *** *** *** [[the-m3508-swap-has-three-blockers-the-impact-doc-missed]] *** *** *** *** ***.
+    ("the_socket_engagement_mm",
+     r"电机输出轴在 D 形窝里的插入深度 \| ≥ ([0-9.]+) mm",
+     "the motor socket's engagement depth"),
 )
 
 # *** AND *** **THE **PHRASES **THAT **MUST **APPEAR **IN **EVERY
@@ -188,6 +198,11 @@ def _the_cad_numbers(candidate: str) -> dict[str, Any]:
     # *** **THAT** *** *** *** *** *** -- *** **SO **THE **CHECK **USES
     # *** **THE **SAME **LAW** *** *** *** *** ***.
     out["the_dovetail_pin_count"] = str(int(contract.arm.segment_count) - 1)
+    # *** AND *** **THE **SOCKET's **ENGAGEMENT **COMES **FROM **THE
+    # *** **CONTRACT's **OWN **SOCKET **DEPTH**, *** **AND **THE **M3508's **IS
+    # *** **A **DIFFERENT **NUMBER **FROM **THE **v27's** *** *** *** *** ***.
+    out["the_socket_engagement_mm"] = "%.1f" % float(
+        contract.integration["input_shaft_socket_depth_mm"])
     try:
         import v30_electronics_service as elec
         for row in elec.the_sealing_kit_interaction(components):
@@ -197,6 +212,29 @@ def _the_cad_numbers(candidate: str) -> dict[str, Any]:
     except Exception:
         pass
     return out
+
+
+def _the_cad_findings(numbers: dict[str, Any]) -> list[dict[str, Any]]:
+    """THE **CANDIDATE-SPECIFIC **NUMBERS **AGAINST **THE **CAD**, *** **AS **ONE
+    *** **FUNCTION**, *** **SO **THE **CHECK **AND **ITS **CONTROL **CANNOT
+    *** **DIVERGE** *** *** *** *** ***.
+    """
+    findings: list[dict[str, Any]] = []
+    for name in CANDIDATES:
+        expected = _the_cad_numbers(name)
+        for key, value in expected.items():
+            printed = numbers[name].get(key)
+            if printed is None:
+                continue
+            got = printed[0] if len(printed) == 1 else printed
+            if str(got) != str(value):
+                findings.append({"the_number": key,
+                                 "the_label": "the %s's %s" % (name, key),
+                                 "the_problem": "the document and the CAD "
+                                                "disagree",
+                                 "the_values": {"the_document": str(got),
+                                                "the_cad": str(value)}})
+    return findings
 
 
 def the_cross_check() -> dict[str, Any]:
@@ -226,20 +264,7 @@ def the_cross_check() -> dict[str, Any]:
     # *** **NOT **A **COMPARISON **BETWEEN **TWO **DOCUMENTS** *** *** *** *** ***.
     # *** *** *** *** *** SEE
     # *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
-    for name in CANDIDATES:
-        expected = _the_cad_numbers(name)
-        for key, value in expected.items():
-            printed = numbers[name].get(key)
-            if printed is None:
-                continue
-            got = printed[0] if len(printed) == 1 else printed
-            if str(got) != str(value):
-                findings.append({"the_number": key,
-                                 "the_label": "the %s's %s" % (name, key),
-                                 "the_problem": "the document and the CAD "
-                                                "disagree",
-                                 "the_values": {"the_document": str(got),
-                                                "the_cad": str(value)}})
+    findings.extend(_the_cad_findings(numbers))
 
     # *** AND *** **THE **REQUIRED **PHRASES **MUST **BE **IN **EVERY
     # *** **DOCUMENT** *** *** *** *** ***.
@@ -277,6 +302,24 @@ def the_negative_control() -> dict[str, Any]:
             if values[name] != first:
                 findings.append({"the_number": _key, "the_label": label})
                 break
+    # *** AND *** **THE **CANDIDATE-SPECIFIC **NUMBERS **ARE **CHECKED
+    # *** **AGAINST **THE **CAD**, *** **AND **THAT **PATH **NEEDS **A
+    # *** **CONTROL **OF **ITS **OWN** *** *** *** *** *** -- *** **A
+    # *** **CONTROL **THAT **ONLY **EXERCISES **THE **SHARED **PATH
+    # *** **CANNOT **PROVE **THAT **THE **CAD **COMPARISON **CAN **FAIL**
+    # *** *** *** *** ***.
+    # *** AND *** **THE **CONTROL **PLANTS **A **DOCUMENT **NUMBER **THAT
+    # *** **DISAGREES **WITH **THE **CAD**, *** **AND **THE **SAME
+    # *** **FUNCTION **THE **CHECK **USES **MUST **REPORT **IT** *** *** *** *** ***.
+    for _key, _pattern, _label in THE_CANDIDATE_SPECIFIC_PATTERNS:
+        if _key not in _the_cad_numbers(CANDIDATES[0]):
+            continue
+        planted = {name: dict(numbers[name]) for name in CANDIDATES}
+        planted[CANDIDATES[0]][_key] = ("999.9",)
+        if _the_cad_findings(planted):
+            findings.append({"the_number": _key,
+                             "the_label": "the CAD comparison can fire"})
+        break
     return {
         "the_clean_check_passes": clean["the_ok"],
         "a_planted_inconsistency_is_found": bool(findings),

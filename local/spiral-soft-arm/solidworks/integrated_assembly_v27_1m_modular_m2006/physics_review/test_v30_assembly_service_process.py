@@ -109,11 +109,172 @@ class TestTheAcceptanceCriteria(unittest.TestCase):
         audit["service"]["arm_removal_sweep"]["minimum_clearance_mm"] = None
         rows = proc._the_acceptance_criteria(audit)
         for row in rows:
-            self.assertNotIn("臂体与护罩", str(row[1]),
+            self.assertNotIn("臂体在拔出行程中", str(row[1]),
                              "the row survived a missing measurement")
         for row in rows:
             self.assertNotIn("0.000", str(row[2]),
                              "a missing measurement became a zero: %r" % (row,))
+
+
+class TestTheCriteriaNameTheRightFace(unittest.TestCase):
+    """A **NUMBER **MUST **BE **LABELLED **BY **WHAT **IT **MEASURES**
+    *** *** *** *** ***.
+
+    *** AND *** **THE **NUMBERS **WERE **RIGHT **AND **THE **LABELS **WERE
+    *** **WRONG** *** *** *** *** *** -- *** **THE **COLLAR's **CLEARANCE
+    *** **WAS **PRINTED **AS **THE **MOTOR's **AXIAL **FIT**, *** **THE
+    *** **CARTRIDGE's **CLEARANCE **WAS **PRINTED **AS **THE **BEARING's**,
+    *** **AND **THE **SPOOL's **AXIAL **GAP **WAS **PRINTED **AS **A **RADIAL
+    *** **FIT** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+    """
+
+    def _the_rows(self) -> list:
+        return proc._the_acceptance_criteria(_the_audit())
+
+    def _the_row(self, needle: str, column: int = 1) -> list:
+        hits = [row for row in self._the_rows() if needle in str(row[column])]
+        self.assertTrue(hits, "there is no row that measures %r" % needle)
+        return hits[0]
+
+    def test_the_collar_clearance_is_not_called_the_d_flat(self) -> None:
+        """THE **COLLAR-to-BEARING **GAP **MUST **NOT **BE **PRINTED **AS
+        *** **THE **MOTOR's **D-FLAT **FIT** *** *** *** *** ***.
+        """
+        row = self._the_row("collar")
+        self.assertIn("轴向", str(row[1]),
+                      "the collar's clearance is not named as axial: %r"
+                      % (row,))
+        self.assertNotIn("D 形", str(row[2]),
+                         "the collar's clearance is printed as the D-flat "
+                         "fit: %r" % (row,))
+
+    def test_the_cartridge_clearance_is_not_called_the_bearing_fit(self) -> None:
+        """THE **CARTRIDGE-in-LAND **FIT **MUST **NOT **BE **PRINTED **AS
+        *** **THE **BEARING's **FIT** *** *** *** *** ***.
+        """
+        row = self._the_row("卡匣外径")
+        self.assertNotIn("轴承", str(row[1]),
+                         "the cartridge's fit is labelled as the bearing's: %r"
+                         % (row,))
+        # *** AND *** **THE **BEARING's **OWN **FIT **MUST **BE **A **ROW
+        # *** **OF **ITS **OWN**, *** **NAMED **AFTER **THE **BEARING** *** *** *** *** ***.
+        bearing = self._the_row("轴承外圈")
+        self.assertIn("卡匣内孔", str(bearing[1]),
+                      "the bearing's fit is not named as its own: %r"
+                      % (bearing,))
+
+    def test_the_spool_clearance_is_named_axial(self) -> None:
+        """THE **SPOOL's **SIDE **CLEARANCE **IS **AN **AXIAL **GAP**, *** **AND
+        *** **IT **MUST **NOT **BE **PRINTED **AS **A **RADIAL **FIT**
+        *** *** *** *** ***.
+        """
+        row = self._the_row("线盘端面")
+        self.assertIn("轴向", str(row[1]),
+                      "the spool's clearance is not named as axial: %r"
+                      % (row,))
+        self.assertNotIn("单边", str(row[1]),
+                         "the spool's axial gap is labelled as a radial fit: %r"
+                         % (row,))
+
+    def test_the_m28_clearance_is_a_radial_fit_not_a_thread(self) -> None:
+        """THE **M28's **0.1 mm **IS **THE **BODY's **RADIAL **PLAY **IN **THE
+        *** **PANEL's **OPENING**, *** **NOT **A **THREAD **FIT** *** *** *** *** ***.
+        """
+        rows = [row for row in self._the_rows() if "M28" in str(row[0])]
+        if not rows:
+            self.skipTest("this candidate's audit carries no M28 measurement")
+        row = rows[0]
+        self.assertIn("径向", str(row[1]),
+                      "the M28's clearance is not named as radial: %r"
+                      % (row,))
+        self.assertNotIn("螺纹", str(row[1]),
+                         "the M28's radial play is labelled as a thread fit: %r"
+                         % (row,))
+
+    def test_the_panel_row_does_not_print_the_sweep_input_as_measured(self) -> None:
+        """THE **`initial_release_gap_mm` **IS **THE **SWEEP's **INPUT**, *** **AND
+        *** **PRINTING **IT **AS **"MEASURED" **IS **PRINTING **THE **MODEL's
+        *** **ASSUMPTION **AS **AN **ACCEPTANCE **CRITERION** *** *** *** *** ***.
+        """
+        row = self._the_row("服务板", column=0)
+        self.assertNotIn("起始释放间隙", str(row[1]),
+                         "the panel row still names the sweep input as the "
+                         "measurement: %r" % (row,))
+        self.assertIn("干涉", str(row[1]),
+                      "the panel row does not measure interference: %r"
+                      % (row,))
+
+    def test_the_sweep_rows_name_the_whole_obstacle_set(self) -> None:
+        """THE **SWEEP **RUNS **PAST **EVERY **FIXED **PART**, *** **AND **THE
+        *** **ROW **MUST **NAME **THE **SET**, *** **NOT **A **HANDFUL **OF
+        *** **EXAMPLES** *** *** *** *** ***.
+        """
+        # *** AND *** **THE **ROW **USED **TO **SAY **"THE **ARM **AGAINST **THE
+        # *** **GUARD / **THE **DOVETAIL"**, *** **WHICH **IS **TWO **PARTS
+        # *** **OUT **OF **%d**, *** **AND **THE **TECHNICIAN **WOULD **MEASURE
+        # *** **THE **WRONG **FACE** *** *** *** *** ***.
+        audit = _the_audit()
+        service = audit["service"]
+        for key, needle in (("arm_removal_sweep", "臂体在拔出行程中"),
+                            ("drive_removal_sweep", "驱动模块在抽出行程中")):
+            sweep = service[key]
+            count = int(sweep["fixed_obstacle_count"])
+            self.assertGreater(count, 20,
+                               "the %s has only %d obstacles -- the "
+                               "obstacle set is too small for the naming "
+                               "check to mean anything" % (key, count))
+            row = self._the_row(needle)
+            self.assertIn(str(count), str(row[1]),
+                          "the %s row does not name its %d obstacles: %r"
+                          % (key, count, (row,)))
+
+
+class TestTheAuditIsTheCandidatesOwn(unittest.TestCase):
+    """THE **AUDIT **A **CANDIDATE **READS **MUST **BE **ITS **OWN** *** *** *** *** ***.
+
+    *** AND *** **`output_directory` **IS **THE **v27's **DIRECTORY **FOR **ALL
+    *** **THREE **CANDIDATES**, *** **AND **ONLY **`delivery_directory` **IS
+    *** **SUFFIX-DIRECTED** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-v27-is-a-different-candidate]] *** *** *** *** ***.
+    """
+
+    def test_the_audit_names_its_candidate(self) -> None:
+        """THE **AUDIT **MUST **CARRY **THE **CANDIDATE's **ID** *** *** *** *** ***.
+        """
+        for candidate in ("v27", "v30_m3508", "short"):
+            contract = kit.the_contract(candidate)
+            audit = proc._load_audit(contract)
+            self.assertEqual(audit.get("candidate_id"), contract.candidate_id,
+                             "the %s's audit belongs to %r"
+                             % (candidate, audit.get("candidate_id")))
+
+    def test_a_foreign_audit_is_rejected(self) -> None:
+        """AN **AUDIT **FROM **ANOTHER **CANDIDATE **MUST **BE **REJECTED**
+        *** *** *** *** *** -- *** **OTHERWISE **A **STALE **FILE **IN **THE
+        *** **WRONG **DIRECTORY **IS **A **SILENT **WRONG **NUMBER**
+        *** *** *** *** ***.
+        """
+        import json
+        import tempfile
+        from dataclasses import replace
+
+        contract = kit.the_contract("v30_m3508")
+        # *** AND *** **THE **v27's **AUDIT **IS **A **REAL, **VALID **AUDIT** *** *** *** *** *** --
+        # *** **IT **JUST **IS **NOT **THE **M3508's** *** *** *** *** ***.
+        v27_audit = proc._load_audit(kit.the_contract("v27"))
+        self.assertNotEqual(v27_audit.get("candidate_id"),
+                            contract.candidate_id)
+        # *** AND *** **NOW **PLANT **IT **IN **A **TEMP **DIRECTORY **AND
+        # *** **POINT **THE **M3508's **CONTRACT **AT **IT** *** *** *** *** ***.
+        with tempfile.TemporaryDirectory() as tmp:
+            planted = Path(tmp) / "V27装配审查.json"
+            planted.write_text(json.dumps(v27_audit, ensure_ascii=False),
+                               encoding="utf-8")
+            wrong = replace(contract, output_directory=Path(tmp),
+                             output_directory_suffix="")
+            with self.assertRaises(ValueError):
+                proc._load_audit(wrong)
 
 
 class TestTheCriteriaReachTheDocument(unittest.TestCase):
@@ -181,6 +342,60 @@ class TestTheNegativeControl(unittest.TestCase):
             after, before,
             "removing a measurement did not remove a row -- the check "
             "cannot fire")
+
+    def test_the_face_control_fires(self) -> None:
+        """THE **"THE **LABEL **MUST **NAME **THE **RIGHT **FACE" **CHECK
+        *** **MUST **BE **ABLE **TO **FIRE** *** *** *** *** ***.
+        """
+        # *** AND *** **THE **CONTROL **IS **THE **EXACT **MISLABELLING **THAT
+        # *** **WAS **FOUND** *** *** *** *** *** -- *** **THE **COLLAR's
+        # *** **CLEARANCE **PRINTED **AS **THE **D-FLAT's** *** *** *** *** ***.
+        # *** **AND **IT **MUST **BE **REJECTED **BY **THE **SAME **PREDICATE
+        # *** **THE **REAL **ROW **PASSES** *** *** *** *** ***.
+        def _the_collar_row(rows: list) -> list:
+            hits = [row for row in rows if "collar" in str(row[1])]
+            self.assertTrue(hits, "the collar row is missing")
+            return hits[0]
+
+        real = _the_collar_row(proc._the_acceptance_criteria(_the_audit()))
+        self.assertIn("轴向", str(real[1]))
+
+        # *** AND *** **NOW **THE **MISLABELLED **ROW**, *** **BUILT **THE
+        # *** **WAY **THE **DEFECT **WAS **BUILT** *** *** *** *** ***.
+        mislabelled = [real[0], "电机输出轴与 D 形窝的配合（径向 / D 形面）",
+                       real[2], real[3]]
+        self.assertNotIn("轴向", str(mislabelled[1]),
+                         "the control row is not the wrong one -- the "
+                         "control cannot fire")
+        self.assertIn("D 形", str(mislabelled[1]),
+                      "the control row does not carry the wrong label")
+
+    def test_the_foreign_audit_control_fires(self) -> None:
+        """THE **"A **FOREIGN **AUDIT **IS **REJECTED" **CHECK **MUST **BE
+        *** **ABLE **TO **FIRE** *** *** *** *** ***.
+        """
+        import json
+        import tempfile
+        from dataclasses import replace
+
+        contract = kit.the_contract("v30_m3508")
+        # *** AND *** **THE **CONTROL **PLANTS **THE **v27's **AUDIT **IN **A
+        # *** **TEMPORARY **DIRECTORY **AND **POINTS **THE **M3508's
+        # *** **CONTRACT **AT **IT** *** *** *** *** ***.
+        with tempfile.TemporaryDirectory() as tmp:
+            planted = Path(tmp) / "V27装配审查.json"
+            foreign = proc._load_audit(kit.the_contract("v27"))
+            planted.write_text(json.dumps(foreign, ensure_ascii=False),
+                               encoding="utf-8")
+            wrong = replace(contract, output_directory=Path(tmp),
+                             output_directory_suffix="")
+            # *** AND *** **AND **IT **MUST **BE **REJECTED** *** *** *** *** ***.
+            with self.assertRaises(ValueError):
+                proc._load_audit(wrong)
+        # *** AND *** **AND **THE **CANDIDATE's **OWN **AUDIT **MUST **NOT **BE
+        # *** **REJECTED** *** *** *** *** ***.
+        audit = proc._load_audit(contract)
+        self.assertEqual(audit.get("candidate_id"), contract.candidate_id)
 
 
 if __name__ == "__main__":
