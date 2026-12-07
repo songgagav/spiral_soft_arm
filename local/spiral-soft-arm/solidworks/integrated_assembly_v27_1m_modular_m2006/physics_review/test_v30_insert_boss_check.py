@@ -12,15 +12,18 @@ the break          what must then fail
 the boss is gone   "every fastener hole has a boss" must fail
 the hex is narrow  "every hex bore takes the nut" must fail, because the
                    nut's own hexagon no longer fits
-the bore is blind  "the hex bore takes the nut" must fail, because the
-                   bore must reach the machine's interior
 the shoulder is    "every shoulder is thick enough to hold the nut" must
 gone                 fail, because the nut would fall out the back
+the bore is short  "every hex bore takes the nut" must fail, because the
+                   bore must be open to the machine's interior
 =================  ==========================================================
 
-*** *** *** *** *** AND **THE **BREAKS **ARE **MADE **IN **THE **GEOMETRY**, *** **NOT **IN **THE
-*** *** *** *** *** **REPORTED **NUMBERS** *** *** *** *** *** -- *** **SO **THE **CHECK **IS **TESTED
-*** *** *** *** *** **ON **THE **PRODUCT, *** **WHICH **IS **THE **ONLY **THING **THAT **IS **DELIVERED** *** *** *** *** ***.
+*** *** *** *** *** AND **EVERY **BREAK **IS **MADE **IN **THE **GEOMETRY **THAT **IS **BUILT**,
+*** *** *** *** *** **NOT **IN **A **REPORTED **NUMBER** *** *** *** *** *** -- *** **THE **FIRST
+*** *** *** *** *** **VERSION **OF **THIS **FILE **PATCHED **THE **RESULT's **FIELDS**, *** **AND
+*** *** *** *** *** **THE **RESULT **IS **A **FROZEN **DATACLASS**, *** **SO **THE **TEST **COULD
+*** *** *** *** *** **NOT **EVEN **RUN** *** *** *** *** ***. *** **AND **EVEN **IF **IT **HAD**,
+*** *** *** *** *** **PATCHING **A **REPORTED **NUMBER **TESTS **NOTHING** *** *** *** *** ***.
 
 Run:  python.exe -X utf8 test_v30_insert_boss_check.py
 """
@@ -44,15 +47,21 @@ class TestTheNegativeControl(unittest.TestCase):
     def _the_verdict(self, candidate="v27"):
         return check_module.the_verification(candidate)
 
-    def _the_patched(self, patch):
-        """*** **RUN **THE **CHECK **WITH **ONE **PIECE **OF **THE **GEOMETRY **BROKEN** *** *** *** *** ***.
+    def _the_broken(self, geometry_override):
+        """*** **RUN **THE **CHECK **ON **A **COVER **BUILT **WITH **BROKEN **GEOMETRY** *** *** *** *** ***.
+
+        *** *** *** *** *** AND **THE **BUILDER's **OWN **RULES **ARE **STEPPED **OVER**, *** **BECAUSE
+        # *** *** *** *** *** *** **THEY **WOULD **OTHERWISE **REJECT **THE **BROKEN **COVER **BEFORE
+        # *** *** *** *** *** *** **THE **CHECK **EVER **SEES **IT** *** *** *** *** *** -- *** **AND **A
+        # *** *** *** *** *** *** **CONTROL **THAT **CANNOT **REACH **THE **CHECK **PROVES **NOTHING** *** *** *** *** ***.
         """
         original = check_module.root_cover.build_root_cover
+        override = dict(geometry_override)
+        override["the_skip_the_validations"] = True
 
         def _broken(contract, with_boss=True):
-            cover = original(contract, with_boss=with_boss)
-            patch(cover)
-            return cover
+            return original(contract, with_boss=with_boss,
+                            geometry_override=override)
 
         check_module.root_cover.build_root_cover = _broken
         try:
@@ -71,43 +80,6 @@ class TestTheNegativeControl(unittest.TestCase):
     def test_the_boss_count_check_fires_when_the_boss_is_removed(self):
         """*** **IF **THE **BOSS **IS **NOT **BUILT**, *** **THE **CHECK **MUST **SAY **SO** *** *** *** *** ***.
         """
-        result = self._the_patched(lambda cover: setattr(cover, "insert_boss_count", 0))
-        self.assertFalse(result["the_ok"])
-        self.assertIn("the boss count is 0, not 48", result["the_findings"])
-
-    def test_the_hex_bore_check_fires_when_the_bore_is_too_narrow(self):
-        """*** **IF **THE **HEX **BORE **IS **NARROWER **THAN **THE **NUT**, *** **THE **CHECK **MUST
-        *** **SAY **SO** *** *** *** *** ***.
-        """
-        def _narrow(cover):
-            cover.nut_pocket_across_flats_mm = 4.0
-
-        result = self._the_patched(_narrow)
-        self.assertFalse(result["the_ok"])
-        self.assertTrue(
-            any("hex bore" in finding for finding in result["the_findings"]),
-            "the hex bore check did not fire: %s" % result["the_findings"])
-
-    def test_the_shoulder_check_fires_when_the_shoulder_is_gone(self):
-        """*** **IF **THE **SHOULDER **IS **GONE**, *** **THE **NUT **CAN **FALL **OUT**, *** **AND
-        *** **THE **CHECK **MUST **SAY **SO** *** *** *** *** ***.
-        """
-        def _no_shoulder(cover):
-            for record in cover.nut_bosses:
-                record["the_shoulder_thickness_mm"] = 0.0
-                record["the_inner_face_t_mm"] = record["the_shoulder_t_mm"]
-
-        result = self._the_patched(_no_shoulder)
-        self.assertFalse(result["the_ok"])
-        self.assertTrue(
-            any("shoulder" in finding for finding in result["the_findings"]),
-            "the shoulder check did not fire: %s" % result["the_findings"])
-
-    def test_the_check_fires_when_the_boss_is_not_built_at_all(self):
-        """*** **AND **THE **WHOLE **BASELINE **BUILD **MUST **ALSO **BE **ABLE **TO **FIRE** *** *** *** *** *** --
-        # *** *** *** *** *** *** **THAT **IS, *** **A **COVER **BUILT **WITHOUT **ANY **BOSS **MUST
-        # *** *** *** *** *** *** **NOT **PASS **THE **NUT **TRAP **CHECK** *** *** *** *** ***.
-        """
         original = check_module.root_cover.build_root_cover
 
         def _no_boss(contract, with_boss=True):
@@ -120,6 +92,37 @@ class TestTheNegativeControl(unittest.TestCase):
             check_module.root_cover.build_root_cover = original
         self.assertFalse(result["the_ok"])
         self.assertIn("the boss count is 0, not 48", result["the_findings"])
+
+    def test_the_hex_bore_check_fires_when_the_bore_is_too_narrow(self):
+        """*** **IF **THE **HEX **BORE **IS **NARROWER **THAN **THE **NUT**, *** **THE **CHECK **MUST
+        *** **SAY **SO** *** *** *** *** ***.
+        """
+        result = self._the_broken({"nut_pocket_across_flats_mm": 4.0})
+        self.assertFalse(result["the_ok"])
+        self.assertTrue(
+            any("hex bore" in finding for finding in result["the_findings"]),
+            "the hex bore check did not fire: %s" % result["the_findings"])
+
+    def test_the_shoulder_check_fires_when_the_shoulder_is_gone(self):
+        """*** **IF **THE **SHOULDER **IS **GONE**, *** **THE **NUT **CAN **FALL **OUT**, *** **AND
+        *** **THE **CHECK **MUST **SAY **SO** *** *** *** *** ***.
+        """
+        result = self._the_broken({"nut_shoulder_thickness_mm": 0.0})
+        self.assertFalse(result["the_ok"])
+        self.assertTrue(
+            any("shoulder" in finding for finding in result["the_findings"]),
+            "the shoulder check did not fire: %s" % result["the_findings"])
+
+    def test_the_bore_check_fires_when_the_bore_is_too_short(self):
+        """*** **IF **THE **BORE **IS **NOT **DEEP **ENOUGH **TO **HOLD **THE **NUT**, *** **THE
+        *** **CHECK **MUST **SAY **SO** *** *** *** *** ***.
+        """
+        result = self._the_broken({"insert_boss_depth_mm": (2.0, 2.0, 2.0, 2.0)})
+        self.assertFalse(result["the_ok"])
+        self.assertTrue(
+            any("hex bore" in finding or "boss" in finding
+                for finding in result["the_findings"]),
+            "the bore check did not fire: %s" % result["the_findings"])
 
 
 if __name__ == "__main__":

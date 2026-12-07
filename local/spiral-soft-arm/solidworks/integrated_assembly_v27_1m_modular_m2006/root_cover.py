@@ -751,13 +751,74 @@ def _the_nut_boss(
         "the_counterbore_floor_t_mm": round(
             rib_surface_offset_mm + 0.1 + counterbore_recess_depth_mm, 4),
         "the_boss_depth_mm": round(boss_depth_mm, 4),
+        # *** AND **THE **TWO **SIZES **THE **NEGATIVE **CONTROL **NEEDS **TO **BREAK **THE
+        # *** *** *** *** *** **GEOMETRY** *** *** *** *** *** -- *** **A **TEST **MUST **BREAK **THE
+        # *** *** *** *** *** **PRODUCT, *** **NOT **A **REPORTED **NUMBER** *** *** *** *** ***.
+        "the_hex_across_flats_mm": round(hex_across_flats_mm, 4),
+        "the_boss_outer_diameter_mm": round(boss_outer_diameter_mm, 4),
+        "the_through_diameter_mm": round(through_diameter_mm, 4),
         "the_shoulder_thickness_mm": round(shoulder_thickness_mm, 4),
         "the_bore_depth_mm": round(bore_depth, 4),
     }
     return boss, cutter, geometry
 
 
-def build_root_cover(contract: Any, with_boss: bool = True) -> RootCoverResult:
+def _the_validate_the_nut_trap(
+    boss_od: float,
+    boss_depths: tuple,
+    boss_gusset: tuple,
+    nut_across_flats: float,
+    nut_thickness: float,
+    nut_bore: float,
+    hex_across_flats: float,
+    shoulder_thickness: float,
+    through_diameter: float,
+):
+    """THE **NUT **TRAP's **OWN **RULES**, *** **AND **THEY **ARE **ENFORCED **BEFORE **ANYTHING
+    *** **IS **CUT** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THEY **ARE **THE **FIRST **LINE **OF **DEFENCE**, *** **AND **THE
+    *** *** *** *** *** **NEGATIVE **CONTROL **IS **ALLOWED **TO **STEP **OVER **THEM**, *** **BECAUSE
+    *** *** *** *** *** **ITS **WHOLE **PURPOSE **IS **TO **BUILD **A **COVER **THAT **SHOULD **NOT
+    *** *** *** *** *** **EXIST** *** *** *** *** ***.
+    """
+    # *** AND **THE **SHOULDER **MUST **BE **THICK **ENOUGH **TO **CARRY **THE **SCREW** *** *** *** *** ***.
+    if shoulder_thickness < 1.0:
+        raise ValueError(
+            "the shoulder of %.2f mm is too thin to carry the screw's load"
+            % shoulder_thickness)
+    # *** AND **THE **BOSS **MUST **BE **DEEP **ENOUGH **TO **HOLD **THE **NUT** *** *** *** *** ***.
+    for depth in boss_depths:
+        if depth < shoulder_thickness + nut_thickness + 1.0:
+            raise ValueError(
+                "a boss of %.2f mm cannot hold a %.2f mm nut behind a %.2f mm shoulder"
+                % (depth, nut_thickness, shoulder_thickness))
+    # *** AND **EVERY **SIZE **MUST **BE **FINITE **AND **POSITIVE** *** *** *** *** ***.
+    if not all(
+        math.isfinite(value) and value > 0.0
+        for value in (
+            boss_od,
+            nut_across_flats,
+            nut_thickness,
+            nut_bore,
+            hex_across_flats,
+            shoulder_thickness,
+            through_diameter,
+            boss_gusset[0],
+            boss_gusset[1],
+        )
+    ):
+        raise ValueError("the insert boss dimensions must be finite and positive")
+    # *** AND **THE **POCKET **MUST **CLEAR **THE **NUT's **CORNERS** *** *** *** *** ***.
+    if hex_across_flats * 2.0 / (3.0 ** 0.5) <= nut_across_flats * 2.0 / (3.0 ** 0.5):
+        raise ValueError("the hex pocket must clear the nut's corners")
+    # *** AND **THE **THROUGH **HOLE **MUST **CLEAR **THE **NUT's **BORE** *** *** *** *** ***.
+    if through_diameter < nut_bore:
+        raise ValueError("the through hole must clear the nut's bore")
+
+
+def build_root_cover(contract: Any, with_boss: bool = True,
+                     geometry_override: dict[str, Any] | None = None) -> RootCoverResult:
     """THE **COVER**, *** **AND **`with_boss=False` **BUILDS **THE **PANELS **WITHOUT **ANY **BOSS** *** *** *** *** ***.
 
     *** *** *** *** *** AND **THAT **IS **THE **BASELINE **THE **CLASH **CHECK **COMPARES **AGAINST** *** *** *** *** *** --
@@ -765,6 +826,10 @@ def build_root_cover(contract: Any, with_boss: bool = True) -> RootCoverResult:
     # *** *** *** *** *** *** **AND **A **CHECK **THAT **REPORTS **THE **ABSOLUTE **VOLUME **CANNOT
     # *** *** *** *** *** *** **TELL **THE **NEW **CLASH **FROM **THE **OLD **ONE** *** *** *** *** ***.
     # *** *** *** *** *** *** **SEE [[the-cover-panels-bolt-to-nothing]] *** *** *** *** ***.
+
+    *** *** *** *** *** AND **`geometry_override` **REPLACES **THE **NUT **TRAP's **SIZES**, *** **SO **THE
+    # *** *** *** *** *** *** **NEGATIVE **CONTROL **CAN **BREAK **THE **GEOMETRY** *** *** *** *** *** -- *** **A
+    # *** *** *** *** *** *** **TEST **THAT **PATCHES **A **REPORTED **NUMBER **TESTS **NOTHING** *** *** *** *** ***.
     """
     cfg = contract.integration["root_cover"]
     outer_radius = float(cfg["outer_circumradius_mm"])
@@ -850,41 +915,34 @@ def build_root_cover(contract: Any, with_boss: bool = True) -> RootCoverResult:
     # *** *** *** *** *** **THE **SCREW **CAN **PASS **THROUGH **THE **NUT** *** *** *** *** ***.
     through_diameter = float(cfg.get("nut_through_diameter_mm", 3.4))
 
-    # *** AND **THE **POCKET **MUST **BE **DEEP **ENOUGH **FOR **THE **NUT** *** *** *** *** *** -- *** **THE
-    # *** *** *** *** *** **NUT **IS **2.4 mm **THICK, **AND **IT **NEEDS **CLEARANCE **BOTH **ENDS** *** *** *** *** ***.
-    if shoulder_thickness < 1.0:
-        raise ValueError(
-            "the shoulder of %.2f mm is too thin to carry the screw's load"
-            % shoulder_thickness)
-    # *** AND **THE **POCKET **MUST **NOT **BE **SO **DEEP **THAT **IT **OPENS **THE **BOSS's **BOTTOM**
-    # *** *** *** *** *** -- *** **AND **THE **BOSS **MUST **BE **DEEP **ENOUGH **TO **HOLD **IT** *** *** *** *** ***.
-    for depth in boss_depths:
-        if depth < shoulder_thickness + nut_thickness + 1.0:
-            raise ValueError(
-                "a boss of %.2f mm cannot hold a %.2f mm nut behind a %.2f mm shoulder"
-                % (depth, nut_thickness, shoulder_thickness))
-    if not all(
-        math.isfinite(value) and value > 0.0
-        for value in (
-            boss_od,
-            nut_across_flats,
-            nut_thickness,
-            nut_bore,
-            hex_across_flats,
-            shoulder_thickness,
-            through_diameter,
-            boss_gusset[0],
-            boss_gusset[1],
+    # *** AND **THE **NEGATIVE **CONTROL's **BREAKS **GO **HERE** *** *** *** *** *** -- *** **THEY **CHANGE
+    # *** *** *** *** *** **THE **GEOMETRY **THAT **IS **ACTUALLY **BUILT**, *** **NOT **A **NUMBER **THAT
+    # *** *** *** *** *** **IS **ONLY **REPORTED** *** *** *** *** ***.
+    if geometry_override:
+        boss_od = float(geometry_override.get("insert_boss_outer_diameter_mm", boss_od))
+        boss_depths = tuple(
+            float(value)
+            for value in geometry_override.get("insert_boss_depth_mm", boss_depths)
         )
-    ):
-        raise ValueError("the insert boss dimensions must be finite and positive")
-    # *** AND **THE **POCKET **MUST **CLEAR **THE **NUT** *** *** *** *** *** -- *** **A **POCKET **THAT
-    # *** *** *** *** *** **IS **NARROWER **THAN **THE **NUT's **ACROSS **CORNERS **WILL **NOT **TAKE
-    # *** *** *** *** *** **IT** *** *** *** *** ***.
-    if hex_across_flats * 2.0 / (3.0 ** 0.5) <= nut_across_flats * 2.0 / (3.0 ** 0.5):
-        raise ValueError("the hex pocket must clear the nut's corners")
-    if through_diameter < nut_bore:
-        raise ValueError("the through hole must clear the nut's bore")
+        hex_across_flats = float(
+            geometry_override.get("nut_pocket_across_flats_mm", hex_across_flats))
+        shoulder_thickness = float(
+            geometry_override.get("nut_shoulder_thickness_mm", shoulder_thickness))
+        through_diameter = float(
+            geometry_override.get("nut_through_diameter_mm", through_diameter))
+
+    # *** AND **THE **NEGATIVE **CONTROL **MUST **BE **ABLE **TO **BUILD **A **BROKEN **COVER**,
+    # *** *** *** *** *** **SO **IT **CAN **REACH **THE **CHECK **AND **PROVE **THAT **THE **CHECK
+    # *** *** *** *** *** **CAN **FIRE** *** *** *** *** *** -- *** **AND **THAT **MEANS **THE
+    # *** *** *** *** *** **VALIDATIONS **BELOW **MUST **BE **SKIPPED **WHEN **A **BREAK **IS **ASKED
+    # *** *** *** *** *** **FOR** *** *** *** *** ***. *** **THE **VALIDATIONS **ARE **STILL **THE
+    # *** *** *** *** *** **FIRST **LINE **OF **DEFENCE **IN **THE **REAL **BUILD** *** *** *** *** ***.
+    if with_boss and not (geometry_override
+                          and geometry_override.get("the_skip_the_validations")):
+        _the_validate_the_nut_trap(
+            boss_od, boss_depths, boss_gusset, nut_across_flats, nut_thickness,
+            nut_bore, hex_across_flats, shoulder_thickness, through_diameter,
+        )
     profile_stations = tuple(
         (float(z_mm), float(radius_mm))
         for z_mm, radius_mm in cfg["panel_profile_stations_mm"]
@@ -896,6 +954,7 @@ def build_root_cover(contract: Any, with_boss: bool = True) -> RootCoverResult:
         for z_mm, radius_mm in profile_stations
     ):
         raise ValueError("cover panel profile stations and radii must be finite")
+
     if any(
         first[0] >= second[0]
         for first, second in zip(profile_stations, profile_stations[1:])

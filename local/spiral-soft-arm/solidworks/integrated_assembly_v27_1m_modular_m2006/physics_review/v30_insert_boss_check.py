@@ -220,6 +220,81 @@ def _the_bands(clear):
     return bands
 
 
+def _the_cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0])
+
+
+def _the_length(a):
+    return math.sqrt(a[0] ** 2 + a[1] ** 2 + a[2] ** 2)
+
+
+def _the_normalize(a):
+    length = _the_length(a)
+    if length < 1.0e-9:
+        raise ValueError("cannot normalize a zero vector")
+    return (a[0] / length, a[1] / length, a[2] / length)
+
+
+def _the_wall_about_the_nut(panel, origin, out, across_flats_mm, shoulder_t_mm,
+                           nut_thickness_mm):
+    """THE **MATERIAL **AROUND **THE **NUT's **SIX **CORNERS**, *** **AT **THE **NUT's **OWN **HEIGHT** *** *** *** *** ***.
+
+    *** *** *** *** *** AND **THIS **IS **THE **TRANSVERSE **TEST** *** *** *** *** *** -- *** **THE **NUT
+    # *** *** *** *** *** *** **IS **HELD **BY **THE **BOSS's **TUBE **WALL**, *** **AND **THAT **WALL **IS
+    # *** *** *** *** *** *** **RADIAL**, *** **SO **THE **TEST **HAS **TO **BE **RADIAL **TOO** *** *** *** *** ***.
+    # *** *** *** *** *** AND **AT **THE **NUT's **HEIGHT**, *** **EVERY **CORNER **OF **THE **HEXAGON
+    # *** *** *** *** *** *** **MUST **HAVE **MATERIAL **JUST **OUTSIDE **IT** *** *** *** *** ***.
+    """
+    import cadquery as cq
+    circumradius = across_flats_mm / 2.0 / math.cos(math.radians(30.0))
+    # *** AND **THE **NUT **SITS **AT **THE **FAR **END **OF **THE **SHOULDER**, *** **SO **THE
+    # *** *** *** *** *** *** **HEIGHT **TO **TEST **AT **IS **SHOULDER_T **PLUS **THE **NUT's **THICKNESS** *** *** *** *** ***.
+    height = shoulder_t_mm + nut_thickness_mm / 2.0
+    point = (origin[0] + out[0] * height,
+             origin[1] + out[1] * height,
+             origin[2] + out[2] * height)
+
+    # *** AND **THE **FRAME **MATTERS**, *** **AND **THE **FIRST **VERSION **GOT **IT **WRONG** *** *** *** *** *** --
+    # *** *** *** *** *** **IT **PLACED **THE **HEXAGON's **CORNERS **IN **THE **GLOBAL **xy **PLANE**,
+    # *** *** *** *** *** **BUT **THE **HOLE **AXIS **IS **HORIZONTAL**, *** **SO **THE **GLOBAL **xy
+    # *** *** *** *** *** **PLANE **IS **PARALLEL **TO **THE **AXIS**, *** **NOT **PERPENDICULAR **TO
+    # *** *** *** *** *** **IT** *** *** *** *** ***. *** **SO **IT **PROBED **THE **WRONG **PLANE **AND
+    # *** *** *** *** *** **FOUND **"NO **WALL" **AT **THE **GOOD **DESIGN** *** *** *** *** ***.
+    # *** *** *** *** *** **THE **FRAME **MUST **BE **BUILT **FROM **THE **AXIS **ITSELF** *** *** *** *** ***.
+    axis = (out[0], out[1], out[2])
+    # *** AND **THE **TANGENTIAL **DIRECTION **IS **PERPENDICULAR **TO **THE **AXIS **AND **HORIZONTAL**,
+    # *** *** *** *** *** **AND **THE **VERTICAL **ONE **IS **THE **THIRD **ONE** *** *** *** *** ***.
+    vertical = (0.0, 0.0, 1.0)
+    e1 = _the_cross(axis, vertical)
+    if _the_length(e1) < 1.0e-6:
+        # *** AND **A **VERTICAL **HOLE **NEEDS **A **DIFFERENT **FIRST **DIRECTION** *** *** *** *** ***.
+        e1 = _the_cross(axis, (1.0, 0.0, 0.0))
+    e1 = _the_normalize(e1)
+    e2 = _the_normalize(_the_cross(axis, e1))
+
+    # *** AND **THE **SIX **CORNERS **ARE **AT **THE **HEXAGON's **CIRCUMRADIUS**, *** **AND **THE
+    # *** *** *** *** *** *** **WALL **IS **PROBED **A **LITTLE **OUTSIDE **EACH **ONE** *** *** *** *** ***.
+    # *** *** *** *** *** **AND **THE **PROBE **IS **A **DISC **PERPENDICULAR **TO **THE **AXIS**, *** **SO
+    # *** *** *** *** *** *** **IT **ASKS **ONLY **"IS **THERE **MATERIAL **JUST **THERE"** *** *** *** *** ***.
+    open_corners = 0
+    for index in range(6):
+        angle = math.radians(30.0 + 60.0 * index)
+        # *** AND **THE **PROBE **SITS **A **HAIR **OUTSIDE **THE **CORNER**, *** **SO **IT **ASKS
+        # *** *** *** *** *** *** **ABOUT **THE **WALL **AND **NOT **ABOUT **THE **VOID** *** *** *** *** ***.
+        radius = circumradius + 0.15
+        cx = point[0] + radius * (math.cos(angle) * e1[0] + math.sin(angle) * e2[0])
+        cy = point[1] + radius * (math.cos(angle) * e1[1] + math.sin(angle) * e2[1])
+        cz = point[2] + radius * (math.cos(angle) * e1[2] + math.sin(angle) * e2[2])
+        probe = cq.Solid.makeCylinder(0.40, 0.6,
+                                      cq.Vector(cx, cy, cz),
+                                      cq.Vector(axis[0], axis[1], axis[2]))
+        if panel.intersect(probe).Volume() <= THE_VOLUME_TOLERANCE_MM3:
+            open_corners += 1
+    return {"the_open_corners": open_corners}
+
+
 def the_verification(candidate: str) -> dict:
     contract = _the_contract(candidate)
     cover = root_cover.build_root_cover(contract)
@@ -293,6 +368,31 @@ def the_verification(candidate: str) -> dict:
             bad_fit.append((hole["the_panel"],
                             "the hex bore is %.2f mm long, and the nut is %.2f mm thick"
                             % (bore_length, cover.nut_thickness_mm)))
+            continue
+
+        # ---------- THE **NUT **MUST **BE **HELD **BY **A **WALL **AROUND **IT** *** *** *** *** ***.
+        # *** AND **THE **WALL **IS **A **TRANSVERSE **PROPERTY**, *** **NOT **AN **AXIAL **ONE** *** *** *** *** ***.
+        # *** AND **THE **FIRST **VERSION **OF **THIS **RULE **JUDGED **IT **AXIALLY** *** *** *** *** *** --
+        # *** *** *** *** *** **IT **SAID **THE **BORE **MUST **NOT **RUN **PAST **THE **BOSS's **TIP**,
+        # *** *** *** *** *** **AND **THAT **REJECTED **THE **GOOD **DESIGN** *** *** *** *** ***. *** **THE
+        # *** *** *** *** *** **REASON **IS **THAT **THE **BORE **IS **OPEN **ALONG **THE **AXIS** *** *** *** *** *** --
+        # *** *** *** *** *** **IT **IS **OPEN **AT **THE **SHOULDER **SIDE **AND **AT **THE **MACHINE
+        # *** *** *** *** *** **INTERIOR **SIDE**, *** **AND **THAT **IS **BY **DESIGN** *** *** *** *** ***.
+        # *** *** *** *** *** **WHAT **HOLDS **THE **NUT **IS **THE **BOSS's **TUBE **WALL**, *** **WHICH
+        # *** *** *** *** *** **IS **RADIALLY **OUTSIDE **THE **HEX** *** *** *** *** ***.
+        # *** *** *** *** *** **SO **THE **RIGHT **TEST **IS **TRANSVERSE**: *** **AT **THE **NUT's **OWN
+        # *** *** *** *** *** **HEIGHT**, *** **THE **HEXAGON's **EVERY **CORNER **MUST **HAVE **MATERIAL
+        # *** *** *** *** *** **JUST **OUTSIDE **IT** *** *** *** *** ***.
+        wall = _the_wall_about_the_nut(panel, origin, out, nut_across_flats,
+                                      record["the_shoulder_t_mm"],
+                                      cover.nut_thickness_mm)
+        if wall is None:
+            bad_fit.append((hole["the_panel"], "the wall around the nut was not found"))
+            continue
+        if wall["the_open_corners"]:
+            bad_fit.append((hole["the_panel"],
+                            "the nut has no wall at %d of its 6 corners"
+                            % wall["the_open_corners"]))
             continue
 
         # ---------- THE **SHOULDER** *** *** *** *** ***.
