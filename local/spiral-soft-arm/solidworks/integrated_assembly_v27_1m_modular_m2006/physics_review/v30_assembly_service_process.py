@@ -464,6 +464,124 @@ def _the_arm_withdrawal(contract) -> dict:
     }
 
 
+def _the_direction(text: str) -> str:
+    """THE **DIRECTION**, *** **IN **THE **DOCUMENT's **OWN **WORDS** *** *** *** *** ***.
+    """
+    return {"positive_z": "+Z", "negative_z": "−Z"}.get(text, text)
+
+
+def _the_acceptance_criteria(audit) -> list:
+    """THE **ACCEPTANCE **CRITERIA**, *** **AND **EVERY **THRESHOLD **IS **A
+    *** **MEASURED **NUMBER** *** *** *** *** ***.
+
+    *** AND *** **THESE **ARE **READ **FROM **THE **AUDIT**, *** **NOT
+    *** **WRITTEN **DOWN **HERE** *** *** *** *** *** -- *** **A **ROUND
+    *** **FIGURE **I **PICKED **IS **A **GUESS **WITH **A **DECIMAL **POINT**
+    *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+
+    *** AND *** **A **MISSING **MEASUREMENT **IS **NOT **A **ROUNDED **ZERO**
+    *** *** *** *** *** -- *** **IT **IS **AN **ABSENCE**, *** **AND **THE
+    *** **ROW **IS **LEFT **OUT** *** *** *** *** ***.
+    """
+    service = audit.get("service") or {}
+    rows = []
+
+    arm = service.get("arm_removal_sweep") or {}
+    if arm.get("minimum_clearance_mm") is not None:
+        rows.append([
+            "拔臂体（%s %.1f mm）"
+            % (_the_direction(arm.get("direction", "positive_z")),
+               float(arm["travel_mm"])),
+            "臂体与护罩/燕尾榫的最小净距",
+            "≥ %.3f mm（实测最小）" % float(arm["minimum_clearance_mm"]),
+            "塞尺或通止规"])
+
+    drive = service.get("drive_removal_sweep") or {}
+    if drive.get("minimum_clearance_mm") is not None:
+        rows.append([
+            "抽驱动模块（%s %.1f mm）"
+            % (_the_direction(drive.get("direction", "negative_z")),
+               float(drive["travel_mm"])),
+            "电机底板与舱壁的最小净距",
+            "≥ %.3f mm（实测最小）" % float(drive["minimum_clearance_mm"]),
+            "塞尺或通止规"])
+
+    coupling = service.get("m2006_coupling_interface") or {}
+    if coupling.get("motor_radial_nominal_clearance_mm") is not None:
+        rows.append([
+            "装电机",
+            "电机轴与 D 形窝的径向/轴向配合间隙",
+            "径向 %.2f mm、轴向 %.2f mm、D 形 %.2f mm（名义）"
+            % (float(coupling["motor_radial_nominal_clearance_mm"]),
+               float(coupling["motor_d_flat_nominal_clearance_mm"]),
+               float(coupling["collar_to_first_bearing_clearance_mm"])),
+            "卡尺"])
+
+    cartridge = service.get("output_support_cartridge_interface") or {}
+    if cartridge.get("radial_clearance_mm") is not None:
+        rows.append([
+            "装输出支撑卡匣",
+            "轴承与卡匣的径向间隙",
+            "%.2f mm（名义）" % float(cartridge["radial_clearance_mm"]),
+            "塞尺或卡尺"])
+
+    panels = service.get("lower_cover_removal") or {}
+    removals = panels.get("panel_removals") if isinstance(panels, dict) else None
+    if removals:
+        # *** AND *** **THE **ROW **SAYS **"EVERY **PANEL"**, *** **SO **IT
+        # *** **MUST **MEASURE **EVERY **PANEL** *** *** *** *** *** --
+        # *** **READING **ONLY **THE **FIRST **ONE **IS **A **LAW **ABOUT
+        # *** **ONE **PANEL **PRINTED **AS **A **LAW **ABOUT **ALL** *** *** *** *** ***.
+        gaps = [row.get("initial_release_gap_mm") for row in removals]
+        gaps = [float(g) for g in gaps if g is not None]
+        if gaps:
+            rows.append([
+                "拆下服务板（%d 片）" % len(removals),
+                "每片沿法向抽出的起始释放间隙（取 %d 片中最差）" % len(gaps),
+                "≥ %.2f mm（实测）" % min(gaps),
+                "塞尺或通止规"])
+
+    electronics = audit.get("electronics") or {}
+    adaptations = electronics.get("v27_electronics_adaptations") or {}
+    if adaptations.get("m28_body_clearance_nominal_mm") is not None:
+        rows.append([
+            "装 M28 堵头/插座",
+            "M28 螺纹体的配合间隙",
+            "%.2f mm（名义）" % float(adaptations["m28_body_clearance_nominal_mm"]),
+            "螺纹规或塞尺"])
+
+    cover = audit.get("cover_layout") or {}
+    interface = cover.get("panel_fastener_interface") or {}
+    if interface.get("clearance_diameter_mm") is not None:
+        rows.append([
+            "装包覆面板",
+            "面板螺钉孔的过孔直径（%d 个孔）" % int(interface["hole_count"]),
+            "Ø%.1f mm（%s 螺钉）"
+            % (float(interface["clearance_diameter_mm"]),
+               interface.get("thread", "M3")),
+            "卡尺或通止规"])
+
+    spool = service.get("wet_spool_interface") or {}
+    if spool.get("nominal_side_clearance_mm") is not None:
+        rows.append([
+            "装湿侧线盘",
+            "线盘与内侧台肩的单边间隙",
+            "%.2f mm（名义）" % float(spool["nominal_side_clearance_mm"]),
+            "塞尺"])
+    if spool.get("radial_drive_pin_diameter_mm") is not None:
+        rows.append([
+            "装线盘驱动销",
+            "销与销孔的配合",
+            "销 Ø%.1f mm、孔 Ø%.1f mm（单边 %.2f mm）"
+            % (float(spool["radial_drive_pin_diameter_mm"]),
+               float(spool["radial_drive_pin_hole_diameter_mm"]),
+               (float(spool["radial_drive_pin_hole_diameter_mm"])
+                - float(spool["radial_drive_pin_diameter_mm"])) / 2.0),
+            "卡尺或通止规"])
+    return rows
+
+
 def the_process_document(contract) -> str:
     import v30_service_steps_zh as _zh
     """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
@@ -891,6 +1009,48 @@ def the_process_document(contract) -> str:
         "48 个 boss 逐一过一遍，"
         "记录拧紧扭矩异常的那几个——"
         "**boss 与面板的结合面是打印件，熔接强度靠它**。")
+    add("")
+    # ---------- 6b. THE ACCEPTANCE CRITERIA ----------
+    # *** AND *** **THE **TOOL **LIST **SAYS **WHAT **TO **USE**, *** **AND
+    # *** **THIS **SAYS **WHAT **TO **MEASURE **AND **WHAT **PASSES**
+    # *** *** *** *** *** -- *** **AND **EVERY **THRESHOLD **HERE **IS **A
+    # *** **MEASURED **NUMBER **FROM **THE **AUDIT**, *** **NOT **A **ROUND
+    # *** **FIGURE **I **PICKED** *** *** *** *** ***.
+    add("## 6b. 合格判据（每一步量什么，合格是多少）")
+    add("")
+    add("**上表给的是工具，这一表给的是判据**——"
+        "**工具清单不能用来验收**，**每一步都要量一个数**，"
+        "**合格线是实测的，不是估的**。")
+    add("")
+    add("| 作业 | 量什么 | 合格判据（实测） | 用什么量 |")
+    add("| --- | --- | --- | --- |")
+    for _row in _the_acceptance_criteria(audit):
+        add("| %s | %s | %s | %s |" % (_row[0], _row[1], _row[2], _row[3]))
+    add("")
+    add("**三条通则**：")
+    add("")
+    add("1. **间隙类的判据量的是「装好之后还剩多少」**，"
+        "**不是「能不能装进去」**——**装进去是设计，"
+        "装进去之后还剩多少才是工艺**。")
+    add("2. **卡尺量不出来的，用塞尺或通止规**；"
+        "**塞不进去就是不合格**，"
+        "**不要用力压**——**打印件会压裂**。")
+    add("3. **每一条都写「不合格怎么办」**："
+        "**孔紧了用铰刀修**，**孔松了换嵌件**，"
+        "**间隙不对就换件，不要靠拧紧力把间隙顶没**——"
+        "**靠预紧力吃掉间隙的连接，早晚会松**。")
+    add("")
+    add("**总验收（每次换装后必做，两项）**：")
+    add("")
+    add("- **干湿密封**：按仓库自己的**布尔灌水法**——"
+        "海（r 250 圆柱）减去所有实体，"
+        "两个探针点（电子仓 (0,0,−150)、电机舱 (100,0,−60)）"
+        "都必须落在**不触海**的空腔里。")
+    add("- **拉索走向**：三路缆径 Ø0.5 mm，"
+        "**从线盘切线到臂根、经过 60 mm 扫掠导向段**，"
+        "**到非线盘件的净距必须 > 0**——"
+        "**实测通过，但装上去以后要复查**，"
+        "**因为实物装的位置和图纸不一样**。")
     add("")
     # ---------- 7. THE ORDER ----------
     add("## 7. 一次完整换装的顺序（换臂 + 换电机同时做）")
