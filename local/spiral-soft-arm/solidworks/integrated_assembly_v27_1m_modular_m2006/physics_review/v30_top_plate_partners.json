@@ -1,0 +1,64 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_plate_index": 41,
+  "the_plate_z": [
+    -8.0,
+    0.0
+  ],
+  "the_partners": [
+    {
+      "the_index": 105,
+      "the_name": "fixed_output_support_land_03",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_shared_mm3": 2555.938
+    },
+    {
+      "the_index": 83,
+      "the_name": "fixed_output_support_land_02",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_shared_mm3": 2555.938
+    },
+    {
+      "the_index": 61,
+      "the_name": "fixed_output_support_land_01",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_shared_mm3": 2555.938
+    },
+    {
+      "the_index": 103,
+      "the_name": "solid_103",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_shared_mm3": 2148.285
+    },
+    {
+      "the_index": 81,
+      "the_name": "solid_81",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_shared_mm3": 2148.285
+    },
+    {
+      "the_index": 59,
+      "the_name": "solid_59",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_shared_mm3": 2148.285
+    }
+  ]
+}

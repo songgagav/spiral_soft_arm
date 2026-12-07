@@ -1,0 +1,514 @@
+SOLIDWORKS_ACTIVATED the revision = 34.0.0
+the document count = 150
+=== the document arm_module_arm_segment_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_module_arm_segment_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_module_arm_segment_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_module_arm_segment_04.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_root_flange.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_root_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_register.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_capture_sleeve.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_tendon_terminals.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_dovetail_lock_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_dovetail_lock_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_dovetail_lock_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_tip_tendon_anchor_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_tip_tendon_anchor_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_tip_tendon_anchor_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_terminal_adjustment_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_terminal_secondary_retention_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_terminal_adjustment_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_terminal_secondary_retention_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_terminal_adjustment_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document arm_terminal_secondary_retention_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_plate.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_cross_pin_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_cradle_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_cross_pin_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_cradle_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_cross_pin_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_motor_cradle_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_plate_dowel_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document removable_plate_dowel_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_top_plate.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_root_receiver.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_common_motor_chamber.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_drive_plate_register_seat.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_drive_plate_dowel_socket_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_drive_plate_dowel_socket_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bearing_inner_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bearing_outer_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_oil_seal_drive_side_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_labyrinth_drive_side_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_oil_seal_outboard_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_labyrinth_outboard_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_spool_retainer_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_spool_drive_pin_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_bearing_1_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_bearing_2_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_support_post_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_pod_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_land_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_screw_01_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_screw_01_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_input_envelope_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_output_envelope_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_wet_spool_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_shaft_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_shaft_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bearing_inner_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bearing_outer_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_oil_seal_drive_side_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_labyrinth_drive_side_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_oil_seal_outboard_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_labyrinth_outboard_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_spool_retainer_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_spool_drive_pin_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_bearing_1_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_bearing_2_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_support_post_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_pod_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_land_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_screw_02_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_screw_02_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_input_envelope_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_output_envelope_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_wet_spool_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_shaft_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_shaft_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bearing_inner_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bearing_outer_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_oil_seal_drive_side_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_labyrinth_drive_side_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_oil_seal_outboard_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_labyrinth_outboard_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_spool_retainer_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_spool_drive_pin_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_bearing_1_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_bearing_2_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_input_support_post_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_pod_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_land_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_screw_03_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_support_cartridge_screw_03_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_input_envelope_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_bevel_output_envelope_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_wet_spool_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_shaft_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_output_shaft_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_lower_panel_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_upper_panel_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_lower_panel_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_upper_panel_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_lower_panel_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_upper_panel_03.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_lower_panel_04.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_upper_panel_04.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_lower_panel_05.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_upper_panel_05.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_lower_panel_06.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_cover_upper_panel_06.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_root_guard_hex.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_root_dowel_01.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document fixed_root_dowel_02.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_central_electronics_canister.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_21700_cell_1.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_21700_cell_2.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_21700_cell_3.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_21700_cell_4.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_4S_cell_carrier.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_ups_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_regulator_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_pd1002_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_ideal_diode_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_bms_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_controller_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_UPS_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_regulator_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_PD1002_shelf.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_ideal_diode_shelf.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_BMS_shelf.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_M12_USB_C_inside_stem_proxy.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v24_M12_USB_C_outside_flange_proxy.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v25_bottom_lid_with_M28_recess.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v25_M28_male_plug_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v25_buck_5v_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v25_buck_5v_shelf.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_STM32F407_controller_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_C610_controller_01_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_C610_controller_01_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_C610_controller_02_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_C610_controller_02_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_C610_controller_03_envelope.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v27_C610_controller_03_backing.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document v25_M28_panel_socket_assembly.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document SpiRobs_1000mm模块化总装.step.SLDASM the type 2
+  the component count = 148
+  CHECKINTERFERENCE_FAILED: COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))
+  IDM_NULL on this document
+=== the document SpiRobs_1000mm模块化总装 the type 2
+  the component count = 149
+  CHECKINTERFERENCE_FAILED: COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))
+  the manager's Update raised COMException: 未知名称。 (异常来自 HRESULT:0x80020006 (DISP_E_UNKNOWNNAME))
+  CHECKINTERFERENCE_OK the count = 69
+    interference[0] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[1] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[2] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[3] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[4] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[5] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[6] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[7] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[8] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+    interference[9] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+    interference[10] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+    interference[11] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+    interference[12] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+    interference[13] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+    interference[14] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[15] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[16] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[17] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_backing.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_backing.step-1
+    interference[18] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[19] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[20] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[21] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+    interference[22] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
+    interference[23] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
+    interference[24] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+    interference[25] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+    interference[26] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+    interference[27] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[28] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[29] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[30] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[31] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[32] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[33] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[34] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[35] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+    interference[36] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_02.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_02.step-1
+    interference[37] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_03.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_03.step-1
+    interference[38] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_01.step-1
+    interference[39] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+    interference[40] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+    interference[41] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+    interference[42] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+    interference[43] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+    interference[44] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+    interference[45] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+    interference[46] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+    interference[47] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+    interference[48] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+    interference[49] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+    interference[50] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+    interference[51] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_01.step-1
+    interference[52] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_02.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_02.step-1
+    interference[53] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_03.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_03.step-1
+    interference[54] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_02.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_02.step-1
+    interference[55] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_03.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_03.step-1
+    interference[56] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_01.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_01.step-1
+    interference[57] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[58] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[59] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[60] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[61] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[62] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+    interference[63] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+    interference[64] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+    interference[65] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+    interference[66] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+    interference[67] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+    interference[68] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1

@@ -78,6 +78,8 @@ def main() -> int:
           % (occ.get("the_overlapping_pairs"), occ.get("the_part_count")))
     print("  the total shared volume = %.1f mm^3"
           % sum(hit["the_volume_mm3"] for hit in occ.get("the_pairs", [])))
+    print("  both kernels read the SAME file: %s"
+          % Path(occ.get("the_step", "")).name)
     print()
 
     print("--- 3. IS ANY OF IT A FAULT? ---")

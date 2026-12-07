@@ -1,0 +1,614 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_solid_count": 160,
+  "the_joined_count": 136,
+  "the_ambiguous_count": 0,
+  "the_control_ok": true,
+  "the_tolerance_mm3": 0.5,
+  "the_overlapping_solid_pairs": 60,
+  "the_distinct_part_pairs": 60,
+  "the_pairs": [
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_root_flange",
+      "the_volume_mm3": 221.3451
+    },
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_capture_sleeve",
+      "the_volume_mm3": 221.3451
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "solid_14",
+      "the_volume_mm3": 1.3958
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "arm_tip_tendon_anchor_02",
+      "the_volume_mm3": 1.3958
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "arm_tip_tendon_anchor_03",
+      "the_volume_mm3": 1.3958
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_root_backing",
+      "the_volume_mm3": 381.7035
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_register",
+      "the_volume_mm3": 8832.5458
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_capture_sleeve",
+      "the_volume_mm3": 17788.1026
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_8",
+      "the_volume_mm3": 399.9507
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_9",
+      "the_volume_mm3": 471.9513
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_10",
+      "the_volume_mm3": 543.95
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 12.7694
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 12.7694
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 12.7694
+    },
+    {
+      "the_first": "arm_root_backing",
+      "the_second": "arm_capture_sleeve",
+      "the_volume_mm3": 381.7035
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "arm_terminal_adjustment_01",
+      "the_volume_mm3": 213.6283
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 25.1327
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "arm_terminal_adjustment_02",
+      "the_volume_mm3": 213.6283
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 28.2743
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "arm_terminal_adjustment_03",
+      "the_volume_mm3": 213.6283
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 31.4159
+    },
+    {
+      "the_first": "arm_terminal_adjustment_01",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 12.1604
+    },
+    {
+      "the_first": "arm_terminal_adjustment_02",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 12.1603
+    },
+    {
+      "the_first": "arm_terminal_adjustment_03",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 12.1603
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_26",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_27",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_28",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_31",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_32",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_33",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_36",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_37",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_38",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_26",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_27",
+      "the_volume_mm3": 30.8146
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_28",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_31",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_32",
+      "the_volume_mm3": 30.8146
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_33",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_36",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_37",
+      "the_volume_mm3": 30.8146
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_38",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_59",
+      "the_volume_mm3": 2148.2846
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_01",
+      "the_volume_mm3": 2555.9381
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_81",
+      "the_volume_mm3": 2148.2846
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_02",
+      "the_volume_mm3": 2555.9381
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_103",
+      "the_volume_mm3": 2148.2846
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_03",
+      "the_volume_mm3": 2555.9381
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_59",
+      "the_volume_mm3": 1805.5612
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_01",
+      "the_volume_mm3": 1294.0365
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_81",
+      "the_volume_mm3": 1805.5612
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_02",
+      "the_volume_mm3": 1294.0365
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_103",
+      "the_volume_mm3": 1805.5612
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_03",
+      "the_volume_mm3": 1294.0365
+    },
+    {
+      "the_first": "fixed_input_support_post_01",
+      "the_second": "solid_59",
+      "the_volume_mm3": 51.8991
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_01",
+      "the_second": "fixed_bevel_output_envelope_01",
+      "the_volume_mm3": 19.9965
+    },
+    {
+      "the_first": "fixed_input_support_post_02",
+      "the_second": "solid_81",
+      "the_volume_mm3": 51.8991
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_02",
+      "the_second": "fixed_bevel_output_envelope_02",
+      "the_volume_mm3": 19.9965
+    },
+    {
+      "the_first": "fixed_input_support_post_03",
+      "the_second": "solid_103",
+      "the_volume_mm3": 51.8991
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_03",
+      "the_second": "fixed_bevel_output_envelope_03",
+      "the_volume_mm3": 19.9965
+    }
+  ],
+  "the_pair_summary": [
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_root_flange",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_capture_sleeve",
+      "the_second": "arm_module_arm_segment_01",
+      "the_count": 1
+    },
+    {
+      "the_first": "solid_14",
+      "the_second": "solid_3",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_tip_tendon_anchor_02",
+      "the_second": "solid_3",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_tip_tendon_anchor_03",
+      "the_second": "solid_3",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_backing",
+      "the_second": "arm_root_flange",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_register",
+      "the_second": "arm_root_flange",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_capture_sleeve",
+      "the_second": "arm_root_flange",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_8",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_9",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_10",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_capture_sleeve",
+      "the_second": "arm_root_backing",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_adjustment_01",
+      "the_second": "solid_8",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_secondary_retention_01",
+      "the_second": "solid_8",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_adjustment_02",
+      "the_second": "solid_9",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_secondary_retention_02",
+      "the_second": "solid_9",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_adjustment_03",
+      "the_second": "solid_10",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_secondary_retention_03",
+      "the_second": "solid_10",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_adjustment_01",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_adjustment_02",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_count": 1
+    },
+    {
+      "the_first": "arm_terminal_adjustment_03",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_26",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_27",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_28",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_31",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_32",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_33",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_36",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_37",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_38",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_26",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_27",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_28",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_31",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_32",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_33",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_36",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_37",
+      "the_count": 1
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_38",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_59",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_output_support_land_01",
+      "the_second": "fixed_top_plate",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_81",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_output_support_land_02",
+      "the_second": "fixed_top_plate",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_103",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_output_support_land_03",
+      "the_second": "fixed_top_plate",
+      "the_count": 1
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_59",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_output_support_land_01",
+      "the_second": "solid_43",
+      "the_count": 1
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_81",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_output_support_land_02",
+      "the_second": "solid_43",
+      "the_count": 1
+    },
+    {
+      "the_first": "solid_103",
+      "the_second": "solid_43",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_output_support_land_03",
+      "the_second": "solid_43",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_input_support_post_01",
+      "the_second": "solid_59",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_01",
+      "the_second": "fixed_bevel_output_envelope_01",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_input_support_post_02",
+      "the_second": "solid_81",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_02",
+      "the_second": "fixed_bevel_output_envelope_02",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_input_support_post_03",
+      "the_second": "solid_103",
+      "the_count": 1
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_03",
+      "the_second": "fixed_bevel_output_envelope_03",
+      "the_count": 1
+    }
+  ]
+}

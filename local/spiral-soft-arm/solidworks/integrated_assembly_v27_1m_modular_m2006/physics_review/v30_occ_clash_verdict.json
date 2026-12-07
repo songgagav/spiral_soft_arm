@@ -1,0 +1,608 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_tolerance_mm3": 0.5,
+  "the_pairs": [
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_capture_sleeve",
+      "the_overlap_mm3": 17788.1026,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 17788.103,
+      "the_first_outside_mm3": 116950.61,
+      "the_second_outside_mm3": 0.0,
+      "the_verdict": "the second is inside the first"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_register",
+      "the_overlap_mm3": 8832.5458,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 8832.546,
+      "the_first_outside_mm3": 125906.16,
+      "the_second_outside_mm3": 0.0,
+      "the_verdict": "the second is inside the first"
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_01",
+      "the_overlap_mm3": 2555.9381,
+      "the_first_volume_mm3": 110429.384,
+      "the_second_volume_mm3": 33827.635,
+      "the_first_outside_mm3": 106513.343,
+      "the_second_outside_mm3": 30949.877,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_02",
+      "the_overlap_mm3": 2555.9381,
+      "the_first_volume_mm3": 110429.384,
+      "the_second_volume_mm3": 33827.635,
+      "the_first_outside_mm3": 106513.343,
+      "the_second_outside_mm3": 30949.877,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_03",
+      "the_overlap_mm3": 2555.9381,
+      "the_first_volume_mm3": 110429.384,
+      "the_second_volume_mm3": 33827.635,
+      "the_first_outside_mm3": 106513.343,
+      "the_second_outside_mm3": 30949.877,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_59",
+      "the_overlap_mm3": 2148.2846,
+      "the_first_volume_mm3": 110429.384,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 105807.473,
+      "the_second_outside_mm3": 43261.967,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_81",
+      "the_overlap_mm3": 2148.2846,
+      "the_first_volume_mm3": 110429.384,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 105807.473,
+      "the_second_outside_mm3": 43261.967,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_103",
+      "the_overlap_mm3": 2148.2846,
+      "the_first_volume_mm3": 110429.384,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 105807.473,
+      "the_second_outside_mm3": 43261.967,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_59",
+      "the_overlap_mm3": 1805.5612,
+      "the_first_volume_mm3": 333260.149,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 327195.477,
+      "the_second_outside_mm3": 43604.691,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_81",
+      "the_overlap_mm3": 1805.5612,
+      "the_first_volume_mm3": 333260.149,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 327195.477,
+      "the_second_outside_mm3": 43604.691,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_103",
+      "the_overlap_mm3": 1805.5612,
+      "the_first_volume_mm3": 333260.149,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 327195.477,
+      "the_second_outside_mm3": 43604.691,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_01",
+      "the_overlap_mm3": 1294.0365,
+      "the_first_volume_mm3": 333260.149,
+      "the_second_volume_mm3": 33827.635,
+      "the_first_outside_mm3": 331762.108,
+      "the_second_outside_mm3": 32533.599,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_02",
+      "the_overlap_mm3": 1294.0365,
+      "the_first_volume_mm3": 333260.149,
+      "the_second_volume_mm3": 33827.635,
+      "the_first_outside_mm3": 331762.108,
+      "the_second_outside_mm3": 32533.599,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_03",
+      "the_overlap_mm3": 1294.0365,
+      "the_first_volume_mm3": 333260.149,
+      "the_second_volume_mm3": 33827.635,
+      "the_first_outside_mm3": 331762.108,
+      "the_second_outside_mm3": 32533.599,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_10",
+      "the_overlap_mm3": 543.95,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 1430.952,
+      "the_first_outside_mm3": 134194.771,
+      "the_second_outside_mm3": 887.002,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_9",
+      "the_overlap_mm3": 471.9513,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 1286.952,
+      "the_first_outside_mm3": 134266.754,
+      "the_second_outside_mm3": 815.001,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_8",
+      "the_overlap_mm3": 399.9507,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 1142.952,
+      "the_first_outside_mm3": 134338.759,
+      "the_second_outside_mm3": 743.002,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_root_backing",
+      "the_overlap_mm3": 381.7035,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 25373.858,
+      "the_first_outside_mm3": 134357.004,
+      "the_second_outside_mm3": 24992.155,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_backing",
+      "the_second": "arm_capture_sleeve",
+      "the_overlap_mm3": 381.7035,
+      "the_first_volume_mm3": 25373.858,
+      "the_second_volume_mm3": 17788.103,
+      "the_first_outside_mm3": 24992.155,
+      "the_second_outside_mm3": 17406.399,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_root_flange",
+      "the_overlap_mm3": 221.3451,
+      "the_first_volume_mm3": 1439271.285,
+      "the_second_volume_mm3": 134738.71,
+      "the_first_outside_mm3": 1439049.936,
+      "the_second_outside_mm3": 134517.362,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_capture_sleeve",
+      "the_overlap_mm3": 221.3451,
+      "the_first_volume_mm3": 1439271.285,
+      "the_second_volume_mm3": 17788.103,
+      "the_first_outside_mm3": 1439049.936,
+      "the_second_outside_mm3": 17566.753,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "arm_terminal_adjustment_01",
+      "the_overlap_mm3": 213.6283,
+      "the_first_volume_mm3": 1142.952,
+      "the_second_volume_mm3": 251.327,
+      "the_first_outside_mm3": 929.324,
+      "the_second_outside_mm3": 37.699,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "arm_terminal_adjustment_02",
+      "the_overlap_mm3": 213.6283,
+      "the_first_volume_mm3": 1286.952,
+      "the_second_volume_mm3": 251.327,
+      "the_first_outside_mm3": 1073.324,
+      "the_second_outside_mm3": 37.699,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "arm_terminal_adjustment_03",
+      "the_overlap_mm3": 213.6283,
+      "the_first_volume_mm3": 1430.952,
+      "the_second_volume_mm3": 251.327,
+      "the_first_outside_mm3": 1217.324,
+      "the_second_outside_mm3": 37.699,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_26",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_27",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_28",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_31",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_32",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_33",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_36",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_37",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_38",
+      "the_overlap_mm3": 96.0,
+      "the_first_volume_mm3": 132707.106,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 132611.106,
+      "the_second_outside_mm3": 32.0,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_input_support_post_01",
+      "the_second": "solid_59",
+      "the_overlap_mm3": 51.8991,
+      "the_first_volume_mm3": 2374.384,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 2322.485,
+      "the_second_outside_mm3": 45358.353,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_input_support_post_02",
+      "the_second": "solid_81",
+      "the_overlap_mm3": 51.8991,
+      "the_first_volume_mm3": 2374.384,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 2322.485,
+      "the_second_outside_mm3": 45358.353,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_input_support_post_03",
+      "the_second": "solid_103",
+      "the_overlap_mm3": 51.8991,
+      "the_first_volume_mm3": 2374.384,
+      "the_second_volume_mm3": 45410.252,
+      "the_first_outside_mm3": 2322.485,
+      "the_second_outside_mm3": 45358.353,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_overlap_mm3": 31.4159,
+      "the_first_volume_mm3": 1430.952,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 1399.536,
+      "the_second_outside_mm3": 3.142,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_27",
+      "the_overlap_mm3": 30.8146,
+      "the_first_volume_mm3": 22771.828,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22741.013,
+      "the_second_outside_mm3": 97.185,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_32",
+      "the_overlap_mm3": 30.8146,
+      "the_first_volume_mm3": 22771.827,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22741.014,
+      "the_second_outside_mm3": 97.185,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_37",
+      "the_overlap_mm3": 30.8146,
+      "the_first_volume_mm3": 22771.827,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22741.013,
+      "the_second_outside_mm3": 97.185,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_overlap_mm3": 28.2743,
+      "the_first_volume_mm3": 1286.952,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 1258.678,
+      "the_second_outside_mm3": 4.712,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_26",
+      "the_overlap_mm3": 26.4565,
+      "the_first_volume_mm3": 22771.828,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22745.372,
+      "the_second_outside_mm3": 101.543,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_28",
+      "the_overlap_mm3": 26.4565,
+      "the_first_volume_mm3": 22771.828,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22745.371,
+      "the_second_outside_mm3": 101.543,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_31",
+      "the_overlap_mm3": 26.4565,
+      "the_first_volume_mm3": 22771.827,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22745.372,
+      "the_second_outside_mm3": 101.543,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_33",
+      "the_overlap_mm3": 26.4565,
+      "the_first_volume_mm3": 22771.827,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22745.371,
+      "the_second_outside_mm3": 101.543,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_36",
+      "the_overlap_mm3": 26.4565,
+      "the_first_volume_mm3": 22771.827,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22745.372,
+      "the_second_outside_mm3": 101.543,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_38",
+      "the_overlap_mm3": 26.4565,
+      "the_first_volume_mm3": 22771.827,
+      "the_second_volume_mm3": 128.0,
+      "the_first_outside_mm3": 22745.371,
+      "the_second_outside_mm3": 101.543,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_overlap_mm3": 25.1327,
+      "the_first_volume_mm3": 1142.952,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 1117.819,
+      "the_second_outside_mm3": 6.283,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_01",
+      "the_second": "fixed_bevel_output_envelope_01",
+      "the_overlap_mm3": 19.9965,
+      "the_first_volume_mm3": 6624.838,
+      "the_second_volume_mm3": 6624.839,
+      "the_first_outside_mm3": 6602.959,
+      "the_second_outside_mm3": 1.89,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_02",
+      "the_second": "fixed_bevel_output_envelope_02",
+      "the_overlap_mm3": 19.9965,
+      "the_first_volume_mm3": 6624.84,
+      "the_second_volume_mm3": 6624.804,
+      "the_first_outside_mm3": 6602.956,
+      "the_second_outside_mm3": 6602.921,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_03",
+      "the_second": "fixed_bevel_output_envelope_03",
+      "the_overlap_mm3": 19.9965,
+      "the_first_volume_mm3": 6624.796,
+      "the_second_volume_mm3": 6624.804,
+      "the_first_outside_mm3": 6602.912,
+      "the_second_outside_mm3": 6602.927,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_overlap_mm3": 12.7694,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 134725.935,
+      "the_second_outside_mm3": 24.93,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_overlap_mm3": 12.7694,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 134725.933,
+      "the_second_outside_mm3": 24.93,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_overlap_mm3": 12.7694,
+      "the_first_volume_mm3": 134738.71,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 134725.962,
+      "the_second_outside_mm3": 24.93,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_terminal_adjustment_01",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_overlap_mm3": 12.1604,
+      "the_first_volume_mm3": 251.327,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 239.167,
+      "the_second_outside_mm3": 12.769,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_terminal_adjustment_02",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_overlap_mm3": 12.1603,
+      "the_first_volume_mm3": 251.327,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 239.167,
+      "the_second_outside_mm3": 12.769,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "arm_terminal_adjustment_03",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_overlap_mm3": 12.1603,
+      "the_first_volume_mm3": 251.327,
+      "the_second_volume_mm3": 37.699,
+      "the_first_outside_mm3": 239.167,
+      "the_second_outside_mm3": 12.769,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "solid_14",
+      "the_overlap_mm3": 1.3958,
+      "the_first_volume_mm3": 66718.753,
+      "the_second_volume_mm3": 2.545,
+      "the_first_outside_mm3": 66717.357,
+      "the_second_outside_mm3": 1.149,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "arm_tip_tendon_anchor_02",
+      "the_overlap_mm3": 1.3958,
+      "the_first_volume_mm3": 66718.753,
+      "the_second_volume_mm3": 2.545,
+      "the_first_outside_mm3": 66717.357,
+      "the_second_outside_mm3": 1.149,
+      "the_verdict": "A REAL CLASH"
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "arm_tip_tendon_anchor_03",
+      "the_overlap_mm3": 1.3958,
+      "the_first_volume_mm3": 66718.753,
+      "the_second_volume_mm3": 2.545,
+      "the_first_outside_mm3": 66717.357,
+      "the_second_outside_mm3": 1.149,
+      "the_verdict": "A REAL CLASH"
+    }
+  ],
+  "the_one_body_pairs": 0,
+  "the_real_clashes": 58
+}

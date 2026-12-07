@@ -1,0 +1,309 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_part_count": 160,
+  "the_tolerance_mm3": 0.5,
+  "the_control_ok": true,
+  "the_overlapping_pairs": 60,
+  "the_pairs": [
+    {
+      "the_first": "solid_0",
+      "the_second": "solid_4",
+      "the_volume_mm3": 221.3451
+    },
+    {
+      "the_first": "solid_0",
+      "the_second": "solid_7",
+      "the_volume_mm3": 221.3451
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "solid_14",
+      "the_volume_mm3": 1.3958
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "solid_15",
+      "the_volume_mm3": 1.3958
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "solid_16",
+      "the_volume_mm3": 1.3958
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_5",
+      "the_volume_mm3": 381.7035
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_6",
+      "the_volume_mm3": 8832.5458
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_7",
+      "the_volume_mm3": 17788.1026
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_8",
+      "the_volume_mm3": 399.9507
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_9",
+      "the_volume_mm3": 471.9513
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_10",
+      "the_volume_mm3": 543.95
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_18",
+      "the_volume_mm3": 12.7694
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_20",
+      "the_volume_mm3": 12.7694
+    },
+    {
+      "the_first": "solid_4",
+      "the_second": "solid_22",
+      "the_volume_mm3": 12.7694
+    },
+    {
+      "the_first": "solid_5",
+      "the_second": "solid_7",
+      "the_volume_mm3": 381.7035
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "solid_17",
+      "the_volume_mm3": 213.6283
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "solid_18",
+      "the_volume_mm3": 25.1327
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "solid_19",
+      "the_volume_mm3": 213.6283
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "solid_20",
+      "the_volume_mm3": 28.2743
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "solid_21",
+      "the_volume_mm3": 213.6283
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "solid_22",
+      "the_volume_mm3": 31.4159
+    },
+    {
+      "the_first": "solid_17",
+      "the_second": "solid_18",
+      "the_volume_mm3": 12.1604
+    },
+    {
+      "the_first": "solid_19",
+      "the_second": "solid_20",
+      "the_volume_mm3": 12.1603
+    },
+    {
+      "the_first": "solid_21",
+      "the_second": "solid_22",
+      "the_volume_mm3": 12.1603
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_26",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_27",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_28",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_31",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_32",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_33",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_36",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_37",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_23",
+      "the_second": "solid_38",
+      "the_volume_mm3": 96.0
+    },
+    {
+      "the_first": "solid_24",
+      "the_second": "solid_26",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "solid_24",
+      "the_second": "solid_27",
+      "the_volume_mm3": 30.8146
+    },
+    {
+      "the_first": "solid_24",
+      "the_second": "solid_28",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "solid_29",
+      "the_second": "solid_31",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "solid_29",
+      "the_second": "solid_32",
+      "the_volume_mm3": 30.8146
+    },
+    {
+      "the_first": "solid_29",
+      "the_second": "solid_33",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "solid_34",
+      "the_second": "solid_36",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "solid_34",
+      "the_second": "solid_37",
+      "the_volume_mm3": 30.8146
+    },
+    {
+      "the_first": "solid_34",
+      "the_second": "solid_38",
+      "the_volume_mm3": 26.4565
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "solid_59",
+      "the_volume_mm3": 2148.2846
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "solid_61",
+      "the_volume_mm3": 2555.9381
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "solid_81",
+      "the_volume_mm3": 2148.2846
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "solid_83",
+      "the_volume_mm3": 2555.9381
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "solid_103",
+      "the_volume_mm3": 2148.2846
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "solid_105",
+      "the_volume_mm3": 2555.9381
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_59",
+      "the_volume_mm3": 1805.5612
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_61",
+      "the_volume_mm3": 1294.0365
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_81",
+      "the_volume_mm3": 1805.5612
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_83",
+      "the_volume_mm3": 1294.0365
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_103",
+      "the_volume_mm3": 1805.5612
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_105",
+      "the_volume_mm3": 1294.0365
+    },
+    {
+      "the_first": "solid_58",
+      "the_second": "solid_59",
+      "the_volume_mm3": 51.8991
+    },
+    {
+      "the_first": "solid_65",
+      "the_second": "solid_66",
+      "the_volume_mm3": 19.9965
+    },
+    {
+      "the_first": "solid_80",
+      "the_second": "solid_81",
+      "the_volume_mm3": 51.8991
+    },
+    {
+      "the_first": "solid_87",
+      "the_second": "solid_88",
+      "the_volume_mm3": 19.9965
+    },
+    {
+      "the_first": "solid_102",
+      "the_second": "solid_103",
+      "the_volume_mm3": 51.8991
+    },
+    {
+      "the_first": "solid_109",
+      "the_second": "solid_110",
+      "the_volume_mm3": 19.9965
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_press_fit_max_mm": 1.5,
+  "the_pairs": [
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_capture_sleeve",
+      "the_volume_mm3": 17788.1026,
+      "the_thin_mm": 12.0,
+      "the_longest_mm": 122.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_register",
+      "the_volume_mm3": 8832.5458,
+      "the_thin_mm": 5.0,
+      "the_longest_mm": 130.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_01",
+      "the_volume_mm3": 2555.9381,
+      "the_thin_mm": 8.0,
+      "the_longest_mm": 31.286,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_02",
+      "the_volume_mm3": 2555.9381,
+      "the_thin_mm": 8.0,
+      "the_longest_mm": 38.495,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "fixed_output_support_land_03",
+      "the_volume_mm3": 2555.9381,
+      "the_thin_mm": 8.0,
+      "the_longest_mm": 35.389,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_59",
+      "the_volume_mm3": 2148.2846,
+      "the_thin_mm": 8.0,
+      "the_longest_mm": 54.19,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_81",
+      "the_volume_mm3": 2148.2846,
+      "the_thin_mm": 8.0,
+      "the_longest_mm": 62.573,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_top_plate",
+      "the_second": "solid_103",
+      "the_volume_mm3": 2148.2846,
+      "the_thin_mm": 8.0,
+      "the_longest_mm": 54.19,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_59",
+      "the_volume_mm3": 1805.5612,
+      "the_thin_mm": 17.577,
+      "the_longest_mm": 58.3,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_81",
+      "the_volume_mm3": 1805.5612,
+      "the_thin_mm": 18.829,
+      "the_longest_mm": 59.278,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_103",
+      "the_volume_mm3": 1805.5612,
+      "the_thin_mm": 30.0,
+      "the_longest_mm": 44.53,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_01",
+      "the_volume_mm3": 1294.0365,
+      "the_thin_mm": 3.989,
+      "the_longest_mm": 30.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_02",
+      "the_volume_mm3": 1294.0365,
+      "the_thin_mm": 14.855,
+      "the_longest_mm": 30.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "fixed_output_support_land_03",
+      "the_volume_mm3": 1294.0365,
+      "the_thin_mm": 12.341,
+      "the_longest_mm": 30.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_10",
+      "the_volume_mm3": 543.95,
+      "the_thin_mm": 4.0,
+      "the_longest_mm": 20.588,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_9",
+      "the_volume_mm3": 471.9513,
+      "the_thin_mm": 4.0,
+      "the_longest_mm": 20.088,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "solid_8",
+      "the_volume_mm3": 399.9507,
+      "the_thin_mm": 4.0,
+      "the_longest_mm": 18.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_root_backing",
+      "the_volume_mm3": 381.7035,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 122.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_backing",
+      "the_second": "arm_capture_sleeve",
+      "the_volume_mm3": 381.7035,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 122.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_root_flange",
+      "the_volume_mm3": 221.3451,
+      "the_thin_mm": 0.405,
+      "the_longest_mm": 120.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "arm_module_arm_segment_01",
+      "the_second": "arm_capture_sleeve",
+      "the_volume_mm3": 221.3451,
+      "the_thin_mm": 0.405,
+      "the_longest_mm": 120.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "arm_terminal_adjustment_01",
+      "the_volume_mm3": 213.6283,
+      "the_thin_mm": 4.0,
+      "the_longest_mm": 17.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "arm_terminal_adjustment_02",
+      "the_volume_mm3": 213.6283,
+      "the_thin_mm": 4.0,
+      "the_longest_mm": 16.722,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "arm_terminal_adjustment_03",
+      "the_volume_mm3": 213.6283,
+      "the_thin_mm": 4.0,
+      "the_longest_mm": 16.722,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_26",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_27",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_28",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_31",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.928,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_32",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.928,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_33",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.928,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_36",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.928,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_37",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.928,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_plate",
+      "the_second": "solid_38",
+      "the_volume_mm3": 96.0,
+      "the_thin_mm": 3.0,
+      "the_longest_mm": 8.928,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_input_support_post_01",
+      "the_second": "solid_59",
+      "the_volume_mm3": 51.8991,
+      "the_thin_mm": 0.5,
+      "the_longest_mm": 25.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "fixed_input_support_post_02",
+      "the_second": "solid_81",
+      "the_volume_mm3": 51.8991,
+      "the_thin_mm": 0.5,
+      "the_longest_mm": 25.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "fixed_input_support_post_03",
+      "the_second": "solid_103",
+      "the_volume_mm3": 51.8991,
+      "the_thin_mm": 0.5,
+      "the_longest_mm": 25.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_10",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 31.4159,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 9.66,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_27",
+      "the_volume_mm3": 30.8146,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.759,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_32",
+      "the_volume_mm3": 30.8146,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 8.576,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_37",
+      "the_volume_mm3": 30.8146,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 8.576,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_9",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 28.2743,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 8.794,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_26",
+      "the_volume_mm3": 26.4565,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.384,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_28",
+      "the_volume_mm3": 26.4565,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.384,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_31",
+      "the_volume_mm3": 26.4565,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 8.395,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_02",
+      "the_second": "solid_33",
+      "the_volume_mm3": 26.4565,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.156,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_36",
+      "the_volume_mm3": 26.4565,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.156,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_38",
+      "the_volume_mm3": 26.4565,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 8.395,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_8",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 25.1327,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 8.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_01",
+      "the_second": "fixed_bevel_output_envelope_01",
+      "the_volume_mm3": 19.9965,
+      "the_thin_mm": 4.95,
+      "the_longest_mm": 10.666,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_02",
+      "the_second": "fixed_bevel_output_envelope_02",
+      "the_volume_mm3": 19.9965,
+      "the_thin_mm": 4.95,
+      "the_longest_mm": 9.237,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "fixed_bevel_input_envelope_03",
+      "the_second": "fixed_bevel_output_envelope_03",
+      "the_volume_mm3": 19.9965,
+      "the_thin_mm": 4.95,
+      "the_longest_mm": 9.237,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 12.7694,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 12.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 12.7694,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 11.392,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "arm_root_flange",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 12.7694,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 11.392,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "arm_terminal_adjustment_01",
+      "the_second": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 12.1604,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 4.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_terminal_adjustment_02",
+      "the_second": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 12.1603,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 4.464,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "arm_terminal_adjustment_03",
+      "the_second": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 12.1603,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 4.464,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "solid_14",
+      "the_volume_mm3": 1.3958,
+      "the_thin_mm": 1.2,
+      "the_longest_mm": 3.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "arm_tip_tendon_anchor_02",
+      "the_volume_mm3": 1.3958,
+      "the_thin_mm": 1.2,
+      "the_longest_mm": 3.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_3",
+      "the_second": "arm_tip_tendon_anchor_03",
+      "the_volume_mm3": 1.3958,
+      "the_thin_mm": 1.2,
+      "the_longest_mm": 3.0,
+      "the_is_a_press_fit": true
+    }
+  ],
+  "the_press_fits": 20,
+  "the_not_press_fits": 40
+}

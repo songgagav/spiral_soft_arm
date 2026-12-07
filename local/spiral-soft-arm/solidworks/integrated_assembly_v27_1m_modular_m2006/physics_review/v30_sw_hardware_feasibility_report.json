@@ -1,0 +1,27 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_solidworks_count": 69,
+  "the_occ_count": 60,
+  "the_part_count": 160,
+  "the_press_fits": 20,
+  "the_top_plate_partners": 6,
+  "the_checks": [
+    {
+      "the_check": "the control can fire",
+      "the_pass": true
+    },
+    {
+      "the_check": "the two kernels agree on the count",
+      "the_pass": true
+    },
+    {
+      "the_check": "every overlapping pair is accounted for",
+      "the_pass": true
+    },
+    {
+      "the_check": "the nut bosses take the same nut in every candidate",
+      "the_pass": true
+    }
+  ],
+  "the_verdict_ok": true
+}

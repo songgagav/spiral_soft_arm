@@ -1,0 +1,662 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_plate_z": [
+    -8.0,
+    8.0
+  ],
+  "the_tolerance_mm3": 1.0,
+  "the_reaching_parts": 65,
+  "the_rows": [
+    {
+      "the_name": "fixed_output_support_land_01",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_section_mm3": 7061.966,
+      "the_shared_mm3": 2555.938,
+      "the_fraction": 0.3619
+    },
+    {
+      "the_name": "fixed_output_support_land_02",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_section_mm3": 7061.966,
+      "the_shared_mm3": 2555.938,
+      "the_fraction": 0.3619
+    },
+    {
+      "the_name": "fixed_output_support_land_03",
+      "the_z": [
+        -38.0,
+        36.0
+      ],
+      "the_section_mm3": 7061.966,
+      "the_shared_mm3": 2555.938,
+      "the_fraction": 0.3619
+    },
+    {
+      "the_name": "arm_module_arm_segment_01",
+      "the_z": [
+        -0.0,
+        261.78
+      ],
+      "the_section_mm3": 30579.115,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_root_flange",
+      "the_z": [
+        -5.0,
+        12.0
+      ],
+      "the_section_mm3": 128807.384,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_register",
+      "the_z": [
+        -5.0,
+        0.0
+      ],
+      "the_section_mm3": 8832.546,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_capture_sleeve",
+      "the_z": [
+        -0.0,
+        12.0
+      ],
+      "the_section_mm3": 11856.776,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_terminal_adjustment_01",
+      "the_z": [
+        -2.0,
+        2.0
+      ],
+      "the_section_mm3": 251.327,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_terminal_secondary_retention_01",
+      "the_z": [
+        -1.0,
+        1.0
+      ],
+      "the_section_mm3": 37.699,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_terminal_adjustment_02",
+      "the_z": [
+        -2.0,
+        2.0
+      ],
+      "the_section_mm3": 251.327,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_terminal_secondary_retention_02",
+      "the_z": [
+        -1.0,
+        1.0
+      ],
+      "the_section_mm3": 37.699,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_terminal_adjustment_03",
+      "the_z": [
+        -2.0,
+        2.0
+      ],
+      "the_section_mm3": 251.327,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "arm_terminal_secondary_retention_03",
+      "the_z": [
+        -1.0,
+        1.0
+      ],
+      "the_section_mm3": 37.699,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_root_receiver",
+      "the_z": [
+        -8.0,
+        0.0
+      ],
+      "the_section_mm3": 118307.777,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bearing_inner_01",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 529.329,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bearing_outer_01",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 529.329,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_oil_seal_drive_side_01",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 617.55,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_labyrinth_drive_side_01",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 26.456,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_oil_seal_outboard_01",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 617.55,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_labyrinth_outboard_01",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 26.456,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_spool_retainer_01",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 29.223,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_support_cartridge_01",
+      "the_z": [
+        -4.25,
+        29.75
+      ],
+      "the_section_mm3": 1489.048,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_support_cartridge_screw_01_01",
+      "the_z": [
+        -3.75,
+        0.25
+      ],
+      "the_section_mm3": 34.872,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bevel_input_envelope_01",
+      "the_z": [
+        -12.13,
+        2.07
+      ],
+      "the_section_mm3": 4848.942,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bevel_output_envelope_01",
+      "the_z": [
+        -3.76,
+        29.26
+      ],
+      "the_section_mm3": 2031.795,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_wet_spool_01",
+      "the_z": [
+        0.75,
+        24.75
+      ],
+      "the_section_mm3": 554.581,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_shaft_01",
+      "the_z": [
+        -50.2,
+        2.07
+      ],
+      "the_section_mm3": 492.743,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_shaft_01",
+      "the_z": [
+        7.35,
+        18.15
+      ],
+      "the_section_mm3": 37.157,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bearing_inner_02",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 529.329,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bearing_outer_02",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 529.329,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_oil_seal_drive_side_02",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 617.55,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_labyrinth_drive_side_02",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 26.456,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_oil_seal_outboard_02",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 617.55,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_labyrinth_outboard_02",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 26.456,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_spool_retainer_02",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 29.223,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_support_cartridge_02",
+      "the_z": [
+        -4.25,
+        29.75
+      ],
+      "the_section_mm3": 1489.048,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_support_cartridge_screw_02_01",
+      "the_z": [
+        -3.75,
+        0.25
+      ],
+      "the_section_mm3": 34.872,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bevel_input_envelope_02",
+      "the_z": [
+        -12.13,
+        2.07
+      ],
+      "the_section_mm3": 4848.941,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bevel_output_envelope_02",
+      "the_z": [
+        -3.76,
+        29.26
+      ],
+      "the_section_mm3": 2031.795,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_wet_spool_02",
+      "the_z": [
+        0.75,
+        24.75
+      ],
+      "the_section_mm3": 554.581,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_shaft_02",
+      "the_z": [
+        -50.2,
+        2.07
+      ],
+      "the_section_mm3": 492.743,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_shaft_02",
+      "the_z": [
+        7.35,
+        18.15
+      ],
+      "the_section_mm3": 37.157,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bearing_inner_03",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 529.329,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bearing_outer_03",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 529.329,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_oil_seal_drive_side_03",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 617.55,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_labyrinth_drive_side_03",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 26.456,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_oil_seal_outboard_03",
+      "the_z": [
+        1.75,
+        23.75
+      ],
+      "the_section_mm3": 617.55,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_labyrinth_outboard_03",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 26.456,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_spool_retainer_03",
+      "the_z": [
+        4.75,
+        20.75
+      ],
+      "the_section_mm3": 29.223,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_support_cartridge_03",
+      "the_z": [
+        -4.25,
+        29.75
+      ],
+      "the_section_mm3": 1489.048,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_support_cartridge_screw_03_01",
+      "the_z": [
+        -3.75,
+        0.25
+      ],
+      "the_section_mm3": 34.872,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bevel_input_envelope_03",
+      "the_z": [
+        -12.13,
+        2.07
+      ],
+      "the_section_mm3": 4848.931,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_bevel_output_envelope_03",
+      "the_z": [
+        -3.76,
+        29.26
+      ],
+      "the_section_mm3": 2031.795,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_wet_spool_03",
+      "the_z": [
+        0.75,
+        24.75
+      ],
+      "the_section_mm3": 554.581,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_shaft_03",
+      "the_z": [
+        -50.2,
+        2.07
+      ],
+      "the_section_mm3": 492.743,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_output_shaft_03",
+      "the_z": [
+        7.35,
+        18.15
+      ],
+      "the_section_mm3": 37.157,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_01",
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_section_mm3": 12603.607,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_02",
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_section_mm3": 3942.4,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_03",
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_section_mm3": 12603.607,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_04",
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_section_mm3": 3942.4,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_05",
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_section_mm3": 12603.607,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_06",
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_section_mm3": 3942.4,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_root_guard_hex",
+      "the_z": [
+        -4.0,
+        32.0
+      ],
+      "the_section_mm3": 4774.099,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_root_dowel_01",
+      "the_z": [
+        -4.0,
+        4.0
+      ],
+      "the_section_mm3": 226.195,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    },
+    {
+      "the_name": "fixed_root_dowel_02",
+      "the_z": [
+        -4.0,
+        4.0
+      ],
+      "the_section_mm3": 226.195,
+      "the_shared_mm3": 0,
+      "the_fraction": 0.0
+    }
+  ],
+  "the_parts_sharing_material": 3
+}
