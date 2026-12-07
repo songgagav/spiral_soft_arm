@@ -253,11 +253,10 @@ def _the_sealing_section(contract) -> str:
     *** **v27's **NUMBERS **WOULD **BUILD **A **WALL **INSIDE **THE **HOUSING** *** *** *** *** ***.
     """
     import v30_sealing_kit as kit
-    import generate_v27_assembly as gen
-    result = gen.build_v27_assembly(contract)
-    closures, geometry = kit.the_kit(result.components)
-    ports = kit.the_ports(result.components)
-    base = [result.components[key] for key in sorted(result.components)]
+    _components = _the_components(contract)
+    closures, geometry = kit.the_kit(_components)
+    ports = kit.the_ports(_components)
+    base = [_components[key] for key in sorted(_components)]
     everything = []
     for value in closures.values():
         everything.extend(value if isinstance(value, list) else [value])
@@ -313,7 +312,12 @@ def _the_sealing_section(contract) -> str:
     add("2. **G3 核心烟囱盖**在**臂体模块插进去之前**装——"
         "它的位置在根部接收座的中心孔里，插了臂就够不着。")
     add("3. **G2 M28 封堵**装在下服务板那一侧，"
-        "**在装回服务板之前**。")
+        "**在装回服务板之前**。"
+        "**但 G2 是可拆的堵头，不是固定封堵件**——"
+        "它填的 M28 插座戳进电子仓内部，"
+        "**不拆 G2 就抽不出电子仓**（实测挡 %.1f mm³）。"
+        "**M28 插头拧下之后**，G2 沿 −Z 抽 %.0f mm 脱离。"
+        % (_the_g2_block_mm3(contract), _the_g2_travel_mm(contract)))
     add("4. **G4/G5/G7**（内槽环 / 外槽壁 / 舱顶盖）"
         "随顶部结构一起装，**在臂体模块插入之前**——"
         "舱顶盖 G7 从**根部孔（r %.1f）** 起算，不是从根部座的外径。"
@@ -350,29 +354,236 @@ def _the_sealing_numbers(contract):
     *** **THREE **CHECKS **THAT **GO **WITH **THEM** *** *** *** *** ***.
     """
     import v30_sealing_kit as kit
-    import generate_v27_assembly as gen
-    result = gen.build_v27_assembly(contract)
-    closures, _geometry = kit.the_kit(result.components)
+    _components = _the_components(contract)
+    closures, _geometry = kit.the_kit(_components)
     everything = []
     for value in closures.values():
         everything.extend(value if isinstance(value, list) else [value])
-    base = [result.components[key] for key in sorted(result.components)]
+    base = [_components[key] for key in sorted(_components)]
     outcome = kit.evaluate(base, everything)
     closure_names = []
     for tag, value in closures.items():
         parts = value if isinstance(value, list) else [value]
         closure_names.extend([tag] * len(parts))
-    blockage = kit.the_service_blockage(result, everything, closure_names)
-    panels = [name for name in result.components
+    blockage = kit.the_service_blockage(_components, everything, closure_names)
+    panels = [name for name in _components
               if name.startswith("fixed_cover_lower_panel_")]
-    hatch = kit.the_hatch_removal(result,
+    hatch = kit.the_hatch_removal(_components,
                                   closures["G6 the hull floor"][0], panels)
     hatch_clear = any(not entry["the_hits"] for entry in hatch)
-    clashes = kit.the_clashes(result.components, everything)
+    clashes = kit.the_clashes(_components, everything)
     return (outcome["the_trapped_L"], blockage, hatch_clear, clashes)
 
 
+def _the_electronics_service(contract):
+    """THE **ELECTRONICS **BAY's **SERVICE **NUMBERS** *** *** *** *** ***.
+    """
+    import v30_electronics_service as _elec
+    components = _the_components(contract)
+    names = _elec.the_bay_names(components)
+    return {
+        "the_bay_parts": names,
+        "the_bay_volume_mm3": round(
+            _elec.the_fuse(components, names).Volume(), 3),
+        "the_bay_withdrawal": _elec.the_bay_withdrawal(components),
+        "the_boards_are_trapped_individually":
+            _elec.the_individual_boards_are_trapped(components),
+        "the_drive_module":
+            _elec.the_drive_module_does_not_obstruct(components),
+        "the_sealing_kit_in_the_path":
+            _elec.the_sealing_kit_interaction(components),
+        "the_bay_withdrawal_after_the_m28_family":
+            _elec.the_bay_withdrawal_after_the_m28_family(components),
+    }
+
+
+# *** AND *** **THE **ASSEMBLY **IS **BUILT **ONCE **PER **CANDIDATE** *** *** *** *** *** --
+# *** **THE **DOCUMENT **NEEDS **ITS **COMPONENTS **IN **FOUR **PLACES**, *** **AND
+# *** **EVERY **BUILD **IS **MINUTES** *** *** *** *** ***. *** *** *** *** *** SEE
+# *** *** *** *** *** [[the-drums-are-cached-on-a-geometry-signature]] *** *** *** *** ***.
+_THE_ASSEMBLIES = {}
+
+
+def _the_components(contract):
+    """THE **CANDIDATE's **COMPONENTS**, *** **BUILT **ONCE** *** *** *** *** ***.
+    """
+    key = id(contract)
+    if key not in _THE_ASSEMBLIES:
+        import generate_v27_assembly as gen
+        _THE_ASSEMBLIES[key] = gen.build_v27_assembly(contract).components
+    return _THE_ASSEMBLIES[key]
+
+
+def _the_g2_block_mm3(contract) -> float:
+    """THE **G2 **BLANK's **BLOCKED **VOLUME**, *** **MEASURED **ON **THIS
+    *** **CANDIDATE** *** *** *** *** ***.
+
+    *** AND *** **THIS **NUMBER **DIFFERS **PER **CANDIDATE** *** *** *** *** *** --
+    *** **THE **v27's **IS **16869 mm³ **AND **THE **M3508's **IS **26707 mm³**,
+    *** *** *** *** *** AND **A **LITERAL **IN **THE **GENERATOR **WOULD **PRINT
+    *** **THE **WRONG **MACHINE's **NUMBER** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-m28-socket-blocks-the-bay-and-g2-must-be-a-plug]].
+    """
+    import v30_electronics_service as elec
+    components = _the_components(contract)
+    for row in elec.the_sealing_kit_interaction(components):
+        if row["the_closure"] == "G2 the M28's blank":
+            return row["the_overlap_mm3"]
+    return 0.0
+
+
+def _the_g2_travel_mm(contract) -> float:
+    """THE **G2 **BLANK's **WITHDRAWAL **TRAVEL**, *** **MEASURED** *** *** *** *** ***.
+    """
+    import v30_electronics_service as elec
+    components = _the_components(contract)
+    for row in elec.the_g2_withdrawal(components):
+        if row["the_clear"]:
+            return row["the_travel_mm"]
+    return 0.0
+
+
+def _the_arm_withdrawal(contract) -> dict:
+    """THE **ARM's **WITHDRAWAL **PREREQUISITES**, *** **MEASURED **ON **THIS
+    *** **CANDIDATE** *** *** *** *** ***.
+    """
+    import v30_arm_withdrawal as arm
+    components = _the_components(contract)
+    travel = 69.5
+    result = arm.the_arm_withdrawal_blockers(components, travel)
+    order = arm.the_arm_withdrawal_order(components, travel)
+    guard = 0.0
+    for row in result["the_blockers"]:
+        if row["the_part"] == "fixed_root_guard_hex":
+            guard = row["the_overlap_mm3"]
+    return {
+        "the_count": result["the_count"],
+        "the_total_mm3": result["the_total_mm3"],
+        "the_root_guard_mm3": guard,
+        "the_must_come_off": order["the_must_come_off"],
+    }
+
+
+def _the_direction(text: str) -> str:
+    """THE **DIRECTION**, *** **IN **THE **DOCUMENT's **OWN **WORDS** *** *** *** *** ***.
+    """
+    return {"positive_z": "+Z", "negative_z": "−Z"}.get(text, text)
+
+
+def _the_acceptance_criteria(audit) -> list:
+    """THE **ACCEPTANCE **CRITERIA**, *** **AND **EVERY **THRESHOLD **IS **A
+    *** **MEASURED **NUMBER** *** *** *** *** ***.
+
+    *** AND *** **THESE **ARE **READ **FROM **THE **AUDIT**, *** **NOT
+    *** **WRITTEN **DOWN **HERE** *** *** *** *** *** -- *** **A **ROUND
+    *** **FIGURE **I **PICKED **IS **A **GUESS **WITH **A **DECIMAL **POINT**
+    *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-check-must-measure-against-the-law-it-verifies]] *** *** *** *** ***.
+
+    *** AND *** **A **MISSING **MEASUREMENT **IS **NOT **A **ROUNDED **ZERO**
+    *** *** *** *** *** -- *** **IT **IS **AN **ABSENCE**, *** **AND **THE
+    *** **ROW **IS **LEFT **OUT** *** *** *** *** ***.
+    """
+    service = audit.get("service") or {}
+    rows = []
+
+    arm = service.get("arm_removal_sweep") or {}
+    if arm.get("minimum_clearance_mm") is not None:
+        rows.append([
+            "拔臂体（%s %.1f mm）"
+            % (_the_direction(arm.get("direction", "positive_z")),
+               float(arm["travel_mm"])),
+            "臂体与护罩/燕尾榫的最小净距",
+            "≥ %.3f mm（实测最小）" % float(arm["minimum_clearance_mm"]),
+            "塞尺或通止规"])
+
+    drive = service.get("drive_removal_sweep") or {}
+    if drive.get("minimum_clearance_mm") is not None:
+        rows.append([
+            "抽驱动模块（%s %.1f mm）"
+            % (_the_direction(drive.get("direction", "negative_z")),
+               float(drive["travel_mm"])),
+            "电机底板与舱壁的最小净距",
+            "≥ %.3f mm（实测最小）" % float(drive["minimum_clearance_mm"]),
+            "塞尺或通止规"])
+
+    coupling = service.get("m2006_coupling_interface") or {}
+    if coupling.get("motor_radial_nominal_clearance_mm") is not None:
+        rows.append([
+            "装电机",
+            "电机轴与 D 形窝的径向/轴向配合间隙",
+            "径向 %.2f mm、轴向 %.2f mm、D 形 %.2f mm（名义）"
+            % (float(coupling["motor_radial_nominal_clearance_mm"]),
+               float(coupling["motor_d_flat_nominal_clearance_mm"]),
+               float(coupling["collar_to_first_bearing_clearance_mm"])),
+            "卡尺"])
+
+    cartridge = service.get("output_support_cartridge_interface") or {}
+    if cartridge.get("radial_clearance_mm") is not None:
+        rows.append([
+            "装输出支撑卡匣",
+            "轴承与卡匣的径向间隙",
+            "%.2f mm（名义）" % float(cartridge["radial_clearance_mm"]),
+            "塞尺或卡尺"])
+
+    panels = service.get("lower_cover_removal") or {}
+    removals = panels.get("panel_removals") if isinstance(panels, dict) else None
+    if removals:
+        # *** AND *** **THE **ROW **SAYS **"EVERY **PANEL"**, *** **SO **IT
+        # *** **MUST **MEASURE **EVERY **PANEL** *** *** *** *** *** --
+        # *** **READING **ONLY **THE **FIRST **ONE **IS **A **LAW **ABOUT
+        # *** **ONE **PANEL **PRINTED **AS **A **LAW **ABOUT **ALL** *** *** *** *** ***.
+        gaps = [row.get("initial_release_gap_mm") for row in removals]
+        gaps = [float(g) for g in gaps if g is not None]
+        if gaps:
+            rows.append([
+                "拆下服务板（%d 片）" % len(removals),
+                "每片沿法向抽出的起始释放间隙（取 %d 片中最差）" % len(gaps),
+                "≥ %.2f mm（实测）" % min(gaps),
+                "塞尺或通止规"])
+
+    electronics = audit.get("electronics") or {}
+    adaptations = electronics.get("v27_electronics_adaptations") or {}
+    if adaptations.get("m28_body_clearance_nominal_mm") is not None:
+        rows.append([
+            "装 M28 堵头/插座",
+            "M28 螺纹体的配合间隙",
+            "%.2f mm（名义）" % float(adaptations["m28_body_clearance_nominal_mm"]),
+            "螺纹规或塞尺"])
+
+    cover = audit.get("cover_layout") or {}
+    interface = cover.get("panel_fastener_interface") or {}
+    if interface.get("clearance_diameter_mm") is not None:
+        rows.append([
+            "装包覆面板",
+            "面板螺钉孔的过孔直径（%d 个孔）" % int(interface["hole_count"]),
+            "Ø%.1f mm（%s 螺钉）"
+            % (float(interface["clearance_diameter_mm"]),
+               interface.get("thread", "M3")),
+            "卡尺或通止规"])
+
+    spool = service.get("wet_spool_interface") or {}
+    if spool.get("nominal_side_clearance_mm") is not None:
+        rows.append([
+            "装湿侧线盘",
+            "线盘与内侧台肩的单边间隙",
+            "%.2f mm（名义）" % float(spool["nominal_side_clearance_mm"]),
+            "塞尺"])
+    if spool.get("radial_drive_pin_diameter_mm") is not None:
+        rows.append([
+            "装线盘驱动销",
+            "销与销孔的配合",
+            "销 Ø%.1f mm、孔 Ø%.1f mm（单边 %.2f mm）"
+            % (float(spool["radial_drive_pin_diameter_mm"]),
+               float(spool["radial_drive_pin_hole_diameter_mm"]),
+               (float(spool["radial_drive_pin_hole_diameter_mm"])
+                - float(spool["radial_drive_pin_diameter_mm"])) / 2.0),
+            "卡尺或通止规"])
+    return rows
+
+
 def the_process_document(contract) -> str:
+    import v30_service_steps_zh as _zh
     """THE **PROCESS **DOCUMENT** *** *** *** *** *** -- *** **EVERY **NUMBER **FROM **THE
     *** *** *** *** *** **MEASURED **AUDIT** *** *** *** *** ***.
     """
@@ -429,8 +640,9 @@ def the_process_document(contract) -> str:
         % (service["arm_removal_sweep"]["travel_mm"],
            service["arm_removal_sweep"]["minimum_clearance_mm"]))
     add("")
-    for index, step in enumerate(service["arm_module_removal_sequence"], 1):
-        add("%d. %s" % (index, step))
+    for index, (step, source) in enumerate(
+            _zh.the_steps(service["arm_module_removal_sequence"]), 1):
+        add("%d. %s（%s）" % (index, step, source))
     add("")
     add("**工具**：内六角扳手 M5（**%d 个**）；镊子或细杆（取 Ø3 mm 锁销）。"
         % counts.get("M5", 6))
@@ -453,18 +665,115 @@ def the_process_document(contract) -> str:
            service["drive_sweep_fixed_obstacle_count"],
            len(service["drive_sweep_collisions"])))
     add("")
-    for index, step in enumerate(service["drive_module_removal_sequence"], 1):
-        add("%d. %s" % (index, step))
+    for index, (step, source) in enumerate(
+            _zh.the_steps(service["drive_module_removal_sequence"]), 1):
+        add("%d. %s（%s）" % (index, step, source))
     add("")
-    add("**工具**：内六角扳手 M3（**%d 个**下服务板紧固件）；"
+    _lower = service["lower_cover_removal"]
+    add("**工具**：内六角扳手 M3（**%d 个**下服务板紧固件，"
+        "**每片 4 个**；**注意这和包覆面板上的 %d 个 M3 孔是两回事**）；"
         "拔销工具（Ø6 轴销 + Ø6 孔销）"
-        % counts.get("M3", 24))
+        % (_lower["independent_fastener_removal_required"],
+           counts.get("M3", 0)))
     add("**扭矩**：M3 = %.1f N·m。"
         % THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"])
     add("")
     add("**湿侧不动**：拆下服务板后是**干侧**作业；"
         "**湿侧的轴封、迷宫、轴承都在固定基座上，不随驱动模块走**——"
         "所以换电机不需要打开湿腔，也就不需要重新做水密试验。")
+    add("")
+
+    # ---------- 3b. THE ELECTRONICS BAY ---------- *** *** *** *** ***
+    add("## 3b. 换电子仓（含三块电调背板）")
+    add("")
+    _bay = _the_electronics_service(contract)
+    add("**实测路径**：整个电子仓（%d 件，%.0f mm³）沿 −Z 抽出，"
+        "行程 **%.0f mm 起全程零阻挡**。"
+        % (len(_bay["the_bay_parts"]), _bay["the_bay_volume_mm3"],
+           _bay["the_bay_withdrawal"][0]["the_travel_mm"]))
+    add("")
+    if _bay["the_boards_are_trapped_individually"]:
+        add("**但三块电调背板单独取不出来**——这是本节最要紧的一条：")
+        add("")
+        add("| 电调背板 | 向上（+Z） | 向下（−Z） |")
+        add("| --- | --- | --- |")
+        for entry in _bay["the_boards_are_trapped_individually"]:
+            row = []
+            for label in ("positive_z", "negative_z"):
+                hits = entry["the_ways_out"][label]
+                row.append("、".join(
+                    _zh.the_component(h["the_part"])
+                    for h in hits[:2]) or "通")
+            add("| %s | %s | %s |"
+                % (_zh.the_component(entry["the_board"]),
+                   row[0], row[1]))
+        add("")
+        add("**所以答案是：没有「板级快拆」，也不需要。**"
+            "**板是被「把仓整个取出来」带出来的**，"
+            "而不是从闭合的罐体里滑出来的——"
+            "**罐体本来就是 −Z 端开口的**，只是从来没被验证过。")
+    else:
+        add("**这个候选没有独立的电调背板**——"
+            "**所以「板级快拆」这个问题对它不成立**；"
+            "整仓抽取这条路仍然成立。")
+    add("")
+    add("**换电子仓不用拆臂、不用拆电机**："
+        "电机底板、三个电机、三个托架对电子仓的扫掠体全部报 **0.0 mm³**。")
+    add("")
+    add("**物理注意**：M28 电源插头是**穿过底盖螺纹固定**的，"
+        "尾巴垂到 z −316.5（低于底盖 76 mm），"
+        "所以**先拔线或松开线缆**，再抽仓。"
+        "插头拔线的弯曲半径和应力释放**需要实物验证**"
+        "（这是装配审查自己写的限制）。")
+    add("")
+    add("**M28 一族和 G2 都挡在电子仓的抽出行程里**——这是实测的，"
+        "**不是推测**：")
+    add("")
+    add("| 件 | 挡住的体积 |")
+    add("| --- | ---: |")
+    # *** AND *** **THE **THREE **GLANDS **ARE **THREE **SEPARATE **PARTS**, *** **AND
+    # *** **A **TABLE **THAT **PRINTS **THE **SAME **NAME **THREE **TIMES **IS
+    # *** **UNREADABLE** *** *** *** *** *** -- *** **SO **THEY **GET **THEIR
+    # *** **OWN **NUMBERS** *** *** *** *** ***.
+    gland_count = 0
+    for row in _bay.get("the_sealing_kit_in_the_path", []):
+        # *** AND *** **THE **TABLE **MUST **NAME **THE **PART**, *** **NOT **PRINT
+        # *** **A **RAW **IDENTIFIER** *** *** *** *** ***.
+        try:
+            label = _zh.the_component(row["the_closure"])
+        except KeyError:
+            label = row["the_closure"]
+        if row["the_closure"] == "G1 the motor-port glands":
+            gland_count += 1
+            label = "%s（%d 号）" % (label, gland_count)
+        add("| %s | %.1f mm³ |"
+            % (label, row["the_overlap_mm3"]))
+    add("")
+    add("**这张表每台机器都不一样**——"
+        "**M3508 的电子仓比 v27 的大，挡路的件数和体积都不同**，"
+        "**表里没有的件不代表它不存在**，"
+        "**而是自己量出来的**。")
+    add("")
+    add("**所以顺序是：拔 M28 线 → 拧下 M28 插头 → "
+        "**抽出 G2 封堵件** → 抽电子仓。**")
+    add("")
+    add("**G2 必须是可拆件**：它填的是 M28 插座，"
+        "而插座**戳进电子仓内部**（z −245..−206.5，高于底盖的 −240..−227），"
+        "**所以「封住插座」和「抽出电子仓」这两件事，"
+        "只有先拆 G2 才能同时成立**。"
+        "G2 是**堵头不是封堵**，装的时候要记得它装在哪、装多深。")
+    add("")
+    add("**G2 自己必须能拔出来**（实测）："
+        "**M28 插头拧下之后**，G2 沿 −Z 抽 **%.0f mm** 即完全脱离"
+        "（**10 mm 时还卡着插座和底盖，25 mm 时只剩底盖，%.0f mm 净空**）。"
+        "**插头没拧下就抽不动 G2**——螺纹件互相咬合，**这是顺序的第一约束**。"
+        % (_the_g2_travel_mm(contract), _the_g2_travel_mm(contract)))
+    add("")
+    add("**工具**：M28 面板插头的**扳手**（螺纹件）；内六角扳手组；"
+        "防静电手环（电子仓是干侧，但带电板卡）。")
+    add("")
+    add("**顺序**：拔 M28 线 → 拧下 M28 插头 → **抽出 G2 封堵件** → "
+        "抽电子仓（−Z）→ 装回 → **装回 G2** → 恢复 M28 → **零位标定**。")
     add("")
 
     # ---------- 4. THE COVER's FASTENER RECEIVER ----------
@@ -556,11 +865,62 @@ def the_process_document(contract) -> str:
     # ---------- 5. THE SPOOL ----------
     add("## 5. 换湿侧线盘")
     add("")
-    add("**实测路径**：每路一条，%d 条。"
-        % len(service["spool_removal"]))
+    add("**实测路径**：每路一条，%d 条；"
+        "行程 **%.1f mm**，最小净距 **%.3f mm**，碰撞 %d 处。"
+        % (len(service["spool_removal"]),
+           service["spool_removal"][0]["travel_mm"],
+           service["spool_removal"][0]["minimum_clearance_mm"],
+           len(service["spool_removal"][0]["collisions"])))
     add("")
-    for index, step in enumerate(service["spool_removal_sequence"], 1):
-        add("%d. %s" % (index, step))
+    add("**扫掠方式**：%s（**沿线盘轴的连续拉伸**，"
+        "不是包围盒的近似）；**必须先卸掉拉索**（%s）。"
+        % ("沿线盘端面轮廓的连续轴向拉伸",
+           "是" if service["spool_removal"][0]["tendon_detached_required"]
+           else "否"))
+    add("")
+    add("**线盘的轴向定位**（决定它能怎么拆）：")
+    add("")
+    _wet = service["wet_spool_interface"]
+    add("| 项 | 值 |")
+    add("| --- | --- |")
+    add("| 轴向保持 | 一体成型的内侧台肩 + 可拆的外部卡簧 |")
+    add("| 中心孔 | Ø%.1f mm（圆形通孔） |" % _wet["bore_diameter_mm"])
+    add("| 内侧台肩 | Ø%.1f mm，宽 %.1f mm |"
+        % (_wet["inboard_shoulder_diameter_mm"],
+           _wet["inboard_shoulder_width_mm"]))
+    add("| 单边间隙 | %.2f mm |" % _wet["nominal_side_clearance_mm"])
+    add("| 径向驱动销 | Ø%.1f mm，销孔 Ø%.1f mm，长 %.1f mm |"
+        % (_wet["radial_drive_pin_diameter_mm"],
+           _wet["radial_drive_pin_hole_diameter_mm"],
+           _wet["radial_drive_pin_length_mm"]))
+    add("| 卡簧 | 外径 Ø%.1f mm，槽 Ø%.1f × %.1f mm |"
+        % (_wet["retainer_outer_diameter_mm"],
+           _wet["retainer_groove_diameter_mm"],
+           _wet["retainer_groove_width_mm"]))
+    add("")
+    add("**注意**：**卡簧是「可拆的外部环」**，不是一体成型的台肩——"
+        "**所以线盘能沿轴向抽出来**，"
+        "**但它同时也是唯一的轴向保持**，"
+        "**拆的时候要记住卡簧的方向和位置**。")
+    add("")
+    add("**仍需实物验证**：销的剪切、轴的削弱、缆线的绕线轮廓、"
+        "卡簧的供应商尺寸与腐蚀。")
+    add("")
+    _route = service["tendon_root_route"]
+    add("**拉索走向**：%d 条，缆径 Ø%.1f mm；"
+        "从线盘切线到臂根，再经过 60 mm 的扫掠导向段；"
+        "**到非线盘件的净距检查：%s**。"
+        % (_route["route_count"], _route["cable_diameter_mm"],
+           "通过" if _route["clearance_to_non_spool_components"] else "**不通过**"))
+    add("")
+    for index, (step, source) in enumerate(
+            _zh.the_steps(service["spool_removal_sequence"]), 1):
+        add("%d. %s（%s）" % (index, step, source))
+    add("")
+    add("**下服务板本身**：%s（**每片沿法向径向抽出，行程 %.0f mm**，"
+        "六片各自独立）；**接收件的紧固件未建模**——"
+        "**抽出前要先把所选那片上的 4 个 M3 拆下来**。"
+        % (_lower["path_type"], _lower["panel_removals"][0]["travel_mm"]))
     add("")
     add("**工具**：内六角扳手 M2.5（输出支撑卡匣的 %d 个螺钉）；"
         "拔销工具；卡尺（线盘外径和槽宽）"
@@ -596,23 +956,45 @@ def the_process_document(contract) -> str:
         % (counts.get("M5", 6),
            THE_FASTENER_SCHEDULE["M5"]["the_socket_mm"],
            THE_FASTENER_SCHEDULE["M5"]["the_torque_nm"]))
-    add("| M3 | %d | %.1f mm | %.1f | 下服务板 %d 个 + 包覆面板 |"
-        % (counts.get("M3", 24),
+    add("| M3（**下服务板**） | %d | %.1f mm | %.1f | 六片下服务板，每片 4 个 |"
+        % (service["lower_cover_removal"]
+           ["independent_fastener_removal_required"],
            THE_FASTENER_SCHEDULE["M3"]["the_socket_mm"],
-           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"],
-           24))
+           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"]))
+    add("| M3（**包覆面板**） | %d | %.1f mm | %.1f | 全部包覆面板上的孔位（**与上面是不同的数**） |"
+        % (counts.get("M3", 0),
+           THE_FASTENER_SCHEDULE["M3"]["the_socket_mm"],
+           THE_FASTENER_SCHEDULE["M3"]["the_torque_nm"]))
     add("| M2.5 | 2 | %.1f mm | %.1f | 输出支撑卡匣 |"
         % (THE_FASTENER_SCHEDULE["M2.5"]["the_socket_mm"],
            THE_FASTENER_SCHEDULE["M2.5"]["the_torque_nm"]))
     add("| Ø3 mm 销 | %d | — | — | 燕尾榫横销（可拆） |"
         % (int(contract.arm.segment_count) - 1))
-    add("| O 形圈 | %d | — | — | 电机端口压盖的密封圈（3 个，"
-        "槽在压盖靠舱壁那一侧） |" % 3)
     add("| Ø6 mm 销 | 3 | — | — | 电机输出轴横销（可拆） |")
+    add("| Ø2.5 mm 销 | 3 | — | — | 线盘径向驱动销（可拆） |")
+    add("| O 形圈 | 3 | — | — | 电机端口压盖的密封圈"
+        "（槽在压盖靠舱壁那一侧，r 71） |")
+    add("")
+    add("**按作业分组的工具清单**：")
+    add("")
+    add("| 作业 | 需要的工具 |")
+    add("| --- | --- |")
+    add("| 换臂体模块 | M5 内六角（4.0 mm）**扭矩扳手**、Ø3 拔销工具 |")
+    add("| 换驱动模块 | M3 内六角（2.5 mm）**扭矩扳手**、Ø6 拔销工具 |")
+    add("| 换电子仓 | **M28 扳手**（螺纹件）、内六角组、防静电手环、"
+        "**G2 拔塞器**（Ø27.8 堵头，靠拉出来） |")
+    add("| 换线盘 | M2.5 内六角（2.0 mm）、Ø2.5 拔销工具、卡尺 |")
+    add("| 拆装密封件 | **O 形圈挑钩**、硅脂、M28 塞（**G2**，Ø27.8）、"
+        "**G2 拔塞器** |")
+    add("| 包覆件 | M3 内六角（2.5 mm）、**热熔嵌件烙铁**、"
+        "**Ø4.6 铰刀**、M3 丝锥或嵌件压装枪 |")
     add("")
     add("**通用工具**：内六角组（1.5 / 2 / 2.5 / 4 / 5 mm）、"
-        "拔销工具（Ø3 与 Ø6）、卡尺、游标卡尺、"
+        "拔销工具（Ø2.5 / Ø3 / Ø6）、卡尺、游标卡尺、"
         "内六角扳手扭矩扳手或查表扳手。")
+    add("")
+    add("**「要拆的螺钉在哪」和「螺钉有多紧」是两回事**——"
+        "上表的数量是**这一台机器自己的**，不是通用手册上的。")
     add("")
     add("**密封件专用工具**：**O 形圈挑钩**（从压盖的槽里把圈挑出来，"
         "不要用螺丝刀硬撬——槽只有 1.6 mm 宽，撬坏了压盖就漏了）；"
@@ -628,21 +1010,97 @@ def the_process_document(contract) -> str:
         "记录拧紧扭矩异常的那几个——"
         "**boss 与面板的结合面是打印件，熔接强度靠它**。")
     add("")
+    # ---------- 6b. THE ACCEPTANCE CRITERIA ----------
+    # *** AND *** **THE **TOOL **LIST **SAYS **WHAT **TO **USE**, *** **AND
+    # *** **THIS **SAYS **WHAT **TO **MEASURE **AND **WHAT **PASSES**
+    # *** *** *** *** *** -- *** **AND **EVERY **THRESHOLD **HERE **IS **A
+    # *** **MEASURED **NUMBER **FROM **THE **AUDIT**, *** **NOT **A **ROUND
+    # *** **FIGURE **I **PICKED** *** *** *** *** ***.
+    add("## 6b. 合格判据（每一步量什么，合格是多少）")
+    add("")
+    add("**上表给的是工具，这一表给的是判据**——"
+        "**工具清单不能用来验收**，**每一步都要量一个数**，"
+        "**合格线是实测的，不是估的**。")
+    add("")
+    add("| 作业 | 量什么 | 合格判据（实测） | 用什么量 |")
+    add("| --- | --- | --- | --- |")
+    for _row in _the_acceptance_criteria(audit):
+        add("| %s | %s | %s | %s |" % (_row[0], _row[1], _row[2], _row[3]))
+    add("")
+    add("**三条通则**：")
+    add("")
+    add("1. **间隙类的判据量的是「装好之后还剩多少」**，"
+        "**不是「能不能装进去」**——**装进去是设计，"
+        "装进去之后还剩多少才是工艺**。")
+    add("2. **卡尺量不出来的，用塞尺或通止规**；"
+        "**塞不进去就是不合格**，"
+        "**不要用力压**——**打印件会压裂**。")
+    add("3. **每一条都写「不合格怎么办」**："
+        "**孔紧了用铰刀修**，**孔松了换嵌件**，"
+        "**间隙不对就换件，不要靠拧紧力把间隙顶没**——"
+        "**靠预紧力吃掉间隙的连接，早晚会松**。")
+    add("")
+    add("**总验收（每次换装后必做，两项）**：")
+    add("")
+    add("- **干湿密封**：按仓库自己的**布尔灌水法**——"
+        "海（r 250 圆柱）减去所有实体，"
+        "两个探针点（电子仓 (0,0,−150)、电机舱 (100,0,−60)）"
+        "都必须落在**不触海**的空腔里。")
+    add("- **拉索走向**：三路缆径 Ø0.5 mm，"
+        "**从线盘切线到臂根、经过 60 mm 扫掠导向段**，"
+        "**到非线盘件的净距必须 > 0**——"
+        "**实测通过，但装上去以后要复查**，"
+        "**因为实物装的位置和图纸不一样**。")
+    add("")
     # ---------- 7. THE ORDER ----------
     add("## 7. 一次完整换装的顺序（换臂 + 换电机同时做）")
     add("")
     add("1. **断电并卸载拉索**（先松张力，否则拉索会把臂体往回拽）")
     add("2. 拆 24 个 M3 下服务板 → **湿侧检修口打开**")
-    add("3. 拆 6 个 M5 → 拔出**整根臂体模块**（+Z %.1f mm）"
+    # *** AND *** **THE **DOVETAIL **LOCK **COUNT **IS **MEASURED** *** *** *** *** *** --
+    # *** **THE **ARM's **SEGMENT **COUNT **VARIES **WITH **ITS **LENGTH** *** *** *** *** *** --
+    # *** **THE **v27 **HAS **3 **SEGMENTS **AND **3 **LOCKS**, *** **THE **M3508
+    # *** **HAS **5 **SEGMENTS **AND **4 **LOCKS**, *** **AND **THE **SHORT **ARM
+    # *** **HAS **3 **SEGMENTS **AND **2 **LOCKS** *** *** *** *** *** -- *** **A
+    # *** **HARDCODED **"三根" **IS **WRONG **ON **TWO **OF **THE **THREE** *** *** *** *** ***.
+    _lock_names = [name for name in _the_components(contract)
+                   if name.startswith("arm_dovetail_lock_")]
+    add("3. 拆三个拉索端头的调张件与二次保持件、拆 %d 根燕尾榫锁"
+        % len(_lock_names))
+    add("4. 拆六边形根部护罩 → 拆 6 个 M5")
+    add("5. 拔出**整根臂体模块**（+Z %.1f mm）"
         % service["arm_removal_sweep"]["travel_mm"])
-    add("4. 拆三个拉索端头的调张与二次保持件")
-    add("5. 拔三个电机横销 → **拆下 G6 舱底盖板**（下移 5 mm 即脱离）"
+    add("6. 拔三个电机横销 → **拆下 G6 舱底盖板**（下移 5 mm 即脱离）"
         "→ 抽出**驱动模块**（−Z %.1f mm）"
         % service["drive_sweep_travel_mm"])
-    add("6. 装新驱动模块 → 插横销 → **装回 G6 舱底盖板** → "
-        "**装 G1 电机端口压盖（3 个，带 O 形圈）** → "
-        "装回臂体 → 插燕尾销 → 拧 6 个 M5")
-    add("7. 装回下服务板 → 恢复拉索张力 → **零位标定**")
+    add("7. 装新驱动模块 → 插横销 → **装回 G6 舱底盖板** → "
+        "**装 G1 电机端口压盖（3 个，带 O 形圈）**")
+    add("8. 装回臂体 → 插燕尾销 → 拧 6 个 M5 → 装回六边形根部护罩")
+    add("9. 装回下服务板 → 恢复拉索张力 → **零位标定**")
+    add("")
+    _arm = _the_arm_withdrawal(contract)
+    add("**第 3、4 步为什么必须在第 5 步之前**——"
+        "这是实测的：臂体往上抽 %.1f mm 的扫掠体，"
+        "**会撞到 %d 个件，共 %.1f mm³**——"
+        "**其中根部护罩一个就挡 %.1f mm³**。"
+        "**先拔臂体再拆这些件，是拿不到的。**"
+        % (service["arm_removal_sweep"]["travel_mm"],
+           _arm["the_count"], _arm["the_total_mm3"],
+           _arm["the_root_guard_mm3"]))
+    add("")
+    # *** AND *** **THE **LIST **IS **NOT **FILTERED** *** *** *** *** *** --
+    # *** **THE **FILTER **WAS **"KEEP **ONLY **THE **NAMES **IN **THE
+    # *** **DICT"**, *** **AND **THE **DICT **HELD **ONLY **THE **FIXED
+    # *** **NAMES** *** *** *** *** *** -- *** **SO **THE **INDEXED
+    # *** **FAMILIES **AND **THE **TERMINAL **SEAT **WERE **SILENTLY
+    # *** **DROPPED**, *** **AND **THE **LIST **CAME **OUT **WITH **ONE
+    # *** **ENTRY **WHERE **THERE **ARE **ELEVEN** *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **the_component **REFUSES **AN **UNKNOWN
+    # *** **NAME**, *** **SO **A **PART **WITH **NO **CHINESE **LABEL
+    # *** **NOW **STOPS **THE **BUILD **INSTEAD **OF **BEING **HIDDEN** *** *** *** *** ***.
+    add("**要拆的件（实测名单）**：%s。"
+        % "、".join(_zh.the_component(name)
+                    for name in _arm["the_must_come_off"]))
     add("")
     add("**顺序里没有「打开湿腔」这一步**——"
         "这是模块化设计的直接收益，也是它必须成立的原因。")
@@ -685,6 +1143,21 @@ def the_process_document(contract) -> str:
             % ("**不挡**（G6 是可拆盖板，先拆后抽）"
                if not _blockage and _hatch_clear
                else "**挡住**"))
+        _bay = _the_electronics_service(contract)
+        add("| 电子仓的 −Z 抽出路径 | %s |"
+            % ("**通**，行程 %.0f mm 起零阻挡"
+               % _bay["the_bay_withdrawal"][0]["the_travel_mm"]
+               if all(r["the_clear"] for r in _bay["the_bay_withdrawal"])
+               else "**不通**"))
+        add("| 驱动模块是否挡住电子仓 | %s |"
+            % ("**不挡**（全部 0.0 mm³）"
+               if all(r["the_overlap_mm3"] <= 1.0
+                      for r in _bay["the_drive_module"])
+               else "**挡住**"))
+        add("| 三块电调背板能否单独取出 | %s |"
+            % ("**不能**（这是本节要说明的事实）"
+               if _bay["the_boards_are_trapped_individually"]
+               else "**本候选没有独立载板**，问题不成立"))
     add("")
     add("**计数说明**：包覆面板的 M3 孔数是**在建出来的面板上数出来的**"
         "（用孔径的探针去量，找不到材料的地方才算一个孔），"

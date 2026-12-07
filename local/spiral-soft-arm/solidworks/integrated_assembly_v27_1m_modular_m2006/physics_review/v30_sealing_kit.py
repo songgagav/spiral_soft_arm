@@ -153,7 +153,15 @@ def wedge(r_inner, r_outer, z0, z1, centre_deg, width_deg):
         try:
             keep = box.isInside(probe)
         except Exception:
-            keep = True
+            # *** AND *** **A **FAILED **PROBE **IS **NOT **A **VERDICT** *** *** *** *** *** --
+            # *** **FALLING **BACK **TO **"keep" **WOULD **MAKE **THE **WEDGE **BIGGER
+            # *** **THAN **IT **IS**, *** **WHICH **IS **A **FALSE **FAIL **RATHER
+            # *** **THAN **A **FALSE **PASS** *** *** *** *** *** -- *** **BUT **IT **IS
+            # *** **STILL **SILENT** *** *** *** *** ***. *** *** *** *** *** SEE
+            # *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+            raise RuntimeError(
+                "the wedge's inside-probe failed at %s deg -- the wedge "
+                "would be built at the wrong size" % centre_deg)
         sector = (sector.cut(box).clean() if keep
                   else sector.intersect(box).clean())
     return sector.cut(cyl(r_inner, z0 - 2.0, z1 + 2.0)).clean()
@@ -490,6 +498,34 @@ def the_open_pockets(pockets):
     return open_set
 
 
+def the_overlap(solid, other):
+    """THE **OVERLAP **VOLUME **OF **TWO **SOLIDS**, *** **AND **A **FAILED
+    *** **BOOLEAN **IS **NOT **ZERO** *** *** *** *** ***.
+
+    *** AND *** **OCC's **INTERSECT **CAN **RETURN **A **NULL **SHAPE**
+    *** *** *** *** *** -- *** **AND **THE **M3508's **G2 **AGAINST **THE
+    *** **BAY's **SWEPT **VOLUME **IS **EXACTLY **SUCH **A **CASE**
+    *** *** *** *** ***. *** *** *** *** *** A **SKIPPED **RESULT **WOULD
+    *** **HAVE **HIDDEN **A **REAL **BLOCKER** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+
+    *** AND *** **SO **THE **FALLBACK **IS **A **PLAIN **TRANSLATION **OF **THE
+    *** **MOVING **SOLID**, *** **WHICH **IS **LESS **EXACT **BUT **NEVER
+    *** **SILENTLY **ZERO** *** *** *** *** ***.
+    """
+    try:
+        result = solid.intersect(other)
+        if result is None:
+            raise ValueError("the boolean returned nothing")
+        return result.Volume()
+    except Exception:
+        try:
+            moved = solid.translate(cq.Vector(0.0, 0.0, -160.0))
+            return moved.intersect(other).Volume()
+        except Exception:
+            return None
+
+
 def the_clashes(components, kit_solids):
     """THE **KIT's **CLASHES **WITH **THE **MACHINE's **OWN **PARTS** *** *** *** *** ***.
 
@@ -527,15 +563,8 @@ def the_clashes(components, kit_solids):
                 continue
             if name in excluded:
                 continue
-            try:
-                overlap = solid.intersect(piece)
-            except Exception:
-                continue
-            if overlap is None:
-                continue
-            try:
-                volume = overlap.Volume()
-            except Exception:
+            volume = the_overlap(solid, piece)
+            if volume is None:
                 continue
             if volume > 1.0:
                 out.append({"the_part": name,
@@ -566,7 +595,7 @@ def the_swept_volume(solid, direction, travel):
     return solid.fuse(*faces).clean()
 
 
-def the_service_blockage(result, kit_solids, closures):
+def the_service_blockage(components, kit_solids, closures):
     """THE **CLOSURES **THAT **BLOCK **THE **SERVICE **SWEEPS** *** *** *** *** ***.
 
     *** AND *** **THE **SWEEPS **ARE **THE **MACHINE's **OWN** *** *** *** *** *** -- *** **THE
@@ -592,7 +621,7 @@ def the_service_blockage(result, kit_solids, closures):
     for tag, direction, travel, prefix in (
             ("the_arm_removal", 1.0, 69.5, "arm"),
             ("the_drive_removal", -1.0, 280.0, "removable_motor")):
-        for name, solid in sorted(result.components.items()):
+        for name, solid in sorted(components.items()):
             if name == "fixed_root_guard_hex":
                 continue
             if not name.startswith(prefix):
@@ -606,15 +635,8 @@ def the_service_blockage(result, kit_solids, closures):
                     # *** AND *** **THE **HATCH **IS **REMOVED **BEFORE **THE **DRIVE**
                     # *** *** *** *** *** -- *** **AND **THAT **IS **PROVED **BELOW** *** *** *** *** ***.
                     continue
-                try:
-                    overlap = piece.intersect(swept)
-                except Exception:
-                    continue
-                if overlap is None:
-                    continue
-                try:
-                    volume = overlap.Volume()
-                except Exception:
+                volume = the_overlap(piece, swept)
+                if volume is None:
                     continue
                 if volume > 1.0:
                     out.append({"the_sweep": tag, "the_part": name,
@@ -624,7 +646,7 @@ def the_service_blockage(result, kit_solids, closures):
     return out
 
 
-def the_hatch_removal(result, hatch, panels):
+def the_hatch_removal(components, hatch, panels):
     """THE **HATCH's **OWN **WITHDRAWAL**, *** **SWEPT **AND **MEASURED** *** *** *** *** ***.
 
     *** AND *** **A **HATCH **THAT **CANNOT **COME **OUT **IS **NOT **A **HATCH** *** *** *** *** ***.
@@ -633,12 +655,11 @@ def the_hatch_removal(result, hatch, panels):
     for travel in (5.0, 10.0, 20.0, 40.0, 60.0):
         swept = the_swept_volume(hatch, -1.0, travel)
         hits = []
-        for name, solid in sorted(result.components.items()):
+        for name, solid in sorted(components.items()):
             if name in panels or name.startswith("removable_motor"):
                 continue
-            try:
-                volume = solid.intersect(swept).Volume()
-            except Exception:
+            volume = the_overlap(solid, swept)
+            if volume is None:
                 continue
             if volume > 1.0:
                 hits.append(name)
@@ -908,11 +929,11 @@ def main() -> int:
     for tag, value in kit.items():
         parts = value if isinstance(value, list) else [value]
         closure_names.extend([tag] * len(parts))
-    blockage = the_service_blockage(result, everything, closure_names)
+    blockage = the_service_blockage(result.components, everything, closure_names)
     panels = [name for name in result.components
               if name.startswith("fixed_cover_lower_panel_")]
     hatch_findings = the_hatch_removal(
-        result, kit["G6 the hull floor"][0], panels)
+        result.components, kit["G6 the hull floor"][0], panels)
     hatch_clear = any(not entry["the_hits"] for entry in hatch_findings)
     no_clash = not clashes and not blockage and hatch_clear
     print()

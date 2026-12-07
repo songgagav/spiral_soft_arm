@@ -70,6 +70,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -82,7 +83,12 @@ sys.path.insert(0, str(HERE.parent))
 import generate_v27_assembly as gen  # noqa: E402
 import v30_sealing_kit as kit  # noqa: E402
 
-THE_BAY_PREFIXES = ("v24_", "v25_", "v27_C610", "v27_STM")
+THE_BAY_PREFIXES = ("v24_", "v25_", "v27_C610", "v27_STM", "v30_C620")
+THE_BACKING_SUFFIX = "_backing"
+# *** AND *** **THE **PATTERN **WANTS **THE **INDEX**, *** **BECAUSE **THE
+# *** **v27 **ALSO **CARRIES **A **`v24_controller_backing`** *** **— *** **AND
+# *** **THAT **ONE **IS **THE **STM32's **CARRIER, *** **NOT **AN **ESC's** *** *** *** *** ***.
+THE_BOARD_PATTERN = re.compile(r"_controller_[0-9][0-9]_backing$")
 THE_ESC_BOARDS = (
     "v27_C610_controller_01_backing", "v27_C610_controller_02_backing",
     "v27_C610_controller_03_backing",
@@ -92,14 +98,15 @@ THE_ESC_BOARDS = (
 def the_board_names(components):
     """THE **BOARD-CARRIER **PLATES **IN **THIS **CANDIDATE** *** *** *** *** ***.
 
-    *** AND *** **THEY **ARE **DISCOVERED, *** **NOT **HARDCODED** *** *** *** *** *** --
-    *** **THE **M3508 **CANDIDATE **HAS **NO **ESC **BACKING **PLATES **AT **ALL**,
-    *** **AND **A **MODULE **THAT **ASSUMES **THE **v27's **NAMES **CRASHES **ON
-    *** **IT** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** AND *** **THEY **ARE **DISCOVERED **BY **PATTERN**, *** **NOT **BY **NAME
+    *** *** *** *** *** -- *** **THE **v27's **ARE **`v27_C610_controller_NN_backing`**
+    *** **AND **THE **M3508's **ARE **`v30_C620_controller_NN_backing`**, *** **AND
+    *** **THE **FIRST **ATTEMPT **LISTED **THE **NAMES **OUTRIGHT **AND **THEREFORE
+    *** **CRASHED **ON **THE **M3508** *** *** *** *** ***. *** *** *** *** *** SEE
     *** *** *** *** *** [[a-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]] *** *** *** *** ***.
     """
     return [name for name in sorted(components)
-            if name.startswith("v27_C610") and name.endswith("_backing")]
+            if THE_BOARD_PATTERN.search(name)]
 THE_DRIVE_MODULE = (
     "removable_motor_plate", "removable_motor_01", "removable_motor_02",
     "removable_motor_03", "removable_motor_cradle_01",
@@ -118,6 +125,19 @@ def the_bay_names(components):
 def the_fuse(components, names):
     """THE **BAY **AS **ONE **SOLID** *** *** *** *** *** -- *** **AND **A
     *** **FAILED **FUSE **IS **NOT **ZERO** *** *** *** *** ***.
+
+    *** AND *** **OCC's **FUSE **ON **DISJOINT **SOLIDS **RETURNS **A
+    *** **GARBAGE **SHAPE** *** *** *** *** *** -- *** **AND **IT **DOES
+    *** **NOT **RAISE** *** *** *** *** ***. *** *** *** *** *** WE **MEASURED
+    *** **IT **COLLAPSING **A **1000 mm **TALL **ARM **DOWN **TO **583 mm**
+    *** **AND **THEN **REPORTING **THE **ELECTRONICS **CANISTER **AS **A
+    *** **BLOCKER **OF **A **SWEEP **THAT **NEVER **REACHES **IT** *** *** *** *** ***.
+    *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+
+    *** AND *** **SO **THE **FUSE **IS **GUARDED**: *** **THE **RESULT's
+    *** **BOUNDING **BOX **MAY **NOT **BE **SMALLER **THAN **THE **PARTS'
+    *** *** *** *** ***.
     """
     fused = components[names[0]]
     for name in names[1:]:
@@ -125,6 +145,20 @@ def the_fuse(components, names):
             fused = fused.fuse(components[name]).clean()
         except Exception:
             fused = fused.fuse(components[name])
+    # *** AND *** **THE **VOLUME **IS **THE **TEST** *** *** *** *** *** -- *** **THE
+    # *** **BOUNDING **BOX **IS **NOT**, *** **BECAUSE **THE **EXTREMES
+    # *** **SURVIVE **WHILE **THE **MIDDLE **IS **LOST** *** *** *** *** ***.
+    # *** *** *** *** *** WE **MEASURED **THE **FUSE **OF **THE **ARM's **OWN
+    # *** **SWEEPS **LOSING **3848225 mm³ **OF **5758761 mm³** *** *** *** *** *** --
+    # *** **67 % **GONE, **AND **THE **BOX **STILL **READ **z **−5 .. 1069**
+    # *** *** *** *** ***.
+    parts_volume = sum(components[name].Volume() for name in names)
+    fused_volume = fused.Volume()
+    if fused_volume < parts_volume * 0.999:
+        raise ValueError(
+            "the fuse of %d parts lost %.1f mm3 of %.1f -- OCC returned a "
+            "garbage shape, so this result must not be used"
+            % (len(names), parts_volume - fused_volume, parts_volume))
     return fused
 
 
@@ -141,6 +175,12 @@ def the_sweep(solid, direction, travel):
         return solid.translate(cq.Vector(0.0, 0.0, direction * travel))
 
 
+# *** AND *** **THE **OVERLAP **HELPER **LIVES **IN **THE **SEALING **KIT** *** *** *** *** *** --
+# *** **A **THIRD **COPY **OF **A **CONSTANT **IS **THE **SIGNAL **TO **MAKE **IT **AN
+# *** **IMPORT** *** *** *** *** ***.
+the_overlap = kit.the_overlap
+
+
 def the_blockers(components, bay, swept, ignore=()):
     """THE **PARTS **THE **SWEPT **VOLUME **RUNS **INTO** *** *** *** *** ***.
     """
@@ -148,9 +188,8 @@ def the_blockers(components, bay, swept, ignore=()):
     for name, solid in sorted(components.items()):
         if name in ignore:
             continue
-        try:
-            volume = solid.intersect(swept).Volume()
-        except Exception:
+        volume = the_overlap(solid, swept)
+        if volume is None:
             continue
         if volume > 1.0:
             out.append({"the_part": name, "the_overlap_mm3": round(volume, 3)})
@@ -210,6 +249,119 @@ def the_drive_module_does_not_obstruct(components):
     return out
 
 
+def the_sealing_kit_interaction(components):
+    """THE **SEALING **KIT's **PARTS **THAT **STAND **IN **THE **BAY's **PATH**
+    *** *** *** *** *** -- *** **AND **THEY **ARE **THE **M28 **FAMILY** *** *** *** *** ***.
+
+    *** AND *** **G2, **THE **M28's **BLANK**, *** **FILLS **THE **M28 **SOCKET**,
+    *** **AND **THE **M28 **PLUG **MUST **REACH **THAT **SAME **SOCKET** *** *** *** *** *** --
+    *** **AND **THE **SOCKET **STICKS **UP **INTO **THE **BAY** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-sealing-kits-g6-is-a-hatch-not-a-floor]] *** *** *** *** ***.
+    """
+    import v30_sealing_kit as _kit
+    closures, _geometry = _kit.the_kit(components)
+    names = the_bay_names(components)
+    fused = the_fuse(components, names)
+    swept = the_sweep(fused, -1.0, 160.0)
+    rows = []
+    for tag, value in sorted(closures.items()):
+        parts = value if isinstance(value, list) else [value]
+        for index, piece in enumerate(parts):
+            volume = the_overlap(piece, swept)
+            if volume is None:
+                continue
+            if volume > 1.0:
+                rows.append({"the_closure": tag,
+                             "the_closure_index": index,
+                             "the_overlap_mm3": round(volume, 3)})
+    # *** AND *** **AND **THE **M28 **PLUG **AND **ITS **SOCKET **AND **THE **LID
+    # *** **ARE **THEMSELVES **IN **THE **PATH** *** *** *** *** ***.
+    for name in ("v25_M28_male_plug_envelope",
+                 "v25_M28_panel_socket_assembly",
+                 "v25_bottom_lid_with_M28_recess"):
+        if name not in components:
+            continue
+        volume = the_overlap(components[name], swept)
+        if volume is None:
+            continue
+        if volume > 1.0:
+            rows.append({"the_closure": name,
+                         "the_closure_index": -1,
+                         "the_overlap_mm3": round(volume, 3)})
+    return rows
+
+
+def the_bay_withdrawal_after_the_m28_family(components):
+    """THE **BAY's **WITHDRAWAL **ONCE **THE **SERVICE **ORDER **HAS **RUN**
+    *** *** *** *** *** -- *** **AND **THIS **IS **THE **ORDER **THAT
+    *** **ACTUALLY **WORKS** *** *** *** *** ***.
+
+    *** AND *** **THE **ORDER **IS **THREE **STEPS** *** *** *** *** *** --
+    *** *** **THE **M28 **PLUG **COMES **OFF** (*** ITS **CABLE **FIRST**),
+    *** *** *** **THEN **G2, **THE **BLANK **THAT **FILLS **THE **SOCKET**,
+    *** *** *** **COMES **OUT**, *** *** *** **AND **THEN **THE **BAY **GOES**
+    *** *** *** *** ***. *** *** *** *** *** AND
+    *** **THE **SOCKET **AND **THE **LID **GO **WITH **THE **BAY** *** *** *** *** *** --
+    *** **THEY **ARE **THE **BAY's **OWN **BOTTOM** *** *** *** *** ***.
+    """
+    import v30_sealing_kit as _kit
+    closures, _geometry = _kit.the_kit(components)
+    g2 = closures["G2 the M28's blank"][0]
+    names = the_bay_names(components)
+    inner = [name for name in names
+             if name != "v25_M28_male_plug_envelope"]
+    fused = the_fuse(components, inner)
+    swept = the_sweep(fused, -1.0, 160.0)
+    hits = []
+    # *** AND *** **G2 **IS **WITHDRAWN **FIRST**, *** **SO **IT **IS **NOT
+    # *** **IN **THE **WORLD **AT **ALL** *** *** *** *** ***.
+    for name, solid in sorted(components.items()):
+        if name in inner or name == "v25_M28_male_plug_envelope":
+            continue
+        overlap = the_overlap(solid, swept)
+        if overlap is None:
+            continue
+        if overlap > 1.0:
+            hits.append({"the_part": name,
+                         "the_overlap_mm3": round(overlap, 3)})
+    return hits
+
+
+def the_g2_withdrawal(components):
+    """THE **G2 **BLANK's **OWN **WITHDRAWAL**, *** **MEASURED** *** *** *** *** ***.
+
+    *** AND *** **G2 **IS **A **PLUG **IN **THE **M28 **SOCKET**, *** **AND **THE
+    *** **SOCKET **IS **ONE **OF **THE **THINGS **IN **THE **BAY's **PATH** *** *** *** *** *** --
+    *** **SO **G2 **MUST **COME **OUT **FIRST**, *** **AND **IT **MUST **BE
+    *** **POSSIBLE** *** *** *** *** ***.
+    """
+    import v30_sealing_kit as _kit
+    closures, _geometry = _kit.the_kit(components)
+    g2 = closures["G2 the M28's blank"][0]
+    rows = []
+    for travel in (10.0, 25.0, 45.0, 60.0):
+        swept = the_sweep(g2, -1.0, travel)
+        hits = []
+        for name, solid in sorted(components.items()):
+            if name.startswith("removable_"):
+                continue
+            # *** AND *** **THE **M28 **PLUG **COMES **OFF **FIRST** *** *** *** *** *** --
+            # *** **IT **SCREWS **INTO **THE **SOCKET **THAT **G2 **FILLS**, *** **SO
+            # *** **G2 **CANNOT **START **MOVING **WHILE **THE **PLUG **IS
+            # *** **STILL **IN** *** *** *** *** ***.
+            if name == "v25_M28_male_plug_envelope":
+                continue
+            volume = the_overlap(solid, swept)
+            if volume is None:
+                continue
+            if volume > 1.0:
+                hits.append({"the_part": name,
+                             "the_overlap_mm3": round(volume, 3)})
+        rows.append({"the_travel_mm": travel, "the_blockers": hits,
+                     "the_clear": not hits})
+    return rows
+
+
 def the_negative_control(components):
     """THE **NEGATIVE **CONTROL** *** *** *** *** *** -- *** **AND **IT **PROVES
     *** **THAT **THE **CHECKS **CAN **FIRE** *** *** *** *** ***.
@@ -236,11 +388,32 @@ def the_negative_control(components):
     drive = the_drive_module_does_not_obstruct(components)
     the_drive_is_clear = all(row["the_overlap_mm3"] <= 1.0 for row in drive)
 
+    # *** AND *** **AND **THE **M28 **FAMILY **MUST **REALLY **STAND **IN
+    # *** **THE **PATH**, *** **OR **THE **RESOLUTION **IS **VACUOUS** *** *** *** *** ***.
+    interaction = the_sealing_kit_interaction(components)
+    the_m28_family_is_in_the_path = any(
+        "M28" in row["the_closure"] for row in interaction)
+
+    # *** AND *** **AND **THE **BAY **MUST **COME **OUT **ONCE **THEY **ARE
+    # *** **OFF** *** *** *** *** ***.
+    after = the_bay_withdrawal_after_the_m28_family(components)
+    the_bay_comes_out = not after
+
+    # *** AND *** **AND **G2 **MUST **BE **ABLE **TO **COME **OUT **OF **THE
+    # *** **SOCKET**, *** **OR **THE **ORDER **IS **NOT **EXECUTABLE** *** *** *** *** ***.
+    g2_rows = the_g2_withdrawal(components)
+    the_g2_comes_out = any(row["the_clear"] for row in g2_rows)
+
     return {
         "a_planted_blocker_is_found": the_planted_fires,
         "the_boards_are_individually_trapped": the_trap_is_real,
         "the_drive_module_does_not_obstruct": the_drive_is_clear,
-        "the_ok": the_planted_fires and the_trap_is_real and the_drive_is_clear,
+        "the_m28_family_is_in_the_path": the_m28_family_is_in_the_path,
+        "the_bay_comes_out_after_the_m28_family": the_bay_comes_out,
+        "the_g2_comes_out": the_g2_comes_out,
+        "the_ok": (the_planted_fires and the_trap_is_real
+                   and the_drive_is_clear and the_m28_family_is_in_the_path
+                   and the_bay_comes_out and the_g2_comes_out),
     }
 
 
@@ -291,6 +464,39 @@ def main() -> int:
     for row in the_drive_module_does_not_obstruct(components):
         print("     %-32s %8.1f mm3" % (row["the_part"], row["the_overlap_mm3"]))
 
+    interaction = the_sealing_kit_interaction(components)
+    after = the_bay_withdrawal_after_the_m28_family(components)
+    g2_rows = the_g2_withdrawal(components)
+    print()
+    print("  THE G2 BLANK's OWN WITHDRAWAL (-Z, out of the M28 socket):")
+    for row in g2_rows:
+        print("     the travel %6.1f mm: %s"
+              % (row["the_travel_mm"],
+                 "CLEAR" if row["the_clear"]
+                 else ", ".join("%s (%.1f mm3)"
+                                % (h["the_part"], h["the_overlap_mm3"])
+                                for h in row["the_blockers"][:3])))
+    print()
+    print("  THE BAY's WITHDRAWAL WITH THE M28 PLUG AND G2 OFF:")
+    if after:
+        for row in after:
+            print("     blocked by %-36s %10.1f mm3"
+                  % (row["the_part"], row["the_overlap_mm3"]))
+    else:
+        print("     CLEAR -- the bay comes out once the plug's cable is off")
+        print("     and G2 has been withdrawn")
+    print()
+    print("  THE SEALING KIT's PARTS IN THE BAY's PATH:")
+    if interaction:
+        for row in interaction:
+            print("     %-36s %10.1f mm3"
+                  % (row["the_closure"], row["the_overlap_mm3"]))
+        print("     => the M28 family must come off before the bay comes out,")
+        print("        and G2 (the blank that fills the socket) must be")
+        print("        withdrawn too -- it is a removable item, not a fixed one.")
+    else:
+        print("     none")
+
     control = the_negative_control(components)
     print()
     print("  THE NEGATIVE CONTROL:")
@@ -300,6 +506,12 @@ def main() -> int:
           % control["the_boards_are_individually_trapped"])
     print("     the drive module does not obstruct:  %s"
           % control["the_drive_module_does_not_obstruct"])
+    print("     the M28 family is in the path:       %s"
+          % control["the_m28_family_is_in_the_path"])
+    print("     the bay comes out after it:          %s"
+          % control["the_bay_comes_out_after_the_m28_family"])
+    print("     the G2 blank can be withdrawn:       %s"
+          % control["the_g2_comes_out"])
     if not control["the_ok"]:
         print("  *** THE CHECKS CANNOT FAIL")
         return 1
@@ -313,6 +525,11 @@ def main() -> int:
         "the_boards_are_trapped_individually":
             the_individual_boards_are_trapped(components),
         "the_drive_module": the_drive_module_does_not_obstruct(components),
+        "the_sealing_kit_in_the_path": interaction,
+        "the_g2_withdrawal": g2_rows,
+        "the_g2_comes_out": any(r["the_clear"] for r in g2_rows),
+        "the_bay_withdrawal_after_the_m28_family": after,
+        "the_bay_comes_out_after_the_m28_family": not after,
         "the_negative_control": control,
         "the_ok": control["the_ok"],
     }

@@ -228,10 +228,78 @@
       "the_overlap_mm3": 0.0
     }
   ],
+  "the_sealing_kit_in_the_path": [
+    {
+      "the_closure": "G2 the M28's blank",
+      "the_closure_index": 0,
+      "the_overlap_mm3": 16869.005
+    },
+    {
+      "the_closure": "v25_M28_male_plug_envelope",
+      "the_closure_index": -1,
+      "the_overlap_mm3": 35970.421
+    },
+    {
+      "the_closure": "v25_M28_panel_socket_assembly",
+      "the_closure_index": -1,
+      "the_overlap_mm3": 15775.838
+    },
+    {
+      "the_closure": "v25_bottom_lid_with_M28_recess",
+      "the_closure_index": -1,
+      "the_overlap_mm3": 44232.934
+    }
+  ],
+  "the_g2_withdrawal": [
+    {
+      "the_travel_mm": 10.0,
+      "the_blockers": [
+        {
+          "the_part": "v25_M28_panel_socket_assembly",
+          "the_overlap_mm3": 2645.03
+        },
+        {
+          "the_part": "v25_bottom_lid_with_M28_recess",
+          "the_overlap_mm3": 94.777
+        }
+      ],
+      "the_clear": false
+    },
+    {
+      "the_travel_mm": 25.0,
+      "the_blockers": [
+        {
+          "the_part": "v25_M28_panel_socket_assembly",
+          "the_overlap_mm3": 1628.519
+        },
+        {
+          "the_part": "v25_bottom_lid_with_M28_recess",
+          "the_overlap_mm3": 94.777
+        }
+      ],
+      "the_clear": false
+    },
+    {
+      "the_travel_mm": 45.0,
+      "the_blockers": [],
+      "the_clear": true
+    },
+    {
+      "the_travel_mm": 60.0,
+      "the_blockers": [],
+      "the_clear": true
+    }
+  ],
+  "the_g2_comes_out": true,
+  "the_bay_withdrawal_after_the_m28_family": [],
+  "the_bay_comes_out_after_the_m28_family": true,
   "the_negative_control": {
     "a_planted_blocker_is_found": true,
     "the_boards_are_individually_trapped": true,
     "the_drive_module_does_not_obstruct": true,
+    "the_m28_family_is_in_the_path": true,
+    "the_bay_comes_out_after_the_m28_family": true,
+    "the_g2_comes_out": true,
     "the_ok": true
   },
   "the_ok": true

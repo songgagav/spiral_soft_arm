@@ -1,0 +1,70 @@
+{
+  "the_candidate": "short",
+  "the_travel_mm": 69.5,
+  "the_blockers": [
+    {
+      "the_part": "fixed_root_guard_hex",
+      "the_overlap_mm3": 83399.854
+    },
+    {
+      "the_part": "arm_tendon_terminals",
+      "the_overlap_mm3": 1415.835
+    },
+    {
+      "the_part": "arm_dovetail_lock_01",
+      "the_overlap_mm3": 1045.213
+    },
+    {
+      "the_part": "arm_dovetail_lock_02",
+      "the_overlap_mm3": 99.811
+    },
+    {
+      "the_part": "arm_terminal_adjustment_01",
+      "the_overlap_mm3": 50.072
+    },
+    {
+      "the_part": "arm_terminal_adjustment_02",
+      "the_overlap_mm3": 50.072
+    },
+    {
+      "the_part": "arm_terminal_adjustment_03",
+      "the_overlap_mm3": 50.072
+    },
+    {
+      "the_part": "arm_terminal_secondary_retention_01",
+      "the_overlap_mm3": 12.769
+    },
+    {
+      "the_part": "arm_terminal_secondary_retention_02",
+      "the_overlap_mm3": 12.769
+    },
+    {
+      "the_part": "arm_terminal_secondary_retention_03",
+      "the_overlap_mm3": 12.769
+    },
+    {
+      "the_part": "arm_dovetail_lock_03",
+      "the_overlap_mm3": 10.485
+    }
+  ],
+  "the_total_mm3": 86159.721,
+  "the_must_come_off": [
+    "arm_dovetail_lock_01",
+    "arm_dovetail_lock_02",
+    "arm_dovetail_lock_03",
+    "arm_tendon_terminals",
+    "arm_terminal_adjustment_01",
+    "arm_terminal_adjustment_02",
+    "arm_terminal_adjustment_03",
+    "arm_terminal_secondary_retention_01",
+    "arm_terminal_secondary_retention_02",
+    "arm_terminal_secondary_retention_03",
+    "fixed_root_guard_hex"
+  ],
+  "the_negative_control": {
+    "a_planted_blocker_is_found": true,
+    "the_must_come_off_is_known": true,
+    "the_ok": true
+  },
+  "the_ok": true
+}
