@@ -139,12 +139,30 @@ THE_COMPONENTS = {
 }
 
 
+# *** AND *** **THE **INDEXED **FAMILIES** *** *** *** *** *** -- *** **AND
+# *** **THEIR **NAMES **ARE **A **LAW**, *** **NOT **A **LIST** *** *** *** *** *** --
+# *** **A **LIST **OF **THIRTY **STRINGS **THAT **A **PART **NUMBER **CHANGE
+# *** **WOULD **SILENTLY **INVALIDATE** *** *** *** *** ***.
+THE_FAMILIES = (
+    ("arm_dovetail_lock_", "燕尾榫锁"),
+    ("arm_terminal_adjustment_", "拉索端头调张件"),
+    ("arm_terminal_secondary_retention_", "拉索端头二次保持件"),
+    ("arm_tip_tendon_anchor_", "梢部拉索锚点"),
+)
+
+
 def the_component(name):
     """A **COMPONENT's **NAME **IN **CHINESE**, *** **AND **THE **REFUSAL
     *** **OF **AN **UNKNOWN **ONE** *** *** *** *** ***.
     """
     if name in THE_COMPONENTS:
         return THE_COMPONENTS[name]
+    # *** AND *** **AN **INDEXED **FAMILY** *** *** *** *** ***.
+    for prefix, label in THE_FAMILIES:
+        if name.startswith(prefix) and name[len(prefix):].isdigit():
+            return "%s %s" % (label, name[len(prefix):])
+    if name == "arm_tendon_terminals":
+        return "拉索端头座"
     # *** AND *** **A **BOARD-CARRIER **PLATE **IS **NAMED **BY **THE
     # *** **CANDIDATE**, *** **SO **THE **INDEX **IS **KEPT** *** *** *** *** ***.
     for prefix in ("v27_C610_controller_", "v30_C620_controller_"):

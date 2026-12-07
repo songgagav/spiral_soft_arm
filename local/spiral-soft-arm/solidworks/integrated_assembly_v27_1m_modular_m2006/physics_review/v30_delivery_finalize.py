@@ -287,11 +287,51 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="v27",
                         choices=["v27", "v30_m3508", "short"])
+    # *** AND *** **--all **REGENERATES **ALL **THREE **AND **THEN
+    # *** **CROSS-CHECKS **THEM** *** *** *** *** *** -- *** **BECAUSE **A
+    # *** **CROSS-CHECK **OF **A **PARTIAL **SET **CANNOT **BE **MEANINGFUL**,
+    # *** **AND **BECAUSE **THE **DEFECT **IT **FINDS **IS **EXACTLY **A
+    # *** **NUMBER **COPIED **FROM **ONE **CANDIDATE **TO **ANOTHER** *** *** *** *** ***.
+    parser.add_argument("--all", action="store_true",
+                        help="regenerate all three deliveries and cross-check them")
     args = parser.parse_args()
+    if args.all:
+        return _the_all()
+    return _the_one(args.candidate)
+
+
+def _the_all() -> int:
+    """ALL **THREE **DELIVERIES**, *** **REGENERATED **AND **CROSS-CHECKED**
+    *** *** *** *** ***.
+    """
+    for candidate in ("v27", "v30_m3508", "short"):
+        print()
+        print("=" * 88)
+        print("THE %s DELIVERY" % candidate)
+        print("=" * 88)
+        code = _the_one(candidate)
+        if code != 0:
+            return code
+    print()
+    print("=" * 88)
+    print("THE CROSS-CHECK -- THE THREE DOCUMENTS AGAINST EACH OTHER")
+    print("=" * 88)
+    result = the_cross_check_step("all")
+    for finding in result["the_findings"]:
+        print("  *** %s" % finding)
+    print("  the findings: %d" % result["the_n_findings"])
+    if not result["the_ok"]:
+        print("  *** THE THREE DELIVERIES DISAGREE")
+        return 1
+    print("  the three deliveries agree.")
+    return 0
+
+
+def _the_one(candidate) -> int:
     print("=" * 88)
     print("THE DELIVERY FINALIZER -- THE MANIFEST IS WRITTEN LAST")
     print("=" * 88)
-    result = the_finalize(args.candidate)
+    result = the_finalize(candidate)
     print("  the directory: %s" % result["the_directory"])
     print("  the manifest:  %s (%d live files)"
           % (result["the_manifest"].name, result["the_live"]))
@@ -309,6 +349,27 @@ def main() -> int:
         return 1
     print("  the delivery is consistent.")
     return 0
+
+
+def the_cross_check_step(candidate) -> dict:
+    """THE **CROSS-CHECK **AFTER **THE **REGENERATION**, *** **AND **IT **IS
+    *** **PART **OF **THE **FINALIZER** *** *** *** *** ***.
+
+    *** AND *** **THE **CROSS-CHECK **READS **THE **FINISHED **DOCUMENTS**
+    *** *** *** *** *** -- *** **SO **IT **MUST **RUN **AFTER **THE
+    *** **REGENERATION**, *** **AND **A **REGENERATION **THAT **IS **NOT
+    *** **FOLLOWED **BY **IT **IS **UNVERIFIED** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-three-deliveries-need-a-cross-check]] *** *** *** *** ***.
+
+    *** AND *** **THE **CROSS-CHECK **IS **A **THREE-CANDIDATE **CHECK** *** *** *** *** *** --
+    *** **SO **IT **CAN **ONLY **BE **MEANINGFUL **WHEN **ALL **THREE **ARE
+    *** **PRESENT**, *** **AND **IT **MUST **NOT **BE **SKIPPED **WHEN
+    *** **ONE **IS **MISSING** *** *** *** *** ***.
+    """
+    import v30_cross_check as cross
+    result = cross.the_cross_check()
+    result["the_candidate"] = candidate
+    return result
 
 
 if __name__ == "__main__":

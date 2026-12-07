@@ -200,6 +200,48 @@ class TestTheM28FamilyIsInThePath(unittest.TestCase):
                              "is off: %s" % (name, hits))
 
 
+class TestTheFuseIsGuarded(unittest.TestCase):
+    """THE **FUSE **OF **DISJOINT **SOLIDS **RETURNS **GARBAGE** *** *** *** *** ***.
+    """
+
+    def test_the_fuse_of_the_bay_keeps_its_volume(self) -> None:
+        """THE **BAY's **FUSE **MUST **KEEP **ALL **OF **ITS **VOLUME**
+        *** *** *** *** ***.
+        """
+        components = _the_components("v27")
+        names = elec.the_bay_names(components)
+        fused = elec.the_fuse(components, names)
+        parts = sum(components[name].Volume() for name in names)
+        self.assertAlmostEqual(fused.Volume(), parts, delta=1.0,
+                               msg="the bay's fuse lost %.1f mm3"
+                               % (parts - fused.Volume()))
+
+    def test_a_garbage_fuse_is_refused(self) -> None:
+        """A **FUSE **THAT **LOSES **VOLUME **MUST **RAISE**, *** **NOT **BE
+        *** **USED** *** *** *** *** ***.
+        """
+        components = _the_components("v27")
+        # *** AND *** **THE **ARM's **SEGMENTS **ARE **DISJOINT**, *** **AND
+        # *** **FUSING **THEIR **SWEEPS **IS **WHAT **PRODUCED **THE
+        # *** **GARBAGE** *** *** *** *** ***.
+        arm = [name for name in sorted(components)
+               if name.startswith("arm_module_arm_segment")]
+        swept = []
+        for name in arm:
+            try:
+                swept.append(elec.the_sweep(components[name], 1.0, 69.5))
+            except Exception:
+                swept.append(components[name])
+        fused = swept[0]
+        for part in swept[1:]:
+            fused = fused.fuse(part)
+        lost = (sum(part.Volume() for part in swept) - fused.Volume())
+        self.assertGreater(lost, 1.0,
+                           "the disjoint fuse did not lose anything -- the "
+                           "hazard this guards against is gone, so the guard "
+                           "and the test must both be revisited")
+
+
 class TestTheNegativeControl(unittest.TestCase):
     """THE **CHECKS **MUST **BE **ABLE **TO **FIRE** *** *** *** *** ***.
     """

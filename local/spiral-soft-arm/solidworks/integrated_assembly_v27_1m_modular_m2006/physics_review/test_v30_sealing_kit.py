@@ -196,7 +196,8 @@ class TestTheKitIsServiceable(unittest.TestCase):
             parts = value if isinstance(value, list) else [value]
             everything.extend(parts)
             closure_names.extend([tag] * len(parts))
-        blockage = kit.the_service_blockage(result, everything, closure_names)
+        blockage = kit.the_service_blockage(result.components, everything,
+                                           closure_names)
         self.assertEqual(blockage, [],
                          "the kit blocks a service path: %s" % blockage)
 
@@ -210,7 +211,7 @@ class TestTheKitIsServiceable(unittest.TestCase):
         panels = [name for name in result.components
                   if name.startswith("fixed_cover_lower_panel_")]
         findings = kit.the_hatch_removal(
-            result, closures["G6 the hull floor"][0], panels)
+            result.components, closures["G6 the hull floor"][0], panels)
         self.assertTrue(any(not entry["the_hits"] for entry in findings),
                         "the G6 hatch cannot be withdrawn: %s" % findings)
 

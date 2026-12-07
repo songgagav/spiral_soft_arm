@@ -125,6 +125,19 @@ def the_bay_names(components):
 def the_fuse(components, names):
     """THE **BAY **AS **ONE **SOLID** *** *** *** *** *** -- *** **AND **A
     *** **FAILED **FUSE **IS **NOT **ZERO** *** *** *** *** ***.
+
+    *** AND *** **OCC's **FUSE **ON **DISJOINT **SOLIDS **RETURNS **A
+    *** **GARBAGE **SHAPE** *** *** *** *** *** -- *** **AND **IT **DOES
+    *** **NOT **RAISE** *** *** *** *** ***. *** *** *** *** *** WE **MEASURED
+    *** **IT **COLLAPSING **A **1000 mm **TALL **ARM **DOWN **TO **583 mm**
+    *** **AND **THEN **REPORTING **THE **ELECTRONICS **CANISTER **AS **A
+    *** **BLOCKER **OF **A **SWEEP **THAT **NEVER **REACHES **IT** *** *** *** *** ***.
+    *** *** *** *** *** SEE
+    *** *** *** *** *** [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
+
+    *** AND *** **SO **THE **FUSE **IS **GUARDED**: *** **THE **RESULT's
+    *** **BOUNDING **BOX **MAY **NOT **BE **SMALLER **THAN **THE **PARTS'
+    *** *** *** *** ***.
     """
     fused = components[names[0]]
     for name in names[1:]:
@@ -132,6 +145,20 @@ def the_fuse(components, names):
             fused = fused.fuse(components[name]).clean()
         except Exception:
             fused = fused.fuse(components[name])
+    # *** AND *** **THE **VOLUME **IS **THE **TEST** *** *** *** *** *** -- *** **THE
+    # *** **BOUNDING **BOX **IS **NOT**, *** **BECAUSE **THE **EXTREMES
+    # *** **SURVIVE **WHILE **THE **MIDDLE **IS **LOST** *** *** *** *** ***.
+    # *** *** *** *** *** WE **MEASURED **THE **FUSE **OF **THE **ARM's **OWN
+    # *** **SWEEPS **LOSING **3848225 mm³ **OF **5758761 mm³** *** *** *** *** *** --
+    # *** **67 % **GONE, **AND **THE **BOX **STILL **READ **z **−5 .. 1069**
+    # *** *** *** *** ***.
+    parts_volume = sum(components[name].Volume() for name in names)
+    fused_volume = fused.Volume()
+    if fused_volume < parts_volume * 0.999:
+        raise ValueError(
+            "the fuse of %d parts lost %.1f mm3 of %.1f -- OCC returned a "
+            "garbage shape, so this result must not be used"
+            % (len(names), parts_volume - fused_volume, parts_volume))
     return fused
 
 

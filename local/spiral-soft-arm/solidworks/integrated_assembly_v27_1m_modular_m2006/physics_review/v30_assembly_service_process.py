@@ -253,11 +253,10 @@ def _the_sealing_section(contract) -> str:
     *** **v27's **NUMBERS **WOULD **BUILD **A **WALL **INSIDE **THE **HOUSING** *** *** *** *** ***.
     """
     import v30_sealing_kit as kit
-    import generate_v27_assembly as gen
-    result = gen.build_v27_assembly(contract)
-    closures, geometry = kit.the_kit(result.components)
-    ports = kit.the_ports(result.components)
-    base = [result.components[key] for key in sorted(result.components)]
+    _components = _the_components(contract)
+    closures, geometry = kit.the_kit(_components)
+    ports = kit.the_ports(_components)
+    base = [_components[key] for key in sorted(_components)]
     everything = []
     for value in closures.values():
         everything.extend(value if isinstance(value, list) else [value])
@@ -316,8 +315,9 @@ def _the_sealing_section(contract) -> str:
         "**在装回服务板之前**。"
         "**但 G2 是可拆的堵头，不是固定封堵件**——"
         "它填的 M28 插座戳进电子仓内部，"
-        "**不拆 G2 就抽不出电子仓**（实测挡 16869 mm³）。"
-        "**M28 插头拧下之后**，G2 沿 −Z 抽 45 mm 脱离。")
+        "**不拆 G2 就抽不出电子仓**（实测挡 %.1f mm³）。"
+        "**M28 插头拧下之后**，G2 沿 −Z 抽 %.0f mm 脱离。"
+        % (_the_g2_block_mm3(contract), _the_g2_travel_mm(contract)))
     add("4. **G4/G5/G7**（内槽环 / 外槽壁 / 舱顶盖）"
         "随顶部结构一起装，**在臂体模块插入之前**——"
         "舱顶盖 G7 从**根部孔（r %.1f）** 起算，不是从根部座的外径。"
@@ -354,25 +354,24 @@ def _the_sealing_numbers(contract):
     *** **THREE **CHECKS **THAT **GO **WITH **THEM** *** *** *** *** ***.
     """
     import v30_sealing_kit as kit
-    import generate_v27_assembly as gen
-    result = gen.build_v27_assembly(contract)
-    closures, _geometry = kit.the_kit(result.components)
+    _components = _the_components(contract)
+    closures, _geometry = kit.the_kit(_components)
     everything = []
     for value in closures.values():
         everything.extend(value if isinstance(value, list) else [value])
-    base = [result.components[key] for key in sorted(result.components)]
+    base = [_components[key] for key in sorted(_components)]
     outcome = kit.evaluate(base, everything)
     closure_names = []
     for tag, value in closures.items():
         parts = value if isinstance(value, list) else [value]
         closure_names.extend([tag] * len(parts))
-    blockage = kit.the_service_blockage(result, everything, closure_names)
-    panels = [name for name in result.components
+    blockage = kit.the_service_blockage(_components, everything, closure_names)
+    panels = [name for name in _components
               if name.startswith("fixed_cover_lower_panel_")]
-    hatch = kit.the_hatch_removal(result,
+    hatch = kit.the_hatch_removal(_components,
                                   closures["G6 the hull floor"][0], panels)
     hatch_clear = any(not entry["the_hits"] for entry in hatch)
-    clashes = kit.the_clashes(result.components, everything)
+    clashes = kit.the_clashes(_components, everything)
     return (outcome["the_trapped_L"], blockage, hatch_clear, clashes)
 
 
@@ -380,9 +379,7 @@ def _the_electronics_service(contract):
     """THE **ELECTRONICS **BAY's **SERVICE **NUMBERS** *** *** *** *** ***.
     """
     import v30_electronics_service as _elec
-    import generate_v27_assembly as _gen
-    result = _gen.build_v27_assembly(contract)
-    components = result.components
+    components = _the_components(contract)
     names = _elec.the_bay_names(components)
     return {
         "the_bay_parts": names,
@@ -397,6 +394,73 @@ def _the_electronics_service(contract):
             _elec.the_sealing_kit_interaction(components),
         "the_bay_withdrawal_after_the_m28_family":
             _elec.the_bay_withdrawal_after_the_m28_family(components),
+    }
+
+
+# *** AND *** **THE **ASSEMBLY **IS **BUILT **ONCE **PER **CANDIDATE** *** *** *** *** *** --
+# *** **THE **DOCUMENT **NEEDS **ITS **COMPONENTS **IN **FOUR **PLACES**, *** **AND
+# *** **EVERY **BUILD **IS **MINUTES** *** *** *** *** ***. *** *** *** *** *** SEE
+# *** *** *** *** *** [[the-drums-are-cached-on-a-geometry-signature]] *** *** *** *** ***.
+_THE_ASSEMBLIES = {}
+
+
+def _the_components(contract):
+    """THE **CANDIDATE's **COMPONENTS**, *** **BUILT **ONCE** *** *** *** *** ***.
+    """
+    key = id(contract)
+    if key not in _THE_ASSEMBLIES:
+        import generate_v27_assembly as gen
+        _THE_ASSEMBLIES[key] = gen.build_v27_assembly(contract).components
+    return _THE_ASSEMBLIES[key]
+
+
+def _the_g2_block_mm3(contract) -> float:
+    """THE **G2 **BLANK's **BLOCKED **VOLUME**, *** **MEASURED **ON **THIS
+    *** **CANDIDATE** *** *** *** *** ***.
+
+    *** AND *** **THIS **NUMBER **DIFFERS **PER **CANDIDATE** *** *** *** *** *** --
+    *** **THE **v27's **IS **16869 mm³ **AND **THE **M3508's **IS **26707 mm³**,
+    *** *** *** *** *** AND **A **LITERAL **IN **THE **GENERATOR **WOULD **PRINT
+    *** **THE **WRONG **MACHINE's **NUMBER** *** *** *** *** ***. *** *** *** *** *** SEE
+    *** *** *** *** *** [[the-m28-socket-blocks-the-bay-and-g2-must-be-a-plug]].
+    """
+    import v30_electronics_service as elec
+    components = _the_components(contract)
+    for row in elec.the_sealing_kit_interaction(components):
+        if row["the_closure"] == "G2 the M28's blank":
+            return row["the_overlap_mm3"]
+    return 0.0
+
+
+def _the_g2_travel_mm(contract) -> float:
+    """THE **G2 **BLANK's **WITHDRAWAL **TRAVEL**, *** **MEASURED** *** *** *** *** ***.
+    """
+    import v30_electronics_service as elec
+    components = _the_components(contract)
+    for row in elec.the_g2_withdrawal(components):
+        if row["the_clear"]:
+            return row["the_travel_mm"]
+    return 0.0
+
+
+def _the_arm_withdrawal(contract) -> dict:
+    """THE **ARM's **WITHDRAWAL **PREREQUISITES**, *** **MEASURED **ON **THIS
+    *** **CANDIDATE** *** *** *** *** ***.
+    """
+    import v30_arm_withdrawal as arm
+    components = _the_components(contract)
+    travel = 69.5
+    result = arm.the_arm_withdrawal_blockers(components, travel)
+    order = arm.the_arm_withdrawal_order(components, travel)
+    guard = 0.0
+    for row in result["the_blockers"]:
+        if row["the_part"] == "fixed_root_guard_hex":
+            guard = row["the_overlap_mm3"]
+    return {
+        "the_count": result["the_count"],
+        "the_total_mm3": result["the_total_mm3"],
+        "the_root_guard_mm3": guard,
+        "the_must_come_off": order["the_must_come_off"],
     }
 
 
@@ -582,9 +646,10 @@ def the_process_document(contract) -> str:
         "G2 是**堵头不是封堵**，装的时候要记得它装在哪、装多深。")
     add("")
     add("**G2 自己必须能拔出来**（实测）："
-        "**M28 插头拧下之后**，G2 沿 −Z 抽 **45 mm** 即完全脱离"
-        "（**10 mm 时还卡着插座和底盖，25 mm 时只剩底盖，45 mm 净空**）。"
-        "**插头没拧下就抽不动 G2**——螺纹件互相咬合，**这是顺序的第一约束**。")
+        "**M28 插头拧下之后**，G2 沿 −Z 抽 **%.0f mm** 即完全脱离"
+        "（**10 mm 时还卡着插座和底盖，25 mm 时只剩底盖，%.0f mm 净空**）。"
+        "**插头没拧下就抽不动 G2**——螺纹件互相咬合，**这是顺序的第一约束**。"
+        % (_the_g2_travel_mm(contract), _the_g2_travel_mm(contract)))
     add("")
     add("**工具**：M28 面板插头的**扳手**（螺纹件）；内六角扳手组；"
         "防静电手环（电子仓是干侧，但带电板卡）。")
@@ -832,7 +897,16 @@ def the_process_document(contract) -> str:
     add("")
     add("1. **断电并卸载拉索**（先松张力，否则拉索会把臂体往回拽）")
     add("2. 拆 24 个 M3 下服务板 → **湿侧检修口打开**")
-    add("3. 拆三个拉索端头的调张件与二次保持件、拆三根燕尾榫锁")
+    # *** AND *** **THE **DOVETAIL **LOCK **COUNT **IS **MEASURED** *** *** *** *** *** --
+    # *** **THE **ARM's **SEGMENT **COUNT **VARIES **WITH **ITS **LENGTH** *** *** *** *** *** --
+    # *** **THE **v27 **HAS **3 **SEGMENTS **AND **3 **LOCKS**, *** **THE **M3508
+    # *** **HAS **5 **SEGMENTS **AND **4 **LOCKS**, *** **AND **THE **SHORT **ARM
+    # *** **HAS **3 **SEGMENTS **AND **2 **LOCKS** *** *** *** *** *** -- *** **A
+    # *** **HARDCODED **"三根" **IS **WRONG **ON **TWO **OF **THE **THREE** *** *** *** *** ***.
+    _lock_names = [name for name in _the_components(contract)
+                   if name.startswith("arm_dovetail_lock_")]
+    add("3. 拆三个拉索端头的调张件与二次保持件、拆 %d 根燕尾榫锁"
+        % len(_lock_names))
     add("4. 拆六边形根部护罩 → 拆 6 个 M5")
     add("5. 拔出**整根臂体模块**（+Z %.1f mm）"
         % service["arm_removal_sweep"]["travel_mm"])
@@ -844,12 +918,29 @@ def the_process_document(contract) -> str:
     add("8. 装回臂体 → 插燕尾销 → 拧 6 个 M5 → 装回六边形根部护罩")
     add("9. 装回下服务板 → 恢复拉索张力 → **零位标定**")
     add("")
+    _arm = _the_arm_withdrawal(contract)
     add("**第 3、4 步为什么必须在第 5 步之前**——"
         "这是实测的：臂体往上抽 %.1f mm 的扫掠体，"
-        "**会撞到根部护罩（85290 mm³）、三根燕尾榫锁、"
-        "三个拉索端头调张件和三个二次保持件**。"
+        "**会撞到 %d 个件，共 %.1f mm³**——"
+        "**其中根部护罩一个就挡 %.1f mm³**。"
         "**先拔臂体再拆这些件，是拿不到的。**"
-        % service["arm_removal_sweep"]["travel_mm"])
+        % (service["arm_removal_sweep"]["travel_mm"],
+           _arm["the_count"], _arm["the_total_mm3"],
+           _arm["the_root_guard_mm3"]))
+    add("")
+    # *** AND *** **THE **LIST **IS **NOT **FILTERED** *** *** *** *** *** --
+    # *** **THE **FILTER **WAS **"KEEP **ONLY **THE **NAMES **IN **THE
+    # *** **DICT"**, *** **AND **THE **DICT **HELD **ONLY **THE **FIXED
+    # *** **NAMES** *** *** *** *** *** -- *** **SO **THE **INDEXED
+    # *** **FAMILIES **AND **THE **TERMINAL **SEAT **WERE **SILENTLY
+    # *** **DROPPED**, *** **AND **THE **LIST **CAME **OUT **WITH **ONE
+    # *** **ENTRY **WHERE **THERE **ARE **ELEVEN** *** *** *** *** ***.
+    # *** *** *** *** *** AND *** **the_component **REFUSES **AN **UNKNOWN
+    # *** **NAME**, *** **SO **A **PART **WITH **NO **CHINESE **LABEL
+    # *** **NOW **STOPS **THE **BUILD **INSTEAD **OF **BEING **HIDDEN** *** *** *** *** ***.
+    add("**要拆的件（实测名单）**：%s。"
+        % "、".join(_zh.the_component(name)
+                    for name in _arm["the_must_come_off"]))
     add("")
     add("**顺序里没有「打开湿腔」这一步**——"
         "这是模块化设计的直接收益，也是它必须成立的原因。")

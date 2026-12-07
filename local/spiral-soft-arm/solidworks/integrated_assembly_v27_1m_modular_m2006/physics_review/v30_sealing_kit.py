@@ -595,7 +595,7 @@ def the_swept_volume(solid, direction, travel):
     return solid.fuse(*faces).clean()
 
 
-def the_service_blockage(result, kit_solids, closures):
+def the_service_blockage(components, kit_solids, closures):
     """THE **CLOSURES **THAT **BLOCK **THE **SERVICE **SWEEPS** *** *** *** *** ***.
 
     *** AND *** **THE **SWEEPS **ARE **THE **MACHINE's **OWN** *** *** *** *** *** -- *** **THE
@@ -621,7 +621,7 @@ def the_service_blockage(result, kit_solids, closures):
     for tag, direction, travel, prefix in (
             ("the_arm_removal", 1.0, 69.5, "arm"),
             ("the_drive_removal", -1.0, 280.0, "removable_motor")):
-        for name, solid in sorted(result.components.items()):
+        for name, solid in sorted(components.items()):
             if name == "fixed_root_guard_hex":
                 continue
             if not name.startswith(prefix):
@@ -646,7 +646,7 @@ def the_service_blockage(result, kit_solids, closures):
     return out
 
 
-def the_hatch_removal(result, hatch, panels):
+def the_hatch_removal(components, hatch, panels):
     """THE **HATCH's **OWN **WITHDRAWAL**, *** **SWEPT **AND **MEASURED** *** *** *** *** ***.
 
     *** AND *** **A **HATCH **THAT **CANNOT **COME **OUT **IS **NOT **A **HATCH** *** *** *** *** ***.
@@ -655,7 +655,7 @@ def the_hatch_removal(result, hatch, panels):
     for travel in (5.0, 10.0, 20.0, 40.0, 60.0):
         swept = the_swept_volume(hatch, -1.0, travel)
         hits = []
-        for name, solid in sorted(result.components.items()):
+        for name, solid in sorted(components.items()):
             if name in panels or name.startswith("removable_motor"):
                 continue
             volume = the_overlap(solid, swept)
@@ -929,11 +929,11 @@ def main() -> int:
     for tag, value in kit.items():
         parts = value if isinstance(value, list) else [value]
         closure_names.extend([tag] * len(parts))
-    blockage = the_service_blockage(result, everything, closure_names)
+    blockage = the_service_blockage(result.components, everything, closure_names)
     panels = [name for name in result.components
               if name.startswith("fixed_cover_lower_panel_")]
     hatch_findings = the_hatch_removal(
-        result, kit["G6 the hull floor"][0], panels)
+        result.components, kit["G6 the hull floor"][0], panels)
     hatch_clear = any(not entry["the_hits"] for entry in hatch_findings)
     no_clash = not clashes and not blockage and hatch_clear
     print()
