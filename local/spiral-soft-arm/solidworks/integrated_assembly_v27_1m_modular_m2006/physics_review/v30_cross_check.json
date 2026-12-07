@@ -16,7 +16,6 @@
       "the_root_M5_count": [
         "6"
       ],
-      "the_dovetail_pin_count": [],
       "the_o_ring_count": [
         "3"
       ],
@@ -32,6 +31,12 @@
       ],
       "the_g2_block_mm3": [
         "16869.0"
+      ],
+      "the_dovetail_lock_count": [
+        "3"
+      ],
+      "the_dovetail_pin_count": [
+        "3"
       ]
     },
     "v30_m3508": {
@@ -50,7 +55,6 @@
       "the_root_M5_count": [
         "6"
       ],
-      "the_dovetail_pin_count": [],
       "the_o_ring_count": [
         "3"
       ],
@@ -66,6 +70,12 @@
       ],
       "the_g2_block_mm3": [
         "26707.4"
+      ],
+      "the_dovetail_lock_count": [
+        "4"
+      ],
+      "the_dovetail_pin_count": [
+        "4"
       ]
     },
     "short": {
@@ -84,7 +94,6 @@
       "the_root_M5_count": [
         "6"
       ],
-      "the_dovetail_pin_count": [],
       "the_o_ring_count": [
         "3"
       ],
@@ -100,6 +109,12 @@
       ],
       "the_g2_block_mm3": [
         "16869.0"
+      ],
+      "the_dovetail_lock_count": [
+        "3"
+      ],
+      "the_dovetail_pin_count": [
+        "3"
       ]
     }
   },
