@@ -1,0 +1,308 @@
+{
+  "the_rows": [
+    {
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_row_z_mm": -84.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": -76.0,
+      "the_axis_r_mm": 144.69,
+      "the_wall_overlap_mm3": 14.394,
+      "the_hits": [
+        {
+          "the_name": "fixed_common_motor_chamber",
+          "the_volume_mm3": 14.394
+        }
+      ]
+    }
+  ],
+  "the_engagement_ok": true,
+  "the_through_ok": true,
+  "the_clear_ok": true,
+  "the_screw_length_mm": 22.193021639104614,
+  "the_length_ok": true,
+  "the_usable_lengths": [
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "the_control_ok": true,
+  "the_tap_depth_mm": 3.0,
+  "the_wall_mm": 4.0
+}
