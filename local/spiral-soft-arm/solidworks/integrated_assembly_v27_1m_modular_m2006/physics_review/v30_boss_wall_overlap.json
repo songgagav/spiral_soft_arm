@@ -1,0 +1,102 @@
+{
+  "the_panels": [
+    {
+      "the_name": "fixed_cover_lower_panel_01",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_02",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_03",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_04",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_05",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_06",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_01",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_02",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_03",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_04",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_05",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_06",
+      "the_overlap_mm3": 0.0,
+      "the_overlap_r": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "the_total_overlap_mm3": 0.0,
+  "the_control_ok": true
+}
