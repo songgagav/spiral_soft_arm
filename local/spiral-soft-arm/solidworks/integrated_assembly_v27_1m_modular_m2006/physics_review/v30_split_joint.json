@@ -1,0 +1,188 @@
+{
+  "the_sector_rows": [
+    {
+      "the_sector": 1,
+      "the_lower": [
+        {
+          "the_z": [
+            -80.8,
+            -80.0
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_upper": [
+        {
+          "the_z": [
+            -80.0,
+            -79.2
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_spanning": []
+    },
+    {
+      "the_sector": 2,
+      "the_lower": [
+        {
+          "the_z": [
+            -80.8,
+            -80.0
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_upper": [
+        {
+          "the_z": [
+            -80.0,
+            -79.2
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_spanning": []
+    },
+    {
+      "the_sector": 3,
+      "the_lower": [
+        {
+          "the_z": [
+            -80.8,
+            -80.0
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_upper": [
+        {
+          "the_z": [
+            -80.0,
+            -79.2
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_spanning": []
+    },
+    {
+      "the_sector": 4,
+      "the_lower": [
+        {
+          "the_z": [
+            -80.8,
+            -80.0
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_upper": [
+        {
+          "the_z": [
+            -80.0,
+            -79.2
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_spanning": []
+    },
+    {
+      "the_sector": 5,
+      "the_lower": [
+        {
+          "the_z": [
+            -80.8,
+            -80.0
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_upper": [
+        {
+          "the_z": [
+            -80.0,
+            -79.2
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_spanning": []
+    },
+    {
+      "the_sector": 6,
+      "the_lower": [
+        {
+          "the_z": [
+            -80.8,
+            -80.0
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_upper": [
+        {
+          "the_z": [
+            -80.0,
+            -79.2
+          ],
+          "the_r": [
+            132.95,
+            159.96
+          ],
+          "the_volume_mm3": 252.0
+        }
+      ],
+      "the_spanning": []
+    }
+  ],
+  "the_n_spanning": 0,
+  "the_verdict": "THERE IS NO FASTENER HOLDING THE LOWER COVER UP",
+  "the_planted_spanning": 1,
+  "the_control_ok": true
+}

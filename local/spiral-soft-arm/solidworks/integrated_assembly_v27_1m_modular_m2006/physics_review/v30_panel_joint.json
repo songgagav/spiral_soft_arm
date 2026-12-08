@@ -1,0 +1,37 @@
+{
+  "the_edge_gap_mm": 4.0,
+  "the_panel_thickness_mm": 2.4,
+  "the_pairs": [
+    {
+      "the_first": "fixed_cover_lower_panel_01",
+      "the_second": "fixed_cover_lower_panel_02",
+      "the_contacts": []
+    },
+    {
+      "the_first": "fixed_cover_lower_panel_02",
+      "the_second": "fixed_cover_lower_panel_03",
+      "the_contacts": []
+    },
+    {
+      "the_first": "fixed_cover_lower_panel_03",
+      "the_second": "fixed_cover_lower_panel_04",
+      "the_contacts": []
+    },
+    {
+      "the_first": "fixed_cover_lower_panel_04",
+      "the_second": "fixed_cover_lower_panel_05",
+      "the_contacts": []
+    },
+    {
+      "the_first": "fixed_cover_lower_panel_05",
+      "the_second": "fixed_cover_lower_panel_06",
+      "the_contacts": []
+    },
+    {
+      "the_first": "fixed_cover_lower_panel_06",
+      "the_second": "fixed_cover_lower_panel_01",
+      "the_contacts": []
+    }
+  ],
+  "the_control_ok": true
+}
