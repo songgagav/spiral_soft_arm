@@ -47,8 +47,13 @@ sys.path.insert(0, str(HERE.parent))
 #: THE **HEIGHTS **THE **STACK **IS **READ **AT**, mm *** *** *** *** ***.
 THE_Z_LADDER = (-232.0, -200.0, -160.0, -130.0, -110.0, -90.0, -60.0,
                  -30.0, -8.0, 10.0, 30.0, 60.0)
-#: THE **HEIGHT **ABOVE **THE **MACHINE **WHERE **NOTHING **CAN **BE**, mm *** *** *** *** ***.
-THE_EMPTY_Z = 400.0
+#: THE **HEIGHT **ABOVE **THE **ARM **WHERE **NOTHING **CAN **BE**, mm *** *** *** *** ***.
+#: *** AND **(2026-12-08) **THE **ORIGINAL **VALUE **WAS **400**, *** **AND **THAT **WAS
+#: *** *** *** *** *** **WRONG** *** *** *** *** *** -- *** **THE **SOFT **ARM **REACHES
+#: *** *** *** *** *** **z = 1000**, *** **SO **z = 400 **IS **INSIDE **THE **ARM**,
+#: *** *** *** *** *** **AND **THE **CONTROL **WAS **PASSING **FOR **THE **WRONG
+#: *** *** *** *** *** **REASON **UNTIL **IT **WAS **CAUGHT** *** *** *** *** ***.
+THE_EMPTY_Z = 1200.0
 
 
 def _the_stack(solids, z: float, names):
@@ -128,15 +133,15 @@ def main() -> int:
 
     # ---- the negative control ----
     # two controls, because one is not enough:
-    #   * at z = 400 (above the machine) the stack must be EMPTY --
-    #     nothing is up there;
+    #   * at z = 1200 (above the ARM -- the arm reaches z = 1000) the
+    #     stack must be EMPTY -- nothing is up there;
     #   * at z = -60 (through the machine) the stack must NOT be empty
     #     -- and if it is, the slice is broken in the same way the
     #     empty result above was broken.
     control_empty = _the_stack(solids, THE_EMPTY_Z, names)
     control_full = _the_stack(solids, -60.0, names)
     print("=== THE NEGATIVE CONTROL ===")
-    print("  at z = %.1f (above the machine) the stack has %d solids"
+    print("  at z = %.1f (above the arm) the stack has %d solids"
           % (THE_EMPTY_Z, len(control_empty)))
     print("  at z = -60.0 (through the machine) the stack has %d solids"
           % len(control_full))
