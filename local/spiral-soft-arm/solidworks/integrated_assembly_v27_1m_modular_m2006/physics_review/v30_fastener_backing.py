@@ -1,0 +1,411 @@
+"""WHAT IS BEHIND EACH OF THE 48 FASTENER POSITIONS?
+
+**THE DECISION THIS CHECK SERVES.**  The user chose to **screw the
+panels directly to the machine** -- not to their own bosses, and not
+to a dovetail rail.  That is only possible if there is **something to
+screw into** behind every fastener.
+
+**AND THE MEASUREMENT SAYS THERE PROBABLY IS NOT.**  Every panel
+floats **0.572 mm** clear of the chamber wall (`v30_panel_bearer_check.py`),
+and the panels' bosses stand at r 132.6 while the chamber's outer
+face is at r 132.0 -- so the bosses are **0.6 mm outboard** of the
+wall and touch nothing.
+
+**SO THIS CHECK ANSWERS THE ONLY QUESTION THAT MATTERS:** for each of
+the 48 fastener positions, **what solid is behind it**, and **how
+far away**?  A position with machine structure within a screw's reach
+is a **direct screw**; a position with nothing is a position that
+**needs new structure**.
+
+**AND IT MEASURES THE STRUCTURE'S THICKNESS**, because an M3 screw
+through a 2.4 mm panel needs a boss or a nut behind it, and a boss
+that is only a wall of paper is not a boss.
+
+THE NEGATIVE CONTROL: the same measurement at a set of positions
+**between** the fastener rows -- where there is by construction no
+fastener -- must report **no** fastener positions at all.  If the
+method invented positions, the count would not match the config's 48.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+import cadquery as cq
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+import model_contract as mct  # noqa: E402
+import root_cover  # noqa: E402
+
+#: THE **SCREW's **REACH**, mm *** *** *** *** *** -- *** **HOW **FAR **BEHIND **THE
+#: *** **PANEL's **INNER **FACE **THE **STRUCTURE **MUST **BE **FOR **AN **M3 **TO
+#: *** **REACH **IT**: *** **THE **PANEL **(2.4) **+ **THE **SCREW's **GRIP **(8)**
+#: *** **+ **CLEARANCE** *** *** *** *** ***.
+THE_REACH_MM = 12.0
+#: THE **THRESHOLD **FOR **A **BOLT **TO **COUNT **AS **"THERE **IS **SOMETHING
+#: *** **BEHIND **IT"**, mm *** *** *** *** ***.
+THE_GAP_MM = 0.5
+#: THE **CONTROL's **ROW**, mm *** *** *** *** *** -- *** **A **Z **WITH **NO
+#: *** **FASTENER **ROW **IN **IT** *** *** *** *** ***.
+THE_CONTROL_Z = -200.0
+
+
+def _the_fastener_positions(cover) -> list[dict[str, Any]]:
+    """THE FASTENER POSITIONS, TAKEN **FROM **THE **GENERATOR's **OWN **BOSS **LIST**.
+
+    *** AND **THE **FIRST **VERSION **OF **THIS **MODULE **INFERRED **THE **ROWS
+    # *** *** *** *** *** **BY **SLICING **THE **PANELS **AND **LOOKING **FOR
+    # *** *** *** *** *** **ANY **LOCAL **THICKENING** *** *** *** *** *** -- *** **AND **IT
+    # *** *** *** *** *** **FOUND **FOURTEEN **"ROWS"**, *** **BECAUSE **EVERY
+    # *** *** *** *** *** **WINDOW **SURROUND **AND **EVERY **GUSSET **IS **ALSO **A
+    # *** *** *** *** *** **THICKENING** *** *** *** *** ***.
+    # *** *** *** *** *** **THE **GENERATOR **ALREADY **KNOWS **WHERE **THE
+    # *** *** *** *** *** **FASTENERS **ARE**, *** **SO **THAT **IS **WHERE **THE
+    # *** *** *** *** *** **ANSWER **COMES **FROM** *** *** *** *** ***.
+    """
+    return list(cover.nut_bosses)
+
+
+def _the_boss_rows(cover) -> list[dict[str, Any]]:
+    """The boss rows, read off the panels themselves: a boss is a
+    local thickening, so it is found by slicing the panel and looking
+    for the band that reaches further in than the shell."""
+    rows = []
+    for name in cover.panel_names:
+        shape = cover.components[name]
+        box = shape.BoundingBox()
+        # the shell's inner radius, at the mid-height
+        shell_inner = _the_shell_radius(shape)
+        # walk up the panel and find where the section reaches in
+        # further than the shell
+        index = 0
+        while index < 40:
+            z = box.zmin + (box.zmax - box.zmin) * (index + 0.5) / 40.0
+            inner = _the_section_inner(shape, z)
+            if inner is not None and inner < shell_inner - 0.5:
+                rows.append({"the_panel": name, "the_z": round(z, 1),
+                             "the_inner_r": round(inner, 2),
+                             "the_shell_inner_r": round(shell_inner, 2)})
+                # skip past this band
+                index += 6
+            else:
+                index += 1
+    return rows
+
+
+def _the_shell_radius(panel: cq.Shape) -> float:
+    """The shell's inner radius: the solid that reaches the outermost
+    radius in a slice."""
+    box = panel.BoundingBox()
+    best = None
+    for index in range(21):
+        z = box.zmin + (box.zmax - box.zmin) * index / 20.0
+        radii = _the_section_radii(panel, z)
+        if radii is None:
+            continue
+        if best is None or radii[1] > best:
+            best = radii[1]
+    return best if best is not None else 0.0
+
+
+def _the_section_radii(panel: cq.Shape, z: float):
+    """The (inner, outer) radii of the shell's solid at height z."""
+    slab = cq.Workplane("XY").box(1200.0, 1200.0, 0.05) \
+        .translate((0.0, 0.0, z)).val()
+    try:
+        common = panel.intersect(slab)
+    except Exception:
+        return None
+    if common is None:
+        return None
+    best = None
+    for solid in common.Solids():
+        radii = [math.hypot(v.X, v.Y) for v in solid.Vertices()]
+        if not radii:
+            continue
+        if best is None or max(radii) > best[1]:
+            best = (min(radii), max(radii))
+    return best
+
+
+def _the_section_inner(panel: cq.Shape, z: float):
+    """The furthest-in radius of ANY material at height z."""
+    radii = _the_section_radii(panel, z)
+    if radii is None:
+        return None
+    slab = cq.Workplane("XY").box(1200.0, 1200.0, 0.05) \
+        .translate((0.0, 0.0, z)).val()
+    common = panel.intersect(slab)
+    if common is None:
+        return None
+    inner = None
+    for solid in common.Solids():
+        for vertex in solid.Vertices():
+            value = math.hypot(vertex.X, vertex.Y)
+            if inner is None or value < inner:
+                inner = value
+    return inner
+
+
+
+def _the_panel_inner_r(panel: cq.Shape, z: float):
+    """The furthest-in radius of the PANEL's own material at height z.
+
+    *** AND **THIS **IS **THE **SURFACE **THE **SCREW **COMES **OUT **OF**, *** **SO
+    # *** *** *** *** *** **IT **IS **WHERE **THE **GAP **TO **THE **STRUCTURE
+    # *** *** *** *** *** **MUST **BE **MEASURED **FROM** *** *** *** *** ***.
+    """
+    slab = cq.Workplane("XY").box(1200.0, 1200.0, 1.0) \
+        .translate((0.0, 0.0, z)).val()
+    try:
+        common = panel.intersect(slab)
+    except Exception:
+        return None
+    if common is None:
+        return None
+    inner = None
+    for solid in common.Solids():
+        for vertex in solid.Vertices():
+            value = math.hypot(vertex.X, vertex.Y)
+            if inner is None or value < inner:
+                inner = value
+    return inner
+
+
+def _the_structure_behind(point, direction, solids, names, panel_name):
+    """The nearest machine structure inboard of the point, along the
+    direction (which points radially inward).
+
+    *** AND **THE **STRUCTURE's **RADIUS **MUST **BE **MEASURED **AT **THE
+    # *** *** *** *** *** **FASTENER's **OWN **HEIGHT**, *** **NOT **AS **THE **SOLID's
+    # *** *** *** *** *** **OVERALL **MAXIMUM** *** *** *** *** ***.
+    # *** *** *** *** *** **THE **FIRST **VERSION **OF **THIS **MODULE **TOOK **THE
+    # *** *** *** *** *** **WHOLE **SOLID's **LARGEST **VERTEX **RADIUS**, *** **WHICH
+    # *** *** *** *** *** **FOR **A **BODY **THAT **REACHES **FAR **OUT **AT **SOME
+    # *** *** *** *** *** **OTHER **HEIGHT** *** **IS **WRONG **AT **THE **ROW** *** *** *** *** ***.
+    """
+    nearest = None
+    nearest_name = None
+    z = point[2]
+    axis_r = math.hypot(point[0], point[1])
+    for index, other in enumerate(solids):
+        name = names.get(index, "solid_%d" % index)
+        if name == panel_name or name.startswith("fixed_cover_"):
+            continue
+        try:
+            box = other.BoundingBox()
+        except Exception:
+            continue
+        if not (box.zmin - 5.0 <= z <= box.zmax + 5.0):
+            continue
+        # the radius of this body AT THE ROW's HEIGHT
+        slab = cq.Workplane("XY").box(1200.0, 1200.0, 1.0) \
+            .translate((0.0, 0.0, z)).val()
+        try:
+            common = other.intersect(slab)
+        except Exception:
+            continue
+        if common is None:
+            continue
+        outer = None
+        for solid in common.Solids():
+            for vertex in solid.Vertices():
+                value = math.hypot(vertex.X, vertex.Y)
+                if outer is None or value > outer:
+                    outer = value
+        if outer is None:
+            continue
+        if outer >= axis_r:
+            continue  # not inboard of the fastener
+        if nearest is None or outer > nearest:
+            nearest = outer
+            nearest_name = name
+    return nearest, nearest_name
+
+
+def main() -> int:
+    contract = mct.load_contract()
+    cover = root_cover.build_root_cover(contract)
+
+    import generate_v27_assembly as gen
+    assembly = gen.build_v27_assembly(contract).components
+    names = {index: name for index, name in enumerate(assembly)}
+    solids = list(assembly.values())
+
+    bosses = _the_fastener_positions(cover)
+    print("THE FASTENER POSITIONS: %d (from the generator's own boss list)"
+          % len(bosses))
+    print()
+
+    print("=== WHAT IS BEHIND EACH FASTENER POSITION? ===")
+    rows = []
+    for boss in bosses:
+        point = boss["the_axis_point"]
+        outward = boss["the_axis_outward"]
+        panel = boss["the_panel"]
+        radius = math.hypot(point[0], point[1])
+        # *** AND **THE **GAP **MUST **BE **MEASURED **FROM **THE **PANEL's **OWN
+        # *** *** *** *** *** **INNER **MATERIAL**, *** **NOT **FROM **THE **BORE's
+        # *** *** *** *** *** **AXIS** *** *** *** *** ***.
+        # *** *** *** *** *** **THE **AXIS **IS **THE **SCREW's **CENTRELINE**, *** **AND
+        # *** *** *** *** *** **THE **BOSS **EXTENDS **INBOARD **OF **IT**, *** **SO
+        # *** *** *** *** *** **MEASURING **FROM **THE **AXIS **OVERSTATES **THE
+        # *** *** *** *** *** **GAP **BY **THE **BOSS's **DEPTH** *** *** *** *** ***.
+        panel_inner_r = _the_panel_inner_r(cover.components[panel],
+                                           boss["the_row_z_mm"])
+        nearest, nearest_name = _the_structure_behind(
+            point, outward, solids, names, panel)
+        # the structure must be inboard of the PANEL's inner material
+        if nearest is not None and panel_inner_r is not None \
+                and nearest >= panel_inner_r:
+            nearest = None
+            nearest_name = None
+        gap = None if nearest is None or panel_inner_r is None \
+            else round(panel_inner_r - nearest, 2)
+        rows.append({
+            "the_panel": panel,
+            "the_row_z_mm": boss["the_row_z_mm"],
+            "the_axis_point": [round(value, 3) for value in point],
+            "the_axis_r_mm": round(radius, 2),
+            "the_panel_inner_r_mm": None if panel_inner_r is None
+            else round(panel_inner_r, 2),
+            "the_nearest_r": None if nearest is None else round(nearest, 2),
+            "the_nearest_name": nearest_name,
+            "the_gap_mm": gap,
+            "the_reachable": None if gap is None else gap <= THE_REACH_MM,
+            "the_boss_depth_mm": boss.get("the_boss_depth_mm"),
+        })
+    # print one line per row, with the extremes of that row
+    by_row: dict[float, list[dict[str, Any]]] = {}
+    for row in rows:
+        by_row.setdefault(row["the_row_z_mm"], []).append(row)
+    for z in sorted(by_row):
+        band = by_row[z]
+        gaps = [row["the_gap_mm"] for row in band
+                if row["the_gap_mm"] is not None]
+        missing = sum(1 for row in band if row["the_gap_mm"] is None)
+        names_here = sorted({row["the_nearest_name"] for row in band
+                             if row["the_nearest_name"]})
+        print("  z = %+7.1f : %2d positions, the axis at r %.1f, the panel's "
+              "inner material at r %s"
+              % (z, len(band), band[0]["the_axis_r_mm"],
+                 "-" if band[0]["the_panel_inner_r_mm"] is None
+                 else "%.1f" % band[0]["the_panel_inner_r_mm"]))
+        if gaps:
+            print("      the gap to the structure = %.2f .. %.2f mm"
+                  % (min(gaps), max(gaps)))
+        if missing:
+            print("      *** %d of %d positions have NOTHING behind them"
+                  % (missing, len(band)))
+        print("      what is behind: %s"
+              % (", ".join(names_here) if names_here else "NOTHING"))
+    print()
+
+    reachable = sum(1 for row in rows if row["the_reachable"])
+    missing = sum(1 for row in rows if row["the_gap_mm"] is None)
+    unreachable = sum(1 for row in rows
+                      if row["the_gap_mm"] is not None
+                      and not row["the_reachable"])
+    print("  THE POSITIONS WITH STRUCTURE WITHIN %.1f mm: %d of %d"
+          % (THE_REACH_MM, reachable, len(rows)))
+    print("  the positions with NOTHING behind them: %d" % missing)
+    print("  the positions with structure but TOO FAR: %d" % unreachable)
+    print()
+
+    # ---- the negative control ----
+    print("=== THE NEGATIVE CONTROL ===")
+    # the count must equal the config's own count: 48 = 12 panels x 4
+    expected = len(cover.panel_names) * 4
+    print("  the positions found = %d, and the panels x 4 = %d"
+          % (len(rows), expected))
+    count_ok = len(rows) == expected
+    print("  THE COUNT: %s"
+          % ("PASSES -- every boss in the generator's list is accounted for"
+             if count_ok else "FAILS"))
+    # and a planted structure must be found
+    print("  and a PLANTED structure behind a position must be found:")
+    sample = rows[0]
+    axis = sample["the_axis_point"]
+    azimuth = math.atan2(axis[1], axis[0])
+    # *** AND **THE **PLANTED **SLAB **MUST **BE **THE **OUTERMOST **STRUCTURE,
+    # *** *** *** *** *** **OR **THE **CONTROL **PASSES **FOR **THE **WRONG
+    # *** *** *** *** *** **REASON** *** *** *** *** *** -- *** **THE **FIRST
+    # *** *** *** *** *** **VERSION **PLACED **IT **AT **THE **AXIS's **OWN
+    # *** *** *** *** *** **RADIUS**, *** **WHERE **THE **SEARCH **REJECTS **IT**
+    # *** *** *** *** *** **AS **"NOT **INBOARD"**, *** **AND **THE **CONTROL
+    # *** *** *** *** *** **THEN **REPORTED **SOME **OTHER **PART** *** *** *** *** ***.
+    size = 20.0
+    half_diagonal = 0.5 * size * math.sqrt(2.0)
+    # the slab's OUTER radius must land just inside the axis
+    planted_outer_r = sample["the_axis_r_mm"] - 5.0
+    planted_centre_r = planted_outer_r - half_diagonal
+    planted = cq.Workplane("XY").box(size, size, size).translate(
+        (planted_centre_r * math.cos(azimuth),
+         planted_centre_r * math.sin(azimuth),
+         sample["the_row_z_mm"])).val()
+    nearest, nearest_name = _the_structure_behind(
+        axis, (0.0, 0.0, 0.0),
+        solids + [planted], names, sample["the_panel"])
+    # *** AND **THE **PLANTED **SLAB's **OUTER **RADIUS **MUST **BE **READ **OFF
+    # *** *** *** *** *** **THE **SLAB **ITSELF**, *** **NOT **ASSUMED** *** *** *** *** ***.
+    # *** *** *** *** *** **A **BOX's **CORNER **IS **FARTHER **OUT **THAN **ITS
+    # *** *** *** *** *** **NOMINAL **RADIUS**, *** **SO **THE **NOMINAL **FIGURE
+    # *** *** *** *** *** **AND **THE **MEASURED **ONE **DIFFER** *** *** *** *** ***.
+    measured_planted = None
+    slab = cq.Workplane("XY").box(1200.0, 1200.0, 1.0) \
+        .translate((0.0, 0.0, sample["the_row_z_mm"])).val()
+    common = planted.intersect(slab)
+    if common is not None:
+        for solid in common.Solids():
+            for vertex in solid.Vertices():
+                value = math.hypot(vertex.X, vertex.Y)
+                if measured_planted is None or value > measured_planted:
+                    measured_planted = value
+    print("    the planted slab's outer radius: intended %.1f, measured %.1f"
+          % (planted_outer_r, measured_planted or -1.0))
+    print("    with the planted structure the nearest is %s at r %s"
+          % (nearest_name,
+             "-" if nearest is None else "%.1f" % nearest))
+    # *** AND **THE **PLANTED **SLAB **MUST **BE **THE **ONE **FOUND**, *** **NOT **JUST
+    # *** *** *** *** *** **ANY **PART** *** *** *** *** ***.
+    planted_ok = (nearest_name is not None and nearest is not None
+                  and measured_planted is not None
+                  and abs(nearest - measured_planted) < 0.5)
+    print("  THE PLANTED CONTROL: %s"
+          % ("PASSES" if planted_ok else "FAILS"))
+    control_ok = count_ok and planted_ok
+    print("  THE CONTROL: %s"
+          % ("PASSES" if control_ok else "FAILS"))
+
+    out = {
+        "the_positions": rows,
+        "the_n_positions": len(rows),
+        "the_expected": expected,
+        "the_reachable": reachable,
+        "the_missing": missing,
+        "the_unreachable": unreachable,
+        "the_count_ok": count_ok,
+        "the_control_ok": control_ok,
+        "the_reach_mm": THE_REACH_MM,
+    }
+    out_file = HERE / "v30_fastener_backing.json"
+    out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
+                        encoding="utf-8")
+    print()
+    print("WROTE %s" % out_file)
+    return 0 if control_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

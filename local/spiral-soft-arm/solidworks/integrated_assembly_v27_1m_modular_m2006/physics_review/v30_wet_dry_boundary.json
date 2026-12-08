@@ -1,0 +1,88 @@
+{
+  "the_motors": [
+    {
+      "the_motor": "removable_motor_01",
+      "the_crossings": {
+        "removable_motor_01": {
+          "the_t": [
+            0.0,
+            0.0
+          ],
+          "the_volume_mm3": 0.0
+        },
+        "fixed_common_motor_chamber": {
+          "the_t": [
+            2.41,
+            6.41
+          ],
+          "the_volume_mm3": 0.0
+        },
+        "fixed_cover_upper_panel_06": {
+          "the_t": [
+            18.35,
+            20.86
+          ],
+          "the_volume_mm3": 0.0
+        }
+      }
+    },
+    {
+      "the_motor": "removable_motor_02",
+      "the_crossings": {
+        "removable_motor_02": {
+          "the_t": [
+            0.0,
+            3.54
+          ],
+          "the_volume_mm3": 0.0
+        },
+        "fixed_common_motor_chamber": {
+          "the_t": [
+            16.82,
+            20.82
+          ],
+          "the_volume_mm3": 0.0
+        },
+        "fixed_cover_upper_panel_02": {
+          "the_t": [
+            28.49,
+            30.92
+          ],
+          "the_volume_mm3": 0.0
+        }
+      }
+    },
+    {
+      "the_motor": "removable_motor_03",
+      "the_crossings": {
+        "removable_motor_03": {
+          "the_t": [
+            -0.0,
+            15.76
+          ],
+          "the_volume_mm3": 0.1
+        },
+        "fixed_common_motor_chamber": {
+          "the_t": [
+            22.48,
+            26.48
+          ],
+          "the_volume_mm3": 0.0
+        },
+        "fixed_cover_upper_panel_04": {
+          "the_t": [
+            41.15,
+            43.7
+          ],
+          "the_volume_mm3": 0.0
+        }
+      }
+    }
+  ],
+  "the_chamber_z": [
+    -110.0,
+    -8.0
+  ],
+  "the_rows_in_span": true,
+  "the_control_ok": true
+}
