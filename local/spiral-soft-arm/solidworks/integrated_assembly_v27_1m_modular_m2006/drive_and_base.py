@@ -815,6 +815,145 @@ def build_drive_module(
     )
 
 
+def _the_machine_nut_bosses(contract: Any) -> list[dict[str, Any]]:
+    """THE **MACHINE-SIDE **NUT **BOSS's **POSITIONS**, *** **TAKEN **FROM **THE
+    **COVER's **OWN **FASTENER **LIST**.
+
+    *** AND **THE **LIST **MUST **COME **FROM **THE **GENERATOR**, *** **NOT **BE
+    # *** *** *** *** *** **RE-DERIVED **HERE**, *** **BECAUSE **THE **OFFSET **IS **A
+    # *** *** *** *** *** **STRAIGHT **OFFSET **IN **THE **PANEL's **OWN **PLANE**, *** **AND **THE
+    # *** *** *** *** *** **ONE **TRUE **SOURCE **IS **THE **GENERATOR** *** **-- **A **SECOND
+    # *** *** *** *** *** **FORMULA **FOR **THE **SAME **POSITION **IS **A **SECOND **COPY
+    # *** *** *** *** *** **OF **A **CONSTANT**, *** **AND **THAT **IS **THE **SIGNAL **TO
+    # *** *** *** *** *** **MAKE **IT **AN **IMPORT**. *** *** *** *** *** **SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    import root_cover
+
+    # *** AND **THE **ROWS **THAT **THE **WALL **CARRIES **ARE **READ **FROM **THE
+    # *** *** *** *** *** **CONFIG**, *** **NOT **HARD-CODED **HERE** *** **-- **SO **THE **v27 **AND
+    # *** *** *** *** *** **THE **v30 **CAN **DIFFER**, *** **AND **SO **THE **SOURCE **OF **TRUTH
+    # *** *** *** *** *** **IS **ONE **PLACE**.
+    _wall_rows = tuple(
+        float(value)
+        for value in contract.integration["root_cover"].get(
+            "wall_fastener_row_z_centers_mm", ())
+    )
+    _cover = root_cover.build_root_cover(contract)
+    out: list[dict[str, Any]] = []
+    for _axis in _cover.wall_fastener_axes:
+        _z = float(_axis["the_row_z_mm"])
+        if _z not in _wall_rows:
+            continue
+        _point = _axis["the_axis_point"]
+        _outward = _axis["the_axis_outward"]
+        _length = math.hypot(_outward[0], _outward[1])
+        _inward = (-_outward[0] / _length, -_outward[1] / _length, 0.0)
+        out.append({
+            "the_azimuth_deg": math.degrees(math.atan2(_point[1], _point[0])),
+            "the_z_mm": _z,
+            "the_panel": _axis["the_panel"],
+            "the_inward": _inward,
+            "the_axis_point": _point,
+        })
+    return out
+
+
+def _the_wall_crossing(
+    axis_point: tuple[float, float, float],
+    inward: tuple[float, float, float],
+    wall_inner_r: float,
+) -> tuple[float, float, float]:
+    """WHERE **THE **FASTENER's **AXIS **CROSSES **THE **WALL's **INNER **FACE**.
+
+    *** AND **IT **MUST **BE **SOLVED**, *** **NOT **ASSUMED**, *** **BECAUSE **THE
+    # *** *** *** *** *** **FASTENER **AXIS **IS **NOT **RADIAL** *** **-- **THE **COVER's
+    # *** *** *** *** *** **FACE **IS **SLOPED**, *** **SO **THE **NORMAL **TILTS **OUT OF
+    # *** *** *** *** *** **THE **PLANE**, *** **AND **THE **NUT **MUST **BE **ON **THE **SCREW's
+    # *** *** *** *** *** **OWN **AXIS** *** **OR **THE **SCREW **ENTERs **THE **NUT **AT **AN
+    # *** *** *** *** *** **ANGLE**. *** *** *** *** ***
+    """
+    px, py, pz = axis_point
+    dx, dy, dz = inward
+    a = dx * dx + dy * dy
+    b = 2.0 * (px * dx + py * dy)
+    c = px * px + py * py - wall_inner_r * wall_inner_r
+    if abs(a) < 1.0e-12:
+        raise ValueError("the fastener axis does not point radially")
+    disc = b * b - 4.0 * a * c
+    if disc < 0.0:
+        raise ValueError("the fastener axis misses the wall's inner face")
+    root = math.sqrt(disc)
+    candidates = sorted(
+        ((-b - root) / (2.0 * a), (-b + root) / (2.0 * a)))
+    for t in candidates:
+        if t <= 0.0:
+            continue
+        return (px + dx * t, py + dy * t, pz + dz * t)
+    raise ValueError("the fastener axis does not reach the wall's inner face")
+
+
+def _the_machine_nut_boss(
+    azimuth_deg: float,
+    z_mm: float,
+    wall_inner_r: float,
+    wall_outer_r: float,
+    axis_point: tuple[float, float, float] | None = None,
+    inward: tuple[float, float, float] | None = None,
+) -> cq.Shape:
+    """THE **MACHINE-SIDE **NUT **BOSS**: *** **A **TUBE **STANDING **ON **THE **WALL's
+    **INNER **FACE**, *** **WITH **A **HEXAGONAL **POCKET **FOR **THE **M3 **NYLON
+    **LOCK **NUT**.
+
+    *** *** *** *** *** AND **THE **POCKET **IS **A **HEXAGON** *** **AND **NOT **A **CYLINDER**,
+    # *** *** *** *** *** **BECAUSE **A **CYLINDER **WOULD **LET **THE **NUT **TURN** *** **-- **AND
+    # *** *** *** *** *** **THE **NUT **IS **WHAT **BLOCKS **THE **HOLE**. *** *** *** *** *** **AND
+    # *** *** *** *** *** **THE **NUT **IS **HELD **TRANSVERSELY**, *** **BY **THE **POCKET's **OWN
+    # *** *** *** *** *** **SIX **FLATS**, *** **NOT **AXIALLY**. *** *** *** *** *** **SEE
+    # *** *** *** *** *** [[the-nut-trap-is-measured-and-its-control-fires]].
+    """
+    _radial = (math.cos(math.radians(azimuth_deg)),
+               math.sin(math.radians(azimuth_deg)), 0.0)
+    if inward is None:
+        _inward = (-_radial[0], -_radial[1], 0.0)
+        _root = (wall_inner_r * _radial[0], wall_inner_r * _radial[1], z_mm)
+    else:
+        _inward = inward
+        if axis_point is None:
+            raise ValueError("the axis point is needed with the inward direction")
+        _root = _the_wall_crossing(axis_point, _inward, wall_inner_r)
+    _overlap = 0.6
+    # *** AND **THE **DEPTH **IS **A **MEASUREMENT**, *** **NOT **A **CHOICE** *** **-- **THE
+    # *** *** *** *** *** **BOSS **STANDS **IN **TO **THE **MOTOR's **SPACE**, *** **AND **THE
+    # *** *** *** *** *** **DEEPER **IT **IS**, *** **THE **CLOSER **IT **COMES**. *** *** *** *** *** **THE
+    # *** *** *** *** *** **SWEPT **WINDOW **IS **2.80 … 4.00 mm** *** *** *** *** *** (*** 4.50 mm
+    # *** *** *** *** *** **ALREADY **TOUCHES **A **MOTOR **BY **0.27 mm³** *** *** *** *** ***), *** *** *** *** *** **AND
+    # *** *** *** *** *** **THE **NUT **IS **2.4 mm **THICK**, *** **SO **THE **POCKET **CANNOT **BE
+    # *** *** *** *** *** **SHALLOWER **THAN **2.8 mm**. *** *** *** *** *** **SEE
+    # *** *** *** *** *** `physics_review/v30_boss_depth.py`.
+    _depth = 3.6
+    _boss = cq.Solid.makeCylinder(
+        5.0, _depth + _overlap, cq.Vector(*_root), cq.Vector(*_inward))
+    # *** AND **THE **HEX **POCKET **IS **CUT **FROM **THE **WALL's **INNER **FACE
+    # *** *** *** *** *** **INWARD**, *** **AND **IT **IS **0.11 mm **WIDER **ACROSS
+    # *** *** *** *** *** **CORNERS **THAN **THE **NUT**, *** **SO **THE **NUT **SLIDES **IN**.
+    _hex_circumradius = (5.5 + 0.2) / 2.0 / math.cos(math.radians(30.0))
+    _pocket_plane = cq.Plane(
+        origin=cq.Vector(_root[0] + _inward[0] * _overlap,
+                          _root[1] + _inward[1] * _overlap,
+                          _root[2] + _inward[2] * _overlap),
+        xDir=cq.Vector(-_radial[1], _radial[0], 0.0),
+        normal=cq.Vector(*_inward),
+    )
+    _pocket = (
+        cq.Workplane(_pocket_plane)
+        .polygon(6, diameter=_hex_circumradius * 2.0)
+        .extrude(2.4 + 0.4)
+        .val()
+    )
+    return _boss.cut(_pocket).clean()
+
+
 def build_fixed_base(
     contract: Any, root: Any, axes: Sequence[DriveAxis] | None = None
 ) -> FixedBaseResult:
@@ -868,6 +1007,42 @@ def build_fixed_base(
     components["fixed_common_motor_chamber"] = cq.Compound.makeCompound(
         [outer_shell, inner_shell]
     )
+    # *** (2026-12-09) *** AND **THE **MACHINE-SIDE **NUT **BOSSES** *** **-- **THE **PIECE
+    # *** *** *** *** *** **THAT **MAKES **THE **COVER **FASTENED **TO **THE **MACHINE** *** *** *** *** ***.
+    # *** *** *** *** *** **THE **CHAMBER **IS **THE **MOTOR's **DRY/DRY **BOUNDARY**, *** **AND **A **SCREW
+    # *** *** *** *** *** **THAT **GOES **THROUGH **IT **IS **A **HOLE **IN **THAT **BOUNDARY** *** **-- **UNLESS
+    # *** *** *** *** *** **SOMETHING **FILLS **IT**. *** **THE **M3 **NYLON **LOCK **NUT **IS **THAT
+    # *** *** *** *** *** **SOMETHING**: *** **ITS **THREADED **BORE **IS **2.9 mm **AND **THE **SCREW **IS
+    # *** *** *** *** *** **3.0 mm**, *** **SO **THE **SCREW **CANNOT **PASS **THROUGH **THE **NUT** *** **-- **IT
+    # *** *** *** *** *** **MUST **ENTER **THE **NUT's **MOUTH**, *** **AND **SO **THE **NUT **BLOCKS **THE
+    # *** *** *** *** *** **HOLE**. *** **AND **THE **NUT **SITS **ON **THE **DRY **SIDE**, *** **SO **THE
+    # *** *** *** *** *** **BOSS **IS **IN **THE **DRY **REGION**.
+    # *** *** *** *** *** AND **THE **BOSS's **POSITION **COMES **FROM **THE **COVER's **OWN **FASTENER
+    # *** *** *** *** *** **LAYOUT**, *** **SO **THE **TWO **MUST **BE **BUILT **FROM **ONE **SOURCE **OF
+    # *** *** *** *** *** **TRUTH** *** **-- **AND **THE **OFFSET **IS **A **STRAIGHT **OFFSET **IN **THE
+    # *** *** *** *** *** **PANEL's **OWN **PLANE**, *** **NOT **AN **ARC **OFFSET **ON **A **CIRCLE**.
+    # *** *** *** *** *** **SEE `physics_review/v30_offset_sweep.py` **AND
+    # *** *** *** *** *** [[the-middle-row-fastener-needs-no-offset-change]].
+    _wall_bosses = _the_machine_nut_bosses(contract)
+    if _wall_bosses:
+        _boss_solids = []
+        for _boss in _wall_bosses:
+            _boss_solids.append(
+                _the_machine_nut_boss(
+                    float(_boss["the_azimuth_deg"]),
+                    float(_boss["the_z_mm"]),
+                    _chamber_inner_r,
+                    _chamber_outer_r,
+                    axis_point=_boss["the_axis_point"],
+                    inward=_boss["the_inward"],
+                )
+            )
+        components["fixed_common_motor_chamber"] = cq.Compound.makeCompound(
+            [outer_shell, inner_shell] + _boss_solids
+        )
+        components["fixed_motor_chamber_nut_bosses"] = cq.Compound.makeCompound(
+            _boss_solids
+        )
     # *** (2026-12-05) *** AND *** **THE FIXED **SEAT **AND **THE **FIXED
     # *** *** **SOCKETS **MOVE **WITH **THE PLATE** *** *** *** *** ***: *** *** **THEY
     # *** *** **ARE **THE FIXED **HALF **OF **THE **PLATE's **LOCATING **SCHEME**

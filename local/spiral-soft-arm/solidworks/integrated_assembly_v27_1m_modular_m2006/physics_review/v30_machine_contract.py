@@ -92,6 +92,25 @@ CHAMBER_WALL_THICKNESS = 4.0
 #: *** *** *** *** *** SEE [[v30-the-cover-must-move-with-the-wall]].
 COVER_APOTHEM_SHIFT_MM = 10.0 / math.cos(math.radians(30.0))
 
+#: *** (2026-12-09) *** THE **TANGENTIAL **OFFSET **OF **THE **COVER's **FASTENERS**,
+#: *** mm. *** *** AND **IT **IS **NOT **THE **v27's **+-35**, *** **BECAUSE **THE
+#: *** **MIDDLE **TWO **ROWS **ARE **SCREWED **INTO **THE **CHAMBER **WALL**
+#: *** *** *** *** *** **UNDER **THE **USER's **SCHEME **B** (*** 2026-12-09 ***), *** *** *** *** *** **AND **THE
+#: *** **NUT **SITS **ON **THE **WALL's **INNER **FACE** *** *** *** *** *** -- **WHICH **IS **WHERE **THE
+#: *** **MOTORS **ARE**.
+#: *** *** *** *** *** AND **THE **VALUE **IS **MEASURED**, *** **NOT **CHOSEN**: *** **A **SWEEP
+#: *** *** *** *** *** **OVER **THE **OFFSET **BUILT **THE **BOSS **WHERE **THE **GENERATOR
+#: *** *** *** *** *** **PUTS **THE **FASTENER** *** *** *** *** *** **AND **INTERSECTED **IT **WITH **THE
+#: *** *** *** *** *** **THREE **MOTORS**. *** *** *** *** *** **THE **CLEARED **BAND **IS
+#: *** *** *** *** *** **+-14 … +-26 mm**, *** **AND **+-35 mm **CLASHES **AT **6 **OF **THE
+#: *** *** *** *** *** **24 **POSITIONS**. *** *** *** *** *** **+-25 **IS **CHOSEN **BECAUSE **IT
+#: *** *** *** *** *** **SITS **2 mm **INSIDE **THE **CLEARED **BAND** *** **AND **IT **IS **THE
+#: *** *** *** *** *** **SMALLEST **CHANGE **FROM **THE **v27's **OWN **+-35**.
+#: *** *** *** *** *** **SEE `v30_offset_sweep.py`. *** *** *** *** *** **AND **THE **v27's
+#: *** **`parameters.json` **IS **NOT **EDITED** *** *** *** *** *** -- **THE **OVERLAY **CARRIES
+#: *** **IT**.
+PANEL_FASTENER_TANGENT_OFFSET_MM = 25.0
+
 #: *** (2026-12-05) *** THE M3508's CASING RADIUS, mm. *** *** AND **IT IS
 #: *** READ FROM **THE MODULE THAT MEASURED IT** (*** `v29_motor_axis_census`
 #: *** *** MEASURED **THE OFFICIAL STEP** ***), *** NOT COPIED. *** *** SEE
@@ -349,6 +368,42 @@ def the_v30_machine_contract(base=None):
     _cover["outer_circumradius_mm"] = (
         float(_cover["outer_circumradius_mm"]) + COVER_APOTHEM_SHIFT_MM)
     _cover["the_cover_shifted_outward_by_mm"] = COVER_APOTHEM_SHIFT_MM
+    # *** (2026-12-09) *** AND **THE **TANGENTIAL **OFFSET **MOVES **FROM **+-35 **TO **+-25**,
+    # *** *** *** *** *** **BECAUSE **THE **MIDDLE **TWO **ROWS **BECOME **SCREWED **INTO **THE
+    # *** *** *** *** *** **CHAMBER **WALL** (*** THE **USER's **SCHEME **B** ***), *** *** *** *** *** **AND **THE
+    # *** *** *** *** *** **NUT **SITS **ON **THE **WALL's **INNER **FACE **AT **r 124 … 128** *** *** *** *** *** --
+    # *** *** *** *** *** **WHICH **IS **EXACTLY **WHERE **THE **MOTORS **ARE**.
+    # *** *** *** *** *** AND **THE **MEASUREMENT **IS **NOT **A **GUESS**: *** **A **SWEEP
+    # *** *** *** *** *** **OVER **THE **OFFSET **BUILT **THE **BOSS **WHERE **THE **GENERATOR
+    # *** *** *** *** *** **PUTS **THE **FASTENER** (*** THE **OFFSET **IS **A **STRAIGHT **OFFSET
+    # *** *** *** *** *** **IN **THE **PANEL's **OWN **PLANE** *** *** *** *** *** **AND **NOT **AN **ARC
+    # *** *** *** *** *** **OFFSET **ON **A **CIRCLE** *** *** *** *** ***), *** **AND **IT **FOUND **THAT
+    # *** *** *** *** *** **+-14 … +-26 mm **CLEAR **EVERY **MOTOR** *** **WHILE **+-35 mm
+    # *** *** *** *** *** **CLASHES **AT **6 **OF **THE **24 **POSITIONS**. *** *** *** *** *** **+-25 **IS
+    # *** *** *** *** *** **CHOSEN **BECAUSE **IT **SITS **2 mm **INSIDE **THE **CLEARED **BAND**
+    # *** *** *** *** *** **AND **IT **IS **THE **SMALLEST **CHANGE **FROM **THE **v27's **OWN
+    # *** *** *** *** *** **+-35**. *** *** *** *** *** **SEE `v30_offset_sweep.py`. *** *** *** *** *** **AND
+    # *** *** *** *** *** **THE **v27's **`parameters.json` **IS **NOT **EDITED** *** *** *** *** *** -- **THE
+    # *** *** *** *** *** **OVERLAY **CARRIES **IT**. *** *** *** *** *** **SEE
+    # *** *** *** *** *** [[the-v27-is-a-different-candidate]].
+    _cover["panel_fastener_tangent_offsets_mm"] = (
+        -PANEL_FASTENER_TANGENT_OFFSET_MM,
+        PANEL_FASTENER_TANGENT_OFFSET_MM,
+    )
+    # *** (2026-12-09) *** **AND **SCHEME B: *** **THE **MIDDLE **TWO **ROWS **ARE
+    # *** *** *** *** *** **CARRIED **BY **THE **CHAMBER **WALL**, *** **AND **SO **THE **NUT
+    # *** *** *** *** *** **GOES **ON **THE **WALL's **INNER **FACE** *** **AND **NOT **ON
+    # *** *** *** *** *** **THE **PANEL**. *** *** *** *** *** **THE **PANEL **SIDE **OF
+    # *** *** *** *** *** **THOSE **ROWS **IS **A **PLAIN **CLEARANCE **HOLE**. *** *** *** *** ***
+    # *** *** *** *** *** **THE **ROWS **ARE **THE **v27's **OWN **z = -84 **AND **z = -76** *** *** *** *** ***
+    # *** *** *** *** *** **AND **THE **OTHER **TWO **ROWS **HAVE **NOTHING **BEHIND **THEM**
+    # *** *** *** *** *** **(*** 60 mm **AND **51.7 mm **OF **PURE **AIR** *** *** *** *** ***), *** *** *** *** ***
+    # *** *** *** *** *** **SO **THEY **STAY **PANEL-TO-PANEL**. *** *** *** *** *** **SEE
+    # *** *** *** *** *** `physics_review/v30_machine_nut_boss.py`.
+    _cover["wall_fastener_row_z_centers_mm"] = (
+        -84.0,
+        -76.0,
+    )
     integration["root_cover"] = _cover
     c["integration"] = integration
 

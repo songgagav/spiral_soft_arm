@@ -219,6 +219,10 @@ class RootCoverResult:
     nut_shoulder_thickness_mm: float
     nut_through_diameter_mm: float
     nut_bosses: list
+    #: *** (2026-12-09) *** **AND **THE **FASTENERS **THAT **THE **CHAMBER **WALL
+    #: *** **CARRIES** *** **-- **THEIR **AXES**, *** **SO **THE **WALL-SIDE **NUT **BOSS
+    #: *** **CAN **BE **BUILT **WITHOUT **RE-DERIVING **THE **POSITION**.
+    wall_fastener_axes: list
     root_guard_name: str
     nominal_profile_circumdiameter_mm: float
     actual_panel_max_radial_diameter_mm: float
@@ -565,6 +569,39 @@ def _the_material_end(panel, axis_point, axis_direction,
     return max(depths)
 
 
+def _the_fastener_axis(
+    normal_deg: float,
+    base_face_apothem_mm: float,
+    tangent_offset_mm: float,
+    z_mm: float,
+    face_slope: float,
+    rib_surface_offset_mm: float,
+) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
+    """THE **FASTENER's **AXIS** *** **AND **ITS **OUTWARD **NORMAL** *** **-- **THE **ONE
+    **PLACE **THAT **KNOWS **WHERE **A **COVER **FASTENER **IS**.
+
+    *** *** *** *** *** AND **THIS **IS **A **FUNCTION **BECAUSE **THE **POSITION **IS **NOW
+    # *** *** *** *** *** **NEEDED **IN **TWO **PLACES**: *** **THE **PANEL-SIDE **NUT **TRAP**
+    # *** *** *** *** *** **AND **THE **WALL-SIDE **NUT **BOSS** *** **-- **AND **TWO **COPIES
+    # *** *** *** *** *** **OF **A **GEOMETRIC **POSITION **IS **THE **SIGNAL **TO **MAKE **IT
+    # *** *** *** *** *** **AN **IMPORT**. *** *** *** *** *** **SEE
+    # *** *** *** *** *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
+    """
+    radial = _unit(normal_deg)
+    tangent_tuple = _unit(normal_deg + 90.0)
+    outward_normal = _surface_outward_normal(normal_deg, face_slope)
+    face_point = (
+        base_face_apothem_mm * radial[0] + tangent_offset_mm * tangent_tuple[0],
+        base_face_apothem_mm * radial[1] + tangent_offset_mm * tangent_tuple[1],
+        z_mm,
+    )
+    start = rib_surface_offset_mm + 0.1
+    axis_point = (face_point[0] + outward_normal.x * start,
+                  face_point[1] + outward_normal.y * start,
+                  face_point[2] + outward_normal.z * start)
+    return axis_point, (outward_normal.x, outward_normal.y, outward_normal.z)
+
+
 def _the_nut_boss(
     panel: cq.Shape,
     normal_deg: float,
@@ -636,15 +673,14 @@ def _the_nut_boss(
     inward = (-outward_normal.x, -outward_normal.y, -outward_normal.z)
     # *** AND **THE **HOLE's **AXIS **IS **THE **ONE **THE **SOURCE **DRILLED** *** *** *** *** ***,
     # *** **AND **IT **STARTS **0.1 mm **OUTSIDE **THE **SURFACE** *** *** *** *** ***.
-    face_point = (
-        base_face_apothem_mm * radial[0] + tangent_offset_mm * tangent_tuple[0],
-        base_face_apothem_mm * radial[1] + tangent_offset_mm * tangent_tuple[1],
+    axis_point, _outward = _the_fastener_axis(
+        normal_deg,
+        base_face_apothem_mm,
+        tangent_offset_mm,
         z_mm,
+        face_slope,
+        rib_surface_offset_mm,
     )
-    start = rib_surface_offset_mm + 0.1
-    axis_point = (face_point[0] + outward_normal.x * start,
-                  face_point[1] + outward_normal.y * start,
-                  face_point[2] + outward_normal.z * start)
     # *** AND **THE **PANEL's **INNER **FACE **IS **MEASURED **ON **THE **BUILT **PANEL** *** *** *** *** ***.
     inner_face_t = _the_material_end(panel, axis_point, inward, 2.75)
     if inner_face_t is None:
@@ -888,6 +924,31 @@ def build_root_cover(contract: Any, with_boss: bool = True,
     )
     if len(boss_depths) != len(fastener_row_centers):
         raise ValueError("the insert boss depth list must have one entry per fastener row")
+    # *** (2026-12-09) *** **AND **SCHEME B: *** **THE **ROWS **THAT **THE **CHAMBER **WALL
+    # *** *** *** *** *** **CARRIES** *** **-- **THE **NUT **IS **ON **THE **WALL's **INNER
+    # *** *** *** *** *** **FACE**, *** **AND **NOT **ON **THE **PANEL** *** *** *** *** ***. *** *** *** *** ***
+    # *** *** *** *** *** **AND **SO **THOSE **ROWS **MUST **NOT **ALSO **GET **A **PANEL-SIDE
+    # *** *** *** *** *** **NUT **TRAP** *** **-- **ONE **SCREW, **TWO **NUTS, **IS **NOT **A
+    # *** *** *** *** *** **JOINT** *** **AND **IT **IS **NOT **WHAT **THE **DRAWING **SAYS**.
+    # *** *** *** *** *** **THE **PANEL **SIDE **OF **THOSE **ROWS **IS **A **PLAIN **CLEARANCE
+    # *** *** *** *** *** **HOLE**, *** **AND **THE **SCREW **RUNS **THROUGH **THE **PANEL,
+    # *** *** *** *** *** **THROUGH **THE **WALL, **AND **INTO **THE **WALL-SIDE **NUT**.
+    # *** *** *** *** *** **THE **ROWS **ARE **READ **FROM **THE **CONFIG**, *** **NOT **HARD-
+    # *** *** *** *** *** **CODED**, *** **SO **THE **v27 **AND **THE **v30 **CAN **DIFFER**.
+    # *** *** *** *** *** **SEE **[[the-middle-row-fastener-needs-no-offset-change]] **AND
+    # *** *** *** *** *** **SEE `physics_review/v30_machine_nut_boss.py`.
+    wall_carried_rows = tuple(
+        float(value)
+        for value in cfg.get("wall_fastener_row_z_centers_mm", ())
+    )
+    unknown_wall_rows = [
+        value for value in wall_carried_rows
+        if value not in fastener_row_centers
+    ]
+    if unknown_wall_rows:
+        raise ValueError(
+            "the wall-carried fastener rows %s are not cover fastener rows"
+            % (unknown_wall_rows,))
     boss_gusset = (
         float(cfg.get("insert_boss_gusset_thickness_mm", 2.0)),
         float(cfg.get("insert_boss_gusset_length_mm", 5.0)),
@@ -1289,6 +1350,10 @@ def build_root_cover(contract: Any, with_boss: bool = True,
     # *** *** *** *** *** **THE **ROW** *** *** *** *** *** -- *** **SO **THE **CHECK **CAN **CROSS-CHECK
     # *** *** *** *** *** **ITS **OWN **PROFILE **AGAINST **THE **CONSTRUCTION** *** *** *** *** ***.
     nut_bosses = []
+    #: *** (2026-12-09) *** **AND **THE **WALL-CARRIED **FASTENER's **AXES** *** **-- **THE
+    #: *** **SINGLE **SOURCE **OF **THE **POSITION** *** **FOR **THE **WALL-SIDE **NUT **BOSS**.
+    wall_fastener_axes = []
+    wall_carried_fastener_count = 0
     for index, (row_z, band_z0, band_z1) in enumerate(fastener_specs, start=1):
         frame_inner_radii = (radius_at(band_z0), radius_at(band_z1))
         region = "lower" if index <= 2 else "upper"
@@ -1390,7 +1455,35 @@ def build_root_cover(contract: Any, with_boss: bool = True,
                 # *** *** *** *** *** **THE **CLASH **CHECK **BUILDS **THE **BASELINE **IT **COMPARES
                 # *** *** *** *** *** **AGAINST** *** *** *** *** *** -- *** **SEE
                 # *** *** *** *** *** [[the-cover-panels-bolt-to-nothing]] *** *** *** *** ***.
-                if boss_od > 0.0:
+                # *** (2026-12-09) *** **AND **THE **WALL-CARRIED **ROWS **ARE **RECORDED
+                # *** *** *** *** *** **HERE**, *** **EVEN **THOUGH **THEY **GET **NO **PANEL-SIDE
+                # *** *** *** *** *** **BOSS** *** **-- **THE **WALL-SIDE **NUT **BOSS **NEEDS
+                # *** *** *** *** *** **THE **AXIS**, *** **AND **THIS **IS **THE **ONLY **PLACE
+                # *** *** *** *** *** **THAT **KNOWS **IT**. *** *** *** *** *** **THE **POSITION
+                # *** *** *** *** *** **IS **NOT **RE-DERIVED **IN **`drive_and_base.py`**, *** **BECAUSE
+                # *** *** *** *** *** **TWO **COPIES **OF **A **POSITION **IS **THE **SIGNAL **TO
+                # *** *** *** *** *** **MAKE **IT **AN **IMPORT**.
+                if row_z in wall_carried_rows:
+                    _wall_axis_point, _wall_outward = _the_fastener_axis(
+                        normal_deg,
+                        base_face_apothem,
+                        offset,
+                        row_z,
+                        face_slope,
+                        rib_surface_offset,
+                    )
+                    wall_fastener_axes.append({
+                        "the_axis_point": tuple(
+                            round(value, 5) for value in _wall_axis_point),
+                        "the_axis_outward": tuple(
+                            round(value, 5) for value in _wall_outward),
+                        "the_panel": panel_name,
+                        "the_row_z_mm": round(row_z, 3),
+                        "the_tangent_offset_mm": offset,
+                        "the_normal_deg": normal_deg,
+                    })
+                    wall_carried_fastener_count += 1
+                if boss_od > 0.0 and row_z not in wall_carried_rows:
                     boss, bore_cutter, boss_geometry = _the_nut_boss(
                         panel,
                         normal_deg,
@@ -1683,6 +1776,7 @@ def build_root_cover(contract: Any, with_boss: bool = True,
         nut_shoulder_thickness_mm=shoulder_thickness,
         nut_through_diameter_mm=through_diameter,
         nut_bosses=nut_bosses,
+        wall_fastener_axes=wall_fastener_axes,
         root_guard_name=root_guard_name,
         nominal_profile_circumdiameter_mm=2.0 * max_outer_radius,
         actual_panel_max_radial_diameter_mm=2.0 * actual_panel_max_radius,

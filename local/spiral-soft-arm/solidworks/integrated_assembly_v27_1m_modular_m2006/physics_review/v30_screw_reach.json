@@ -1,0 +1,223 @@
+{
+  "the_rows": [
+    {
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_row_z_mm": -84.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": -76.0,
+      "the_panel_material_mm": 4.5,
+      "the_air_gap_mm": 8.18,
+      "the_wall_mm": 4.07,
+      "the_needed_mm": 17.48,
+      "the_screw_mm": 20.0
+    }
+  ],
+  "the_wall_inner_r": 138.0,
+  "the_wall_outer_r": 142.0,
+  "the_control_ok": true
+}

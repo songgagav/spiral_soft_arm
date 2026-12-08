@@ -1,0 +1,62 @@
+{
+  "the_sweep": [
+    {
+      "the_depth_mm": 2.8,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0
+    },
+    {
+      "the_depth_mm": 3.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0
+    },
+    {
+      "the_depth_mm": 3.5,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0
+    },
+    {
+      "the_depth_mm": 4.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0
+    },
+    {
+      "the_depth_mm": 4.5,
+      "the_worst_mm3": 0.268,
+      "the_n_clashing": 6
+    },
+    {
+      "the_depth_mm": 5.0,
+      "the_worst_mm3": 3.579,
+      "the_n_clashing": 6
+    },
+    {
+      "the_depth_mm": 5.5,
+      "the_worst_mm3": 11.345,
+      "the_n_clashing": 6
+    },
+    {
+      "the_depth_mm": 6.0,
+      "the_worst_mm3": 23.613,
+      "the_n_clashing": 6
+    },
+    {
+      "the_depth_mm": 6.5,
+      "the_worst_mm3": 40.144,
+      "the_n_clashing": 6
+    },
+    {
+      "the_depth_mm": 7.0,
+      "the_worst_mm3": 60.601,
+      "the_n_clashing": 6
+    },
+    {
+      "the_depth_mm": 7.5,
+      "the_worst_mm3": 84.621,
+      "the_n_clashing": 6
+    }
+  ],
+  "the_wall_inner_r": 138.0,
+  "the_nut_thickness_mm": 2.4,
+  "the_control_ok": true
+}

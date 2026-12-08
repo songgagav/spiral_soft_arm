@@ -1,0 +1,152 @@
+{
+  "the_positions": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 20.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 39.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 80.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 99.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 140.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 159.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": -159.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": -140.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": -99.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": -80.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": -39.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": -20.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_azimuth_deg": 20.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_azimuth_deg": 39.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_azimuth_deg": 80.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_azimuth_deg": 99.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_azimuth_deg": 140.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_azimuth_deg": 159.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_azimuth_deg": -159.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_azimuth_deg": -140.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_azimuth_deg": -99.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_azimuth_deg": -80.6,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_azimuth_deg": -39.4,
+      "the_clash_mm3": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_azimuth_deg": -20.6,
+      "the_clash_mm3": 0.0
+    }
+  ],
+  "the_wall_inner_r": 138.0,
+  "the_wall_outer_r": 142.0,
+  "the_n_clashing": 0,
+  "the_control_ok": true
+}
