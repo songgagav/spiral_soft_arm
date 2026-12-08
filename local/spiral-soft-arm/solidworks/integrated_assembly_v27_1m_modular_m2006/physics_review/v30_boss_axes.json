@@ -1,0 +1,235 @@
+{
+  "the_positions": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 16.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 44.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 76.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 104.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 136.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 164.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": -164.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": -136.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": -104.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": -76.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": -44.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": -16.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -84.0,
+      "the_hits": [
+        {
+          "the_name": "removable_motor_01",
+          "the_volume_mm3": 106.12
+        }
+      ]
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_azimuth_deg": 16.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_azimuth_deg": 44.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_azimuth_deg": 76.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_azimuth_deg": 104.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_azimuth_deg": 136.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_azimuth_deg": 164.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_azimuth_deg": -164.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_azimuth_deg": -136.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_azimuth_deg": -104.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_azimuth_deg": -76.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_azimuth_deg": -44.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": []
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_azimuth_deg": -16.0,
+      "the_tilt_deg": 90.0,
+      "the_inner_end_r": 124.2,
+      "the_inner_end_z": -76.0,
+      "the_hits": [
+        {
+          "the_name": "removable_motor_01",
+          "the_volume_mm3": 106.12
+        }
+      ]
+    }
+  ],
+  "the_n_clashing": 2,
+  "the_control_ok": true,
+  "the_void": true,
+  "the_void_reason": "THE **BOSS **WAS **BUILT **ON **THE **TILTED **FASTENER **AXIS**, *** **BUT **THE PANEL's **FACE **IS **SLOPED**, *** **SO **THE **BOSS **SAT **WHERE **NO **BOSS **WOULD **BE**, *** **AND **IT **REPORTED **2 **CLASHES **INSTEAD **OF **6**.",
+  "the_void_by": "v30_ray_reconcile.json"
+}

@@ -1,0 +1,86 @@
+{
+  "the_results": [
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_row_z_mm": -84.0,
+      "the_azimuth_deg": 104.0,
+      "the_normal_deg": 90.0,
+      "the_current_offset_mm": 35.0,
+      "the_shift_mm": -6.0,
+      "the_new_offset_mm": 29.0,
+      "the_new_azimuth_deg": 101.3,
+      "the_blocked_by": {
+        "removable_motor_02": 125.9
+      }
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_row_z_mm": -84.0,
+      "the_azimuth_deg": -136.0,
+      "the_normal_deg": -150.0,
+      "the_current_offset_mm": 35.0,
+      "the_shift_mm": -6.0,
+      "the_new_offset_mm": 29.0,
+      "the_new_azimuth_deg": -138.7,
+      "the_blocked_by": {
+        "removable_motor_03": 125.9
+      }
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_row_z_mm": -84.0,
+      "the_azimuth_deg": -16.0,
+      "the_normal_deg": -30.0,
+      "the_current_offset_mm": 35.0,
+      "the_shift_mm": -6.0,
+      "the_new_offset_mm": 29.0,
+      "the_new_azimuth_deg": -18.7,
+      "the_blocked_by": {
+        "removable_motor_01": 125.9
+      }
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": -76.0,
+      "the_azimuth_deg": 104.0,
+      "the_normal_deg": 90.0,
+      "the_current_offset_mm": 35.0,
+      "the_shift_mm": -6.0,
+      "the_new_offset_mm": 29.0,
+      "the_new_azimuth_deg": 101.3,
+      "the_blocked_by": {
+        "removable_motor_02": 125.9
+      }
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": -76.0,
+      "the_azimuth_deg": -136.0,
+      "the_normal_deg": -150.0,
+      "the_current_offset_mm": 35.0,
+      "the_shift_mm": -6.0,
+      "the_new_offset_mm": 29.0,
+      "the_new_azimuth_deg": -138.7,
+      "the_blocked_by": {
+        "removable_motor_03": 125.9
+      }
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": -76.0,
+      "the_azimuth_deg": -16.0,
+      "the_normal_deg": -30.0,
+      "the_current_offset_mm": 35.0,
+      "the_shift_mm": -6.0,
+      "the_new_offset_mm": 29.0,
+      "the_new_azimuth_deg": -18.7,
+      "the_blocked_by": {
+        "removable_motor_01": 125.9
+      }
+    }
+  ],
+  "the_control_ok": false,
+  "the_void": true,
+  "the_void_reason": "THE **MOTOR's **AXIS **AZIMUTH **WAS **SAMPLED **ON **A **5 deg **GRID** *** **WHILE **THE **MOTOR's **RADIAL **FOOTPRINT **IS **ABOUT **1 deg **WIDE**, *** **SO **THE **NEGATIVE **CONTROL **COULD **NOT **FIND **THE **MOTOR**.",
+  "the_void_by": "v30_ray_reconcile.json"
+}

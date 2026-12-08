@@ -1,0 +1,49 @@
+{
+  "the_motors": [
+    {
+      "the_name": "removable_motor_01",
+      "the_azimuth_deg": -13.35023176885869,
+      "the_centre_r": 125.59394889882235
+    },
+    {
+      "the_name": "removable_motor_02",
+      "the_azimuth_deg": 99.1529788632357,
+      "the_centre_r": 111.17841326317742
+    },
+    {
+      "the_name": "removable_motor_03",
+      "the_azimuth_deg": -130.06102078305855,
+      "the_centre_r": 105.52270099027096
+    }
+  ],
+  "the_best_offsets": {
+    "0.0": {
+      "the_left": null,
+      "the_right": 10.0
+    },
+    "60.0": {
+      "the_left": null,
+      "the_right": 10.0
+    },
+    "120.0": {
+      "the_left": null,
+      "the_right": 10.0
+    },
+    "180.0": {
+      "the_left": null,
+      "the_right": 10.0
+    },
+    "240.0": {
+      "the_left": null,
+      "the_right": 10.0
+    },
+    "300.0": {
+      "the_left": null,
+      "the_right": 10.0
+    }
+  },
+  "the_control_ok": false,
+  "the_void": true,
+  "the_void_reason": "THE **PANEL's **NORMAL **WAS **TAKEN **FROM **THE **FIRST **FASTENER**, *** **INSTEAD **OF **THE **MEAN **OF **THE **TWO**.",
+  "the_void_by": "v30_offset_sweep.json"
+}

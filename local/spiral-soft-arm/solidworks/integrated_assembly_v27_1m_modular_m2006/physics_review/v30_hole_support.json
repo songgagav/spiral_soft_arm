@@ -1,0 +1,442 @@
+{
+  "the_positions": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "+-35": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      },
+      "+-25": {
+        "the_counts": [
+          0,
+          0
+        ],
+        "the_worst": 0
+      }
+    }
+  ],
+  "the_current_ok": false,
+  "the_shifted_ok": false,
+  "the_control_ok": false,
+  "the_void": true,
+  "the_void_reason": "THE **SAME **WRONG **CIRCLE**, *** **AND **THE **PROBE **RING **WAS **DRAWN **ON **THE **AXIS **POINT**, *** **WHICH **IS **0.1 mm **OUTSIDE **THE **PANEL**. *** **THE **MEASUREMENT **REPORTED **NO **MATERIAL **ANYWHERE**.",
+  "the_void_by": "v30_offset_sweep.json"
+}

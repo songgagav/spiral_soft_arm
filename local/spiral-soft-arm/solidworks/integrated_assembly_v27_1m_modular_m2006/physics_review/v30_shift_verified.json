@@ -1,0 +1,563 @@
+{
+  "the_positions": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_normal_deg": 30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 16.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 18.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_normal_deg": 30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 16.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 18.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_normal_deg": 90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 103.6,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 101.3,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_normal_deg": 90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 103.6,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 101.3,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_normal_deg": 150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 136.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 138.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_normal_deg": 150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 136.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 138.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_normal_deg": -150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -136.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -138.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_normal_deg": -150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -136.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -138.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_normal_deg": -90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -103.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -101.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_normal_deg": -90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -103.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -101.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_normal_deg": -30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -16.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -18.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_normal_deg": -30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -16.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -18.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_normal_deg": 30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 16.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 18.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_normal_deg": 30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 16.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 18.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_normal_deg": 90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 103.6,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 101.3,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_normal_deg": 90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 103.6,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 101.3,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_normal_deg": 150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 136.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 138.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_normal_deg": 150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": 136.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": 163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": 138.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": 161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_normal_deg": -150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -136.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -138.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_normal_deg": -150.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -163.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -136.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -161.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -138.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_normal_deg": -90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -103.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -101.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_normal_deg": -90.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -103.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -76.4,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -101.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -78.7,
+        "the_clash_mm3": 0.0
+      },
+      "the_clash_before": 0.0,
+      "the_clash_after": 0.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_normal_deg": -30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -16.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -18.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_normal_deg": -30.0,
+      "the_+-35_neg": {
+        "the_azimuth_deg": -43.6,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-35_pos": {
+        "the_azimuth_deg": -16.4,
+        "the_clash_mm3": 89.86
+      },
+      "the_+-29_neg": {
+        "the_azimuth_deg": -41.3,
+        "the_clash_mm3": 0.0
+      },
+      "the_+-29_pos": {
+        "the_azimuth_deg": -18.7,
+        "the_clash_mm3": 14.22
+      },
+      "the_clash_before": 89.86,
+      "the_clash_after": 14.22
+    }
+  ],
+  "the_clash_before": 12,
+  "the_clash_after": 12,
+  "the_shift_mm": 6.0,
+  "the_control_ok": false,
+  "the_void": true,
+  "the_void_reason": "THE FASTENER **WAS **PLACED **ON **A **CIRCLE **OF **r 144.69**, *** **BUT **THE GENERATOR **PLACES **IT **AT **`apothem * normal + offset * tangent`**, *** **WHICH IS **A **STRAIGHT **OFFSET **IN **THE **PANEL's **OWN **PLANE**. *** **THE **CIRCLE WAS **3.4 mm **OUT **OF **PLACE**, *** **AND **SO **THE **CLEARED **WINDOW **WAS THE **WRONG **ONE**.",
+  "the_void_by": "v30_offset_sweep.json"
+}

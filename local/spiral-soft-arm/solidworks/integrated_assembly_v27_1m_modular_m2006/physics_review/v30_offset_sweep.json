@@ -1,0 +1,164 @@
+{
+  "the_sweep": [
+    {
+      "the_offset": 14.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 15.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 16.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 17.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 18.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 19.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 20.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 21.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 22.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 23.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 24.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 25.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 26.0,
+      "the_worst_mm3": 0.0,
+      "the_n_clashing": 0,
+      "the_worst_at": null
+    },
+    {
+      "the_offset": 27.0,
+      "the_worst_mm3": 0.42,
+      "the_n_clashing": 6,
+      "the_worst_at": [
+        -84.0,
+        "fixed_cover_lower_panel_06",
+        -19.1,
+        "removable_motor_01"
+      ]
+    },
+    {
+      "the_offset": 28.0,
+      "the_worst_mm3": 3.99,
+      "the_n_clashing": 6,
+      "the_worst_at": [
+        -84.0,
+        "fixed_cover_lower_panel_06",
+        -18.7,
+        "removable_motor_01"
+      ]
+    },
+    {
+      "the_offset": 29.0,
+      "the_worst_mm3": 11.81,
+      "the_n_clashing": 6,
+      "the_worst_at": [
+        -76.0,
+        "fixed_cover_upper_panel_06",
+        -18.3,
+        "removable_motor_01"
+      ]
+    },
+    {
+      "the_offset": 30.0,
+      "the_worst_mm3": 23.84,
+      "the_n_clashing": 6,
+      "the_worst_at": [
+        -76.0,
+        "fixed_cover_upper_panel_02",
+        102.1,
+        "removable_motor_02"
+      ]
+    },
+    {
+      "the_offset": 31.0,
+      "the_worst_mm3": 39.53,
+      "the_n_clashing": 6,
+      "the_worst_at": [
+        -76.0,
+        "fixed_cover_upper_panel_06",
+        -17.5,
+        "removable_motor_01"
+      ]
+    },
+    {
+      "the_offset": 35.0,
+      "the_worst_mm3": 106.12,
+      "the_n_clashing": 6,
+      "the_worst_at": [
+        -76.0,
+        "fixed_cover_upper_panel_06",
+        -16.0,
+        "removable_motor_01"
+      ]
+    }
+  ],
+  "the_clearing": [
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0,
+    24.0,
+    25.0,
+    26.0
+  ],
+  "the_control_ok": true
+}

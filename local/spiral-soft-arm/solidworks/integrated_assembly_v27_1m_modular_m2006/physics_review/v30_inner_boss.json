@@ -1,0 +1,240 @@
+{
+  "the_rows": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_positions": [
+        {
+          "the_panel": "fixed_cover_lower_panel_01",
+          "the_azimuth_deg": 16.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 24.4,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_01",
+          "the_azimuth_deg": 44.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 50.2,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_02",
+          "the_azimuth_deg": 76.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 18.2,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_02",
+          "the_azimuth_deg": 104.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [
+            {
+              "the_name": "removable_motor_02",
+              "the_volume_mm3": 106.11
+            }
+          ],
+          "the_clear_to_motor_mm": -0.2,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_03",
+          "the_azimuth_deg": 136.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 31.8,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_03",
+          "the_azimuth_deg": 164.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 59.8,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_04",
+          "the_azimuth_deg": -164.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 28.9,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_04",
+          "the_azimuth_deg": -136.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [
+            {
+              "the_name": "removable_motor_03",
+              "the_volume_mm3": 106.12
+            }
+          ],
+          "the_clear_to_motor_mm": 0.9,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_05",
+          "the_azimuth_deg": -104.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 21.1,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_05",
+          "the_azimuth_deg": -76.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 49.1,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_06",
+          "the_azimuth_deg": -44.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 25.6,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_lower_panel_06",
+          "the_azimuth_deg": -16.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [
+            {
+              "the_name": "removable_motor_01",
+              "the_volume_mm3": 106.12
+            }
+          ],
+          "the_clear_to_motor_mm": -2.4,
+          "the_boss_inner_r_mm": 124.1
+        }
+      ]
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_positions": [
+        {
+          "the_panel": "fixed_cover_upper_panel_01",
+          "the_azimuth_deg": 16.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 24.4,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_01",
+          "the_azimuth_deg": 44.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 50.2,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_02",
+          "the_azimuth_deg": 76.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 18.2,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_02",
+          "the_azimuth_deg": 104.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [
+            {
+              "the_name": "removable_motor_02",
+              "the_volume_mm3": 106.11
+            }
+          ],
+          "the_clear_to_motor_mm": -0.2,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_03",
+          "the_azimuth_deg": 136.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 31.8,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_03",
+          "the_azimuth_deg": 164.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 59.8,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_04",
+          "the_azimuth_deg": -164.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 28.9,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_04",
+          "the_azimuth_deg": -136.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [
+            {
+              "the_name": "removable_motor_03",
+              "the_volume_mm3": 106.12
+            }
+          ],
+          "the_clear_to_motor_mm": 0.9,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_05",
+          "the_azimuth_deg": -104.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 21.1,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_05",
+          "the_azimuth_deg": -76.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 49.1,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_06",
+          "the_azimuth_deg": -44.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [],
+          "the_clear_to_motor_mm": 25.6,
+          "the_boss_inner_r_mm": 124.1
+        },
+        {
+          "the_panel": "fixed_cover_upper_panel_06",
+          "the_azimuth_deg": -16.0,
+          "the_axis_r_mm": 144.69,
+          "the_hits": [
+            {
+              "the_name": "removable_motor_01",
+              "the_volume_mm3": 106.12
+            }
+          ],
+          "the_clear_to_motor_mm": -2.4,
+          "the_boss_inner_r_mm": 124.1
+        }
+      ]
+    }
+  ],
+  "the_n_positions": 24,
+  "the_n_colliding": 6,
+  "the_control_ok": true,
+  "the_boss_od_mm": 10.0
+}

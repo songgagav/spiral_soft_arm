@@ -1,0 +1,351 @@
+{
+  "the_segments": {
+    "the_chamber_2": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 244489.6,
+        "the_bounds": [
+          264.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": false,
+        "the_reason": "264 x 132 x 102 does not fit"
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 244489.7,
+        "the_bounds": [
+          264.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": false,
+        "the_reason": "264 x 132 x 102 does not fit"
+      }
+    ],
+    "the_chamber_3": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 162993.2,
+        "the_bounds": [
+          198.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 162993.2,
+        "the_bounds": [
+          97.8,
+          228.6,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 2,
+        "the_volume_mm3": 162993.2,
+        "the_bounds": [
+          198.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      }
+    ],
+    "the_chamber_4": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 122399.7,
+        "the_bounds": [
+          132.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 122090.0,
+        "the_bounds": [
+          132.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 2,
+        "the_volume_mm3": 122090.0,
+        "the_bounds": [
+          132.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 3,
+        "the_volume_mm3": 122399.7,
+        "the_bounds": [
+          132.0,
+          132.0,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      }
+    ],
+    "the_chamber_6": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 81496.6,
+        "the_bounds": [
+          97.8,
+          114.3,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 81496.6,
+        "the_bounds": [
+          132.0,
+          72.7,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 2,
+        "the_volume_mm3": 81496.6,
+        "the_bounds": [
+          97.8,
+          114.3,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 3,
+        "the_volume_mm3": 81496.6,
+        "the_bounds": [
+          97.8,
+          114.3,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 4,
+        "the_volume_mm3": 81496.6,
+        "the_bounds": [
+          132.0,
+          72.7,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 5,
+        "the_volume_mm3": 81496.6,
+        "the_bounds": [
+          97.8,
+          114.3,
+          102.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      }
+    ],
+    "the_plate_2": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 55682.7,
+        "the_bounds": [
+          250.0,
+          108.3,
+          8.0
+        ],
+        "the_fits": false,
+        "the_reason": "250 x 108 x 8 does not fit"
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 54746.7,
+        "the_bounds": [
+          250.0,
+          108.3,
+          8.0
+        ],
+        "the_fits": false,
+        "the_reason": "250 x 108 x 8 does not fit"
+      }
+    ],
+    "the_plate_3": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 36708.7,
+        "the_bounds": [
+          187.5,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 36708.7,
+        "the_bounds": [
+          79.9,
+          216.5,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 2,
+        "the_volume_mm3": 37012.0,
+        "the_bounds": [
+          187.5,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      }
+    ],
+    "the_plate_4": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 28896.3,
+        "the_bounds": [
+          125.0,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 26786.4,
+        "the_bounds": [
+          125.0,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 2,
+        "the_volume_mm3": 27089.7,
+        "the_bounds": [
+          125.0,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 3,
+        "the_volume_mm3": 27657.0,
+        "the_bounds": [
+          125.0,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      }
+    ],
+    "the_plate_6": [
+      {
+        "the_index": 0,
+        "the_volume_mm3": 18974.0,
+        "the_bounds": [
+          79.9,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 1,
+        "the_volume_mm3": 17734.7,
+        "the_bounds": [
+          125.0,
+          30.1,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 2,
+        "the_volume_mm3": 18974.0,
+        "the_bounds": [
+          79.9,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 3,
+        "the_volume_mm3": 17734.7,
+        "the_bounds": [
+          79.9,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 4,
+        "the_volume_mm3": 19277.2,
+        "the_bounds": [
+          125.0,
+          30.1,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      },
+      {
+        "the_index": 5,
+        "the_volume_mm3": 17734.7,
+        "the_bounds": [
+          79.9,
+          108.3,
+          8.0
+        ],
+        "the_fits": true,
+        "the_reason": ""
+      }
+    ]
+  },
+  "the_control_ok": true
+}
