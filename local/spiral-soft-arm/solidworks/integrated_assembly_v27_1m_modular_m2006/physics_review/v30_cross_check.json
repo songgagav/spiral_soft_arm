@@ -20,8 +20,9 @@
         "3"
       ],
       "the_boss_budget_mm": [
+        "6.5、5.0、5.0、6.5",
         "1.50",
-        "4.40"
+        "5.6"
       ],
       "the_g2_travel_mm": [
         "45"
@@ -37,6 +38,9 @@
       ],
       "the_dovetail_pin_count": [
         "3"
+      ],
+      "the_socket_engagement_mm": [
+        "13.0"
       ]
     },
     "v30_m3508": {
@@ -59,8 +63,9 @@
         "3"
       ],
       "the_boss_budget_mm": [
+        "6.5、5.0、5.0、6.5",
         "1.50",
-        "4.40"
+        "5.6"
       ],
       "the_g2_travel_mm": [
         "45"
@@ -76,6 +81,9 @@
       ],
       "the_dovetail_pin_count": [
         "4"
+      ],
+      "the_socket_engagement_mm": [
+        "14.0"
       ]
     },
     "short": {
@@ -98,8 +106,9 @@
         "3"
       ],
       "the_boss_budget_mm": [
+        "6.5、5.0、5.0、6.5",
         "1.50",
-        "4.40"
+        "5.6"
       ],
       "the_g2_travel_mm": [
         "45"
@@ -115,6 +124,9 @@
       ],
       "the_dovetail_pin_count": [
         "3"
+      ],
+      "the_socket_engagement_mm": [
+        "13.0"
       ]
     }
   },

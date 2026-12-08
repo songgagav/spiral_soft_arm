@@ -78,9 +78,24 @@ THE_SHARED_PATTERNS = (
     ("the_o_ring_count",
      r"\| O 形圈 \| (\d+) \|",
      "the O-ring count"),
+    # *** (2026-12-08) *** **THE **PATTERN **WAS **MATCHING **A **WORDING **THAT
+    # *** *** *** *** *** **THE **DOCUMENT **NO **LONGER **USES** *** *** *** *** *** --
+    # *** *** *** *** *** **IT **LOOKED **FOR **`沉孔后可用 X–Y mm`**, *** **AND **THE
+    # *** *** *** *** *** **DOCUMENT **NOW **SAYS **`沉孔后可用材料`** **IN **THE **TABLE
+    # *** *** *** *** *** **HEADER** *** *** *** *** *** -- *** **SO **THE **PATTERN
+    # *** *** *** *** *** **STOPPED **MATCHING**, *** **AND **THE **CHECK **REPORTED
+    # *** *** *** *** *** **`None`** *** *** *** *** ***. *** **THE **BUDGET **THAT
+    # *** *** *** *** *** **ACTUALLY **MATTERS **FOR **THE **CHOSEN **SCHEME **IS **THE
+    # *** *** *** *** *** **BOSS's **SHOULDER**, *** **WHICH **IS **IN **THE **SUMMARY
+    # *** *** *** *** *** **ROW** *** *** *** *** *** -- *** **SO **THE **PATTERN
+    # *** *** *** *** *** **READS **THAT**, *** **AND **IT **IS **A **NUMBER **THE **CROSS
+    # *** *** *** *** *** **-CHECK **CAN **COMPARE** *** *** *** *** ***.
+    # *** *** *** *** *** **AND **THE **PATTERN **TAKES **THE **WHOLE **ROW**, *** **NOT
+    # *** *** *** *** *** **ONE **NUMBER**, *** **SO **A **CANDIDATE **THAT **DIFFERS
+    # *** *** *** *** *** **IN **ANY **OF **THE **FOUR **NUMBERS **IS **CAUGHT** *** *** *** *** ***.
     ("the_boss_budget_mm",
-     r"沉孔后可用 ([0-9.]+)–([0-9.]+) mm",
-     "the receiver boss's material budget"),
+     r"座 boss 深度 ([0-9.、]+) mm；肩台厚 ([0-9.]+) mm；六角槽对边 ([0-9.]+) mm",
+     "the receiver boss's depth, shoulder and bore"),
     ("the_g2_travel_mm",
      r"G2 沿 −Z 抽 \*\*([0-9.]+) mm\*\* 即完全脱离",
      "the G2 blank's withdrawal travel"),
