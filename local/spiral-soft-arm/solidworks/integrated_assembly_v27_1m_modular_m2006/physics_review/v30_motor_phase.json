@@ -1,0 +1,29 @@
+{
+  "the_m2006": {
+    "the_first_hole_deg": 45.0,
+    "the_phase_deg": 0.0,
+    "the_nearest_hole_from_the_reference_deg": 0.0,
+    "the_gaps_deg": [
+      90.0,
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "the_m3508": {
+    "the_first_hole_deg": 67.2424,
+    "the_phase_deg": 45.0011,
+    "the_nearest_hole_from_the_reference_deg": 315.0011,
+    "the_gaps_deg": [
+      90.0,
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "the_crosshole_2006_deg": 315.0,
+  "the_crosshole_3508_deg": 112.24126694581484,
+  "the_phase_difference_deg": 44.9989,
+  "the_one_adapter_serves_both": false,
+  "the_control_ok": true
+}

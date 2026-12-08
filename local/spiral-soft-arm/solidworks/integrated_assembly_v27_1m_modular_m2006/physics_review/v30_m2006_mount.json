@@ -1,0 +1,306 @@
+{
+  "the_motor_axis": [
+    -13.638938799791816,
+    15.257163738737017
+  ],
+  "the_overall_mm": [
+    146.46053152262684,
+    147.7007057000411,
+    64.80000010000003
+  ],
+  "the_holes": [
+    {
+      "the_bore_mm": 0.8,
+      "the_crest_mm": 0.8,
+      "the_mouth_r_mm": 13.0,
+      "the_bottom_r_mm": 13.0,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 315.0,
+      "the_z_mm": -7.4,
+      "the_area_mm2": 25.2
+    },
+    {
+      "the_bore_mm": 0.8,
+      "the_crest_mm": 0.8,
+      "the_mouth_r_mm": 13.0,
+      "the_bottom_r_mm": 13.0,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 45.0,
+      "the_z_mm": -7.4,
+      "the_area_mm2": 25.2
+    },
+    {
+      "the_bore_mm": 0.8,
+      "the_crest_mm": 1.1,
+      "the_mouth_r_mm": 13.0,
+      "the_bottom_r_mm": 12.2,
+      "the_depth_mm": 0.8,
+      "the_angle_deg": 135.0,
+      "the_z_mm": -7.4,
+      "the_area_mm2": 31.1
+    },
+    {
+      "the_bore_mm": 0.8,
+      "the_crest_mm": 1.1,
+      "the_mouth_r_mm": 13.0,
+      "the_bottom_r_mm": 12.2,
+      "the_depth_mm": 0.8,
+      "the_angle_deg": 225.0,
+      "the_z_mm": -7.4,
+      "the_area_mm2": 31.1
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 132.6,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 137.4,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 132.6,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 137.4,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 227.4,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 227.4,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 222.6,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 222.6,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 317.4,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 317.4,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 312.6,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 312.6,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 47.4,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 47.4,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 42.6,
+      "the_z_mm": -7.9,
+      "the_area_mm2": 0.3
+    },
+    {
+      "the_bore_mm": 0.3,
+      "the_crest_mm": 0.3,
+      "the_mouth_r_mm": 11.61,
+      "the_bottom_r_mm": 11.61,
+      "the_depth_mm": 0.0,
+      "the_angle_deg": 42.6,
+      "the_z_mm": -6.9,
+      "the_area_mm2": 0.3
+    }
+  ],
+  "the_candidates": [
+    {
+      "the_radius_mm": 13.0,
+      "the_z_mm": -7.4,
+      "the_n": 4,
+      "the_angles_deg": [
+        315.0,
+        45.0,
+        135.0,
+        225.0
+      ],
+      "the_gaps_deg": [
+        90.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "the_is_square": true
+    },
+    {
+      "the_radius_mm": 11.6,
+      "the_z_mm": -7.9,
+      "the_n": 8,
+      "the_angles_deg": [
+        132.6,
+        137.4,
+        227.4,
+        222.6,
+        317.4,
+        312.6,
+        47.4,
+        42.6
+      ],
+      "the_gaps_deg": [
+        4.8,
+        85.2,
+        4.8,
+        85.2,
+        4.8,
+        85.2,
+        4.8,
+        85.2
+      ],
+      "the_is_square": false
+    },
+    {
+      "the_radius_mm": 11.6,
+      "the_z_mm": -6.9,
+      "the_n": 8,
+      "the_angles_deg": [
+        132.6,
+        137.4,
+        227.4,
+        222.6,
+        317.4,
+        312.6,
+        47.4,
+        42.6
+      ],
+      "the_gaps_deg": [
+        4.8,
+        85.2,
+        4.8,
+        85.2,
+        4.8,
+        85.2,
+        4.8,
+        85.2
+      ],
+      "the_is_square": false
+    }
+  ],
+  "the_squares": [
+    {
+      "the_radius_mm": 13.0,
+      "the_z_mm": -7.4,
+      "the_n": 4,
+      "the_angles_deg": [
+        315.0,
+        45.0,
+        135.0,
+        225.0
+      ],
+      "the_gaps_deg": [
+        90.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "the_is_square": true
+    }
+  ],
+  "the_control_ok": true
+}
