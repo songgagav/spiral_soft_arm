@@ -1,0 +1,161 @@
+{
+  "the_depth_m": 5.0,
+  "the_pressure_mpa": 0.05026,
+  "the_chamber_inner_radius_mm": 128.0,
+  "the_chamber_outer_radius_mm": 132.0,
+  "the_chamber_z_band_mm": [
+    -110.0,
+    -8.0
+  ],
+  "the_panels": [
+    {
+      "the_name": "fixed_cover_upper_panel_01",
+      "the_near_radius_mm": 132.658,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 0.658,
+      "the_outside_the_band_min_radius_mm": 92.439,
+      "the_volume_mm3": 64307.5,
+      "the_z": [
+        -80.0,
+        64.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_02",
+      "the_near_radius_mm": 132.658,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 0.658,
+      "the_outside_the_band_min_radius_mm": 105.892,
+      "the_volume_mm3": 50671.2,
+      "the_z": [
+        -80.0,
+        64.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_03",
+      "the_near_radius_mm": 132.658,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 0.658,
+      "the_outside_the_band_min_radius_mm": 92.439,
+      "the_volume_mm3": 64307.5,
+      "the_z": [
+        -80.0,
+        64.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_04",
+      "the_near_radius_mm": 132.658,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 0.658,
+      "the_outside_the_band_min_radius_mm": 105.892,
+      "the_volume_mm3": 50671.3,
+      "the_z": [
+        -80.0,
+        64.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_05",
+      "the_near_radius_mm": 132.658,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 0.658,
+      "the_outside_the_band_min_radius_mm": 92.439,
+      "the_volume_mm3": 64307.5,
+      "the_z": [
+        -80.0,
+        64.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_06",
+      "the_near_radius_mm": 132.658,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 0.658,
+      "the_outside_the_band_min_radius_mm": 105.892,
+      "the_volume_mm3": 50671.2,
+      "the_z": [
+        -80.0,
+        64.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_01",
+      "the_near_radius_mm": 134.361,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 2.361,
+      "the_outside_the_band_min_radius_mm": 135.003,
+      "the_volume_mm3": 51767.0,
+      "the_z": [
+        -236.0,
+        -80.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_02",
+      "the_near_radius_mm": 134.361,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 2.361,
+      "the_outside_the_band_min_radius_mm": 135.003,
+      "the_volume_mm3": 64532.0,
+      "the_z": [
+        -236.0,
+        -80.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_03",
+      "the_near_radius_mm": 134.361,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 2.361,
+      "the_outside_the_band_min_radius_mm": 135.003,
+      "the_volume_mm3": 64532.0,
+      "the_z": [
+        -236.0,
+        -80.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_04",
+      "the_near_radius_mm": 134.361,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 2.361,
+      "the_outside_the_band_min_radius_mm": 135.003,
+      "the_volume_mm3": 51767.0,
+      "the_z": [
+        -236.0,
+        -80.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_05",
+      "the_near_radius_mm": 134.361,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 2.361,
+      "the_outside_the_band_min_radius_mm": 135.003,
+      "the_volume_mm3": 62055.0,
+      "the_z": [
+        -236.0,
+        -80.0
+      ]
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_06",
+      "the_near_radius_mm": 134.361,
+      "the_shell_outer_radius_mm": 161.009,
+      "the_clearance_mm": 2.361,
+      "the_outside_the_band_min_radius_mm": 135.003,
+      "the_volume_mm3": 64532.0,
+      "the_z": [
+        -236.0,
+        -80.0
+      ]
+    }
+  ],
+  "the_tightest_clearance_mm": 0.658,
+  "the_panels_are_a_pressure_boundary": false,
+  "the_standing_force_n": 1262.38,
+  "the_rail_only_has_to_locate": true,
+  "the_control_ok": true
+}

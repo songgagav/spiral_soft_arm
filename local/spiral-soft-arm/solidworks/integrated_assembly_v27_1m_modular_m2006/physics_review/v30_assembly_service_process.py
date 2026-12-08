@@ -764,18 +764,20 @@ def the_process_document(contract) -> str:
            int(contract.arm.segment_count)))
     add("| 任务抓取力 | %.2f N |" % float(contract.drive.task_grasp_n))
     _receiver = _the_receiver(contract)
+    _boss = _the_boss(contract)
     if _receiver is None:
         add("| 紧固件接收 | **未定**（见第 4 节） |")
     else:
-        _tight = sorted(_receiver["the_rows"].values(),
-                        key=lambda item: item["the_budget_mm"])[0]
-        add("| 紧固件接收 | **座 boss + M3 热熔嵌件**（实测：沉孔后可用 "
-            "%.2f–%.2f mm；最紧的一排是 z=%+g，只有 %.2f mm） |"
-            % (min(row["the_budget_mm"]
-                   for row in _receiver["the_rows"].values()),
-               max(row["the_budget_mm"]
-                   for row in _receiver["the_rows"].values()),
-               _tight["the_row_z_mm"], _tight["the_budget_mm"]))
+        if _boss is None:
+            add("| 紧固件接收 | **座 boss + M3 尼龙锁紧螺母**（实测见第 4.1 节） |")
+        else:
+            add("| 紧固件接收 | **座 boss + M3 尼龙锁紧螺母**"
+                "（实测：座 boss 深度 %s mm；肩台厚 %.2f mm；"
+                "六角槽对边 %.1f mm） |"
+                % ("、".join("%.1f" % value
+                             for value in _boss["the_boss_depths_mm"]),
+                   float(_boss["the_shoulder_thickness_mm"]),
+                   float(_boss["the_bore_across_flats_mm"])))
     add("")
 
     # ---------- 1. THE THREE MODULES ----------
@@ -1240,11 +1242,13 @@ def the_process_document(contract) -> str:
         "不要用螺丝刀硬撬——槽只有 1.6 mm 宽，撬坏了压盖就漏了）；"
         "**涂抹硅脂**（O 形圈槽，介质是海水）。")
     add("")
-    add("**必备**：**热熔嵌件烙铁**（压 M3 黄铜嵌件到座 boss 的盲孔里，"
-        "从机器内侧压入）；**M3 丝锥或嵌件压装枪**；"
-        "**Ø4.6 铰刀**（座 boss 盲孔的修配，间隙 0.0–0.05 mm）。")
+    add("**必备**：**没有热熔工艺**。座 boss 里装的是 **M3 尼龙锁紧螺母**，"
+        "螺母从机器内侧压入六角槽（对边 5.6 mm），螺钉从外面穿肩台的 "
+        "Ø3.4 通孔拧进去。**唯一可能要用的工具**是 **Ø5.6 六角扳手**"
+        "（装螺母用）；修配时用 **Ø5.6 铰刀** 或 M3 丝锥过一下六角槽，"
+        "间隙 0.0–0.05 mm。**M3 黄铜热熔嵌件用不上**——实验室没有热熔工艺。")
     add("")
-    add("**嵌件装好后的检查**："
+    add("**螺母装好后的检查**："
         "每个座 boss 用 M3 螺钉手拧到底，**不得有旷量**；"
         "48 个 boss 逐一过一遍，"
         "记录拧紧扭矩异常的那几个——"
@@ -1276,7 +1280,9 @@ def the_process_document(contract) -> str:
         "**塞不进去就是不合格**，"
         "**不要用力压**——**打印件会压裂**。")
     add("3. **每一条都写「不合格怎么办」**："
-        "**孔紧了用铰刀修**，**孔松了换嵌件**，"
+        "**六角槽紧了用 Ø5.6 铰刀修**，"
+        "**六角槽松了就换螺母**（尼龙锁紧螺母是消耗件，"
+        "备几颗），"
         "**间隙不对就换件，不要靠拧紧力把间隙顶没**——"
         "**靠预紧力吃掉间隙的连接，早晚会松**。")
     add("")

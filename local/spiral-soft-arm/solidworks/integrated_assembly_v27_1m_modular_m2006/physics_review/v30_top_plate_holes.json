@@ -1,0 +1,231 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_normals": [
+    30.0,
+    90.0,
+    150.0,
+    210.0,
+    270.0,
+    330.0
+  ],
+  "the_angle_tolerance_deg": 5.0,
+  "the_holes": [
+    {
+      "the_radius_mm": 13.3,
+      "the_diameter_mm": 26.6,
+      "the_x_mm": 102.146,
+      "the_y_mm": -24.4655,
+      "the_z_mm": -8.0,
+      "the_r_mm": 105.035,
+      "the_angle_deg": 346.5306
+    },
+    {
+      "the_radius_mm": 13.3,
+      "the_diameter_mm": 26.6,
+      "the_x_mm": -29.8853,
+      "the_y_mm": 100.6937,
+      "the_z_mm": -8.0,
+      "the_r_mm": 105.035,
+      "the_angle_deg": 106.5306
+    },
+    {
+      "the_radius_mm": 13.3,
+      "the_diameter_mm": 26.6,
+      "the_x_mm": -72.2607,
+      "the_y_mm": -76.2283,
+      "the_z_mm": -8.0,
+      "the_r_mm": 105.035,
+      "the_angle_deg": 226.5306
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": -0.0,
+      "the_y_mm": -100.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 270.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": -86.6025,
+      "the_y_mm": -50.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 210.0
+    },
+    {
+      "the_radius_mm": 90.25,
+      "the_diameter_mm": 180.5,
+      "the_x_mm": 0.0,
+      "the_y_mm": 0.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 0.0,
+      "the_angle_deg": 0.1685
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": 86.6025,
+      "the_y_mm": -50.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 330.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": -86.6025,
+      "the_y_mm": 50.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 150.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": 86.6025,
+      "the_y_mm": 50.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 30.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": 0.0,
+      "the_y_mm": 100.0,
+      "the_z_mm": -8.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 90.0
+    },
+    {
+      "the_radius_mm": 13.4563,
+      "the_diameter_mm": 26.9126,
+      "the_x_mm": 102.0597,
+      "the_y_mm": -24.4157,
+      "the_z_mm": 0.0,
+      "the_r_mm": 104.9395,
+      "the_angle_deg": 346.546
+    },
+    {
+      "the_radius_mm": 13.4563,
+      "the_diameter_mm": 26.9126,
+      "the_x_mm": -29.8853,
+      "the_y_mm": 100.5941,
+      "the_z_mm": 0.0,
+      "the_r_mm": 104.9395,
+      "the_angle_deg": 106.546
+    },
+    {
+      "the_radius_mm": 13.4563,
+      "the_diameter_mm": 26.9126,
+      "the_x_mm": -72.1744,
+      "the_y_mm": -76.1785,
+      "the_z_mm": 0.0,
+      "the_r_mm": 104.9395,
+      "the_angle_deg": 226.546
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": -86.6025,
+      "the_y_mm": -50.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 210.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": -0.0,
+      "the_y_mm": -100.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 270.0
+    },
+    {
+      "the_radius_mm": 2.3,
+      "the_diameter_mm": 4.6,
+      "the_x_mm": 50.0,
+      "the_y_mm": -86.6025,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 300.0
+    },
+    {
+      "the_radius_mm": 90.25,
+      "the_diameter_mm": 180.5,
+      "the_x_mm": 0.0,
+      "the_y_mm": 0.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 0.0,
+      "the_angle_deg": 0.1685
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": 86.6025,
+      "the_y_mm": -50.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 330.0
+    },
+    {
+      "the_radius_mm": 2.3,
+      "the_diameter_mm": 4.6,
+      "the_x_mm": -100.0,
+      "the_y_mm": 0.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 180.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": -86.6025,
+      "the_y_mm": 50.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 150.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": 86.6025,
+      "the_y_mm": 50.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 30.0
+    },
+    {
+      "the_radius_mm": 1.6,
+      "the_diameter_mm": 3.2,
+      "the_x_mm": 0.0,
+      "the_y_mm": 100.0,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 90.0
+    },
+    {
+      "the_radius_mm": 2.3,
+      "the_diameter_mm": 4.6,
+      "the_x_mm": 50.0,
+      "the_y_mm": 86.6025,
+      "the_z_mm": 0.0,
+      "the_r_mm": 100.0,
+      "the_angle_deg": 60.0
+    }
+  ],
+  "the_faces_with_a_hole": [
+    30.0,
+    90.0,
+    150.0,
+    210.0,
+    270.0,
+    330.0
+  ],
+  "a_uniform_scheme_is_possible": true,
+  "the_control_ok": true
+}

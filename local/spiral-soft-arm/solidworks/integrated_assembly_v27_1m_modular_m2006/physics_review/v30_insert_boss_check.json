@@ -1,4 +1,109 @@
 {
+  "v27": {
+    "the_candidate_id": "V27-1M-M2006",
+    "the_holes": 48,
+    "the_boss_count": 48,
+    "the_boss_outer_diameter_mm": 8.0,
+    "the_boss_depths_mm": [
+      6.5,
+      5.0,
+      5.0,
+      6.5
+    ],
+    "the_nut": {
+      "the_name": "M3 nylon lock nut",
+      "the_across_flats_mm": 5.5,
+      "the_thickness_mm": 2.4,
+      "the_bore_mm": 2.9,
+      "the_thread": "M3"
+    },
+    "the_bore_across_flats_mm": 5.6,
+    "the_bore_across_corners_mm": 6.466,
+    "the_shoulder_thickness_mm": 1.5,
+    "the_through_diameter_mm": 3.4,
+    "the_measured_shoulders_mm": [
+      1.5,
+      1.55,
+      1.636
+    ],
+    "the_measured_bores_mm": [
+      16.2,
+      16.6,
+      19.0
+    ],
+    "the_checks": [
+      {
+        "the_check": "every fastener hole has a boss",
+        "the_expect": 48,
+        "the_got": 48,
+        "the_pass": true
+      },
+      {
+        "the_check": "every panel is one valid solid",
+        "the_expect": 0,
+        "the_got": 0,
+        "the_pass": true
+      },
+      {
+        "the_check": "every hex bore takes the nut",
+        "the_expect": 0,
+        "the_got": 0,
+        "the_pass": true
+      },
+      {
+        "the_check": "every shoulder is thick enough to hold the nut",
+        "the_expect": 0,
+        "the_got": 0,
+        "the_pass": true
+      },
+      {
+        "the_check": "the measured shoulder matches the construction",
+        "the_expect": 0,
+        "the_got": 0,
+        "the_pass": true
+      },
+      {
+        "the_check": "the screw reaches the nut through the shoulder",
+        "the_expect": 0,
+        "the_got": 0,
+        "the_pass": true
+      },
+      {
+        "the_check": "the screw length takes few values (one per row is fine)",
+        "the_expect": "<= 4",
+        "the_got": 3,
+        "the_pass": true
+      },
+      {
+        "the_check": "the shoulder's hole is smaller than the nut, so the nut is held",
+        "the_expect": true,
+        "the_got": true,
+        "the_pass": true
+      },
+      {
+        "the_check": "the hex bore clears the nut's corners",
+        "the_expect": true,
+        "the_got": true,
+        "the_pass": true
+      }
+    ],
+    "the_findings": [],
+    "the_screw_lengths_mm": [
+      [
+        2.9,
+        12
+      ],
+      [
+        3.9,
+        12
+      ],
+      [
+        7.8,
+        24
+      ]
+    ],
+    "the_ok": true
+  },
   "v30_m3508": {
     "the_candidate_id": "V27-1M-M3508",
     "the_holes": 48,

@@ -1,0 +1,391 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_near_mm": 3.0,
+  "the_panels": [
+    {
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_top_plate",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "arm_root_flange",
+          "the_gap_mm": 2.0
+        },
+        {
+          "the_name": "fixed_root_receiver",
+          "the_gap_mm": 2.0
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_top_plate",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "arm_root_flange",
+          "the_gap_mm": 2.0
+        },
+        {
+          "the_name": "fixed_root_receiver",
+          "the_gap_mm": 2.0
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_top_plate",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "arm_root_flange",
+          "the_gap_mm": 2.0
+        },
+        {
+          "the_name": "fixed_root_receiver",
+          "the_gap_mm": 2.0
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_gap_mm": 1.064
+        }
+      ]
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_near_parts": [
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_gap_mm": 0.0
+        },
+        {
+          "the_name": "solid_43",
+          "the_gap_mm": 0.572
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_gap_mm": 1.064
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_gap_mm": 1.064
+        }
+      ]
+    }
+  ],
+  "the_control_ok": true
+}

@@ -1,0 +1,1740 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_z_ladder_mm": [
+    -232.0,
+    -200.0,
+    -160.0,
+    -130.0,
+    -110.0,
+    -90.0,
+    -60.0,
+    -30.0,
+    -8.0,
+    10.0,
+    30.0,
+    60.0
+  ],
+  "the_stack_by_height": [
+    {
+      "the_z_mm": -232.0,
+      "the_stack": [
+        {
+          "the_name": "v25_M28_panel_socket_assembly",
+          "the_r_min": 18.0,
+          "the_r_max": 18.0
+        },
+        {
+          "the_name": "v25_bottom_lid_with_M28_recess",
+          "the_r_min": 20.0,
+          "the_r_max": 75.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 135.0,
+          "the_r_max": 147.06
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 135.0,
+          "the_r_max": 147.06
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 135.0,
+          "the_r_max": 147.06
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 135.0,
+          "the_r_max": 147.06
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 135.0,
+          "the_r_max": 147.06
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 135.0,
+          "the_r_max": 147.06
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 136.84,
+          "the_r_max": 166.0
+        }
+      ]
+    },
+    {
+      "the_z_mm": -200.0,
+      "the_stack": [
+        {
+          "the_name": "v24_UPS_backing",
+          "the_r_min": 26.25,
+          "the_r_max": 36.8
+        },
+        {
+          "the_name": "v24_regulator_envelope",
+          "the_r_min": 40.2,
+          "the_r_max": 58.73
+        },
+        {
+          "the_name": "v24_M12_USB_C_inside_stem_proxy",
+          "the_r_min": 50.48,
+          "the_r_max": 68.35
+        },
+        {
+          "the_name": "v24_regulator_backing",
+          "the_r_min": 59.46,
+          "the_r_max": 60.96
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 73.8
+        },
+        {
+          "the_name": "v24_M12_USB_C_outside_flange_proxy",
+          "the_r_min": 73.8,
+          "the_r_max": 78.75
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 140.51,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 140.51,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -160.0,
+      "the_stack": [
+        {
+          "the_name": "v24_ups_envelope",
+          "the_r_min": 26.93,
+          "the_r_max": 35.36
+        },
+        {
+          "the_name": "v24_UPS_backing",
+          "the_r_min": 26.93,
+          "the_r_max": 27.51
+        },
+        {
+          "the_name": "v24_controller_backing",
+          "the_r_min": 36.8,
+          "the_r_max": 38.18
+        },
+        {
+          "the_name": "v27_STM32F407_controller_envelope",
+          "the_r_min": 38.21,
+          "the_r_max": 46.04
+        },
+        {
+          "the_name": "v24_regulator_envelope",
+          "the_r_min": 40.2,
+          "the_r_max": 58.73
+        },
+        {
+          "the_name": "v25_buck_5v_envelope",
+          "the_r_min": 45.61,
+          "the_r_max": 50.45
+        },
+        {
+          "the_name": "v25_buck_5v_shelf",
+          "the_r_min": 51.66,
+          "the_r_max": 53.6
+        },
+        {
+          "the_name": "v24_regulator_backing",
+          "the_r_min": 59.46,
+          "the_r_max": 60.96
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 68.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -130.0,
+      "the_stack": [
+        {
+          "the_name": "v24_ups_envelope",
+          "the_r_min": 26.93,
+          "the_r_max": 35.36
+        },
+        {
+          "the_name": "v24_UPS_backing",
+          "the_r_min": 26.93,
+          "the_r_max": 27.51
+        },
+        {
+          "the_name": "v24_controller_backing",
+          "the_r_min": 36.8,
+          "the_r_max": 38.18
+        },
+        {
+          "the_name": "v27_STM32F407_controller_envelope",
+          "the_r_min": 38.21,
+          "the_r_max": 46.04
+        },
+        {
+          "the_name": "v24_regulator_envelope",
+          "the_r_min": 40.2,
+          "the_r_max": 58.73
+        },
+        {
+          "the_name": "v25_buck_5v_envelope",
+          "the_r_min": 45.61,
+          "the_r_max": 50.45
+        },
+        {
+          "the_name": "v25_buck_5v_shelf",
+          "the_r_min": 51.66,
+          "the_r_max": 53.6
+        },
+        {
+          "the_name": "v24_regulator_backing",
+          "the_r_min": 59.46,
+          "the_r_max": 60.96
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 68.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -110.0,
+      "the_stack": [
+        {
+          "the_name": "v24_ups_envelope",
+          "the_r_min": 26.93,
+          "the_r_max": 35.36
+        },
+        {
+          "the_name": "v24_UPS_backing",
+          "the_r_min": 26.93,
+          "the_r_max": 27.51
+        },
+        {
+          "the_name": "v24_controller_backing",
+          "the_r_min": 36.8,
+          "the_r_max": 38.18
+        },
+        {
+          "the_name": "v27_STM32F407_controller_envelope",
+          "the_r_min": 38.21,
+          "the_r_max": 46.04
+        },
+        {
+          "the_name": "v24_regulator_envelope",
+          "the_r_min": 40.2,
+          "the_r_max": 58.73
+        },
+        {
+          "the_name": "v24_regulator_backing",
+          "the_r_min": 59.46,
+          "the_r_max": 60.96
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 68.0
+        },
+        {
+          "the_name": "solid_44",
+          "the_r_min": 68.5,
+          "the_r_max": 72.0
+        },
+        {
+          "the_name": "fixed_chamber_wall",
+          "the_r_min": 128.0,
+          "the_r_max": 132.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 148.46,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -90.0,
+      "the_stack": [
+        {
+          "the_name": "v24_4S_cell_carrier",
+          "the_r_min": 2.81,
+          "the_r_max": 34.19
+        },
+        {
+          "the_name": "v24_21700_cell_2",
+          "the_r_min": 13.38,
+          "the_r_max": 13.38
+        },
+        {
+          "the_name": "v24_21700_cell_4",
+          "the_r_min": 13.38,
+          "the_r_max": 13.38
+        },
+        {
+          "the_name": "v24_21700_cell_1",
+          "the_r_min": 23.78,
+          "the_r_max": 23.78
+        },
+        {
+          "the_name": "v24_21700_cell_3",
+          "the_r_min": 23.78,
+          "the_r_max": 23.78
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 68.0
+        },
+        {
+          "the_name": "solid_44",
+          "the_r_min": 68.5,
+          "the_r_max": 72.0
+        },
+        {
+          "the_name": "removable_motor_03",
+          "the_r_min": 105.52,
+          "the_r_max": 105.52
+        },
+        {
+          "the_name": "removable_motor_02",
+          "the_r_min": 111.18,
+          "the_r_max": 111.18
+        },
+        {
+          "the_name": "removable_motor_01",
+          "the_r_min": 125.59,
+          "the_r_max": 125.59
+        },
+        {
+          "the_name": "fixed_chamber_wall",
+          "the_r_min": 128.0,
+          "the_r_max": 132.0
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 135.77,
+          "the_r_max": 141.69
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 135.77,
+          "the_r_max": 141.69
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 135.77,
+          "the_r_max": 141.69
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 135.77,
+          "the_r_max": 141.69
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 135.77,
+          "the_r_max": 141.69
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 135.77,
+          "the_r_max": 141.69
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 136.27,
+          "the_r_max": 142.19
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 136.27,
+          "the_r_max": 142.19
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 136.27,
+          "the_r_max": 142.19
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 136.27,
+          "the_r_max": 142.19
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 136.27,
+          "the_r_max": 142.19
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 136.27,
+          "the_r_max": 142.19
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_02",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_04",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_lower_panel_06",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -60.0,
+      "the_stack": [
+        {
+          "the_name": "v24_4S_cell_carrier",
+          "the_r_min": 2.81,
+          "the_r_max": 34.19
+        },
+        {
+          "the_name": "v24_21700_cell_2",
+          "the_r_min": 13.38,
+          "the_r_max": 13.38
+        },
+        {
+          "the_name": "v24_21700_cell_4",
+          "the_r_min": 13.38,
+          "the_r_max": 13.38
+        },
+        {
+          "the_name": "v24_21700_cell_1",
+          "the_r_min": 23.78,
+          "the_r_max": 23.78
+        },
+        {
+          "the_name": "v24_21700_cell_3",
+          "the_r_min": 23.78,
+          "the_r_max": 23.78
+        },
+        {
+          "the_name": "v27_C610_controller_01_envelope",
+          "the_r_min": 37.18,
+          "the_r_max": 59.11
+        },
+        {
+          "the_name": "v27_C610_controller_02_envelope",
+          "the_r_min": 37.18,
+          "the_r_max": 59.11
+        },
+        {
+          "the_name": "v27_C610_controller_03_envelope",
+          "the_r_min": 37.18,
+          "the_r_max": 59.11
+        },
+        {
+          "the_name": "v27_C610_controller_01_backing",
+          "the_r_min": 59.22,
+          "the_r_max": 61.21
+        },
+        {
+          "the_name": "v27_C610_controller_02_backing",
+          "the_r_min": 59.22,
+          "the_r_max": 61.21
+        },
+        {
+          "the_name": "v27_C610_controller_03_backing",
+          "the_r_min": 59.22,
+          "the_r_max": 61.21
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 68.0
+        },
+        {
+          "the_name": "solid_44",
+          "the_r_min": 68.5,
+          "the_r_max": 72.0
+        },
+        {
+          "the_name": "removable_motor_03",
+          "the_r_min": 105.52,
+          "the_r_max": 105.52
+        },
+        {
+          "the_name": "removable_motor_02",
+          "the_r_min": 111.18,
+          "the_r_max": 111.18
+        },
+        {
+          "the_name": "removable_motor_01",
+          "the_r_min": 125.59,
+          "the_r_max": 125.59
+        },
+        {
+          "the_name": "fixed_chamber_wall",
+          "the_r_min": 128.0,
+          "the_r_max": 132.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -30.0,
+      "the_stack": [
+        {
+          "the_name": "v24_4S_cell_carrier",
+          "the_r_min": 2.81,
+          "the_r_max": 34.19
+        },
+        {
+          "the_name": "v24_21700_cell_2",
+          "the_r_min": 13.38,
+          "the_r_max": 13.38
+        },
+        {
+          "the_name": "v24_21700_cell_4",
+          "the_r_min": 13.38,
+          "the_r_max": 13.38
+        },
+        {
+          "the_name": "v24_21700_cell_1",
+          "the_r_min": 23.78,
+          "the_r_max": 23.78
+        },
+        {
+          "the_name": "v24_21700_cell_3",
+          "the_r_min": 23.78,
+          "the_r_max": 23.78
+        },
+        {
+          "the_name": "v27_C610_controller_01_envelope",
+          "the_r_min": 37.18,
+          "the_r_max": 59.11
+        },
+        {
+          "the_name": "v27_C610_controller_02_envelope",
+          "the_r_min": 37.18,
+          "the_r_max": 59.11
+        },
+        {
+          "the_name": "v27_C610_controller_03_envelope",
+          "the_r_min": 37.18,
+          "the_r_max": 59.11
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 63.0,
+          "the_r_max": 68.0
+        },
+        {
+          "the_name": "solid_44",
+          "the_r_min": 68.5,
+          "the_r_max": 72.0
+        },
+        {
+          "the_name": "solid_59",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_01",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "solid_81",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_02",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "solid_103",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_03",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "fixed_input_support_post_03",
+          "the_r_min": 105.33,
+          "the_r_max": 106.23
+        },
+        {
+          "the_name": "fixed_input_bearing_1_03",
+          "the_r_min": 106.3,
+          "the_r_max": 110.26
+        },
+        {
+          "the_name": "fixed_shaft_03",
+          "the_r_min": 110.29,
+          "the_r_max": 110.29
+        },
+        {
+          "the_name": "fixed_input_support_post_02",
+          "the_r_min": 111.13,
+          "the_r_max": 111.36
+        },
+        {
+          "the_name": "fixed_input_bearing_1_02",
+          "the_r_min": 111.38,
+          "the_r_max": 112.54
+        },
+        {
+          "the_name": "fixed_shaft_02",
+          "the_r_min": 112.55,
+          "the_r_max": 112.55
+        },
+        {
+          "the_name": "fixed_shaft_01",
+          "the_r_min": 118.6,
+          "the_r_max": 118.6
+        },
+        {
+          "the_name": "fixed_input_bearing_1_01",
+          "the_r_min": 118.65,
+          "the_r_max": 124.43
+        },
+        {
+          "the_name": "fixed_input_support_post_01",
+          "the_r_min": 124.52,
+          "the_r_max": 125.89
+        },
+        {
+          "the_name": "fixed_chamber_wall",
+          "the_r_min": 128.0,
+          "the_r_max": 132.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": -8.0,
+      "the_stack": [
+        {
+          "the_name": "fixed_root_receiver",
+          "the_r_min": 40.0,
+          "the_r_max": 90.0
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 44.71,
+          "the_r_max": 45.92
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 44.71,
+          "the_r_max": 45.92
+        },
+        {
+          "the_name": "v24_central_electronics_canister",
+          "the_r_min": 49.25,
+          "the_r_max": 52.0
+        },
+        {
+          "the_name": "solid_44",
+          "the_r_min": 68.5,
+          "the_r_max": 72.0
+        },
+        {
+          "the_name": "fixed_top_plate",
+          "the_r_min": 90.25,
+          "the_r_max": 125.0
+        },
+        {
+          "the_name": "solid_59",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_01",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "solid_81",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_02",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "solid_103",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_03",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "fixed_bevel_input_envelope_01",
+          "the_r_min": 101.72,
+          "the_r_max": 126.21
+        },
+        {
+          "the_name": "fixed_shaft_03",
+          "the_r_min": 110.98,
+          "the_r_max": 117.47
+        },
+        {
+          "the_name": "fixed_shaft_02",
+          "the_r_min": 112.77,
+          "the_r_max": 117.47
+        },
+        {
+          "the_name": "fixed_bevel_input_envelope_02",
+          "the_r_min": 114.87,
+          "the_r_max": 126.21
+        },
+        {
+          "the_name": "fixed_shaft_01",
+          "the_r_min": 116.28,
+          "the_r_max": 117.47
+        },
+        {
+          "the_name": "fixed_bevel_input_envelope_03",
+          "the_r_min": 116.6,
+          "the_r_max": 126.21
+        },
+        {
+          "the_name": "fixed_chamber_wall",
+          "the_r_min": 128.0,
+          "the_r_max": 132.0
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": 10.0,
+      "the_stack": [
+        {
+          "the_name": "arm_module_arm_segment_01",
+          "the_r_min": 5.94,
+          "the_r_max": 5.94
+        },
+        {
+          "the_name": "arm_root_flange",
+          "the_r_min": 57.0,
+          "the_r_max": 61.0
+        },
+        {
+          "the_name": "arm_capture_sleeve",
+          "the_r_min": 57.0,
+          "the_r_max": 61.0
+        },
+        {
+          "the_name": "arm_root_backing",
+          "the_r_min": 60.5,
+          "the_r_max": 88.0
+        },
+        {
+          "the_name": "solid_59",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_01",
+          "the_r_min": 91.12,
+          "the_r_max": 100.72
+        },
+        {
+          "the_name": "solid_81",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_02",
+          "the_r_min": 91.12,
+          "the_r_max": 100.72
+        },
+        {
+          "the_name": "solid_103",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_03",
+          "the_r_min": 91.12,
+          "the_r_max": 100.72
+        },
+        {
+          "the_name": "fixed_root_guard_hex",
+          "the_r_min": 94.19,
+          "the_r_max": 106.17
+        },
+        {
+          "the_name": "fixed_root_guard_hex",
+          "the_r_min": 94.19,
+          "the_r_max": 106.17
+        },
+        {
+          "the_name": "fixed_root_guard_hex",
+          "the_r_min": 94.19,
+          "the_r_max": 106.17
+        },
+        {
+          "the_name": "fixed_root_guard_hex",
+          "the_r_min": 96.08,
+          "the_r_max": 104.08
+        },
+        {
+          "the_name": "fixed_root_guard_hex",
+          "the_r_min": 96.08,
+          "the_r_max": 104.08
+        },
+        {
+          "the_name": "fixed_output_support_cartridge_01",
+          "the_r_min": 97.2,
+          "the_r_max": 103.08
+        },
+        {
+          "the_name": "fixed_output_support_cartridge_02",
+          "the_r_min": 97.2,
+          "the_r_max": 103.08
+        },
+        {
+          "the_name": "fixed_output_support_cartridge_03",
+          "the_r_min": 97.2,
+          "the_r_max": 103.08
+        },
+        {
+          "the_name": "fixed_wet_spool_01",
+          "the_r_min": 98.35,
+          "the_r_max": 105.84
+        },
+        {
+          "the_name": "fixed_wet_spool_02",
+          "the_r_min": 98.35,
+          "the_r_max": 105.84
+        },
+        {
+          "the_name": "fixed_wet_spool_03",
+          "the_r_min": 98.35,
+          "the_r_max": 105.84
+        },
+        {
+          "the_name": "fixed_oil_seal_drive_side_01",
+          "the_r_min": 99.47,
+          "the_r_max": 106.46
+        },
+        {
+          "the_name": "fixed_oil_seal_outboard_01",
+          "the_r_min": 99.47,
+          "the_r_max": 106.46
+        },
+        {
+          "the_name": "fixed_oil_seal_drive_side_02",
+          "the_r_min": 99.47,
+          "the_r_max": 106.46
+        },
+        {
+          "the_name": "fixed_oil_seal_outboard_02",
+          "the_r_min": 99.47,
+          "the_r_max": 106.46
+        },
+        {
+          "the_name": "fixed_oil_seal_drive_side_03",
+          "the_r_min": 99.47,
+          "the_r_max": 106.46
+        },
+        {
+          "the_name": "fixed_oil_seal_outboard_03",
+          "the_r_min": 99.47,
+          "the_r_max": 106.46
+        },
+        {
+          "the_name": "solid_60",
+          "the_r_min": 99.55,
+          "the_r_max": 101.04
+        },
+        {
+          "the_name": "solid_82",
+          "the_r_min": 99.55,
+          "the_r_max": 101.04
+        },
+        {
+          "the_name": "solid_104",
+          "the_r_min": 99.55,
+          "the_r_max": 101.04
+        },
+        {
+          "the_name": "fixed_bearing_outer_01",
+          "the_r_min": 100.26,
+          "the_r_max": 107.56
+        },
+        {
+          "the_name": "fixed_bearing_outer_02",
+          "the_r_min": 100.26,
+          "the_r_max": 107.56
+        },
+        {
+          "the_name": "fixed_bearing_outer_03",
+          "the_r_min": 100.26,
+          "the_r_max": 107.56
+        },
+        {
+          "the_name": "fixed_spool_retainer_01",
+          "the_r_min": 102.55,
+          "the_r_max": 106.19
+        },
+        {
+          "the_name": "fixed_spool_retainer_02",
+          "the_r_min": 102.55,
+          "the_r_max": 106.19
+        },
+        {
+          "the_name": "fixed_spool_retainer_03",
+          "the_r_min": 102.55,
+          "the_r_max": 106.19
+        },
+        {
+          "the_name": "fixed_labyrinth_drive_side_01",
+          "the_r_min": 103.19,
+          "the_r_max": 106.06
+        },
+        {
+          "the_name": "fixed_labyrinth_outboard_01",
+          "the_r_min": 103.19,
+          "the_r_max": 106.06
+        },
+        {
+          "the_name": "fixed_labyrinth_drive_side_02",
+          "the_r_min": 103.19,
+          "the_r_max": 106.06
+        },
+        {
+          "the_name": "fixed_labyrinth_outboard_02",
+          "the_r_min": 103.19,
+          "the_r_max": 106.06
+        },
+        {
+          "the_name": "fixed_labyrinth_drive_side_03",
+          "the_r_min": 103.19,
+          "the_r_max": 106.06
+        },
+        {
+          "the_name": "fixed_labyrinth_outboard_03",
+          "the_r_min": 103.19,
+          "the_r_max": 106.06
+        },
+        {
+          "the_name": "fixed_bevel_output_envelope_01",
+          "the_r_min": 103.8,
+          "the_r_max": 119.9
+        },
+        {
+          "the_name": "fixed_bevel_output_envelope_02",
+          "the_r_min": 103.8,
+          "the_r_max": 119.9
+        },
+        {
+          "the_name": "fixed_bevel_output_envelope_03",
+          "the_r_min": 103.8,
+          "the_r_max": 119.9
+        },
+        {
+          "the_name": "fixed_output_shaft_01",
+          "the_r_min": 105.4,
+          "the_r_max": 129.46
+        },
+        {
+          "the_name": "fixed_output_shaft_02",
+          "the_r_min": 105.4,
+          "the_r_max": 129.46
+        },
+        {
+          "the_name": "fixed_output_shaft_03",
+          "the_r_min": 105.4,
+          "the_r_max": 129.46
+        },
+        {
+          "the_name": "fixed_bearing_inner_01",
+          "the_r_min": 113.55,
+          "the_r_max": 122.11
+        },
+        {
+          "the_name": "fixed_bearing_inner_02",
+          "the_r_min": 113.55,
+          "the_r_max": 122.11
+        },
+        {
+          "the_name": "fixed_bearing_inner_03",
+          "the_r_min": 113.55,
+          "the_r_max": 122.11
+        },
+        {
+          "the_name": "fixed_spool_retainer_01",
+          "the_r_min": 113.98,
+          "the_r_max": 117.62
+        },
+        {
+          "the_name": "fixed_spool_retainer_02",
+          "the_r_min": 113.98,
+          "the_r_max": 117.62
+        },
+        {
+          "the_name": "fixed_spool_retainer_03",
+          "the_r_min": 113.98,
+          "the_r_max": 117.62
+        },
+        {
+          "the_name": "fixed_wet_spool_01",
+          "the_r_min": 114.27,
+          "the_r_max": 121.74
+        },
+        {
+          "the_name": "fixed_wet_spool_02",
+          "the_r_min": 114.27,
+          "the_r_max": 121.74
+        },
+        {
+          "the_name": "fixed_wet_spool_03",
+          "the_r_min": 114.27,
+          "the_r_max": 121.74
+        },
+        {
+          "the_name": "fixed_oil_seal_drive_side_01",
+          "the_r_min": 114.33,
+          "the_r_max": 121.25
+        },
+        {
+          "the_name": "fixed_oil_seal_outboard_01",
+          "the_r_min": 114.33,
+          "the_r_max": 121.25
+        },
+        {
+          "the_name": "fixed_oil_seal_drive_side_02",
+          "the_r_min": 114.33,
+          "the_r_max": 121.25
+        },
+        {
+          "the_name": "fixed_oil_seal_outboard_02",
+          "the_r_min": 114.33,
+          "the_r_max": 121.25
+        },
+        {
+          "the_name": "fixed_oil_seal_drive_side_03",
+          "the_r_min": 114.33,
+          "the_r_max": 121.25
+        },
+        {
+          "the_name": "fixed_oil_seal_outboard_03",
+          "the_r_min": 114.33,
+          "the_r_max": 121.25
+        },
+        {
+          "the_name": "fixed_bearing_outer_01",
+          "the_r_min": 115.01,
+          "the_r_max": 122.22
+        },
+        {
+          "the_name": "fixed_bearing_outer_02",
+          "the_r_min": 115.01,
+          "the_r_max": 122.22
+        },
+        {
+          "the_name": "fixed_bearing_outer_03",
+          "the_r_min": 115.01,
+          "the_r_max": 122.22
+        },
+        {
+          "the_name": "fixed_labyrinth_drive_side_01",
+          "the_r_min": 115.38,
+          "the_r_max": 118.25
+        },
+        {
+          "the_name": "fixed_labyrinth_outboard_01",
+          "the_r_min": 115.38,
+          "the_r_max": 118.25
+        },
+        {
+          "the_name": "fixed_labyrinth_drive_side_02",
+          "the_r_min": 115.38,
+          "the_r_max": 118.25
+        },
+        {
+          "the_name": "fixed_labyrinth_outboard_02",
+          "the_r_min": 115.38,
+          "the_r_max": 118.25
+        },
+        {
+          "the_name": "fixed_labyrinth_drive_side_03",
+          "the_r_min": 115.38,
+          "the_r_max": 118.25
+        },
+        {
+          "the_name": "fixed_labyrinth_outboard_03",
+          "the_r_min": 115.38,
+          "the_r_max": 118.25
+        },
+        {
+          "the_name": "fixed_bevel_output_envelope_01",
+          "the_r_min": 119.65,
+          "the_r_max": 133.94
+        },
+        {
+          "the_name": "fixed_bevel_output_envelope_02",
+          "the_r_min": 119.65,
+          "the_r_max": 133.94
+        },
+        {
+          "the_name": "fixed_bevel_output_envelope_03",
+          "the_r_min": 119.65,
+          "the_r_max": 133.94
+        },
+        {
+          "the_name": "solid_60",
+          "the_r_min": 120.47,
+          "the_r_max": 121.92
+        },
+        {
+          "the_name": "fixed_output_support_cartridge_01",
+          "the_r_min": 120.47,
+          "the_r_max": 125.95
+        },
+        {
+          "the_name": "solid_82",
+          "the_r_min": 120.47,
+          "the_r_max": 121.92
+        },
+        {
+          "the_name": "fixed_output_support_cartridge_02",
+          "the_r_min": 120.47,
+          "the_r_max": 125.95
+        },
+        {
+          "the_name": "solid_104",
+          "the_r_min": 120.47,
+          "the_r_max": 121.92
+        },
+        {
+          "the_name": "fixed_output_support_cartridge_03",
+          "the_r_min": 120.47,
+          "the_r_max": 125.95
+        },
+        {
+          "the_name": "fixed_output_support_land_01",
+          "the_r_min": 123.2,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "fixed_output_support_land_02",
+          "the_r_min": 123.2,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "fixed_output_support_land_03",
+          "the_r_min": 123.2,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "fixed_bearing_inner_01",
+          "the_r_min": 126.77,
+          "the_r_max": 135.2
+        },
+        {
+          "the_name": "fixed_bearing_inner_02",
+          "the_r_min": 126.77,
+          "the_r_max": 135.2
+        },
+        {
+          "the_name": "fixed_bearing_inner_03",
+          "the_r_min": 126.77,
+          "the_r_max": 135.2
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": 30.0,
+      "the_stack": [
+        {
+          "the_name": "arm_module_arm_segment_01",
+          "the_r_min": 33.15,
+          "the_r_max": 51.02
+        },
+        {
+          "the_name": "fixed_root_guard_hex",
+          "the_r_min": 67.24,
+          "the_r_max": 109.17
+        },
+        {
+          "the_name": "solid_59",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_01",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "solid_81",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_02",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "solid_103",
+          "the_r_min": 91.12,
+          "the_r_max": 143.56
+        },
+        {
+          "the_name": "fixed_output_support_land_03",
+          "the_r_min": 91.12,
+          "the_r_max": 131.9
+        },
+        {
+          "the_name": "fixed_output_support_land_01",
+          "the_r_min": 104.13,
+          "the_r_max": 118.37
+        },
+        {
+          "the_name": "fixed_output_support_land_02",
+          "the_r_min": 104.13,
+          "the_r_max": 118.37
+        },
+        {
+          "the_name": "fixed_output_support_land_03",
+          "the_r_min": 104.13,
+          "the_r_max": 118.37
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 142.52,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 158.92,
+          "the_r_max": 161.01
+        }
+      ]
+    },
+    {
+      "the_z_mm": 60.0,
+      "the_stack": [
+        {
+          "the_name": "arm_module_arm_segment_01",
+          "the_r_min": 30.7,
+          "the_r_max": 55.63
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 107.91,
+          "the_r_max": 131.11
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 107.91,
+          "the_r_max": 131.11
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 107.91,
+          "the_r_max": 131.11
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 107.91,
+          "the_r_max": 131.11
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 107.91,
+          "the_r_max": 131.11
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 107.91,
+          "the_r_max": 131.11
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 119.09,
+          "the_r_max": 119.77
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 119.09,
+          "the_r_max": 119.77
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 119.09,
+          "the_r_max": 119.77
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 119.09,
+          "the_r_max": 119.77
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 119.09,
+          "the_r_max": 119.77
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 119.09,
+          "the_r_max": 119.77
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_01",
+          "the_r_min": 119.66,
+          "the_r_max": 120.37
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_02",
+          "the_r_min": 119.66,
+          "the_r_max": 120.37
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_03",
+          "the_r_min": 119.66,
+          "the_r_max": 120.37
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_04",
+          "the_r_min": 119.66,
+          "the_r_max": 120.37
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_05",
+          "the_r_min": 119.66,
+          "the_r_max": 120.37
+        },
+        {
+          "the_name": "fixed_cover_upper_panel_06",
+          "the_r_min": 119.66,
+          "the_r_max": 120.37
+        }
+      ]
+    }
+  ],
+  "the_control_ok": false
+}

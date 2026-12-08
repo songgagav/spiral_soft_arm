@@ -1,0 +1,42 @@
+{
+  "the_frame_thickness_mm": 4.0,
+  "the_panel_thickness_mm": 2.4,
+  "the_ribs": [
+    {
+      "the_row_z_mm": -232.0,
+      "the_face_radius_mm": 162.0,
+      "the_rib_outer_radius_mm": 166.0,
+      "the_panel_inner_radius_mm": 159.6,
+      "the_engagement_mm": 6.4
+    },
+    {
+      "the_row_z_mm": 60.0,
+      "the_face_radius_mm": 127.074,
+      "the_rib_outer_radius_mm": 131.074,
+      "the_panel_inner_radius_mm": 124.674,
+      "the_engagement_mm": 6.4
+    }
+  ],
+  "the_pads": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_pad_outer_radius_mm": 159.6,
+      "the_pad_inner_radius_mm": 155.6,
+      "the_engagement_mm": 4.0
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_pad_outer_radius_mm": 159.6,
+      "the_pad_inner_radius_mm": 155.6,
+      "the_engagement_mm": 4.0
+    }
+  ],
+  "the_weakest_engagement_mm": 4.0,
+  "the_panel_is_located_radially": true,
+  "the_rail_makes_the_engagement_deeper": true,
+  "the_control_ok": false,
+  "the_void": true,
+  "the_void_reason": "the ribs and the inner support pads are FUSED INTO THE PANEL, so they cannot locate it against anything; and the engagement formula added the frame thickness to the panel thickness when the frame IS the panel. The negative control caught it: the engagement did not change when the frame thickness was set to zero.",
+  "the_void_by": "v30_panel_bearer_check.py",
+  "the_superseded_by": "v30_panel_bearer_check.py"
+}

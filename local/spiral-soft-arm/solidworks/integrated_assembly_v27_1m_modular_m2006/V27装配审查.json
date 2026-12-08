@@ -17267,7 +17267,7 @@
       {
         "name": "fixed_cover_lower_panel_02",
         "x_mm": 166.0,
-        "y_mm": 9.864,
+        "y_mm": 14.864,
         "z_max_mm": -80.0,
         "z_min_mm": -236.0,
         "z_mm": 156.0
@@ -17291,7 +17291,7 @@
       {
         "name": "fixed_cover_lower_panel_05",
         "x_mm": 166.0,
-        "y_mm": 9.864,
+        "y_mm": 14.864,
         "z_max_mm": -80.0,
         "z_min_mm": -236.0,
         "z_mm": 156.0
@@ -17315,7 +17315,7 @@
       {
         "name": "fixed_cover_upper_panel_02",
         "x_mm": 158.0,
-        "y_mm": 40.407,
+        "y_mm": 42.178,
         "z_max_mm": 64.0,
         "z_min_mm": -80.0,
         "z_mm": 144.0
@@ -17420,10 +17420,10 @@
         "the_flat_on_bed_envelope_mm": [
           166.0,
           156.0,
-          9.864
+          14.864
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 14.864,
         "the_tangential_mm": 166.0
       },
       "fixed_cover_lower_panel_02": {
@@ -17432,10 +17432,10 @@
         "the_flat_on_bed_envelope_mm": [
           166.0,
           156.0,
-          9.864
+          14.864
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 14.864,
         "the_tangential_mm": 166.0
       },
       "fixed_cover_lower_panel_03": {
@@ -17444,10 +17444,10 @@
         "the_flat_on_bed_envelope_mm": [
           166.0,
           156.0,
-          9.864
+          14.864
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 14.864,
         "the_tangential_mm": 166.0
       },
       "fixed_cover_lower_panel_04": {
@@ -17456,10 +17456,10 @@
         "the_flat_on_bed_envelope_mm": [
           166.0,
           156.0,
-          9.864
+          14.864
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 14.864,
         "the_tangential_mm": 166.0
       },
       "fixed_cover_lower_panel_05": {
@@ -17468,10 +17468,10 @@
         "the_flat_on_bed_envelope_mm": [
           166.0,
           156.0,
-          9.864
+          14.864
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 14.864,
         "the_tangential_mm": 166.0
       },
       "fixed_cover_lower_panel_06": {
@@ -17480,10 +17480,10 @@
         "the_flat_on_bed_envelope_mm": [
           166.0,
           156.0,
-          9.864
+          14.864
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 14.864,
         "the_tangential_mm": 166.0
       },
       "fixed_cover_upper_panel_01": {
@@ -17504,10 +17504,10 @@
         "the_flat_on_bed_envelope_mm": [
           158.0,
           144.0,
-          40.407
+          42.178
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 40.407,
+        "the_radial_mm": 42.178,
         "the_tangential_mm": 158.0
       },
       "fixed_cover_upper_panel_03": {
@@ -17528,10 +17528,10 @@
         "the_flat_on_bed_envelope_mm": [
           158.0,
           144.0,
-          40.407
+          42.178
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 40.407,
+        "the_radial_mm": 42.178,
         "the_tangential_mm": 158.0
       },
       "fixed_cover_upper_panel_05": {
@@ -17552,10 +17552,10 @@
         "the_flat_on_bed_envelope_mm": [
           158.0,
           144.0,
-          40.407
+          42.178
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 40.407,
+        "the_radial_mm": 42.178,
         "the_tangential_mm": 158.0
       }
     },
@@ -18287,7 +18287,7 @@
           "travel_mm": 120.0
         },
         {
-          "candidate_obstacle_count": 5,
+          "candidate_obstacle_count": 6,
           "collisions": [],
           "component": "fixed_cover_lower_panel_02",
           "direction": "radial_outward",
@@ -18341,7 +18341,7 @@
           "travel_mm": 120.0
         },
         {
-          "candidate_obstacle_count": 5,
+          "candidate_obstacle_count": 6,
           "collisions": [],
           "component": "fixed_cover_lower_panel_05",
           "direction": "radial_outward",
