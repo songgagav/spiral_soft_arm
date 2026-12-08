@@ -1,0 +1,54 @@
+{
+  "the_panels": [
+    {
+      "the_name": "fixed_cover_lower_panel_01",
+      "the_mass_g": 62.64,
+      "the_weight_n": 0.6143,
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_02",
+      "the_mass_g": 78.08,
+      "the_weight_n": 0.7657,
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_03",
+      "the_mass_g": 78.08,
+      "the_weight_n": 0.7657,
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_04",
+      "the_mass_g": 62.64,
+      "the_weight_n": 0.6143,
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_05",
+      "the_mass_g": 75.09,
+      "the_weight_n": 0.7363,
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_06",
+      "the_mass_g": 78.08,
+      "the_weight_n": 0.7657,
+      "the_z_centre": -158.0
+    }
+  ],
+  "the_total_mass_g": 434.61,
+  "the_total_weight_n": 4.262,
+  "the_per_panel_weight_n": 0.7103,
+  "the_lever_m": 0.158,
+  "the_moment_nm": 0.112233,
+  "the_panel_width_mm": 158.0,
+  "the_lap_load_n": 1.4207,
+  "the_ring_tension_n": 1.4207,
+  "the_load_per_fastener_n": 0.7103,
+  "the_m3_tensile_n": 1200.0,
+  "the_joint_is_strong_enough": true,
+  "the_margin": 1689.3,
+  "the_control_ok": true,
+  "the_mass_ok": true
+}
