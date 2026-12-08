@@ -1,0 +1,262 @@
+{
+  "the_positions": [
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 16.0,
+      "the_seam_gap_deg": 34.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 44.0,
+      "the_seam_gap_deg": 6.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 76.0,
+      "the_seam_gap_deg": 26.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 104.0,
+      "the_seam_gap_deg": 54.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 136.0,
+      "the_seam_gap_deg": 34.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 164.0,
+      "the_seam_gap_deg": 6.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": -164.0,
+      "the_seam_gap_deg": 26.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": -136.0,
+      "the_seam_gap_deg": 54.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": -104.0,
+      "the_seam_gap_deg": 34.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": -76.0,
+      "the_seam_gap_deg": 6.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": -44.0,
+      "the_seam_gap_deg": 26.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -84.0,
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": -16.0,
+      "the_seam_gap_deg": 54.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_azimuth_deg": 16.0,
+      "the_seam_gap_deg": 34.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_azimuth_deg": 44.0,
+      "the_seam_gap_deg": 6.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_azimuth_deg": 76.0,
+      "the_seam_gap_deg": 26.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_azimuth_deg": 104.0,
+      "the_seam_gap_deg": 54.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_azimuth_deg": 136.0,
+      "the_seam_gap_deg": 34.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_azimuth_deg": 164.0,
+      "the_seam_gap_deg": 6.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_azimuth_deg": -164.0,
+      "the_seam_gap_deg": 26.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_azimuth_deg": -136.0,
+      "the_seam_gap_deg": 54.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_azimuth_deg": -104.0,
+      "the_seam_gap_deg": 34.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_azimuth_deg": -76.0,
+      "the_seam_gap_deg": 6.0,
+      "the_boss_inner_r": 131.0,
+      "the_boss_outer_r": 139.75,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_azimuth_deg": -44.0,
+      "the_seam_gap_deg": 26.0,
+      "the_boss_inner_r": 130.09,
+      "the_boss_outer_r": 138.9,
+      "the_breached": false,
+      "the_ok": true
+    },
+    {
+      "the_row_z_mm": -76.0,
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_azimuth_deg": -16.0,
+      "the_seam_gap_deg": 54.0,
+      "the_boss_inner_r": 132.02,
+      "the_boss_outer_r": 140.71,
+      "the_breached": false,
+      "the_ok": true
+    }
+  ],
+  "the_screw_min_mm": 19.0,
+  "the_usable_lengths": [
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0
+  ],
+  "the_engagement_mm": 8.0,
+  "the_seams": [
+    50.0,
+    170.0,
+    290.0
+  ],
+  "the_ok": true,
+  "the_control_ok": true
+}

@@ -1,0 +1,14 @@
+{
+  "the_seams": [
+    50.0,
+    170.0,
+    290.0
+  ],
+  "the_motor_clearance_deg": 175.2,
+  "the_motors": {
+    "removable_motor_01": -14.77,
+    "removable_motor_02": 105.23,
+    "removable_motor_03": -134.77
+  },
+  "the_control_ok": true
+}
