@@ -1,0 +1,149 @@
+{
+  "the_panels": [
+    {
+      "the_name": "fixed_cover_lower_panel_01",
+      "the_volume_mm3": 51767.0,
+      "the_mass_g": 62.64,
+      "the_z": [
+        -236.0,
+        -80.0
+      ],
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_01",
+      "the_volume_mm3": 64307.5,
+      "the_mass_g": 77.81,
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_z_centre": -8.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_02",
+      "the_volume_mm3": 64532.0,
+      "the_mass_g": 78.08,
+      "the_z": [
+        -236.0,
+        -80.0
+      ],
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_02",
+      "the_volume_mm3": 50671.2,
+      "the_mass_g": 61.31,
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_z_centre": -8.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_03",
+      "the_volume_mm3": 64532.0,
+      "the_mass_g": 78.08,
+      "the_z": [
+        -236.0,
+        -80.0
+      ],
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_03",
+      "the_volume_mm3": 64307.5,
+      "the_mass_g": 77.81,
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_z_centre": -8.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_04",
+      "the_volume_mm3": 51767.0,
+      "the_mass_g": 62.64,
+      "the_z": [
+        -236.0,
+        -80.0
+      ],
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_04",
+      "the_volume_mm3": 50671.3,
+      "the_mass_g": 61.31,
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_z_centre": -8.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_05",
+      "the_volume_mm3": 62055.0,
+      "the_mass_g": 75.09,
+      "the_z": [
+        -236.0,
+        -80.0
+      ],
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_05",
+      "the_volume_mm3": 64307.5,
+      "the_mass_g": 77.81,
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_z_centre": -8.0
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_06",
+      "the_volume_mm3": 64532.0,
+      "the_mass_g": 78.08,
+      "the_z": [
+        -236.0,
+        -80.0
+      ],
+      "the_z_centre": -158.0
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_06",
+      "the_volume_mm3": 50671.2,
+      "the_mass_g": 61.31,
+      "the_z": [
+        -80.0,
+        64.0
+      ],
+      "the_z_centre": -8.0
+    }
+  ],
+  "the_total_mass_g": 851.99,
+  "the_worst_panel": {
+    "the_name": "fixed_cover_lower_panel_01",
+    "the_volume_mm3": 51767.0,
+    "the_mass_g": 62.64,
+    "the_z": [
+      -236.0,
+      -80.0
+    ],
+    "the_z_centre": -158.0
+  },
+  "the_lever_m": 0.158,
+  "the_weight_n": 0.6143,
+  "the_moment_nm": 0.09706,
+  "the_panel_thickness_mm": 2.4,
+  "the_arm_dovetail": {
+    "the_bottom_mm": 10.0,
+    "the_top_mm": 14.0,
+    "the_profile_mm": 8.0,
+    "the_engagement_mm": 12.0
+  },
+  "the_boss_height_mm": 8.0,
+  "the_boss_shear_capacity_n": 900.0,
+  "the_boss_is_strong_enough": true,
+  "the_control_ok": true
+}
