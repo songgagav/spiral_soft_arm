@@ -8,7 +8,7 @@
     "the_bay_is_trapped": false,
     "the_chamber_reaches_the_sea": true,
     "the_chamber_is_trapped": false,
-    "the_trapped_l": 0.9365,
+    "the_trapped_l": 0.0009,
     "the_pockets": 5,
     "the_sealed": false
    },
@@ -19,7 +19,7 @@
     "the_bay_is_trapped": true,
     "the_chamber_reaches_the_sea": false,
     "the_chamber_is_trapped": true,
-    "the_trapped_l": 5131.3346,
+    "the_trapped_l": 5.1313,
     "the_pockets": 24,
     "the_sealed": true
    },
@@ -30,7 +30,7 @@
     "the_bay_is_trapped": false,
     "the_chamber_reaches_the_sea": true,
     "the_chamber_is_trapped": false,
-    "the_trapped_l": 0.9365,
+    "the_trapped_l": 0.0009,
     "the_pockets": 5,
     "the_sealed": false
    },
@@ -41,7 +41,7 @@
     "the_bay_is_trapped": true,
     "the_chamber_reaches_the_sea": false,
     "the_chamber_is_trapped": true,
-    "the_trapped_l": 5129.2783,
+    "the_trapped_l": 5.1293,
     "the_pockets": 21,
     "the_sealed": true
    }
@@ -94,7 +94,7 @@
    "the_cartridge_radial_pressure_mpa": 0.331,
    "the_note": "the cartridge is 316L, so the steel is never the limit; the binding rating is the TRP000100's 0.5 MPa, and the working pressure at 5 m is 49.5 kPa, a margin of 10.1x"
   },
-  "the_eighth_leak": "the electronics canister's OD (r 68) and the motor chamber's inner wall's ID (r 68.5) leave a 0.5 mm annular gap down the whole height of the machine; it needs its own closure (G8)",
+  "the_eighth_leak": "SUPERSEDED (2026-12-10). The electronics canister's OD (r 68) and the motor chamber's inner wall's ID (r 68.5) do leave a 0.5 mm annular gap down the whole height of the machine, but the gap reaches NEITHER dry volume: the bay is inside the canister's own wall (r 63..68) and the motor chamber is outside the inner shell (r 68.5..72), and the G1 motor-port gland block seals the three port windows through BOTH walls. Measured on the boolean free space with the kit on, the annulus is a trapped 0.184 L pocket from z -8 to -65.5, solid from -65.5 to -87, and open sea water below -87. The design needs NO eighth part; what remains is a wetted channel against the canister's outer face, which is a corrosion and condensation consideration, not a flood. See v30_eng_eighth_leak.py.",
   "the_shaft_passage_finding": "there is no hole in the top plate: the free radius around each shaft is 15.5 mm at every height, so the sleeve+seal is the closure of the chamber's roof, and the ceiling's bore (r 12.5) is line to line with the gear's OD",
   "the_ok": true
  },

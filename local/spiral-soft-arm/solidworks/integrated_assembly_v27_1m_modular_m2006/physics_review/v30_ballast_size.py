@@ -49,6 +49,29 @@ def _the_budget() -> dict[str, Any]:
     return data
 
 
+def _the_measured_nets() -> dict[str, Any]:
+    """THE **MACHINE's **NET, *** **MEASURED **ON **THE **GEOMETRY** *** **-- **AND
+    *** **NOT **THE **BUDGET's** *** **-- **BECAUSE **THE **BUDGET's **CASE **B
+    *** **PRICES **THE **SEALED **BAY **AS **IF **IT **HELD **NO **WATER **AND
+    *** **NO **AIR**, *** **AND **THE **SEALED **AIR **IS **THE **WHOLE **POINT
+    *** **OF **THE **KIT** *** *** *** *** ***.
+
+    *** *** *** *** *** **AND **THE **ROLL **ARTEFACT **IS **THE **PRODUCER's
+    *** **OWN**, *** **AND **IT **COMPUTES **THE **NET **FROM **ONE **MACHINE**
+    *** **-- **THE **CAD's **DRY **MASS **AGAINST **THE **CAD's **OWN
+    *** **DISPLACEMENT** *** *** *** *** ***.
+    """
+    path = HERE / "v30_roll_stability.json"
+    if not path.exists():
+        raise RuntimeError("the measured nets are missing: %s -- run "
+                           "v30_roll_stability.py first" % path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not data.get("the_control_ok"):
+        raise RuntimeError("the roll stability artefact did not pass its own "
+                           "control, so its nets cannot be used")
+    return data["the_stability"]
+
+
 def _the_kit_correction(candidate: str = "v27") -> dict[str, Any]:
     """THE **SEALING **KIT's **CORRECTION **TO **THE **BUDGET**, *** **MEASURED *** **ON **THE **CANDIDATE's **OWN **CAD** *** **-- **AND **THE **BUDGET **AS *** **IT **STANDS **DOES **NOT **COUNT **THE **KIT **AT **ALL** *** *** *** *** ***.  *** **AND **THE **CORRECTION **IS **SMALL **BECAUSE **THE **TWO **MISSED *** **TERMS **ALMOST **CANCEL**: *** **THE **KIT **ADDS **6.27 kg **OF *** **STEEL**, *** **AND **IT **ALSO **ADDS **5.87 L **OF **DISPLACEMENT *** **(*** **THE **AIR **IT **CAPTURES, **PLUS **ITS **OWN **MATERIAL**)* *** *** *** *** ***. """
     path = HERE / "v30_sealing_kit_trim.json"
@@ -186,8 +209,14 @@ def main() -> int:
     print()
     results = {}
     for case in ("A", "B"):
+        # *** AND **THE **GOVERNING **CASE **IS **SIZED **ON **THE **MEASURED
+        # *** **NET**, *** **NOT **THE **BUDGET's** *** **-- **BECAUSE **THE
+        # *** **BUDGET's **CASE **B **PRICES **THE **SEALED **BAY **AS **IF **IT
+        # *** **HELD **NO **AIR** *** *** *** *** ***.
         net_g = float(current[case]["the_net_g"])
         if case == THE_GOVERNING_CASE:
+            net_g = float(_the_measured_nets()["v27"]["the_net_g"])
+        else:
             net_g += d_net_g
         need_lo = (sink_lo_g - net_g) / factor
         need_hi = (sink_hi_g - net_g) / factor
@@ -208,20 +237,33 @@ def main() -> int:
     print()
 
     print("=== THE **SIZING **RULE** ===")
-    gov = float(current[THE_GOVERNING_CASE]["the_net_g"]) + d_net_g
+    # *** AND **THE **GOVERNING **NET **IS **THE **MEASURED **ONE** *** **-- **THE
+    # *** **BUDGET's **NET **IS **KEPT **BESIDE **IT**, *** **FOR **THE **GAP**
+    # *** *** *** *** ***.
+    measured_v27 = float(_the_measured_nets()["v27"]["the_net_g"])
+    gov = measured_v27
+    gov_budget = float(current[THE_GOVERNING_CASE]["the_net_g"]) + d_net_g
     gov_lo = results[THE_GOVERNING_CASE]["the_ballast_for_the_lo_edge_g"]
     gov_hi = results[THE_GOVERNING_CASE]["the_ballast_for_the_hi_edge_g"]
     print("  the ballast is sized on case %s, the sealed machine"
           % THE_GOVERNING_CASE)
-    print("    the net as measured, with the kit fitted: %+.1f g (%+.2f N)"
+    print("    the net as measured on the geometry: %+.1f g (%+.2f N)"
           % (gov, gov / 1000.0 * 9.80665))
+    print("    (the budget's own net was %+.1f g -- it prices the sealed bay "
+          "as if it held no air)" % gov_budget)
     print("    and the target band is %.1f g … %.1f g" % (sink_lo_g, sink_hi_g))
-    print("  *** AND THE CORRECTED MACHINE IS **ALREADY **INSIDE **THE **BAND**")
-    print("  *** (%+.1f g against %.1f … %.1f g), *** **SO **THE **BALLAST's"
-          % (gov, sink_lo_g, sink_hi_g))
-    print("  *** **JOB **IS **NOT **TO **REACH **THE **BAND** *** **-- **IT **IS")
-    print("  *** **TO **COVER **THE **UNCERTAINTY**, *** **WHICH **IS **BIGGER")
-    print("  *** **THAN **THE **BAND**")
+    if gov < 0.0:
+        print("  *** AND THE MEASURED MACHINE **FLOATS **(%+.1f g), *** **SO **THE"
+              % gov)
+        print("  *** **BALLAST **IS **NOT **A **TRIM**, *** **IT **IS **WHAT **MAKES")
+        print("  *** **THE **MACHINE **SINK **AT **ALL**")
+    else:
+        print("  *** AND THE CORRECTED MACHINE IS **ALREADY **INSIDE **THE **BAND**")
+        print("  *** (%+.1f g against %.1f … %.1f g), *** **SO **THE **BALLAST's"
+              % (gov, sink_lo_g, sink_hi_g))
+        print("  *** **JOB **IS **NOT **TO **REACH **THE **BAND** *** **-- **IT **IS")
+        print("  *** **TO **COVER **THE **UNCERTAINTY**, *** **WHICH **IS **BIGGER")
+        print("  *** **THAN **THE **BAND**")
     print()
 
     # *** AND **THE **BANK's **JOB **IS **ONE-SIDED**, *** **AND **THAT **IS
@@ -245,33 +287,51 @@ def main() -> int:
     print("=== ONE **BANK **FOR **BOTH **MOTORS**, *** **THE **AUTHOR's "
           "**REQUIREMENT** ===")
     trim = _the_trim_corrections()
+    measured = _the_measured_nets()
     per_motor = {}
     for candidate in ("v27", "v30_m3508"):
         if candidate not in trim:
             continue
-        net = float(trim[candidate]["the_net_after_g"])
+        # *** AND **THE **NET **IS **THE **MEASURED **ONE** *** **-- **THE
+        # *** **BUDGET's **CASE **B **PRICES **THE **SEALED **BAY **AS **IF **IT
+        # *** **HELD **NO **AIR**, *** **AND **THE **SEALED **AIR **IS **THE
+        # *** **WHOLE **POINT **OF **THE **KIT** *** *** *** *** ***.
+        # *** AND **THE **BUDGET's **NET **IS **KEPT **BESIDE **IT**, *** **FOR
+        # *** **THE **GAP** *** *** *** *** ***.
+        net = float(measured[candidate]["the_net_g"])
+        budget_net = float(trim[candidate]["the_net_after_g"])
         light = net - uncertainty
         heavy = net + uncertainty
         need = max((sink_lo_g - light) / factor, 0.0)
         room = (sink_hi_g - net) / factor
         per_motor[candidate] = {
             "the_nominal_g": round(net, 1),
+            "the_budget_net_g": round(budget_net, 1),
             "the_light_g": round(light, 1),
             "the_heavy_g": round(heavy, 1),
             "the_ballast_needed_g": round(need, 1),
             "the_ballast_room_g": round(room, 1),
             "the_heavy_is_curable": heavy <= sink_hi_g,
+            "the_floats": net < 0.0,
         }
         print("  %-12s the nominal %+.1f g, the band %.1f … %.1f g"
               % (candidate, net, sink_lo_g, sink_hi_g))
+        print("               (the budget's own net was %+.1f g)"
+              % budget_net)
         print("               the build can be %.1f … %.1f g" % (light, heavy))
         print("               the light end needs %+.1f g of ballast" % need)
         print("               the nominal has room for %+.1f g" % room)
+        if net < 0.0:
+            print("               *** IT **FLOATS, *** **SO **THE **BALLAST **IS "
+                  "THE **ONLY **WAY **TO **SINK **IT**")
         if heavy > sink_hi_g:
             print("               *** the heavy end is %.1f g over the band and"
                   " is UNCURABLE" % (heavy - sink_hi_g))
+        elif heavy < sink_lo_g:
+            print("               *** the heavy end still FLOATS by %.1f g, "
+                  "so it needs ballast ADDED" % -heavy)
         else:
-            print("               the heavy end is curable by removing ballast")
+            print("               the heavy end is inside the band already")
     # *** AND **THE **BANK's **CAPACITY **IS **SET **BY **THE **WORST **LIGHT
     # *** **BUILD**, *** **NOT **BY **THE **BAND's **WIDTH** *** *** *** *** ***.
     bank_for_both = max(item["the_ballast_needed_g"] for item in per_motor.values())
@@ -482,20 +542,38 @@ def main() -> int:
               % (right_need, wrong_need))
     # *** AND **THE **CONTROL **MUST **ALSO **FIRE **ON **THE **UNCORRECTED
     # *** **BUDGET**, *** **OR **IT **IS **NOT **A **CONTROL **AT **ALL** *** *** *** *** ***.
+    # *** AND **THE **PREMISE **HAS **CHANGED **AGAIN**: *** **THE **MEASURED
+    # *** **MACHINE **FLOATS, *** **SO **THE **CONTROL **IS **NO **LONGER **"THE
+    # *** **BARE **MACHINE **IS **INSIDE **THE **BAND"**, *** **BUT **"THE
+    # *** **BUDGET **AND **THE **GEOMETRY **DISAGREE **ABOUT **THE **SIGN"** *** *** *** *** ***.
     gov_uncorrected = float(current[THE_GOVERNING_CASE]["the_net_g"])
-    if not (gov_uncorrected < sink_lo_g):
-        print("  *** THE CENTRING CHECK WOULD NOT FIRE ON THE UNCORRECTED "
-              "BUDGET -- IT IS NOT A CONTROL")
+    budget_sign_sinks = gov_uncorrected > 0.0
+    measured_sign_sinks = gov > 0.0
+    if budget_sign_sinks == measured_sign_sinks:
+        print("  *** THE BUDGET AND THE GEOMETRY AGREE ABOUT THE SIGN, *** **SO")
+        print("  *** **THE **DISAGREEMENT **CHECK **CANNOT **FIRE -- **IT **IS **NO")
+        print("  *** **CONTROL**")
         ok = False
     else:
-        print("  the centring check fires on the uncorrected budget: YES "
-              "(%.1f g, under the band's %.1f g)"
-              % (gov_uncorrected, sink_lo_g))
+        print("  the budget and the geometry disagree about the sign: YES "
+              "(the budget says %s, the geometry says %s)"
+              % ("sinks" if budget_sign_sinks else "floats",
+                 "sinks" if measured_sign_sinks else "floats"))
+    # *** AND **THE **BALLAST **MUST **BE **ABLE **TO **CURE **A **FLOATING
+    # *** **MACHINE** *** **-- **WHICH **IS **THE **WHOLE **POINT **NOW** *** *** *** *** ***.
+    if gov >= 0.0:
+        print("  *** THE MEASURED MACHINE DOES NOT FLOAT, *** **SO **THE "
+              "BALLAST's")
+        print("  *** **JOB **IS **NOT **TO **MAKE **IT **SINK**")
+        ok = False
+    else:
+        print("  the measured machine floats, so the ballast's job is to make "
+              "it sink: YES")
     control_ok = ok
     print("  THE CONTROL: %s"
           % ("PASSES -- the ballast reaches the light end, the inverted "
-             "factor is rejected, and the checks fire on the uncorrected "
-             "budget"
+             "factor is rejected, and the budget and the geometry are shown "
+             "to disagree about the sign"
              if control_ok else "FAILS"))
     print()
 

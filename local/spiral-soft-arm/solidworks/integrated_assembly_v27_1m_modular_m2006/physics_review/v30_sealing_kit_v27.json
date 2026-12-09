@@ -77,7 +77,7 @@
       "the_bay_is_trapped": false,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 0.9365,
+      "the_trapped_L": 0.0009,
       "the_pockets": 5
     },
     "the_complete_kit": {
@@ -85,7 +85,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 5257.4409,
+      "the_trapped_L": 5.2574,
       "the_pockets": 26
     },
     "without G1 the motor-port glands": {
@@ -93,7 +93,7 @@
       "the_bay_is_trapped": false,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 106.6985,
+      "the_trapped_L": 0.1067,
       "the_pockets": 20
     },
     "without G2 the M28's blank": {
@@ -101,7 +101,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 5258.0237,
+      "the_trapped_L": 5.258,
       "the_pockets": 26
     },
     "without G3 the core chimney cap": {
@@ -109,7 +109,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 5267.4939,
+      "the_trapped_L": 5.2675,
       "the_pockets": 25
     },
     "without G4 the inner slot ring": {
@@ -117,7 +117,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 5257.3877,
+      "the_trapped_L": 5.2574,
       "the_pockets": 23
     },
     "without G5 the outer slot wall": {
@@ -125,7 +125,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 5245.9397,
+      "the_trapped_L": 5.2459,
       "the_pockets": 23
     },
     "without G6 the hull floor": {
@@ -133,7 +133,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 2093.8395,
+      "the_trapped_L": 2.0938,
       "the_pockets": 25
     },
     "without G7 the chamber's ceiling": {
@@ -141,7 +141,7 @@
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 2062.1003,
+      "the_trapped_L": 2.0621,
       "the_pockets": 14
     }
   }

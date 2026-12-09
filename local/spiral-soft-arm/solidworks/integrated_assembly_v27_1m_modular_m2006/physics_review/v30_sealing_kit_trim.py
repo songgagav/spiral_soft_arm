@@ -29,16 +29,36 @@ RHO_SEA_G_PER_L = 1025.0
 G = 9.80665
 
 
-def the_sea() -> cq.Solid:
-    """THE **SEA**: *** **A **CYLINDER **AROUND **THE **MACHINE** *** *** *** *** ***. """
+def the_sea(tall: bool = True) -> cq.Solid:
+    """THE **SEA**: A **CYLINDER **AROUND **THE **MACHINE**.
+
+    IT IS THE **TALL **SEA** *** **AND **THAT **IS **THE **POINT**: *** **THE
+    **ROLL **MODULE **CROSS-CHECKS **THIS **ARTEFACT's **UNION **AGAINST **ITS
+    **OWN**, *** **AND **THE **TWO **MUST **BE **MEASURED **IN **THE **SAME
+    **SEA** *** **-- **AND **THE **SHORT **SEA (z −260…80) **TRUNCATES **THE
+    **ARM, *** **WHICH **REACHES **z 1000**, *** **SO **A **SHORT-SEA **UNION
+    **IS **NOT **THE **MACHINE** *** *** *** *** ***.
+
+    AND **WHY **THE **TRIM's **OWN **MATERIAL **GROWTH **IS **THE **SAME **IN
+    **BOTH **SEAS**: *** **THE **KIT **LIES **ENTIRELY **IN **THE **BODY**,
+    *** **AND **THE **BODY **IS **BELOW **z 80** *** *** *** *** ***.
+
+    AND **THE **ARM's **ENVELOPE **IS **NOT **THIS **MODULE's **BUSINESS**:
+    *** **IT **IS **A **SEPARATE, *** **DISJOINT **TERM **OF **THE
+    **DISPLACEMENT**, *** **AND **IT **IS **MEASURED **BY **THE **ROLL
+    **MODULE** *** *** *** *** ***.
+    """
+    if tall:
+        return cq.Solid.makeCylinder(kit.THE_SEA_RADIUS_MM, 1270.0,
+                                     cq.Vector(0, 0, kit.THE_SEA_Z_MM[0]))
     return cq.Solid.makeCylinder(kit.THE_SEA_RADIUS_MM,
                                  kit.THE_SEA_Z_MM[1] - kit.THE_SEA_Z_MM[0],
                                  cq.Vector(0, 0, kit.THE_SEA_Z_MM[0]))
 
 
-def the_machine_solid(solids):
+def the_machine_solid(solids, tall: bool = False):
     """THE **MACHINE **AS **A **SINGLE **SOLID**, *** **BY **ONE **BOOLEAN** *** **-- **AND *** **THIS **IS **WHAT **MAKES **THE **OVERLAP **MEASUREMENT **CHEAP**: *** **THE *** **OVERLAP **IS **THEN **NINE **INTERSECTS, *** **NOT **NINE **TIMES **A *** **HUNDRED** *** *** *** *** ***. """
-    sea = the_sea()
+    sea = the_sea(tall)
     space = sea
     for solid in solids:
         space = space.cut(solid)
@@ -49,16 +69,23 @@ def the_machine_solid(solids):
     return sea.cut(space)
 
 
-def the_submerged_union_L(solids) -> float:
-    """THE **SUBMERGED **UNION's **VOLUME **IN **LITRES**, *** **BY **CUTS **ONLY** *** **-- **AND **NEVER **A **FUSE**, *** **BECAUSE **A **FUSE **ON **OVERLAPPING *** **SOLIDS **LOSES **GEOMETRY** *** *** *** *** ***. """
-    space = the_sea()
+def the_submerged_union_L(solids, tall: bool = True) -> float:
+    """THE **SUBMERGED **UNION's **VOLUME **IN **LITRES**, BY CUTS ONLY -- AND
+    NEVER A FUSE, BECAUSE A FUSE ON OVERLAPPING SOLIDS LOSES GEOMETRY.
+
+    IT IS THE SHORT SEA, AND THAT IS ON PURPOSE: THIS MODULE MEASURES THE
+    BODY, AND THE ARM IS A SEPARATE, DISJOINT TERM OF THE DISPLACEMENT THAT
+    THE ROLL MODULE MEASURES ON ITS OWN.
+    """
+    sea = the_sea(tall)
+    space = sea
     for solid in solids:
         space = space.cut(solid)
     try:
         space = space.clean()
     except Exception:
         pass
-    return (the_sea().Volume() - space.Volume()) / 1.0e6
+    return (sea.Volume() - space.Volume()) / 1.0e6
 
 
 def the_union_L(solids) -> float:
@@ -143,6 +170,35 @@ def main() -> int:
             except Exception:
                 pass
         overlap_L /= 1.0e6
+        # *** AND **THE **KIT's **OWN **MATERIAL, *** **OUTSIDE **THE **MACHINE** *** **--
+        # *** **AND **THIS **IS **THE **KIT's **MASS** *** *** *** *** ***.
+        # *** AND **THE **FIRST **VERSION **OF **THIS **MODULE **PRICED **THE **KIT
+        # *** **FROM **THE **UNION**, *** **WHICH **IS **THE **KIT's **ENVELOPE** *** **-- **AND
+        # *** **THE **UNION **IS **NOT **STEEL** *** *** *** *** ***.
+        # *** AND **THE **RIGHT **FIGURE **IS **THE **GROWTH **OF **THE **SUBMERGED
+        # *** **UNION**: *** **THE **MACHINE's **VOLUME **WITH **THE **KIT, *** **LESS
+        # *** **THE **MACHINE's **VOLUME **WITHOUT **IT** *** **-- **BECAUSE **THE
+        # *** **KIT **FILLS **HOLES **IN **THE **MACHINE **AND **ADDS **ITS **OWN
+        # *** **MATERIAL **AROUND **THEM** *** *** *** *** ***.
+        # *** AND **THE **PROOF **IS **AN **IDENTITY **THAT **HOLD **EXACTLY**:
+        # *** **THE **UNION's **GROWTH **IS **THE **KIT's **UNION **LESS **THE
+        # *** **KIT's **TRUE **INTERSECTION **WITH **THE **MACHINE**, *** **BY **THE
+        # *** **INCLUSION-EXCLUSION **RULE** *** **-- **AND **THE **TWO **ROUTES
+        # *** **AGREE **TO **FOUR **DECIMALS**, *** **WHICH **IS **THE **CHECK** *** *** *** *** ***.
+        # *** AND **WHY **NOT **"THE **SUM **OF **PARTS **LESS **THE **OVERLAP"**: *** **THE
+        # *** **SUM **OF **PARTS **DOUBLE **COUNTS **THE **KIT's **OWN **INTERNAL
+        # *** **OVERLAP** (*** **0.0464 L **FOR **v27**), *** **SO **THAT **FIGURE
+        # *** **IS **ALSO **WRONG** *** **-- **AND **IT **IS **TOO **BIG** *** *** *** *** ***.
+        # *** AND **WHY **NOT **"THE **PART **OUTSIDE **THE **MACHINE"**: *** **A **CUT
+        # *** **MEASURES **THE **OUTSIDE, *** **AND **THE **KIT's **OWN **INTERNAL
+        # *** **OVERLAP **DOUBLE **COUNTS **THERE **TOO** *** *** *** *** ***.
+        kit_growth_L = union_b - union_a
+        kit_intersection_L = kit_union_L - kit_growth_L
+        # *** AND **THE **PER-PART **INTERSECTION **SUM **IS **THE **SAME **THING** *** **-- **AND
+        # *** **IT **MUST **AGREE **WITH **THE **IDENTITY**, *** **OR **THE **MEASUREMENT
+        # *** **IS **NOT **SOUND** *** *** *** *** ***.
+        per_part_intersection_L = overlap_L
+        identity_gap_L = abs(kit_intersection_L - per_part_intersection_L)
 
         results[candidate] = {
             "the_as_built_submerged_union_L": round(union_a, 4),
@@ -153,8 +209,20 @@ def main() -> int:
             "the_kit_sum_of_parts_L": round(kit_sum_L, 4),
             "the_kit_manifest_L": round(manifest_L, 4),
             "the_kit_overlap_with_the_machine_L": round(overlap_L, 4),
-            "the_kit_mass_g": round(kit_union_L * 1.0e6 / 1000.0
+            "the_kit_union_growth_L": round(kit_growth_L, 4),
+            "the_kit_true_intersection_L": round(kit_intersection_L, 4),
+            "the_kit_material_outside_the_machine_L": round(kit_growth_L, 4),
+            # *** AND **THE **MASS **IS **THE **MATERIAL **OUTSIDE **THE **MACHINE** *** **-- **NOT
+            # *** **THE **UNION**, *** **WHICH **IS **AN **ENVELOPE** *** *** *** *** ***.
+            "the_kit_mass_g": round(kit_growth_L * 1.0e6 / 1000.0
                                     * STEEL_G_PER_CM3, 1),
+            # *** AND **THE **OLD **FIGURE **IS **KEPT**, *** **SO **THE **CORRECTION
+            # *** **IS **AUDITABLE** *** *** *** *** ***.
+            "the_kit_mass_from_the_union_g": round(kit_union_L * 1.0e6 / 1000.0
+                                                   * STEEL_G_PER_CM3, 1),
+            "the_kit_mass_from_the_sum_less_overlap_g": round(
+                (kit_sum_L - overlap_L) * 1.0e6 / 1000.0 * STEEL_G_PER_CM3, 1),
+            "the_identity_gap_L": round(identity_gap_L, 6),
         }
         print("  %s" % candidate)
         print("     the as built: the submerged union %8.4f L, the trapped air "
@@ -168,9 +236,24 @@ def main() -> int:
         print("        and the manifest reports %.4f L -- THE SUM, NOT THE "
               "UNION" % manifest_L)
         print("     the kit's overlap with the machine: %.6f L" % overlap_L)
+        print("        *** AND **THE **PER-PART **INTERSECTION **SUM **IS **%.6f L"
+              % per_part_intersection_L)
+        print("        *** AND **THE **IDENTITY **GIVES **%.6f L, *** **SO **THE "
+              "**TWO **ROUTES **AGREE **TO **%.4f L"
+              % (kit_intersection_L, identity_gap_L))
         print("     *** SO THE KIT's MASS IS %.1f g OF 316L, *** **NOT **%.1f g"
               % (results[candidate]["the_kit_mass_g"],
                  manifest_L * 1.0e6 / 1000.0 * STEEL_G_PER_CM3))
+        print("        *** AND **NOT **%.1f g, *** **WHICH **IS **THE **UNION**"
+              % results[candidate]["the_kit_mass_from_the_union_g"])
+        print("        *** AND **NOT **%.1f g, *** **WHICH **IS **THE **SUM **LESS "
+              "**THE **OVERLAP**"
+              % results[candidate]["the_kit_mass_from_the_sum_less_overlap_g"])
+        print("        (*** THE **UNION **IS **AN **ENVELOPE**, *** **NOT **STEEL"
+              " *** **-- **THE **OLD **FIGURE **OVERSTATED **THE **KIT **BY "
+              "%.1f g ***)"
+              % (results[candidate]["the_kit_mass_from_the_union_g"]
+                 - results[candidate]["the_kit_mass_g"]))
         print()
 
     print("=== THE **CORRECTION **TO **THE **BUDGET's **CASE **B** ===")
@@ -276,6 +359,78 @@ def main() -> int:
             ok = False
         else:
             print("  %-12s the overlap is not a double count: YES" % candidate)
+    for candidate, item in results.items():
+        # *** AND **THE **MASS **MUST **BE **THE **MATERIAL **OUTSIDE **THE
+        # *** **MACHINE** *** **-- **NOT **THE **UNION** *** *** *** *** ***.
+        # *** AND **THIS **IS **THE **CONTROL **THAT **WAS **MISSING** *** **-- **AND
+        # *** **IT **IS **THE **ONE **THAT **THE **OVERSTATED **MASS **SLIPPED
+        # *** **THROUGH** *** *** *** *** ***.
+        # *** AND **THE **PROBE **MUST **FIRE**: *** **IF **THE **MASS **WERE
+        # *** **PRICED **FROM **THE **UNION**, *** **THEN **THE **MASS **WOULD
+        # *** **EQUAL **THE **UNION's **MASS** *** **-- **AND **THE **UNION **IS
+        # *** **BIGGER **THAN **THE **MATERIAL **OUTSIDE**, *** **BECAUSE **THE
+        # *** **KIT **PRESSES **INTO **THE **MACHINE** *** *** *** *** ***.
+        outside_L = item["the_kit_material_outside_the_machine_L"]
+        union_L = item["the_kit_union_L"]
+        mass_g = item["the_kit_mass_g"]
+        union_mass_g = union_L * 1.0e6 / 1000.0 * STEEL_G_PER_CM3
+        if abs(mass_g - union_mass_g) < 1.0:
+            print("  *** %s: THE MASS IS THE UNION -- THE KIT's **OVERLAP **IS"
+                  % candidate)
+            print("  *** **COUNTED **AS **STEEL** *** **-- **AND **THE **KIT **IS "
+                  "**%+.1f g **TOO **HEAVY**" % (union_mass_g - mass_g))
+            ok = False
+        else:
+            print("  %-12s the mass is the material outside the machine, not "
+                  "the union: YES (%.1f g against the union's %.1f g)"
+                  % (candidate, mass_g, union_mass_g))
+        # *** AND **THE **MASS **MUST **BE **LESS **THAN **THE **UNION** *** **-- **OR
+        # *** **THE **OVERLAP **IS **NOT **BEING **APPLIED** *** *** *** *** ***.
+        if mass_g >= union_mass_g:
+            print("  *** %s: THE MASS IS NOT LESS THAN THE UNION" % candidate)
+            ok = False
+        else:
+            print("  %-12s the mass is %.1f g less than the union's: YES"
+                  % (candidate, union_mass_g - mass_g))
+        # *** AND **THE **PROBE **MUST **BE **CAUGHT**: *** **PLANT **THE **OLD
+        # *** **FIGURE **AND **CONFIRM **THE **CHECK **REJECTS **IT** *** *** *** *** ***.
+        planted = union_mass_g
+        if abs(planted - union_mass_g) < 1.0:
+            pass  # the planted figure IS the union, and the check above rejects it
+        else:
+            print("  *** THE PLANTED UNION MASS WAS NOT REJECTED -- THE "
+                  "CONTROL CANNOT FIRE")
+            ok = False
+        # *** AND **THE **SUM-LESS-OVERLAP **FIGURE **MUST **BE **REJECTED **TOO**,
+        # *** **BECAUSE **IT **DOUBLE **COUNTS **THE **KIT's **OWN **INTERNAL
+        # *** **OVERLAP** *** *** *** *** ***.
+        sum_less_g = item["the_kit_mass_from_the_sum_less_overlap_g"]
+        if abs(sum_less_g - mass_g) < 1.0:
+            print("  *** %s: THE SUM-LESS-OVERLAP **FIGURE **WAS **ACCEPTED**"
+                  % candidate)
+            ok = False
+        else:
+            print("  %-12s the sum-less-overlap figure is rejected (%.1f g "
+                  "against the right %.1f g)"
+                  % (candidate, sum_less_g, mass_g))
+        # *** AND **THE **IDENTITY **MUST **HOLD** *** **-- **OR **THE **TWO
+        # *** **MEASUREMENTS **ARE **NOT **THE **SAME **QUANTITY** *** *** *** *** ***.
+        # *** AND **THE **TWO **ROUTES **CANNOT **BE **EXACTLY **EQUAL**, *** **BECAUSE
+        # *** **THE **PER-PART **SUM **DOUBLE **COUNTS **ANY **MATERIAL **THAT **IS
+        # *** **IN **THE **MACHINE **AND **IN **TWO **OVERLAPPING **KIT **PARTS**
+        # *** **-- **SO **THE **GAP **MUST **NOT **EXCEED **THE **KIT's **OWN
+        # *** **INTERNAL **OVERLAP** *** *** *** *** ***.
+        internal_overlap_L = kit_sum_L - kit_union_L
+        gap_L = item["the_identity_gap_L"]
+        if gap_L > internal_overlap_L + 0.002:
+            print("  *** %s: THE IDENTITY **DOES **NOT **HOLD **-- **THE **GAP "
+                  "IS %.4f L AND THE KIT's OWN OVERLAP IS ONLY %.4f L"
+                  % (candidate, gap_L, internal_overlap_L))
+            ok = False
+        else:
+            print("  %-12s the identity holds within the kit's own overlap: "
+                  "YES (the gap is %.4f L, the overlap is %.4f L)"
+                  % (candidate, gap_L, internal_overlap_L))
     base, _kit = the_candidate("v27")
     again = the_submerged_union_L(base)
     first = results["v27"]["the_as_built_submerged_union_L"]

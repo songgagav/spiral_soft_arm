@@ -24,41 +24,41 @@
       "the_ballast_needed": false
     },
     "B": {
-      "the_net_now_g": 366.3,
-      "the_net_now_n": 3.59,
-      "the_ballast_for_the_lo_edge_g": -186.8,
-      "the_ballast_for_the_hi_edge_g": 165.1,
+      "the_net_now_g": -1103.8,
+      "the_net_now_n": -10.82,
+      "the_ballast_for_the_lo_edge_g": 1504.1,
+      "the_ballast_for_the_hi_edge_g": 1856.0,
       "the_ballast_needed": true
     }
   },
   "the_ballast_range_g": [
-    60.6,
-    672.1
+    -1409.5,
+    -798.0
   ],
-  "the_kit_correction_g": 252.4,
-  "the_net_with_the_kit_g": 366.3,
-  "the_addable_g": 164.9,
-  "the_bank_capacity_g": 164.9,
-  "the_bank_net_range_g": 143.4,
-  "the_bank_volume_cm3": 21.0,
+  "the_kit_correction_g": -1217.7,
+  "the_net_with_the_kit_g": -1103.8,
+  "the_addable_g": 1855.8,
+  "the_bank_capacity_g": 1855.8,
+  "the_bank_net_range_g": 1613.5,
+  "the_bank_volume_cm3": 236.4,
   "the_one_bank_for_both_motors": {
     "v27": {
-      "the_nominal_g": 366.3,
-      "the_light_g": 60.6,
-      "the_heavy_g": 672.0,
-      "the_ballast_needed_g": 164.9,
-      "the_ballast_room_g": 165.1,
-      "the_heavy_is_curable": false
+      "the_nominal_g": -1103.8,
+      "the_light_g": -1409.5,
+      "the_heavy_g": -798.1,
+      "the_ballast_needed_g": 1855.8,
+      "the_ballast_room_g": 1856.0,
+      "the_heavy_is_curable": true
     },
     "v30_m3508": {
-      "the_nominal_g": 482.9,
-      "the_light_g": 177.2,
-      "the_heavy_g": 788.6,
-      "the_ballast_needed_g": 30.8,
-      "the_ballast_room_g": 31.0,
-      "the_heavy_is_curable": false
+      "the_nominal_g": -1082.2,
+      "the_light_g": -1387.9,
+      "the_heavy_g": -776.5,
+      "the_ballast_needed_g": 1831.0,
+      "the_ballast_room_g": 1831.2,
+      "the_heavy_is_curable": true
     }
   },
-  "the_one_bank_capacity_g": 164.9,
+  "the_one_bank_capacity_g": 1855.8,
   "the_control_ok": true
 }
