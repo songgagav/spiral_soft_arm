@@ -1,0 +1,67 @@
+{
+  "the_results": {
+    "v27": {
+      "the_chamber_walls_mm": [
+        68.5,
+        72.0,
+        128.0,
+        132.0
+      ],
+      "the_cavity_inner_r_mm": 72.0,
+      "the_cavity_outer_r_mm": 128.0,
+      "the_cavity_z_mm": [
+        -110.0000001,
+        -7.9999999
+      ],
+      "the_cavity_nominal_L": 3.589,
+      "the_canister_outer_wall_r_mm": 76.0,
+      "the_motor_volume_mm3_each": 22771.8,
+      "the_motor_r_mm": [
+        105.5,
+        125.6
+      ],
+      "the_motor_plate_r_mm": 127.0,
+      "the_motor_plate_z_mm": [
+        -108.0,
+        -98.0
+      ],
+      "the_tight_inner_r_mm": 78.0,
+      "the_tight_outer_r_mm": 102.5,
+      "the_tight_L": 1.4171,
+      "the_saving_L": 2.1719,
+      "the_saving_kg": 2.226
+    },
+    "v30_m3508": {
+      "the_chamber_walls_mm": [
+        68.5,
+        72.0,
+        138.0,
+        142.0
+      ],
+      "the_cavity_inner_r_mm": 72.0,
+      "the_cavity_outer_r_mm": 138.0,
+      "the_cavity_z_mm": [
+        -110.0000001,
+        -7.9999999
+      ],
+      "the_cavity_nominal_L": 4.4413,
+      "the_canister_outer_wall_r_mm": 76.0,
+      "the_motor_volume_mm3_each": 102747.1,
+      "the_motor_r_mm": [
+        100.1,
+        134.2
+      ],
+      "the_motor_plate_r_mm": 127.0,
+      "the_motor_plate_z_mm": [
+        -141.60000000000002,
+        -131.60000000000002
+      ],
+      "the_tight_inner_r_mm": 78.0,
+      "the_tight_outer_r_mm": 97.1,
+      "the_tight_L": 1.0717,
+      "the_saving_L": 3.3696,
+      "the_saving_kg": 3.454
+    }
+  },
+  "the_control_ok": true
+}
