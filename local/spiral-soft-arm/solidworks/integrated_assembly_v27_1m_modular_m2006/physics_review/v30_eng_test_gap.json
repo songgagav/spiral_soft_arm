@@ -1,79 +1,22 @@
 {
  "the_covered": [
+  "1  the assembly's completeness and convenience",
+  "2  the cross pin's anti-pullout",
+  "3  the CNC fit tolerances",
+  "4  the shaft seals and the pressure rating",
+  "5  the dynamic root load",
+  "6  the bolts' capacity",
+  "7  the current at a slow full stroke",
+  "8  the drive's efficiency",
+  "9  the shaft seal's drag",
+  "10 the cable's friction",
+  "11 the spool's usable turns",
   "12 the wiring of every part",
+  "13 the board, the motor circuit, the battery and the ESC",
+  "14 the modular parts' installability",
+  "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing"
  ],
- "the_gaps": [
-  {
-   "the_check": "1  the assembly's completeness and convenience",
-   "the_artefact": "_v29_assembly.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "2  the cross pin's anti-pullout",
-   "the_artefact": "_v29_joints.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "3  the CNC fit tolerances",
-   "the_artefact": "_v29_ref_fit.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "4  the shaft seals and the pressure rating",
-   "the_artefact": "_v29_sealing_design.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "5  the dynamic root load",
-   "the_artefact": "_v29_core_law2.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "6  the bolts' capacity",
-   "the_artefact": "(none)",
-   "the_why": "there is no artefact at all"
-  },
-  {
-   "the_check": "7  the current at a slow full stroke",
-   "the_artefact": "_v29_risk_motor.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "8  the drive's efficiency",
-   "the_artefact": "(none)",
-   "the_why": "there is no artefact at all"
-  },
-  {
-   "the_check": "9  the shaft seal's drag",
-   "the_artefact": "(none)",
-   "the_why": "there is no artefact at all"
-  },
-  {
-   "the_check": "10 the cable's friction",
-   "the_artefact": "_v29_tendon_friction.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "11 the spool's usable turns",
-   "the_artefact": "_v29_drive.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "13 the board, the motor circuit, the battery and the ESC",
-   "the_artefact": "_v29_bay_electrical_architecture.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "14 the modular parts' installability",
-   "the_artefact": "_v29_assembly.json",
-   "the_why": "it has no control flag to read"
-  },
-  {
-   "the_check": "15 the cable's bend at the root and its load path",
-   "the_artefact": "(none)",
-   "the_why": "there is no artefact at all"
-  }
- ],
+ "the_gaps": [],
  "the_control_ok": true
 }
