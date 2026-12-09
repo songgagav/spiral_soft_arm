@@ -697,11 +697,46 @@ def main() -> int:
             "each shaft is 15.5 mm at every height, so the sleeve+seal "
             "is the closure of the chamber's roof, and the ceiling's "
             "bore (r 12.5) is line to line with the gear's OD"),
+        # *** AND **THE **EIGHTH **LEAK **IS **SUPERSEDED** (*** **2026-12-10** *** **).
+        # *** **THE **LINE **BELOW **PREDATES **THE **SEALING **KIT**, *** **AND **IT
+        # *** **DESCRIBES **A **GAP **WITHOUT **SAYING **WHETHER **THE **GAP
+        # *** **REACHES **ANYTHING **THAT **MATTERS** *** **-- **AND **IT **DOES
+        # *** **NOT** *** *** *** *** ***.
+        # *** AND **THE **MEASUREMENT**: *** **ON **THE **BOOLEAN **FREE **SPACE
+        # *** **WITH **THE **KIT **ON, *** **THE **ANNULUS **HAS **THREE
+        # *** **BANDS**: *** **A **TRAPPED **POCKET **OF **0.184 **L **FROM **z
+        # *** **-8 **TO **-65.5**, *** **SOLID **MATERIAL **FROM **-65.5 **TO
+        # *** **-87** (*** **THE **G1 **MOTOR-PORT **GLAND **BLOCK** *** **), **AND
+        # *** **AN **OPEN **CHANNEL **BELOW **-87** *** **-- **WHICH **IS **SEA
+        # *** **WATER, **AND **WHICH **TOUCHES **NEITHER **DRY **VOLUME**: *** **THE
+        # *** **BAY **IS **INSIDE **THE **CANISTER's **OWN **WALL **(r 63..68)
+        # *** **AND **THE **MOTOR **CHAMBER **IS **OUTSIDE **THE **INNER **SHELL
+        # *** **(r 68.5..72)** *** *** *** *** ***.
+        # *** AND **THE **FILL **CAN **SEE **THIS **CLASS **OF **LEAK**: *** **REMOVE
+        # *** **THE **G1 **GLANDS **AND **THE **SEA **IS **IN **BOTH **DRY
+        # *** **VOLUMES** *** **-- **SO **WITH **THE **WHOLE **KIT **ON, **IT
+        # *** **REPORTS **NEITHER **OPEN** *** *** *** *** ***.
+        # *** SEE **`v30_eng_eighth_leak.py`** *** **FOR **THE **MEASUREMENT** *** *** *** *** ***.
         "the_eighth_leak": (
-            "the electronics canister's OD (r 68) and the motor "
-            "chamber's inner wall's ID (r 68.5) leave a 0.5 mm "
-            "annular gap down the whole height of the machine; it "
-            "needs its own closure (G8)"),
+            "SUPERSEDED (2026-12-10). The electronics canister's OD (r 68) "
+            "and the motor chamber's inner wall's ID (r 68.5) do leave a "
+            "0.5 mm annular gap down the whole height of the machine, but "
+            "the gap reaches NEITHER dry volume: the bay is inside the "
+            "canister's own wall (r 63..68) and the motor chamber is "
+            "outside the inner shell (r 68.5..72), and the G1 motor-port "
+            "gland block seals the three port windows through BOTH walls. "
+            "Measured on the boolean free space with the kit on, the "
+            "annulus is a trapped 0.184 L pocket from z -8 to -65.5, "
+            "solid from -65.5 to -87, and open sea water below -87. The "
+            "design needs NO eighth part; what remains is a wetted "
+            "channel against the canister's outer face, which is a "
+            "corrosion and condensation consideration, not a flood. "
+            "See v30_eng_eighth_leak.py."),
+        "the_eighth_leak_status": (
+            "SUPERSEDED on 2026-12-10 by the boolean free-space "
+            "measurement in v30_eng_eighth_leak.py; the original line "
+            "predated the sealing kit and named a gap without saying "
+            "whether the gap reached anything that mattered"),
     }
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False),
                    encoding="utf-8")

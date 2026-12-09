@@ -253,7 +253,7 @@
         "the_bay_is_trapped": false,
         "the_chamber_reaches_the_sea": true,
         "the_chamber_is_trapped": false,
-        "the_trapped_L": 0.9365,
+        "the_trapped_L": 0.0009,
         "the_pockets": 5
       },
       "with_the_kit": {
@@ -261,7 +261,7 @@
         "the_bay_is_trapped": true,
         "the_chamber_reaches_the_sea": false,
         "the_chamber_is_trapped": true,
-        "the_trapped_L": 5131.3346,
+        "the_trapped_L": 5.1313,
         "the_pockets": 24
       }
     },
@@ -271,7 +271,7 @@
         "the_bay_is_trapped": false,
         "the_chamber_reaches_the_sea": true,
         "the_chamber_is_trapped": false,
-        "the_trapped_L": 0.9365,
+        "the_trapped_L": 0.0009,
         "the_pockets": 5
       },
       "with_the_kit": {
@@ -279,12 +279,13 @@
         "the_bay_is_trapped": true,
         "the_chamber_reaches_the_sea": false,
         "the_chamber_is_trapped": true,
-        "the_trapped_L": 5129.2783,
+        "the_trapped_L": 5.1293,
         "the_pockets": 21
       }
     }
   },
   "the_labyrinth_deviation": "the labyrinth is on the DRY side, downstream of the lip seal, because the wet side above the seal is occupied by the bevel gear's pitch cone (r up to 12.5 at z -12..-4) and there is no room for a labyrinth there; this deviates from the user's sketch (外侧迷宫封) for geometric reasons",
   "the_shaft_passage_finding": "there is no hole in the top plate: the free radius around each shaft is 15.5 mm at every height, so the sleeve+seal is the closure of the chamber's roof, and the ceiling's bore (r 12.5) is line to line with the gear's OD",
-  "the_eighth_leak": "the electronics canister's OD (r 68) and the motor chamber's inner wall's ID (r 68.5) leave a 0.5 mm annular gap down the whole height of the machine; it needs its own closure (G8)"
+  "the_eighth_leak": "SUPERSEDED (2026-12-10). The electronics canister's OD (r 68) and the motor chamber's inner wall's ID (r 68.5) do leave a 0.5 mm annular gap down the whole height of the machine, but the gap reaches NEITHER dry volume: the bay is inside the canister's own wall (r 63..68) and the motor chamber is outside the inner shell (r 68.5..72), and the G1 motor-port gland block seals the three port windows through BOTH walls. Measured on the boolean free space with the kit on, the annulus is a trapped 0.184 L pocket from z -8 to -65.5, solid from -65.5 to -87, and open sea water below -87. The design needs NO eighth part; what remains is a wetted channel against the canister's outer face, which is a corrosion and condensation consideration, not a flood. See v30_eng_eighth_leak.py.",
+  "the_eighth_leak_status": "SUPERSEDED on 2026-12-10 by the boolean free-space measurement in v30_eng_eighth_leak.py; the original line predated the sealing kit and named a gap without saying whether the gap reached anything that mattered"
 }
