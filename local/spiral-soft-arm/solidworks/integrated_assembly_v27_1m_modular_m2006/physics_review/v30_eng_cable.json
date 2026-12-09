@@ -1,0 +1,896 @@
+{
+ "the_joints": [
+  {
+   "the_joint": 0,
+   "the_gap_mm": 0.1219,
+   "the_spine_r_mm": 5.9223,
+   "the_hole_r_mm": 1.5582,
+   "the_bend_r_avail_mm": 4.3641,
+   "the_d_over_d": 8.728,
+   "the_channel_r_mm": 0.503,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 1,
+   "the_gap_mm": 0.1333,
+   "the_spine_r_mm": 6.4279,
+   "the_hole_r_mm": 1.6866,
+   "the_bend_r_avail_mm": 4.7413,
+   "the_d_over_d": 9.483,
+   "the_channel_r_mm": 0.5064,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 2,
+   "the_gap_mm": 0.1457,
+   "the_spine_r_mm": 6.9712,
+   "the_hole_r_mm": 1.8259,
+   "the_bend_r_avail_mm": 5.1453,
+   "the_d_over_d": 10.291,
+   "the_channel_r_mm": 0.51,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 3,
+   "the_gap_mm": 0.1592,
+   "the_spine_r_mm": 7.5582,
+   "the_hole_r_mm": 1.9769,
+   "the_bend_r_avail_mm": 5.5814,
+   "the_d_over_d": 11.163,
+   "the_channel_r_mm": 0.514,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 4,
+   "the_gap_mm": 0.1738,
+   "the_spine_r_mm": 8.1926,
+   "the_hole_r_mm": 2.1407,
+   "the_bend_r_avail_mm": 6.0519,
+   "the_d_over_d": 12.104,
+   "the_channel_r_mm": 0.5183,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 5,
+   "the_gap_mm": 0.1896,
+   "the_spine_r_mm": 8.8781,
+   "the_hole_r_mm": 2.3186,
+   "the_bend_r_avail_mm": 6.5595,
+   "the_d_over_d": 13.119,
+   "the_channel_r_mm": 0.5229,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 6,
+   "the_gap_mm": 0.2067,
+   "the_spine_r_mm": 9.6188,
+   "the_hole_r_mm": 2.5117,
+   "the_bend_r_avail_mm": 7.1071,
+   "the_d_over_d": 14.214,
+   "the_channel_r_mm": 0.5279,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 7,
+   "the_gap_mm": 0.2253,
+   "the_spine_r_mm": 10.4192,
+   "the_hole_r_mm": 2.7214,
+   "the_bend_r_avail_mm": 7.6979,
+   "the_d_over_d": 15.396,
+   "the_channel_r_mm": 0.5333,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 8,
+   "the_gap_mm": 0.2454,
+   "the_spine_r_mm": 11.2842,
+   "the_hole_r_mm": 2.9492,
+   "the_bend_r_avail_mm": 8.3349,
+   "the_d_over_d": 16.67,
+   "the_channel_r_mm": 0.5392,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 9,
+   "the_gap_mm": 0.2671,
+   "the_spine_r_mm": 12.2188,
+   "the_hole_r_mm": 3.1969,
+   "the_bend_r_avail_mm": 9.0219,
+   "the_d_over_d": 18.044,
+   "the_channel_r_mm": 0.5456,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 10,
+   "the_gap_mm": 0.2907,
+   "the_spine_r_mm": 13.2288,
+   "the_hole_r_mm": 3.4662,
+   "the_bend_r_avail_mm": 9.7626,
+   "the_d_over_d": 19.525,
+   "the_channel_r_mm": 0.5525,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 11,
+   "the_gap_mm": 0.3162,
+   "the_spine_r_mm": 14.3201,
+   "the_hole_r_mm": 3.7592,
+   "the_bend_r_avail_mm": 10.5609,
+   "the_d_over_d": 21.122,
+   "the_channel_r_mm": 0.56,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 12,
+   "the_gap_mm": 0.3438,
+   "the_spine_r_mm": 15.4995,
+   "the_hole_r_mm": 4.0781,
+   "the_bend_r_avail_mm": 11.4213,
+   "the_d_over_d": 22.843,
+   "the_channel_r_mm": 0.5681,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 13,
+   "the_gap_mm": 0.3737,
+   "the_spine_r_mm": 16.7738,
+   "the_hole_r_mm": 4.4255,
+   "the_bend_r_avail_mm": 12.3484,
+   "the_d_over_d": 24.697,
+   "the_channel_r_mm": 0.5768,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 14,
+   "the_gap_mm": 0.406,
+   "the_spine_r_mm": 18.1509,
+   "the_hole_r_mm": 4.8039,
+   "the_bend_r_avail_mm": 13.347,
+   "the_d_over_d": 26.694,
+   "the_channel_r_mm": 0.5863,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 15,
+   "the_gap_mm": 0.441,
+   "the_spine_r_mm": 19.639,
+   "the_hole_r_mm": 5.2166,
+   "the_bend_r_avail_mm": 14.4223,
+   "the_d_over_d": 28.845,
+   "the_channel_r_mm": 0.5965,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 16,
+   "the_gap_mm": 0.4788,
+   "the_spine_r_mm": 21.247,
+   "the_hole_r_mm": 5.6669,
+   "the_bend_r_avail_mm": 15.5801,
+   "the_d_over_d": 31.16,
+   "the_channel_r_mm": 0.6076,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 17,
+   "the_gap_mm": 0.5197,
+   "the_spine_r_mm": 22.9846,
+   "the_hole_r_mm": 6.1585,
+   "the_bend_r_avail_mm": 16.8261,
+   "the_d_over_d": 33.652,
+   "the_channel_r_mm": 0.6196,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 18,
+   "the_gap_mm": 0.564,
+   "the_spine_r_mm": 24.8622,
+   "the_hole_r_mm": 6.6956,
+   "the_bend_r_avail_mm": 18.1666,
+   "the_d_over_d": 36.333,
+   "the_channel_r_mm": 0.6326,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 19,
+   "the_gap_mm": 0.6119,
+   "the_spine_r_mm": 26.8912,
+   "the_hole_r_mm": 7.2829,
+   "the_bend_r_avail_mm": 19.6083,
+   "the_d_over_d": 39.217,
+   "the_channel_r_mm": 0.6466,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 20,
+   "the_gap_mm": 0.6637,
+   "the_spine_r_mm": 29.0837,
+   "the_hole_r_mm": 7.9256,
+   "the_bend_r_avail_mm": 21.1581,
+   "the_d_over_d": 42.316,
+   "the_channel_r_mm": 0.6618,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 21,
+   "the_gap_mm": 0.7197,
+   "the_spine_r_mm": 31.4529,
+   "the_hole_r_mm": 8.6295,
+   "the_bend_r_avail_mm": 22.8234,
+   "the_d_over_d": 45.647,
+   "the_channel_r_mm": 0.6782,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 22,
+   "the_gap_mm": 0.7802,
+   "the_spine_r_mm": 34.0131,
+   "the_hole_r_mm": 9.401,
+   "the_bend_r_avail_mm": 24.612,
+   "the_d_over_d": 49.224,
+   "the_channel_r_mm": 0.696,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 23,
+   "the_gap_mm": 0.8457,
+   "the_spine_r_mm": 36.7796,
+   "the_hole_r_mm": 10.2476,
+   "the_bend_r_avail_mm": 26.532,
+   "the_d_over_d": 53.064,
+   "the_channel_r_mm": 0.7152,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 24,
+   "the_gap_mm": 0.9165,
+   "the_spine_r_mm": 39.769,
+   "the_hole_r_mm": 11.1774,
+   "the_bend_r_avail_mm": 28.5917,
+   "the_d_over_d": 57.183,
+   "the_channel_r_mm": 0.7359,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 25,
+   "the_gap_mm": 0.9931,
+   "the_spine_r_mm": 42.9995,
+   "the_hole_r_mm": 12.1996,
+   "the_bend_r_avail_mm": 30.7999,
+   "the_d_over_d": 61.6,
+   "the_channel_r_mm": 0.7583,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 26,
+   "the_gap_mm": 1.0759,
+   "the_spine_r_mm": 46.4902,
+   "the_hole_r_mm": 13.3246,
+   "the_bend_r_avail_mm": 33.1656,
+   "the_d_over_d": 66.331,
+   "the_channel_r_mm": 0.7826,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 27,
+   "the_gap_mm": 1.1654,
+   "the_spine_r_mm": 50.2623,
+   "the_hole_r_mm": 14.5641,
+   "the_bend_r_avail_mm": 35.6982,
+   "the_d_over_d": 71.396,
+   "the_channel_r_mm": 0.8088,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 28,
+   "the_gap_mm": 1.2621,
+   "the_spine_r_mm": 54.3385,
+   "the_hole_r_mm": 15.9314,
+   "the_bend_r_avail_mm": 38.407,
+   "the_d_over_d": 76.814,
+   "the_channel_r_mm": 0.8372,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 29,
+   "the_gap_mm": 1.3667,
+   "the_spine_r_mm": 58.7431,
+   "the_hole_r_mm": 17.4415,
+   "the_bend_r_avail_mm": 41.3016,
+   "the_d_over_d": 82.603,
+   "the_channel_r_mm": 0.8678,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 30,
+   "the_gap_mm": 1.4798,
+   "the_spine_r_mm": 63.5027,
+   "the_hole_r_mm": 19.1113,
+   "the_bend_r_avail_mm": 44.3915,
+   "the_d_over_d": 88.783,
+   "the_channel_r_mm": 0.901,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 31,
+   "the_gap_mm": 1.6021,
+   "the_spine_r_mm": 68.646,
+   "the_hole_r_mm": 20.96,
+   "the_bend_r_avail_mm": 47.686,
+   "the_d_over_d": 95.372,
+   "the_channel_r_mm": 0.9368,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 32,
+   "the_gap_mm": 1.7342,
+   "the_spine_r_mm": 74.2038,
+   "the_hole_r_mm": 23.0096,
+   "the_bend_r_avail_mm": 51.1942,
+   "the_d_over_d": 102.388,
+   "the_channel_r_mm": 0.9755,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 33,
+   "the_gap_mm": 1.877,
+   "the_spine_r_mm": 80.2095,
+   "the_hole_r_mm": 25.285,
+   "the_bend_r_avail_mm": 54.9245,
+   "the_d_over_d": 109.849,
+   "the_channel_r_mm": 1.0174,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 34,
+   "the_gap_mm": 2.0314,
+   "the_spine_r_mm": 86.6993,
+   "the_hole_r_mm": 27.8144,
+   "the_bend_r_avail_mm": 58.8848,
+   "the_d_over_d": 117.77,
+   "the_channel_r_mm": 1.0626,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 35,
+   "the_gap_mm": 2.1983,
+   "the_spine_r_mm": 93.7121,
+   "the_hole_r_mm": 30.6303,
+   "the_bend_r_avail_mm": 63.0817,
+   "the_d_over_d": 126.163,
+   "the_channel_r_mm": 1.1115,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 36,
+   "the_gap_mm": 2.3786,
+   "the_spine_r_mm": 101.2901,
+   "the_hole_r_mm": 33.7697,
+   "the_bend_r_avail_mm": 67.5205,
+   "the_d_over_d": 135.041,
+   "the_channel_r_mm": 1.1644,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 37,
+   "the_gap_mm": 2.5736,
+   "the_spine_r_mm": 109.4789,
+   "the_hole_r_mm": 37.2746,
+   "the_bend_r_avail_mm": 72.2043,
+   "the_d_over_d": 144.409,
+   "the_channel_r_mm": 1.2215,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 38,
+   "the_gap_mm": 2.7843,
+   "the_spine_r_mm": 118.3277,
+   "the_hole_r_mm": 41.1936,
+   "the_bend_r_avail_mm": 77.1341,
+   "the_d_over_d": 154.268,
+   "the_channel_r_mm": 1.2832,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 39,
+   "the_gap_mm": 3.012,
+   "the_spine_r_mm": 127.8896,
+   "the_hole_r_mm": 45.5821,
+   "the_bend_r_avail_mm": 82.3075,
+   "the_d_over_d": 164.615,
+   "the_channel_r_mm": 1.35,
+   "the_channel_fits": true,
+   "the_ok": true
+  },
+  {
+   "the_joint": 40,
+   "the_gap_mm": 3.2581,
+   "the_spine_r_mm": 138.2223,
+   "the_hole_r_mm": 50.5037,
+   "the_bend_r_avail_mm": 87.7186,
+   "the_d_over_d": 175.437,
+   "the_channel_r_mm": 1.4221,
+   "the_channel_fits": true,
+   "the_ok": true
+  }
+ ],
+ "the_load_path": {
+  "the_tip_tension_n": 3.891,
+  "the_root_tension_n": 51.148,
+  "the_capstan_growth": 13.146,
+  "the_mu": 0.12,
+  "the_joint_factor": 1.0648,
+  "the_failures": [
+   "the continuous margin is only 1.0",
+   "the stall margin is only 2.0",
+   "the spool's capacity margin is only 1.12"
+  ]
+ },
+ "the_motion": {
+  "the_rows": [
+   {
+    "the_joint": 0,
+    "the_tension_n": 3.89,
+    "the_offset_mm": 1.5011634495055897,
+    "the_core_r_mm": 0.7937,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 5.8,
+    "the_core_i_mm4": 0.31,
+    "the_fault_stress_mpa": 14.77
+   },
+   {
+    "the_joint": 1,
+    "the_tension_n": 4.14,
+    "the_offset_mm": 1.624768225639869,
+    "the_core_r_mm": 0.89937,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 6.7,
+    "the_core_i_mm4": 0.51,
+    "the_fault_stress_mpa": 11.73
+   },
+   {
+    "the_joint": 2,
+    "the_tension_n": 4.41,
+    "the_offset_mm": 1.7587860469584822,
+    "the_core_r_mm": 0.89937,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 7.8,
+    "the_core_i_mm4": 0.51,
+    "the_fault_stress_mpa": 13.65
+   },
+   {
+    "the_joint": 3,
+    "the_tension_n": 4.7,
+    "the_offset_mm": 1.9041319844107918,
+    "the_core_r_mm": 1.00014,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 8.9,
+    "the_core_i_mm4": 0.79,
+    "the_fault_stress_mpa": 11.33
+   },
+   {
+    "the_joint": 4,
+    "the_tension_n": 5.0,
+    "the_offset_mm": 2.061808374303291,
+    "the_core_r_mm": 1.00014,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 10.3,
+    "the_core_i_mm4": 0.79,
+    "the_fault_stress_mpa": 13.11
+   },
+   {
+    "the_joint": 5,
+    "the_tension_n": 5.33,
+    "the_offset_mm": 2.2329133978952638,
+    "the_core_r_mm": 1.09669,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 11.9,
+    "the_core_i_mm4": 1.14,
+    "the_fault_stress_mpa": 11.49
+   },
+   {
+    "the_joint": 6,
+    "the_tension_n": 5.67,
+    "the_offset_mm": 2.418651338077273,
+    "the_core_r_mm": 1.18962,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 13.7,
+    "the_core_i_mm4": 1.57,
+    "the_fault_stress_mpa": 10.36
+   },
+   {
+    "the_joint": 7,
+    "the_tension_n": 6.04,
+    "the_offset_mm": 2.620344087798745,
+    "the_core_r_mm": 1.18962,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 15.8,
+    "the_core_i_mm4": 1.57,
+    "the_fault_stress_mpa": 11.95
+   },
+   {
+    "the_joint": 8,
+    "the_tension_n": 6.43,
+    "the_offset_mm": 2.839444082457537,
+    "the_core_r_mm": 1.27976,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 18.3,
+    "the_core_i_mm4": 2.11,
+    "the_fault_stress_mpa": 11.12
+   },
+   {
+    "the_joint": 9,
+    "the_tension_n": 6.85,
+    "the_offset_mm": 3.0775488543081635,
+    "the_core_r_mm": 1.36715,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 21.1,
+    "the_core_i_mm4": 2.74,
+    "the_fault_stress_mpa": 10.51
+   },
+   {
+    "the_joint": 10,
+    "the_tension_n": 7.29,
+    "the_offset_mm": 3.336417436878598,
+    "the_core_r_mm": 1.45231,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 24.3,
+    "the_core_i_mm4": 3.49,
+    "the_fault_stress_mpa": 10.1
+   },
+   {
+    "the_joint": 11,
+    "the_tension_n": 7.77,
+    "the_offset_mm": 3.6179888820743864,
+    "the_core_r_mm": 1.53555,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 28.1,
+    "the_core_i_mm4": 4.37,
+    "the_fault_stress_mpa": 9.88
+   },
+   {
+    "the_joint": 12,
+    "the_tension_n": 8.27,
+    "the_offset_mm": 3.9244031928692262,
+    "the_core_r_mm": 1.61709,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 32.5,
+    "the_core_i_mm4": 5.37,
+    "the_fault_stress_mpa": 9.79
+   },
+   {
+    "the_joint": 13,
+    "the_tension_n": 8.81,
+    "the_offset_mm": 4.258025021138143,
+    "the_core_r_mm": 1.697,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 37.5,
+    "the_core_i_mm4": 6.51,
+    "the_fault_stress_mpa": 9.77
+   },
+   {
+    "the_joint": 14,
+    "the_tension_n": 9.38,
+    "the_offset_mm": 4.621470534337076,
+    "the_core_r_mm": 1.77531,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 43.3,
+    "the_core_i_mm4": 7.8,
+    "the_fault_stress_mpa": 9.85
+   },
+   {
+    "the_joint": 15,
+    "the_tension_n": 9.99,
+    "the_offset_mm": 5.01763791760073,
+    "the_core_r_mm": 1.92842,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 50.1,
+    "the_core_i_mm4": 10.86,
+    "the_fault_stress_mpa": 8.89
+   },
+   {
+    "the_joint": 16,
+    "the_tension_n": 10.63,
+    "the_offset_mm": 5.449742050852022,
+    "the_core_r_mm": 2.00331,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 57.9,
+    "the_core_i_mm4": 12.65,
+    "the_fault_stress_mpa": 9.17
+   },
+   {
+    "the_joint": 17,
+    "the_tension_n": 11.32,
+    "the_offset_mm": 5.9213539853629,
+    "the_core_r_mm": 2.14998,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 67.0,
+    "the_core_i_mm4": 16.78,
+    "the_fault_stress_mpa": 8.58
+   },
+   {
+    "the_joint": 18,
+    "the_tension_n": 12.06,
+    "the_offset_mm": 6.436445942826665,
+    "the_core_r_mm": 2.29295,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 77.6,
+    "the_core_i_mm4": 21.71,
+    "the_fault_stress_mpa": 8.2
+   },
+   {
+    "the_joint": 19,
+    "the_tension_n": 12.84,
+    "the_offset_mm": 6.99944267466951,
+    "the_core_r_mm": 2.36332,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 89.9,
+    "the_core_i_mm4": 24.5,
+    "the_fault_stress_mpa": 8.67
+   },
+   {
+    "the_joint": 20,
+    "the_tension_n": 13.67,
+    "the_offset_mm": 7.615280152695229,
+    "the_core_r_mm": 2.57007,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 104.1,
+    "the_core_i_mm4": 34.27,
+    "the_fault_stress_mpa": 7.81
+   },
+   {
+    "the_joint": 21,
+    "the_tension_n": 14.56,
+    "the_offset_mm": 8.289472717314778,
+    "the_core_r_mm": 2.70485,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 120.7,
+    "the_core_i_mm4": 42.04,
+    "the_fault_stress_mpa": 7.77
+   },
+   {
+    "the_joint": 22,
+    "the_tension_n": 15.5,
+    "the_offset_mm": 9.028189990169894,
+    "the_core_r_mm": 2.83746,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 139.9,
+    "the_core_i_mm4": 50.91,
+    "the_fault_stress_mpa": 7.8
+   },
+   {
+    "the_joint": 23,
+    "the_tension_n": 16.51,
+    "the_offset_mm": 9.838345068126545,
+    "the_core_r_mm": 3.03219,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 162.4,
+    "the_core_i_mm4": 66.39,
+    "the_fault_stress_mpa": 7.42
+   },
+   {
+    "the_joint": 24,
+    "the_tension_n": 17.58,
+    "the_offset_mm": 10.727695760301005,
+    "the_core_r_mm": 3.15987,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 188.6,
+    "the_core_i_mm4": 78.3,
+    "the_fault_stress_mpa": 7.61
+   },
+   {
+    "the_joint": 25,
+    "the_tension_n": 18.72,
+    "the_offset_mm": 11.704960914719525,
+    "the_core_r_mm": 3.34835,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 219.1,
+    "the_core_i_mm4": 98.72,
+    "the_fault_stress_mpa": 7.43
+   },
+   {
+    "the_joint": 26,
+    "the_tension_n": 19.93,
+    "the_offset_mm": 12.779954213088368,
+    "the_core_r_mm": 3.59465,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 254.7,
+    "the_core_i_mm4": 131.13,
+    "the_fault_stress_mpa": 6.98
+   },
+   {
+    "the_joint": 27,
+    "the_tension_n": 21.22,
+    "the_offset_mm": 13.963738198768127,
+    "the_core_r_mm": 3.77608,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 296.3,
+    "the_core_i_mm4": 159.68,
+    "the_fault_stress_mpa": 7.01
+   },
+   {
+    "the_joint": 28,
+    "the_tension_n": 22.6,
+    "the_offset_mm": 15.268801753510123,
+    "the_core_r_mm": 4.014,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 345.1,
+    "the_core_i_mm4": 203.89,
+    "the_fault_stress_mpa": 6.79
+   },
+   {
+    "the_joint": 29,
+    "the_tension_n": 24.06,
+    "the_offset_mm": 16.70926476345112,
+    "the_core_r_mm": 4.24778,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 402.1,
+    "the_core_i_mm4": 255.7,
+    "the_fault_stress_mpa": 6.68
+   },
+   {
+    "the_joint": 30,
+    "the_tension_n": 25.62,
+    "the_offset_mm": 18.301114326678384,
+    "the_core_r_mm": 4.5349,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 469.0,
+    "the_core_i_mm4": 332.17,
+    "the_fault_stress_mpa": 6.4
+   },
+   {
+    "the_joint": 31,
+    "the_tension_n": 27.29,
+    "the_offset_mm": 20.062477567845733,
+    "the_core_r_mm": 4.76121,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 547.4,
+    "the_core_i_mm4": 403.61,
+    "the_fault_stress_mpa": 6.46
+   },
+   {
+    "the_joint": 32,
+    "the_tension_n": 29.06,
+    "the_offset_mm": 22.01393695673926,
+    "the_core_r_mm": 5.09532,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 639.6,
+    "the_core_i_mm4": 529.39,
+    "the_fault_stress_mpa": 6.16
+   },
+   {
+    "the_joint": 33,
+    "the_tension_n": 30.94,
+    "the_offset_mm": 24.178894997079237,
+    "the_core_r_mm": 5.36963,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 748.1,
+    "the_core_i_mm4": 652.93,
+    "the_fault_stress_mpa": 6.15
+   },
+   {
+    "the_joint": 34,
+    "the_tension_n": 32.95,
+    "the_offset_mm": 26.58399628222228,
+    "the_core_r_mm": 5.69412,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 875.9,
+    "the_core_i_mm4": 825.65,
+    "the_fault_stress_mpa": 6.04
+   },
+   {
+    "the_joint": 35,
+    "the_tension_n": 35.08,
+    "the_offset_mm": 29.259616232665,
+    "the_core_r_mm": 6.06719,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 1026.5,
+    "the_core_i_mm4": 1064.24,
+    "the_fault_stress_mpa": 5.85
+   },
+   {
+    "the_joint": 36,
+    "the_tension_n": 37.36,
+    "the_offset_mm": 32.240427367712805,
+    "the_core_r_mm": 6.43504,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 1204.4,
+    "the_core_i_mm4": 1346.77,
+    "the_fault_stress_mpa": 5.75
+   },
+   {
+    "the_joint": 37,
+    "the_tension_n": 39.78,
+    "the_offset_mm": 35.56605575698037,
+    "the_core_r_mm": 6.79812,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 1414.8,
+    "the_core_i_mm4": 1677.43,
+    "the_fault_stress_mpa": 5.73
+   },
+   {
+    "the_joint": 38,
+    "the_tension_n": 42.36,
+    "the_offset_mm": 39.28184238927538,
+    "the_core_r_mm": 7.25918,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 1664.0,
+    "the_core_i_mm4": 2180.92,
+    "the_fault_stress_mpa": 5.54
+   },
+   {
+    "the_joint": 39,
+    "the_tension_n": 45.11,
+    "the_offset_mm": 43.439726636782176,
+    "the_core_r_mm": 7.71419,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 1959.5,
+    "the_core_i_mm4": 2781.32,
+    "the_fault_stress_mpa": 5.43
+   },
+   {
+    "the_joint": 40,
+    "the_tension_n": 48.03,
+    "the_offset_mm": 48.09927183955765,
+    "the_core_r_mm": 8.16393,
+    "the_healthy_moment_nmm": 0.0,
+    "the_fault_moment_nmm": 2310.3,
+    "the_core_i_mm4": 3488.89,
+    "the_fault_stress_mpa": 5.41
+   }
+  ],
+  "the_worst": {
+   "the_joint": 0,
+   "the_tension_n": 3.89,
+   "the_offset_mm": 1.5011634495055897,
+   "the_core_r_mm": 0.7937,
+   "the_healthy_moment_nmm": 0.0,
+   "the_fault_moment_nmm": 5.8,
+   "the_core_i_mm4": 0.31,
+   "the_fault_stress_mpa": 14.77
+  },
+  "the_core_yield_mpa": 20.0,
+  "the_worst_margin": 1.35
+ },
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}

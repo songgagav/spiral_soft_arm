@@ -1,0 +1,648 @@
+{
+ "the_rows": [
+  {
+   "the_unit": 0,
+   "the_x_mm": 1.55,
+   "the_measured_r_mm": 0.7937,
+   "the_required_r_mm": 0.84,
+   "the_layout_r_mm": 0.2,
+   "the_ratio": 0.9449
+  },
+  {
+   "the_unit": 1,
+   "the_x_mm": 4.78,
+   "the_measured_r_mm": 0.8994,
+   "the_required_r_mm": 0.8882,
+   "the_layout_r_mm": 0.2171,
+   "the_ratio": 1.0125
+  },
+  {
+   "the_unit": 2,
+   "the_x_mm": 8.28,
+   "the_measured_r_mm": 0.8994,
+   "the_required_r_mm": 0.9391,
+   "the_layout_r_mm": 0.2393,
+   "the_ratio": 0.9576
+  },
+  {
+   "the_unit": 3,
+   "the_x_mm": 12.08,
+   "the_measured_r_mm": 1.0001,
+   "the_required_r_mm": 0.9929,
+   "the_layout_r_mm": 0.2634,
+   "the_ratio": 1.0073
+  },
+  {
+   "the_unit": 4,
+   "the_x_mm": 16.19,
+   "the_measured_r_mm": 1.0001,
+   "the_required_r_mm": 1.0498,
+   "the_layout_r_mm": 0.2895,
+   "the_ratio": 0.9527
+  },
+  {
+   "the_unit": 5,
+   "the_x_mm": 20.66,
+   "the_measured_r_mm": 1.0967,
+   "the_required_r_mm": 1.1099,
+   "the_layout_r_mm": 0.3179,
+   "the_ratio": 0.9881
+  },
+  {
+   "the_unit": 6,
+   "the_x_mm": 25.49,
+   "the_measured_r_mm": 1.1896,
+   "the_required_r_mm": 1.1734,
+   "the_layout_r_mm": 0.3486,
+   "the_ratio": 1.0138
+  },
+  {
+   "the_unit": 7,
+   "the_x_mm": 30.73,
+   "the_measured_r_mm": 1.1896,
+   "the_required_r_mm": 1.2405,
+   "the_layout_r_mm": 0.3818,
+   "the_ratio": 0.959
+  },
+  {
+   "the_unit": 8,
+   "the_x_mm": 36.4,
+   "the_measured_r_mm": 1.2798,
+   "the_required_r_mm": 1.3115,
+   "the_layout_r_mm": 0.4178,
+   "the_ratio": 0.9758
+  },
+  {
+   "the_unit": 9,
+   "the_x_mm": 42.54,
+   "the_measured_r_mm": 1.3671,
+   "the_required_r_mm": 1.3866,
+   "the_layout_r_mm": 0.4568,
+   "the_ratio": 0.986
+  },
+  {
+   "the_unit": 10,
+   "the_x_mm": 49.19,
+   "the_measured_r_mm": 1.4523,
+   "the_required_r_mm": 1.466,
+   "the_layout_r_mm": 0.4991,
+   "the_ratio": 0.9906
+  },
+  {
+   "the_unit": 11,
+   "the_x_mm": 56.39,
+   "the_measured_r_mm": 1.5355,
+   "the_required_r_mm": 1.5501,
+   "the_layout_r_mm": 0.5448,
+   "the_ratio": 0.9906
+  },
+  {
+   "the_unit": 12,
+   "the_x_mm": 64.18,
+   "the_measured_r_mm": 1.6171,
+   "the_required_r_mm": 1.639,
+   "the_layout_r_mm": 0.5943,
+   "the_ratio": 0.9867
+  },
+  {
+   "the_unit": 13,
+   "the_x_mm": 72.62,
+   "the_measured_r_mm": 1.697,
+   "the_required_r_mm": 1.733,
+   "the_layout_r_mm": 0.6478,
+   "the_ratio": 0.9792
+  },
+  {
+   "the_unit": 14,
+   "the_x_mm": 81.74,
+   "the_measured_r_mm": 1.7753,
+   "the_required_r_mm": 1.8326,
+   "the_layout_r_mm": 0.7058,
+   "the_ratio": 0.9687
+  },
+  {
+   "the_unit": 15,
+   "the_x_mm": 91.62,
+   "the_measured_r_mm": 1.9284,
+   "the_required_r_mm": 1.938,
+   "the_layout_r_mm": 0.7685,
+   "the_ratio": 0.9951
+  },
+  {
+   "the_unit": 16,
+   "the_x_mm": 102.3,
+   "the_measured_r_mm": 2.0033,
+   "the_required_r_mm": 2.0496,
+   "the_layout_r_mm": 0.8364,
+   "the_ratio": 0.9774
+  },
+  {
+   "the_unit": 17,
+   "the_x_mm": 113.86,
+   "the_measured_r_mm": 2.15,
+   "the_required_r_mm": 2.1678,
+   "the_layout_r_mm": 0.9098,
+   "the_ratio": 0.9918
+  },
+  {
+   "the_unit": 18,
+   "the_x_mm": 126.37,
+   "the_measured_r_mm": 2.293,
+   "the_required_r_mm": 2.2931,
+   "the_layout_r_mm": 0.9892,
+   "the_ratio": 1.0
+  },
+  {
+   "the_unit": 19,
+   "the_x_mm": 139.89,
+   "the_measured_r_mm": 2.3633,
+   "the_required_r_mm": 2.4257,
+   "the_layout_r_mm": 1.0751,
+   "the_ratio": 0.9743
+  },
+  {
+   "the_unit": 20,
+   "the_x_mm": 154.52,
+   "the_measured_r_mm": 2.5701,
+   "the_required_r_mm": 2.5663,
+   "the_layout_r_mm": 1.168,
+   "the_ratio": 1.0015
+  },
+  {
+   "the_unit": 21,
+   "the_x_mm": 170.34,
+   "the_measured_r_mm": 2.7048,
+   "the_required_r_mm": 2.7154,
+   "the_layout_r_mm": 1.2684,
+   "the_ratio": 0.9961
+  },
+  {
+   "the_unit": 22,
+   "the_x_mm": 187.45,
+   "the_measured_r_mm": 2.8375,
+   "the_required_r_mm": 2.8735,
+   "the_layout_r_mm": 1.3771,
+   "the_ratio": 0.9875
+  },
+  {
+   "the_unit": 23,
+   "the_x_mm": 205.95,
+   "the_measured_r_mm": 3.0322,
+   "the_required_r_mm": 3.0412,
+   "the_layout_r_mm": 1.4946,
+   "the_ratio": 0.997
+  },
+  {
+   "the_unit": 24,
+   "the_x_mm": 225.96,
+   "the_measured_r_mm": 3.1599,
+   "the_required_r_mm": 3.2191,
+   "the_layout_r_mm": 1.6216,
+   "the_ratio": 0.9816
+  },
+  {
+   "the_unit": 25,
+   "the_x_mm": 247.59,
+   "the_measured_r_mm": 3.3484,
+   "the_required_r_mm": 3.4079,
+   "the_layout_r_mm": 1.759,
+   "the_ratio": 0.9825
+  },
+  {
+   "the_unit": 26,
+   "the_x_mm": 270.97,
+   "the_measured_r_mm": 3.5947,
+   "the_required_r_mm": 3.6084,
+   "the_layout_r_mm": 1.9075,
+   "the_ratio": 0.9962
+  },
+  {
+   "the_unit": 27,
+   "the_x_mm": 296.26,
+   "the_measured_r_mm": 3.7761,
+   "the_required_r_mm": 3.8213,
+   "the_layout_r_mm": 2.0681,
+   "the_ratio": 0.9882
+  },
+  {
+   "the_unit": 28,
+   "the_x_mm": 323.59,
+   "the_measured_r_mm": 4.014,
+   "the_required_r_mm": 4.0476,
+   "the_layout_r_mm": 2.2416,
+   "the_ratio": 0.9917
+  },
+  {
+   "the_unit": 29,
+   "the_x_mm": 353.15,
+   "the_measured_r_mm": 4.2478,
+   "the_required_r_mm": 4.2881,
+   "the_layout_r_mm": 2.4293,
+   "the_ratio": 0.9906
+  },
+  {
+   "the_unit": 30,
+   "the_x_mm": 385.09,
+   "the_measured_r_mm": 4.5349,
+   "the_required_r_mm": 4.5437,
+   "the_layout_r_mm": 2.6322,
+   "the_ratio": 0.9981
+  },
+  {
+   "the_unit": 31,
+   "the_x_mm": 419.63,
+   "the_measured_r_mm": 4.7612,
+   "the_required_r_mm": 4.8157,
+   "the_layout_r_mm": 2.8515,
+   "the_ratio": 0.9887
+  },
+  {
+   "the_unit": 32,
+   "the_x_mm": 456.96,
+   "the_measured_r_mm": 5.0953,
+   "the_required_r_mm": 5.1051,
+   "the_layout_r_mm": 3.0886,
+   "the_ratio": 0.9981
+  },
+  {
+   "the_unit": 33,
+   "the_x_mm": 497.32,
+   "the_measured_r_mm": 5.3696,
+   "the_required_r_mm": 5.4132,
+   "the_layout_r_mm": 3.3448,
+   "the_ratio": 0.9919
+  },
+  {
+   "the_unit": 34,
+   "the_x_mm": 540.94,
+   "the_measured_r_mm": 5.6941,
+   "the_required_r_mm": 5.7414,
+   "the_layout_r_mm": 3.6218,
+   "the_ratio": 0.9918
+  },
+  {
+   "the_unit": 35,
+   "the_x_mm": 588.08,
+   "the_measured_r_mm": 6.0672,
+   "the_required_r_mm": 6.091,
+   "the_layout_r_mm": 3.9212,
+   "the_ratio": 0.9961
+  },
+  {
+   "the_unit": 36,
+   "the_x_mm": 639.04,
+   "the_measured_r_mm": 6.435,
+   "the_required_r_mm": 6.4637,
+   "the_layout_r_mm": 4.2449,
+   "the_ratio": 0.9956
+  },
+  {
+   "the_unit": 37,
+   "the_x_mm": 694.13,
+   "the_measured_r_mm": 6.7981,
+   "the_required_r_mm": 6.8611,
+   "the_layout_r_mm": 4.5947,
+   "the_ratio": 0.9908
+  },
+  {
+   "the_unit": 38,
+   "the_x_mm": 753.66,
+   "the_measured_r_mm": 7.2592,
+   "the_required_r_mm": 7.2852,
+   "the_layout_r_mm": 4.9727,
+   "the_ratio": 0.9964
+  },
+  {
+   "the_unit": 39,
+   "the_x_mm": 818.01,
+   "the_measured_r_mm": 7.7142,
+   "the_required_r_mm": 7.7378,
+   "the_layout_r_mm": 5.3813,
+   "the_ratio": 0.9969
+  },
+  {
+   "the_unit": 40,
+   "the_x_mm": 887.55,
+   "the_measured_r_mm": 8.1639,
+   "the_required_r_mm": 8.2212,
+   "the_layout_r_mm": 5.823,
+   "the_ratio": 0.993
+  },
+  {
+   "the_unit": 41,
+   "the_x_mm": 962.71,
+   "the_measured_r_mm": 8.7076,
+   "the_required_r_mm": 8.7376,
+   "the_layout_r_mm": 6.3003,
+   "the_ratio": 0.9966
+  }
+ ],
+ "the_stresses": [
+  {
+   "the_unit": 0,
+   "the_tension_n": 3.89,
+   "the_moment_nmm": 5.84,
+   "the_measured_r_mm": 0.7937,
+   "the_stress_mpa": 14.87
+  },
+  {
+   "the_unit": 1,
+   "the_tension_n": 4.14,
+   "the_moment_nmm": 6.73,
+   "the_measured_r_mm": 0.8994,
+   "the_stress_mpa": 11.78
+  },
+  {
+   "the_unit": 2,
+   "the_tension_n": 4.41,
+   "the_moment_nmm": 7.76,
+   "the_measured_r_mm": 0.8994,
+   "the_stress_mpa": 13.58
+  },
+  {
+   "the_unit": 3,
+   "the_tension_n": 4.7,
+   "the_moment_nmm": 8.95,
+   "the_measured_r_mm": 1.0001,
+   "the_stress_mpa": 11.38
+  },
+  {
+   "the_unit": 4,
+   "the_tension_n": 5.0,
+   "the_moment_nmm": 10.31,
+   "the_measured_r_mm": 1.0001,
+   "the_stress_mpa": 13.13
+  },
+  {
+   "the_unit": 5,
+   "the_tension_n": 5.33,
+   "the_moment_nmm": 11.89,
+   "the_measured_r_mm": 1.0967,
+   "the_stress_mpa": 11.48
+  },
+  {
+   "the_unit": 6,
+   "the_tension_n": 5.67,
+   "the_moment_nmm": 13.72,
+   "the_measured_r_mm": 1.1896,
+   "the_stress_mpa": 10.38
+  },
+  {
+   "the_unit": 7,
+   "the_tension_n": 6.04,
+   "the_moment_nmm": 15.83,
+   "the_measured_r_mm": 1.1896,
+   "the_stress_mpa": 11.97
+  },
+  {
+   "the_unit": 8,
+   "the_tension_n": 6.43,
+   "the_moment_nmm": 18.26,
+   "the_measured_r_mm": 1.2798,
+   "the_stress_mpa": 11.09
+  },
+  {
+   "the_unit": 9,
+   "the_tension_n": 6.85,
+   "the_moment_nmm": 21.08,
+   "the_measured_r_mm": 1.3671,
+   "the_stress_mpa": 10.5
+  },
+  {
+   "the_unit": 10,
+   "the_tension_n": 7.29,
+   "the_moment_nmm": 24.33,
+   "the_measured_r_mm": 1.4523,
+   "the_stress_mpa": 10.11
+  },
+  {
+   "the_unit": 11,
+   "the_tension_n": 7.77,
+   "the_moment_nmm": 28.1,
+   "the_measured_r_mm": 1.5355,
+   "the_stress_mpa": 9.88
+  },
+  {
+   "the_unit": 12,
+   "the_tension_n": 8.27,
+   "the_moment_nmm": 32.45,
+   "the_measured_r_mm": 1.6171,
+   "the_stress_mpa": 9.77
+  },
+  {
+   "the_unit": 13,
+   "the_tension_n": 8.81,
+   "the_moment_nmm": 37.5,
+   "the_measured_r_mm": 1.697,
+   "the_stress_mpa": 9.77
+  },
+  {
+   "the_unit": 14,
+   "the_tension_n": 9.38,
+   "the_moment_nmm": 43.34,
+   "the_measured_r_mm": 1.7753,
+   "the_stress_mpa": 9.86
+  },
+  {
+   "the_unit": 15,
+   "the_tension_n": 9.99,
+   "the_moment_nmm": 50.1,
+   "the_measured_r_mm": 1.9284,
+   "the_stress_mpa": 8.9
+  },
+  {
+   "the_unit": 16,
+   "the_tension_n": 10.63,
+   "the_moment_nmm": 57.94,
+   "the_measured_r_mm": 2.0033,
+   "the_stress_mpa": 9.18
+  },
+  {
+   "the_unit": 17,
+   "the_tension_n": 11.32,
+   "the_moment_nmm": 67.04,
+   "the_measured_r_mm": 2.15,
+   "the_stress_mpa": 8.59
+  },
+  {
+   "the_unit": 18,
+   "the_tension_n": 12.06,
+   "the_moment_nmm": 77.6,
+   "the_measured_r_mm": 2.293,
+   "the_stress_mpa": 8.2
+  },
+  {
+   "the_unit": 19,
+   "the_tension_n": 12.84,
+   "the_moment_nmm": 89.86,
+   "the_measured_r_mm": 2.3633,
+   "the_stress_mpa": 8.67
+  },
+  {
+   "the_unit": 20,
+   "the_tension_n": 13.67,
+   "the_moment_nmm": 104.11,
+   "the_measured_r_mm": 2.5701,
+   "the_stress_mpa": 7.81
+  },
+  {
+   "the_unit": 21,
+   "the_tension_n": 14.56,
+   "the_moment_nmm": 120.67,
+   "the_measured_r_mm": 2.7048,
+   "the_stress_mpa": 7.76
+  },
+  {
+   "the_unit": 22,
+   "the_tension_n": 15.5,
+   "the_moment_nmm": 139.95,
+   "the_measured_r_mm": 2.8375,
+   "the_stress_mpa": 7.8
+  },
+  {
+   "the_unit": 23,
+   "the_tension_n": 16.51,
+   "the_moment_nmm": 162.39,
+   "the_measured_r_mm": 3.0322,
+   "the_stress_mpa": 7.42
+  },
+  {
+   "the_unit": 24,
+   "the_tension_n": 17.58,
+   "the_moment_nmm": 188.56,
+   "the_measured_r_mm": 3.1599,
+   "the_stress_mpa": 7.61
+  },
+  {
+   "the_unit": 25,
+   "the_tension_n": 18.72,
+   "the_moment_nmm": 219.08,
+   "the_measured_r_mm": 3.3484,
+   "the_stress_mpa": 7.43
+  },
+  {
+   "the_unit": 26,
+   "the_tension_n": 19.93,
+   "the_moment_nmm": 254.71,
+   "the_measured_r_mm": 3.5947,
+   "the_stress_mpa": 6.98
+  },
+  {
+   "the_unit": 27,
+   "the_tension_n": 21.22,
+   "the_moment_nmm": 296.35,
+   "the_measured_r_mm": 3.7761,
+   "the_stress_mpa": 7.01
+  },
+  {
+   "the_unit": 28,
+   "the_tension_n": 22.6,
+   "the_moment_nmm": 345.06,
+   "the_measured_r_mm": 4.014,
+   "the_stress_mpa": 6.79
+  },
+  {
+   "the_unit": 29,
+   "the_tension_n": 24.06,
+   "the_moment_nmm": 402.1,
+   "the_measured_r_mm": 4.2478,
+   "the_stress_mpa": 6.68
+  },
+  {
+   "the_unit": 30,
+   "the_tension_n": 25.62,
+   "the_moment_nmm": 468.96,
+   "the_measured_r_mm": 4.5349,
+   "the_stress_mpa": 6.4
+  },
+  {
+   "the_unit": 31,
+   "the_tension_n": 27.29,
+   "the_moment_nmm": 547.44,
+   "the_measured_r_mm": 4.7612,
+   "the_stress_mpa": 6.46
+  },
+  {
+   "the_unit": 32,
+   "the_tension_n": 29.06,
+   "the_moment_nmm": 639.64,
+   "the_measured_r_mm": 5.0953,
+   "the_stress_mpa": 6.16
+  },
+  {
+   "the_unit": 33,
+   "the_tension_n": 30.94,
+   "the_moment_nmm": 748.1,
+   "the_measured_r_mm": 5.3696,
+   "the_stress_mpa": 6.15
+  },
+  {
+   "the_unit": 34,
+   "the_tension_n": 32.95,
+   "the_moment_nmm": 875.86,
+   "the_measured_r_mm": 5.6941,
+   "the_stress_mpa": 6.04
+  },
+  {
+   "the_unit": 35,
+   "the_tension_n": 35.08,
+   "the_moment_nmm": 1026.52,
+   "the_measured_r_mm": 6.0672,
+   "the_stress_mpa": 5.85
+  },
+  {
+   "the_unit": 36,
+   "the_tension_n": 37.36,
+   "the_moment_nmm": 1204.45,
+   "the_measured_r_mm": 6.435,
+   "the_stress_mpa": 5.75
+  },
+  {
+   "the_unit": 37,
+   "the_tension_n": 39.78,
+   "the_moment_nmm": 1414.85,
+   "the_measured_r_mm": 6.7981,
+   "the_stress_mpa": 5.73
+  },
+  {
+   "the_unit": 38,
+   "the_tension_n": 42.36,
+   "the_moment_nmm": 1664.0,
+   "the_measured_r_mm": 7.2592,
+   "the_stress_mpa": 5.54
+  },
+  {
+   "the_unit": 39,
+   "the_tension_n": 45.11,
+   "the_moment_nmm": 1959.46,
+   "the_measured_r_mm": 7.7142,
+   "the_stress_mpa": 5.43
+  },
+  {
+   "the_unit": 40,
+   "the_tension_n": 48.03,
+   "the_moment_nmm": 2310.34,
+   "the_measured_r_mm": 8.1639,
+   "the_stress_mpa": 5.41
+  },
+  {
+   "the_unit": 41,
+   "the_tension_n": 51.15,
+   "the_moment_nmm": 2727.64,
+   "the_measured_r_mm": 8.7076,
+   "the_stress_mpa": 5.26
+  }
+ ],
+ "the_worst": {
+  "the_unit": 0,
+  "the_tension_n": 3.89,
+  "the_moment_nmm": 5.84,
+  "the_measured_r_mm": 0.7937,
+  "the_stress_mpa": 14.87
+ },
+ "the_ratio_min": 0.9449,
+ "the_ratio_max": 1.0138,
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}
