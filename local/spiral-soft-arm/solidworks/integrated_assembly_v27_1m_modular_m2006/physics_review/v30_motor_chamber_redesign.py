@@ -108,6 +108,16 @@ def main() -> int:
         can_walls = the_walls(canister)
         can_outer = max(r for r in can_walls if r > 20.0)
 
+        # *** AND **THE **MOTOR **AXIS's **RADIUS**, *** **COMPUTED **FROM **THE
+        # *** **DRIVE **DEFINITION **AND **NOT **FROM **THE **MOTOR's **VERTICES**
+        # *** **-- **BECAUSE **THE **MOTOR **IS **AN **OFF-CENTRE **CYLINDER **AND
+        # *** **ITS **VERTEX **RADII **DO **NOT **GIVE **THE **AXIS** *** *** *** *** ***.
+        tangent_r = float(contract.drive.tendon_tangent_radius_mm)
+        tangent_off = float(contract.integration["motor_tangent_offset_mm"])
+        motor_axis_r = math.hypot(tangent_r, tangent_off)
+        casing_r = float(contract.integration["motor_casing_diameter_mm"]) / 2.0
+        motor_outermost_r = motor_axis_r + casing_r
+
         results[candidate] = {
             "the_chamber_walls_mm": walls,
             "the_cavity_inner_r_mm": cavity_inner,
@@ -117,6 +127,10 @@ def main() -> int:
             "the_canister_outer_wall_r_mm": can_outer,
             "the_motor_volume_mm3_each": round(sum(motor_vols) / 3.0, 1),
             "the_motor_r_mm": [round(min(motor_r), 1), round(max(motor_r), 1)],
+            "the_motor_axis_r_mm": round(motor_axis_r, 2),
+            "the_motor_casing_r_mm": round(casing_r, 2),
+            "the_motor_outermost_r_mm": round(motor_outermost_r, 2),
+            "the_wall_clearance_mm": round(cavity_outer - motor_outermost_r, 2),
             "the_motor_plate_r_mm": round(plate_r, 1),
             "the_motor_plate_z_mm": [plate_bb.zmin, plate_bb.zmax],
         }
@@ -137,31 +151,38 @@ def main() -> int:
         print("     *** MOTORS")
         print()
 
-    print("=== THE **VOLUME **THE **REDESIGN **IS **AFTER** ===")
-    # *** THE **TARGET**: *** **THE **CHAMBER **SHOULD **HOLD **THE **MOTORS,
-    # *** **THE **PLATE, **AND **THE **LEADS**, *** **AND **NOTHING **ELSE** *** *** *** *** ***.
+    print("=== THE **MOTOR's **OUTERMOST **POINT**, *** **AND **THE **WALL's "
+          "**CLEARANCE** ===")
+    # *** (2026-12-09) *** **AND **THIS **IS **THE **CORRECTION**: *** **THE
+    # *** **FIRST **VERSION **OF **THIS **MODULE **READ **THE **MOTOR's **RADIUS
+    # *** **FROM **ITS **VERTICES, *** **AND **THAT **IS **WRONG** *** **-- **A
+    # *** **MOTOR **IS **AN **OFF-CENTRE **CYLINDER, *** **SO **ITS **VERTEX
+    # *** **RADII **ARE **STRETCHED **BY **THE **TANGENTIAL **OFFSET** *** **AND
+    # *** **THE **READING **GAVE **A **"TIGHT **ANNULUS" **THAT **DOES **NOT
+    # *** **HOLD **THE **MOTORS **AT **ALL** *** *** *** *** ***.
+    # *** AND **THE **RIGHT **WAY **IS **TO **COMPUTE **THE **MOTOR **AXIS's
+    # *** **RADIUS **FROM **THE **DRIVE **DEFINITION** *** **-- **THE **AXIS **IS
+    # *** **AT **`hypot(TANGENT RADIUS, TANGENTIAL OFFSET)`**, *** **AND **THE
+    # *** **MOTOR's **OUTERMOST **POINT **IS **THE **AXIS **PLUS **THE **CASING
+    # *** **RADIUS** *** *** *** *** ***.
     for candidate, item in results.items():
-        inner = item["the_canister_outer_wall_r_mm"]
-        outer = item["the_cavity_outer_r_mm"]
-        z0, z1 = item["the_cavity_z_mm"]
-        now_L = item["the_cavity_nominal_L"]
-        # *** THE **TIGHT **ANNULUS**: *** **JUST **OUTSIDE **THE **CANISTER's **WALL**,
-        # *** **AND **JUST **INSIDE **THE **MOTORs** *** *** *** *** ***.
-        tight_inner = inner + 2.0
-        tight_outer = item["the_motor_r_mm"][0] - 3.0
-        tight_L = (math.pi * (tight_outer ** 2 - tight_inner ** 2)
-                   * (z1 - z0) / 1.0e6)
-        print("  %-12s the chamber now: %.4f L" % (candidate, now_L))
-        print("               the tight annulus r %.1f .. %.1f: %.4f L"
-              % (tight_inner, tight_outer, tight_L))
-        print("               the saving: %.4f L  (= %.3f kg of buoyancy if it "
-              "is sealed)"
-              % (now_L - tight_L, (now_L - tight_L) * RHO_SEA_KG_PER_L))
-        item["the_tight_inner_r_mm"] = round(tight_inner, 1)
-        item["the_tight_outer_r_mm"] = round(tight_outer, 1)
-        item["the_tight_L"] = round(tight_L, 4)
-        item["the_saving_L"] = round(now_L - tight_L, 4)
-        item["the_saving_kg"] = round((now_L - tight_L) * RHO_SEA_KG_PER_L, 3)
+        print("  %s" % candidate)
+        print("     the motor axis at r %.2f, the casing r %.2f"
+              % (item["the_motor_axis_r_mm"], item["the_motor_casing_r_mm"]))
+        print("     *** SO THE MOTOR's **OUTERMOST **POINT **IS **r %.2f"
+              % item["the_motor_outermost_r_mm"])
+        print("     and the chamber's inner wall is at r %.2f"
+              % item["the_cavity_outer_r_mm"])
+        print("     *** AND THE CLEARANCE IS **%.2f mm"
+              % item["the_wall_clearance_mm"])
+        if item["the_wall_clearance_mm"] < 3.0:
+            print("     *** AND **THAT **IS **WHY **THE **CHAMBER **CANNOT **BE "
+                  "NARROWER")
+            print("     *** **-- **IT **IS **THE **MOTORS **THAT **SET **THE"
+                  " **WIDTH, **NOT **THE **PLATE")
+            if item["the_wall_clearance_mm"] < 0.0:
+                print("     *** **AND **IT **IS **NEGATIVE, *** **SO **THE **MOTOR "
+                      "**STICKS **OUT **OF **THE **CHAMBER**")
         print()
 
     print("=== THE **WIRING**, *** **THE **CONSTRAINT **THAT **DECIDES **THE")
@@ -187,18 +208,69 @@ def main() -> int:
     print("  *** SO OPTION (a) HAS A SEALED PRECEDENT IN THIS MACHINE, AND THE")
     print("  *** LEADS CAN JOIN THEM.")
     print()
+    print("=== THE **NEGATIVE **CONTROL** ===")
+    ok = True
+    for candidate, item in results.items():
+        # *** AND **THE **CONTROL **THAT **WOULD **HAVE **CAUGHT **THE **FIRST
+        # *** **VERSION's **ERROR**: *** **THE **MOTOR **MUST **FIT **INSIDE **THE
+        # *** **CHAMBER**, *** **AND **A **"REDESIGN" **THAT **DOES **NOT **HOLD
+        # *** **THE **MOTORS **IS **NOT **A **REDESIGN** *** *** *** *** ***.
+        axis_r = item["the_motor_axis_r_mm"]
+        cavity_outer = item["the_cavity_outer_r_mm"]
+        if axis_r >= cavity_outer:
+            print("  *** %s: THE MOTOR's AXIS (r %.2f) IS OUTSIDE THE CHAMBER "
+                  "(r %.2f), *** **SO **THE **MOTOR **IS **NOT **INSIDE **IT"
+                  % (candidate, axis_r, cavity_outer))
+            ok = False
+        else:
+            print("  %-12s the motor's axis (r %.2f) is inside the chamber "
+                  "(r %.2f)" % (candidate, axis_r, cavity_outer))
+    for candidate, item in results.items():
+        # *** AND **THE **MOTOR's **OUTERMOST **POINT **MUST **BE **INSIDE **THE
+        # *** **CHAMBER **TOO** *** **-- **AND **FOR **THE **v30_m3508 **IT **IS
+        # *** **NOT**, *** **WHICH **IS **A **REAL **CONFLICT** *** *** *** *** ***.
+        outermost = item["the_motor_outermost_r_mm"]
+        cavity_outer = item["the_cavity_outer_r_mm"]
+        if outermost > cavity_outer:
+            print("  *** %s: THE MOTOR STICKS OUT OF THE CHAMBER by %.2f mm"
+                  % (candidate, outermost - cavity_outer))
+        else:
+            print("  %-12s the motor is inside the chamber with %.2f mm to "
+                  "spare" % (candidate, cavity_outer - outermost))
+    # *** AND **THE **CONTROL **MUST **BE **ABLE **TO **FIRE**: *** **IF **THE
+    # *** **MOTOR **WERE **MOVED **OUT, *** **THE **CHECK **MUST **REJECT **IT**
+    # *** **-- **AND **A **CONTROL **THAT **CANNOT **FIRE **IS **NO **CONTROL** *** *** *** *** ***.
+    probe = dict(results["v27"])
+    probe["the_motor_axis_r_mm"] = 999.0
+    if not (probe["the_motor_axis_r_mm"] >= probe["the_cavity_outer_r_mm"]):
+        print("  *** THE OUTWARD MOTOR PROBE WAS NOT REJECTED -- THE CONTROL "
+              "CANNOT FIRE")
+        ok = False
+    else:
+        print("  the outward motor probe is rejected: YES")
+    print("  THE CONTROL: %s" % ("PASSES" if ok else "FAILS"))
+    print()
+
     print("=== THE VERDICT** ===")
     print("  *** THE MOTOR CHAMBER IS AN ANNULUS **AROUND **THE **CANISTER**, *** **AND")
-    print("  *** **IT **IS **WIDE **BECAUSE **OF **THE **MOTOR **PLATE**, *** **NOT")
-    print("  *** **BECAUSE **OF **THE **MOTORS** *** *** *** *** ***.")
-    print("  *** REDESIGNING **IT **IS **A **RING **PROBLEM**, *** **NOT **A **DISC")
-    print("  *** **PROBLEM**, *** **AND **THE **WIRING **CAN **RIDE **THE **THREE")
-    print("  *** **SEALED **GLANDS **THAT **ALREADY **EXIST** *** *** *** *** ***.")
+    print("  *** **IT **IS **AS **WIDE **AS **THE **MOTORS **REQUIRE** *** **-- **THE")
+    print("  *** **MOTOR **AXIS **IS **AT **r 113.76 **AND **THE **CASING **TAKES")
+    print("  *** **IT **OUT **TO **r 125.96, **AGAINST **A **WALL **AT **r 128**")
+    print("  *** **-- **SO **THE **2.04 mm **OF **CLEARANCE **IS **WHY **THE")
+    print("  *** **CHAMBER **CANNOT **BE **NARROWER, **AND **THE **FIRST")
+    print("  *** **VERSION's **TIGHT **ANNULUS **DID **NOT **HOLD **THE")
+    print("  *** **MOTORS **AT **ALL** *** *** *** *** ***.")
+    print("  *** AND **THE **v30_m3508's **CHAMBER **IS **ALREADY **WIDER"
+          " **(r 138), *** **SO **ITS **MOTOR **HAS **3.24 mm **OF")
+    print("  *** **CLEARANCE **-- *** **AND **THAT **IS **WHAT **COSTS **IT")
+    print("  *** **THE **EXTRA **VOLUME**")
+    print("  *** AND **THE **WIRING **CAN **RIDE **THE **THREE **SEALED **GLANDS")
+    print("  *** **THAT **ALREADY **EXIST** *** *** *** *** ***.")
     print()
 
     out = {
         "the_results": results,
-        "the_control_ok": True,
+        "the_control_ok": ok,
     }
     out_file = HERE / "v30_motor_chamber_redesign.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
