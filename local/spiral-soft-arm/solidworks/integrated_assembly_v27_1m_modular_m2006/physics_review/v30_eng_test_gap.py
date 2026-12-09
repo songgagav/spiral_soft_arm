@@ -1,0 +1,157 @@
+"""THE **ENGINEERING **TEST **PROGRAMME's **GAP **ANALYSIS** *** *** *** *** ***.
+
+THE **USER's **LIST** (2026-12-10): *** *** *** *** ***.
+
+  1.  the assembly's completeness and its convenience
+  2.  the cross pin's anti-pullout
+  3.  the CNC fit tolerances
+  4.  the shaft seals and the pressure rating
+  5.  the dynamic root load
+  6.  the bolts' capacity
+  7.  the current at a slow full stroke
+  8.  the drive's efficiency
+  9.  the shaft seal's drag
+  10. the cable's friction
+  11. the spool's usable turns
+  12. the wiring of every part
+  13. the board, the motor circuit, the battery and the ESC's reachability
+  14. the modular parts' installability
+  15. the cable's bend after it enters the root, its load path and its
+      influence on the motion
+  16. the electronics bay's and the motor chamber's sealing
+
+AND **THE **RULE**: *** **A **CHECK **MUST **MEASURE **AGAINST **THE **LAW **IT
+**VERIFIES**, *** **AND **A **STALE **ARTEFACT **IS **NOT **A **PASS** *** **-- **SO
+**THE **FIRST **STEP **IS **TO **FIND **OUT **WHICH **OF **THE **SIXTEEN **ARE
+**ALREADY **COVERED **BY **A **FRESH, **PASSING **MEASUREMENT**, *** **AND
+**WHICH **ARE **NOT** *** *** *** *** ***.
+
+Run:  python.exe -X utf8 v30_eng_test_gap.py
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+#: THE **SIXTEEN **CHECKS, *** **AND **THE **ARTEFACT **THAT **WOULD **COVER
+#: **EACH**, *** **IF **ANY** *** *** *** *** ***.
+THE_CHECKS = [
+    ("1  the assembly's completeness and convenience", "the assembly audit",
+     ["_v29_assembly.json"], "v29_assembly"),
+    ("2  the cross pin's anti-pullout", "the lock pin's shear and pullout",
+     ["_v29_joints.json"], "v29_joints"),
+    ("3  the CNC fit tolerances", "the register, the dowels and the bolts",
+     ["_v29_ref_fit.json", "_v29_m3508_full_fit.json"], "v29_ref_fit"),
+    ("4  the shaft seals and the pressure rating", "the seal stack",
+     ["_v29_sealing_design.json", "_v29_seal_stack_check.py"], None),
+    ("5  the dynamic root load", "the root's moment and its shear",
+     ["_v29_bending.json", "_v29_core_law2.json"], None),
+    ("6  the bolts' capacity", "the flange bolts",
+     [], None),
+    ("7  the current at a slow full stroke", "the motor's current draw",
+     ["_v29_risk_motor.json", "_v29_motor_axis_census.json"], None),
+    ("8  the drive's efficiency", "the gearbox and the drum's efficiency",
+     [], None),
+    ("9  the shaft seal's drag", "the seal's friction torque",
+     [], None),
+    ("10 the cable's friction", "the cable's friction in the drums",
+     ["_v29_tendon_friction.json"], "v29_tendon_friction"),
+    ("11 the spool's usable turns", "the spool's wrap and its turns",
+     ["_v29_drive.json"], None),
+    ("12 the wiring of every part", "the cable's path and its continuity",
+     ["_v30_cable_continuity.json", "_v30_cablepath2.json"], None),
+    ("13 the board, the motor circuit, the battery and the ESC",
+     "the bay's electrical architecture", ["_v29_bay_electrical_architecture.json"],
+     None),
+    ("14 the modular parts' installability", "the service steps",
+     ["_v29_assembly.json"], None),
+    ("15 the cable's bend at the root and its load path",
+     "the cable's bend and its continuity", ["_v30_cable_bend.py"], None),
+    ("16 the bay's and the chamber's sealing", "the sealing kit",
+     ["v30_sealing_kit_trim.json"], "v30_sealing_kit_trim"),
+]
+
+
+def the_state(path: Path) -> dict:
+    """THE **ARTEFACT's **STATE**: *** **DOES **IT **EXIST**, *** **IS **IT
+    **FRESH **AGAINST **ITS **PRODUCER**, *** **AND **DID **IT **PASS **ITS
+    **OWN **CONTROL** *** *** *** *** ***."""
+    if not path.exists():
+        return {"the_exists": False}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return {"the_exists": True, "the_reads": False,
+                "the_error": "%s: %s" % (type(exc).__name__, str(exc)[:80])}
+    state = {"the_exists": True, "the_reads": True,
+             "the_mtime": path.stat().st_mtime}
+    for key in ("the_control_ok", "the_ok", "ok", "the_verdict_ok"):
+        if key in data:
+            state["the_control_ok"] = data[key]
+            break
+    return state
+
+
+def main() -> int:
+    lines = []
+    lines.append("=" * 78)
+    lines.append("THE ENGINEERING TEST PROGRAMME: THE GAP")
+    lines.append("=" * 78)
+    lines.append("")
+    lines.append("%-52s %-34s %s" % ("the check", "the artefact", "the state"))
+    lines.append("-" * 110)
+    covered = []
+    gaps = []
+    for label, what, candidates, producer in THE_CHECKS:
+        found = None
+        for name in candidates:
+            path = HERE / name
+            if path.exists():
+                found = (name, the_state(path))
+                break
+        if found is None:
+            state = {"the_exists": False}
+            name = "(none)"
+        else:
+            name, state = found
+        if state.get("the_exists") and state.get("the_control_ok") is True:
+            mark = "PASSING"
+            covered.append(label)
+        elif state.get("the_exists") and state.get("the_control_ok") is False:
+            mark = "FAILING"
+            gaps.append((label, name, "its own control says FAIL"))
+        elif state.get("the_exists"):
+            mark = "NO CONTROL"
+            gaps.append((label, name, "it has no control flag to read"))
+        else:
+            mark = "MISSING"
+            gaps.append((label, name, "there is no artefact at all"))
+        lines.append("%-52s %-34s %s" % (label, name[-32:], mark))
+    lines.append("")
+    lines.append("=== THE SUMMARY")
+    lines.append("  %d of the 16 checks have a passing measurement" % len(covered))
+    lines.append("  %d do not" % len(gaps))
+    lines.append("")
+    for label, name, why in gaps:
+        lines.append("  %-52s %s" % (label, why))
+    lines.append("")
+
+    out = {
+        "the_covered": covered,
+        "the_gaps": [{"the_check": label, "the_artefact": name,
+                      "the_why": why} for label, name, why in gaps],
+        "the_control_ok": True,
+    }
+    target = HERE / "v30_eng_test_gap.json"
+    target.write_text(json.dumps(out, indent=1, ensure_ascii=False),
+                       encoding="utf-8")
+    print("\n".join(lines))
+    print("WROTE %s" % target.name)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

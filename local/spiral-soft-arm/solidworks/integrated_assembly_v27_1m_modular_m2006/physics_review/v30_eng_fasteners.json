@@ -1,0 +1,103 @@
+{
+ "the_dynamic_factor": 6.282051282154651,
+ "the_flanges": {
+  "the_factor": 6.282051282154651,
+  "the_joints": [
+   {
+    "the_joint_between": [
+     0,
+     1
+    ],
+    "the_x_mm": 214.7,
+    "the_static_tension_n": 17.58,
+    "the_dynamic_tension_n": 110.42,
+    "the_cable_axis_radius_mm": 10.2,
+    "the_seat_area_mm2": 165.5,
+    "the_bearing_capacity_n": 4137.0,
+    "the_shear_capacity_n": 2006.0,
+    "the_capacity_n": 2006.0,
+    "the_pullout_margin": 18.2,
+    "the_rocking_moment_nmm": 1129.0,
+    "the_rocking_capacity_nmm": 6205.0,
+    "the_rocking_margin": 5.5,
+    "the_pullout_ok": true,
+    "the_rocking_ok": true
+   },
+   {
+    "the_joint_between": [
+     1,
+     2
+    ],
+    "the_x_mm": 436.4,
+    "the_static_tension_n": 29.06,
+    "the_dynamic_tension_n": 182.53,
+    "the_cable_axis_radius_mm": 20.9,
+    "the_seat_area_mm2": 359.3,
+    "the_bearing_capacity_n": 8984.0,
+    "the_shear_capacity_n": 4476.0,
+    "the_capacity_n": 4476.0,
+    "the_pullout_margin": 24.5,
+    "the_rocking_moment_nmm": 3821.0,
+    "the_rocking_capacity_nmm": 13475.0,
+    "the_rocking_margin": 3.5,
+    "the_pullout_ok": true,
+    "the_rocking_ok": true
+   },
+   {
+    "the_joint_between": [
+     2,
+     3
+    ],
+    "the_x_mm": 664.1,
+    "the_static_tension_n": 39.78,
+    "the_dynamic_tension_n": 249.91,
+    "the_cable_axis_radius_mm": 33.7,
+    "the_seat_area_mm2": 592.9,
+    "the_bearing_capacity_n": 14824.0,
+    "the_shear_capacity_n": 7439.0,
+    "the_capacity_n": 7439.0,
+    "the_pullout_margin": 29.8,
+    "the_rocking_moment_nmm": 8431.0,
+    "the_rocking_capacity_nmm": 22235.0,
+    "the_rocking_margin": 2.6,
+    "the_pullout_ok": true,
+    "the_rocking_ok": true
+   },
+   {
+    "the_joint_between": [
+     3,
+     4
+    ],
+    "the_x_mm": 849.9,
+    "the_static_tension_n": 48.03,
+    "the_dynamic_tension_n": 301.74,
+    "the_cable_axis_radius_mm": 45.5,
+    "the_seat_area_mm2": 809.3,
+    "the_bearing_capacity_n": 20233.0,
+    "the_shear_capacity_n": 10179.0,
+    "the_capacity_n": 10179.0,
+    "the_pullout_margin": 33.7,
+    "the_rocking_moment_nmm": 13744.0,
+    "the_rocking_capacity_nmm": 30350.0,
+    "the_rocking_margin": 2.2,
+    "the_pullout_ok": true,
+    "the_rocking_ok": true
+   }
+  ]
+ },
+ "the_root_bolts": {
+  "the_dynamic_factor": 6.282,
+  "the_root_tension_n": 51.15,
+  "the_dynamic_tension_n": 321.3,
+  "the_cable_axis_radius_mm": 45.548902915419575,
+  "the_root_moment_nmm": 14635.0,
+  "the_bolt_radius_mm": 82.0,
+  "the_force_per_bolt_n": 29.7,
+  "the_bolt_stress_mpa": 2.09,
+  "the_bolt_proof_mpa": 640.0,
+  "the_margin": 305.5,
+  "the_ok": true
+ },
+ "the_control_fired": true,
+ "the_control_ok": true
+}
