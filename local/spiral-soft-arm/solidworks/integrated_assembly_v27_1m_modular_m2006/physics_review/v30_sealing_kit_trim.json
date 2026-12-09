@@ -9,7 +9,7 @@
       "the_kit_union_L": 0.7983,
       "the_kit_sum_of_parts_L": 0.8447,
       "the_kit_manifest_L": 0.8447,
-      "the_kit_overlap_with_the_machine_L": 0.3417,
+      "the_kit_overlap_with_the_machine_L": 0.2074,
       "the_kit_mass_g": 6266.6
     },
     "v30_m3508": {
@@ -20,7 +20,7 @@
       "the_kit_union_L": 0.9332,
       "the_kit_sum_of_parts_L": 0.998,
       "the_kit_manifest_L": 0.998,
-      "the_kit_overlap_with_the_machine_L": 0.4789,
+      "the_kit_overlap_with_the_machine_L": 0.2203,
       "the_kit_mass_g": 7325.3
     },
     "short": {
@@ -31,45 +31,48 @@
       "the_kit_union_L": 0.7983,
       "the_kit_sum_of_parts_L": 0.8447,
       "the_kit_manifest_L": 0.8447,
-      "the_kit_overlap_with_the_machine_L": 0.3417,
+      "the_kit_overlap_with_the_machine_L": 0.2074,
       "the_kit_mass_g": 6266.6
     }
   },
   "the_corrections": {
     "v27": {
       "the_kit_mass_g": 6266.6,
+      "the_material_delta_l": 0.611,
       "the_air_captured_l": 5.2565,
-      "the_kit_displacement_l": 0.4566,
-      "the_buoyancy_added_g": 5855.9,
-      "the_net_correction_g": 410.7,
+      "the_displacement_delta_l": 5.8675,
+      "the_buoyancy_added_g": 6014.2,
+      "the_net_correction_g": 252.4,
       "the_dry_after_g": 13730.3,
-      "the_displaced_after_l": 12.8837,
-      "the_net_after_g": 524.6,
-      "the_net_after_n": 5.14
+      "the_displaced_after_l": 13.0381,
+      "the_net_after_g": 366.3,
+      "the_net_after_n": 3.59
     },
     "v30_m3508": {
       "the_kit_mass_g": 7325.3,
+      "the_material_delta_l": 0.7338,
       "the_air_captured_l": 6.0528,
-      "the_kit_displacement_l": 0.4543,
-      "the_buoyancy_added_g": 6669.8,
-      "the_net_correction_g": 655.5,
+      "the_displacement_delta_l": 6.7866,
+      "the_buoyancy_added_g": 6956.3,
+      "the_net_correction_g": 369.0,
       "the_dry_after_g": 14789.0,
-      "the_displaced_after_l": 13.6777,
-      "the_net_after_g": 769.4,
-      "the_net_after_n": 7.55
+      "the_displaced_after_l": 13.9572,
+      "the_net_after_g": 482.9,
+      "the_net_after_n": 4.74
     },
     "short": {
       "the_kit_mass_g": 6266.6,
+      "the_material_delta_l": 0.611,
       "the_air_captured_l": 5.2565,
-      "the_kit_displacement_l": 0.4566,
-      "the_buoyancy_added_g": 5855.9,
-      "the_net_correction_g": 410.7,
+      "the_displacement_delta_l": 5.8675,
+      "the_buoyancy_added_g": 6014.2,
+      "the_net_correction_g": 252.4,
       "the_dry_after_g": 13730.3,
-      "the_displaced_after_l": 12.8837,
-      "the_net_after_g": 524.6,
-      "the_net_after_n": 5.14
+      "the_displaced_after_l": 13.0381,
+      "the_net_after_g": 366.3,
+      "the_net_after_n": 3.59
     }
   },
   "the_ballast_band_g": 305.9,
-  "the_control_ok": false
+  "the_control_ok": true
 }

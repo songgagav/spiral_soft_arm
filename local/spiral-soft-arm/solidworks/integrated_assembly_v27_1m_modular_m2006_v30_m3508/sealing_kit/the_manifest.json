@@ -6,8 +6,8 @@
     "the_chamber_wall_inner_r_mm": 68.5,
     "the_chamber_wall_outer_r_mm": 142.0,
     "the_cavity_inner_r_mm": 72.0,
-    "the_cavity_outer_r_mm": 138.0,
-    "the_chamber_inner_r_mm": 138.0,
+    "the_cavity_outer_r_mm": 138.9928,
+    "the_chamber_inner_r_mm": 138.9928,
     "the_chamber_outer_r_mm": 142.0,
     "the_plate_outer_r_mm": 125.0,
     "the_plate_inner_r_mm": 90.25,
@@ -47,77 +47,77 @@
     {
       "the_name": "G1_01.step",
       "the_tag": "G1 the motor-port glands",
-      "the_bytes": 39312,
+      "the_bytes": 39306,
       "the_volume_mm3": 60665.065137843354,
-      "the_sha256": "aa553ff7f93372612b6fb26f9d780d81bd7578abde7bf0d6dc97f5c1d4312e72",
+      "the_sha256": "35cd817fdf4733ae552d087e56439d7c45ecf5e00cc88643e1630ca8273e081d",
       "the_status": "exported"
     },
     {
       "the_name": "G1_02.step",
       "the_tag": "G1 the motor-port glands",
-      "the_bytes": 38201,
+      "the_bytes": 38194,
       "the_volume_mm3": 60696.69508407406,
-      "the_sha256": "050e0afd3e7b94c9ee0c43923bddce5596701c086a4a83c9b84878b83ffa86d6",
+      "the_sha256": "7f986d6d860f169aff90f609bac136d9693e82c8348d57e3f81c307f614c61d5",
       "the_status": "exported"
     },
     {
       "the_name": "G1_03.step",
       "the_tag": "G1 the motor-port glands",
-      "the_bytes": 38161,
+      "the_bytes": 38153,
       "the_volume_mm3": 60696.69508407413,
-      "the_sha256": "c25e2aaf57e2db3d933aa1ad7b0d1ea24549875297c41c77d97afd743b22521d",
+      "the_sha256": "d7987535792ba394ac1c5df6b9af1aa0a11f7e1cb64a55eb60f2a64b40cb2258",
       "the_status": "exported"
     },
     {
       "the_name": "G2_04.step",
       "the_tag": "G2 the M28's blank",
-      "the_bytes": 5692,
+      "the_bytes": 5690,
       "the_volume_mm3": 26707.433130403697,
-      "the_sha256": "cce5c1d57a775275789adc7b59be2ef04ea8deb989a88139b59d4f77655dfa09",
+      "the_sha256": "7b76211016e25a611baee9813a580a3d6e81343c0a4d0efd4d0eb9ce7a0ea99a",
       "the_status": "exported"
     },
     {
       "the_name": "G3_05.step",
       "the_tag": "G3 the core chimney cap",
-      "the_bytes": 5686,
+      "the_bytes": 5684,
       "the_volume_mm3": 10179.152896712629,
-      "the_sha256": "2fa3da5ae0cc9e960d9c8687ef83b40f992df57f3910e70326985acd9af570bc",
+      "the_sha256": "c5f05c3a5b8de9173a0191d7c782695804c542578f30129bdbdade725e1e0043",
       "the_status": "exported"
     },
     {
       "the_name": "G4_06.step",
       "the_tag": "G4 the inner slot ring",
-      "the_bytes": 9338,
-      "the_volume_mm3": 85928.84226098802,
-      "the_sha256": "c6d4407031dcddb166fe1c1e24b6d55cd43b90ef0df5da091101cb9f0c6ff0e0",
+      "the_bytes": 9368,
+      "the_volume_mm3": 92840.30718938078,
+      "the_sha256": "98fbf667fe084f3536f7a87d4cd5eab342cc4a5aa1649fe711ceb7af87172c26",
       "the_status": "exported"
     },
     {
       "the_name": "G5_07.step",
       "the_tag": "G5 the outer slot wall",
-      "the_bytes": 9433,
+      "the_bytes": 9431,
       "the_volume_mm3": 386625.7193061719,
-      "the_sha256": "e19f9db0592905a22f69dc37dea09dd1054f3cc878329580fd9213dbae4afbde",
+      "the_sha256": "cc984603c29fc09835ac89bba2c479d09b7253ca2e91cc88946eb31a0c8254d4",
       "the_status": "exported"
     },
     {
       "the_name": "G6_08.step",
       "the_tag": "G6 the hull floor",
-      "the_bytes": 9363,
+      "the_bytes": 9361,
       "the_volume_mm3": 188244.23180310038,
-      "the_sha256": "a40c76b16d5752ca798a70f4d7c1d3f07d0f3f24766ce762620a58ab5503d511",
+      "the_sha256": "8d3a9cfc63b70eb3625083713153ab6e81c82fe4c2e21c3a7846d765b4039c1e",
       "the_status": "exported"
     },
     {
       "the_name": "G7_09.step",
       "the_tag": "G7 the chamber's ceiling",
-      "the_bytes": 9335,
-      "the_volume_mm3": 109603.8844984407,
-      "the_sha256": "35a2909c11c906c36d8d271938b152b0536eccf90439ba4c4ef6240dbf79ffd5",
+      "the_bytes": 9365,
+      "the_volume_mm3": 111331.75073053889,
+      "the_sha256": "b0a4c2cf579a82d360e744bf34b675f0ab1720f28b29f31cdebfff29142d6729",
       "the_status": "exported"
     }
   ],
   "the_n_parts": 9,
   "the_n_empty": 0,
-  "the_total_volume_mm3": 989347.7192018088
+  "the_total_volume_mm3": 997987.0503622998
 }

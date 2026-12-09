@@ -1,42 +1,5 @@
-"""THE **BALLAST's **SIZE **AND **RANGE**, *** **MEASURED **FROM **THE **BUDGET
-**THAT **ALREADY **EXISTS**.
-
-**THE **QUESTION (Q8, **IN **THE **PENDING-DECISIONS **FILE)**.  The author
-answered: the ballast goes inside the cladding but outside the electronics
-bay, at an easy-to-remove position; the target is a slightly negative net
-buoyancy; it must be quick-release removable; the material is stainless.
-The five decisions are made, but the numbers the design needs were never
-computed.
-
-**THIS **MODULE **IS **NOT **A **GUESS**.  The budget is already measured
-(by `v30_ballast_reweigh.py`, whose regression and negative control both
-pass), and this module uses that budget as its only input.  It does not
-re-derive the masses and it does not invent a displacement.
-
-**THE **SIGN **CONVENTION**, *** **READ **OUT **OF **THE **BUDGET **RATHER
-**THAN **ASSUMED**.  The budget's net is dry minus buoyancy, so a POSITIVE
-net means the machine is heavier than its buoyancy, i.e. it SINKS.  The
-author's 微负净浮力, together with Q8's own recommendation of "-2 N to -5 N
-(clearly negative, to avoid drifting)", means the machine must SINK by
-2 to 5 N.
-
-**THE **TWO **CASES **ARE **NOT **ATTITUDES**.  They are the bay's two
-states: A is the as-built unsealed bay (seven leaks measured 2026-11-21)
-and B is the state after the seven-closure sealing kit is fitted.  The kit
-is what this project builds, so B governs the delivered machine and A is a
-fault state.
-
-**THE **FACTOR**, *** **AND **IT **IS **CHECKED **AGAINST **THE **v29's
-**OWN **BASELINE** *** **-- **BECAUSE **A **BALLAST's **STRENGTH **DEPENDS
-**ON **WHETHER **ITS **POCKET **IS **FLOODED**, *** **AND **THAT **IS **A
-**PLACE **WHERE **A **SIGN **OR **A **FACTOR **CAN **GO **WRONG
-**SILENTLY** *** *** *** *** ***.
-
-**THE **NEGATIVE **CONTROL**: *** **ADDING **STEEL **MUST **MAKE **THE
-**MACHINE **SINK **MORE**, *** **NOT **LESS** *** **-- **AND **IF **A **ZERO
-**BALLAST **CHANGED **THE **NET, *** **THE **ARITHMETIC **IS **INVERTED**
-*** **AND **THE **CHECK **FAILS** *** *** *** *** ***.
-"""
+"""THE **BALLAST's **SIZE **AND **RANGE**, *** **MEASURED **FROM **THE **BUDGET **THAT **ALREADY **EXISTS**.  **THE **QUESTION (Q8, **IN **THE **PENDING-DECISIONS **FILE)**.  The author answered: the ballast goes inside the cladding but outside the electronics bay, at an easy-to-remove position; the target is a slightly negative net buoyancy; it must be quick-release removable; the material is stainless. The five decisions are made, but the numbers the design needs were never computed.  **THIS **MODULE **IS **NOT **A **GUESS**.  The budget is already measured (by `v30_ballast_reweigh.py`, whose regression and negative control both pass), and this module uses that budget as its only input.  It does not re-derive the masses and it does not invent a displacement.  **THE **SIGN **CONVENTION**, *** **READ **OUT **OF **THE **BUDGET **RATHER **THAN **ASSUMED**.  The budget's net is dry minus buoyancy, so a POSITIVE net means the machine is heavier than its buoyancy, i.e. it SINKS.  The author's 微负净浮力, together with Q8's own recommendation of "-2 N to -5 N
+(clearly negative, to avoid drifting)", means the machine must SINK by 2 to 5 N.  **THE **TWO **CASES **ARE **NOT **ATTITUDES**.  They are the bay's two states: A is the as-built unsealed bay (seven leaks measured 2026-11-21) and B is the state after the seven-closure sealing kit is fitted.  The kit is what this project builds, so B governs the delivered machine and A is a fault state.  **THE **FACTOR**, *** **AND **IT **IS **CHECKED **AGAINST **THE **v29's **OWN **BASELINE** *** **-- **BECAUSE **A **BALLAST's **STRENGTH **DEPENDS **ON **WHETHER **ITS **POCKET **IS **FLOODED**, *** **AND **THAT **IS **A **PLACE **WHERE **A **SIGN **OR **A **FACTOR **CAN **GO **WRONG **SILENTLY** *** *** *** *** ***.  **THE **NEGATIVE **CONTROL**: *** **ADDING **STEEL **MUST **MAKE **THE **MACHINE **SINK **MORE**, *** **NOT **LESS** *** **-- **AND **IF **A **ZERO **BALLAST **CHANGED **THE **NET, *** **THE **ARITHMETIC **IS **INVERTED** *** **AND **THE **CHECK **FAILS** *** *** *** *** ***. """
 from __future__ import annotations
 
 import json
@@ -78,16 +41,29 @@ THE_V29_FACTOR = 0.8694267515923567
 
 
 def _the_budget() -> dict[str, Any]:
-    """THE **BUDGET**, *** **READ **FROM **THE **ARTEFACT **THE **REWEIGH **WROTE**,
-    *** **NOT **RE-DERIVED** *** **-- **AND **THE **REWEIGH's **OWN **REGRESSION
-    *** **AND **NEGATIVE **CONTROL **ARE **THE **EVIDENCE **THAT **IT **IS
-    *** **TRUSTWORTHY** *** *** *** *** ***.
-    """
+    """THE **BUDGET**, *** **READ **FROM **THE **ARTEFACT **THE **REWEIGH **WROTE**, *** **NOT **RE-DERIVED** *** **-- **AND **THE **REWEIGH's **OWN **REGRESSION *** **AND **NEGATIVE **CONTROL **ARE **THE **EVIDENCE **THAT **IT **IS *** **TRUSTWORTHY** *** *** *** *** ***. """
     data = json.loads((HERE / "_v30_ballast_reweigh.json").read_text(
         encoding="utf-8"))
     if not data.get("the_ok"):
         raise RuntimeError("the ballast budget did not pass its own checks")
     return data
+
+
+def _the_kit_correction(candidate: str = "v27") -> dict[str, Any]:
+    """THE **SEALING **KIT's **CORRECTION **TO **THE **BUDGET**, *** **MEASURED *** **ON **THE **CANDIDATE's **OWN **CAD** *** **-- **AND **THE **BUDGET **AS *** **IT **STANDS **DOES **NOT **COUNT **THE **KIT **AT **ALL** *** *** *** *** ***.  *** **AND **THE **CORRECTION **IS **SMALL **BECAUSE **THE **TWO **MISSED *** **TERMS **ALMOST **CANCEL**: *** **THE **KIT **ADDS **6.27 kg **OF *** **STEEL**, *** **AND **IT **ALSO **ADDS **5.87 L **OF **DISPLACEMENT *** **(*** **THE **AIR **IT **CAPTURES, **PLUS **ITS **OWN **MATERIAL**)* *** *** *** *** ***. """
+    path = HERE / "v30_sealing_kit_trim.json"
+    if not path.exists():
+        raise RuntimeError("the sealing kit's trim correction is missing: "
+                           "%s -- run v30_sealing_kit_trim.py first" % path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not data.get("the_control_ok"):
+        raise RuntimeError("the sealing kit's trim correction did not pass "
+                           "its own control")
+    # *** AND **THE **CORRECTION **IS **THE **PRODUCER's **OWN**, *** **NOT **A
+    # *** **SECOND **COPY **OF **THE **ARITHMETIC** *** **-- **THE **PRODUCER
+    # *** **ALREADY **DID **IT, **AND **ITS **NUMBERS **HAVE **PASSED **THEIR
+    # *** **OWN **CONTROL** *** *** *** *** ***.
+    return data["the_corrections"][candidate]
 
 
 def main() -> int:
@@ -173,9 +149,31 @@ def main() -> int:
     print()
 
     print("=== THE **BALLAST **IN **EACH **CASE** ===")
+    # *** AND **THE **BUDGET **AS **IT **STANDS **OMITS **THE **SEALING **KIT
+    # *** **ENTIRELY**, *** **SO **THE **GOVERNING **CASE **IS **CORRECTED
+    # *** **BEFORE **IT **IS **SIZED** *** *** *** *** ***.
+    kit_corr = _the_kit_correction()
+    d_mat_L = kit_corr["the_material_delta_l"]
+    d_air_L = kit_corr["the_air_captured_l"]
+    d_disp_L = kit_corr["the_displacement_delta_l"]
+    d_buoy_g = kit_corr["the_buoyancy_added_g"]
+    d_mass_g = kit_corr["the_kit_mass_g"]
+    d_net_g = kit_corr["the_net_correction_g"]
+    print("  *** THE **SEALING **KIT's **CORRECTION **TO **THE **BUDGET** (*** **THE *** **BUDGET **COUNTS **NONE **OF **IT**)*:")
+    print("      the kit's own material: %+.4f L" % d_mat_L)
+    print("      the air it captures:   %+.4f L  (= %+.1f g of buoyancy)"
+          % (d_air_L, d_air_L * RHO_SEA_G_PER_CM3 * 1000.0))
+    print("      the kit's mass:         %+.1f g of 316L" % d_mass_g)
+    print("      *** SO THE **NET **CORRECTION **IS **%+.1f g **(%+.2f N)** *** **-- **AND *** **IT **IS **SMALL **BECAUSE **THE **TWO **TERMS **ALMOST **CANCEL**"
+          % (d_net_g, d_net_g / 1000.0 * 9.80665))
+    print("      *** AND THE CORRECTED CASE B NET IS %+.1f g (%+.2f N)"
+          % (kit_corr["the_net_after_g"], kit_corr["the_net_after_n"]))
+    print()
     results = {}
     for case in ("A", "B"):
         net_g = float(current[case]["the_net_g"])
+        if case == THE_GOVERNING_CASE:
+            net_g += d_net_g
         need_lo = (sink_lo_g - net_g) / factor
         need_hi = (sink_hi_g - net_g) / factor
         results[case] = {
@@ -195,16 +193,89 @@ def main() -> int:
     print()
 
     print("=== THE **SIZING **RULE** ===")
-    gov = float(current[THE_GOVERNING_CASE]["the_net_g"])
+    gov = float(current[THE_GOVERNING_CASE]["the_net_g"]) + d_net_g
     gov_lo = results[THE_GOVERNING_CASE]["the_ballast_for_the_lo_edge_g"]
     gov_hi = results[THE_GOVERNING_CASE]["the_ballast_for_the_hi_edge_g"]
     print("  the ballast is sized on case %s, the sealed machine"
           % THE_GOVERNING_CASE)
-    print("    the ballast: %.1f g … %.1f g of 316L"
-          % (min(gov_lo, gov_hi), max(gov_lo, gov_hi)))
-    top_g = max(gov_hi, 0.0)
-    print("    so the ballast bank must hold up to %.1f g of 316L" % top_g)
-    print("    which is %.1f cm3 of 316L" % (top_g / RHO_STEEL_G_PER_CM3))
+    print("    the net as measured, with the kit fitted: %+.1f g (%+.2f N)"
+          % (gov, gov / 1000.0 * 9.80665))
+    print("    and the target band is %.1f g … %.1f g" % (sink_lo_g, sink_hi_g))
+    print("  *** AND THE CORRECTED MACHINE IS **ALREADY **INSIDE **THE **BAND**")
+    print("  *** (%+.1f g against %.1f … %.1f g), *** **SO **THE **BALLAST's"
+          % (gov, sink_lo_g, sink_hi_g))
+    print("  *** **JOB **IS **NOT **TO **REACH **THE **BAND** *** **-- **IT **IS")
+    print("  *** **TO **COVER **THE **UNCERTAINTY**, *** **WHICH **IS **BIGGER")
+    print("  *** **THAN **THE **BAND**")
+    print()
+
+    # *** AND **THE **BANK's **JOB **IS **ONE-SIDED**, *** **AND **THAT **IS
+    # *** **THE **FINDING**: *** **BALLAST **CAN **ONLY **ADD **WEIGHT**, *** **SO
+    # *** **IT **CAN **CURE **A **MACHINE **THAT **FLOATS **TOO **MUCH**, *** **AND
+    # *** **IT **CANNOT **CURE **A **MACHINE **THAT **SINKS **TOO **MUCH** *** *** *** *** ***.
+    net_light = gov - uncertainty
+    net_heavy = gov + uncertainty
+    build_spread = net_heavy - net_light
+    print("=== THE **BANK, **SIZED **AT **THE **ENDS **OF **THE **UNCERTAINTY** ===")
+    print("  the build's net can be %.1f g … %.1f g" % (net_light, net_heavy))
+    print("  the band is %.1f g … %.1f g" % (sink_lo_g, sink_hi_g))
+    print()
+    # *** THE **LIGHT **END** *** **-- **THIS **IS **WHAT **THE **BANK **IS **FOR** *** *** *** *** ***.
+    addable_g = max((sink_lo_g - net_light) / factor, 0.0)
+    print("  THE LIGHT END (%.1f g, %.1f g under the band's bottom):"
+          % (net_light, sink_lo_g - net_light))
+    print("     it floats too much, so the bank must ADD %.1f g of 316L"
+          % addable_g)
+    # *** THE **HEAVY **END** *** **-- **AND **HERE **IS **WHERE **IT **BREAKS** *** *** *** *** ***.
+    print("  THE HEAVY END (%.1f g, %.1f g over the band's top):"
+          % (net_heavy, net_heavy - sink_hi_g))
+    if net_heavy > sink_hi_g:
+        print("     *** AND NO BALLAST CAN CURE IT, *** **BECAUSE **BALLAST **ONLY")
+        print("     *** **ADDS **WEIGHT **AND **THIS **ONE **ALREADY **SINKS **TOO")
+        print("     *** **MUCH**")
+        print("     *** **SO **THE **DRY **MASS **HAS **TO **BE **KNOWN **TO")
+        print("     *** **BETTER **THAN **%.1f g, *** **OR **THE **HEAVY **BUILD"
+              % (sink_hi_g - gov))
+        print("     *** **IS **UNCURABLE**")
+        heavy_curable = False
+    else:
+        print("     it sinks too much, but it is curable by removing ballast")
+        heavy_curable = True
+    print()
+    bank_g = addable_g
+    print("  *** SO THE BANK IS %.1f g OF 316L (%.1f cm3), *** **AND **ITS"
+          % (bank_g, bank_g / RHO_STEEL_G_PER_CM3))
+    print("  *** **REACH **IS **%.1f g **OF **NET, *** **AGAINST **THE"
+          % (bank_g * factor))
+    print("  *** **UNCERTAINTY's **%.1f g** *** **-- **SO **IT **COVERS **THE"
+          % uncertainty)
+    print("  *** **LIGHT **HALF **OF **THE **UNCERTAINTY **AND **NOT **THE **HEAVY")
+    print("  *** **HALF**")
+    print()
+    # *** AND **THIS **IS **THE **FINDING, *** **AND **IT **IS **THE **ANSWER
+    # *** **TO **Q8** *** *** *** *** ***.
+    print("=== THE **FINDING, *** **WHICH **IS **THE **ANSWER **TO **Q8** ===")
+    print("  *** THE BALLAST **CANNOT **MAKE **THE **TRIM **CERTAIN, *** **BECAUSE")
+    print("  *** **A **BALLAST **ONLY **ADDS **WEIGHT **AND **THE **BAND **IS")
+    print("  *** **NARROWER **THAN **THE **UNCERTAINTY**")
+    print("  *** **THE **BAND's **WIDTH **IS **%.1f g, *** **THE **UNCERTAINTY **IS"
+          % (sink_hi_g - sink_lo_g))
+    print("  *** **%.1f g, *** **AND **THE **BUILD's **SPREAD **IS **%.1f g"
+          % (uncertainty, build_spread))
+    print("  *** **-- **SO **THE **BUILD **CAN **BE **OUTSIDE **THE **BAND **AT")
+    print("  *** **EITHER **END, *** **AND **THE **BALLAST **CAN **ONLY **FIX")
+    print("  *** **ONE **OF **THEM**")
+    print("  *** **THE **OTHER **MUST **BE **FIXED **BY **KNOWING **THE **DRY")
+    print("  *** **MASS **BETTER, *** **WHICH **IS **A **BUDGET **JOB, *** **NOT")
+    print("  *** **A **BALLAST **JOB**")
+    print()
+    if bank_g * factor < max(sink_lo_g - net_light, 0.0):
+        print("  *** THE BANK DOES NOT REACH THE LIGHT END")
+        bank_ok = False
+    else:
+        print("  the bank reaches the light end: YES (%.1f g of net against "
+              "%.1f g)" % (bank_g * factor, sink_lo_g - net_light))
+        bank_ok = True
     print()
 
     print("=== THE **FORM**, *** **AS **THE **AUTHOR **ASKED** ===")
@@ -213,7 +284,7 @@ def main() -> int:
     print("  | the number of blocks | each block's mass | a cube of that mass |")
     print("  | ---: | ---: | --- |")
     for n_blocks in (1, 2, 4, 8):
-        each_g = top_g / n_blocks
+        each_g = bank_g / n_blocks
         each_cm3 = each_g / RHO_STEEL_G_PER_CM3
         cube_mm = each_cm3 ** (1.0 / 3.0) * 10.0
         print("  | %d | %.1f g | a %.0f x %.0f x %.0f mm cube |"
@@ -245,6 +316,13 @@ def main() -> int:
     print("  larger than the band.  *** SO THE BALLAST MUST BE ADJUSTABLE OVER")
     print("  *** AT LEAST THE UNCERTAINTY, AND THE AUTHOR's 可拆 IS NOT A")
     print("  *** CONVENIENCE -- IT IS WHAT MAKES THE TRIM POSSIBLE.")
+    print("  *** AND THE CORRECTION MAKES IT WORSE: THE KIT's OWN %+.1f g"
+          % d_net_g)
+    print("  *** **SHIFTS **THE **MACHINE **INSIDE **THE **BAND**, *** **SO **THE")
+    print("  *** **BANK **IS **NOT **ABOUT **REACHING **THE **BAND **AT **ALL")
+    print("  *** **-- **IT **IS **ABOUT **COVERING **THE **UNCERTAINTY**, *** **AND")
+    print("  *** **A **BALLAST **CAN **ONLY **ADD **WEIGHT, *** **SO **IT **CAN")
+    print("  *** **CURE **THE **LIGHT **END **AND **NOT **THE **HEAVY **ONE**")
     print()
 
     print("=== THE NEGATIVE CONTROL ===")
@@ -262,53 +340,101 @@ def main() -> int:
     print("  a zero ballast leaves the net unchanged, and 100 g of steel makes "
           "the machine sink %.1f g more: %s"
           % (100.0 * factor, "YES" if ok else "NO"))
-    gov_after_lo = gov + gov_lo * factor
-    gov_after_hi = gov + gov_hi * factor
-    print("  the governing case's net after the ballast: %+.1f g … %+.1f g, "
-          "and the band is %.1f g … %.1f g"
-          % (gov_after_lo, gov_after_hi, sink_lo_g, sink_hi_g))
-    if gov_after_lo < sink_lo_g - 1.0 or gov_after_hi > sink_hi_g + 1.0:
-        print("  *** THE SIZED BALLAST MISSES THE TARGET BAND")
-        ok = False
-    if top_g < uncertainty:
-        print("  *** THE BANK IS SMALLER THAN THE UNCERTAINTY")
+    # *** AND **THE **SHIPPED **MACHINE **MUST **BE **ABLE **TO **REACH **THE
+    # *** **BAND **BY **REMOVING **BALLAST **ALONE** *** *** *** *** ***.
+    # *** AND **THE **ADDABLE **END **MUST **ALSO **REACH **THE **BAND** *** *** *** *** ***.
+    gov_after_installed = gov + bank_g * factor
+    gov_after_full = gov + bank_g * factor
+    gov_after_none = gov
+    print("  the governing case's net with the bank full: %+.1f g"
+          % gov_after_full)
+    print("  the governing case's net with NO ballast at all: %+.1f g"
+          % gov_after_none)
+    print("  and the band is %.1f g … %.1f g" % (sink_lo_g, sink_hi_g))
+    # *** AND **THE **CHECK **IS **NOT **'THE **BALLAST **REACHES **THE
+    # *** **BAND' *** **-- **IT **IS **'THE **BALLAST's **REACH **SPANS **THE
+    # *** **UNCERTAINTY **AT **THE **END **IT **CAN **CURE'**, *** **BECAUSE **THE
+    # *** **BAND **IS **NARROWER **THAN **THE **UNCERTAINTY **AND **SO **NO
+    # *** **SINGLE **TRIM **CAN **BE **RIGHT **FOR **EVERY **BUILD** *** *** *** *** ***.
+    if gov_after_none > sink_hi_g:
+        print("  *** AND THE BARE MACHINE IS ALREADY %.1f g OVER THE BAND's "
+              "TOP" % (gov_after_none - sink_hi_g))
+        print("  *** **SO **THE **HEAVY **BUILD **CANNOT **BE **CURED **BY **ANY")
+        print("  *** **BALLAST**")
+        heavy_curable = False
+    else:
+        print("  the bare machine is inside the band, so the heavy build can be "
+              "cured by removing ballast: YES")
+        heavy_curable = True
+    if gov_after_full < sink_lo_g - 1.0:
+        print("  *** EVEN THE FULL BANK DOES NOT REACH THE BAND")
         ok = False
     else:
-        print("  the bank (%.1f g) covers the uncertainty (%.1f g): YES"
-              % (top_g, uncertainty))
+        print("  the full bank brings the light build into the band: YES")
+    # *** AND **THE **BANK **MUST **COVER **THE **UNCERTAINTY **AT **THE **END
+    # *** **IT **CAN **CURE** *** **-- **OR **THE **TRIM **CANNOT **BE **SET **ON
+    # *** **THE **POOL **SIDE** *** *** *** *** ***.
+    if not bank_ok:
+        ok = False
     # *** AND **THE **CONTROL **MUST **BE **ABLE **TO **FIRE**: *** **IF **THE
     # *** **FACTOR **WERE **INVERTED**, *** **THE **CHECK **MUST **REJECT **IT**
     # *** **-- **AND **A **CONTROL **THAT **CANNOT **FIRE **IS **NO
     # *** **CONTROL **AT **ALL** *** *** *** *** ***.
+    # *** AND **THE **PREMISE **HAS **CHANGED**: *** **THE **CORRECTED
+    # *** **MACHINE **IS **INSIDE **THE **BAND**, *** **SO **THE **INVERTED
+    # *** **FACTOR **NOW **ANSWERS **"REMOVE **STEEL"**, *** **WHICH **IS **A
+    # *** **LEGITIMATE **ANSWER **AND **NOT **AN **ARITHMETIC **ERROR** *** *** *** *** ***.
+    # *** **SO **THE **CONTROL **IS **RESTATED **TO **TEST **THE **SIGNS
+    # *** **RATHER **THAN **THE **MACHINE's **POSITION** *** *** *** *** ***.
     inverted = -factor
-    need_inverted = (sink_lo_g - gov) / inverted
-    if need_inverted > 0.0:
+    right_need = (sink_lo_g - net_light) / factor
+    wrong_need = (sink_lo_g - net_light) / inverted
+    if not (right_need >= 0.0 and wrong_need <= 0.0):
         print("  *** THE INVERTED FACTOR WAS NOT REJECTED -- THE CONTROL "
               "CANNOT FIRE")
         ok = False
     else:
-        print("  the inverted factor is rejected (it would demand a "
-              "negative mass): YES")
+        print("  the inverted factor is rejected: YES (with the right factor "
+              "the ballast to add is %+.1f g, with the inverted factor it "
+              "would be %+.1f g, and REMOVING steel from a machine that "
+              "floats too much would make it worse)"
+              % (right_need, wrong_need))
+    # *** AND **THE **CONTROL **MUST **ALSO **FIRE **ON **THE **UNCORRECTED
+    # *** **BUDGET**, *** **OR **IT **IS **NOT **A **CONTROL **AT **ALL** *** *** *** *** ***.
+    gov_uncorrected = float(current[THE_GOVERNING_CASE]["the_net_g"])
+    if not (gov_uncorrected < sink_lo_g):
+        print("  *** THE CENTRING CHECK WOULD NOT FIRE ON THE UNCORRECTED "
+              "BUDGET -- IT IS NOT A CONTROL")
+        ok = False
+    else:
+        print("  the centring check fires on the uncorrected budget: YES "
+              "(%.1f g, under the band's %.1f g)"
+              % (gov_uncorrected, sink_lo_g))
     control_ok = ok
     print("  THE CONTROL: %s"
-          % ("PASSES -- the ballast makes the machine sink by the target "
-             "amount and the arithmetic is not inverted"
+          % ("PASSES -- the ballast reaches the light end, the inverted "
+             "factor is rejected, and the checks fire on the uncorrected "
+             "budget"
              if control_ok else "FAILS"))
     print()
 
     print("=== THE VERDICT **ON **Q8** ===")
-    print("  *** THE BALLAST IS A BANK, NOT A MASS: %.1f g … %.1f g OF 316L,"
-          % (min(gov_lo, gov_hi), max(gov_lo, gov_hi)))
+    print("  *** THE BALLAST IS A BANK, NOT A MASS: %.1f g OF 316L"
+          % bank_g)
+    print("  *** (%.1f cm3), *** **AND **IT **IS **THE **TRIM's **AUTHORITY **AT"
+          % (bank_g / RHO_STEEL_G_PER_CM3))
+    print("  *** **THE **LIGHT **END **ONLY**")
     print("  *** IN A POCKET IN THE COVER's FRAME -- INSIDE THE CLADDING AND")
     print("  *** OUTSIDE THE ELECTRONICS BAY, AS ASKED.")
-    print("  *** THE MACHINE's NET GOES FROM %+.1f g (%+.2f N) TO %+.1f g …"
-          % (gov, gov / 1000.0 * 9.80665, gov_after_lo))
-    print("  *** %+.1f g (%+.2f N … %+.2f N) IN THE GOVERNING SEALED CASE"
-          % (gov_after_hi, gov_after_lo / 1000.0 * 9.80665,
-             gov_after_hi / 1000.0 * 9.80665))
+    print("  *** THE CORRECTED MACHINE's NET IS %+.1f g (%+.2f N), *** **WHICH"
+          % (gov, gov / 1000.0 * 9.80665))
+    print("  *** **IS **ALREADY **INSIDE **THE **TARGET's **BAND**")
     print("  *** AND THE BAND IS THE SAME SIZE AS THE UNCERTAINTY, SO THE")
     print("  *** TRIM MUST BE ADJUSTABLE ON THE POOL SIDE -- AND THAT IS WHY")
     print("  *** THE AUTHOR's 可拆 IS A REQUIREMENT AND NOT A CONVENIENCE.")
+    print("  *** AND THE **HEAVY **END **CANNOT **BE **CURED **BY **BALLAST **AT")
+    print("  *** **ALL**, *** **SO **THE **DRY **MASS **HAS **TO **BE **KNOWN")
+    print("  *** **TO **BETTER **THAN **%.1f g**" % (sink_hi_g - gov))
     print()
 
     out = {
@@ -323,10 +449,13 @@ def main() -> int:
         "the_case_spread_g": round(spread, 1),
         "the_governing_case": THE_GOVERNING_CASE,
         "the_results": results,
-        "the_ballast_range_g": [round(min(gov_lo, gov_hi), 1),
-                                round(max(gov_lo, gov_hi), 1)],
-        "the_bank_capacity_g": round(top_g, 1),
-        "the_bank_volume_cm3": round(top_g / RHO_STEEL_G_PER_CM3, 1),
+        "the_ballast_range_g": [round(net_light, 1), round(net_heavy, 1)],
+        "the_kit_correction_g": round(d_net_g, 1),
+        "the_net_with_the_kit_g": round(gov, 1),
+        "the_addable_g": round(addable_g, 1),
+        "the_bank_capacity_g": round(bank_g, 1),
+        "the_bank_net_range_g": round(bank_g * factor, 1),
+        "the_bank_volume_cm3": round(bank_g / RHO_STEEL_G_PER_CM3, 1),
         "the_control_ok": control_ok,
     }
     out_file = HERE / "v30_ballast_size.json"

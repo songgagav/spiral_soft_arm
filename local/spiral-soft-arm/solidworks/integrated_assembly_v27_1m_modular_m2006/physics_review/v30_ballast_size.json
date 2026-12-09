@@ -24,18 +24,22 @@
       "the_ballast_needed": false
     },
     "B": {
-      "the_net_now_g": 113.9,
-      "the_net_now_n": 1.12,
-      "the_ballast_for_the_lo_edge_g": 103.6,
-      "the_ballast_for_the_hi_edge_g": 455.4,
+      "the_net_now_g": 366.3,
+      "the_net_now_n": 3.59,
+      "the_ballast_for_the_lo_edge_g": -186.8,
+      "the_ballast_for_the_hi_edge_g": 165.1,
       "the_ballast_needed": true
     }
   },
   "the_ballast_range_g": [
-    103.6,
-    455.4
+    60.6,
+    672.1
   ],
-  "the_bank_capacity_g": 455.4,
-  "the_bank_volume_cm3": 58.0,
+  "the_kit_correction_g": 252.4,
+  "the_net_with_the_kit_g": 366.3,
+  "the_addable_g": 164.9,
+  "the_bank_capacity_g": 164.9,
+  "the_bank_net_range_g": 143.4,
+  "the_bank_volume_cm3": 21.0,
   "the_control_ok": true
 }

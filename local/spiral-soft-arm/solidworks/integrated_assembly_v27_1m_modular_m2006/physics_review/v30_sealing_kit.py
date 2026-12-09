@@ -795,13 +795,18 @@ def evaluate(base, kit):
     bay = the_pocket_of(pockets, THE_BAY_PROBE)
     chamber = the_pocket_of(pockets, THE_CHAMBER_PROBE)
     trapped = sum(p.Volume() for i, p in enumerate(pockets)
-                  if i not in open_set) / 1000.0
+                  if i not in open_set) / 1000000.0
     return {
         "the_bay_reaches_the_sea": bay in open_set,
         "the_bay_is_trapped": bay is not None and bay not in open_set,
         "the_chamber_reaches_the_sea": chamber in open_set,
         "the_chamber_is_trapped": (chamber is not None
                                    and chamber not in open_set),
+        # *** AND **THE **UNIT **MUST **BE **LITRES**: *** **Volume() **IS **IN
+        # *** **mm^3**, *** **AND **A **LITRE **IS **10^6 **mm^3** *** **-- **THE
+        # *** **OLD **/1000.0 **GAVE **cm^3 **UNDER **A **KEY **THAT **SAYS
+        # *** **_L**, *** **SO **EVERY **PRINTED **VOLUME **WAS **1000x **TOO
+        # *** **SMALL** *** *** *** *** ***.
         "the_trapped_L": round(trapped, 4),
         "the_pockets": len(pockets),
     }

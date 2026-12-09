@@ -65,8 +65,10 @@
     "the_ports_with_the_tube": 3,
     "the_control_fired": true,
     "the_probe_r_mm": 44.71,
+    "the_probe_azimuth_deg": 6.0,
     "the_ports_with_the_probe": 3,
-    "the_gate_sees_a_real_port": false,
+    "the_new_ports_with_the_probe": 1,
+    "the_gate_sees_a_real_port": true,
     "the_note": "a solid tube at the boss's radius must NOT become a port, and one at the canister's radius MUST"
   },
   "the_results": {
