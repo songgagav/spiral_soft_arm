@@ -49,7 +49,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 39314,
       "the_volume_mm3": 60665.065137843354,
-      "the_sha256": "638d82ccda18d179386200aa81aaec05001b8c8b70777f09c874e1b8da65005d",
+      "the_sha256": "2f7f643bac818a815ef2c629ae5e75a8aed1a4abc874e6b19eb8699f23043386",
       "the_status": "exported"
     },
     {
@@ -57,7 +57,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 38202,
       "the_volume_mm3": 60696.69508407406,
-      "the_sha256": "68119b488554963809de58f3d648554f8c5841d05cca89328a3a7342d12cfe2d",
+      "the_sha256": "ddedb09c680a14830de10de01a1b422f40030c306805af10751ec6da543ec815",
       "the_status": "exported"
     },
     {
@@ -65,7 +65,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 38161,
       "the_volume_mm3": 60696.69508407413,
-      "the_sha256": "8643744314ee83164b081c5a5c5f246772d94ec5a4934c1b7e5d23a1b9a8cee1",
+      "the_sha256": "50485183bb3600ee918f234c4bcda93f9f24aee0996ca915e25aebf5a978c0ae",
       "the_status": "exported"
     },
     {
@@ -73,7 +73,7 @@
       "the_tag": "G2 the M28's blank",
       "the_bytes": 5692,
       "the_volume_mm3": 26707.433130403697,
-      "the_sha256": "806f209f50ae1bef62cc526d32e50e9ba00c9761c986979a70d8c7596b952be8",
+      "the_sha256": "fd2e88dfa0f5c5f278c81d6df004421349dd253c6799f99b6f9f31a8e3bbdf7e",
       "the_status": "exported"
     },
     {
@@ -81,7 +81,7 @@
       "the_tag": "G3 the core chimney cap",
       "the_bytes": 5686,
       "the_volume_mm3": 10179.152896712629,
-      "the_sha256": "eb5643bc5e7a4e2011eadbae63a2b870d16f1b4ead3c11347e31449c63b7576c",
+      "the_sha256": "a0eec344e4c210e90ca11146a07dfbf92f45a098ad9f1c5365d79ca6169fba3c",
       "the_status": "exported"
     },
     {
@@ -89,7 +89,7 @@
       "the_tag": "G4 the inner slot ring",
       "the_bytes": 9338,
       "the_volume_mm3": 19075.75059259715,
-      "the_sha256": "7f3d02dc5b36e79918e0dc89fcd0764ea560e7ada0b03980bc1ab24bf0d1aca9",
+      "the_sha256": "e42a2f2a9ae6065319a88d7af15b6628f37e4e59a6ea89f2c9cb16642498c8cf",
       "the_status": "exported"
     },
     {
@@ -97,7 +97,7 @@
       "the_tag": "G5 the outer slot wall",
       "the_bytes": 9430,
       "the_volume_mm3": 359952.3215784873,
-      "the_sha256": "780b6ae771985f7b91b5d5ab940564b3508c7c0d5953badcd11c702c76d55473",
+      "the_sha256": "1868d8faee1f13b92c43e45d3a7ea1fb5852b42669d33c4335df11fc1ca3cdaf",
       "the_status": "exported"
     },
     {
@@ -105,7 +105,7 @@
       "the_tag": "G6 the hull floor",
       "the_bytes": 9363,
       "the_volume_mm3": 153812.37631975632,
-      "the_sha256": "331afb894747e2a593dba63b4f89b59b0912b80c141202041e7bc318b03e6d8b",
+      "the_sha256": "78080213562d7aff23ca4c40dd3b3c9a066a2203279e528e8d61310cc67b8567",
       "the_status": "exported"
     },
     {
@@ -113,7 +113,7 @@
       "the_tag": "G7 the chamber's ceiling",
       "the_bytes": 9335,
       "the_volume_mm3": 92890.61158134301,
-      "the_sha256": "e2102be729d9e5790809e0d565626361966eaa22fbee444fe9c58ad390a5cb48",
+      "the_sha256": "b0b74d7b6455a28c2aa603c9684420260a82f785fa4a5ce6ed46da0768453f53",
       "the_status": "exported"
     }
   ],

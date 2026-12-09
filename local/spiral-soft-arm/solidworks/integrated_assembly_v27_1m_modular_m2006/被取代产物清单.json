@@ -15,7 +15,7 @@
   "the_void_by": "来源与SHA256.csv",
   "the_candidate": "V27-1M-M2006",
   "the_live_files": 1268,
-  "the_void_files": 13,
+  "the_void_files": 20,
   "the_superseded_files": [
     {
       "the_name": "_point_at_the_live_assembly.py",
@@ -26,8 +26,12 @@
       "the_bytes": 3021
     },
     {
+      "the_name": "v30_cover_load_check.json",
+      "the_bytes": 4334
+    },
+    {
       "the_name": "v30_cover_load_check.py",
-      "the_bytes": 6893
+      "the_bytes": 11980
     },
     {
       "the_name": "v30_occ_clash_verdict.json",
@@ -44,6 +48,30 @@
     {
       "the_name": "v30_occ_press_fit_check.py",
       "the_bytes": 5020
+    },
+    {
+      "the_name": "v30_panel_bearer_check.json",
+      "the_bytes": 9734
+    },
+    {
+      "the_name": "v30_panel_bearer_check.py",
+      "the_bytes": 6317
+    },
+    {
+      "the_name": "v30_panel_location_check.json",
+      "the_bytes": 1449
+    },
+    {
+      "the_name": "v30_panel_location_check.py",
+      "the_bytes": 10201
+    },
+    {
+      "the_name": "v30_rail_geometry.json",
+      "the_bytes": 46320
+    },
+    {
+      "the_name": "v30_rail_geometry.py",
+      "the_bytes": 6419
     },
     {
       "the_name": "v30_sw_hardware_feasibility_report.json",
