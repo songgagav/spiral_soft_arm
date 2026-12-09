@@ -59,6 +59,16 @@
   ],
   "the_hatch_is_removable": true,
   "the_kit_is_free_of_clashes": true,
+  "the_radial_gate_control": {
+    "the_boss_r_mm": 146.322,
+    "the_ports_without_the_tube": 3,
+    "the_ports_with_the_tube": 3,
+    "the_control_fired": true,
+    "the_probe_r_mm": 44.71,
+    "the_ports_with_the_probe": 3,
+    "the_gate_sees_a_real_port": false,
+    "the_note": "a solid tube at the boss's radius must NOT become a port, and one at the canister's radius MUST"
+  },
   "the_results": {
     "as_built": {
       "the_bay_reaches_the_sea": true,

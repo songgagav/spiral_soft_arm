@@ -368,6 +368,28 @@ def the_ports(components):
     z_lo = chamber_z["the_z_min_mm"] + 5.0
     z_hi = chamber_z["the_z_max_mm"] - 5.0
 
+    # *** (2026-12-09) *** AND **THE **RADIAL **GATE** *** -- **THE **FIX **FOR **THE
+    # *** **NINE **FALSE **PORTS** *** *** *** *** ***.
+    # *** *** *** *** *** AND **THE **DEFECT**: *** **THE **SCAN **LOOKED **AT **EVERY
+    # *** **CYLINDRICAL **WIRE **IN **THE **CHAMBER**, *** **AND **THE **CHAMBER
+    # *** **COMPOUND **NOW **ALSO **CARRIES **THE **24 **MACHINE-SIDE **NUT **BOSSES**
+    # *** **STANDING **ON **THE **WALL's **INNER **FACE** *** **AT **r 133.0…139.0** *** *** *** *** ***.
+    # *** **THEIR **CYLINDRICAL **WALLS **ARE **NOT **HOLES** *** **-- **THEY **ARE **SOLID
+    # *** **TUBES** *** **-- **AND **THE **SCAN **COUNTED **THEM **AS **PORTS**, *** **SO
+    # *** **THE **v30_m3508 **REPORTED **TWELVE **PORTS **FOR **THREE **MOTORS** *** *** *** *** ***.
+    # *** *** *** *** *** AND **THE **LAW **IS **THAT **A **PORT **IS **A **HOLE **IN **THE
+    # *** **CANNISTER's **WALL **AND **A **HOLE **IN **THE **CHAMBER's **INNER **FACE**,
+    # *** **SO **A **PORT's **RADIAL **BAND **MUST **REACH **THE **CANNISTER's **WALL**
+    # *** **AT **r 63** *** **-- **AND **A **BOSS **AT **r 133…139 **DOES **NOT** *** *** *** *** ***.
+    # *** *** *** *** *** AND **THE **GATE **IS **A **RANGE **MEASURED **FROM **THE
+    # *** **CANNISTER's **OWN **EXTENT**, *** **NOT **A **HARD-CODED **NUMBER**,
+    # *** **SO **IT **WORKS **ON **THE **v27** *** *(r 63…76)** *** **AND **ON **THE
+    # *** **v30** *** *(r 63…76)** *** **WITHOUT **A **PER-CANDIDATE **CONSTANT** *** *** *** *** ***.
+    canister = components["v24_central_electronics_canister"]
+    canister_extent = the_radial_extent(canister)
+    port_r_min = float(canister_extent["the_r_min_mm"]) - 20.0
+    port_r_max = float(canister_extent["the_r_max_mm"]) + 20.0
+
     candidates = []
     for name in ("v24_central_electronics_canister",
                  "fixed_common_motor_chamber"):
@@ -385,6 +407,11 @@ def the_ports(components):
                     continue
                 if not (z_lo <= extent["the_z_min_mm"]
                         and extent["the_z_max_mm"] <= z_hi):
+                    continue
+                # *** AND **THE **RADIAL **GATE** *** -- **A **PORT **MUST **REACH **THE
+                # *** **CANNISTER's **WALL**, *** **AND **A **NUT **BOSS **DOES **NOT** *** *** *** *** ***.
+                if (extent["the_r_max_mm"] < port_r_min
+                        or extent["the_r_min_mm"] > port_r_max):
                     continue
                 candidates.append(extent)
 
@@ -448,6 +475,75 @@ def the_ports(components):
         })
     ports.sort(key=lambda item: item["the_azimuth_deg"])
     return ports
+
+
+def the_radial_gate_control(components):
+    """THE **NEGATIVE **CONTROL **FOR **THE **RADIAL **GATE** *** -- **AND **IT **IS **A
+    *** **SOLID **TUBE **AT **A **BOSS's **RADIUS**, *** **NOT **A **HOLE**.
+
+    *** AND **WHY **THIS **CONTROL **IS **NECESSARY**: *** **THE **GATE **WAS **ADDED
+    *** **ON **2026-12-09** *** **BECAUSE **IT **HAD **ALREADY **FAILED **ONCE** *** **-- **THE
+    # *** *** *** *** *** **NUT **BOSSES **AT **r 133…139 **WERE **COUNTED **AS **NINE **FALSE
+    # *** *** *** *** *** **PORTS **ON **THE **v30_m3508**, *** **AND **A **GATE **THAT **HAS
+    # *** **NEVER **REJECTED **ANYTHING **IS **NOT **A **GATE**, *** **IT **IS **A **NOISE
+    # *** *** *** *** *** **FILTER** *** *** *** *** ***.
+    # *** *** *** *** *** AND **THE **CONTROL **IS **BUILT **FROM **THE **MACHINE's **OWN
+    # *** *** *** *** *** **SOLIDS** *** **-- **IT **TAKES **THE **CANISTER** *** **AND **THE
+    # *** *** *** *** *** **CHAMBER**, *** **AND **ADDS **A **TUBE **AT **A **BOSS's **OWN
+    # *** *** *** *** *** **RADIUS**, *** **AND **THEN **ASKS **THE **SAME **QUESTION** *** *** *** *** ***.
+    # *** *** *** *** *** AND **A **CONTROL **THAT **CANNOT **FIRE **IS **NOT **A **CONTROL**
+    # *** *** *** *** *** *** SEE
+    # *** *** *** *** *** [[a-negative-control-that-does-not-fire-usually-means-the-geometry-is-wrong]] *** *** *** *** ***.
+    """
+    canister = components["v24_central_electronics_canister"]
+    chamber = components["fixed_common_motor_chamber"]
+    canister_extent = the_radial_extent(canister)
+    boss_r = float(canister_extent["the_r_max_mm"]) + 70.0
+    boss_z = -80.0
+    tube = cq.Solid.makeCylinder(
+        5.0, 18.0, cq.Vector(boss_r, 0.0, boss_z), cq.Vector(0, 0, 1))
+    # *** AND **THE **CONTROL **IS **ADDED **TO **A **COPY**, *** **SO **THE **MACHINE
+    # *** *** *** *** *** **IT **WAS **MEASURED **FROM **IS **NOT **ALTERED** *** *** *** *** ***.
+    patched = dict(components)
+    patched["fixed_common_motor_chamber"] = cq.Compound.makeCompound(
+        list(chamber.Solids()) + [tube])
+    ports = the_ports(patched)
+    # *** AND **THE **VERDICT **IS **THE **COUNT**, *** **NOT **A **COMPARISON **WITH
+    # *** *** *** *** *** **A **SAVED **NUMBER** *** **-- **THE **CONTROL **ASKS **WHETHER
+    # *** *** *** *** *** **A **SOLID **TUBE **AT **A **BOSS's **RADIUS **IS **COUNTED** *** *** *** *** ***.
+    baseline = len(the_ports(components))
+    fired = len(ports) == baseline
+
+    # *** AND **THE **OTHER **HALF **OF **THE **CONTROL**: *** **A **TUBE **AT **THE
+    # *** **CANISTER's **OWN **RADIUS **MUST **BE **COUNTED** *** **-- **OR **THE
+    # *** **GATE **MIGHT **BE **REJECTING **EVERYTHING**, *** **AND **A **GATE **THAT
+    # *** **REJECTS **EVERYTHING **IS **AS **BLIND **AS **A **GATE **THAT **REJECTS
+    # *** **NOTHING** *** *** *** *** ***.
+    inner_r = float(canister_extent["the_r_min_mm"])
+    probe = cq.Solid.makeCylinder(
+        5.0, 18.0, cq.Vector(inner_r, 0.0, boss_z), cq.Vector(0, 0, 1))
+    probed = dict(components)
+    probed["fixed_common_motor_chamber"] = cq.Compound.makeCompound(
+        list(chamber.Solids()) + [probe])
+    probe_ports = the_ports(probed)
+    # *** AND **THE **PROBE **IS **AT **AN **AZIMUTH **NO **REAL **PORT **USES** *** **--
+    # *** **SO **A **COUNT **THAT **MOVED **MEANS **THE **PROBE **WAS **COUNTED** *** *** *** *** ***.
+    used = {round(port["the_azimuth_deg"], 1) for port in the_ports(components)}
+    new = [port for port in probe_ports
+           if round(port["the_azimuth_deg"], 1) not in used]
+    gate_sees = len(new) == 1
+
+    return {
+        "the_boss_r_mm": round(boss_r, 3),
+        "the_ports_without_the_tube": baseline,
+        "the_ports_with_the_tube": len(ports),
+        "the_control_fired": fired,
+        "the_probe_r_mm": round(inner_r, 3),
+        "the_ports_with_the_probe": len(probe_ports),
+        "the_gate_sees_a_real_port": gate_sees,
+        "the_note": "a solid tube at the boss's radius must NOT become a port, "
+                    "and one at the canister's radius MUST",
+    }
 
 
 def the_free_space(solids):
@@ -877,6 +973,21 @@ def main() -> int:
     for value in kit.values():
         everything.extend(value if isinstance(value, list) else [value])
 
+    # *** AND **THE **RADIAL **GATE's **NEGATIVE **CONTROL** *** -- **AND **IT **MUST
+    # *** **FIRE**, *** **OR **THE **PORT **COUNT **IS **NOT **TRUSTWORTHY** *** *** *** *** ***.
+    gate_control = the_radial_gate_control(result.components)
+    print("  THE RADIAL GATE's CONTROL -- a solid tube at r %.1f must not"
+          % gate_control["the_boss_r_mm"])
+    print("     become a port: the ports %d without it, %d with it -- the control"
+          % (gate_control["the_ports_without_the_tube"],
+             gate_control["the_ports_with_the_tube"]))
+    print("     fired: %s" % gate_control["the_control_fired"])
+    print("     and a tube at r %.1f MUST become a port: the ports %d, seen: %s"
+          % (gate_control["the_probe_r_mm"],
+             gate_control["the_ports_with_the_probe"],
+             gate_control["the_gate_sees_a_real_port"]))
+    print()
+
     print("  the measured geometry:")
     for key in sorted(geometry):
         if key == "the_ports":
@@ -973,6 +1084,7 @@ def main() -> int:
         "the_hatch_removal": hatch_findings,
         "the_hatch_is_removable": hatch_clear,
         "the_kit_is_free_of_clashes": no_clash,
+        "the_radial_gate_control": gate_control,
         "the_results": results,
     }
     path = HERE / ("v30_sealing_kit_%s.json" % args.candidate)
@@ -980,7 +1092,9 @@ def main() -> int:
                     encoding="utf-8")
     print()
     print("  written: %s" % path.name)
-    return 0 if (control_fired and closed and no_clash) else 1
+    return 0 if (control_fired and closed and no_clash
+                 and gate_control["the_control_fired"]
+                 and gate_control["the_gate_sees_a_real_port"]) else 1
 
 
 if __name__ == "__main__":

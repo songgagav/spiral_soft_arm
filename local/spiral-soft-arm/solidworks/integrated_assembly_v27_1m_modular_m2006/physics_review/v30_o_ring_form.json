@@ -1,0 +1,107 @@
+{
+  "the_results": {
+    "v27": {
+      "the_n_ports": 3,
+      "the_grooves": [
+        {
+          "the_plug_outer_r_mm": 71.0,
+          "the_collar_inner_r_mm": 72.6,
+          "the_channel_width_mm": 1.6,
+          "the_z_min_mm": -86.5,
+          "the_z_max_mm": -65.5,
+          "the_n_cylinders": 4,
+          "the_radii_mm": [
+            62.7,
+            71.0,
+            72.6,
+            79.315
+          ]
+        },
+        {
+          "the_plug_outer_r_mm": 71.0,
+          "the_collar_inner_r_mm": 72.6,
+          "the_channel_width_mm": 1.6,
+          "the_z_min_mm": -86.5,
+          "the_z_max_mm": -65.5,
+          "the_n_cylinders": 4,
+          "the_radii_mm": [
+            62.7,
+            71.0,
+            72.6,
+            79.322
+          ]
+        },
+        {
+          "the_plug_outer_r_mm": 71.0,
+          "the_collar_inner_r_mm": 72.6,
+          "the_channel_width_mm": 1.6,
+          "the_z_min_mm": -86.5,
+          "the_z_max_mm": -65.5,
+          "the_n_cylinders": 4,
+          "the_radii_mm": [
+            62.7,
+            71.0,
+            72.6,
+            79.322
+          ]
+        }
+      ],
+      "the_chamber_wall_inner_r_mm": 68.5,
+      "the_cavity_inner_r_mm": 72.0
+    },
+    "v30_m3508": {
+      "the_n_ports": 3,
+      "the_grooves": [
+        {
+          "the_plug_outer_r_mm": 71.0,
+          "the_collar_inner_r_mm": 72.6,
+          "the_channel_width_mm": 1.6,
+          "the_z_min_mm": -86.5,
+          "the_z_max_mm": -65.5,
+          "the_n_cylinders": 4,
+          "the_radii_mm": [
+            62.7,
+            71.0,
+            72.6,
+            79.315
+          ]
+        },
+        {
+          "the_plug_outer_r_mm": 71.0,
+          "the_collar_inner_r_mm": 72.6,
+          "the_channel_width_mm": 1.6,
+          "the_z_min_mm": -86.5,
+          "the_z_max_mm": -65.5,
+          "the_n_cylinders": 4,
+          "the_radii_mm": [
+            62.7,
+            71.0,
+            72.6,
+            79.322
+          ]
+        },
+        {
+          "the_plug_outer_r_mm": 71.0,
+          "the_collar_inner_r_mm": 72.6,
+          "the_channel_width_mm": 1.6,
+          "the_z_min_mm": -86.5,
+          "the_z_max_mm": -65.5,
+          "the_n_cylinders": 4,
+          "the_radii_mm": [
+            62.7,
+            71.0,
+            72.6,
+            79.322
+          ]
+        }
+      ],
+      "the_chamber_wall_inner_r_mm": 68.5,
+      "the_cavity_inner_r_mm": 72.0
+    }
+  },
+  "the_candidates": [
+    "v27",
+    "v30_m3508"
+  ],
+  "the_control_ok": true
+}

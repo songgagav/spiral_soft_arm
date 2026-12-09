@@ -5,8 +5,8 @@
     "the_chamber_wall_inner_r_mm": 68.5,
     "the_chamber_wall_outer_r_mm": 142.0,
     "the_cavity_inner_r_mm": 72.0,
-    "the_cavity_outer_r_mm": 138.0,
-    "the_chamber_inner_r_mm": 138.0,
+    "the_cavity_outer_r_mm": 138.9928,
+    "the_chamber_inner_r_mm": 138.9928,
     "the_chamber_outer_r_mm": 142.0,
     "the_plate_outer_r_mm": 125.0,
     "the_plate_inner_r_mm": 90.25,
@@ -59,78 +59,85 @@
   ],
   "the_hatch_is_removable": true,
   "the_kit_is_free_of_clashes": true,
+  "the_radial_gate_control": {
+    "the_boss_r_mm": 146.322,
+    "the_ports_without_the_tube": 3,
+    "the_ports_with_the_tube": 3,
+    "the_control_fired": true,
+    "the_note": "a solid tube at the boss's radius must NOT become a port"
+  },
   "the_results": {
     "as_built": {
       "the_bay_reaches_the_sea": true,
       "the_bay_is_trapped": false,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 0.9365,
-      "the_pockets": 5
+      "the_trapped_L": 2.8274,
+      "the_pockets": 53
     },
     "the_complete_kit": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 6063.5267,
-      "the_pockets": 23
+      "the_trapped_L": 6055.6099,
+      "the_pockets": 71
     },
     "without G1 the motor-port glands": {
       "the_bay_reaches_the_sea": true,
       "the_bay_is_trapped": false,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 95.8093,
-      "the_pockets": 17
+      "the_trapped_L": 97.7001,
+      "the_pockets": 65
     },
     "without G2 the M28's blank": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 6064.1096,
-      "the_pockets": 23
+      "the_trapped_L": 6056.1928,
+      "the_pockets": 71
     },
     "without G3 the core chimney cap": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 6073.5798,
-      "the_pockets": 22
+      "the_trapped_L": 6065.663,
+      "the_pockets": 70
     },
     "without G4 the inner slot ring": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 6063.4736,
-      "the_pockets": 20
+      "the_trapped_L": 6055.5568,
+      "the_pockets": 68
     },
     "without G5 the outer slot wall": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": false,
       "the_chamber_is_trapped": true,
-      "the_trapped_L": 6063.5267,
-      "the_pockets": 23
+      "the_trapped_L": 6055.6099,
+      "the_pockets": 71
     },
     "without G6 the hull floor": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 2057.1534,
-      "the_pockets": 22
+      "the_trapped_L": 2059.0442,
+      "the_pockets": 70
     },
     "without G7 the chamber's ceiling": {
       "the_bay_reaches_the_sea": false,
       "the_bay_is_trapped": true,
       "the_chamber_reaches_the_sea": true,
       "the_chamber_is_trapped": false,
-      "the_trapped_L": 2024.8022,
-      "the_pockets": 11
+      "the_trapped_L": 2026.693,
+      "the_pockets": 59
     }
   }
 }
