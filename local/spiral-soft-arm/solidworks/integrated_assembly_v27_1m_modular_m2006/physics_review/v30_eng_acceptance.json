@@ -1,0 +1,139 @@
+{
+ "the_delivery": "integrated_assembly_v27_1m_modular_m2006_v29_hollow",
+ "the_completeness": {
+  "the_missing": [],
+  "the_manifest_rows": 9,
+  "the_mismatched": [],
+  "the_unlisted_on_disk": [],
+  "the_ok": true
+ },
+ "the_installability": {
+  "the_audit_failures": [],
+  "the_overlapping_segments": [],
+  "the_gap_length_mm": 7.838,
+  "the_flat_clearances_mm": [
+   0.4002,
+   0.4008,
+   0.401
+  ],
+  "the_flanges": [
+   {
+    "the_joint_between": [
+     0,
+     1
+    ],
+    "the_gap_mm": 1.671,
+    "the_flange_height_mm": 1.5,
+    "the_clearance_mm": 0.171,
+    "the_ok": true
+   },
+   {
+    "the_joint_between": [
+     1,
+     2
+    ],
+    "the_gap_mm": 2.651,
+    "the_flange_height_mm": 1.5,
+    "the_clearance_mm": 1.151,
+    "the_ok": true
+   },
+   {
+    "the_joint_between": [
+     2,
+     3
+    ],
+    "the_gap_mm": 3.563,
+    "the_flange_height_mm": 1.5,
+    "the_clearance_mm": 2.063,
+    "the_ok": true
+   },
+   {
+    "the_joint_between": [
+     3,
+     4
+    ],
+    "the_gap_mm": 4.269,
+    "the_flange_height_mm": 1.5,
+    "the_clearance_mm": 2.769,
+    "the_ok": true
+   }
+  ],
+  "the_insertion": [
+   {
+    "the_joint_between": [
+     0,
+     1
+    ],
+    "the_spigot_mm": 6.59,
+    "the_socket_depth_mm": 4.918,
+    "the_gap_mm": 1.671,
+    "the_expected_spigot_mm": 6.59,
+    "the_ok": true
+   },
+   {
+    "the_joint_between": [
+     1,
+     2
+    ],
+    "the_spigot_mm": 12.268,
+    "the_socket_depth_mm": 9.617,
+    "the_gap_mm": 2.651,
+    "the_expected_spigot_mm": 12.268,
+    "the_ok": true
+   },
+   {
+    "the_joint_between": [
+     2,
+     3
+    ],
+    "the_spigot_mm": 18.066,
+    "the_socket_depth_mm": 14.503,
+    "the_gap_mm": 3.563,
+    "the_expected_spigot_mm": 18.066,
+    "the_ok": true
+   },
+   {
+    "the_joint_between": [
+     3,
+     4
+    ],
+    "the_spigot_mm": 22.783,
+    "the_socket_depth_mm": 18.514,
+    "the_gap_mm": 4.269,
+    "the_expected_spigot_mm": 22.783,
+    "the_ok": true
+   }
+  ],
+  "the_ok": true
+ },
+ "the_sealing": {
+  "the_rows": [
+   {
+    "the_candidate": "short",
+    "the_kit_mass_g": 4796.5,
+    "the_air_captured_l": 5.2565,
+    "the_identity_gap_l": 0.020098,
+    "the_overlap_with_the_machine_l": 0.2074
+   },
+   {
+    "the_candidate": "v27",
+    "the_kit_mass_g": 4796.5,
+    "the_air_captured_l": 5.2565,
+    "the_identity_gap_l": 0.020098,
+    "the_overlap_with_the_machine_l": 0.2074
+   },
+   {
+    "the_candidate": "v30_m3508",
+    "the_kit_mass_g": 5760.2,
+    "the_air_captured_l": 6.0528,
+    "the_identity_gap_l": 0.020932,
+    "the_overlap_with_the_machine_l": 0.2203
+   }
+  ],
+  "the_max_identity_gap_l": 0.020932,
+  "the_ok": true
+ },
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}
