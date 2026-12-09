@@ -66,6 +66,21 @@ def _the_kit_correction(candidate: str = "v27") -> dict[str, Any]:
     return data["the_corrections"][candidate]
 
 
+def _the_trim_corrections() -> dict[str, Any]:
+    """THE **TRIM **CORRECTIONS **FOR **EVERY **CANDIDATE**, *** **READ **FROM **THE
+    *** **PRODUCER's **OWN **ARTEFACT** *** **-- **AND **NOT **A **SECOND **COPY
+    *** **OF **THE **MEASUREMENT** *** *** *** *** ***. """
+    path = HERE / "v30_sealing_kit_trim.json"
+    if not path.exists():
+        raise RuntimeError("the sealing kit's trim correction is missing: "
+                           "%s -- run v30_sealing_kit_trim.py first" % path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not data.get("the_control_ok"):
+        raise RuntimeError("the sealing kit's trim correction did not pass "
+                           "its own control")
+    return data["the_corrections"]
+
+
 def main() -> int:
     budget = _the_budget()
     current = budget["the_current_design"]
@@ -220,6 +235,72 @@ def main() -> int:
     print("  the build's net can be %.1f g … %.1f g" % (net_light, net_heavy))
     print("  the band is %.1f g … %.1f g" % (sink_lo_g, sink_hi_g))
     print()
+
+    # *** (2026-12-09) *** **AND **THE **AUTHOR's **NEW **REQUIREMENT**: *** **ONE
+    # *** **BANK **MUST **SERVE **BOTH **THE **M2006 **AND **THE **M3508**, *** **AND
+    # *** **THE **TRIM **NEEDS **NOT **BE **PRECISE** *** *** *** *** ***.
+    # *** AND **THIS **IS **A **DIFFERENT **SIZING **RULE **FROM **THE **ONE
+    # *** **ABOVE**, *** **AND **IT **MUST **BE **MEASURED **ON **BOTH
+    # *** **CANDIDATES's **OWN **TRIM **CORRECTIONS** *** *** *** *** ***.
+    print("=== ONE **BANK **FOR **BOTH **MOTORS**, *** **THE **AUTHOR's "
+          "**REQUIREMENT** ===")
+    trim = _the_trim_corrections()
+    per_motor = {}
+    for candidate in ("v27", "v30_m3508"):
+        if candidate not in trim:
+            continue
+        net = float(trim[candidate]["the_net_after_g"])
+        light = net - uncertainty
+        heavy = net + uncertainty
+        need = max((sink_lo_g - light) / factor, 0.0)
+        room = (sink_hi_g - net) / factor
+        per_motor[candidate] = {
+            "the_nominal_g": round(net, 1),
+            "the_light_g": round(light, 1),
+            "the_heavy_g": round(heavy, 1),
+            "the_ballast_needed_g": round(need, 1),
+            "the_ballast_room_g": round(room, 1),
+            "the_heavy_is_curable": heavy <= sink_hi_g,
+        }
+        print("  %-12s the nominal %+.1f g, the band %.1f … %.1f g"
+              % (candidate, net, sink_lo_g, sink_hi_g))
+        print("               the build can be %.1f … %.1f g" % (light, heavy))
+        print("               the light end needs %+.1f g of ballast" % need)
+        print("               the nominal has room for %+.1f g" % room)
+        if heavy > sink_hi_g:
+            print("               *** the heavy end is %.1f g over the band and"
+                  " is UNCURABLE" % (heavy - sink_hi_g))
+        else:
+            print("               the heavy end is curable by removing ballast")
+    # *** AND **THE **BANK's **CAPACITY **IS **SET **BY **THE **WORST **LIGHT
+    # *** **BUILD**, *** **NOT **BY **THE **BAND's **WIDTH** *** *** *** *** ***.
+    bank_for_both = max(item["the_ballast_needed_g"] for item in per_motor.values())
+    print()
+    print("  *** SO ONE BANK OF %.1f g OF 316L (%.1f cm3) SERVES BOTH MOTORS"
+          % (bank_for_both, bank_for_both / RHO_STEEL_G_PER_CM3))
+    for candidate, item in per_motor.items():
+        print("      %-12s uses 0 … %.0f g of it" % (candidate,
+                                                     item["the_ballast_room_g"]))
+    print("  *** AND **THE **AUTHOR **SAID **THE **TRIM **NEEDS **NOT **BE "
+          "PRECISE,")
+    print("  *** **SO **THE **BANK **ONLY **HAS **TO **BE **BIG **ENOUGH** *** **--")
+    print("  *** **THE **BALLAST **IS **CHOSEN **ON **THE **POOL **SIDE, **PER")
+    print("  *** **BUILD**, *** **AND **THE **BANK **IS **THE **SUPPLY** *** *** *** *** ***.")
+    print()
+    # *** AND **THE **HONEST **LIMIT**: *** **THE **HEAVY **END **IS **STILL
+    # *** **UNCURABLE **FOR **BOTH **MOTORS**, *** **AND **NO **BANK **CHANGES
+    # *** **THAT** *** *** *** *** ***.
+    unc = [c for c, i in per_motor.items() if not i["the_heavy_is_curable"]]
+    if unc:
+        print("  *** AND THE LIMIT THAT REMAINS: **%s **CAN **OVERSHOOT **THE"
+              % ", ".join(unc))
+        print("  *** **BAND **AND **NO **BALLAST **CAN **CURE **IT** *** **-- **THE")
+        print("  *** **DRY **MASS **MUST **BE **KNOWN **BETTER **THAN **%.1f g"
+              % min(sink_hi_g - per_motor[c]["the_nominal_g"] for c in unc))
+        print("  *** **OR **THE **BUILD **MUST **BE **WEIGHED **AND **TRIMMED **AT")
+        print("  *** **THE **POOL**, *** **NOT **PREDICTED**")
+        print()
+
     # *** THE **LIGHT **END** *** **-- **THIS **IS **WHAT **THE **BANK **IS **FOR** *** *** *** *** ***.
     addable_g = max((sink_lo_g - net_light) / factor, 0.0)
     print("  THE LIGHT END (%.1f g, %.1f g under the band's bottom):"
@@ -456,6 +537,8 @@ def main() -> int:
         "the_bank_capacity_g": round(bank_g, 1),
         "the_bank_net_range_g": round(bank_g * factor, 1),
         "the_bank_volume_cm3": round(bank_g / RHO_STEEL_G_PER_CM3, 1),
+        "the_one_bank_for_both_motors": per_motor,
+        "the_one_bank_capacity_g": round(bank_for_both, 1),
         "the_control_ok": control_ok,
     }
     out_file = HERE / "v30_ballast_size.json"

@@ -61,5 +61,39 @@
       ]
     }
   },
+  "the_merge": {
+    "v27": {
+      "the_steel_removed_mm3": 331078.5,
+      "the_steel_removed_g": 2599.0,
+      "the_opened_volume_L": 0.3206,
+      "the_trapped_air_change_L": 0.0,
+      "the_net_change_g": -2599.0,
+      "the_exposed_in_the_merged_band": [
+        "v24_21700_cell_1 z -100.0..-29.8",
+        "v24_21700_cell_2 z -100.0..-29.8",
+        "v24_21700_cell_3 z -100.0..-29.8",
+        "v24_21700_cell_4 z -100.0..-29.8",
+        "v24_4S_cell_carrier z -103.0..-28.0",
+        "v24_UPS_backing z -201.0..-96.0",
+        "v24_controller_backing z -181.0..-93.0",
+        "v24_regulator_backing z -206.0..-101.0",
+        "v24_regulator_envelope z -203.0..-103.0",
+        "v27_C610_controller_01_backing z -79.4..-30.6",
+        "v27_C610_controller_01_envelope z -80.0..-30.0",
+        "v27_C610_controller_02_backing z -79.4..-30.6",
+        "v27_C610_controller_02_envelope z -80.0..-30.0",
+        "v27_C610_controller_03_backing z -79.4..-30.6",
+        "v27_C610_controller_03_envelope z -80.0..-30.0",
+        "v27_STM32F407_controller_envelope z -178.0..-95.0"
+      ]
+    },
+    "v30_m3508": {
+      "the_steel_removed_mm3": 331078.5,
+      "the_steel_removed_g": 2599.0,
+      "the_opened_volume_L": 0.3206,
+      "the_trapped_air_change_L": 0.0,
+      "the_net_change_g": -2599.0
+    }
+  },
   "the_control_ok": true
 }

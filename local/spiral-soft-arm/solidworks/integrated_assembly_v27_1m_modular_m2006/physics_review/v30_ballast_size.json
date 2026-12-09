@@ -41,5 +41,24 @@
   "the_bank_capacity_g": 164.9,
   "the_bank_net_range_g": 143.4,
   "the_bank_volume_cm3": 21.0,
+  "the_one_bank_for_both_motors": {
+    "v27": {
+      "the_nominal_g": 366.3,
+      "the_light_g": 60.6,
+      "the_heavy_g": 672.0,
+      "the_ballast_needed_g": 164.9,
+      "the_ballast_room_g": 165.1,
+      "the_heavy_is_curable": false
+    },
+    "v30_m3508": {
+      "the_nominal_g": 482.9,
+      "the_light_g": 177.2,
+      "the_heavy_g": 788.6,
+      "the_ballast_needed_g": 30.8,
+      "the_ballast_room_g": 31.0,
+      "the_heavy_is_curable": false
+    }
+  },
+  "the_one_bank_capacity_g": 164.9,
   "the_control_ok": true
 }

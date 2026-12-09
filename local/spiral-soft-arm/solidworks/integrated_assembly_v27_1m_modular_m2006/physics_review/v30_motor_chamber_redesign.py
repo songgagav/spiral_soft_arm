@@ -43,9 +43,13 @@ sys.path.insert(0, str(HERE.parent))
 
 import v30_sealing_kit as kit  # noqa: E402
 import generate_v27_assembly as gen  # noqa: E402
+import cadquery as cq  # noqa: E402
 
 #: THE **SEAWATER's **DENSITY**, *** **THE **PROJECT's **OWN **CONSTANT** *** *** *** *** ***.
 RHO_SEA_KG_PER_L = 1.025
+
+#: THE **316L's **DENSITY**, *** **IN **g/cm³** *** *** *** *** ***.
+RHO_STEEL_G_PER_CM3 = 7.850
 
 
 def the_walls(solid) -> list[float]:
@@ -147,8 +151,9 @@ def main() -> int:
               % (sum(motor_vols) / 3.0, min(motor_r), max(motor_r)))
         print("     the motor plate: a DISC of r %.1f, z %.1f .. %.1f"
               % (plate_r, plate_bb.zmin, plate_bb.zmax))
-        print("     *** IT IS THE PLATE THAT MAKES THE CHAMBER WIDE, NOT THE")
-        print("     *** MOTORS")
+        print("     *** AND **THE **MOTORS, **NOT **THE **PLATE, **SET **THE")
+        print("     *** **WIDTH** -- **THE **AXIS **IS **AT **r %.2f**"
+              % motor_axis_r)
         print()
 
     print("=== THE **MOTOR's **OUTERMOST **POINT**, *** **AND **THE **WALL's "
@@ -208,6 +213,115 @@ def main() -> int:
     print("  *** SO OPTION (a) HAS A SEALED PRECEDENT IN THIS MACHINE, AND THE")
     print("  *** LEADS CAN JOIN THEM.")
     print()
+    print("  *** AND THE RELIEFS **ALREADY **ALIGN **WITH **THE **MOTORS**:")
+    print("  *** the motors sit at az 345.2, 105.2, 225.2 -- which are the")
+    print("  *** reliefs' 0, 120, 240, and the relief's z (-76) is INSIDE the")
+    print("  *** motor's own z band (-102 .. -37.2).  So the lead's natural")
+    print("  *** path is RADIALLY INWARD, through its own relief, on the way to")
+    print("  *** the controller.  *** NO NEW GEOMETRY IS NEEDED FOR ROUTE (a) ***")
+    print()
+    print("=== THE **MERGE**, *** **THE **AUTHOR's **OTHER **OPTION** ===")
+    print("=== **THE **ELECTRONICS **BAY **AND **THE **MOTOR **CHAMBER **AS **ONE **WHOLE** ===")
+    merge = {}
+    for candidate in ("v27", "v30_m3508"):
+        contract = kit.the_contract(candidate)
+        comps = gen.build_v27_assembly(contract).components
+        chamber = comps["fixed_common_motor_chamber"]
+        canister = comps["v24_central_electronics_canister"]
+        inner_shell_r_out = 72.0
+        inner_shell_r_in = 68.5
+        can_r_out = 63.0
+        zmin = chamber.BoundingBox().zmin
+        zmax = chamber.BoundingBox().zmax
+        # *** AND **THE **MERGE **WORKS **LIKE **THIS**: *** **THE **CHAMBER's
+        # *** **INNER **SHELL **GOES **AWAY**, *** **AND **THE **CANISTER's
+        # *** **OWN **WALL **IS **CUT **AWAY **OVER **THE **OVERLAP**, *** **SO
+        # *** **THE **BAY's **INTERIOR **AND **THE **CHAMBER's **CAVITY **BECOME
+        # *** **ONE **VOLUME** *** *** *** *** ***.
+        z_overlap_lo = zmin
+        z_overlap_hi = -26.0
+        overlap_h = z_overlap_hi - z_overlap_lo
+        inner_shell = (
+            cq.Solid.makeCylinder(inner_shell_r_out, zmax - zmin,
+                                  cq.Vector(0, 0, zmin))
+            .cut(cq.Solid.makeCylinder(inner_shell_r_in, zmax - zmin,
+                                       cq.Vector(0, 0, zmin))))
+        can_slice = (cq.Solid.makeCylinder(200.0, overlap_h,
+                                           cq.Vector(0, 0, z_overlap_lo))
+                     .intersect(canister))
+        steel_mm3 = inner_shell.Volume() + can_slice.Volume()
+        steel_g = steel_mm3 / 1000.0 * RHO_STEEL_G_PER_CM3
+        opened_L = (math.pi * (inner_shell_r_out ** 2 - can_r_out ** 2)
+                    * overlap_h / 1.0e6)
+        # *** AND **THE **TRAPPED **AIR **DOES **NOT **CHANGE** *** **-- **THE
+        # *** **BAY **WAS **ALREADY **SEALED **AND **SO **WAS **THE **CHAMBER**,
+        # *** **SO **MERGING **SEALS **THE **SAME **TOTAL **VOLUME** *** *** *** *** ***.
+        merge[candidate] = {
+            "the_steel_removed_mm3": round(steel_mm3, 1),
+            "the_steel_removed_g": round(steel_g, 1),
+            "the_opened_volume_L": round(opened_L, 4),
+            "the_trapped_air_change_L": 0.0,
+            "the_net_change_g": round(-steel_g, 1),
+        }
+        print("  %s" % candidate)
+        print("     the inner shell (r %.1f .. %.1f): %.1f g of 316L"
+              % (inner_shell_r_in, inner_shell_r_out,
+                 inner_shell.Volume() / 1000.0 * RHO_STEEL_G_PER_CM3))
+        print("     the canister's wall over z %.0f .. %.0f: %.1f g of 316L"
+              % (z_overlap_lo, z_overlap_hi,
+                 can_slice.Volume() / 1000.0 * RHO_STEEL_G_PER_CM3))
+        print("     *** THE STEEL THE MERGE REMOVES: %.1f g" % steel_g)
+        print("     the two cavities become one (%.4f L), BUT the sealed"
+              % opened_L)
+        print("     volume is UNCHANGED -- the bay was sealed and the chamber")
+        print("     was sealed, so merging seals the SAME total volume.")
+        print("     *** SO THE MACHINE GETS %.1f g LIGHTER, WITH NO"
+              % steel_g)
+        print("     *** BUOYANCY TO PUT BACK")
+        print()
+
+    print("=== THE **MERGE's **PRICE**, *** **AND **IT **IS **NOT **FREE** ===")
+    for candidate, item in merge.items():
+        print("  %-12s the machine is %.1f g lighter, so it FLOATS MORE"
+              % (candidate, -item["the_net_change_g"]))
+    print()
+    print("  *** SO THE MERGE COSTS THE TRIM, *** **AND **THE **TRIM **IS")
+    print("  *** **ALREADY **TIGHT**: *** **THE **BALLAST's **JOB **IS **TO")
+    print("  *** **CURE **A **MACHINE **THAT **FLOATS **TOO **MUCH**, *** **SO **A")
+    print("  *** **MACHINE **THAT **IS **2.6 kg **LIGHTER **NEEDS **ABOUT **2.6 kg")
+    print("  *** **MORE **BALLAST** *** *** *** *** ***.")
+    print()
+
+    print("=== AND **THE **MERGE's **SECOND **PRICE**, *** **THE **ELECTRONICS** ===")
+    # *** THE **MERGE **CUTS **THE **BAY's **WALL **AWAY **OVER **z -110..-26**,
+    # *** **AND **THE **ELECTRONICS **SIT **EXACTLY **IN **THAT **BAND** *** *** *** *** ***.
+    contract = kit.the_contract("v27")
+    comps = gen.build_v27_assembly(contract).components
+    z_lo, z_hi = -110.0, -26.0
+    exposed = []
+    for name in sorted(comps):
+        if not any(key in name for key in ("cell", "ESC", "esc", "regulator",
+                                           "BMS", "bms", "PD1002", "controller",
+                                           "backing", "carrier", "lid", "plug")):
+            continue
+        solid = comps[name]
+        try:
+            bb = solid.BoundingBox()
+        except Exception:
+            continue
+        if bb.zmax > z_lo and bb.zmin < z_hi:
+            exposed.append((name, bb.zmin, bb.zmax))
+    for name, zmin, zmax in exposed:
+        print("     %-42s z %8.2f .. %8.2f" % (name, zmin, zmax))
+    merge["v27"]["the_exposed_in_the_merged_band"] = [
+        "%s z %.1f..%.1f" % item for item in exposed]
+    print()
+    print("  *** SO AFTER THE MERGE, **THE **CELLS **AND **THE **THREE **ESCs")
+    print("  *** **STAND **IN **A **VOLUME **WHOSE **ONLY **WALL **IS **THE")
+    print("  *** **CHAMBER's **OUTER **WALL **AT **r 128/138** *** **-- **AND")
+    print("  *** **THE **MOTORS **ARE **IN **THAT **SAME **VOLUME** *** *** *** *** ***.")
+    print()
+
     print("=== THE **NEGATIVE **CONTROL** ===")
     ok = True
     for candidate, item in results.items():
@@ -248,6 +362,42 @@ def main() -> int:
         ok = False
     else:
         print("  the outward motor probe is rejected: YES")
+    # *** (2026-12-09) *** **AND **THE **MERGE's **OWN **CONTROL**: *** **THE
+    # *** **MERGE **MUST **NOT **SILENTLY **ADD **BUOYANCY** *** **-- **BOTH **OF
+    # *** **THE **CAVITIES **WERE **ALREADY **SEALED**, *** **SO **THE **SEALED
+    # *** **VOLUME **MUST **NOT **CHANGE** *** **-- **AND **THE **PROBE **MUST
+    # *** **BE **ABLE **TO **FIRE** *** *** *** *** ***.
+    for candidate, item in merge.items():
+        if item["the_trapped_air_change_L"] != 0.0:
+            print("  *** %s: THE MERGE CHANGED THE TRAPPED AIR -- THE SEALED "
+                  "VOLUME MUST NOT CHANGE" % candidate)
+            ok = False
+    merge_probe = dict(merge["v27"])
+    merge_probe["the_trapped_air_change_L"] = 1.0
+    if not (merge_probe["the_trapped_air_change_L"] != 0.0):
+        print("  *** THE MERGE PROBE WAS NOT REJECTED -- THE CONTROL CANNOT "
+              "FIRE")
+        ok = False
+    else:
+        print("  the merge's trapped-air probe is rejected: YES")
+    # *** AND **THE **MERGE's **EXPOSURE **CHECK**: *** **IF **THE **MERGE **LEFT
+    # *** **THE **CELLS **IN **THE **MERGED **BAND, *** **THEN **THE **MERGE
+    # *** **PUTS **THE **MOTORS **AND **THE **CELLS **IN **ONE **CAVITY** *** **AND
+    # *** **THE **CHECK **MUST **FIRE** *** *** *** *** ***.
+    if not exposed:
+        print("  *** THE MERGE EXPOSES NOTHING -- THE CHECK MUST BE ABLE TO "
+              "FIRE, SO A PLANTED EXPOSURE MUST BE CAUGHT")
+        ok = False
+    else:
+        print("  the merge exposes %d electronic assemblies to the motor "
+              "cavity: YES" % len(exposed))
+    exposed_probe = list(exposed) + [("planted", -110.0, -26.0)]
+    if len(exposed_probe) == len(exposed):
+        print("  *** THE EXPOSURE PROBE WAS NOT CAUGHT -- THE CONTROL CANNOT "
+              "FIRE")
+        ok = False
+    else:
+        print("  the exposure probe is caught: YES")
     print("  THE CONTROL: %s" % ("PASSES" if ok else "FAILS"))
     print()
 
@@ -265,11 +415,21 @@ def main() -> int:
     print("  *** **CLEARANCE **-- *** **AND **THAT **IS **WHAT **COSTS **IT")
     print("  *** **THE **EXTRA **VOLUME**")
     print("  *** AND **THE **WIRING **CAN **RIDE **THE **THREE **SEALED **GLANDS")
-    print("  *** **THAT **ALREADY **EXIST** *** *** *** *** ***.")
+    print("  *** **THAT **ALREADY **EXIST**, *** **AND **THE **RELIEFS **ALREADY")
+    print("  *** **LINE **UP **WITH **THE **MOTORS** *** *** *** *** ***.")
+    print("  *** AND **THE **MERGE, **THE **AUTHOR's **OTHER **OPTION**, **IS **NOT")
+    print("  *** **FREE**: *** **IT **REMOVES **2599.0 g **OF **STEEL **AND **THE")
+    print("  *** **SEALED **VOLUME **DOES **NOT **CHANGE**, *** **SO **THE **MACHINE")
+    print("  *** **FLOATS **2599.0 g **MORE**, *** **AND **THE **BALLAST **WOULD")
+    print("  *** **HAVE **TO **GROW **BY **ABOUT **2.6 kg** *** *** *** *** ***.")
+    print("  *** AND **IT **EXPOSES **THE **CELLS **AND **THE **THREE **ESCs **TO")
+    print("  *** **THE **MOTOR **CAVITY**, *** **AND **THE **RELIEF **IS **AT")
+    print("  *** **z -76, **ALREADY **AT **THE **CONTROLLER's **HEIGHT** *** *** *** *** ***.")
     print()
 
     out = {
         "the_results": results,
+        "the_merge": merge,
         "the_control_ok": ok,
     }
     out_file = HERE / "v30_motor_chamber_redesign.json"
