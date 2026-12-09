@@ -1,0 +1,24 @@
+{
+  "the_budget_bay_air_L": 0.5215,
+  "the_results": {
+    "v27": {
+      "the_as_built_trapped_L": 0.0009,
+      "the_sealed_trapped_L": 5.2574,
+      "the_delta_L": 5.2565,
+      "the_delta_buoyancy_kg": 5.3879
+    },
+    "v30_m3508": {
+      "the_as_built_trapped_L": 0.0028,
+      "the_sealed_trapped_L": 6.0556,
+      "the_delta_L": 6.0528,
+      "the_delta_buoyancy_kg": 6.2041
+    },
+    "short": {
+      "the_as_built_trapped_L": 0.0009,
+      "the_sealed_trapped_L": 5.2574,
+      "the_delta_L": 5.2565,
+      "the_delta_buoyancy_kg": 5.3879
+    }
+  },
+  "the_control_ok": false
+}

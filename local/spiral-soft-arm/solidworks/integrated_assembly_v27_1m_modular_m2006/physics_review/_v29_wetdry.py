@@ -170,7 +170,7 @@ def report(name, pockets):
     bay = pocket_of(pockets, BAY_PROBE)
     chamber = pocket_of(pockets, CHAMBER_PROBE)
     trapped = sum(p.Volume() for i, p in enumerate(pockets)
-                  if i not in open_set) / 1000.0
+                  if i not in open_set) / 1000000.0
     print("  %-52s the bay: %-16s the chamber: %-16s the air %8.3f L"
           % (name,
              "REACHES THE SEA" if bay in open_set

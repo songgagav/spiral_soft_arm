@@ -126,7 +126,7 @@ def evaluate(base, kit):
     bay = pocket_of(pockets, BAY_PROBE)
     chamber = pocket_of(pockets, CHAMBER_PROBE)
     trapped = sum(p.Volume() for i, p in enumerate(pockets)
-                  if i not in open_set) / 1000.0
+                  if i not in open_set) / 1000000.0
     return {
         "the_bay_reaches_the_sea": bay in open_set,
         "the_bay_is_trapped": bay is not None and bay not in open_set,

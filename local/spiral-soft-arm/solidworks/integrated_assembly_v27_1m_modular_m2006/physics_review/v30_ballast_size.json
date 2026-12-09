@@ -1,0 +1,41 @@
+{
+  "the_budget_source": "_v30_ballast_reweigh.json",
+  "the_budget_ok": true,
+  "the_steel_factor": 0.869427,
+  "the_steel_factor_matches_the_v29_baseline": true,
+  "the_target_sink_n": [
+    2.0,
+    5.0
+  ],
+  "the_target_net_g": [
+    203.9,
+    509.9
+  ],
+  "the_band_width_g": 305.9,
+  "the_uncertainty_g": 305.74417784166315,
+  "the_case_spread_g": 480.7,
+  "the_governing_case": "B",
+  "the_results": {
+    "A": {
+      "the_net_now_g": 594.6,
+      "the_net_now_n": 5.83,
+      "the_ballast_for_the_lo_edge_g": -449.4,
+      "the_ballast_for_the_hi_edge_g": -97.5,
+      "the_ballast_needed": false
+    },
+    "B": {
+      "the_net_now_g": 113.9,
+      "the_net_now_n": 1.12,
+      "the_ballast_for_the_lo_edge_g": 103.6,
+      "the_ballast_for_the_hi_edge_g": 455.4,
+      "the_ballast_needed": true
+    }
+  },
+  "the_ballast_range_g": [
+    103.6,
+    455.4
+  ],
+  "the_bank_capacity_g": 455.4,
+  "the_bank_volume_cm3": 58.0,
+  "the_control_ok": true
+}
