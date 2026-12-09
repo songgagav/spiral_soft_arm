@@ -520,15 +520,33 @@ def the_radial_gate_control(components):
     # *** **REJECTS **EVERYTHING **IS **AS **BLIND **AS **A **GATE **THAT **REJECTS
     # *** **NOTHING** *** *** *** *** ***.
     inner_r = float(canister_extent["the_r_min_mm"])
+    # *** (2026-12-09) *** AND **THE **DEFECT**: *** **THE **PROBE **WAS **PLACED **AT
+    # *** **(inner_r, 0), *** **WHICH **IS **AZIMUTH **0**, *** **AND **AZIMUTH **0 **IS
+    # *** **WHERE **A **REAL **PORT **ALREADY **IS** *** **-- **SO **THE **PROBE **WAS
+    # *** **INVISIBLE, *** **AND **THE **CONTROL's **SECOND **HALF **COULD **NEVER
+    # *** **FIRE** *** *** *** *** ***.
+    # *** *** *** *** *** AND **THE **FIX**: *** **THE **PROBE **GOES **ON **AN
+    # *** **AZIMUTH **THAT **IS **PROVEN **TO **CARRY **NO **REAL **PORT**, *** **AND
+    # *** **THE **PROOF **IS **READ **FROM **THE **MACHINE**, *** **NOT **ASSUMED** *** *** *** *** ***.
+    used = {round(port["the_azimuth_deg"], 1) for port in the_ports(components)}
+    free = [degree for degree in range(0, 360)
+            if all(min(abs(degree - value), 360 - abs(degree - value)) > 5.0
+                   for value in used)]
+    if not free:
+        raise RuntimeError("the machine's ports cover every azimuth")
+    probe_azimuth = float(free[0])
+    probe_angle = math.radians(probe_azimuth)
     probe = cq.Solid.makeCylinder(
-        5.0, 18.0, cq.Vector(inner_r, 0.0, boss_z), cq.Vector(0, 0, 1))
+        5.0, 18.0,
+        cq.Vector(inner_r * math.cos(probe_angle),
+                 inner_r * math.sin(probe_angle), boss_z),
+        cq.Vector(0, 0, 1))
     probed = dict(components)
     probed["fixed_common_motor_chamber"] = cq.Compound.makeCompound(
         list(chamber.Solids()) + [probe])
     probe_ports = the_ports(probed)
     # *** AND **THE **PROBE **IS **AT **AN **AZIMUTH **NO **REAL **PORT **USES** *** **--
     # *** **SO **A **COUNT **THAT **MOVED **MEANS **THE **PROBE **WAS **COUNTED** *** *** *** *** ***.
-    used = {round(port["the_azimuth_deg"], 1) for port in the_ports(components)}
     new = [port for port in probe_ports
            if round(port["the_azimuth_deg"], 1) not in used]
     gate_sees = len(new) == 1
@@ -539,7 +557,9 @@ def the_radial_gate_control(components):
         "the_ports_with_the_tube": len(ports),
         "the_control_fired": fired,
         "the_probe_r_mm": round(inner_r, 3),
+        "the_probe_azimuth_deg": probe_azimuth,
         "the_ports_with_the_probe": len(probe_ports),
+        "the_new_ports_with_the_probe": len(new),
         "the_gate_sees_a_real_port": gate_sees,
         "the_note": "a solid tube at the boss's radius must NOT become a port, "
                     "and one at the canister's radius MUST",
