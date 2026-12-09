@@ -1,0 +1,88 @@
+{
+ "the_bill_of_materials": [
+  {
+   "the_item": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
+   "the_kind": "the arm's print segment (a 3MF, ready to slice)",
+   "the_volume_mm3": 29559.9,
+   "the_mass_g": 35.5,
+   "the_span_mm": [
+    29.7,
+    29.7,
+    214.5
+   ],
+   "the_fits_the_bed": true,
+   "the_objects": 24,
+   "the_file": "SpiRobs_v29_打印段0_arm_segment_01.3mf"
+  },
+  {
+   "the_item": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
+   "the_kind": "the arm's print segment (a 3MF, ready to slice)",
+   "the_volume_mm3": 168727.4,
+   "the_mass_g": 202.5,
+   "the_span_mm": [
+    55.3,
+    55.3,
+    226.6
+   ],
+   "the_fits_the_bed": true,
+   "the_objects": 8,
+   "the_file": "SpiRobs_v29_打印段1_arm_segment_02.3mf"
+  },
+  {
+   "the_item": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
+   "the_kind": "the arm's print segment (a 3MF, ready to slice)",
+   "the_volume_mm3": 269374.2,
+   "the_mass_g": 323.2,
+   "the_span_mm": [
+    81.4,
+    81.4,
+    237.4
+   ],
+   "the_fits_the_bed": true,
+   "the_objects": 5,
+   "the_file": "SpiRobs_v29_打印段2_arm_segment_03.3mf"
+  },
+  {
+   "the_item": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
+   "the_kind": "the arm's print segment (a 3MF, ready to slice)",
+   "the_volume_mm3": 335492.5,
+   "the_mass_g": 402.6,
+   "the_span_mm": [
+    102.8,
+    102.8,
+    200.3
+   ],
+   "the_fits_the_bed": true,
+   "the_objects": 3,
+   "the_file": "SpiRobs_v29_打印段3_arm_segment_04.3mf"
+  },
+  {
+   "the_item": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_kind": "the arm's print segment (a 3MF, ready to slice)",
+   "the_volume_mm3": 345136.6,
+   "the_mass_g": 414.2,
+   "the_span_mm": [
+    106.2,
+    116.2,
+    168.8
+   ],
+   "the_fits_the_bed": true,
+   "the_objects": 2,
+   "the_file": "SpiRobs_v29_打印段4_arm_segment_05.3mf"
+  },
+  {
+   "the_item": "SpiRobs_v27_固定传动密封基座.step",
+   "the_kind": "the fixed drive and sealing base (a STEP)",
+   "the_volume_mm3": null,
+   "the_mass_g": null,
+   "the_span_mm": null,
+   "the_fits_the_bed": null,
+   "the_objects": null,
+   "the_file": "SpiRobs_v27_固定传动密封基座.step"
+  }
+ ],
+ "the_arm_mass_g": 1378.0,
+ "the_arm_volume_mm3": 1148290.6,
+ "the_arm_print_hours": 6.38,
+ "the_control_ok": true
+}

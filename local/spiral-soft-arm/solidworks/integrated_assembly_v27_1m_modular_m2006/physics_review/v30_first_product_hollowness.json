@@ -1,0 +1,41 @@
+{
+ "the_segments": [
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb50_arm_segment_01.3mf",
+   "the_drums": 24,
+   "the_hollow": 24,
+   "the_solid": 0,
+   "the_is_hollow": true
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb51_arm_segment_02.3mf",
+   "the_drums": 8,
+   "the_hollow": 8,
+   "the_solid": 0,
+   "the_is_hollow": true
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb52_arm_segment_03.3mf",
+   "the_drums": 5,
+   "the_hollow": 5,
+   "the_solid": 0,
+   "the_is_hollow": true
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb53_arm_segment_04.3mf",
+   "the_drums": 3,
+   "the_hollow": 3,
+   "the_solid": 0,
+   "the_is_hollow": true
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb54_arm_segment_05.3mf",
+   "the_drums": 2,
+   "the_hollow": 2,
+   "the_solid": 0,
+   "the_is_hollow": true
+  }
+ ],
+ "the_control_fired": true,
+ "the_control_ok": true
+}

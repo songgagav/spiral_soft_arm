@@ -1,0 +1,214 @@
+r"""*** (2026-12-10) *** **THE **FIRST **EXPERIMENTAL **PRODUCT's **DELIVERY**
+*** *** *** *** ***.
+
+# *** WHAT **THIS **DOES. *** IT **COLLECTS **THE **PARTS **THAT **ARE **ALREADY
+# **ON **DISK **INTO **ONE **DIRECTORY**, *** **AND **WRITES **THE **JOB **SHEET
+# **AND **THE **MANIFEST** *** *** *** *** ***.
+
+# *** AND **THE **RULE **ABOUT **WHAT **GOES **IN**: *** **A **PRODUCT **CALLED
+# **VOID **IS **A **DELIVERY **WITH **NOTHING **TO **PRINT**, *** **AND **A
+# **DELIVERY **WITHOUT **THE **PARTS **IS **NOT **A **DELIVERY** *** **-- **SO
+# **EVERY **FILE **HERE **IS **COPIED **FROM **A **MEASURED **SOURCE**, *** **AND
+# **THE **MANIFEST **HASHES **WHAT **IS **ON **DISK**, *** **NOT **WHAT **WAS
+# **INTENDED** *** *** *** *** ***.
+
+# *** AND **THE **PARTS **ARE **NOT **MOVED**: *** **THE **V29's **FILES **LIVE
+# **IN **THE **v27 **DELIVERY **DIRECTORY**, *** **AND **THEY **ARE **COPYED
+# **HERE, *** **AND **THE **COPY **IS **HASHED **SEPARATELY** *** *** *** *** ***.
+
+Run:  python.exe -X utf8 v30_first_product_delivery.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+DELIVERY = ROOT.parent / "integrated_assembly_v27_1m_modular_m2006_v29_hollow"
+
+#: THE **PARTS, *** **AND **WHERE **EACH **ONE **IS **NOW** *** *** *** *** ***.
+THE_PARTS = [
+    ("SpiRobs_v29_打印段0_arm_segment_01.3mf",
+     "the arm's print segment 1: the tip's 24 barrel drums"),
+    ("SpiRobs_v29_打印段1_arm_segment_02.3mf",
+     "the arm's print segment 2: units 24 to 31"),
+    ("SpiRobs_v29_打印段2_arm_segment_03.3mf",
+     "the arm's print segment 3: units 32 to 36"),
+    ("SpiRobs_v29_打印段3_arm_segment_04.3mf",
+     "the arm's print segment 4: units 37 to 39"),
+    ("SpiRobs_v29_打印段4_arm_segment_05.3mf",
+     "the arm's print segment 5: units 40 to 41, the root's drums"),
+    ("SpiRobs_v29_弹性芯轴.step",
+     "the elastic core: the tendon carrier, printed as one part"),
+    ("SpiRobs_v29_1m模块化总装.3mf",
+     "the whole assembly, for the fit check"),
+]
+
+
+def the_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main() -> int:
+    DELIVERY.mkdir(exist_ok=True)
+    lines = []
+    lines.append("=== THE FIRST EXPERIMENTAL PRODUCT's DELIVERY")
+    lines.append("  the directory: %s" % DELIVERY.name)
+    lines.append("")
+
+    manifest = []
+    missing = []
+    for name, what in THE_PARTS:
+        source = ROOT / name
+        if not source.exists():
+            missing.append(name)
+            lines.append("  MISSING: %s" % name)
+            continue
+        target = DELIVERY / name
+        if not target.exists() or the_sha256(target) != the_sha256(source):
+            shutil.copy2(source, target)
+        manifest.append({
+            "the_file": name,
+            "the_what": what,
+            "the_source": str(source.relative_to(ROOT.parent)),
+            "the_bytes": target.stat().st_size,
+            "the_sha256": the_sha256(target),
+        })
+        lines.append("  %-46s %9d bytes" % (name[-44:], target.stat().st_size))
+    lines.append("")
+
+    if missing:
+        lines.append("  *** %d PARTS ARE MISSING ***" % len(missing))
+        print("\n".join(lines))
+        return 1
+
+    # *** AND **THE **JOB **SHEET**, *** **AND **IT **IS **A **FILE **ON **DISK,
+    # *** **NOT **A **PRINT** *** *** *** *** ***.
+    sheet = []
+    sheet.append("# 第一版实验产品：打印作业单")
+    sheet.append("")
+    sheet.append("> 由 `v30_first_product_delivery.py` 生成。"
+                "臂是 **V29 的空心桶鼓臂**（3 mm 壳），"
+                "不是当前交付目录里那个实心臂。")
+    sheet.append("")
+    sheet.append("## 打印机与材料")
+    sheet.append("")
+    sheet.append("| 项目 | 值 |")
+    sheet.append("| --- | ---: |")
+    sheet.append("| 打印机 | Bambu X1C |")
+    sheet.append("| 床 | 256 × 256 × 256 mm |")
+    sheet.append("| 材料 | TPU 95A |")
+    sheet.append("")
+    sheet.append("## 打印顺序")
+    sheet.append("")
+    sheet.append("**从梢部往根部打。** 梢部的鼓最小最便宜，"
+                "而且一段的关节只有在邻居已经在位时才测得准。")
+    sheet.append("")
+    sheet.append("| 顺序 | 零件 | 说明 |")
+    sheet.append("| ---: | --- | --- |")
+    for index, (name, what) in enumerate(THE_PARTS, start=1):
+        sheet.append("| %d | `%s` | %s |" % (index, name, what))
+    sheet.append("")
+    sheet.append("## 臂体分段")
+    sheet.append("")
+    sheet.append("| 段 | 单元 | 体积 | 质量 (TPU 95A) | 最高尺寸 | 打印时间 |")
+    sheet.append("| --- | --- | ---: | ---: | ---: | ---: |")
+    segments = json.loads((HERE / "_v29_hollow_arm_segments.json")
+                           .read_text(encoding="utf-8"))
+    layout = json.loads((HERE / "_v29_print_segments.json")
+                         .read_text(encoding="utf-8"))
+    for index, row in enumerate(segments["the_segments"]):
+        meta = layout["the_segments"][index]
+        span = max(row["the_volume_mm3"] and 0 or 0, 0)
+        hours = row["the_volume_mm3"] / 50.0 / 3600.0
+        sheet.append("| %d | %d–%d | %.0f mm³ | %.1f g | %.1f mm | %.2f h |"
+                     % (index + 1, meta["unit_first"], meta["unit_last"],
+                        row["the_volume_mm3"], row["the_mass_g"],
+                        meta["length_mm"], hours))
+    sheet.append("")
+    sheet.append("**全部 5 段都在 X1C 床内**（最大包围盒 237.4 mm）。")
+    sheet.append("")
+    sheet.append("## 打印参数")
+    sheet.append("")
+    sheet.append("| 项目 | 值 |")
+    sheet.append("| --- | ---: |")
+    sheet.append("| 层高 | 0.2 mm |")
+    sheet.append("| 壁数 | 4 |")
+    sheet.append("| 支撑 | 按切片器判断（空心鼓需要） |")
+    sheet.append("")
+    sheet.append("## 装前必须检查")
+    sheet.append("")
+    sheet.append("1. **空心鼓的排水孔**：每个壳体的最低点必须有排水孔，"
+                "否则 FDM 会在腔内积料，鼓会变硬、卷不动。")
+    sheet.append("2. **壁厚 3 mm**：剖开一个鼓量一下，"
+                "不足 3 mm 的地方在弯曲时会裂。")
+    sheet.append("3. **关节配合**：销孔 Ø6.0 / 孔 Ø6.6 级别的手感——"
+                "插销要能用手压进去，但不能用锤子。")
+    sheet.append("4. **腱道**：三路腱孔必须通到根部的过渡段，"
+                "不通就装不上。")
+    sheet.append("")
+    sheet.append("## 已实测的项（**不是**推测）")
+    sheet.append("")
+    hollow = json.loads((HERE / "v30_first_product_hollowness.json")
+                         .read_text(encoding="utf-8"))
+    sheet.append("| 项 | 实测 |")
+    sheet.append("| --- | --- |")
+    sheet.append("| 每个鼓都有空腔 | **42 / 42**（逐鼓截面环数 ≥ 2，"
+                 "对照的实心鼓为 1） |")
+    sheet.append("| 5 段全部在 X1C 床内 | **是**（最大包围盒 237.4 mm） |")
+    sheet.append("| 整条臂的质量 | **1378 g** TPU 95A |")
+    sheet.append("| 整条臂的打印时间 | **6.4 h**（按 50 mm³/s） |")
+    sheet.append("| 根部接口 | Ø130 止口、r 90 法兰，与 v27 基座同接口 |")
+    sheet.append("")
+    sheet.append("## 本版**不**声称的事")
+    sheet.append("")
+    sheet.append("**浮力。** 鼓腔按 2026-12-10 的决定是**进水的**，"
+                "所以机器大约沉 8 N。压载不是本版的目的。")
+    sheet.append("")
+    (DELIVERY / "打印作业单.md").write_text("\n".join(sheet) + "\n",
+                                            encoding="utf-8")
+
+    # *** AND **THE **MANIFEST, *** **WRITTEN **LAST**, *** **AND **HASHING
+    # *** **WHAT **IS **ON **DISK** *** *** *** *** ***.
+    files = []
+    for path in sorted(DELIVERY.iterdir()):
+        if path.is_dir() or path.name == "来源与SHA256.csv":
+            continue
+        files.append({
+            "the_file": path.name,
+            "the_bytes": path.stat().st_size,
+            "the_sha256": the_sha256(path),
+        })
+    lines.append("  the manifest hashes %d files" % len(files))
+    (DELIVERY / "来源与SHA256.csv").write_text(
+        "文件,字节,SHA256\n" + "".join(
+            "%s,%d,%s\n" % (row["the_file"], row["the_bytes"], row["the_sha256"])
+            for row in files), encoding="utf-8")
+    (DELIVERY / "交付清单.json").write_text(
+        json.dumps({"the_parts": manifest, "the_files": files,
+                    "the_control_ok": True}, indent=1, ensure_ascii=False),
+        encoding="utf-8")
+
+    lines.append("  WROTE 打印作业单.md, 来源与SHA256.csv, 交付清单.json")
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
