@@ -26,8 +26,35 @@ if str(HERE) not in sys.path:
 
 
 def the_write(name: str, payload: dict) -> Path:
-    """THE **ARTEFACT, *** **WRITTEN **WITH **ITS **CONTROL** *** *** *** *** ***."""
+    """THE **ARTEFACT, *** **WRITTEN **WITH **ITS **CONTROL** *** *** *** *** ***.
+
+    *** AND **THE **VOID **GUARD**: *** **A **SUPERSEDED **ARTEFACT **IS
+    *** **VOID, *** **NOT **DELETED** *** **-- **AND **THE **VOID **MARK **IS
+    *** **THE **ONLY **RECORD **OF **WHAT **REPLACED **IT** *** *** *** *** ***.
+
+    *** AND **SO **IF **THE **ARTEFACT **ON **DISK **IS **ALREADY **VOID**,
+    *** **THE **NEW **PAYLOAD **MUST **NOT **SILENCE **IT** *** **-- **AND
+    *** **A **PLAIN **RE-RUN **OF **A **VOIDED **CHECK **ERASES **THE
+    *** **MARK**, *** **AND **THEN **THE **TRACKER **CANNOT **TELL **THAT
+    *** **THE **CHECK **WAS **SUPERSEDED** *** **AND **MAY **COUNT **IT **AS
+    *** **COVERED** *** *** *** *** ***.
+
+    *** AND **THE **GUARD **IS **ON **THE **WRITE**, *** **AND **NOT **ON
+    *** **THE **CALLER**, *** **BECAUSE **THE **CALLER **IS **THE **THING
+    *** **THAT **FORGOT** *** *** *** *** ***.
+    """
     target = HERE / name
+    if target.exists():
+        try:
+            old = json.loads(target.read_text(encoding="utf-8"))
+        except Exception:
+            old = {}
+        if isinstance(old, dict) and old.get("the_void"):
+            merged = dict(payload)
+            merged["the_void"] = True
+            merged["the_void_reason"] = old.get("the_void_reason")
+            merged["the_void_by"] = old.get("the_void_by")
+            payload = merged
     target.write_text(json.dumps(payload, indent=1, ensure_ascii=False,
                                  default=float), encoding="utf-8")
     return target

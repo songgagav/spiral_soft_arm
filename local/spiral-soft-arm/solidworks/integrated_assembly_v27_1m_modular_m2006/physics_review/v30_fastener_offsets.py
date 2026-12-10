@@ -109,7 +109,19 @@ def _the_angular_half_width() -> float:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **VOID **GUARD** *** *** *** *** ***.
+    import v30_artefact_guard as the_guard
+    the_guard.the_refuse_if_void("v30_fastener_offsets.json")
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **CHAMBER
+    # *** **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132**, *** **THE
+    # *** **FASTENER's **TANGENT **OFFSET **IS **±25 mm **INSTEAD **OF
+    # *** **±35 mm**, *** **AND **THE **MIDDLE **TWO **FASTENER **ROWS **ARE
+    # *** **CARRIED **BY **THE **WALL** *** **-- **AND **A **CHECK **THAT
+    # *** **BUILDS **ITS **GEOMETRY **FROM **THE **DEFAULT **CONTRACT **IS
+    # *** **MEASURING **A **MACHINE **THAT **DOES **NOT **SHIP** *** **-- **SEE
+    # *** [[a-check-that-measures-zero-positions-is-not-a-check]] *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
 
     import generate_v27_assembly as gen

@@ -533,6 +533,13 @@ def _the_contract(name):
 
 
 def main() -> int:
+    # *** AND **THE **VOID **GUARD**: *** **A **SUPERSEDED **CHECK **MUST
+    # *** **NOT **BE **RUN**, *** **FOR **ITS **LAW **IS **THE **ONE **THAT
+    # *** **WAS **REPLACED** *** **-- **AND **A **PLAIN **RE-RUN **ERASES
+    # *** **THE **VOID **MARK**, *** **AND **THEN **THE **TRACKER **CANNOT
+    # *** **TELL **THAT **THE **CHECK **WAS **SUPERSEDED** *** *** *** *** ***.
+    import v30_artefact_guard as the_guard
+    the_guard.the_refuse_if_void("v30_fastener_receiver.json")
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="v27",

@@ -76,6 +76,13 @@ def _the_clash(shape, boss_shape) -> float:
 
 
 def main() -> int:
+    # *** AND **THE **VOID **GUARD**: *** **A **SUPERSEDED **CHECK **MUST
+    # *** **NOT **BE **RUN**, *** **FOR **ITS **LAW **IS **THE **ONE **THAT
+    # *** **WAS **REPLACED** *** **-- **AND **A **PLAIN **RE-RUN **ERASES
+    # *** **THE **VOID **MARK**, *** **AND **THEN **THE **TRACKER **CANNOT
+    # *** **TELL **THAT **THE **CHECK **WAS **SUPERSEDED** *** *** *** *** ***.
+    import v30_artefact_guard as the_guard
+    the_guard.the_refuse_if_void("v30_inner_boss_sweep.json")
     contract = mct.load_contract()
     cover = root_cover.build_root_cover(contract)
 

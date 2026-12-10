@@ -1,0 +1,207 @@
+{
+  "the_wall_mm": [
+    138.0,
+    142.0
+  ],
+  "the_superseded_wall_mm": [
+    128.0,
+    132.0
+  ],
+  "the_rows": [
+    {
+      "the_check": "v30_arm_configurations",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_axis_profile",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_blind_tap",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_boss_axes",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_boss_wall_overlap",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_clash_shifts",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_fastener_azimuth",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_fastener_offsets",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_inner_boss_sweep",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_m2006_mount",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_m3508_integration",
+      "the_uses_the_default_contract": false,
+      "the_stale_wall_radii": [
+        128
+      ],
+      "the_has_artefact": false
+    },
+    {
+      "the_check": "v30_middle_row_profile",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_motor_boundary",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_motor_chamber_redesign",
+      "the_uses_the_default_contract": false,
+      "the_stale_wall_radii": [
+        128,
+        132
+      ],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_motor_phase",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_occ_interference_join",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": false
+    },
+    {
+      "the_check": "v30_offset_sweep",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_panel_location_check",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_printable_base",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_radial_intervals",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_rail_backing",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_rail_dovetail",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_rail_section",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_ray_reconcile",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_ring_tension",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_screw_path",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_seam_plan",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_shift_verified",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_split_joint",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_sw_hardware_feasibility_report",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    }
+  ],
+  "the_n_on_the_default_contract": 28,
+  "the_n_with_a_stale_radius": 2,
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "28 check(s) build their geometry from the default contract",
+    "2 check(s) carry a hardcoded v27 wall radius"
+  ],
+  "the_verdict_ok": true,
+  "the_ok": true
+}
