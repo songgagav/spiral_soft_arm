@@ -148,5 +148,8 @@
   "the_wall_inner_r": 138.0,
   "the_wall_outer_r": 142.0,
   "the_n_clashing": 0,
-  "the_control_ok": true
+  "the_control_ok": true,
+  "the_problems": [],
+  "the_ok": true,
+  "the_n_problems": 0
 }

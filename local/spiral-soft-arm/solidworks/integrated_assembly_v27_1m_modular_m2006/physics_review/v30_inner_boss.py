@@ -127,7 +127,20 @@ def _the_circumferential_distance(a: float, b: float) -> float:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **CONTRACT **MUST **BE **THE **v30's**: *** **THE
+    # *** **FASTENER's **TANGENTIAL **OFFSET **IS **25.0 mm **IN **THE **v30**
+    # *** **AND **NOT **0 **IN **THE **v27**, *** **AND **THE **BOSS **MOVES
+    # *** **WITH **THE **OFFSET** *** **-- **SO **THE **FIRST **VERSION **OF
+    # *** **THIS **MODULE **LOADED **THE **DEFAULT **v27 **CONTRACT **AND
+    # *** **MEASURED **A **MACHINE **THAT **IS **NOT **THE **ONE **THAT
+    # *** **SHIPS** *** **-- **AND **IT **REPORTED **SIX **COLLISIONS **ON
+    # *** **IT** *** *** *** *** ***.
+    # *** AND **THE **SWEEP **THAT **FOUND **THE **CLEARED **BAND**
+    # *** (**`v30_offset_sweep_v30.py`**) *** **ALREADY **USED **THE **v30
+    # *** **CONTRACT**, *** **AND **IT **SAID **THE **BAND **10…32 mm **IS
+    # *** **CLEAR** *** **-- **AND **25.0 mm **IS **IN **THAT **BAND** *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
 
     import generate_v27_assembly as gen
@@ -137,12 +150,26 @@ def main() -> int:
     by_row: dict[float, list[dict[str, Any]]] = {}
     for boss in bosses:
         by_row.setdefault(boss["the_row_z_mm"], []).append(boss)
-
     results = []
     for z in THE_ROWS:
-        band = by_row[z]
+        band = by_row.get(z, [])
         print()
         print("=== THE ROW AT z = %+7.1f ===" % z)
+        # *** AND **A **ROW **WITH **NO **BOSS **IN **IT **IS **NOT **A **ROW
+        # *** **THAT **PASSED**: *** **UNDER **THE **v30 **CONTRACT **THE
+        # *** **WALL **CARRIES **THESE **ROWS**, *** **SO **THE **COVER's
+        # *** **LIST **IS **EMPTY **AT **THEM** *** **-- **AND **THE **FIRST
+        # *** **VERSION **OF **THIS **MODULE **CRASHED **ON **THE **MISSING
+        # *** **KEY**, *** **WHICH **IS **THE **HONEST **OUTCOME** *** **-- **AND
+        # *** **THE **BOSSES **THAT **THE **MACHINE **ACTUALLY **BUILT **ARE
+        # *** **MEASURED **BY **`v30_machine_nut_boss.py`** *** **-- **AND
+        # *** **THIS **MODULE **IS **THE **v27's **SCHEME **A**: *** **THE
+        # *** **PANEL's **OWN **BOSS**, *** **AT **THE **v27's **±35 mm
+        # *** **OFFSET** *** *** *** *** ***.
+        if not band:
+            print("  (the cover's own list has no boss in this row -- the "
+                  "wall carries it under the v30's scheme B)")
+            continue
         motors = _the_motor_spans(assembly, z)
         for motor in motors:
             print("  the motor %-20s centred at %6.1f deg, it spans %.1f "
@@ -303,6 +330,42 @@ def main() -> int:
     out["the_problems"] = problems
     out["the_ok"] = (not problems)
     out["the_n_problems"] = len(problems)
+    # *** AND **A **CHECK **THAT **MEASURED **NOTHING **IS **NOT **A **PASS**
+    # *** *** *** *** ***.
+    # *** AND **UNDER **THE **v30 **CONTRACT **THIS **MODULE **MEASURES
+    # *** **NOTHING**: *** **THE **WALL **CARRIES **THE **MIDDLE **ROWS**
+    # *** **(SCHEME **B)**, *** **SO **THE **COVER's **OWN **BOSS **LIST **IS
+    # *** **EMPTY **AT **THEM** *** **-- **AND **THIS **MODULE **IS **THE
+    # *** **v27's **SCHEME **A** *** **-- **AND **THE **BOSSES **THE
+    # *** **MACHINE **ACTUALLY **BUILT **ARE **MEASURED **BY
+    # *** **`v30_machine_nut_boss.py`**, *** **WHICH **IS **CHECK **1d** *** *** *** *** ***.
+    if total == 0:
+        print()
+        print("*** THIS CHECK MEASURED **ZERO **POSITIONS** ***")
+        print("    The wall carries the middle rows under the v30's scheme B,")
+        print("    so the cover's own boss list is empty there. This module")
+        print("    measures SCHEME A -- the panel's own boss -- and under the")
+        print("    v30's contract there is nothing of it to measure.")
+        print("    THE BOSSES THE MACHINE ACTUALLY BUILT ARE MEASURED BY")
+        print("    v30_machine_nut_boss.py (CHECK 1d).")
+        out["the_void"] = True
+        out["the_void_reason"] = (
+            "*** SCHEME **A** **IS **SUPERSEDED **BY **SCHEME **B**: *** THE "
+            "v30's **CONTRACT **GIVES **THE **MIDDLE **TWO **ROWS **TO **THE "
+            "CHAMBER **WALL**, *** SO **THE **COVER's **OWN **BOSS **LIST **IS "
+            "EMPTY **AT **THEM** *** **-- **AND **THE **FIRST **VERSION **OF "
+            "THIS **MODULE **LOADED **THE **v27's **CONTRACT **AND **REPORTED "
+            "**'6 **COLLISIONS'** **ON **A **MACHINE **THAT **IS **NOT **THE "
+            "ONE **THAT **SHIPS** *** **-- **AND **A **CHECK **THAT **PASSES "
+            "**ON **ZERO **POSITIONS **IS **NOT **A **CHECK** *** *** *** *** ***.")
+        out["the_void_by"] = "v30_machine_nut_boss.json"
+        out["the_ok"] = False
+        out_file = HERE / "v30_inner_boss.json"
+        out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
+        print()
+        print("WROTE %s  (VOID)" % out_file)
+        return 1
     # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **THE **LEVER
     # *** **IS **THE **BOSS's **OWN **OUTER **DIAMETER**: *** **A **WIDER
     # *** **BOSS **REACHES **FURTHER **IN**, *** **SO **IT **MUST **COLLIDE

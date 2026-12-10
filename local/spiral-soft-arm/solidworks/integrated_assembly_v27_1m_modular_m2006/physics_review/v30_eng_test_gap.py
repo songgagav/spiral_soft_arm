@@ -73,10 +73,14 @@ THE_CHECKS = [
     # *** AND **THE **MACHINE-side **NUT **BOSS**: *** **IT **STANDS **ON
     # *** **THE **WALL's **INNER **FACE**, *** **WHERE **THE **MOTORS **ARE**
     # *** *** *** *** ***.
+    # *** AND **THIS **IS **THE **ONE **THAT **MEASURES **THE **BOSSES **THE
+    # *** **MACHINE **ACTUALLY **BUILT** *** **-- **AND **THE **FIRST
+    # *** **VERSION **OF **THAT **MODULE **MEASURED **ZERO **POSITIONS **AND
+    # *** **CALLED **IT **A **PASS** *** *** *** *** ***.
     ("1d the inner nut boss clears the motors",
      "the machine-side boss against the three motors, on every position of "
      "both wall-carried rows, by a real solid intersection",
-     ["v30_inner_boss.json"], "v30_inner_boss"),
+     ["v30_machine_nut_boss.json"], "v30_machine_nut_boss"),
     ("2  the cross pin's anti-pullout", "the joint's lock: the flange",
      ["v30_eng_fasteners.json"], "v30_eng_fasteners"),
     ("3  the CNC fit tolerances", "the flats, the register and the taper",

@@ -172,10 +172,34 @@ def main() -> int:
     print("=== THE BOSS AT EVERY MIDDLE-ROW POSITION ===")
     results = []
     n_clash = 0
+    # *** AND **THE **POSITIONS **MUST **BE **THE **ONES **THE **MACHINE
+    # *** **ACTUALLY **BUILT**, *** **NOT **THE **COVER's **LIST** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **MODULE **TOOK **THEM
+    # *** **FROM **`cover.nut_bosses`**, *** **AND **UNDER **THE **v30
+    # *** **CONTRACT **THAT **LIST **IS **EMPTY **AT **THE **WALL's **ROWS**
+    # *** **-- **BECAUSE **THE **WALL **CARRIES **THOSE **ROWS **AND **THE
+    # *** **BOSSES **ARE **BUILT **INTO **THE **MACHINE** *** **-- **SO **THE
+    # *** **MODULE **MEASURED **ZERO **POSITIONS **AND **REPORTED **"0
+    # *** **CLASHES, **PASSES"** *** **-- **AND **A **CHECK **THAT **PASSES
+    # *** **ON **ZERO **POSITIONS **IS **NOT **A **CHECK** *** *** *** *** ***.
+    # *** AND **SO **THE **WALL's **OWN **BOSS **LIST **IS **THE **SOURCE**
+    # *** **NOW** *** *** *** *** ***.
+    _wall_bosses = list(getattr(cover, "wall_fastener_axes", []) or [])
+    _the_positions = []
     for boss in cover.nut_bosses:
         if boss["the_row_z_mm"] not in THE_WALL_ROWS:
             continue
-        axis_point = boss["the_axis_point"]
+        _the_positions.append(boss)
+    if not _the_positions and _wall_bosses:
+        print("  (the cover's own list has no boss at the wall's rows -- "
+              "the wall carries them, so the machine's list is used)")
+        for entry in _wall_bosses:
+            _the_positions.append(entry)
+    for boss in _the_positions:
+        axis_point = boss.get("the_axis_point")
+        if axis_point is None:
+            axis_point = (boss.get("the_x_mm", 0.0), boss.get("the_y_mm", 0.0),
+                          boss.get("the_row_z_mm", 0.0))
         azimuth = math.degrees(math.atan2(axis_point[1], axis_point[0]))
         shape = _the_boss(None, azimuth, axis_point[2], wall_inner,
                           wall_outer)
@@ -190,13 +214,20 @@ def main() -> int:
         if volume > 1.0e-6:
             n_clash += 1
         print("  z %+7.1f  %-28s az %+7.1f  the clash %8.2f mm3  %s"
-              % (boss["the_row_z_mm"], boss["the_panel"], azimuth, volume,
-                 "*** CLASH" if volume > 1.0e-6 else "clear"))
+              % (boss["the_row_z_mm"], boss.get("the_panel", "?"), azimuth,
+                 volume, "*** CLASH" if volume > 1.0e-6 else "clear"))
         results.append({"the_row_z_mm": boss["the_row_z_mm"],
-                        "the_panel": boss["the_panel"],
+                        "the_panel": boss.get("the_panel", "?"),
                         "the_azimuth_deg": round(azimuth, 1),
                         "the_clash_mm3": round(volume, 3)})
     print()
+    # *** AND **A **CHECK **ON **ZERO **POSITIONS **IS **NOT **A **CHECK** *** *** *** *** ***.
+    if not results:
+        raise RuntimeError(
+            "*** THE CHECK MEASURED **ZERO **POSITIONS**: *** the wall's rows "
+            "have no boss to measure, so '0 clashes' would be a vacuous "
+            "pass ***")
+    print("  the positions measured: %d" % len(results))
 
     print("=== THE VERDICT ===")
     print("  %d of %d positions clash with a motor"
@@ -234,6 +265,32 @@ def main() -> int:
            "the_wall_outer_r": wall_outer,
            "the_n_clashing": n_clash,
            "the_control_ok": control_ok}
+    # *** AND **THE **VERDICT **AS **A **NUMBER **THE **TRACKER **CAN
+    # *** **READ**: *** **THE **EXIT **CODE **ALREADY **SAID **WHETHER
+    # *** **THERE **IS **A **CLASH**, *** **BUT **A **READER **WHO **OPENS
+    # *** **THE **JSON **COULD **NOT **SEE **IT** *** **-- **AND **AN
+    # *** **ARTEFACT **THAT **DOES **NOT **CARRY **ITS **OWN **VERDICT **IS
+    # *** **A **MEASUREMENT **WITHOUT **A **CONCLUSION** *** *** *** *** ***.
+    problems = []
+    for pos in results:
+        volume = pos.get("the_clash_mm3", 0.0)
+        if volume and volume > 1.0e-6:
+            problems.append(
+                "the row at z %+.1f, %+.1f deg: the boss clashes by "
+                "%.2f mm3" % (pos.get("the_row_z_mm", 0.0),
+                               pos.get("the_azimuth_deg", 0.0), volume))
+    out["the_problems"] = problems
+    out["the_ok"] = (n_clash == 0) and control_ok
+    out["the_n_problems"] = len(problems)
+    if problems:
+        print()
+        print("*** THE VERDICT: FAILS -- %d clash(es):" % len(problems))
+        for p in problems:
+            print("    - %s" % p)
+    else:
+        print()
+        print("*** THE VERDICT: PASSES -- all %d bosses clear every motor"
+              % len(results))
     out_file = HERE / "v30_machine_nut_boss.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")
