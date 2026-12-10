@@ -100,6 +100,10 @@ THE_CHECKS = [
      "the tendon tension's own friction profile, over every station, "
      "through the repo's own drive chain",
      ["v30_eng_travel_current.json"], "v30_eng_travel_current"),
+    ("25 the cable's friction, measured end to end",
+     "the energy account from the spool to the arm, and the law that "
+     "the cable is tensioned exactly to the arm's need",
+     ["v30_eng_cable_friction.json"], "v30_eng_cable_friction"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

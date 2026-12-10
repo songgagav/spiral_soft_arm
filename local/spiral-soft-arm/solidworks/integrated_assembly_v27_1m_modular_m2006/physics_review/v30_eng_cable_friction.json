@@ -1,0 +1,444 @@
+{
+ "the_rows": [
+  {
+   "the_unit": 0,
+   "the_x_mm": 1.45,
+   "the_slide_mm": 0.786,
+   "the_t_in_n": 4.1431,
+   "the_t_out_n": 3.8908,
+   "the_friction_j": 0.000198,
+   "the_joint_strain_j": 0.001529,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 1,
+   "the_x_mm": 4.68,
+   "the_slide_mm": 0.8507,
+   "the_t_in_n": 4.4118,
+   "the_t_out_n": 4.1431,
+   "the_friction_j": 0.000229,
+   "the_joint_strain_j": 0.001762,
+   "the_net_on_the_joint_j": -0.0
+  },
+  {
+   "the_unit": 2,
+   "the_x_mm": 8.18,
+   "the_slide_mm": 0.9209,
+   "the_t_in_n": 4.6978,
+   "the_t_out_n": 4.4118,
+   "the_friction_j": 0.000263,
+   "the_joint_strain_j": 0.002031,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 3,
+   "the_x_mm": 11.97,
+   "the_slide_mm": 0.9969,
+   "the_t_in_n": 5.0025,
+   "the_t_out_n": 4.6978,
+   "the_friction_j": 0.000304,
+   "the_joint_strain_j": 0.002342,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 4,
+   "the_x_mm": 16.08,
+   "the_slide_mm": 1.0795,
+   "the_t_in_n": 5.3269,
+   "the_t_out_n": 5.0025,
+   "the_friction_j": 0.00035,
+   "the_joint_strain_j": 0.0027,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 5,
+   "the_x_mm": 20.54,
+   "the_slide_mm": 1.1691,
+   "the_t_in_n": 5.6723,
+   "the_t_out_n": 5.3269,
+   "the_friction_j": 0.000404,
+   "the_joint_strain_j": 0.003114,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 6,
+   "the_x_mm": 25.37,
+   "the_slide_mm": 1.2663,
+   "the_t_in_n": 6.0402,
+   "the_t_out_n": 5.6723,
+   "the_friction_j": 0.000466,
+   "the_joint_strain_j": 0.003592,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 7,
+   "the_x_mm": 30.6,
+   "the_slide_mm": 1.3719,
+   "the_t_in_n": 6.4319,
+   "the_t_out_n": 6.0402,
+   "the_friction_j": 0.000537,
+   "the_joint_strain_j": 0.004143,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 8,
+   "the_x_mm": 36.27,
+   "the_slide_mm": 1.4866,
+   "the_t_in_n": 6.8489,
+   "the_t_out_n": 6.4319,
+   "the_friction_j": 0.00062,
+   "the_joint_strain_j": 0.004781,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 9,
+   "the_x_mm": 42.41,
+   "the_slide_mm": 1.6113,
+   "the_t_in_n": 7.2931,
+   "the_t_out_n": 6.8489,
+   "the_friction_j": 0.000716,
+   "the_joint_strain_j": 0.005518,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 10,
+   "the_x_mm": 49.06,
+   "the_slide_mm": 1.7468,
+   "the_t_in_n": 7.766,
+   "the_t_out_n": 7.2931,
+   "the_friction_j": 0.000826,
+   "the_joint_strain_j": 0.00637,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 11,
+   "the_x_mm": 56.26,
+   "the_slide_mm": 1.8943,
+   "the_t_in_n": 8.2696,
+   "the_t_out_n": 7.766,
+   "the_friction_j": 0.000954,
+   "the_joint_strain_j": 0.007355,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 12,
+   "the_x_mm": 64.05,
+   "the_slide_mm": 2.0547,
+   "the_t_in_n": 8.8059,
+   "the_t_out_n": 8.2696,
+   "the_friction_j": 0.001102,
+   "the_joint_strain_j": 0.008496,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 13,
+   "the_x_mm": 72.48,
+   "the_slide_mm": 2.2293,
+   "the_t_in_n": 9.3769,
+   "the_t_out_n": 8.8059,
+   "the_friction_j": 0.001273,
+   "the_joint_strain_j": 0.009816,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 14,
+   "the_x_mm": 81.61,
+   "the_slide_mm": 2.4196,
+   "the_t_in_n": 9.985,
+   "the_t_out_n": 9.3769,
+   "the_friction_j": 0.001471,
+   "the_joint_strain_j": 0.011344,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 15,
+   "the_x_mm": 91.48,
+   "the_slide_mm": 2.6271,
+   "the_t_in_n": 10.6325,
+   "the_t_out_n": 9.985,
+   "the_friction_j": 0.001701,
+   "the_joint_strain_j": 0.013116,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 16,
+   "the_x_mm": 102.17,
+   "the_slide_mm": 2.8533,
+   "the_t_in_n": 11.322,
+   "the_t_out_n": 10.6325,
+   "the_friction_j": 0.001967,
+   "the_joint_strain_j": 0.015169,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 17,
+   "the_x_mm": 113.73,
+   "the_slide_mm": 3.1002,
+   "the_t_in_n": 12.0562,
+   "the_t_out_n": 11.322,
+   "the_friction_j": 0.002276,
+   "the_joint_strain_j": 0.01755,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 18,
+   "the_x_mm": 126.23,
+   "the_slide_mm": 3.3699,
+   "the_t_in_n": 12.8381,
+   "the_t_out_n": 12.0562,
+   "the_friction_j": 0.002635,
+   "the_joint_strain_j": 0.020314,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 19,
+   "the_x_mm": 139.76,
+   "the_slide_mm": 3.6647,
+   "the_t_in_n": 13.6706,
+   "the_t_out_n": 12.8381,
+   "the_friction_j": 0.003051,
+   "the_joint_strain_j": 0.023524,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 20,
+   "the_x_mm": 154.39,
+   "the_slide_mm": 3.9871,
+   "the_t_in_n": 14.5571,
+   "the_t_out_n": 13.6706,
+   "the_friction_j": 0.003535,
+   "the_joint_strain_j": 0.027253,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 21,
+   "the_x_mm": 170.22,
+   "the_slide_mm": 4.3401,
+   "the_t_in_n": 15.5011,
+   "the_t_out_n": 14.5571,
+   "the_friction_j": 0.004097,
+   "the_joint_strain_j": 0.03159,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 22,
+   "the_x_mm": 187.34,
+   "the_slide_mm": 4.7269,
+   "the_t_in_n": 16.5063,
+   "the_t_out_n": 15.5011,
+   "the_friction_j": 0.004752,
+   "the_joint_strain_j": 0.036636,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 23,
+   "the_x_mm": 205.85,
+   "the_slide_mm": 5.1511,
+   "the_t_in_n": 17.5767,
+   "the_t_out_n": 16.5063,
+   "the_friction_j": 0.005514,
+   "the_joint_strain_j": 0.042513,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 24,
+   "the_x_mm": 225.86,
+   "the_slide_mm": 5.6168,
+   "the_t_in_n": 18.7165,
+   "the_t_out_n": 17.5767,
+   "the_friction_j": 0.006402,
+   "the_joint_strain_j": 0.049362,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 25,
+   "the_x_mm": 247.5,
+   "the_slide_mm": 6.1285,
+   "the_t_in_n": 19.9302,
+   "the_t_out_n": 18.7165,
+   "the_friction_j": 0.007438,
+   "the_joint_strain_j": 0.057352,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 26,
+   "the_x_mm": 270.91,
+   "the_slide_mm": 6.6914,
+   "the_t_in_n": 21.2226,
+   "the_t_out_n": 19.9302,
+   "the_friction_j": 0.008648,
+   "the_joint_strain_j": 0.06668,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 27,
+   "the_x_mm": 296.21,
+   "the_slide_mm": 7.3112,
+   "the_t_in_n": 22.5989,
+   "the_t_out_n": 21.2226,
+   "the_friction_j": 0.010062,
+   "the_joint_strain_j": 0.077582,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 28,
+   "the_x_mm": 323.56,
+   "the_slide_mm": 7.9946,
+   "the_t_in_n": 24.0644,
+   "the_t_out_n": 22.5989,
+   "the_friction_j": 0.011716,
+   "the_joint_strain_j": 0.090335,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 29,
+   "the_x_mm": 353.14,
+   "the_slide_mm": 8.7489,
+   "the_t_in_n": 25.6249,
+   "the_t_out_n": 24.0644,
+   "the_friction_j": 0.013653,
+   "the_joint_strain_j": 0.105269,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 30,
+   "the_x_mm": 385.11,
+   "the_slide_mm": 9.5825,
+   "the_t_in_n": 27.2866,
+   "the_t_out_n": 25.6249,
+   "the_friction_j": 0.015923,
+   "the_joint_strain_j": 0.122776,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 31,
+   "the_x_mm": 419.68,
+   "the_slide_mm": 10.5049,
+   "the_t_in_n": 29.0561,
+   "the_t_out_n": 27.2866,
+   "the_friction_j": 0.018588,
+   "the_joint_strain_j": 0.143322,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 32,
+   "the_x_mm": 457.05,
+   "the_slide_mm": 11.5269,
+   "the_t_in_n": 30.9403,
+   "the_t_out_n": 29.0561,
+   "the_friction_j": 0.021719,
+   "the_joint_strain_j": 0.167463,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 33,
+   "the_x_mm": 497.44,
+   "the_slide_mm": 12.6607,
+   "the_t_in_n": 32.9467,
+   "the_t_out_n": 30.9403,
+   "the_friction_j": 0.025402,
+   "the_joint_strain_j": 0.195863,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 34,
+   "the_x_mm": 541.1,
+   "the_slide_mm": 13.9203,
+   "the_t_in_n": 35.0832,
+   "the_t_out_n": 32.9467,
+   "the_friction_j": 0.029741,
+   "the_joint_strain_j": 0.229314,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 35,
+   "the_x_mm": 588.3,
+   "the_slide_mm": 15.3216,
+   "the_t_in_n": 37.3583,
+   "the_t_out_n": 35.0832,
+   "the_friction_j": 0.034858,
+   "the_joint_strain_j": 0.268766,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 36,
+   "the_x_mm": 639.32,
+   "the_slide_mm": 16.8828,
+   "the_t_in_n": 39.7809,
+   "the_t_out_n": 37.3583,
+   "the_friction_j": 0.0409,
+   "the_joint_strain_j": 0.315357,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 37,
+   "the_x_mm": 694.46,
+   "the_slide_mm": 18.6247,
+   "the_t_in_n": 42.3606,
+   "the_t_out_n": 39.7809,
+   "the_friction_j": 0.048046,
+   "the_joint_strain_j": 0.370453,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 38,
+   "the_x_mm": 754.07,
+   "the_slide_mm": 20.571,
+   "the_t_in_n": 45.1076,
+   "the_t_out_n": 42.3606,
+   "the_friction_j": 0.056508,
+   "the_joint_strain_j": 0.435699,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 39,
+   "the_x_mm": 818.49,
+   "the_slide_mm": 22.7489,
+   "the_t_in_n": 48.0327,
+   "the_t_out_n": 45.1076,
+   "the_friction_j": 0.066543,
+   "the_joint_strain_j": 0.513074,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 40,
+   "the_x_mm": 888.12,
+   "the_slide_mm": 25.1897,
+   "the_t_in_n": 51.1475,
+   "the_t_out_n": 48.0327,
+   "the_friction_j": 0.078461,
+   "the_joint_strain_j": 0.604965,
+   "the_net_on_the_joint_j": 0.0
+  },
+  {
+   "the_unit": 41,
+   "the_x_mm": 963.38,
+   "the_slide_mm": 27.9292,
+   "the_t_in_n": 51.1475,
+   "the_t_out_n": 51.1475,
+   "the_friction_j": 0.0,
+   "the_joint_strain_j": 0.0,
+   "the_net_on_the_joint_j": 0.0
+  }
+ ],
+ "the_motors": [
+  {
+   "the_motor": "M2006 P36",
+   "the_motor_work_j": 16275.904,
+   "the_friction_share_percent": 3.28
+  },
+  {
+   "the_motor": "M3508 P19",
+   "the_motor_work_j": 16275.904,
+   "the_friction_share_percent": 3.28
+  }
+ ],
+ "the_input_j": 12.86272,
+ "the_friction_j": 0.533851,
+ "the_friction_percent": 4.15,
+ "the_strain_j": 4.116186,
+ "the_worst_net_j": 0.0,
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}
