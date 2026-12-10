@@ -124,7 +124,21 @@ def _the_contacts(first: cq.Shape, second: cq.Shape) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT**, *** **NOT **THE **v27's** *** **-- **THE
+    # *** **v30 **MOVES **THE **FASTENER's **TANGENT **OFFSET **FROM **±35 mm **TO
+    # *** **±25 mm** *** **AND **GIVES **THE **MIDDLE **TWO **ROWS **TO **THE
+    # *** **CHAMBER **WALL** *** **-- **AND **THE **COVER **IS **A **DIFFERENT
+    # *** **PART **UNDER **THE **TWO**: *** **48 **PANEL-SIDE **BOSSES **AGAINST
+    # *** **24 **PANEL-SIDE **PLUS **24 **WALL-SIDE**, *** **AND **THE **v30's
+    # *** **CHAMBER **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132** *** **-- **SO
+    # *** **A **CHECK **THAT **BUILDS **THE **COVER **FROM **THE **DEFAULT
+    # *** **CONTRACT **IS **MEASURING **A **COVER **THAT **DOES **NOT **SHIP** *** *** *** *** ***.
+    # *** AND **THE **SAME **TRAP **FOUND **THE **SIX **INNER-BOSS
+    # *** **COLLISIONS**: *** **THEY **WERE **MEASURED **ON **THE **v27's
+    # *** **CONTRACT**, *** **AT **±35**, *** **AND **THE **v30 **AT **±25 **HAS
+    # *** **NONE **OF **THEM** *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
     cfg = contract.integration["root_cover"]
     print("THE PANEL EDGE GAP IN THE CONFIG = %.1f mm"
@@ -170,11 +184,28 @@ def main() -> int:
           % ("PASSES -- non-adjacent panels do not touch"
              if control_ok else "FAILS"))
 
+    # *** AND **THE **VERDICT**, *** **IN **THE **STANDARD **KEYS** *** **-- **FOR
+    # *** **THE **SAME **REASON **AS **THE **COVER's **ATTITUDE**: *** **THE
+    # *** **ARTEFACT **HAD **NO **KEY **THE **TRACKER **COULD **READ **A
+    # *** **VERDICT **FROM**, *** **SO **IT **COUNTED **AS **COVERED **BY
+    # *** **DEFAULT** *** *** *** *** ***.
+    # *** AND **THE **LAW **IS **THAT **ADJACENT **PANELS **MUST **NOT
+    # *** **INTERFERE**: *** **THEY **ARE **FITTED **ONE **AT **A **TIME,
+    # *** **AND **A **CONTACT **PATCH **BETWEEN **TWO **OF **THEM **MEANS
+    # *** **THEY **CANNOT **BOTH **BE **IN **PLACE** *** *** *** *** ***.
+    interfering = [row for row in rows if row["the_contacts"]]
+    problems = []
+    if interfering:
+        problems.append("%d adjacent panel pair(s) interfere" % len(interfering))
     out = {
         "the_edge_gap_mm": float(cfg["panel_edge_gap_mm"]),
         "the_panel_thickness_mm": float(cfg["panel_thickness_mm"]),
         "the_pairs": rows,
         "the_control_ok": control_ok,
+        "the_n_interfering": len(interfering),
+        "the_problems": problems,
+        "the_verdict_ok": (not problems),
+        "the_ok": (not problems),
     }
     out_file = HERE / "v30_panel_joint.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),

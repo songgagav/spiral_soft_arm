@@ -56,8 +56,15 @@ import model_contract as mct  # noqa: E402
 import root_cover  # noqa: E402
 
 THE_ROWS = (-84.0, -76.0)
-THE_WALL_INNER_R = 128.0
-THE_WALL_OUTER_R = 132.0
+#: THE **WALL's **RADII**, mm *** **AND **THEY **ARE **READ **OUT **OF **THE
+#: *** **CONTRACT**, *** **NOT **WRITTEN **DOWN **HERE** *** **-- **THE
+#: *** **v30's **WALL **IS **AT **r 138…142**, *** **AND **THE **v27's **WAS
+#: *** **AT **r 128…132**, *** **AND **A **HARDCODED **128 **MEASURED **A
+#: *** **WALL **THAT **DOES **NOT **EXIST** *** **-- **WHICH **IS **WHY **THE
+#: *** **NEGATIVE **CONTROL **STOPPED **FIRING **WHEN **THE **CONTRACT
+#: *** **CHANGED** *** *** *** *** ***.
+THE_WALL_INNER_R = None      # *** **SET **FROM **THE **CONTRACT** *** *** *** *** ***.
+THE_WALL_OUTER_R = None
 #: THE **SELF-TAPPER's **MINIMUM **ENGAGEMENT **IN **PLASTIC**, mm. *** **THE
 #: *** **STANDARD **FIGURE **FOR **AN **M3 **SELF-TAPPER **IS **ABOUT **6 mm**;
 #: *** **8 mm **IS **USED **HERE **TO **LEAVE **A **MARGIN**.
@@ -81,8 +88,48 @@ def _the_seam_gap(azimuth_deg: float) -> float:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT**, *** **NOT **THE **v27's** *** **-- **THE
+    # *** **v30 **MOVES **THE **FASTENER's **TANGENT **OFFSET **FROM **±35 mm **TO
+    # *** **±25 mm** *** **AND **GIVES **THE **MIDDLE **TWO **ROWS **TO **THE
+    # *** **CHAMBER **WALL** *** **-- **AND **THE **COVER **IS **A **DIFFERENT
+    # *** **PART **UNDER **THE **TWO**: *** **48 **PANEL-SIDE **BOSSES **AGAINST
+    # *** **24 **PANEL-SIDE **PLUS **24 **WALL-SIDE**, *** **AND **THE **v30's
+    # *** **CHAMBER **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132** *** **-- **SO
+    # *** **A **CHECK **THAT **BUILDS **THE **COVER **FROM **THE **DEFAULT
+    # *** **CONTRACT **IS **MEASURING **A **COVER **THAT **DOES **NOT **SHIP** *** *** *** *** ***.
+    # *** AND **THE **SAME **TRAP **FOUND **THE **SIX **INNER-BOSS
+    # *** **COLLISIONS**: *** **THEY **WERE **MEASURED **ON **THE **v27's
+    # *** **CONTRACT**, *** **AT **±35**, *** **AND **THE **v30 **AT **±25 **HAS
+    # *** **NONE **OF **THEM** *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+    # *** AND **THE **WALL's **RADII **COME **FROM **THE **CONTRACT**, *** **AND
+    # *** **NOT **FROM **A **NUMBER **TYPED **IN **THIS **FILE** *** *** *** *** ***.
+    global THE_WALL_INNER_R, THE_WALL_OUTER_R
+    THE_WALL_INNER_R = float(contract.integration["chamber_inner_radius_mm"])
+    THE_WALL_OUTER_R = float(contract.integration["chamber_outer_radius_mm"])
+    print("  the wall: r %.1f .. %.1f mm (from the contract)"
+          % (THE_WALL_INNER_R, THE_WALL_OUTER_R))
     cover = root_cover.build_root_cover(contract)
+
+    # *** AND **THE **POSITIONS **MUST **BE **THE **ONES **THE **MACHINE
+    # *** **ACTUALLY **BUILT** *** **-- **AND **THE **v30's **COVER **HAS
+    # *** **TWO **LISTS**: *** **THE **PANEL's **OWN **BOSSES **AT **z -232 **AND
+    # *** **z +60**, *** **AND **THE **WALL's **AT **z -84 **AND **z -76** *** **-- **AND
+    # *** **THE **FIRST **VERSION **OF **THIS **MODULE **TOOK **ONLY **THE
+    # *** **FIRST**, *** **SO **UNDER **THE **v30 **IT **MEASURED **ZERO **POSITIONS
+    # *** **AND **REPORTED **'EVERY **BOSS **CLEARS'** *** **-- **AND **A **CHECK
+    # *** **ON **ZERO **POSITIONS **IS **NOT **A **CHECK** *** *** *** *** ***.
+    THE_POSITIONS = [b for b in cover.nut_bosses
+                     if b["the_row_z_mm"] in THE_ROWS]
+    THE_POSITIONS += [b for b in (getattr(cover, "wall_fastener_axes", []) or [])
+                      if b.get("the_row_z_mm") in THE_ROWS]
+    print("  the positions measured: %d" % len(THE_POSITIONS))
+    if not THE_POSITIONS:
+        raise RuntimeError(
+            "*** THE CHECK MEASURED **ZERO **POSITIONS**: *** the wall's "
+            "rows have no boss to measure, so a clean verdict would be "
+            "a vacuous pass ***")
 
     import generate_v27_assembly as gen
     assembly = gen.build_v27_assembly(contract).components
@@ -101,13 +148,12 @@ def main() -> int:
     print()
 
     print("=== THE BOSS ON THE WALL's OUTER FACE, AT EVERY POSITION ===")
-    print("  (the boss stands on r 132.0 and grows OUTWARD, so it is on "
-          "the wet side)")
+    print("  (the boss stands on r %.1f and grows OUTWARD, so it is on "
+          % THE_WALL_OUTER_R)
+    print("   the wet side)")
     results = []
     all_ok = True
-    for boss in cover.nut_bosses:
-        if boss["the_row_z_mm"] not in THE_ROWS:
-            continue
+    for boss in THE_POSITIONS:
         axis_point = boss["the_axis_point"]
         outward = boss["the_axis_outward"]
         azimuth = math.degrees(math.atan2(axis_point[1], axis_point[0]))
@@ -120,7 +166,7 @@ def main() -> int:
         # *** *** *** *** *** **THE **TEST **IS **NOT **"DOES **IT **OVERLAP"**, *** **BUT
         # *** *** *** *** *** **"DOES **IT **REACH **THE **WALL's **INNER **FACE**".
         # *** *** *** *** *** **A **BOSS **OF **OD **8 **STANDING **ON **A **CYLINDER **OF
-        # *** *** *** *** *** **r 132 **HAS **ITS **INNER **EDGE **AT **r 128** *** **BY
+        # *** *** *** *** *** **r 142 **HAS **ITS **INNER **EDGE **AT **r 138** *** **BY
         # *** *** *** *** *** **GEOMETRY**, *** **AND **THAT **IS **NOT **A **BREACH** *** **-- **IT
         # *** *** *** *** *** **IS **THE **SADDLE **WHERE **THE **BOSS **MEETS **THE
         # *** *** *** *** *** **CURVED **WALL** *** *** *** *** ***.
@@ -171,9 +217,7 @@ def main() -> int:
     # a boss on the INNER face must CROSS INTO THE WET ZONE, that is,
     # it must reach past the wall's inner face
     crossed = 0
-    for boss in cover.nut_bosses:
-        if boss["the_row_z_mm"] not in THE_ROWS:
-            continue
+    for boss in THE_POSITIONS:
         axis_point = boss["the_axis_point"]
         azimuth = math.degrees(math.atan2(axis_point[1], axis_point[0]))
         base = (THE_WALL_INNER_R * math.cos(math.radians(azimuth)),

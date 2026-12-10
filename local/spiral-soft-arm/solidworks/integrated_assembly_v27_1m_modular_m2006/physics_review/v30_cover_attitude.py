@@ -145,7 +145,21 @@ def _the_cover_masses(cover) -> dict[str, Any]:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT**, *** **NOT **THE **v27's** *** **-- **THE
+    # *** **v30 **MOVES **THE **FASTENER's **TANGENT **OFFSET **FROM **±35 mm **TO
+    # *** **±25 mm** *** **AND **GIVES **THE **MIDDLE **TWO **ROWS **TO **THE
+    # *** **CHAMBER **WALL** *** **-- **AND **THE **COVER **IS **A **DIFFERENT
+    # *** **PART **UNDER **THE **TWO**: *** **48 **PANEL-SIDE **BOSSES **AGAINST
+    # *** **24 **PANEL-SIDE **PLUS **24 **WALL-SIDE**, *** **AND **THE **v30's
+    # *** **CHAMBER **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132** *** **-- **SO
+    # *** **A **CHECK **THAT **BUILDS **THE **COVER **FROM **THE **DEFAULT
+    # *** **CONTRACT **IS **MEASURING **A **COVER **THAT **DOES **NOT **SHIP** *** *** *** *** ***.
+    # *** AND **THE **SAME **TRAP **FOUND **THE **SIX **INNER-BOSS
+    # *** **COLLISIONS**: *** **THEY **WERE **MEASURED **ON **THE **v27's
+    # *** **CONTRACT**, *** **AT **±35**, *** **AND **THE **v30 **AT **±25 **HAS
+    # *** **NONE **OF **THEM** *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
     cover_data = _the_cover_masses(cover)
 
@@ -339,6 +353,19 @@ def main() -> int:
         "the_orthogonal_ok": orthogonal_ok,
         "the_control_ok": control_ok,
         "the_material_check_ok": material_ok,
+        # *** AND **THE **VERDICT **AND **THE **CONTROL **IN **THE
+        # *** **STANDARD **KEYS**, *** **AND **THEY **ARE **DIFFERENT
+        # *** **THINGS** *** **-- **THE **VERDICT **IS **"DOES **THE
+        # *** **COVER **SURVIVE **EVERY **ATTITUDE"**, *** **AND **THE
+        # *** **CONTROL **IS **"DOES **THIS **LAW **FIRE **AT **ALL"** *** *** *** *** ***.
+        # *** AND **WITHOUT **THEM **THE **TRACKER **CANNOT **SEE **THE
+        # *** **VERDICT **AT **ALL** *** **-- **IT **HAD **NO **KEY **TO
+        # *** **READ**, *** **SO **THE **ARTEFACT **WAS **A **PASS **BY
+        # *** **DEFAULT** *** *** *** *** ***.
+        "the_verdict_ok": bool(orthogonal_ok and material_ok),
+        "the_ok": bool(orthogonal_ok and material_ok),
+        "the_problems": ([] if (orthogonal_ok and material_ok) else
+                         ["the cover does not survive every attitude"]),
         "the_submerged": {
             "the_shell_litre": round(cover_shell_l, 4),
             "the_gap_litre": round(gap_l, 4),

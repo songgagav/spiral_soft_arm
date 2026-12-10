@@ -85,7 +85,12 @@ def _the_fastener_positions(cover) -> list[dict[str, Any]]:
     # *** *** *** *** *** **FASTENERS **ARE**, *** **SO **THAT **IS **WHERE **THE
     # *** *** *** *** *** **ANSWER **COMES **FROM** *** *** *** *** ***.
     """
-    return list(cover.nut_bosses)
+    # *** AND **THE **v30's **COVER **PUTS **HALF **THE **FASTENERS **ON **THE
+    # *** **CHAMBER **WALL**, *** **SO **THE **WALL's **AXES **COUNT **TOO**
+    # *** *** *** *** ***.
+    out = list(cover.nut_bosses)
+    out += list(getattr(cover, "wall_fastener_axes", []) or [])
+    return out
 
 
 def _the_boss_rows(cover) -> list[dict[str, Any]]:
@@ -246,7 +251,17 @@ def _the_structure_behind(point, direction, solids, names, panel_name):
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **v30 **MOVES
+    # *** **THE **FASTENER's **TANGENT **OFFSET **FROM **±35 mm **TO **±25 mm**
+    # *** **AND **THE **CHAMBER **WALL **FROM **r 128…132 **TO **r 138…142**,
+    # *** **AND **THE **COVER **UNDER **IT **IS **A **DIFFERENT **PART**: *** **48
+    # *** **PANEL-SIDE **BOSSES **AGAINST **24 **PLUS **24 **WALL-SIDE** *** **-- **AND
+    # *** **THE **SAME **TRAP **FOUND **THE **SIX **INNER-BOSS **COLLISIONS**:
+    # *** **THEY **WERE **MEASURED **ON **THE **v27's **CONTRACT**, *** **AT
+    # *** **±35**, *** **AND **THE **v30 **AT **±25 **HAS **NONE **OF **THEM**
+    # *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
 
     import generate_v27_assembly as gen
@@ -336,9 +351,16 @@ def main() -> int:
 
     # ---- the negative control ----
     print("=== THE NEGATIVE CONTROL ===")
-    # the count must equal the config's own count: 48 = 12 panels x 4
-    expected = len(cover.panel_names) * 4
-    print("  the positions found = %d, and the panels x 4 = %d"
+    # *** AND **THE **EXPECTED **COUNT **IS **THE **COVER's **OWN **LIST**, *** **NOT
+    # *** **A **MULTIPLICATION **OF **THE **PANEL **COUNT** *** **-- **THE
+    # *** **v27 **HAD **48 **PANEL-SIDE **BOSSES**, *** **4 **TO **A **PANEL**,
+    # *** **AND **THE **v30 **HAS **24 **OF **THEM** *** **PLUS **24 **MORE **ON
+    # *** **THE **CHAMBER **WALL**, *** **AT **z -84 **AND **z -76** *** **-- **AND
+    # *** **SO **THE **MULTIPLICATION **WAS **COUNTING **A **COVER **THAT **DOES
+    # *** **NOT **SHIP** *** *** *** *** ***.
+    expected = len(cover.nut_bosses) + len(
+        getattr(cover, "wall_fastener_axes", []) or [])
+    print("  the positions found = %d, and the cover's own boss list = %d"
           % (len(rows), expected))
     count_ok = len(rows) == expected
     print("  THE COUNT: %s"
@@ -427,11 +449,22 @@ def main() -> int:
     # *** **MEASUREMENT **WITH **A **NUT **TALLER **THAN **ANY **BOSS
     # *** **MUST **FAIL** *** **-- **AND **A **VERDICT **THAT **CANNOT
     # *** **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
-    control_nut = max((row.get("the_boss_depth_mm") or 0.0) for row in rows) \
-        + 1.0
+    # *** AND **THE **CONTROL **RUNS **ON **THE **ROWS **THAT **HAVE **A
+    # *** **SEAT **BOSS**, *** **AND **THE **v30's **WALL-SIDE **POSITIONS
+    # *** **HAVE **NONE** *** **-- **THEIR **NUT **SITS **ON **THE **CHAMBER
+    # *** **WALL's **INNER **FACE**, *** **NOT **IN **A **PANEL **BOSS** *** **-- **AND
+    # *** **THE **FIRST **VERSION **OF **THIS **CONTROL **COUNTED **THE
+    # *** **WALL-SIDE **ROWS **AS **ZERO **DEEP**, *** **WHICH **MADE **THE
+    # *** **CONTROL **LOOK **LIKE **IT **COULD **NOT **FIRE** *** *** *** *** ***.
+    # *** AND **A **CONTROL **THAT **CANNOT **FIRE **IS **NOT **A **CONTROL**
+    # *** *** *** *** ***.
+    the_seated = [row for row in rows
+                  if row.get("the_boss_depth_mm") is not None]
+    control_nut = max((row["the_boss_depth_mm"] for row in the_seated),
+                       default=0.0) + 1.0
     control_fails = any(
-        (row.get("the_boss_depth_mm") or 0.0) < control_nut - 1.0e-6
-        for row in rows if row.get("the_boss_depth_mm") is not None)
+        row["the_boss_depth_mm"] < control_nut - 1.0e-6
+        for row in the_seated)
     print("  THE VERDICT's NEGATIVE CONTROL: a nut %.2f mm tall is taller "
           "than every boss -- the verdict %s"
           % (control_nut, "FAILS" if control_fails else "PASSES"))
