@@ -108,6 +108,29 @@ THE_CHECKS = [
      "the energy account from the spool to the arm, and the law that "
      "the cable is tensioned exactly to the arm's need",
      ["v30_eng_cable_friction.json"], "v30_eng_cable_friction"),
+    ("26 the cover survives every attitude",
+     "the cover's split, its ring and its rail, under every attitude the "
+     "machine can be in, and under the flood's uplift",
+     ["v30_cover_attitude.json"], "v30_cover_attitude"),
+    ("27 the cover panels fit the print bed",
+     "the panels' own footprints on the bed, with a compound that must "
+     "not fit",
+     ["v30_cover_bed_check.json"], "v30_cover_bed_check"),
+    ("28 the cover's depth and its pressure",
+     "the cover's depth against the chamber's band, and the pressure it "
+     "has to hold",
+     ["v30_cover_load_check.json"], "v30_cover_load_check"),
+    ("29 the panels are held by their bearers",
+     "the bearer that locates each panel, and the engagement it has with "
+     "the panel it holds",
+     ["v30_panel_bearer_check.json"], "v30_panel_bearer_check"),
+    ("30 the panels meet each other",
+     "the edge gap between neighbouring panels, and the joint's width",
+     ["v30_panel_joint.json"], "v30_panel_joint"),
+    ("31 the panels are located against the frame",
+     "the ribs and the pads against the frame, and the engagement they "
+     "have",
+     ["v30_panel_location_check.json"], "v30_panel_location_check"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**
@@ -129,6 +152,13 @@ THE_VOID = {
         "the same reason: the wall is 3 mm where the drum can hold it, and "
         "the drum's own size where it cannot. "
         "SUPERSEDED BY CHECK 20.",
+    "31 the panels are located against the frame":
+        "the ribs and the inner support pads are FUSED INTO THE PANEL, so "
+        "they cannot locate it against anything, and the engagement formula "
+        "added the frame thickness to the panel thickness when the frame IS "
+        "the panel. ITS OWN NEGATIVE CONTROL CAUGHT IT: the engagement did "
+        "not change when the frame thickness was set to zero. "
+        "SUPERSEDED BY CHECK 29, WHICH MEASURES THE BEARER.",
 }
 
 

@@ -22,7 +22,12 @@
   "22 every hollow drum is hollow to the full span its bore allows",
   "23 the delivered core is the current law's core",
   "24 the current over the whole travel, at low speed",
-  "25 the cable's friction, measured end to end"
+  "25 the cable's friction, measured end to end",
+  "26 the cover survives every attitude",
+  "27 the cover panels fit the print bed",
+  "28 the cover's depth and its pressure",
+  "29 the panels are held by their bearers",
+  "30 the panels meet each other"
  ],
  "the_gaps": [],
  "the_voided": [
@@ -33,6 +38,10 @@
   {
    "the_check": "18 the wall is 3 mm",
    "the_why": "the same reason: the wall is 3 mm where the drum can hold it, and the drum's own size where it cannot. SUPERSEDED BY CHECK 20."
+  },
+  {
+   "the_check": "31 the panels are located against the frame",
+   "the_why": "the ribs and the inner support pads are FUSED INTO THE PANEL, so they cannot locate it against anything, and the engagement formula added the frame thickness to the panel thickness when the frame IS the panel. ITS OWN NEGATIVE CONTROL CAUGHT IT: the engagement did not change when the frame thickness was set to zero. SUPERSEDED BY CHECK 29, WHICH MEASURES THE BEARER."
   }
  ],
  "the_control_ok": true
