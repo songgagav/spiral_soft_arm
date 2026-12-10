@@ -225,6 +225,11 @@ THE_CHECKS = [
      "squeeze it gives -- THE SERVICE LIST's ROW LEFT THE SPECIFICATION's "
      "COLUMNS EMPTY",
      ["v30_o_ring_section.json"], "v30_o_ring_section"),
+    ("45 the seal's drag, dry and wet",
+     "the drive's usable torque against the design point, with the dry "
+     "seal's drag and with the wet one -- THE MACHINE WORKS UNDERWATER "
+     "AND THE REPO USES THE DRY NUMBER",
+     ["v30_seal_drag_wet.json"], "v30_seal_drag_wet"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

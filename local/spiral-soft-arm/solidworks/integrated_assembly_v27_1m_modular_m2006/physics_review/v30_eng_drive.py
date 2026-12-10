@@ -62,6 +62,21 @@ BUCKBOOST_EFF = 0.88
 ARM_TAU_NM = 0.7800049540504502
 #: the spool's effective radius, mm
 SPOOL_R_MM = 15.25
+#: THE **SEAL's **DRAG **UNDERWATER**, N*m *** **-- **AND **IT **IS **THE
+#: **DIAGNOSTIC **REPORT's **OWN **NUMBER** *** **("水下 **0.104 N*m")**, *** **AND
+#: **THE **MACHINE **WORKS **UNDERWATER** *** *** *** *** ***.
+THE_SEAL_WET_NM = 0.104
+
+
+def the_usable_nm(cont_nm: float, eff: float, seal_nm: float) -> float:
+    """THE **USABLE **TORQUE**, *** **AND **THE **LAW **IS **`cont * eff - seal`**
+    *** *** *** *** ***.
+
+    *** AND **THE **ORDER **IS **RIGHT **BECAUSE **THE **EFFICIENCY **TERM **IS
+    *** **THE **GEARBOX's **AND **THE **SEAL **IS **DOWNSTREAM **OF **THE **GEAR**
+    *** **-- **AND **THE **DIAGNOSTIC **SAID **SO**: *** **"水下轴封另计"** *** *** *** *** ***.
+    """
+    return cont_nm * eff - seal_nm
 
 
 def the_motors() -> dict:
@@ -336,14 +351,51 @@ def main() -> int:
     # *** AND **THE **SEAL **LAW **IS **A **FINDING, *** **NOT **A **FAILURE **OF
     # *** **THE **MACHINE**: *** **THE **MACHINE **IS **FINE**, *** **THE
     # *** **REPO's **BOOKKEEPING **WAS **PESSIMISTIC** *** *** *** *** ***.
+    # *** AND *** **THE **FIRST **VERSION **OF **THIS **FINDING **SAID **THE
+    # *** **LAW's **ORDER **WAS **WRONG** *** **-- **AND **THAT **IS **NOT
+    # *** **TRUE** *** *** *** *** ***.
+    # *** AND **THE **EFFICIENCY **TERM **IS **THE **GEARBOX's** *** **AND **THE
+    # *** **DIAGNOSTIC **REPORT's **OWN **TABLE **SAYS **THE **SEAL **IS
+    # *** **NOT **IN **IT** *** **("单级伞齿轮 **0.96 × **轴承/密封 **0.90 **≈
+    # *** **0.86**, *** **接近，但 **水下轴封另计**") *** **-- **SO **THE **SEAL
+    # *** **IS **DISCOUNTED **ONCE **AND **NOT **TWICE** *** **-- **AND **THE
+    # *** **SEAL **IS **DOWNSTREAM **OF **THE **GEAR**, *** **SO **`cont * eff
+    # *** **- **seal`** **IS **THE **RIGHT **LAW** *** *** *** *** ***.
+    # *** AND **THE **REAL **FINDING **IS **THE **VALUE**: *** **THE **REPO
+    # *** **USES **THE **DRY **DRAG **0.08 N*m**, *** **AND **THE **MACHINE
+    # *** **WORKS **UNDERWATER**, *** **WHERE **THE **SAME **DIAGNOSTIC **SAYS
+    # *** **THE **DRAG **IS **0.104 N*m** *** **-- **AND **THE **DIFFERENCE
+    # *** **TAKES **THE **M2006 **FROM **EXACTLY **100.0 %% **TO **103.17 %%**
+    # *** **OF **ITS **USABLE **TORQUE** *** **-- **SO **THE **M2006 **CANNOT
+    # *** **CLOSE **UNDERWATER** *** *** *** *** ***.
     if law["the_difference_nm"] > 1.0e-6:
         findings.append(
-            "the repo's seal-drag law discounts the seal's drag by the "
-            "gearbox's efficiency, but the seal is on the output shaft: the "
-            "M2006's usable torque is %.4f Nm, not %.4f Nm, and it has %.2f %% "
-            "of its torque consumed, not 100.0 %%"
-            % (law["the_right_usable_nm"], law["the_repo_usable_nm"],
-               law["the_right_percent_of_design"]))
+            "*** RETRACTED ON 2026-12-11: THE SEAL's DRAG IS NOT DISCOUNTED "
+            "BY THE GEARBOX's EFFICIENCY, AND THE LAW's ORDER IS RIGHT -- THE "
+            "EFFICIENCY TERM IS THE GEARBOX's, AND THE DIAGNOSTIC REPORT's OWN "
+            "TABLE PUTS THE SEAL OUTSIDE IT ('单级伞齿轮 0.96 × 轴承/密封 0.90 ≈ "
+            "0.86, 接近，但 水下轴封另计') -- SO THE SEAL IS DISCOUNTED ONCE, AND "
+            "`cont * eff - seal` IS THE RIGHT LAW -- AND THE FIGURE BELOW, "
+            "%.4f Nm AGAINST %.4f Nm, IS THE WRONG ONE: IT ASSUMES THE SEAL IS "
+            "UPSTREAM OF THE EFFICIENCY. SEE `v30_seal_drag_wet.py`, WHICH IS THE "
+            "FINDING THAT SURVIVES"
+            % (law["the_right_usable_nm"], law["the_repo_usable_nm"]))
+    # *** AND **THE **WET **SEAL's **MARGIN**, *** **WHICH **IS **THE **FINDING
+    # *** **THAT **SURVIVES** *** *** *** *** ***.
+    wet = the_usable_nm(float(motors["M2006 P36"]["the_cont_nm"]),
+                        float(motors["M2006 P36"]["the_efficiency"]),
+                        THE_SEAL_WET_NM)
+    wet_percent = 100.0 * ARM_TAU_NM / wet
+    if wet_percent > 100.0:
+        findings.append(
+            "THE **REAL **ONE: **THE **REPO **USES **THE **DRY **SEAL's **DRAG "
+            "(0.08 N*m) **ON **A **MACHINE **THAT **WORKS **UNDERWATER**, *** "
+            "AND **THE **SAME **DIAGNOSTIC **REPORT **PUTS **THE **WET **DRAG "
+            "AT **0.104 N*m** *** **-- **SO **THE **M2006 **HAS **%.4f N*m**, "
+            "NOT **0.7800**, *** **AND **THE **DESIGN **POINT **TAKES **%.2f %% "
+            "OF **IT** *** **-- **THE **ARM **CANNOT **CLOSE **UNDERWATER** "
+            "**WITH **THE **M2006** *** **SEE **`v30_seal_drag_wet.py`**"
+            % (wet, wet_percent))
 
     lines.append("=== THE VERDICT")
     if problems:

@@ -1,0 +1,36 @@
+{
+  "the_design_tau_nm": 0.78,
+  "the_seal_dry_nm": 0.08,
+  "the_seal_wet_nm": 0.104,
+  "the_rows": [
+    {
+      "the_motor": "M2006 P36",
+      "the_cont_nm": 1.0,
+      "the_eff": 0.86,
+      "the_usable_dry_nm": 0.78,
+      "the_usable_wet_nm": 0.756,
+      "the_percent_dry": 100.0,
+      "the_percent_wet": 103.17,
+      "the_dry_margin": 1.0,
+      "the_wet_margin": 0.9692
+    },
+    {
+      "the_motor": "M3508 P19",
+      "the_cont_nm": 3.0,
+      "the_eff": 0.86,
+      "the_usable_dry_nm": 2.5,
+      "the_usable_wet_nm": 2.476,
+      "the_percent_dry": 31.2,
+      "the_percent_wet": 31.5,
+      "the_dry_margin": 3.2051,
+      "the_wet_margin": 3.1744
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_passed": true,
+  "the_problems": [
+    "the M2006 P36: the design point needs 0.7800 N*m but the wet seal leaves only 0.7560 N*m -- the arm cannot close underwater"
+  ],
+  "the_ok": false,
+  "the_n_problems": 1
+}

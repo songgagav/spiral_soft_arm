@@ -43,7 +43,13 @@
   "43 the electronics bay's service path",
   "44 the port's cord section"
  ],
- "the_gaps": [],
+ "the_gaps": [
+  {
+   "the_check": "45 the seal's drag, dry and wet",
+   "the_artefact": "v30_seal_drag_wet.json",
+   "the_why": "the control fired, but the check found 1 problem(s): the M2006 P36: the design point needs 0.7800 N*m but the wet seal leaves only 0.7560 N*m -- the arm cannot close underwater"
+  }
+ ],
  "the_voided": [
   {
    "the_check": "1b every fastener position has something to screw into",
