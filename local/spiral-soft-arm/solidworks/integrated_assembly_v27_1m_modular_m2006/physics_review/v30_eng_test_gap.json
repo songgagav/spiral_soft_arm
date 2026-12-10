@@ -17,6 +17,17 @@
   "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing"
  ],
- "the_gaps": [],
+ "the_gaps": [
+  {
+   "the_check": "17 every drum is hollow",
+   "the_artefact": "v30_eng_jobsheet.json",
+   "the_why": "its own control says FAIL"
+  },
+  {
+   "the_check": "18 the wall is 3 mm",
+   "the_artefact": "v30_eng_jobsheet.json",
+   "the_why": "its own control says FAIL"
+  }
+ ],
  "the_control_ok": true
 }

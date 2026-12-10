@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-#: THE **SIXTEEN **CHECKS, *** **AND **THE **ARTEFACT **THAT **WOULD **COVER
+#: THE **EIGHTEEN **CHECKS, *** **AND **THE **ARTEFACT **THAT **WOULD **COVER
 #: **EACH**, *** **IF **ANY** *** *** *** *** ***.
 THE_CHECKS = [
     ("1  the assembly's completeness and convenience", "the assembly audit",
@@ -72,6 +72,13 @@ THE_CHECKS = [
      "the cable's bend and its continuity", ["v30_eng_cable.json"], "v30_eng_cable"),
     ("16 the bay's and the chamber's sealing", "the sealing kit",
      ["v30_eng_acceptance.json"], "v30_eng_acceptance"),
+    # *** AND **THE **JOB **SHEET's **OWN **CHECKLIST**, *** **WHICH **WAS
+    # *** **HANDED **TO **A **TECHNICIAN **AS **INSTRUCTIONS **INSTEAD **OF
+    # *** **BEING **MEASURED** *** *** *** *** ***.
+    ("17 every drum is hollow", "the pocket's wall, on the delivered 3mf",
+     ["v30_eng_jobsheet.json"], "v30_eng_jobsheet"),
+    ("18 the wall is 3 mm", "the pocket's wall, on the delivered 3mf",
+     ["v30_eng_jobsheet.json"], "v30_eng_jobsheet"),
 ]
 
 
@@ -132,7 +139,8 @@ def main() -> int:
         lines.append("%-52s %-34s %s" % (label, name[-32:], mark))
     lines.append("")
     lines.append("=== THE SUMMARY")
-    lines.append("  %d of the 16 checks have a passing measurement" % len(covered))
+    lines.append("  %d of the %d checks have a passing measurement"
+                 % (len(covered), len(THE_CHECKS)))
     lines.append("  %d do not" % len(gaps))
     lines.append("")
     for label, name, why in gaps:

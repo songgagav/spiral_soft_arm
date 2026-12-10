@@ -154,23 +154,34 @@ def main() -> int:
     sheet.append("")
     sheet.append("## 装前必须检查")
     sheet.append("")
-    sheet.append("1. **空心鼓的排水孔**：每个壳体的最低点必须有排水孔，"
-                "否则 FDM 会在腔内积料，鼓会变硬、卷不动。")
-    sheet.append("2. **壁厚 3 mm**：剖开一个鼓量一下，"
-                "不足 3 mm 的地方在弯曲时会裂。")
+    sheet.append("1. **空腔**：见下表，已逐鼓实测。")
+    sheet.append("2. **壁厚 3 mm**：空心鼓已实测（见下表）；"
+                "实心鼓的壁厚按鼓的尺寸走。")
     sheet.append("3. **关节配合**：销孔 Ø6.0 / 孔 Ø6.6 级别的手感——"
                 "插销要能用手压进去，但不能用锤子。")
     sheet.append("4. **腱道**：三路腱孔必须通到根部的过渡段，"
                 "不通就装不上。")
     sheet.append("")
+    sheet.append("> **1、2 两项已由 `v30_eng_jobsheet.py` 在交付的 3MF 上量完，"
+                 "结果在 `v30_eng_jobsheet.json`；3、4 项仍需人工。**")
+    sheet.append("")
     sheet.append("## 已实测的项（**不是**推测）")
     sheet.append("")
     hollow = json.loads((HERE / "v30_first_product_hollowness.json")
                          .read_text(encoding="utf-8"))
+    # *** AND **THE **HOLLOWNESS **FIGURE **IS **READ **FROM **THE
+    # *** **ARTEFACT**, *** **NOT **TYPED **IN** *** *** *** *** ***.
+    the_drums = sum(row["the_drums"] for row in hollow["the_segments"])
+    the_hollow = sum(row["the_hollow"] for row in hollow["the_segments"])
     sheet.append("| 项 | 实测 |")
     sheet.append("| --- | --- |")
-    sheet.append("| 每个鼓都有空腔 | **42 / 42**（逐鼓截面环数 ≥ 2，"
-                 "对照的实心鼓为 1） |")
+    sheet.append("| **有空腔的鼓** | **%d / %d**（逐鼓量截面：空腔是壁厚 3 mm "
+                 "处、离轴的三个内多边形；实心鼓没有） |"
+                 % (the_hollow, the_drums))
+    if the_hollow < the_drums:
+        sheet.append("| **实心鼓** | **%d 个**（单元 0–32：V29 的空腔律用作者"
+                     "的**凹**截面，凹角放不下轮毂，实心；V30 已改成凸台截面"
+                     "但未重算这批文件） |" % (the_drums - the_hollow))
     sheet.append("| 5 段全部在 X1C 床内 | **是**（最大包围盒 237.4 mm） |")
     sheet.append("| 整条臂的质量 | **1378 g** TPU 95A |")
     sheet.append("| 整条臂的打印时间 | **6.4 h**（按 50 mm³/s） |")

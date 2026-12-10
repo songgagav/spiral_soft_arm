@@ -3,23 +3,23 @@
   {
    "the_file": "SpiRobs_v29_\u6253\u5370\u6bb50_arm_segment_01.3mf",
    "the_drums": 24,
-   "the_hollow": 24,
-   "the_solid": 0,
-   "the_is_hollow": true
+   "the_hollow": 0,
+   "the_solid": 24,
+   "the_is_hollow": false
   },
   {
    "the_file": "SpiRobs_v29_\u6253\u5370\u6bb51_arm_segment_02.3mf",
    "the_drums": 8,
-   "the_hollow": 8,
-   "the_solid": 0,
-   "the_is_hollow": true
+   "the_hollow": 0,
+   "the_solid": 8,
+   "the_is_hollow": false
   },
   {
    "the_file": "SpiRobs_v29_\u6253\u5370\u6bb52_arm_segment_03.3mf",
    "the_drums": 5,
-   "the_hollow": 5,
-   "the_solid": 0,
-   "the_is_hollow": true
+   "the_hollow": 4,
+   "the_solid": 1,
+   "the_is_hollow": false
   },
   {
    "the_file": "SpiRobs_v29_\u6253\u5370\u6bb53_arm_segment_04.3mf",
@@ -37,5 +37,6 @@
   }
  ],
  "the_control_fired": true,
- "the_control_ok": true
+ "the_old_test_false_pass": true,
+ "the_control_ok": false
 }
