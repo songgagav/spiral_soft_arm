@@ -332,6 +332,28 @@ def the_state(path: Path) -> dict:
             state["the_control_ok"] = data[key]
             state["the_control_key"] = key
             break
+    # *** AND **THE **CONTROL **IS **NOT **THE **VERDICT**: *** **A
+    # *** **CONTROL **THAT **FIRED **IS **A **GOOD **CONTROL** *** **-- **IT
+    # *** **PROVES **THE **RULE **CAN **CATCH **A **DEFECT** *** **-- **AND
+    # *** **IT **SAYS **NOTHING **ABOUT **WHETHER **THE **DESIGN **HAS **A
+    # *** **DEFECT** *** *** *** *** ***.
+    # *** AND **SO **THE **VERDICT **IS **READ **SEPARATELY**: *** **THE
+    # *** **PROBLEMS **LIST **IS **THE **VERDICT**, *** **AND **AN **EMPTY
+    # *** **LIST **IS **A **PASS** *** **-- **AND **A **NON-EMPTY **ONE **IS
+    # *** **A **FAILURE**, *** **WHATEVER **THE **CONTROL **SAYS** *** *** *** *** ***.
+    # *** AND **THIS **IS **THE **SAME **RULE **AS
+    # *** [[one-flag-cannot-be-both-the-verdict-and-the-control]] *** **AND
+    # *** **THE **OTHER **WAY **ROUND**: *** **A **CONTROL **AND **A **VERDICT
+    # *** **NEED **SEPARATE **FLAGS** *** *** *** *** ***.
+    problems = data.get("the_problems")
+    if problems is None:
+        n_fail = data.get("the_n_failures")
+        if isinstance(n_fail, int):
+            problems = ["the artefact reports %d failure(s)" % n_fail] \
+                if n_fail else []
+    if isinstance(problems, list):
+        state["the_problems"] = problems
+        state["the_verdict_ok"] = (len(problems) == 0)
     return state
 
 
@@ -364,6 +386,22 @@ def main() -> int:
             mark = "VOID (superseded)"
             voided.append((label, THE_VOID[label]))
         elif state.get("the_exists") and state.get("the_control_ok") is True:
+            # *** AND **THE **VERDICT **IS **READ **TOO**: *** **A **CHECK
+            # *** **WHOSE **CONTROL **FIRED **IS **A **CHECK **WITH **A **GOOD
+            # *** **CONTROL**, *** **AND **IT **MAY **STILL **HAVE **FOUND
+            # *** **A **DEFECT** *** *** *** *** ***.
+            verdict_ok = state.get("the_verdict_ok")
+            if verdict_ok is False:
+                mark = "FAILING (the verdict)"
+                gaps.append((label, name,
+                             "the control fired, but the check found %d "
+                             "problem(s): %s"
+                             % (len(state.get("the_problems") or []),
+                                "; ".join(str(p) for p in
+                                          (state.get("the_problems") or [])[:4]))))
+                lines.append("%-52s %-34s %s"
+                             % (label, name[-32:], mark))
+                continue
             # *** AND **A **STALE **ARTEFACT **IS **NOT **A **PASS** *** **-- **SO
             # *** **THE **ARTEFACT **MUST **BE **NEWER **THAN **THE **SCRIPT
             # *** **THAT **WROTE **IT** *** *** *** *** ***.
