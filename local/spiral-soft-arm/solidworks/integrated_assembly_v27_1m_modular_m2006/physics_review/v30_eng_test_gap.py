@@ -413,6 +413,43 @@ def the_stale_dependencies(producer: Path | None) -> list[tuple[str, str]]:
         if the_same_commit(path, dep):
             continue
         out.append((name, "STALE"))
+    # *** AND **THE **MODULES **THE **PRODUCER **IMPORTS **ARE **INPUTS **TOO**
+    # *** **-- **AND **THE **FIRST **VERSION **OF **THIS **RULE **LOOKED **ONLY
+    # *** **AT **THE **.json **FILES**, *** **SO **A **CONTRACT **THAT **MOVED
+    # *** **LEFT **EVERY **ARTEFACT **BEHIND **IT **LOOKING **FRESH** *** *** *** *** ***.
+    # *** AND **THE **CONTRACT **IS **THE **BIGGEST **INPUT **OF **ALL**, *** **SO
+    # *** **IT **IS **THE **ONE **THAT **MUST **NOT **BE **MISSED** *** *** *** *** ***.
+    for name in sorted(set(re.findall(r"^\s*import\s+([A-Za-z_][A-Za-z0-9_]*)",
+                                     src, flags=re.M))
+                       | set(re.findall(r"^\s*from\s+([A-Za-z_][A-Za-z0-9_]*)\s+import",
+                                        src, flags=re.M))):
+        if name in ("json", "math", "sys", "os", "re", "pathlib", "typing",
+                    "collections", "itertools", "functools", "tempfile",
+                    "subprocess", "shutil", "datetime", "random", "csv",
+                    "copy", "io", "time", "hashlib", "argparse"):
+            continue
+        # *** AND **A **MODULE **THAT **CARRIES **NO **DESIGN **FACT **IS **A
+        # *** **TOOL**, *** **AND **A **TOOL **IS **NOT **AN **INPUT** *** **-- **FOR
+        # *** **CHANGING **THE **HARNESS **DOES **NOT **MAKE **THE **MEASUREMENTS
+        # *** **STALE**, *** **IT **ONLY **CHANGES **HOW **THEY **ARE
+        # *** **WRITTEN **DOWN** *** *** *** *** ***.
+        # *** AND **SO **THE **TOOLS **ARE **NAMED**, *** **AND **THE
+        # *** **CONTRACT **MODULES **ARE **NOT** *** *** *** *** ***.
+        if name in ("v30_eng_harness", "v30_artefact_guard", "v30_check",
+                    "v30_check_registry", "v30_eng_test_gap"):
+            continue
+        for folder in (HERE, HERE.parent):
+            module = folder / (name + ".py")
+            if not module.exists():
+                continue
+            artefact = producer.with_suffix(".json")
+            if artefact.exists() and the_same_commit(artefact, module):
+                break
+            if module.stat().st_mtime <= artefact.stat().st_mtime \
+                    if artefact.exists() else True:
+                break
+            out.append((name + ".py", "STALE"))
+            break
     return out
 
 
