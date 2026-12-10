@@ -234,6 +234,10 @@ THE_CHECKS = [
      "the arm's close point against both motors, dry and wet, and the "
      "root interface that makes the arm the same arm either way",
      ["v30_first_product_motor.json"], "v30_first_product_motor"),
+    ("47 the friction's sensitivity",
+     "the tip's grasp against the friction coefficient -- THE ROOT IS FIXED "
+     "BY THE MOTOR, SO A BIGGER MU LEAVES LESS AT THE TIP",
+     ["v30_mu_sensitivity.json"], "v30_mu_sensitivity"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

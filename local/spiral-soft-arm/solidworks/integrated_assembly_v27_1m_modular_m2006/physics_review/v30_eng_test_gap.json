@@ -49,6 +49,11 @@
    "the_check": "45 the seal's drag, dry and wet",
    "the_artefact": "v30_seal_drag_wet.json",
    "the_why": "the control fired, but the check found 1 problem(s): the M2006 P36: the design point needs 0.7800 N*m but the wet seal leaves only 0.7560 N*m -- the arm cannot close underwater"
+  },
+  {
+   "the_check": "47 the friction's sensitivity",
+   "the_artefact": "v30_mu_sensitivity.json",
+   "the_why": "the control fired, but the check found 2 problem(s): at the diagnostic's own mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20"
   }
  ],
  "the_voided": [
