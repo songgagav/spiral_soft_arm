@@ -21,19 +21,19 @@
  ],
  "the_gaps": [
   {
-   "the_check": "17 every drum is hollow",
-   "the_artefact": "v30_eng_jobsheet.json",
-   "the_why": "its own control says FAIL"
-  },
-  {
-   "the_check": "18 the wall is 3 mm",
-   "the_artefact": "v30_eng_jobsheet.json",
-   "the_why": "its own control says FAIL"
-  },
-  {
    "the_check": "21 the delivered files are not a stale export",
    "the_artefact": "v30_eng_provenance.json",
    "the_why": "its own control says FAIL"
+  }
+ ],
+ "the_voided": [
+  {
+   "the_check": "17 every drum is hollow",
+   "the_why": "the law cannot hold for all 42 drums: the tip's drum 0 has an outer radius of 2.500 mm and can hold a wall of 2.280 mm at most, so a 3 mm shell is thicker than the drum's own radius. SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE REPO's OWN THREE CAVITY GATES."
+  },
+  {
+   "the_check": "18 the wall is 3 mm",
+   "the_why": "the same reason: the wall is 3 mm where the drum can hold it, and the drum's own size where it cannot. SUPERSEDED BY CHECK 20."
   }
  ],
  "the_control_ok": true

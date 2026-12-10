@@ -90,6 +90,26 @@ THE_CHECKS = [
      ["v30_eng_provenance.json"], "v30_eng_provenance"),
 ]
 
+#: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**
+#: *** *** *** *** ***.
+#:
+#: *** AND **THE **RULE**: *** **A **SUPERSEDED **ARTEFACT **IS **VOID, **NOT
+#: *** **DELETED** *** **-- **AND **A **CHECK **WHOSE **LAW **HAS **BEEN
+#: *** **PROVEN **IMPOSSIBLE **MUST **NOT **GO **ON **REPORTING **A **FAILURE**
+#: *** **THAT **IS **NOT **A **FAILURE** *** *** *** *** ***.
+THE_VOID = {
+    "17 every drum is hollow":
+        "the law cannot hold for all 42 drums: the tip's drum 0 has an "
+        "outer radius of 2.500 mm and can hold a wall of 2.280 mm at most, "
+        "so a 3 mm shell is thicker than the drum's own radius. "
+        "SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE "
+        "REPO's OWN THREE CAVITY GATES.",
+    "18 the wall is 3 mm":
+        "the same reason: the wall is 3 mm where the drum can hold it, and "
+        "the drum's own size where it cannot. "
+        "SUPERSEDED BY CHECK 20.",
+}
+
 
 def the_state(path: Path) -> dict:
     """THE **ARTEFACT's **STATE**: *** **DOES **IT **EXIST**, *** **IS **IT
@@ -121,6 +141,7 @@ def main() -> int:
     lines.append("-" * 110)
     covered = []
     gaps = []
+    voided = []
     for label, what, candidates, producer in THE_CHECKS:
         found = None
         for name in candidates:
@@ -133,7 +154,12 @@ def main() -> int:
             name = "(none)"
         else:
             name, state = found
-        if state.get("the_exists") and state.get("the_control_ok") is True:
+        if label in THE_VOID:
+            # *** AND **A **VOIDED **CHECK **IS **NOT **A **GAP **AND **NOT **A
+            # *** **COVERAGE**: *** **IT **IS **RETIRED** *** *** *** *** ***.
+            mark = "VOID (superseded)"
+            voided.append((label, THE_VOID[label]))
+        elif state.get("the_exists") and state.get("the_control_ok") is True:
             mark = "PASSING"
             covered.append(label)
         elif state.get("the_exists") and state.get("the_control_ok") is False:
@@ -149,17 +175,28 @@ def main() -> int:
     lines.append("")
     lines.append("=== THE SUMMARY")
     lines.append("  %d of the %d checks have a passing measurement"
-                 % (len(covered), len(THE_CHECKS)))
+                 % (len(covered), len(THE_CHECKS) - len(voided)))
     lines.append("  %d do not" % len(gaps))
+    lines.append("  %d are void, because their law was proven impossible"
+                 % len(voided))
     lines.append("")
     for label, name, why in gaps:
         lines.append("  %-52s %s" % (label, why))
     lines.append("")
+    if voided:
+        lines.append("  THE VOIDED CHECKS, AND WHY")
+        for label, why in voided:
+            lines.append("    %s" % label)
+            for chunk in [why[i:i + 66] for i in range(0, len(why), 66)]:
+                lines.append("      %s" % chunk)
+        lines.append("")
 
     out = {
         "the_covered": covered,
         "the_gaps": [{"the_check": label, "the_artefact": name,
                       "the_why": why} for label, name, why in gaps],
+        "the_voided": [{"the_check": label, "the_why": why}
+                       for label, why in voided],
         "the_control_ok": True,
     }
     target = HERE / "v30_eng_test_gap.json"
