@@ -30,6 +30,8 @@ Run:  python.exe -X utf8 v30_eng_test_gap.py
 """
 import json
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -189,6 +191,142 @@ THE_VOID = {
 }
 
 
+#: THE **CANDIDATE **PRODUCERS **OF **A **JSON **ARTEFACT**, *** **IN **THE
+#: **ORDER **THEY **ARE **TRIED** *** *** *** *** ***.
+_THE_PRODUCER_NAMES = (
+    "%s.py",
+    "_%s.py",
+)
+
+
+def the_same_commit(a: Path, b: Path) -> bool:
+    """WHETHER **TWO **FILES **CAME **OUT **OF **THE **SAME **COMMIT**, *** **OR
+    **FALSE **IF **GIT **CANNOT **SAY** *** *** *** *** ***.
+
+    *** AND **THIS **IS **THE **REASON **THE **STALENESS **RULE **MUST
+    *** **NOT **BE **A **CLOCK **COMPARISON**: *** **GIT **CHECKS **OUT
+    *** **THE **SCRIPT **AND **ITS **ARTEFACT **IN **THE **SAME
+    *** **MOMENT**, *** **SO **THE **ARTEFACT's **CLOCK **READS **A
+    *** **FRACTION **OF **A **SECOND **EARLIER** *** **-- **AND **THE
+    *** **FIRST **VERSION **OF **THE **RULE **CALLED **THAT **STALE**,
+    *** **AND **THAT **IS **A **FALSE **ALARM **ON **EVERY **FILE
+    *** **CHECKED **OUT **IN **ONE **COMMIT** *** *** *** *** ***.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", str(a), str(b)],
+            cwd=str(HERE), capture_output=True, text=True, timeout=30)
+    except Exception:
+        return False
+    if out.returncode != 0:
+        return False
+    commits = out.stdout.split()
+    if not commits:
+        return False
+    for path in (a, b):
+        out2 = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", str(path)],
+            cwd=str(HERE), capture_output=True, text=True, timeout=30)
+        if out2.returncode != 0:
+            return False
+        if out2.stdout.split()[:1] != commits[:1]:
+            return False
+    return True
+
+
+def the_producer_of(stem: str) -> Path | None:
+    """THE **SCRIPT **THAT **WRITES **THE **ARTEFACT **NAMED **STEM**, *** **OR
+    **NONE **IF **NO **SCRIPT **CLAIMS **TO **WRITE **IT** *** *** *** *** ***.
+
+    *** AND **A **SCRIPT **CLAIMS **IT **ONLY **IF **IT **NAMES **THE
+    *** **ARTEFACT **AND **WRITES **IT** *** **-- **A **SCRIPT **THAT **ONLY
+    *** **READS **IT **IS **NOT **ITS **PRODUCER** *** *** *** *** ***.
+    *** AND **THE **NAMING **IS **NOT **PREDICTABLE**: *** **`v29_print_segments.py`
+    *** **WRITES **`_v29_print_segments.json`** *** *** *** *** ***.
+    """
+    quoted = ['"%s.json"' % stem, "'%s.json'" % stem]
+    best = None
+    for candidate in sorted(HERE.glob("*.py")):
+        if candidate.name.startswith("_p"):
+            continue
+        try:
+            src = candidate.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        if not any(q in src for q in quoted):
+            continue
+        # the script must WRITE it, not merely read it
+        writes = False
+        for line in src.split("\n"):
+            if not any(q in line for q in quoted):
+                continue
+            stripped = line.strip()
+            if stripped.startswith(("#", "*", '"', "'")):
+                continue
+            # *** AND **READING **IS **NOT **WRITING**: *** **`json.load(open(...))`
+            # *** **NAMES **THE **FILE **AND **OPENS **IT**, *** **SO **THE
+            # *** **OPEN **TEST **ALONE **MATCHED **EVERY **READER** *** *** *** *** ***.
+            if ("write_text" in stripped or "json.dump" in stripped
+                    or "OUT.write" in stripped or "OUT =" in stripped):
+                writes = True
+                break
+        if not writes:
+            continue
+        if best is None or candidate.stat().st_mtime > best.stat().st_mtime:
+            best = candidate
+    return best
+
+
+def the_stale_dependencies(producer: Path | None) -> list[tuple[str, str]]:
+    """THE **FILES **THE **PRODUCER **READS **THAT **ARE **OLDER **THAN
+    **THEIR **OWN **PRODUCER**, *** **AND **SO **ARE **STALE** *** *** *** *** ***.
+
+    *** AND **THE **TRACKER's **OWN **RULE **WAS **ONE **LEVEL **DEEP**:
+    *** **IT **CHECKED **THE **ARTEFACT **AGAINST **ITS **OWN **PRODUCER**,
+    *** **BUT **NOT **THE **ARTEFACT **AGAINST **THE **INPUTS **ITS
+    *** **PRODUCER **READS** *** *** *** *** ***.
+    *** AND **A **CHECK **THAT **READS **A **STALE **INPUT **IS **A **CHECK
+    *** **ON **A **SNAPSHOT**, *** **AND **THE **CONCLUSION **IT **REPORTS
+    *** **IS **NOT **THE **CONCLUSION **OF **THE **CURRENT **DESIGN**
+    *** *** *** *** ***.
+    """
+    if producer is None:
+        return []
+    try:
+        src = producer.read_text(encoding="utf-8")
+    except Exception:
+        return []
+    out = []
+    for name in sorted(set(re.findall(r'["\']([^"\']*\.json)["\']', src))):
+        path = HERE / name
+        if not path.exists():
+            continue
+        if path.name == producer.name.replace(".py", ".json"):
+            continue
+        dep = the_producer_of(path.stem)
+        if dep is None:
+            # *** AND **AN **ARTEFACT **WITH **NO **TRACEABLE **PRODUCER **IS
+            # *** **A **NOTICE, **NOT **A **FAILURE**: *** **IT **MAY **BE
+            # *** **WRITTEN **BY **A **SCRIPT **THAT **NAMES **IT **IN A **WAY
+            # *** **THIS **SEARCH **CANNOT **SEE**, *** **AND **THE **POINT
+            # *** **OF **THE **RULE **IS **TO **CATCH **STALE **INPUTS** *** *** *** *** ***.
+            continue
+        if dep.stat().st_mtime <= path.stat().st_mtime:
+            continue
+        # *** AND **TWO **FILES **OUT **OF **THE **SAME **COMMIT **ARE **NOT
+        # *** **STALE**, *** **HOWEVER **THE **CLOCK **READS**: *** **GIT
+        # *** **CHECKS **OUT **A **SCRIPT **AND **ITS **ARTEFACT **IN **THE
+        # *** **SAME **MOMENT**, *** **SO **THE **ARTEFACT's **CLOCK **READS
+        # *** **A **FRACTION **OF **A **SECOND **EARLIER**, *** **AND **THE
+        # *** **FIRST **VERSION **OF **THE **RULE **CALLED **THAT **STALE**
+        # *** **ON **EVERY **FILE **THAT **CAME **OUT **OF **ONE
+        # *** **COMMIT** *** *** *** *** ***.
+        if the_same_commit(path, dep):
+            continue
+        out.append((name, "STALE"))
+    return out
+
+
 def the_state(path: Path) -> dict:
     """THE **ARTEFACT's **STATE**: *** **DOES **IT **EXIST**, *** **IS **IT
     **FRESH **AGAINST **ITS **PRODUCER**, *** **AND **DID **IT **PASS **ITS
@@ -258,12 +396,29 @@ def main() -> int:
                 if producer_path.exists():
                     stale = (state.get("the_mtime", 0)
                              < producer_path.stat().st_mtime)
+            # *** AND **AND **THE **DEPENDENCY **CHAIN **MATTERS **TOO**:
+            # *** **A **CHECK **THAT **READS **A **STALE **INPUT **REPORTS
+            # *** **A **CONCLUSION **ABOUT **A **SNAPSHOT**, *** **NOT **ABOUT
+            # *** **THE **CURRENT **DESIGN** *** *** *** *** ***.
+            stale_inputs = []
+            if producer:
+                producer_path = HERE / (producer + ".py")
+                if producer_path.exists():
+                    stale_inputs = the_stale_dependencies(producer_path)
             if stale:
                 mark = "STALE (the producer is newer)"
                 gaps.append((label, name,
                              "the artefact is older than the script that "
                              "wrote it, so it does not measure what the "
                              "script now measures"))
+            elif stale_inputs:
+                mark = "STALE INPUTS"
+                gaps.append((label, name,
+                             "the script reads %s, which is older than the "
+                             "script that wrote it, so the conclusion is "
+                             "about a snapshot"
+                             % ", ".join("%s (%s)" % (n, w)
+                                         for n, w in stale_inputs)))
             else:
                 mark = "PASSING"
                 covered.append(label)

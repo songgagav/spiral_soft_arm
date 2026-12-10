@@ -1,16 +1,16 @@
 {
   "the_design_point": {
     "the_total_curl_deg": 1230.0,
-    "the_joint_angle_min_deg": 29.999999999999986,
-    "the_joint_angle_max_deg": 30.00000000000001,
+    "the_joint_angle_min_deg": 29.999999999999993,
+    "the_joint_angle_max_deg": 30.000000000000018,
     "the_tip_tension_n": 3.890775288337081,
     "the_root_tension_n": 51.14754098360656,
     "the_capstan_growth": 13.145848113337596,
-    "the_tip_core_radius_mm": 0.8152555375356206,
-    "the_root_core_radius_mm": 8.703096134170503,
-    "the_tip_bore_diameter_mm": 1.6705110750712413,
-    "the_worst_stress_mpa": 13.723723807193485,
-    "the_stress_margin": 2.5503282120596342,
+    "the_tip_core_radius_mm": 0.8152555375354583,
+    "the_root_core_radius_mm": 8.703096134170892,
+    "the_tip_bore_diameter_mm": 1.6705110750709167,
+    "the_worst_stress_mpa": 13.723723807201683,
+    "the_stress_margin": 2.550328212058111,
     "the_required_torque_nm": 0.78
   },
   "the_motors": {
@@ -68,15 +68,15 @@
   "the_dtheta_sweep": [
     {
       "the_dtheta": 24.0,
-      "the_total_curl_deg": 984.0000000000002,
+      "the_total_curl_deg": 984.0000000000001,
       "the_root_tension_n": 30.55412108038034,
       "the_torque_nm": 0.4659503464758002,
       "the_m2006_percent": 59.73722390715387,
       "the_m3508_percent": 18.638013859032007,
-      "the_tip_core_radius_mm": 0.8620291465070229,
-      "the_root_core_radius_mm": 8.090261195000613,
-      "the_worst_stress_mpa": 11.608875377822224,
-      "the_stress_margin": 3.0149345962369916
+      "the_tip_core_radius_mm": 0.8620291465068513,
+      "the_root_core_radius_mm": 8.090261195000975,
+      "the_worst_stress_mpa": 11.60887537782916,
+      "the_stress_margin": 3.0149345962351903
     },
     {
       "the_dtheta": 27.0,
@@ -85,10 +85,10 @@
       "the_torque_nm": 0.6028628190497802,
       "the_m2006_percent": 77.29010500638208,
       "the_m3508_percent": 24.11451276199121,
-      "the_tip_core_radius_mm": 0.837016115202093,
-      "the_root_core_radius_mm": 8.378072760436714,
-      "the_worst_stress_mpa": 12.681030318093978,
-      "the_stress_margin": 2.7600280988257015
+      "the_tip_core_radius_mm": 0.8370161152019263,
+      "the_root_core_radius_mm": 8.378072760437089,
+      "the_worst_stress_mpa": 12.681030318101554,
+      "the_stress_margin": 2.760028098824052
     },
     {
       "the_dtheta": 30.0,
@@ -97,10 +97,10 @@
       "the_torque_nm": 0.7800049540504502,
       "the_m2006_percent": 100.00063513467312,
       "the_m3508_percent": 31.20019816201801,
-      "the_tip_core_radius_mm": 0.8152568320251857,
-      "the_root_core_radius_mm": 8.703109953232884,
-      "the_worst_stress_mpa": 13.723745598173672,
-      "the_stress_margin": 2.5503241625710205
+      "the_tip_core_radius_mm": 0.8152568320250235,
+      "the_root_core_radius_mm": 8.703109953233273,
+      "the_worst_stress_mpa": 13.723745598181862,
+      "the_stress_margin": 2.5503241625694986
     },
     {
       "the_dtheta": 33.0,
@@ -109,10 +109,10 @@
       "the_torque_nm": 1.0091976302373484,
       "the_m2006_percent": 129.3843115688908,
       "the_m3508_percent": 40.36790520949394,
-      "the_tip_core_radius_mm": 0.7960608677675465,
-      "the_root_core_radius_mm": 9.06350156980141,
-      "the_worst_stress_mpa": 14.740668266515359,
-      "the_stress_margin": 2.3743835331743663
+      "the_tip_core_radius_mm": 0.796060867767388,
+      "the_root_core_radius_mm": 9.063501569801815,
+      "the_worst_stress_mpa": 14.74066826652416,
+      "the_stress_margin": 2.374383533172949
     },
     {
       "the_dtheta": 36.0,
@@ -121,10 +121,10 @@
       "the_torque_nm": 1.3057351130757109,
       "the_m2006_percent": 167.40193757380908,
       "the_m3508_percent": 52.229404523028435,
-      "the_tip_core_radius_mm": 0.7789312639538305,
-      "the_root_core_radius_mm": 9.458419878793068,
-      "the_worst_stress_mpa": 15.734704576585738,
-      "the_stress_margin": 2.2243824044896447
+      "the_tip_core_radius_mm": 0.7789312639536755,
+      "the_root_core_radius_mm": 9.45841987879349,
+      "the_worst_stress_mpa": 15.73470457659513,
+      "the_stress_margin": 2.224382404488317
     }
   ],
   "the_verdict": {
