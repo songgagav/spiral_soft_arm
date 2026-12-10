@@ -92,6 +92,10 @@ THE_CHECKS = [
      "the cavity's axial span, and the drum's measured volume, against the "
      "repo's own rebuild of all 42 drums",
      ["v30_eng_span.json"], "v30_eng_span"),
+    ("23 the delivered core is the current law's core",
+     "the delivered core's step against the current core radius law, and "
+     "its stress under both",
+     ["v30_eng_core_fit.json"], "v30_eng_core_fit"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

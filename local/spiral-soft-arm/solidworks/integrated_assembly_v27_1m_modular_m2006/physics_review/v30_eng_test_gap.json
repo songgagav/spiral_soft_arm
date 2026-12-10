@@ -29,6 +29,11 @@
    "the_check": "22 every hollow drum is hollow to the full span its bore allows",
    "the_artefact": "v30_eng_span.json",
    "the_why": "its own control says FAIL"
+  },
+  {
+   "the_check": "23 the delivered core is the current law's core",
+   "the_artefact": "v30_eng_core_fit.json",
+   "the_why": "its own control says FAIL"
   }
  ],
  "the_voided": [
