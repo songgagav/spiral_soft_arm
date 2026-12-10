@@ -28,21 +28,12 @@
   "28 the cover's depth and its pressure",
   "29 the panels are held by their bearers",
   "30 the panels meet each other",
+  "32 the machine's buoyancy budget",
+  "33 the machine's own geometry against the budget",
   "34 the motor port's own radial sealing path",
   "35 the core's stress, with the gravity on it"
  ],
- "the_gaps": [
-  {
-   "the_check": "32 the machine's buoyancy budget",
-   "the_artefact": "v30_ballast_size.json",
-   "the_why": "the script reads _v30_ballast_reweigh.json (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
-  },
-  {
-   "the_check": "33 the machine's own geometry against the budget",
-   "the_artefact": "v30_roll_stability.json",
-   "the_why": "the script reads _v30_ballast_reweigh.json (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
-  }
- ],
+ "the_gaps": [],
  "the_voided": [
   {
    "the_check": "17 every drum is hollow",

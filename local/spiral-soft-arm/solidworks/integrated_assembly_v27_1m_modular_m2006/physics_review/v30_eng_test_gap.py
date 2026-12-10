@@ -35,6 +35,18 @@ import subprocess
 import sys
 from pathlib import Path
 
+# *** AND **THE **RULE **IS **IN **ONE **PLACE**: *** **THE **SHARED
+# *** **LIBRARY **OWNS **IT**, *** **SO **THE **TRACKER **AND **THE
+# *** **PRODUCER's **OWN **GUARD **CANNOT **DRIFT **APART** *** **-- **AND
+# *** **THEY **DID **DRIFT **APART**: *** **THE **COPIED **VERSION **WAS
+# *** **THE **ONE **THE **PRODUCER's **GUARD **DID **NOT **HAVE** *** *** *** *** ***.
+# *** AND **`-I` **TAKES **THE **SCRIPT's **OWN **DIRECTORY **OUT **OF
+# *** **`sys.path`**, *** **SO **THE **SHARED **LIBRARY **IS **PUT **BACK**
+# *** **EXPLICITLY** *** *** *** *** ***.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import v30_fresh as vfresh
+the_same_commit = vfresh.the_same_commit
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -197,41 +209,6 @@ _THE_PRODUCER_NAMES = (
     "%s.py",
     "_%s.py",
 )
-
-
-def the_same_commit(a: Path, b: Path) -> bool:
-    """WHETHER **TWO **FILES **CAME **OUT **OF **THE **SAME **COMMIT**, *** **OR
-    **FALSE **IF **GIT **CANNOT **SAY** *** *** *** *** ***.
-
-    *** AND **THIS **IS **THE **REASON **THE **STALENESS **RULE **MUST
-    *** **NOT **BE **A **CLOCK **COMPARISON**: *** **GIT **CHECKS **OUT
-    *** **THE **SCRIPT **AND **ITS **ARTEFACT **IN **THE **SAME
-    *** **MOMENT**, *** **SO **THE **ARTEFACT's **CLOCK **READS **A
-    *** **FRACTION **OF **A **SECOND **EARLIER** *** **-- **AND **THE
-    *** **FIRST **VERSION **OF **THE **RULE **CALLED **THAT **STALE**,
-    *** **AND **THAT **IS **A **FALSE **ALARM **ON **EVERY **FILE
-    *** **CHECKED **OUT **IN **ONE **COMMIT** *** *** *** *** ***.
-    """
-    try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%H", "--", str(a), str(b)],
-            cwd=str(HERE), capture_output=True, text=True, timeout=30)
-    except Exception:
-        return False
-    if out.returncode != 0:
-        return False
-    commits = out.stdout.split()
-    if not commits:
-        return False
-    for path in (a, b):
-        out2 = subprocess.run(
-            ["git", "log", "-1", "--format=%H", "--", str(path)],
-            cwd=str(HERE), capture_output=True, text=True, timeout=30)
-        if out2.returncode != 0:
-            return False
-        if out2.stdout.split()[:1] != commits[:1]:
-            return False
-    return True
 
 
 def the_producer_of(stem: str) -> Path | None:
