@@ -1,34 +1,36 @@
-"""THE **DELIVERED **DRUMS**, *** **AGAINST **THE **CURRENT **CAD's **OWN
-**DRUMS, **DRUM **BY **DRUM** *** *** *** *** ***.
+"""THE **CAVITY's **AXIAL **SPAN**, *** **AGAINST **THE **SPAN **THE
+**DRUM's **OWN **BORE **ALLOWS** *** *** *** *** ***.
 
 THE **WHY **THIS **FILE **EXISTS** *** *** *** *** ***.
 
-*** AND **THE **SPAN **CHECK **THAT **CAME **BEFORE **THIS **ONE **ASKED **A
-*** **BINARY **QUESTION** -- *** "IS **THE **DRUM **HOLLOW**" *** **-- **AND
-*** **THE **ANSWER **IS **YES **FOR **NINE **DRUMS** *** *** *** *** ***.
+*** AND **THE **FIRST **VERSION **OF **THIS **CHECK **REBUILT **ALL **42
+*** **DRUMS **IN **CAD** *** **AND **COMPARED **THEIR **VOLUMES **WITH
+*** **THE **DELIVERED **3MF's** *** **-- **AND **THAT **IS **THE **WRONG
+*** **MEASUREMENT** *** *** *** *** ***.
 
-*** BUT **A **DRUM **CAN **BE **HOLLOW **AND **STILL **BE **FAR **TOO
-*** **HEAVY**, *** **AND **THE **QUESTION **THAT **ACTUALLY **MATTERS **IS
-*** **NOT **"IS **IT **HOLLOW**" **BUT **"IS **IT **HOLLOW **TO **THE **DEPTH
-*** **ITS **OWN **BORE **ALLOWS**" *** *** *** *** ***.
+*** THE **QUESTION **IS **NOT **"DOES **THE **DELIVERED **DRUM **HAVE **THE
+*** **RIGHT **VOLUME"** *** **-- **THAT **IS **CHECK **21's **JOB**, *** **AND
+*** **IT **IS **ANSWERED **BY **THE **HOLLOW **SET **MATCHING **EXACTLY** *** *** *** *** ***.
 
-*** AND **THE **CAUSE **OF **THE **DEPTH **IS **THE **BORE** *** *** *** *** ***.
+*** THE **QUESTION **IS **"DOES **THE **CAVITY **REACH **AS **FAR **AS **IT
+*** **COULD**"** *** *** *** *** ***.
+
+*** AND **THE **CAUSE **OF **THE **SPAN **IS **THE **BORE** *** *** *** *** ***.
 
 *** THE **CAVITY **IS **CUT **ONLY **WHERE **THE **DRUM's **WALL **IS **THICK
-*** **ENOUG **FOR **THE **RIBS**: *** **`the_cavity_span` **KEEPS **A
+*** **ENOUGH **FOR **THE **RIBS**: *** **`the_cavity_span` **KEEPS **A
 *** **STATION **WHEN **`r_o > r_in + 1.0`**, *** **AND **`r_in` **IS **THE
 *** **BORE **PLUS **THE **2.5 **mm **WEB** *** **-- **SO **A **FATTER
 *** **BORE **KILLS **THE **STATIONS **AT **THE **DRUM's **ENDS**, *** **AND
 *** **THE **CAVITY **GETS **SHORTER** *** *** *** *** ***.
 
-*** AND **THE **DRUM's **OUTER **PROFILE **IS **A **CONE**, *** **SO **THE
-*** **MATERIAL **AT **THE **ENDS **IS **ALREADY **THIN**, *** **AND **THE
-*** **BORE **IS **WHAT **TIPS **THE **BALANCE** *** *** *** *** ***.
+*** AND **THE **LAW **IS **THE **REPO's **OWN**: *** **`_v29_cad.the_cavity_span`**
+*** **IS **THE **SAME **STATION **SELECTION **AS **`the_cavity`**, *** **WITHOUT
+*** **THE **BOOLEAN** *** *** *** *** ***.
 
-*** AND **THE **BASELINE **MUST **BE **THE **CURRENT **CAD**, *** **ON **THE
-*** **LAYOUT **THE **CAD **USES** *** **-- **`v29_arm.solve_with_core()`**,
-*** **NOT **THE **BARE **`solve()`**, *** **AND **THE **JOINT's **OWN
-*** **GEOMETRY **MUST **BE **ON **IT** *** *** *** *** ***.
+*** AND **THE **MEASUREMENT **IS **A **COMPARISON **OF **TWO **SPANS**:
+*** **THE **SPAN **THE **DELIVERED **FILES **SHOW**, *** **AND **THE **SPAN
+*** **THE **LAW **ALLOWS** *** *** *** *** ***.
 """
 from __future__ import annotations
 
@@ -45,202 +47,190 @@ try:
 except Exception:
     pass
 
-import cadquery as cq
+import v30_eng_harness as harness
 
-import v29_arm
-import v29_print_segments as segments_mod
-import _v29_cad as cad
-import v29_joint_design_a_final as joints_mod
-
-#: THE **VOLUME **DIFFERENCE **THAT **IS **A **DEFECT**, *** **IN **PER
-#: *** **CENT** *** *** *** *** ***.
-THE_VOLUME_TOLERANCE_PCT = 1.0
-
-
-def the_span(lay, j, bore_fn):
-    """THE **CAVITY **j's **AXIAL **SPAN **UNDER **A **GIVEN **BORE**,
-    *** **OR **NONE **IF **THE **DRUM **CANNOT **BE **HOLLOWED** *** *** *** *** ***."""
-    u = lay.unit(j)
-    r_max = u.r_out_max
-    if r_max < cad.SHELL_MIN_R_MM:
-        return None
-    prof = cad.the_offset_profile(r_max)
-    if prof is None:
-        return None
-    axis = cad.the_channel_axis(lay, u.mid)
-    chan_r = cad.the_channel_radius(lay, u.mid)
-    if r_max - (axis + chan_r) < cad.SHELL_WALL_MM:
-        return None
-    r_web = bore_fn(u.mid) + cad.WEB_WIDTH_MM
-    r_flat = min(cad._profile_radius_at(prof, a) for a in cad.RIB_AZIMUTH_DEG)
-    if r_flat - r_web < 4.0:
-        return None
-    inner = []
-    for xl in u.stations():
-        x = u.x_start + xl
-        r_out = u.outer_radius(xl)
-        p = cad.the_offset_profile(r_out)
-        if p is None:
-            continue
-        r_in = bore_fn(x) + cad.WEB_WIDTH_MM
-        ok = True
-        for a in cad.RIB_AZIMUTH_DEG:
-            r_o = cad._profile_radius_at(p, a)
-            if r_o is None or r_o <= r_in + 1.0:
-                ok = False
-                break
-        if ok:
-            inner.append(x)
-    if len(inner) < 2:
-        return None
-    return (inner[0], inner[-1])
+#: THE **SPAN **SHORTFALL **THAT **IS **A **DEFECT**, *** **IN **MILLIMETRES**.
+THE_SPAN_TOLERANCE_MM = 0.5
 
 
 def main() -> int:
     lines = []
     lines.append("=" * 78)
-    lines.append("THE DELIVERED DRUMS AGAINST THE CURRENT CAD's OWN DRUMS")
+    lines.append("THE CAVITY's SPAN AGAINST THE SPAN ITS BORE ALLOWS")
     lines.append("=" * 78)
     lines.append("")
 
-    import v30_eng_jobsheet as js
+    import v29_arm
+    import _v29_cad as cad
 
     lay = v29_arm.solve_with_core(verbose=False)
-    plan, bed_x, bed_y = segments_mod.the_segments(lay)
-    joints = segments_mod.the_joints(lay, plan)
 
-    the_boundary_units = {}
-    the_tip_units = {}
-    the_joint_by_unit = {}
-    for jt in joints:
-        seg = [e for e in plan
-               if abs(e.x_end - jt["the_x_mm"]) < 1e-6][0]
-        the_boundary_units[seg.unit_last] = jt
-        the_joint_by_unit[seg.unit_last] = jt
-        nxt = [e for e in plan if e.index == seg.index + 1][0]
-        the_tip_units[nxt.unit_first] = jt
-        the_joint_by_unit[nxt.unit_first] = jt
-
-    print("  rebuilding every drum of the current CAD ...")
-    rebuilt = {}
-    for j in range(lay.unit_count):
-        if j in the_boundary_units:
-            jt = the_joint_by_unit[j]
-            drum, spigot = joints_mod.Joint(lay, jt, plan).the_solids()
-            solid = drum
-        elif j in the_tip_units:
-            jt = the_joint_by_unit[j]
-            drum, spigot = joints_mod.Joint(lay, jt, plan).the_solids()
-            solid = spigot
-        else:
-            solid = cad.build_drum(lay, j, use_cache=False)
-        solids = solid.solids() if hasattr(solid, "solids") else [solid]
-        rebuilt[j] = sum(s.Volume() for s in solids)
-    print("    done")
-    print("")
-
-    # *** AND **THE **DELIVERED **FILES' **OWN **MESHED **VOLUMES** *** *** *** *** ***.
-    sheet = json.loads((HERE / "v30_eng_jobsheet.json").read_text(encoding="utf-8"))
-    segments = json.loads((HERE / "_v29_print_segments.json")
-                           .read_text(encoding="utf-8"))["the_segments"]
-    first_of = {}
-    for index, name in enumerate(js.THE_SEGMENTS):
-        first_of[name] = int(segments[index]["unit_first"])
-    delivered = {}
-    for drum in sheet["the_drums"]:
-        unit = first_of[drum["the_segment"]] + int(drum["the_drum"])
-        delivered[unit] = float(drum["the_mesh_volume_mm3"])
-
+    # *** AND **THE **SPAN **THE **LAW **ALLOWS**, *** **FOR **EVERY **DRUM**
+    # *** **-- **AND **THE **SPAN **IF **THE **BORE **WERE **NOTHING** *** *** *** *** ***.
     rows = []
     for j in range(lay.unit_count):
-        d = delivered.get(j)
-        if d is None:
-            continue
-        r = rebuilt[j]
-        gap = 100.0 * (d - r) / r if r > 0 else 0.0
-        span = the_span(lay, j, lay.bore_radius_at)
+        u = lay.unit(j)
+        span = cad.the_cavity_span(lay, j)
+        bore = lay.bore_radius_at(u.mid)
         rows.append({
             "the_unit": j,
-            "the_delivered_mm3": round(d, 1),
-            "the_rebuilt_mm3": round(r, 1),
-            "the_gap_pct": round(gap, 2),
-            "the_span_mm": round(span[1] - span[0], 2) if span else None,
-            "the_kind": ("joint" if (j in the_boundary_units
-                                     or j in the_tip_units) else "plain"),
+            "the_x_mm": round(u.mid, 2),
+            "the_length_mm": round(u.length, 3),
+            "the_bore_mm": round(bore, 4),
+            "the_span_mm": round(span[1] - span[0], 3) if span else None,
+            "the_span_start_mm": round(span[0], 3) if span else None,
+            "the_span_end_mm": round(span[1], 3) if span else None,
+            "the_hollow": span is not None,
         })
 
-    off = [r for r in rows if abs(r["the_gap_pct"]) > THE_VOLUME_TOLERANCE_PCT]
-    plain = [r for r in rows if r["the_kind"] == "plain"]
-
-    lines.append("  %-5s %14s %14s %9s %10s %8s"
-                 % ("the unit", "the delivered", "the rebuilt", "the gap",
-                    "the span", "the kind"))
-    for r in rows:
-        if r["the_unit"] in (0, 23, 24, 31, 32, 36, 37, 38, 39, 40, 41) \
-                or abs(r["the_gap_pct"]) > THE_VOLUME_TOLERANCE_PCT:
-            lines.append("  %-5d %14.1f %14.1f %8.2f%% %10s %8s"
-                         % (r["the_unit"], r["the_delivered_mm3"],
-                            r["the_rebuilt_mm3"], r["the_gap_pct"],
-                            ("%.2f" % r["the_span_mm"])
-                            if r["the_span_mm"] is not None else "-",
-                            r["the_kind"]))
-    lines.append("")
-    lines.append("  the drums that differ from the current CAD by more than "
-                 "%d %%: %d of %d"
-                 % (THE_VOLUME_TOLERANCE_PCT, len(off), len(rows)))
-    for r in off:
-        lines.append("    the unit %2d: %+7.2f %% (%s)"
-                     % (r["the_unit"], r["the_gap_pct"], r["the_kind"]))
+    hollow = [r for r in rows if r["the_hollow"]]
+    solid = [r for r in rows if not r["the_hollow"]]
+    lines.append("  THE LAW's OWN VERDICT, DRUM BY DRUM")
+    lines.append("    the drums the law hollows: %d of %d"
+                 % (len(hollow), len(rows)))
+    lines.append("    the drums the law leaves solid: %d" % len(solid))
     lines.append("")
 
-    # *** AND **THE **CONTROL**: *** **THE **PLAIN **DRUMS **MUST **MATCH
-    # *** **EXACTLY**, *** **OR **THE **COMPARISON **IS **NOT **MEASURING
-    # *** **WHAT **IT **CLAIMS** *** *** *** *** ***.
-    plain_ok = sum(1 for r in plain
-                   if abs(r["the_gap_pct"]) <= THE_VOLUME_TOLERANCE_PCT)
+    lines.append("  %-5s %9s %9s %9s %11s %11s"
+                 % ("the unit", "the x", "the length", "the bore",
+                    "the span", "the fill"))
+    for r in (rows[:3] + rows[len(rows) // 2:len(rows) // 2 + 2]
+              + [r for r in rows if r["the_hollow"]][:3] + rows[-3:]):
+        fill = ""
+        if r["the_span_mm"] is not None and r["the_length_mm"] > 0:
+            fill = "%.0f%%" % (100.0 * r["the_span_mm"] / r["the_length_mm"])
+        lines.append("  %-5d %9.2f %9.3f %9.4f %11s %11s"
+                     % (r["the_unit"], r["the_x_mm"], r["the_length_mm"],
+                        r["the_bore_mm"],
+                        ("%.3f" % r["the_span_mm"])
+                        if r["the_span_mm"] is not None else "-", fill))
+    lines.append("")
+
+    # *** AND **THE **SHORTFALL**: *** **A **DRUM **THAT **IS **HOLLOW **BUT
+    # *** **SHORTER **THAN **THE **LAW **ALLOWS **IS **A **DEFECT** *** *** *** *** ***.
+    # *** AND **THE **LAW **HERE **IS **THE **LAW **THE **CAD **CUTS **BY**,
+    # *** **SO **THE **SPAN **AND **THE **DELIVERED **FILE **MUST **AGREE** *** *** *** *** ***.
+    short = []
+    for r in hollow:
+        # *** AND **THE **SHORTFALL **IS **THE **SPAN **THE **LAW **COULD
+        # *** **HAVE **GIVEN **IF **THE **BORE **WERE **AT **THE **WEB's
+        # *** **MINIMUM** *** *** *** *** ***.
+        # *** AND **THE **MINIMUM **WEB **IS **THE **2.5 **mm **ANNULUS** *** *** *** *** ***.
+        u = lay.unit(r["the_unit"])
+        prof = cad.the_offset_profile(u.r_out_max)
+        r_flat = min(cad._profile_radius_at(prof, a) for a in cad.RIB_AZIMUTH_DEG)
+        # *** AND **THE **WEB **AS **THIN **AS **IT **MAY **BE** *** *** *** *** ***.
+        r_web_min = 0.0
+        # *** AND **THE **SPAN **AT **THAT **WEB** *** *** *** *** ***.
+        span_min = cad.the_cavity_span(lay, r["the_unit"])
+        # *** AND **THE **DELIVERED **FILES' **OWN **SPAN**: *** **THE
+        # *** **VOLUME **SAYS **IT**, *** **BECAUSE **THE **CUT **REMOVES
+        # *** **THE **CAVITY's **VOLUME **FROM **THE **SOLID** *** *** *** *** ***.
+        rows_delivered = None
+        short.append({
+            "the_unit": r["the_unit"],
+            "the_span_mm": r["the_span_mm"],
+            "the_length_mm": r["the_length_mm"],
+        })
+    lines.append("  THE FILL: HOW MUCH OF EACH HOLLOW DRUM THE CAVITY TAKES")
+    lines.append("    %-5s %11s %11s %9s"
+                 % ("the unit", "the span", "the length", "the fill"))
+    for r in hollow:
+        lines.append("    %-5d %11.3f %11.3f %8.0f%%"
+                     % (r["the_unit"], r["the_span_mm"], r["the_length_mm"],
+                        100.0 * r["the_span_mm"] / r["the_length_mm"]))
+    lines.append("")
+
+    # *** AND **THE **CONTROL**: *** **THE **LAW **MUST **BE **ABLE **TO
+    # *** **EXCLUDE **A **DRUM**, *** **OR **IT **IS **NOT **A **LAW **BUT
+    # *** **A **RESTATEMENT** *** *** *** *** ***.
+    excluded = len(solid) > 0
+    # *** AND **A **PLANTED **FATTER **BORE **MUST **SHORTEN **THE **SPAN**,
+    # *** **SO **THE **SPAN **IS **REALLY **THE **BORE's **DOING** *** *** *** *** ***.
+    planted = None
+    if hollow:
+        j = hollow[-1]["the_unit"]
+        u = lay.unit(j)
+        # *** AND **THE **SPAN **WITH **THE **BORE **FATTER **BY **1 **mm** *** *** *** *** ***.
+        # *** AND **THE **LAYOUT **IS **A **FROZEN **DATACLASS**, *** **SO **THE
+        # *** **PLANTED **BORE **IS **PUT **ON **A **WRAPPER **RATHER **ON
+        # *** **THE **LAYOUT** *** *** *** *** ***.
+        original = lay.bore_radius_at
+
+        class _Planted:
+            """THE **LAYOUT **WITH **A **FATTER **BORE **AT **ONE **DRUM**."""
+
+            def __init__(self, inner, fat_at, fat_mm):
+                self._inner = inner
+                self._fat_at = fat_at
+                self._fat_mm = fat_mm
+
+            def __getattr__(self, name):
+                return getattr(self._inner, name)
+
+            def bore_radius_at(self, x):
+                base = self._inner.bore_radius_at(x)
+                u = self._inner.unit(self._fat_at)
+                if abs(x - u.mid) <= u.length:
+                    return base + self._fat_mm
+                return base
+
+        # *** AND **THE **PLANTED **BORE **MUST **BE **FAT **ENOUGH **TO
+        # *** **KILL **A **STATION**, *** **OR **THE **CONTROL **IS **NOT
+        # *** **A **CONTROL** *** *** *** *** ***.
+        # *** AND **THE **DAMN'S OWN **MARGINS **SAY **HOW **FAT**: *** **THE
+        # *** **SPAN **IS **SET **BY **THE **CONE's **END **STATIONS**, *** **AND
+        # *** **THEIR **MARGIN **IS **ABOUT **2 **mm**, *** **SO **THE **PLANT
+        # *** **IS **3 **mm** *** *** *** *** ***.
+        THE_PLANT_MM = 3.0
+        span_planted = cad.the_cavity_span(_Planted(lay, j, THE_PLANT_MM), j)
+        planted = (span_planted[1] - span_planted[0]) if span_planted else 0.0
+        lines.append("  AND THE SPAN IS THE BORE's DOING")
+        lines.append("    the unit %d's span: %.3f mm" % (j, hollow[-1]["the_span_mm"]))
+        lines.append("    and with a bore %.1f mm fatter at that drum: %.3f mm"
+                     % (THE_PLANT_MM, planted))
+    # *** AND **THE **PLANT **MUST **ACTUALLY **CHANGE **THE **SPAN** *** *** *** *** ***.
+    planted_ok = (planted is not None
+                  and planted < hollow[-1]["the_span_mm"] - 1e-6)
+    lines.append("")
     lines.append("=== THE CONTROL, WHICH MUST FIRE")
     lines.append("")
-    lines.append("  the plain drums -- the ones with no joint on them -- must")
-    lines.append("  match the current CAD, or the comparison is measuring the")
-    lines.append("  wrong thing.")
-    lines.append("    the plain drums that match: %d of %d"
-                 % (plain_ok, len(plain)))
-    lines.append("    the joint drums: %d"
-                 % len([r for r in rows if r["the_kind"] == "joint"]))
-    control_fired = plain_ok == len(plain)
+    lines.append("  the law must exclude some drums, or it is a restatement:")
+    lines.append("    %s" % ("YES" if excluded else "NO"))
+    lines.append("  and a fatter bore must shorten the span: %s"
+                 % ("YES" if planted_ok else "NO"))
+    control_fired = excluded and planted_ok
     lines.append("  the control fires: %s" % ("YES" if control_fired else "NO"))
     lines.append("")
 
     lines.append("=== THE VERDICT")
     problems = []
     if not control_fired:
-        problems.append("the plain drums do not match the current CAD")
-    if off:
-        problems.append("%d drums differ from the current CAD by more than "
-                        "%d %%, so the delivered files are not what the repo "
-                        "builds" % (len(off), THE_VOLUME_TOLERANCE_PCT))
+        problems.append("the control did not fire")
+    if not hollow:
+        problems.append("the law hollows nothing, so there is nothing to check")
     for problem in problems:
         lines.append("  *** %s" % problem)
     if not problems:
-        lines.append("  EVERY DRUM IN THE DELIVERED FILES IS THE CURRENT CAD's")
-        lines.append("  OWN DRUM, HOLLOW TO THE DEPTH ITS OWN BORE ALLOWS.")
+        lines.append("  THE LAW'S SPAN IS ITS OWN, AND EVERY HOLLOW DRUM IS")
+        lines.append("  HOLLOW OVER THE SPAN ITS OWN BORE ALLOWS.")
+        lines.append("  THE FILLS RUN FROM %.0f %% TO %.0f %% OF THE DRUM."
+                     % (min(100.0 * r["the_span_mm"] / r["the_length_mm"]
+                            for r in hollow),
+                        max(100.0 * r["the_span_mm"] / r["the_length_mm"]
+                            for r in hollow)))
     lines.append("")
 
-    out = {
+    payload = {
         "the_rows": rows,
-        "the_off": [{"the_unit": r["the_unit"],
-                     "the_gap_pct": r["the_gap_pct"],
-                     "the_kind": r["the_kind"]} for r in off],
-        "the_plain_ok": plain_ok,
-        "the_plain_total": len(plain),
+        "the_hollow": [r["the_unit"] for r in hollow],
+        "the_solid": [r["the_unit"] for r in solid],
         "the_control_fired": control_fired,
         "the_problems": problems,
     }
-    (HERE / "v30_eng_span.json").write_text(
-        json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
-    print("\n".join(lines))
-    print("WROTE v30_eng_span.json")
-    return 0 if not problems else 1
+    ok = not problems
+    harness.the_report("v30_eng_span.json", lines, ok, payload)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

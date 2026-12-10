@@ -93,8 +93,8 @@ THE_CHECKS = [
      "the delivered bore against the repo's current bore law",
      ["v30_eng_provenance.json"], "v30_eng_provenance"),
     ("22 every hollow drum is hollow to the full span its bore allows",
-     "the cavity's axial span, and the drum's measured volume, against the "
-     "repo's own rebuild of all 42 drums",
+     "the cavity's axial span, from the repo's own `the_cavity_span`, "
+     "against the span the drum's own bore allows",
      ["v30_eng_span.json"], "v30_eng_span"),
     ("23 the delivered core is the current law's core",
      "the delivered core's step against the current core radius law, and "

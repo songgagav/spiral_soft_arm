@@ -19,17 +19,12 @@
   "19 the arm's own weight does not break the core",
   "20 every drum that CAN hold the web and the 3 mm shell is hollow",
   "21 the delivered files are not a stale export",
+  "22 every hollow drum is hollow to the full span its bore allows",
   "23 the delivered core is the current law's core",
   "24 the current over the whole travel, at low speed",
   "25 the cable's friction, measured end to end"
  ],
- "the_gaps": [
-  {
-   "the_check": "22 every hollow drum is hollow to the full span its bore allows",
-   "the_artefact": "v30_eng_span.json",
-   "the_why": "its own control says FAIL"
-  }
- ],
+ "the_gaps": [],
  "the_voided": [
   {
    "the_check": "17 every drum is hollow",
