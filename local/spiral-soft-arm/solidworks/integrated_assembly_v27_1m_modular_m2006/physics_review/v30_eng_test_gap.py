@@ -220,6 +220,11 @@ THE_CHECKS = [
     ("43 the electronics bay's service path",
      "what has to come off, and in what order, to reach the electronics",
      ["v30_electronics_service.json"], "v30_electronics_service"),
+    ("44 the port's cord section",
+     "the cord's section against the groove the machine has, and the "
+     "squeeze it gives -- THE SERVICE LIST's ROW LEFT THE SPECIFICATION's "
+     "COLUMNS EMPTY",
+     ["v30_o_ring_section.json"], "v30_o_ring_section"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**
