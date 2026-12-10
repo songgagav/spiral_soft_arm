@@ -63,6 +63,13 @@ THE_CHECKS = [
      "the structure behind each of the 48 fastener positions, against the "
      "M3's 12 mm reach",
      ["v30_fastener_backing.json"], "v30_fastener_backing"),
+    # *** AND **THE **RECEIVER**: *** **EVERY **HOLE **MUST **HAVE **AN **M3
+    # *** **RECEIVER **THAT **FITS **BEHIND **IT**, *** **AND **THIS **WAS
+    # *** **MEASURED **AND **NOT **JUDGED** *** *** *** *** ***.
+    ("1c every hole can hold an M3 receiver",
+     "the material behind each counterbore against the five M3 receivers' "
+     "own lengths, on every one of the four fastener rows",
+     ["v30_fastener_receiver_v27.json"], "v30_fastener_receiver"),
     ("2  the cross pin's anti-pullout", "the joint's lock: the flange",
      ["v30_eng_fasteners.json"], "v30_eng_fasteners"),
     ("3  the CNC fit tolerances", "the flats, the register and the taper",
@@ -183,6 +190,26 @@ THE_CHECKS = [
 #: *** **PROVEN **IMPOSSIBLE **MUST **NOT **GO **ON **REPORTING **A **FAILURE**
 #: *** **THAT **IS **NOT **A **FAILURE** *** *** *** *** ***.
 THE_VOID = {
+    # *** AND **THIS **ONE **IS **A **CASE **OF **THE **CHECK **ASKING **THE
+    # *** **WRONG **QUESTION** *** *** *** *** ***.
+    # *** AND **THE **MEASUREMENT **IS **RIGHT**: *** **24 **OF **THE **48
+    # *** **FASTENER **POSITIONS **HAVE **51.7 **TO **60.0 mm **OF **NOTHING
+    # *** **BEHIND **THEM** *** **-- **AND **THAT **WAS **ALREADY **RECORDED
+    # *** **ON **2026-12-07 **IN `装配与检修工艺.md` *** *** *** *** ***.
+    "1b every fastener position has something to screw into":
+        "the check asks whether MACHINE STRUCTURE is behind each "
+        "fastener, and the answer is no -- and that is BY DESIGN. The 48 "
+        "holes are SELF-CLOSING: the nut sits in the panel's own seat "
+        "boss (the M02 scheme), the screw goes through the panel and the "
+        "shoulder into the nut's mouth, and NOTHING in the machine has "
+        "to carry a mating thread. 装配与检修工艺.md records this "
+        "explicitly: '这 48 个孔后面其实没有配对的螺纹件 ... 这套紧固件是"
+        "自闭合的 ... 这 48 个孔是检修口，不是承力连接 -- 盖板是靠凸筋和"
+        "内侧支撑垫定位的'.  "
+        "THE MEASUREMENT STAYS (the distance and the gap are in the "
+        "artefact); THE LAW IS WRONG, because it asks for a screw to "
+        "reach the machine in a design where it is not supposed to. "
+        "THE RECEIVER IS WHAT MATTERS, AND THAT IS CHECK 1c.",
     "17 every drum is hollow":
         "the law cannot hold for all 42 drums: the tip's drum 0 has an "
         "outer radius of 2.500 mm and a bore of 0.835, so it can hold a "

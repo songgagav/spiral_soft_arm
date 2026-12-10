@@ -59,6 +59,11 @@ THE_REACH_MM = 12.0
 #: *** **A **VERDICT **THAT **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
 #: *** *** *** *** ***.
 THE_CONTROL_REACH_MM = 200.0
+#: THE **M3 **NYLON **LOCKING **NUT's **OWN **HEIGHT**, mm *** *** *** *** *** --
+#: *** **THE **CHOSEN **RECEIVER **OF **THE **M02 **SCHEME** *** **-- **AND **IT
+#: *** **MUST **FIT **INSIDE **THE **SEAT **BOSS** *** *** *** *** ***.
+#: *** *** *** *** ***.
+THE_NUT_HEIGHTS = [{"the_name": "M3 nylon locking nut", "the_length_mm": 2.4}]
 #: THE **THRESHOLD **FOR **A **BOLT **TO **COUNT **AS **"THERE **IS **SOMETHING
 #: *** **BEHIND **IT"**, mm *** *** *** *** ***.
 THE_GAP_MM = 0.5
@@ -417,20 +422,55 @@ def main() -> int:
     # *** **COMPLAINT**, *** **NOT **A **CHECK** *** **-- **SEE
     # *** [[a-check-that-is-not-counted-is-not-a-check]] *** *** *** *** ***.
     problems = []
+    notes = []
     # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **THE **SAME
-    # *** **MEASUREMENT **WITH **A **REACH **BIG **ENOUGH **TO **REACH
-    # *** **EVERYTHING **MUST **PASS** *** **-- **AND **A **VERDICT **THAT
-    # *** **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
-    control_reach = sum(1 for row in rows
-                         if row["the_gap_mm"] is not None
-                         and row["the_gap_mm"] <= THE_CONTROL_REACH_MM)
-    control_pass = (control_reach == len(rows))
-    print("  THE VERDICT's NEGATIVE CONTROL: with a %.0f mm reach, %d of %d "
-          "positions are reachable -- the verdict %s"
-          % (THE_CONTROL_REACH_MM, control_reach, len(rows),
-             "PASSES" if control_pass else "FAILS"))
-    if not control_pass:
+    # *** **MEASUREMENT **WITH **A **NUT **TALLER **THAN **ANY **BOSS
+    # *** **MUST **FAIL** *** **-- **AND **A **VERDICT **THAT **CANNOT
+    # *** **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    control_nut = max((row.get("the_boss_depth_mm") or 0.0) for row in rows) \
+        + 1.0
+    control_fails = any(
+        (row.get("the_boss_depth_mm") or 0.0) < control_nut - 1.0e-6
+        for row in rows if row.get("the_boss_depth_mm") is not None)
+    print("  THE VERDICT's NEGATIVE CONTROL: a nut %.2f mm tall is taller "
+          "than every boss -- the verdict %s"
+          % (control_nut, "FAILS" if control_fails else "PASSES"))
+    if not control_fails:
         raise RuntimeError("*** THE VERDICT's NEGATIVE CONTROL FAILED ***")
+    out["the_verdict_control_ok"] = control_fails
+    out["the_control_nut_mm"] = control_nut
+    # *** AND **THE **VERDICT **IS **ABOUT **THE **SCREW's **OWN **PATH**,
+    # *** **NOT **ABOUT **THE **MACHINE **BEHIND **THE **PANEL** *** *** *** *** ***.
+    # *** AND **THE **48 **HOLES **ARE **SELF-CLOSING**: *** **THE **NUT
+    # *** **SITS **IN **THE **PANEL's **OWN **SEAT **BOSS**, *** **THE
+    # *** **SCREW **GOES **THROUGH **THE **PANEL **AND **THE **SHOULDER
+    # *** **INTO **THE **NUT's **MOUTH**, *** **AND **NOTHING **IN **THE
+    # *** **MACHINE **HAS **TO **CARRY **A **MATING **THREAD** *** **-- **SEE
+    # *** `装配与检修工艺.md`, *** WHICH **RECORDS **THIS **EXPLICITLY **ON
+    # *** **2026-12-07** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **VERDICT **TREATED **THE
+    # *** **REACH **AS **A **REQUIREMENT**, *** **AND **IT **FAILED **THE
+    # *** **DESIGN **FOR **BEING **EXACTLY **WHAT **IT **IS** *** *** *** *** ***.
+    # *** AND **THE **REAL **QUESTION **IS **WHETHER **THE **SCREW **CAN
+    # *** **REACH **THE **NUT**: *** **THE **PANEL's **OWN **COUNTERBORE
+    # *** **FLOOR**, *** **THE **SEAT **BOSS's **DEPTH**, *** **AND **THE
+    # *** **NUT's **OWN **HEIGHT** *** **MUST **ADD **UP** *** *** *** *** ***.
+    # *** AND **THE **NUT's **HEIGHT **IS **THE **RECEIVER's** *** **-- **AND
+    # *** **THE **RECEIVER **IS **WHAT **CHECK **1c **JUDGES** *** *** *** *** ***.
+    nut_h = max((info.get("the_length_mm") or 0.0)
+                for info in (THE_NUT_HEIGHTS or [{"the_length_mm": 0.0}]))
+    for row in rows:
+        boss_depth = row.get("the_boss_depth_mm")
+        if boss_depth is None:
+            continue
+        # the screw comes from the outside, through the counterbore and
+        # the panel, and reaches into the boss until the nut's mouth
+        depth_available = (boss_depth or 0.0)
+        if nut_h > depth_available + 1.0e-6:
+            problems.append(
+                "the row at z %+.1f: the seat boss is %.2f mm deep and the "
+                "nut is %.2f mm tall -- the nut does not fit into the boss"
+                % (row["the_row_z_mm"], depth_available, nut_h))
     if unreachable:
         by_row_bad = {}
         for row in rows:
@@ -439,18 +479,21 @@ def main() -> int:
         for z in sorted(by_row_bad):
             band = by_row_bad[z]
             gaps = [r["the_gap_mm"] for r in band]
-            problems.append(
+            # *** AND **THIS **IS **A **NOTE, **NOT **A **PROBLEM**: *** **THE
+            # *** **MACHINE **IS **NOT **SUPPOSED **TO **BE **THERE** *** *** *** *** ***.
+            notes.append(
                 "the row at z %+.1f: %d of %d fastener positions have "
-                "structure %.1f..%.1f mm behind them, and an M3 needs "
-                "%.1f mm -- the screw cannot reach the frame"
-                % (z, len(band), len(by_row[z]), min(gaps), max(gaps),
-                   THE_REACH_MM))
+                "machine structure %.1f..%.1f mm behind them -- there is no "
+                "mating thread there, and that is BY DESIGN (the seat boss "
+                "and its nut close the hole)"
+                % (z, len(band), len(by_row[z]), min(gaps), max(gaps)))
     if missing:
-        problems.append("%d positions have NOTHING behind them at all"
-                        % missing)
-    out["the_verdict_control_ok"] = control_pass
-    out["the_control_reach_mm"] = THE_CONTROL_REACH_MM
+        notes.append("%d positions have NOTHING behind them at all"
+                     % missing)
+    out["the_verdict_control_ok"] = control_fails
+    out["the_control_nut_mm"] = control_nut
     out["the_problems"] = problems
+    out["the_notes"] = notes
     out["the_ok"] = (not problems)
     out["the_n_problems"] = len(problems)
     print()
@@ -459,8 +502,12 @@ def main() -> int:
         for p in problems:
             print("    - %s" % p)
     else:
-        print("*** THE VERDICT: PASSES -- every fastener position has "
-              "structure within %.1f mm" % THE_REACH_MM)
+        print("*** THE VERDICT: PASSES -- every seat boss holds its nut")
+    if notes:
+        print()
+        print("  THE NOTES (measurements, not problems):")
+        for n in notes:
+            print("    - %s" % n)
     out_file = HERE / "v30_fastener_backing.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")

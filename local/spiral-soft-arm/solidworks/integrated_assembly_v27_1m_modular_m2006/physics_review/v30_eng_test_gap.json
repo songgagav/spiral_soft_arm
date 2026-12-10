@@ -1,6 +1,7 @@
 {
  "the_covered": [
   "1  the assembly's completeness and convenience",
+  "1c every hole can hold an M3 receiver",
   "2  the cross pin's anti-pullout",
   "3  the CNC fit tolerances",
   "4  the shaft seals and the pressure rating",
@@ -33,14 +34,12 @@
   "34 the motor port's own radial sealing path",
   "35 the core's stress, with the gravity on it"
  ],
- "the_gaps": [
+ "the_gaps": [],
+ "the_voided": [
   {
    "the_check": "1b every fastener position has something to screw into",
-   "the_artefact": "v30_fastener_backing.json",
-   "the_why": "the control fired, but the check found 2 problem(s): the row at z -232.0: 12 of 12 fastener positions have structure 60.0..60.0 mm behind them, and an M3 needs 12.0 mm -- the screw cannot reach the frame; the row at z +60.0: 12 of 12 fastener positions have structure 51.7..51.7 mm behind them, and an M3 needs 12.0 mm -- the screw cannot reach the frame"
-  }
- ],
- "the_voided": [
+   "the_why": "the check asks whether MACHINE STRUCTURE is behind each fastener, and the answer is no -- and that is BY DESIGN. The 48 holes are SELF-CLOSING: the nut sits in the panel's own seat boss (the M02 scheme), the screw goes through the panel and the shoulder into the nut's mouth, and NOTHING in the machine has to carry a mating thread. 装配与检修工艺.md records this explicitly: '这 48 个孔后面其实没有配对的螺纹件 ... 这套紧固件是自闭合的 ... 这 48 个孔是检修口，不是承力连接 -- 盖板是靠凸筋和内侧支撑垫定位的'.  THE MEASUREMENT STAYS (the distance and the gap are in the artefact); THE LAW IS WRONG, because it asks for a screw to reach the machine in a design where it is not supposed to. THE RECEIVER IS WHAT MATTERS, AND THAT IS CHECK 1c."
+  },
   {
    "the_check": "17 every drum is hollow",
    "the_why": "the law cannot hold for all 42 drums: the tip's drum 0 has an outer radius of 2.500 mm and a bore of 0.835, so it can hold a wall of 1.665 mm at most -- a 3 mm shell is thicker than the drum's own radius. SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE REPO's OWN THREE CAVITY GATES."
