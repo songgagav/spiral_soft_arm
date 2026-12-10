@@ -16,7 +16,8 @@
   "14 the modular parts' installability",
   "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing",
-  "19 the arm's own weight does not break the core"
+  "19 the arm's own weight does not break the core",
+  "20 every drum that CAN hold the web and the 3 mm shell is hollow"
  ],
  "the_gaps": [
   {
@@ -27,6 +28,11 @@
   {
    "the_check": "18 the wall is 3 mm",
    "the_artefact": "v30_eng_jobsheet.json",
+   "the_why": "its own control says FAIL"
+  },
+  {
+   "the_check": "21 the delivered files are not a stale export",
+   "the_artefact": "v30_eng_provenance.json",
    "the_why": "its own control says FAIL"
   }
  ],

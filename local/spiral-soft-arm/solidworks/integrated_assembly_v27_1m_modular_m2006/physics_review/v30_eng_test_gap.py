@@ -82,6 +82,12 @@ THE_CHECKS = [
     ("19 the arm's own weight does not break the core",
      "the tipward weight's moment, on the delivered 3mf's and the core step",
      ["v30_eng_weight.json"], "v30_eng_weight"),
+    ("20 every drum that CAN hold the web and the 3 mm shell is hollow",
+     "the repo's own three cavity gates, on the delivered 3mf's own bore",
+     ["v30_eng_restated.json"], "v30_eng_restated"),
+    ("21 the delivered files are not a stale export",
+     "the delivered bore against the repo's current bore law",
+     ["v30_eng_provenance.json"], "v30_eng_provenance"),
 ]
 
 
