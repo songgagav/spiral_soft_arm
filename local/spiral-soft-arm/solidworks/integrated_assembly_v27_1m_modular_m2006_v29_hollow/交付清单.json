@@ -89,12 +89,12 @@
   {
    "the_file": "交付清单.json",
    "the_bytes": 4568,
-   "the_sha256": "0c6e83c05ba75e1dcd29ae17ae5fdb2b126d81b0bc275fca2953c1679ecc28ea"
+   "the_sha256": "5a700cead2773b80ca7b6c7cbfa07f80d4cfd0081e8199dcc5ae36ad8aad1bd7"
   },
   {
    "the_file": "打印作业单.md",
-   "the_bytes": 5013,
-   "the_sha256": "f1dd4564af8b440fef5cbcfcf8af9e61c2033fb7e9df989a6893a7f68c326f99"
+   "the_bytes": 5384,
+   "the_sha256": "f24380b167e91fc021c9eabff6fb1f12f1342b4999ece28fb1815d4d5d5fe8ce"
   }
  ],
  "the_status": {

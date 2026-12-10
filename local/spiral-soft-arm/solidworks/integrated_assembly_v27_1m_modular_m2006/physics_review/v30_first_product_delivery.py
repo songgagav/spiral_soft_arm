@@ -244,6 +244,13 @@ def main() -> int:
                 "或者把臂的弯矩降下来。**这一版可以做干态台架试验，"
                 "但不能在水下指望它收拢。**")
     sheet.append("")
+    sheet.append("**要水下收拢，就改配 M3508 的驱动模块**："
+                "`SpiRobs_M3508三电机驱动模块.step`"
+                "（在 `integrated_assembly_v27_1m_modular_m2006_v30_m3508/`）。"
+                "**臂不用改**——根部接口是 Ø130 止口 + r 90 法兰，"
+                "两个电机后面都一样；根部张力 51.1475 N 是**臂自己的律**，"
+                "与电机无关。判据见 `v30_first_product_motor.py`。")
+    sheet.append("")
     (DELIVERY / "打印作业单.md").write_text("\n".join(sheet) + "\n",
                                             encoding="utf-8")
 

@@ -41,7 +41,8 @@
   "41 the printed wall's thread",
   "42 the arm's withdrawal prerequisites",
   "43 the electronics bay's service path",
-  "44 the port's cord section"
+  "44 the port's cord section",
+  "46 which drive module the first product ships"
  ],
  "the_gaps": [
   {

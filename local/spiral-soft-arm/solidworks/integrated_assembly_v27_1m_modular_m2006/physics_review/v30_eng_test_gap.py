@@ -230,6 +230,10 @@ THE_CHECKS = [
      "seal's drag and with the wet one -- THE MACHINE WORKS UNDERWATER "
      "AND THE REPO USES THE DRY NUMBER",
      ["v30_seal_drag_wet.json"], "v30_seal_drag_wet"),
+    ("46 which drive module the first product ships",
+     "the arm's close point against both motors, dry and wet, and the "
+     "root interface that makes the arm the same arm either way",
+     ["v30_first_product_motor.json"], "v30_first_product_motor"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**
