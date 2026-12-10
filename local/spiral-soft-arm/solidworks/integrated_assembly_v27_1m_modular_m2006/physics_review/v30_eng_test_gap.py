@@ -88,6 +88,10 @@ THE_CHECKS = [
     ("21 the delivered files are not a stale export",
      "the delivered bore against the repo's current bore law",
      ["v30_eng_provenance.json"], "v30_eng_provenance"),
+    ("22 every hollow drum is hollow to the full span its bore allows",
+     "the cavity's axial span, and the drum's measured volume, against the "
+     "repo's own rebuild of all 42 drums",
+     ["v30_eng_span.json"], "v30_eng_span"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

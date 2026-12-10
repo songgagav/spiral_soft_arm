@@ -24,6 +24,11 @@
    "the_check": "21 the delivered files are not a stale export",
    "the_artefact": "v30_eng_provenance.json",
    "the_why": "its own control says FAIL"
+  },
+  {
+   "the_check": "22 every hollow drum is hollow to the full span its bore allows",
+   "the_artefact": "v30_eng_span.json",
+   "the_why": "its own control says FAIL"
   }
  ],
  "the_voided": [
