@@ -70,6 +70,13 @@ THE_CHECKS = [
      "the material behind each counterbore against the five M3 receivers' "
      "own lengths, on every one of the four fastener rows",
      ["v30_fastener_receiver_v27.json"], "v30_fastener_receiver"),
+    # *** AND **THE **MACHINE-side **NUT **BOSS**: *** **IT **STANDS **ON
+    # *** **THE **WALL's **INNER **FACE**, *** **WHERE **THE **MOTORS **ARE**
+    # *** *** *** *** ***.
+    ("1d the inner nut boss clears the motors",
+     "the machine-side boss against the three motors, on every position of "
+     "both wall-carried rows, by a real solid intersection",
+     ["v30_inner_boss.json"], "v30_inner_boss"),
     ("2  the cross pin's anti-pullout", "the joint's lock: the flange",
      ["v30_eng_fasteners.json"], "v30_eng_fasteners"),
     ("3  the CNC fit tolerances", "the flats, the register and the taper",

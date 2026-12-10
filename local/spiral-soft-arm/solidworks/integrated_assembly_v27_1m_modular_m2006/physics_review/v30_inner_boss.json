@@ -236,5 +236,17 @@
   "the_n_positions": 24,
   "the_n_colliding": 6,
   "the_control_ok": true,
-  "the_boss_od_mm": 10.0
+  "the_boss_od_mm": 10.0,
+  "the_problems": [
+    "the row at z -84.0, the panel fixed_cover_lower_panel_02 at +104.0 deg: the inner nut boss intersects removable_motor_02 by 106.11 mm3 -- the boss is 124.1 mm from the motor, so it is IN the motor",
+    "the row at z -84.0, the panel fixed_cover_lower_panel_04 at -136.0 deg: the inner nut boss intersects removable_motor_03 by 106.12 mm3 -- the boss is 124.1 mm from the motor, so it is clear by 0.9 mm",
+    "the row at z -84.0, the panel fixed_cover_lower_panel_06 at -16.0 deg: the inner nut boss intersects removable_motor_01 by 106.12 mm3 -- the boss is 124.1 mm from the motor, so it is IN the motor",
+    "the row at z -76.0, the panel fixed_cover_upper_panel_02 at +104.0 deg: the inner nut boss intersects removable_motor_02 by 106.11 mm3 -- the boss is 124.1 mm from the motor, so it is IN the motor",
+    "the row at z -76.0, the panel fixed_cover_upper_panel_04 at -136.0 deg: the inner nut boss intersects removable_motor_03 by 106.12 mm3 -- the boss is 124.1 mm from the motor, so it is clear by 0.9 mm",
+    "the row at z -76.0, the panel fixed_cover_upper_panel_06 at -16.0 deg: the inner nut boss intersects removable_motor_01 by 106.12 mm3 -- the boss is 124.1 mm from the motor, so it is IN the motor"
+  ],
+  "the_ok": false,
+  "the_n_problems": 6,
+  "the_verdict_control_ok": true,
+  "the_control_already_inside": 4
 }

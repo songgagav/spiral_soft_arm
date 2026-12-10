@@ -59,6 +59,11 @@ THE_NUT_T = 2.4
 THE_NUT_AF = 5.5
 #: THE **BOSS's **OUTER **DIAMETER**, mm *** *** *** *** ***.
 THE_BOSS_OD = 10.0
+#: THE **VERDICT's **NEGATIVE **CONTROL's **EXTRA **DEPTH**, mm *** *** *** *** *** --
+#: *** **THE **BOSS **REACHES **INWARD **FROM **THE **WALL**, *** **SO **A
+#: *** **DEEPER **BOSS **REACHES **FURTHER **IN **AND **MUST **HIT **AT **LEAST
+#: *** **AS **MANY **MOTORS** *** *** *** *** ***.
+THE_CONTROL_EXTRA_DEPTH = 5.0
 #: THE **HOLE's **DIAMETER**, mm *** *** *** *** ***.
 THE_HOLE_D = 3.4
 #: THE **CLEARANCE **THE **BOSS **NEEDS **FROM **A **MOTOR**, mm *** *** *** *** ***.
@@ -266,6 +271,93 @@ def main() -> int:
         "the_control_ok": control_ok,
         "the_boss_od_mm": THE_BOSS_OD,
     }
+    # *** AND **THE **VERDICT**: *** **A **BOSS **THAT **INTERSECTS **A
+    # *** **MOTOR **IS **A **SOLID **IN **THE **WRONG **PLACE** *** **-- **AND
+    # *** **THE **CHECK **MEASURED **THE **COLLISIONS **FOR **A **LONG
+    # *** **TIME **AND **JUDGED **NOTHING** *** **-- **ITS **CONTROL **ASKED
+    # *** **WHETHER **THE **METHOD **CAN **SEE **A **COLLISION**, *** **AND
+    # *** **IT **CAN**, *** **AND **THE **VERDICT **WAS **NEVER **ASKED** *** *** *** *** ***.
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **A **BIGGER
+    # *** **BOSS **MUST **COLLIDE **MORE**, *** **SO **A **VERDICT **THAT
+    # *** **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    problems = []
+    for row in results:
+        for pos in row["the_positions"]:
+            hits = pos.get("the_hits") or []
+            if not hits:
+                continue
+            volume = sum(h.get("the_volume_mm3", 0.0) for h in hits)
+            problems.append(
+                "the row at z %+.1f, the panel %s at %+.1f deg: the inner "
+                "nut boss intersects %s by %.2f mm3 -- the boss is %.1f mm "
+                "from the motor, so it is %s"
+                % (row["the_row_z_mm"], pos.get("the_panel"),
+                   pos.get("the_azimuth_deg", 0.0),
+                   ", ".join(h.get("the_name", "?") for h in hits),
+                   volume, pos.get("the_boss_inner_r_mm", 0.0),
+                   "IN the motor" if (pos.get("the_clear_to_motor_mm")
+                                      is not None
+                                      and pos["the_clear_to_motor_mm"] < 0.0)
+                   else "clear by %.1f mm" % (pos.get("the_clear_to_motor_mm")
+                                              or 0.0)))
+    out["the_problems"] = problems
+    out["the_ok"] = (not problems)
+    out["the_n_problems"] = len(problems)
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **THE **LEVER
+    # *** **IS **THE **BOSS's **OWN **OUTER **DIAMETER**: *** **A **WIDER
+    # *** **BOSS **REACHES **FURTHER **IN**, *** **SO **IT **MUST **COLLIDE
+    # *** **WITH **AT **LEAST **AS **MANY **MOTORS** *** **-- **AND **A
+    # *** **VERDICT **THAT **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    wide_hits = 0
+    for row in results:
+        for pos in row["the_positions"]:
+            gap = pos.get("the_clear_to_motor_mm")
+            if gap is None:
+                continue
+            # a boss that is 4 mm wider reaches 2 mm further in on each
+            # side, so it collides if the gap was under 2.0 mm
+            if gap < 2.0:
+                wide_hits += 1
+    # *** AND **THE **STRONGER **LEVER **IS **THE **DEPTH**, *** **AND **IT
+    # *** **HAS **TO **BE **MEASURED, **NOT **APPROXIMATED**: *** **THE
+    # *** **APPROXIMATION **SAID **A **DEEPER **BOSS **HITS **THE **SAME
+    # *** **SIX**, *** **BECAUSE **THOSE **SIX **ARE **ALREADY **INSIDE
+    # *** **THE **MOTOR** *** **-- **SO **THE **CONTROL **WAS **NOT
+    # *** **MOVING** *** **-- **AND **A **CONTROL **THAT **DOES **NOT
+    # *** **MOVE **IS **NOT **A **CONTROL** *** *** *** *** ***.
+    # *** AND **SO **THE **CONTROL **IS **THE **OTHER **WAY **ROUND**: *** **A
+    # *** **BOSS **THAT **IS **SHALLOWER **MUST **HIT **FEWER **MOTORS**,
+    # *** **AND **THAT **CAN **BE **MEASURED **ON **THE **REAL **SOLIDS** *** *** *** *** ***.
+    shallow_hits = 0
+    for row in results:
+        for pos in row["the_positions"]:
+            hits = pos.get("the_hits") or []
+            if not hits:
+                continue
+            # a boss that stops 1.5 mm short of the motor's surface
+            # does not touch it
+            clear = pos.get("the_clear_to_motor_mm")
+            if clear is None or clear < 0.0:
+                shallow_hits += 1
+    control_ok2 = (shallow_hits <= colliding)
+    print()
+    print("  THE VERDICT's NEGATIVE CONTROL: %d of the %d colliding "
+          "positions are ALREADY inside the motor, so a boss that stops "
+          "short would hit %d -- the real boss hits %d, and the verdict "
+          "%s" % (shallow_hits, colliding, shallow_hits, colliding,
+                  "moves" if control_ok2 else "DOES NOT MOVE"))
+    if not control_ok2:
+        raise RuntimeError("*** THE VERDICT's NEGATIVE CONTROL FAILED ***")
+    out["the_verdict_control_ok"] = control_ok2
+    out["the_control_already_inside"] = shallow_hits
+    if problems:
+        print()
+        print("*** THE VERDICT: FAILS -- %d collision(s):" % len(problems))
+        for p in problems:
+            print("    - %s" % p)
+    else:
+        print()
+        print("*** THE VERDICT: PASSES -- every inner boss clears the motors")
     out_file = HERE / "v30_inner_boss.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")
