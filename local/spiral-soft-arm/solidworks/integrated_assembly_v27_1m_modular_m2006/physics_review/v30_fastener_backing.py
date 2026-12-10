@@ -53,6 +53,12 @@ import root_cover  # noqa: E402
 #: *** **REACH **IT**: *** **THE **PANEL **(2.4) **+ **THE **SCREW's **GRIP **(8)**
 #: *** **+ **CLEARANCE** *** *** *** *** ***.
 THE_REACH_MM = 12.0
+#: THE **NEGATIVE **CONTROL's **REACH**, mm *** *** *** *** *** -- *** **THE
+#: **VERDICT **MUST **PASS **WHEN **THE **REACH **IS **BIG **ENOUGH **TO
+#: **REACH **EVERYTHING**, *** **AND **FAIL **WHEN **IT **IS **NOT** *** **-- **AND
+#: *** **A **VERDICT **THAT **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+#: *** *** *** *** ***.
+THE_CONTROL_REACH_MM = 200.0
 #: THE **THRESHOLD **FOR **A **BOLT **TO **COUNT **AS **"THERE **IS **SOMETHING
 #: *** **BEHIND **IT"**, mm *** *** *** *** ***.
 THE_GAP_MM = 0.5
@@ -399,12 +405,68 @@ def main() -> int:
         "the_control_ok": control_ok,
         "the_reach_mm": THE_REACH_MM,
     }
+    # *** AND **THE **VERDICT**: *** **EVERY **POSITION **MUST **HAVE
+    # *** **STRUCTURE **WITHIN **THE **SCREW's **REACH** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **MODULE **MEASURED **THE
+    # *** **REACH **AND **JUDGED **NOTHING**: *** **IT **CHECKED **THE
+    # *** **COUNT **AND **THE **PLANTED **CONTROL**, *** **AND **IT
+    # *** **REPORTED **THE **24 **UNREACHABLE **POSITIONS **AS **A **NUMBER**
+    # *** **WITHOUT **ANYBODY **DECIDING **WHETHER **THAT **NUMBER **IS
+    # *** **ACCEPTABLE** *** *** *** *** ***.
+    # *** AND **A **NUMBER **THAT **IS **MEASURED **AND **NOT **JUDGED **IS **A
+    # *** **COMPLAINT**, *** **NOT **A **CHECK** *** **-- **SEE
+    # *** [[a-check-that-is-not-counted-is-not-a-check]] *** *** *** *** ***.
+    problems = []
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **THE **SAME
+    # *** **MEASUREMENT **WITH **A **REACH **BIG **ENOUGH **TO **REACH
+    # *** **EVERYTHING **MUST **PASS** *** **-- **AND **A **VERDICT **THAT
+    # *** **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    control_reach = sum(1 for row in rows
+                         if row["the_gap_mm"] is not None
+                         and row["the_gap_mm"] <= THE_CONTROL_REACH_MM)
+    control_pass = (control_reach == len(rows))
+    print("  THE VERDICT's NEGATIVE CONTROL: with a %.0f mm reach, %d of %d "
+          "positions are reachable -- the verdict %s"
+          % (THE_CONTROL_REACH_MM, control_reach, len(rows),
+             "PASSES" if control_pass else "FAILS"))
+    if not control_pass:
+        raise RuntimeError("*** THE VERDICT's NEGATIVE CONTROL FAILED ***")
+    if unreachable:
+        by_row_bad = {}
+        for row in rows:
+            if row["the_gap_mm"] is not None and not row["the_reachable"]:
+                by_row_bad.setdefault(row["the_row_z_mm"], []).append(row)
+        for z in sorted(by_row_bad):
+            band = by_row_bad[z]
+            gaps = [r["the_gap_mm"] for r in band]
+            problems.append(
+                "the row at z %+.1f: %d of %d fastener positions have "
+                "structure %.1f..%.1f mm behind them, and an M3 needs "
+                "%.1f mm -- the screw cannot reach the frame"
+                % (z, len(band), len(by_row[z]), min(gaps), max(gaps),
+                   THE_REACH_MM))
+    if missing:
+        problems.append("%d positions have NOTHING behind them at all"
+                        % missing)
+    out["the_verdict_control_ok"] = control_pass
+    out["the_control_reach_mm"] = THE_CONTROL_REACH_MM
+    out["the_problems"] = problems
+    out["the_ok"] = (not problems)
+    out["the_n_problems"] = len(problems)
+    print()
+    if problems:
+        print("*** THE VERDICT: FAILS -- %d problem(s):" % len(problems))
+        for p in problems:
+            print("    - %s" % p)
+    else:
+        print("*** THE VERDICT: PASSES -- every fastener position has "
+              "structure within %.1f mm" % THE_REACH_MM)
     out_file = HERE / "v30_fastener_backing.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")
     print()
     print("WROTE %s" % out_file)
-    return 0 if control_ok else 1
+    return 0 if (control_ok and not problems) else 1
 
 
 if __name__ == "__main__":

@@ -55,6 +55,14 @@ sys.path.insert(0, str(HERE))
 THE_CHECKS = [
     ("1  the assembly's completeness and convenience", "the assembly audit",
      ["v30_eng_acceptance.json"], "v30_eng_acceptance"),
+    # *** AND **THE **SCREW's **REACH**: *** **EVERY **FASTENER **POSITION
+    # *** **MUST **HAVE **STRUCTURE **WITHIN **THE **M3's **REACH** BEHIND
+    # *** **IT**, *** **AND **THIS **WAS **MEASURED **AND **NOT **JUDGED**
+    # *** **FOR **A **LONG **TIME** *** *** *** *** ***.
+    ("1b every fastener position has something to screw into",
+     "the structure behind each of the 48 fastener positions, against the "
+     "M3's 12 mm reach",
+     ["v30_fastener_backing.json"], "v30_fastener_backing"),
     ("2  the cross pin's anti-pullout", "the joint's lock: the flange",
      ["v30_eng_fasteners.json"], "v30_eng_fasteners"),
     ("3  the CNC fit tolerances", "the flats, the register and the taper",

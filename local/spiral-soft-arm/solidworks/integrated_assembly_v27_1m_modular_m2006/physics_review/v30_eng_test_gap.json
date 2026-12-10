@@ -33,7 +33,13 @@
   "34 the motor port's own radial sealing path",
   "35 the core's stress, with the gravity on it"
  ],
- "the_gaps": [],
+ "the_gaps": [
+  {
+   "the_check": "1b every fastener position has something to screw into",
+   "the_artefact": "v30_fastener_backing.json",
+   "the_why": "the control fired, but the check found 2 problem(s): the row at z -232.0: 12 of 12 fastener positions have structure 60.0..60.0 mm behind them, and an M3 needs 12.0 mm -- the screw cannot reach the frame; the row at z +60.0: 12 of 12 fastener positions have structure 51.7..51.7 mm behind them, and an M3 needs 12.0 mm -- the screw cannot reach the frame"
+  }
+ ],
  "the_voided": [
   {
    "the_check": "17 every drum is hollow",
