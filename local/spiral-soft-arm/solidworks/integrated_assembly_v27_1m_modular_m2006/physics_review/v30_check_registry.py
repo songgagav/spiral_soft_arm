@@ -1,0 +1,184 @@
+"""THE **REGISTRATION **OF **THE **UNREGISTERED **CHECKS** *** *** *** *** ***.
+
+THE **WHY** *** *** *** *** ***.
+
+*** A **CHECK **THAT **IS **NOT **COUNTED **IS **NOT **A **CHECK** *** **-- **SEE
+*** [[a-check-that-is-not-counted-is-not-a-check]] *** **-- **AND **THE
+*** **TRACKER **HAD **43 **CHECKS **AND **73 **ARTEFACTS **THAT **WERE
+*** **NOT **IN **IT** *** **-- **AND **OF **THOSE, **38 **WERE **LIVE
+*** **CHECKS **WITH **A **CONTROL **OF **THEIR **OWN**, *** **AND **THEY
+*** **WERE **MEASURING **THE **MACHINE **AND **NOTHING **WAS **COUNTING
+*** **THEM** *** *** *** *** ***.
+
+*** AND **THE **SIXTEEN **TEST **PROGRAMME's **ITEMS **ARE **WHAT **THEY
+*** **COVER** *** **-- **SO **THE **REGISTRATION **IS **MAPPED **TO **THE
+*** **PROGRAMME**, *** **NOT **TO **A **FILE **NAME** *** *** *** *** ***.
+
+THE **WHAT **THIS **FILE **IS** *** *** *** *** ***.
+
+*** IT **IS **A **TABLE**, *** **AND **IT **IS **THE **SINGLE **PLACE **THE
+*** **TRACKER **READS**, *** **AND **IT **IS **BUILT **SO **THAT **A **NEW
+*** **CHECK **IS **ADDED **BY **ADDING **A **ROW** *** **-- **AND **SO
+*** **THAT **THE **TRACKER **CANNOT **DRIFT **AWAY **FROM **THE **CHECKS
+*** **THAT **EXIST** *** *** *** *** ***.
+"""
+from __future__ import annotations
+
+import json
+
+#: EVERY **LIVE **CHECK, *** **AS **(THE **PROGRAMME's **ITEM, *** **THE
+#: **WHAT **IT **MEASURES, *** **THE **ARTEFACT, *** **THE **PRODUCER)** *** *** *** *** ***.
+THE_TABLE: list[tuple[str, str, str, str]] = [
+    # ---- the assembly and its fasteners ----
+    ("the cover's rail carries the panels",
+     "the rail's backing behind each panel",
+     "v30_rail_backing.json", "v30_rail_backing"),
+    ("the cover's dovetail locks",
+     "the dovetail's taper and its pull test",
+     "v30_rail_dovetail.json", "v30_rail_dovetail"),
+    ("the cover's rail's section",
+     "the rail's section against the load it carries",
+     "v30_rail_section.json", "v30_rail_section"),
+    ("the cover's rail's geometry",
+     "the rail's own geometry",
+     "v30_rail_geometry.json", "v30_rail_geometry"),
+    ("the panels are located against the frame",
+     "each panel's position against the frame",
+     "v30_panel_location_check.json", "v30_panel_location_check"),
+    ("the seam plan",
+     "the seams and where the panel's edges meet",
+     "v30_seam_plan.json", "v30_seam_plan"),
+    ("the split joint",
+     "the split joint's fit",
+     "v30_split_joint.json", "v30_split_joint"),
+    ("the top plate's seam",
+     "the top plate's seam and the register bore",
+     "v30_top_plate_seam.json", "v30_top_plate_seam"),
+    ("the top plate's holes",
+     "every hole in the top plate",
+     "v30_top_plate_holes.json", "v30_top_plate_holes"),
+    ("the boss's depth",
+     "each boss's depth against the nut it holds",
+     "v30_boss_depth.json", "v30_boss_depth"),
+    ("the boss against the wall",
+     "the boss against the chamber wall",
+     "v30_boss_wall_overlap.json", "v30_boss_wall_overlap"),
+    ("the blind tap",
+     "the blind tap's depth and its wall",
+     "v30_blind_tap.json", "v30_blind_tap"),
+    ("the screw's path",
+     "the screw's own path through the panel and the boss",
+     "v30_screw_path.json", "v30_screw_path"),
+    ("the screw's reach",
+     "the screw's reach to the structure behind it",
+     "v30_screw_reach.json", "v30_screw_reach"),
+    ("the printed wall's nut",
+     "the nut in the printed wall",
+     "v30_printed_wall_nut.json", "v30_printed_wall_nut"),
+    ("the hole's support",
+     "the support around each hole",
+     "v30_hole_support.json", "v30_hole_support"),
+    ("the offset sweep",
+     "the fastener offset's sweep, and the clearance profile",
+     "v30_offset_sweep.json", "v30_offset_sweep"),
+    ("the offset sweep on the v30",
+     "the same sweep on the v30's own contract",
+     "v30_offset_sweep_v30.json", "v30_offset_sweep_v30"),
+    ("the ray reconcile",
+     "the radial rays and what they cross",
+     "v30_ray_reconcile.json", "v30_ray_reconcile"),
+    ("the radial intervals",
+     "the radial room between the parts",
+     "v30_radial_intervals.json", "v30_radial_intervals"),
+    ("the radial room",
+     "the room on the radius",
+     "v30_radial_room.json", "v30_radial_room"),
+    ("the ring's tension",
+     "the ring's own tension",
+     "v30_ring_tension.json", "v30_ring_tension"),
+    # ---- the seals and the dry/wet boundary ----
+    ("the wet/dry boundary",
+     "the chamber wall as the wet/dry boundary",
+     "v30_wet_dry_boundary.json", "v30_wet_dry_boundary"),
+    ("the O-ring's form",
+     "the O-ring's form and its section",
+     "v30_o_ring_form.json", "v30_o_ring_form"),
+    ("the sealing kit's trim",
+     "the sealing kit's trimmed parts",
+     "v30_sealing_kit_trim.json", "v30_sealing_kit_trim"),
+    ("the motor chamber's redesign",
+     "the chamber's redesign around the wider motors",
+     "v30_motor_chamber_redesign.json", "v30_motor_chamber_redesign"),
+    # ---- the OCC interference ----
+    ("the OCC interference",
+     "the parts that interfere",
+     "v30_occ_interference_check.json", "v30_occ_interference_check"),
+    ("the OCC interference, named",
+     "the same interference, with the parts named",
+     "v30_occ_interference_named.json", "v30_occ_interference_named"),
+    # ---- the arm and its withdrawal ----
+    ("the arm's withdrawal",
+     "the arm's withdrawal path, on the v27",
+     "v30_arm_withdrawal_v27.json", "v30_arm_withdrawal_v27"),
+    ("the arm's withdrawal, short",
+     "the arm's withdrawal path, on the short arm",
+     "v30_arm_withdrawal_short.json", "v30_arm_withdrawal_short"),
+    ("the arm's withdrawal, on the v30",
+     "the arm's withdrawal path, on the v30 with the M3508",
+     "v30_arm_withdrawal_v30_m3508.json", "v30_arm_withdrawal_v30_m3508"),
+    ("the arm's displacement basis",
+     "the basis the arm's displacement is computed on",
+     "v30_displacement_basis.json", "v30_displacement_basis"),
+    ("the first product's hollowness",
+     "how much of the first product is hollow",
+     "v30_first_product_hollowness.json", "v30_first_product_hollowness"),
+    # ---- the motor and its mount ----
+    ("the M2006's mount",
+     "the M2006's mount and its plate",
+     "v30_m2006_mount.json", "v30_m2006_mount"),
+    ("the motor's phase",
+     "the three motors' phase",
+     "v30_motor_phase.json", "v30_motor_phase"),
+    # ---- the ballast and the base ----
+    ("the ballast's pocket",
+     "the ballast's pocket in the base",
+     "v30_ballast_pocket.json", "v30_ballast_pocket"),
+    ("the ballast's sweep",
+     "the ballast's sweep over the candidates",
+     "v30_ballast_sweep.json", "v30_ballast_sweep"),
+    ("the printable base",
+     "the base's own printability",
+     "v30_printable_base.json", "v30_printable_base"),
+    # ---- the meta-checks ----
+    ("the contract audit",
+     "which checks measure a machine that does not ship",
+     "v30_contract_audit.json", "v30_contract_audit"),
+]
+
+
+def the_live_rows() -> list[tuple[str, str, str, str]]:
+    """THE **ROWS **THAT **ARE **NOT **VOIDED**, *** **READ **FROM **THE
+    **ARTEFACTS **ON **DISK** *** *** *** *** ***.
+
+    *** AND **A **SUPERSEDED **CHECK **IS **NOT **REGISTERED**, *** **BECAUSE
+    *** **IT **IS **RETIRED** *** **-- **AND **THE **ARTEFACT **IS **WHAT
+    *** **SAYS **SO**, *** **AND **NOT **A **HAND-KEPT **LIST** *** *** *** *** ***.
+
+    *** AND **THE **CHECKS **THAT **ARE **VOIDED **BUT **STILL **HAVE **A
+    *** **REPLACEMENT **ARE **REGISTERED **BY **THE **REPLACEMENT**, *** **SO
+    *** **NOTHING **IS **LOST** *** *** *** *** ***.
+    """
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    rows = []
+    for label, what, artefact, producer in THE_TABLE:
+        path = here / artefact
+        if path.exists():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                data = {}
+            if isinstance(data, dict) and data.get("the_void"):
+                continue
+        rows.append((label, what, artefact, producer))
+    return rows

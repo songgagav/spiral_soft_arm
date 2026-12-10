@@ -240,6 +240,25 @@ THE_CHECKS = [
      ["v30_mu_sensitivity.json"], "v30_mu_sensitivity"),
 ]
 
+#: *** AND **THE **CHECKS **THAT **WERE **NOT **COUNTED** *** *** *** *** ***.
+#:
+#: *** AND **THEY **WERE **LIVE**: *** **THEY **HAD **A **CONTROL **OF **THEIR
+#: *** **OWN**, *** **AND **THEY **WERE **MEASURING **THE **MACHINE**, *** **AND
+#: *** **NOTHING **WAS **COUNTING **THEM** *** **-- **AND **A **CHECK **THAT
+#: *** **IS **NOT **COUNTED **IS **NOT **A **CHECK** *** **-- **SEE
+#: *** [[a-check-that-is-not-counted-is-not-a-check]] *** *** *** *** ***.
+#:
+#: *** AND **THEY **LIVE **IN **THEIR **OWN **TABLE**, *** **AND **THE
+#: *** **TRACKER **READS **IT **FROM **THERE**, *** **SO **THAT **THE **LIST
+#: *** **OF **CHECKS **AND **THE **LIST **OF **ARTEFACTS **CANNOT **DRIFT
+#: *** **APART** *** *** *** *** ***.
+import v30_check_registry as the_registry  # noqa: E402
+
+THE_CHECKS = THE_CHECKS + [
+    (label, what, [artefact], producer)
+    for label, what, artefact, producer in the_registry.the_live_rows()
+]
+
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**
 #: *** *** *** *** ***.
 #:
@@ -410,6 +429,12 @@ def the_state(path: Path) -> dict:
                 "the_error": "%s: %s" % (type(exc).__name__, str(exc)[:80])}
     state = {"the_exists": True, "the_reads": True,
              "the_mtime": path.stat().st_mtime}
+    # *** AND **THE **ARTEFACT's **OWN **VOID **MARK** *** **-- **AND **IT **IS
+    # *** **THE **AUTHORITY **ON **WHETHER **THE **CHECK **IS **SUPERSEDED** *** *** *** *** ***.
+    if data.get("the_void"):
+        state["the_void"] = True
+        state["the_void_reason"] = data.get("the_void_reason")
+        state["the_void_by"] = data.get("the_void_by")
     # *** AND **THE **CONTROL's **OWN **FLAG **COMES **FIRST**: *** **THE
     # *** **HARNESS **WRITES **`the_control_ok`** **AS **THE **VERDICT's
     # *** **BOOLEAN**, *** **SO **READING **IT **FIRST **MEANS **THE
@@ -635,6 +660,19 @@ def main() -> int:
             # *** **COVERAGE**: *** **IT **IS **RETIRED** *** *** *** *** ***.
             mark = "VOID (superseded)"
             voided.append((label, THE_VOID[label]))
+        elif state.get("the_void"):
+            # *** AND **THE **ARTEFACT's **OWN **VOID **MARK**, *** **WHICH
+            # *** **IS **THE **AUTHORITY** *** **-- **A **HAND-KEPT **LIST
+            # *** **OF **VOIDED **CHECKS **CAN **DRIFT **FROM **THE **ARTEFACTS
+            # *** **ON **DISK**, *** **AND **THE **ARTEFACT **IS **WHAT **THE
+            # *** **CHECK **WROTE** *** *** *** *** ***.
+            # *** AND **THE **ARTEFACT **ALREADY **SAYS **WHY **AND **BY
+            # *** **WHAT** *** *** *** *** ***.
+            mark = "VOID (the artefact says so)"
+            voided.append((label, str(state.get("the_void_reason")
+                                      or "superseded")
+                           + " -- superseded by %s"
+                           % state.get("the_void_by")))
         elif state.get("the_exists") and state.get("the_control_ok") is True:
             # *** AND **THE **VERDICT **IS **READ **TOO**: *** **A **CHECK
             # *** **WHOSE **CONTROL **FIRED **IS **A **CHECK **WITH **A **GOOD
