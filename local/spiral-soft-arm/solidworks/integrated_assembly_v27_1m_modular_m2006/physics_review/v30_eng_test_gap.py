@@ -108,8 +108,9 @@ THE_CHECKS = [
 THE_VOID = {
     "17 every drum is hollow":
         "the law cannot hold for all 42 drums: the tip's drum 0 has an "
-        "outer radius of 2.500 mm and can hold a wall of 2.280 mm at most, "
-        "so a 3 mm shell is thicker than the drum's own radius. "
+        "outer radius of 2.500 mm and a bore of 0.835, so it can hold a "
+        "wall of 1.665 mm at most -- a 3 mm shell is thicker than the "
+        "drum's own radius. "
         "SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE "
         "REPO's OWN THREE CAVITY GATES.",
     "18 the wall is 3 mm":

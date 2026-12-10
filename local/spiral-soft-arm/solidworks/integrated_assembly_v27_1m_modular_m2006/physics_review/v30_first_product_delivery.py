@@ -256,7 +256,7 @@ def main() -> int:
     # *** AND **THE **DELIVERY's **OWN **STATUS, *** **WRITTEN **INTO **THE
     # *** **MANIFEST **AND **NOT **LEFT **TO **THE **READER** *** *** *** *** ***.
     import v29_arm
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     provenance = json.loads((HERE / "v30_eng_provenance.json")
                              .read_text(encoding="utf-8"))
     restated = json.loads((HERE / "v30_eng_restated.json")

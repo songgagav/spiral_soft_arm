@@ -53,8 +53,26 @@ import v30_rope as rope
 
 def the_v29_layout():
     """THE **V29's **LAYOUT**, *** **WHICH **IS **THE **ARM **THAT **SHIPS**
-    *** *** *** *** ***."""
-    return v29_arm.solve(verbose=False)
+    *** *** *** *** ***.
+
+    *** AND **IT **IS **THE **LOADED **ONE**, *** **NOT **THE **BARE **ONE**
+    *** *** *** *** ***.
+
+    *** THE **REPO **HAS **TWO**: *** **`v29_arm.solve()` **-- **THE **BARE
+    *** **ONE, **WITH **THE **PURE-CONE **CORE **LAW **-- **AND
+    *** **`v29_arm.solve_with_core()` **-- **THE **LOAD-DERIVED **ONE** *** *** *** *** ***.
+
+    *** AND **THE **CAD **AND **THE **EXPORT **USE **THE **SECOND**, *** **SO
+    *** **THIS **FUNCTION **USED **THE **WRONG **ONE**, *** **AND **THE
+    *** **BORE **AT **THE **UNIT **0 **IS **0.2200 **ON **THE **BARE **LAYOUT
+    *** **AND **0.8353 **ON **THE **LOADED **ONE** *** *** *** *** ***.
+
+    *** AND **THE **CORE's **RADIUS **IS **WHAT **THE **CABLE's **MOMENT
+    *** **IS **DIVIDED **BY**, *** **AND **THE **DELIVERED **CORE **MATCHES
+    *** **THE **LOADED **LAW **TO **0.026 **mm**, *** **NOT **THE **BARE
+    *** **ONE** *** *** *** *** ***.
+    """
+    return v29_arm.solve_with_core(verbose=False)
 
 
 def the_bend_rows(lay) -> list:
@@ -131,7 +149,7 @@ def the_delivered_core_map(shape) -> dict:
     """THE **DELIVERED **CORE's **RADIUS **AT **EVERY **UNIT** *** *** *** *** ***."""
     import v29_arm
     import v30_eng_core as core_mod
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     out = {}
     for unit in range(lay.unit_count):
         u = lay.unit(unit)

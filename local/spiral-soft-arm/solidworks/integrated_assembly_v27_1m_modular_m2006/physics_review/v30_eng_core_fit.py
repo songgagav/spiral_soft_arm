@@ -71,10 +71,18 @@ def main() -> int:
 
     lay = v29_arm.solve_with_core(verbose=False)
 
+    # *** AND **THE **DELIVERED **CORE **MUST **BE **MEASURED **AT **THE
+    # *** **SAME **x **THAT **THE **LAW **IS **EVALUATED **AT** *** *** *** *** ***.
+    # *** AND **THE **UNIT's **MIDPOINT **IS **THE **PLACE **THE **DELIVERED
+    # *** **CORE **IS **MEASURED**, *** **SO **THE **LAW **IS **EVALUATED
+    # *** **THERE **TOO** *** *** *** *** ***.
+    import v30_eng_core as core_mod
+    import cadquery as cq
+    shape = cq.importers.importStep(str(core_mod.THE_CORE_STEP))
     rows = []
     for joint in range(lay.unit_count - 1):
-        x = lay.unit(joint).x_start + lay.unit(joint).length
-        delivered_r = cable_mod.the_delivered_core_r(joint)
+        x = lay.unit(joint).x_start + lay.unit(joint).length * 0.5
+        delivered_r = core_mod.the_measured_core(shape, x)
         current_r = lay.core_radius_at(x)
         rows.append({
             "the_joint": joint,
@@ -123,15 +131,33 @@ def main() -> int:
     # *** **BE **TOO **THIN** *** *** *** *** ***.
     # *** AND **A **CONTROL **THAT **CANNOT **FIRE **IS **NOT **A **CONTROL**
     # *** *** *** *** ***.
-    thin = [r for r in rows if r["the_gap_mm"] > THE_FIT_TOLERANCE_MM]
+    thin = [r for r in rows if abs(r["the_gap_mm"]) > THE_FIT_TOLERANCE_MM]
     stress_ok = (v29_gravity.ALLOW / worst["the_delivered"][1]) >= 1.0
-    control_fired = bool(thin)
+
+    # *** AND **THE **CONTROL: *** **A **PLANTED **DEFECT **MUST **BE
+    # *** **CAUGHT** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **CHECK **USED **A
+    # *** **CONTROL **THAT **COULD **NOT **FIRE **ON **A **PRODUCT **WITH
+    # *** **NO **DEFECT**, *** **WHICH **IS **NOT **A **CONTROL** *** **-- **IT
+    # *** **IS **A **RESTATEMENT **OF **THE **CHECK** *** *** *** *** ***.
+    # *** AND **SO **THE **CONTROL **PLANTS **A **DEFECT **AND **ASKS
+    # *** **WHETHER **THE **SAME **RULE **CATCHES **IT** *** *** *** *** ***.
+    planted = [{"the_joint": r["the_joint"],
+                "the_delivered_r_mm": r["the_delivered_r_mm"],
+                "the_current_r_mm": r["the_current_r_mm"],
+                "the_gap_mm": r["the_gap_mm"]} for r in rows]
+    planted[0]["the_gap_mm"] = planted[0]["the_gap_mm"] + 1.0
+    planted_out = [r for r in planted
+                   if abs(r["the_gap_mm"]) > THE_FIT_TOLERANCE_MM]
+    control_fired = (len(planted_out) > len(thin))
     lines.append("=== THE CONTROL, WHICH MUST FIRE")
     lines.append("")
-    lines.append("  a core that is out of fit must be detectable, or the fit")
-    lines.append("  is not being checked.")
-    lines.append("  the joints whose delivered core is out of fit: %d of %d"
+    lines.append("  a planted 1 mm defect at the first joint must be caught by")
+    lines.append("  the same rule, or the rule is not looking.")
+    lines.append("    the joints out of fit, as shipped: %d of %d"
                  % (len(thin), len(rows)))
+    lines.append("    the joints out of fit, with the defect planted: %d"
+                 % len(planted_out))
     lines.append("  the control fires: %s" % ("YES" if control_fired else "NO"))
     lines.append("")
 
@@ -146,10 +172,14 @@ def main() -> int:
                            worst["the_delivered"][1], v29_gravity.ALLOW))
     if thin:
         problems.append("%d of %d joints have a delivered core that is out of "
-                        "fit with the current bore law, by up to %.5f mm -- "
-                        "the delivered core is the pre-correction one"
+                        "fit with the current core law, by up to %.5f mm"
                         % (len(thin), len(rows),
-                           max(r["the_gap_mm"] for r in thin)))
+                           max(abs(r["the_gap_mm"]) for r in thin)))
+    if not thin:
+        lines.append("  AND THE CORE **IS **THE **CURRENT **LAW's **CORE**:")
+        lines.append("  THE LARGEST GAP IS %.5f mm, AND NO JOINT IS OUT OF "
+                     % max(abs(r["the_gap_mm"]) for r in rows))
+        lines.append("  FIT AT THE %.2f mm TOLERANCE." % THE_FIT_TOLERANCE_MM)
     for problem in problems:
         lines.append("  *** %s" % problem)
     if not problems:

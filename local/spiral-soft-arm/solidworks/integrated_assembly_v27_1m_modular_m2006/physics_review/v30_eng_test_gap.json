@@ -17,22 +17,14 @@
   "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing",
   "19 the arm's own weight does not break the core",
-  "20 every drum that CAN hold the web and the 3 mm shell is hollow"
+  "20 every drum that CAN hold the web and the 3 mm shell is hollow",
+  "21 the delivered files are not a stale export",
+  "23 the delivered core is the current law's core"
  ],
  "the_gaps": [
   {
-   "the_check": "21 the delivered files are not a stale export",
-   "the_artefact": "v30_eng_provenance.json",
-   "the_why": "its own control says FAIL"
-  },
-  {
    "the_check": "22 every hollow drum is hollow to the full span its bore allows",
    "the_artefact": "v30_eng_span.json",
-   "the_why": "its own control says FAIL"
-  },
-  {
-   "the_check": "23 the delivered core is the current law's core",
-   "the_artefact": "v30_eng_core_fit.json",
    "the_why": "its own control says FAIL"
   }
  ],

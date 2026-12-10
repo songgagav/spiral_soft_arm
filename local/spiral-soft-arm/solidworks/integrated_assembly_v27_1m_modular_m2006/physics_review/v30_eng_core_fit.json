@@ -3,257 +3,255 @@
   {
    "the_joint": 0,
    "the_delivered_r_mm": 0.7937,
-   "the_current_r_mm": 0.83485,
-   "the_gap_mm": 0.04115
+   "the_current_r_mm": 0.81526,
+   "the_gap_mm": 0.02156
   },
   {
    "the_joint": 1,
    "the_delivered_r_mm": 0.89937,
-   "the_current_r_mm": 0.88385,
-   "the_gap_mm": -0.01552
+   "the_current_r_mm": 0.86305,
+   "the_gap_mm": -0.03632
   },
   {
    "the_joint": 2,
    "the_delivered_r_mm": 0.89937,
-   "the_current_r_mm": 0.93564,
-   "the_gap_mm": 0.03627
+   "the_current_r_mm": 0.91356,
+   "the_gap_mm": 0.01419
   },
   {
    "the_joint": 3,
    "the_delivered_r_mm": 1.00014,
-   "the_current_r_mm": 0.99039,
-   "the_gap_mm": -0.00975
+   "the_current_r_mm": 0.96695,
+   "the_gap_mm": -0.03319
   },
   {
    "the_joint": 4,
    "the_delivered_r_mm": 1.00014,
-   "the_current_r_mm": 1.04828,
-   "the_gap_mm": 0.04814
+   "the_current_r_mm": 1.02339,
+   "the_gap_mm": 0.02325
   },
   {
    "the_joint": 5,
    "the_delivered_r_mm": 1.09669,
-   "the_current_r_mm": 1.10949,
-   "the_gap_mm": 0.0128
+   "the_current_r_mm": 1.08307,
+   "the_gap_mm": -0.01362
   },
   {
    "the_joint": 6,
    "the_delivered_r_mm": 1.18962,
-   "the_current_r_mm": 1.17422,
-   "the_gap_mm": -0.0154
+   "the_current_r_mm": 1.14618,
+   "the_gap_mm": -0.04344
   },
   {
    "the_joint": 7,
    "the_delivered_r_mm": 1.18962,
-   "the_current_r_mm": 1.24268,
-   "the_gap_mm": 0.05306
+   "the_current_r_mm": 1.21292,
+   "the_gap_mm": 0.0233
   },
   {
    "the_joint": 8,
    "the_delivered_r_mm": 1.27976,
-   "the_current_r_mm": 1.31511,
-   "the_gap_mm": 0.03535
+   "the_current_r_mm": 1.28351,
+   "the_gap_mm": 0.00375
   },
   {
    "the_joint": 9,
    "the_delivered_r_mm": 1.36715,
-   "the_current_r_mm": 1.39173,
-   "the_gap_mm": 0.02458
+   "the_current_r_mm": 1.35819,
+   "the_gap_mm": -0.00896
   },
   {
    "the_joint": 10,
    "the_delivered_r_mm": 1.45231,
-   "the_current_r_mm": 1.4728,
-   "the_gap_mm": 0.02049
+   "the_current_r_mm": 1.4372,
+   "the_gap_mm": -0.01511
   },
   {
    "the_joint": 11,
    "the_delivered_r_mm": 1.53555,
-   "the_current_r_mm": 1.55861,
-   "the_gap_mm": 0.02306
+   "the_current_r_mm": 1.52081,
+   "the_gap_mm": -0.01474
   },
   {
    "the_joint": 12,
    "the_delivered_r_mm": 1.61709,
-   "the_current_r_mm": 1.64942,
-   "the_gap_mm": 0.03234
+   "the_current_r_mm": 1.6093,
+   "the_gap_mm": -0.00779
   },
   {
    "the_joint": 13,
    "the_delivered_r_mm": 1.697,
-   "the_current_r_mm": 1.74557,
-   "the_gap_mm": 0.04857
+   "the_current_r_mm": 1.70297,
+   "the_gap_mm": 0.00597
   },
   {
    "the_joint": 14,
    "the_delivered_r_mm": 1.77531,
-   "the_current_r_mm": 1.84738,
-   "the_gap_mm": 0.07207
+   "the_current_r_mm": 1.80214,
+   "the_gap_mm": 0.02683
   },
   {
    "the_joint": 15,
    "the_delivered_r_mm": 1.92842,
-   "the_current_r_mm": 1.95519,
-   "the_gap_mm": 0.02677
+   "the_current_r_mm": 1.90715,
+   "the_gap_mm": -0.02127
   },
   {
    "the_joint": 16,
    "the_delivered_r_mm": 2.00331,
-   "the_current_r_mm": 2.06939,
-   "the_gap_mm": 0.06609
+   "the_current_r_mm": 2.01837,
+   "the_gap_mm": 0.01506
   },
   {
    "the_joint": 17,
    "the_delivered_r_mm": 2.14998,
-   "the_current_r_mm": 2.19039,
-   "the_gap_mm": 0.04041
+   "the_current_r_mm": 2.1362,
+   "the_gap_mm": -0.01378
   },
   {
    "the_joint": 18,
    "the_delivered_r_mm": 2.29295,
-   "the_current_r_mm": 2.31862,
-   "the_gap_mm": 0.02566
+   "the_current_r_mm": 2.26104,
+   "the_gap_mm": -0.03191
   },
   {
    "the_joint": 19,
    "the_delivered_r_mm": 2.36332,
-   "the_current_r_mm": 2.45453,
-   "the_gap_mm": 0.09121
+   "the_current_r_mm": 2.39335,
+   "the_gap_mm": 0.03003
   },
   {
    "the_joint": 20,
-   "the_delivered_r_mm": 2.57007,
-   "the_current_r_mm": 2.59863,
-   "the_gap_mm": 0.02856
+   "the_delivered_r_mm": 2.50184,
+   "the_current_r_mm": 2.53362,
+   "the_gap_mm": 0.03178
   },
   {
    "the_joint": 21,
    "the_delivered_r_mm": 2.70485,
-   "the_current_r_mm": 2.75145,
-   "the_gap_mm": 0.0466
+   "the_current_r_mm": 2.68234,
+   "the_gap_mm": -0.0225
   },
   {
    "the_joint": 22,
    "the_delivered_r_mm": 2.83746,
-   "the_current_r_mm": 2.91356,
-   "the_gap_mm": 0.0761
+   "the_current_r_mm": 2.84009,
+   "the_gap_mm": 0.00263
   },
   {
    "the_joint": 23,
    "the_delivered_r_mm": 3.03219,
-   "the_current_r_mm": 3.08558,
-   "the_gap_mm": 0.05339
+   "the_current_r_mm": 3.00745,
+   "the_gap_mm": -0.02474
   },
   {
    "the_joint": 24,
    "the_delivered_r_mm": 3.15987,
-   "the_current_r_mm": 3.26817,
-   "the_gap_mm": 0.1083
+   "the_current_r_mm": 3.18507,
+   "the_gap_mm": 0.0252
   },
   {
    "the_joint": 25,
    "the_delivered_r_mm": 3.34835,
-   "the_current_r_mm": 3.46204,
-   "the_gap_mm": 0.11368
+   "the_current_r_mm": 3.37362,
+   "the_gap_mm": 0.02526
   },
   {
    "the_joint": 26,
    "the_delivered_r_mm": 3.59465,
-   "the_current_r_mm": 3.66794,
-   "the_gap_mm": 0.07329
+   "the_current_r_mm": 3.57384,
+   "the_gap_mm": -0.02081
   },
   {
    "the_joint": 27,
    "the_delivered_r_mm": 3.77608,
-   "the_current_r_mm": 3.88672,
-   "the_gap_mm": 0.11064
+   "the_current_r_mm": 3.78654,
+   "the_gap_mm": 0.01046
   },
   {
    "the_joint": 28,
    "the_delivered_r_mm": 4.014,
-   "the_current_r_mm": 4.11924,
-   "the_gap_mm": 0.10524
+   "the_current_r_mm": 4.01257,
+   "the_gap_mm": -0.00143
   },
   {
    "the_joint": 29,
    "the_delivered_r_mm": 4.24778,
-   "the_current_r_mm": 4.36647,
-   "the_gap_mm": 0.11869
+   "the_current_r_mm": 4.25284,
+   "the_gap_mm": 0.00506
   },
   {
    "the_joint": 30,
    "the_delivered_r_mm": 4.5349,
-   "the_current_r_mm": 4.62944,
-   "the_gap_mm": 0.09454
+   "the_current_r_mm": 4.50836,
+   "the_gap_mm": -0.02654
   },
   {
    "the_joint": 31,
    "the_delivered_r_mm": 4.76121,
-   "the_current_r_mm": 4.90926,
-   "the_gap_mm": 0.14805
+   "the_current_r_mm": 4.7802,
+   "the_gap_mm": 0.01899
   },
   {
    "the_joint": 32,
    "the_delivered_r_mm": 5.09532,
-   "the_current_r_mm": 5.20713,
-   "the_gap_mm": 0.11182
+   "the_current_r_mm": 5.06951,
+   "the_gap_mm": -0.02581
   },
   {
    "the_joint": 33,
    "the_delivered_r_mm": 5.36963,
-   "the_current_r_mm": 5.52435,
-   "the_gap_mm": 0.15472
+   "the_current_r_mm": 5.37755,
+   "the_gap_mm": 0.00792
   },
   {
    "the_joint": 34,
    "the_delivered_r_mm": 5.69412,
-   "the_current_r_mm": 5.86232,
-   "the_gap_mm": 0.1682
+   "the_current_r_mm": 5.70566,
+   "the_gap_mm": 0.01155
   },
   {
    "the_joint": 35,
    "the_delivered_r_mm": 6.06719,
-   "the_current_r_mm": 6.22254,
-   "the_gap_mm": 0.15536
+   "the_current_r_mm": 6.05531,
+   "the_gap_mm": -0.01188
   },
   {
    "the_joint": 36,
    "the_delivered_r_mm": 6.43504,
-   "the_current_r_mm": 6.60666,
-   "the_gap_mm": 0.17162
+   "the_current_r_mm": 6.42807,
+   "the_gap_mm": -0.00698
   },
   {
    "the_joint": 37,
    "the_delivered_r_mm": 6.79812,
-   "the_current_r_mm": 7.01644,
-   "the_gap_mm": 0.21832
+   "the_current_r_mm": 6.82563,
+   "the_gap_mm": 0.02752
   },
   {
    "the_joint": 38,
    "the_delivered_r_mm": 7.25918,
-   "the_current_r_mm": 7.45379,
-   "the_gap_mm": 0.1946
+   "the_current_r_mm": 7.24985,
+   "the_gap_mm": -0.00933
   },
   {
    "the_joint": 39,
    "the_delivered_r_mm": 7.71419,
-   "the_current_r_mm": 7.92077,
-   "the_gap_mm": 0.20658
+   "the_current_r_mm": 7.70271,
+   "the_gap_mm": -0.01148
   },
   {
    "the_joint": 40,
    "the_delivered_r_mm": 8.16393,
-   "the_current_r_mm": 8.4196,
-   "the_gap_mm": 0.25567
+   "the_current_r_mm": 8.18636,
+   "the_gap_mm": 0.02243
   }
  ],
- "the_out_of_fit": 23,
- "the_worst_gap_mm": 0.25567,
+ "the_out_of_fit": 0,
+ "the_worst_gap_mm": -0.04344,
  "the_delivered_margin": 1.185,
- "the_current_margin": 1.379,
+ "the_current_margin": 1.284,
  "the_control_fired": true,
- "the_problems": [
-  "23 of 41 joints have a delivered core that is out of fit with the current bore law, by up to 0.25567 mm -- the delivered core is the pre-correction one"
- ],
- "the_control_ok": false
+ "the_problems": [],
+ "the_control_ok": true
 }

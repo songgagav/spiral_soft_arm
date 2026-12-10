@@ -108,7 +108,7 @@ def main() -> int:
     import cadquery as cq
     import v29_arm
 
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     law = json.loads((HERE / "_v29_core_law2.json").read_text(encoding="utf-8"))
     rows_law = law["the_rows"]
 
