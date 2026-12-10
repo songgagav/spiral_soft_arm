@@ -212,7 +212,7 @@ def main() -> int:
     lines.append("  *** **AND **A **SOLID **DRUM's **SECTION **HAS **SIX **LOOPS** (***")
     lines.append("  *** **THE **OUTER **BOUNDARY, **THE **BORE, **AND **THE **THREE")
     lines.append("  *** **CABLE **HOLES *** **), *** **SO **THAT **TEST **COULD **NOT")
-    lines.append("  *** **FAIL **AND **IT **CALLED **ALL **42 **DRUMS **HOLLOW**
+    lines.append("  *** **FAIL **AND **IT **CALLED **ALL **42 **DRUMS **HOLLOW**")
     lines.append("  *** *** *** *** ***.")
     lines.append("  %-34s %8s %10s %10s %8s"
                  % ("the segment", "the drums", "the hollow", "the solid",

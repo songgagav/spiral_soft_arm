@@ -419,5 +419,8 @@
  "the_total_drums": 42,
  "the_total_hollow": 9,
  "the_total_walls": 9,
+ "the_arm_mass_g": 1377.9,
+ "the_budget_arm_g": 1197.8,
+ "the_arm_gap_g": 180.1,
  "the_control_ok": false
 }

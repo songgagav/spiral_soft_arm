@@ -521,6 +521,48 @@ def main() -> int:
         lines.append("  every drum is hollow, and every wall is 3 mm.")
     lines.append("")
 
+    # *** AND **THE **DELIVERED **ARM's **MASS**, *** **MEASURED **FROM **THE
+    # *** **MESH**, *** **AGAINST **THE **BUDGET's **ARM** *** *** *** *** ***.
+    #: *** AND **WHY**: *** **THE **BUDGET **PRICES **THE **AUTHOR's **OWN
+    #: *** **STL**, *** **AND **THE **DELIVERED **FILES **ARE **NOT **IT** *** **,
+    #: *** **SO **THE **BUDGET's **NET **IS **PRICED **ON **A **DIFFERENT
+    #: *** **ARM** *** *** *** *** ***.
+    the_material_mm3 = 0.0
+    for name in THE_SEGMENTS:
+        path = DELIVERY / name
+        if not path.exists():
+            continue
+        for drum in the_drums(path):
+            the_material_mm3 += the_mesh_volume(drum)
+    the_arm_g = the_material_mm3 * 1.20e-3
+    budget = json.loads((HERE / "_v30_ballast_reweigh.json")
+                        .read_text(encoding="utf-8"))
+    the_budget_arm_g = float(budget["the_arms"]["V29"]["the_mass_g"])
+    the_gap_g = the_arm_g - the_budget_arm_g
+    lines.append("=== THE DELIVERED ARM's MASS, AGAINST THE BUDGET's")
+    lines.append("")
+    lines.append("  the delivered 3mf's, measured: %.1f g of TPU 95A"
+                 % the_arm_g)
+    lines.append("  the budget's (the author's own STL): %.1f g"
+                 % the_budget_arm_g)
+    lines.append("  the gap: %+.1f g" % the_gap_g)
+    lines.append("")
+    lines.append("  the gap moves the budget's case A's net from %+.1f g to"
+                 % budget["the_results"]["V29 + M2006 + 4 cells"]["A"]
+                 ["the_net_g"])
+    lines.append("  %+.1f g, and case B's from %+.1f g to %+.1f g."
+                 % (budget["the_results"]["V29 + M2006 + 4 cells"]["A"]
+                    ["the_net_g"] + the_gap_g,
+                    budget["the_results"]["V29 + M2006 + 4 cells"]["B"]
+                    ["the_net_g"],
+                    budget["the_results"]["V29 + M2006 + 4 cells"]["B"]
+                    ["the_net_g"] + the_gap_g))
+    lines.append("")
+    lines.append("  the arm's DISPLACEMENT is not affected: the envelope is a")
+    lines.append("  separate, disjoint term measured on the CAD's own arm, and")
+    lines.append("  a hollow drum and a solid one displace the same envelope.")
+    lines.append("")
+
     payload = {
         "the_rows": rows,
         "the_drums": every_drum,
@@ -529,6 +571,9 @@ def main() -> int:
         "the_total_drums": total_drums,
         "the_total_hollow": total_hollow,
         "the_total_walls": total_wall,
+        "the_arm_mass_g": round(the_arm_g, 1),
+        "the_budget_arm_g": round(the_budget_arm_g, 1),
+        "the_arm_gap_g": round(the_gap_g, 1),
     }
     ok = not problems
     harness.the_report("v30_eng_jobsheet.json", lines, ok, payload)
