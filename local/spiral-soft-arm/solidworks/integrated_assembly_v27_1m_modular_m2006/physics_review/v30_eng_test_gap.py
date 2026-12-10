@@ -66,7 +66,7 @@ THE_CHECKS = [
     ("11 the spool's usable turns", "the spool's wrap and its turns",
      ["v30_eng_drive.json"], "v30_eng_drive"),
     ("12 the wiring of every part", "the cable's path and its continuity",
-     ["_v30_cable_continuity.json", "_v30_cablepath2.json"], None),
+     ["v30_eng_cable_continuity.json"], "v30_eng_cable_continuity"),
     ("13 the board, the motor circuit, the battery and the ESC",
      "the bay's electrical architecture", ["v30_eng_seal_electrical.json"],
      "v30_eng_seal_electrical"),
