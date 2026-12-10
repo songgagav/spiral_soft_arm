@@ -96,6 +96,10 @@ THE_CHECKS = [
      "the delivered core's step against the current core radius law, and "
      "its stress under both",
      ["v30_eng_core_fit.json"], "v30_eng_core_fit"),
+    ("24 the current over the whole travel, at low speed",
+     "the tendon tension's own friction profile, over every station, "
+     "through the repo's own drive chain",
+     ["v30_eng_travel_current.json"], "v30_eng_travel_current"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

@@ -19,7 +19,8 @@
   "19 the arm's own weight does not break the core",
   "20 every drum that CAN hold the web and the 3 mm shell is hollow",
   "21 the delivered files are not a stale export",
-  "23 the delivered core is the current law's core"
+  "23 the delivered core is the current law's core",
+  "24 the current over the whole travel, at low speed"
  ],
  "the_gaps": [
   {
@@ -31,7 +32,7 @@
  "the_voided": [
   {
    "the_check": "17 every drum is hollow",
-   "the_why": "the law cannot hold for all 42 drums: the tip's drum 0 has an outer radius of 2.500 mm and can hold a wall of 2.280 mm at most, so a 3 mm shell is thicker than the drum's own radius. SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE REPO's OWN THREE CAVITY GATES."
+   "the_why": "the law cannot hold for all 42 drums: the tip's drum 0 has an outer radius of 2.500 mm and a bore of 0.835, so it can hold a wall of 1.665 mm at most -- a 3 mm shell is thicker than the drum's own radius. SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE REPO's OWN THREE CAVITY GATES."
   },
   {
    "the_check": "18 the wall is 3 mm",
