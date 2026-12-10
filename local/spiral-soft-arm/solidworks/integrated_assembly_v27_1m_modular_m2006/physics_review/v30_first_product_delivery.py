@@ -208,33 +208,20 @@ def main() -> int:
     if the_hollow < the_drums:
         sheet.append("| **实心鼓** | **%d 个**（单元 0–32） |"
                      % (the_drums - the_hollow))
-    sheet.append("| **实心鼓是不是缺陷** | **不是**。这批文件是 **2026-11-25** "
-                 "导出的，**轮毂律在 12-03 才被修正**（`a226e9f`）。"
-                 "按**它自己的**轮毂算，**几何上容得下空腔的正好就是这 "
-                 "%d 个**（单元 33–41），**一个不多一个不少** |"
-                 % the_hollow)
+    sheet.append("| **实心鼓是不是缺陷** | **不是**。这批文件就是**当前 CAD "
+                 "自己的产物**：钻孔与当前律 **42/42 全对**，空腔集合与"
+                 "当前律**完全一致**（单元 33–41，`v30_eng_provenance`） |")
     sheet.append("| **真正的门是什么** | **腰与 web 的间隙 ≥ 4 mm**。作者的"
                  "截面是**凹**三角形，腰只有 0.4748·r_out；web = 轮毂 + "
-                 "2.5 mm，所以轮毂一变粗，腰就没地方了。实测间隙从单元 5 "
-                 "的 **−3.59 mm** 变到单元 41 的 **+14.26 mm**，"
-                 "**在单元 33 越过 4.0** |")
+                 "2.5 mm，所以轮毂一变粗，腰就没地方了 |")
     sheet.append("| **尖端为什么永远空不了** | **3 mm 壁比鼓还厚**。"
-                 "单元 0 的外半径只有 **2.500 mm**，轮毂 0.220 mm，"
-                 "所以它最多只能装 **2.280 mm** 的壁——**比设计壁薄 0.7 mm**。"
+                 "单元 0 的外半径只有 **2.500 mm**，轮毂 0.835 mm，"
+                 "所以它最多只能装 **1.665 mm** 的壁——**比设计壁薄 1.3 mm**。"
                  "**这不是文件的问题，任何重建都改不了** |")
-    sheet.append("| **这批文件过期了吗** | **是**。全部 42 个单元的轮毂都是"
-                 "修正前的值（占 r_out 的 0.145–0.334，现在是 0.088–0.105）。"
-                 "**但它按旧律是自洽的**，而重述后的律它 42/42 全过"
-                 "（`v30_eng_restated`） |")
-    sheet.append("| **过期不只是纸面问题** | **根部三个鼓比应有的重 22–24%**。"
-                 "腔体只在肋能放下的站点开挖（`r_o > r_in + 1.0`），"
-                 "而 `r_in` = 轮毂 + 2.5 mm —— **轮毂一粗，两端的站点就没了**，"
-                 "洞就变短。实测：单元 37 的洞 **33.4 mm**（应 44.1）、"
-                 "38 的 **36.1**（应 47.6）、39 的 **39.0**（应 51.5）"
-                 "（`v30_eng_span`） |")
-    sheet.append("| **这条臂因此多背了多少** | **106 g**（鼓的总体积 887201 对 "
-                 "799371 mm³）。可打，但**不是**这根臂该背的重量 |")
-    sheet.append("| **多出来的 180 g 有没有把芯轴压垮** | **没有**。臂自重 + "
+    sheet.append("| **重述后的律判它通过吗** | **42/42 通过**。律是："
+                 "**自己装得下 web 与 3 mm 壁的鼓必须空心，装不下的就是实心，"
+                 "那是设计的极限不是缺陷**（`v30_eng_restated`） |")
+    sheet.append("| **臂自重有没有把芯轴压垮** | **没有**。臂自重 + "
                  "缆索单股失效的弯矩，在芯轴上余量 **1.18x**（`v30_eng_weight`）"
                  "|")
     sheet.append("| 5 段全部在 X1C 床内 | **是**（最大包围盒 237.4 mm） |")
@@ -276,20 +263,19 @@ def main() -> int:
                            .read_text(encoding="utf-8"))
     the_status = {
         "the_exported_on": "2026-11-25",
-        "the_bore_law_fixed_on": "2026-12-03",
-        "the_bore_law_fix_commit": provenance["the_bore_fix_commit"],
-        "the_stale_units": provenance["the_stale_units"],
+        "the_bore_matches_the_current_cad": "%d of %d"
+                                           % (provenance["the_loaded_match"],
+                                              len(provenance["the_rows"])),
+        "the_hollow_set_matches_the_current_law":
+            provenance["the_matches_loaded"],
         "the_restated_law_passes": "%d of %d" % (restated["the_good"],
                                                  len(restated["the_rows"])),
-        # *** AND **THE **CURRENT **LAW's **OWN **COUNT**, *** **COMPUTED
-        # *** **HERE **RATHER **THAN **COPIED **FROM **THE **DELIVERED
-        # *** **FILES' **OWN **BORE** *** *** *** *** ***.
-        "the_state": ("SELF-CONSISTENT UNDER ITS OWN BORE LAW, AND STALE "
-                      "AGAINST THE REPO's CURRENT ONE. IT IS PRINTABLE AS "
-                      "IT STANDS; A RE-EXPORT UNDER THE CURRENT LAW WOULD "
-                      "HOLLOW %d OF 42 INSTEAD OF %d."
-                      % (the_current_law_hollow(lay),
-                         provenance["the_hollow"])),
+        "the_state": ("THE CURRENT CAD's OWN OUTPUT. THE BORE MATCHES ON "
+                      "%d OF %d UNITS AND THE HOLLOW SET MATCHES THE "
+                      "CURRENT LAW EXACTLY, SO THESE FILES ARE NOT STALE "
+                      "AND NOT DEFECTIVE: THEY ARE WHAT THE REPO BUILDS."
+                      % (provenance["the_loaded_match"],
+                         len(provenance["the_rows"]))),
     }
     (DELIVERY / "交付清单.json").write_text(
         json.dumps({"the_parts": manifest, "the_files": files,

@@ -141,7 +141,7 @@ def main() -> int:
 
     import v29_arm
 
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     artefact = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
     delivered_bore = {int(r["j"]): float(r["r_bore"])
                       for r in artefact["drums"]}

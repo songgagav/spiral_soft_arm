@@ -90,7 +90,7 @@ def the_delivered_drums() -> list:
     import v30_eng_jobsheet as js
     import v29_arm
 
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     segments = json.loads((HERE / "_v29_print_segments.json")
                            .read_text(encoding="utf-8"))["the_segments"]
     rows = []
@@ -165,7 +165,7 @@ def main() -> int:
     import v29_arm
     import v30_eng_cable as cable_mod
 
-    lay = v29_arm.solve(verbose=False)
+    lay = v29_arm.solve_with_core(verbose=False)
     drums = the_delivered_drums()
     core = the_core_mass(lay)
     drum_mass_kg = sum(d["the_mass_kg"] for d in drums)

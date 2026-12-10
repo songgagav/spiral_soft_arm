@@ -2,308 +2,297 @@
  "the_rows": [
   {
    "the_unit": 0,
-   "the_delivered_bore_mm": 0.8353,
-   "the_current_bore_mm": 0.22,
-   "the_ratio_delivered": 0.3341,
-   "the_ratio_current": 0.088
+   "the_artefact_bore_mm": 0.83526,
+   "the_loaded_bore_mm": 0.83526,
+   "the_bare_bore_mm": 0.22
   },
   {
    "the_unit": 1,
-   "the_delivered_bore_mm": 0.883,
-   "the_current_bore_mm": 0.2371,
-   "the_ratio_delivered": 0.3269,
-   "the_ratio_current": 0.0877
+   "the_artefact_bore_mm": 0.88305,
+   "the_loaded_bore_mm": 0.88305,
+   "the_bare_bore_mm": 0.23642
   },
   {
    "the_unit": 2,
-   "the_delivered_bore_mm": 0.9336,
-   "the_current_bore_mm": 0.2593,
-   "the_ratio_delivered": 0.3198,
-   "the_ratio_current": 0.0888
+   "the_artefact_bore_mm": 0.93356,
+   "the_loaded_bore_mm": 0.93356,
+   "the_bare_bore_mm": 0.25863
   },
   {
    "the_unit": 3,
-   "the_delivered_bore_mm": 0.9869,
-   "the_current_bore_mm": 0.2834,
-   "the_ratio_delivered": 0.3129,
-   "the_ratio_current": 0.0898
+   "the_artefact_bore_mm": 0.98695,
+   "the_loaded_bore_mm": 0.98695,
+   "the_bare_bore_mm": 0.28272
   },
   {
    "the_unit": 4,
-   "the_delivered_bore_mm": 1.0434,
-   "the_current_bore_mm": 0.3095,
-   "the_ratio_delivered": 0.3061,
-   "the_ratio_current": 0.0908
+   "the_artefact_bore_mm": 1.04339,
+   "the_loaded_bore_mm": 1.04339,
+   "the_bare_bore_mm": 0.30883
   },
   {
    "the_unit": 5,
-   "the_delivered_bore_mm": 1.1031,
-   "the_current_bore_mm": 0.3379,
-   "the_ratio_delivered": 0.2995,
-   "the_ratio_current": 0.0917
+   "the_artefact_bore_mm": 1.10307,
+   "the_loaded_bore_mm": 1.10307,
+   "the_bare_bore_mm": 0.33714
   },
   {
    "the_unit": 6,
-   "the_delivered_bore_mm": 1.1662,
-   "the_current_bore_mm": 0.3686,
-   "the_ratio_delivered": 0.293,
-   "the_ratio_current": 0.0926
+   "the_artefact_bore_mm": 1.16618,
+   "the_loaded_bore_mm": 1.16618,
+   "the_bare_bore_mm": 0.36782
   },
   {
    "the_unit": 7,
-   "the_delivered_bore_mm": 1.2329,
-   "the_current_bore_mm": 0.4018,
-   "the_ratio_delivered": 0.2866,
-   "the_ratio_current": 0.0934
+   "the_artefact_bore_mm": 1.23292,
+   "the_loaded_bore_mm": 1.23292,
+   "the_bare_bore_mm": 0.40105
   },
   {
    "the_unit": 8,
-   "the_delivered_bore_mm": 1.3035,
-   "the_current_bore_mm": 0.4378,
-   "the_ratio_delivered": 0.2805,
-   "the_ratio_current": 0.0942
+   "the_artefact_bore_mm": 1.30351,
+   "the_loaded_bore_mm": 1.30351,
+   "the_bare_bore_mm": 0.43705
   },
   {
    "the_unit": 9,
-   "the_delivered_bore_mm": 1.3782,
-   "the_current_bore_mm": 0.4768,
-   "the_ratio_delivered": 0.2744,
-   "the_ratio_current": 0.0949
+   "the_artefact_bore_mm": 1.37819,
+   "the_loaded_bore_mm": 1.37819,
+   "the_bare_bore_mm": 0.47603
   },
   {
    "the_unit": 10,
-   "the_delivered_bore_mm": 1.4572,
-   "the_current_bore_mm": 0.5191,
-   "the_ratio_delivered": 0.2685,
-   "the_ratio_current": 0.0956
+   "the_artefact_bore_mm": 1.4572,
+   "the_loaded_bore_mm": 1.4572,
+   "the_bare_bore_mm": 0.51825
   },
   {
    "the_unit": 11,
-   "the_delivered_bore_mm": 1.5408,
-   "the_current_bore_mm": 0.5648,
-   "the_ratio_delivered": 0.2627,
-   "the_ratio_current": 0.0963
+   "the_artefact_bore_mm": 1.54081,
+   "the_loaded_bore_mm": 1.54081,
+   "the_bare_bore_mm": 0.56395
   },
   {
    "the_unit": 12,
-   "the_delivered_bore_mm": 1.6293,
-   "the_current_bore_mm": 0.6143,
-   "the_ratio_delivered": 0.2571,
-   "the_ratio_current": 0.0969
+   "the_artefact_bore_mm": 1.6293,
+   "the_loaded_bore_mm": 1.6293,
+   "the_bare_bore_mm": 0.61343
   },
   {
    "the_unit": 13,
-   "the_delivered_bore_mm": 1.723,
-   "the_current_bore_mm": 0.6678,
-   "the_ratio_delivered": 0.2516,
-   "the_ratio_current": 0.0975
+   "the_artefact_bore_mm": 1.72297,
+   "the_loaded_bore_mm": 1.72297,
+   "the_bare_bore_mm": 0.66698
   },
   {
    "the_unit": 14,
-   "the_delivered_bore_mm": 1.8221,
-   "the_current_bore_mm": 0.7258,
-   "the_ratio_delivered": 0.2462,
-   "the_ratio_current": 0.0981
+   "the_artefact_bore_mm": 1.82214,
+   "the_loaded_bore_mm": 1.82214,
+   "the_bare_bore_mm": 0.72493
   },
   {
    "the_unit": 15,
-   "the_delivered_bore_mm": 1.9272,
-   "the_current_bore_mm": 0.7885,
-   "the_ratio_delivered": 0.241,
-   "the_ratio_current": 0.0986
+   "the_artefact_bore_mm": 1.92715,
+   "the_loaded_bore_mm": 1.92715,
+   "the_bare_bore_mm": 0.78764
   },
   {
    "the_unit": 16,
-   "the_delivered_bore_mm": 2.0384,
-   "the_current_bore_mm": 0.8564,
-   "the_ratio_delivered": 0.2359,
-   "the_ratio_current": 0.0991
+   "the_artefact_bore_mm": 2.03837,
+   "the_loaded_bore_mm": 2.03837,
+   "the_bare_bore_mm": 0.8555
   },
   {
    "the_unit": 17,
-   "the_delivered_bore_mm": 2.1562,
-   "the_current_bore_mm": 0.9298,
-   "the_ratio_delivered": 0.2309,
-   "the_ratio_current": 0.0996
+   "the_artefact_bore_mm": 2.1562,
+   "the_loaded_bore_mm": 2.1562,
+   "the_bare_bore_mm": 0.92891
   },
   {
    "the_unit": 18,
-   "the_delivered_bore_mm": 2.281,
-   "the_current_bore_mm": 1.0092,
-   "the_ratio_delivered": 0.2261,
-   "the_ratio_current": 0.1
+   "the_artefact_bore_mm": 2.28104,
+   "the_loaded_bore_mm": 2.28104,
+   "the_bare_bore_mm": 1.00833
   },
   {
    "the_unit": 19,
-   "the_delivered_bore_mm": 2.4134,
-   "the_current_bore_mm": 1.0951,
-   "the_ratio_delivered": 0.2213,
-   "the_ratio_current": 0.1004
+   "the_artefact_bore_mm": 2.41335,
+   "the_loaded_bore_mm": 2.41335,
+   "the_bare_bore_mm": 1.09424
   },
   {
    "the_unit": 20,
-   "the_delivered_bore_mm": 2.5536,
-   "the_current_bore_mm": 1.188,
-   "the_ratio_delivered": 0.2167,
-   "the_ratio_current": 0.1008
+   "the_artefact_bore_mm": 2.55362,
+   "the_loaded_bore_mm": 2.55362,
+   "the_bare_bore_mm": 1.18716
   },
   {
    "the_unit": 21,
-   "the_delivered_bore_mm": 2.7023,
-   "the_current_bore_mm": 1.2884,
-   "the_ratio_delivered": 0.2123,
-   "the_ratio_current": 0.1012
+   "the_artefact_bore_mm": 2.70234,
+   "the_loaded_bore_mm": 2.70234,
+   "the_bare_bore_mm": 1.28766
   },
   {
    "the_unit": 22,
-   "the_delivered_bore_mm": 2.8601,
-   "the_current_bore_mm": 1.3971,
-   "the_ratio_delivered": 0.2079,
-   "the_ratio_current": 0.1016
+   "the_artefact_bore_mm": 2.86009,
+   "the_loaded_bore_mm": 2.86009,
+   "the_bare_bore_mm": 1.39636
   },
   {
    "the_unit": 23,
-   "the_delivered_bore_mm": 3.0275,
-   "the_current_bore_mm": 1.5146,
-   "the_ratio_delivered": 0.2036,
-   "the_ratio_current": 0.1019
+   "the_artefact_bore_mm": 3.02745,
+   "the_loaded_bore_mm": 3.02745,
+   "the_bare_bore_mm": 1.5139
   },
   {
    "the_unit": 24,
-   "the_delivered_bore_mm": 3.2051,
-   "the_current_bore_mm": 1.6416,
-   "the_ratio_delivered": 0.1995,
-   "the_ratio_current": 0.1022
+   "the_artefact_bore_mm": 3.20507,
+   "the_loaded_bore_mm": 3.20507,
+   "the_bare_bore_mm": 1.641
   },
   {
    "the_unit": 25,
-   "the_delivered_bore_mm": 3.3936,
-   "the_current_bore_mm": 1.779,
-   "the_ratio_delivered": 0.1955,
-   "the_ratio_current": 0.1025
+   "the_artefact_bore_mm": 3.39362,
+   "the_loaded_bore_mm": 3.39362,
+   "the_bare_bore_mm": 1.77845
   },
   {
    "the_unit": 26,
-   "the_delivered_bore_mm": 3.5938,
-   "the_current_bore_mm": 1.9275,
-   "the_ratio_delivered": 0.1916,
-   "the_ratio_current": 0.1028
+   "the_artefact_bore_mm": 3.59384,
+   "the_loaded_bore_mm": 3.59384,
+   "the_bare_bore_mm": 1.92706
   },
   {
    "the_unit": 27,
-   "the_delivered_bore_mm": 3.8065,
-   "the_current_bore_mm": 2.0881,
-   "the_ratio_delivered": 0.1878,
-   "the_ratio_current": 0.103
+   "the_artefact_bore_mm": 3.80654,
+   "the_loaded_bore_mm": 3.80654,
+   "the_bare_bore_mm": 2.08774
   },
   {
    "the_unit": 28,
-   "the_delivered_bore_mm": 4.0326,
-   "the_current_bore_mm": 2.2616,
-   "the_ratio_delivered": 0.1841,
-   "the_ratio_current": 0.1033
+   "the_artefact_bore_mm": 4.03257,
+   "the_loaded_bore_mm": 4.03257,
+   "the_bare_bore_mm": 2.26146
   },
   {
    "the_unit": 29,
-   "the_delivered_bore_mm": 4.2728,
-   "the_current_bore_mm": 2.4493,
-   "the_ratio_delivered": 0.1805,
-   "the_ratio_current": 0.1035
+   "the_artefact_bore_mm": 4.27284,
+   "the_loaded_bore_mm": 4.27284,
+   "the_bare_bore_mm": 2.44928
   },
   {
    "the_unit": 30,
-   "the_delivered_bore_mm": 4.5284,
-   "the_current_bore_mm": 2.6522,
-   "the_ratio_delivered": 0.177,
-   "the_ratio_current": 0.1037
+   "the_artefact_bore_mm": 4.52836,
+   "the_loaded_bore_mm": 4.52836,
+   "the_bare_bore_mm": 2.65233
   },
   {
    "the_unit": 31,
-   "the_delivered_bore_mm": 4.8002,
-   "the_current_bore_mm": 2.8715,
-   "the_ratio_delivered": 0.1737,
-   "the_ratio_current": 0.1039
+   "the_artefact_bore_mm": 4.8002,
+   "the_loaded_bore_mm": 4.8002,
+   "the_bare_bore_mm": 2.87183
   },
   {
    "the_unit": 32,
-   "the_delivered_bore_mm": 5.0895,
-   "the_current_bore_mm": 3.1086,
-   "the_ratio_delivered": 0.1704,
-   "the_ratio_current": 0.1041
+   "the_artefact_bore_mm": 5.08951,
+   "the_loaded_bore_mm": 5.08951,
+   "the_bare_bore_mm": 3.10912
   },
   {
    "the_unit": 33,
-   "the_delivered_bore_mm": 5.3976,
-   "the_current_bore_mm": 3.3648,
-   "the_ratio_delivered": 0.1672,
-   "the_ratio_current": 0.1043
+   "the_artefact_bore_mm": 5.39755,
+   "the_loaded_bore_mm": 5.39755,
+   "the_bare_bore_mm": 3.36564
   },
   {
    "the_unit": 34,
-   "the_delivered_bore_mm": 5.7257,
-   "the_current_bore_mm": 3.6418,
-   "the_ratio_delivered": 0.1642,
-   "the_ratio_current": 0.1044
+   "the_artefact_bore_mm": 5.72566,
+   "the_loaded_bore_mm": 5.72566,
+   "the_bare_bore_mm": 3.64292
   },
   {
    "the_unit": 35,
-   "the_delivered_bore_mm": 6.0753,
-   "the_current_bore_mm": 3.9412,
-   "the_ratio_delivered": 0.1612,
-   "the_ratio_current": 0.1046
+   "the_artefact_bore_mm": 6.07531,
+   "the_loaded_bore_mm": 6.07531,
+   "the_bare_bore_mm": 3.94264
   },
   {
    "the_unit": 36,
-   "the_delivered_bore_mm": 6.4481,
-   "the_current_bore_mm": 4.2649,
-   "the_ratio_delivered": 0.1583,
-   "the_ratio_current": 0.1047
+   "the_artefact_bore_mm": 6.44807,
+   "the_loaded_bore_mm": 6.44807,
+   "the_bare_bore_mm": 4.26662
   },
   {
    "the_unit": 37,
-   "the_delivered_bore_mm": 6.8456,
-   "the_current_bore_mm": 4.6147,
-   "the_ratio_delivered": 0.1556,
-   "the_ratio_current": 0.1049
+   "the_artefact_bore_mm": 6.84563,
+   "the_loaded_bore_mm": 6.84563,
+   "the_bare_bore_mm": 4.61681
   },
   {
    "the_unit": 38,
-   "the_delivered_bore_mm": 7.2699,
-   "the_current_bore_mm": 4.9927,
-   "the_ratio_delivered": 0.1529,
-   "the_ratio_current": 0.105
+   "the_artefact_bore_mm": 7.26985,
+   "the_loaded_bore_mm": 7.26985,
+   "the_bare_bore_mm": 4.99531
   },
   {
    "the_unit": 39,
-   "the_delivered_bore_mm": 7.7227,
-   "the_current_bore_mm": 5.4013,
-   "the_ratio_delivered": 0.1503,
-   "the_ratio_current": 0.1051
+   "the_artefact_bore_mm": 7.72271,
+   "the_loaded_bore_mm": 7.72271,
+   "the_bare_bore_mm": 5.40442
   },
   {
    "the_unit": 40,
-   "the_delivered_bore_mm": 8.2064,
-   "the_current_bore_mm": 5.843,
-   "the_ratio_delivered": 0.1478,
-   "the_ratio_current": 0.1052
+   "the_artefact_bore_mm": 8.20636,
+   "the_loaded_bore_mm": 8.20636,
+   "the_bare_bore_mm": 5.8466
   },
   {
    "the_unit": 41,
-   "the_delivered_bore_mm": 8.7231,
-   "the_current_bore_mm": 6.3203,
-   "the_ratio_delivered": 0.1454,
-   "the_ratio_current": 0.1053
+   "the_artefact_bore_mm": 8.7231,
+   "the_loaded_bore_mm": 8.7231,
+   "the_bare_bore_mm": 6.32452
   }
  ],
- "the_stale_units": 42,
- "the_control_fired": true,
- "the_delivered_on": "2026-11-25",
- "the_bore_fixed_on": "2026-12-03",
- "the_bore_fix_commit": "a226e9f",
- "the_hollow": 9,
- "the_drums": 42,
- "the_problems": [
-  "the delivered files are a stale export: 9 of 42 drums are hollow, and they were built with a bore the repo has replaced"
+ "the_loaded_match": 42,
+ "the_bare_match": 0,
+ "the_file_hollow": [
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
  ],
- "the_control_ok": false
+ "the_loaded_admits": [
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "the_bare_admits": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "the_matches_loaded": true,
+ "the_matches_bare": false,
+ "the_delivered_on": "2026-11-25",
+ "the_problems": [],
+ "the_control_ok": true
 }

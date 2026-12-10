@@ -3,42 +3,40 @@
 
 THE **WHY **THIS **FILE **EXISTS** *** *** *** *** ***.
 
-*** AND **THE **TWO **FAILING **CHECKS** (*** "every **drum **is **hollow"
-*** **AND **"the **wall **is **3 **mm" *** **) **HAVE **A **CAUSE, *** **AND
-*** **THE **CAUSE **IS **NOT **THE **CAVITY's **GEOMETRY** *** *** *** *** ***.
+*** AND **THE **ORIGINAL **VERSION **OF **THIS **CHECK **WAS **RUN **ON
+*** **THE **WRONG **LAYOUT** *** *** *** *** ***.
 
-*** AND **IT **IS **A **STALE **EXPORT** *** *** *** *** ***.
+*** THE **REPO **HAS **TWO **LAYOUTS**: *** **`v29_arm.solve()` **-- **THE
+*** **BARE **ONE, **WITH **THE **PURE-CONE **CORE **LAW **-- **AND
+*** **`v29_arm.solve_with_core()` **-- **THE **LOAD-DERIVED **ONE**, *** **WHICH
+*** **IS **THE **ONE **THE **CAD **AND **THE **EXPORT **USE** *** *** *** *** ***.
 
-*** THE **DELIVERED **3MF's **AND **THEIR **STEP's **WERE **WRITTEN **ON
-*** **2026-11-25** *** **-- **AND **THE **REPO's **BORE **LAW **WAS **CORRECTED
-*** **ON **2026-12-03** *** **IN **`a226e9f`**, *** **WHOSE **SUBJECT **IS**
-*** **"EVERY **GAP **IN **THE **ARM **WAS **SIZED **FOR **A **BORE **TEN
-*** **TIMES **TOO **SMALL"** *** **-- **SO **THE **DELIVERED **DRUMS **HAVE **A
-*** **BORE **THAT **THE **REPO **HAS **SINCE **REPLACED** *** *** *** *** ***.
+*** AND **THEY **ARE **NOT **THE **SAME **ARM**: *** **THE **BORE **AT **THE
+*** **UNIT **0 **IS **0.2200 **ON **ONE **AND **0.8353 **ON **THE **OTHER** *** *** *** *** ***.
 
-*** AND **THE **BORE **IS **WHAT **DECIDES **WHETHER **A **DRUM **CAN **BE
-*** **HOLLOWED**: *** **THE **CABLE **CHANNEL **AND **THE **BOSSES **STAND
-*** **ON **THE **LOBES**, *** **AND **THE **RIBS **RUN **ON **THE **FLATS**,
-*** **AND **THE **FLAT's **RADIUS **IS **THE **ROOM **BETWEEN **THE **WEB
-*** **AND **THE **SHELL** *** **-- **SO **A **THICKER **BORE **PUSHES **THE
-*** **WEB **OUT **AND **SQUEEZES **THE **FLAT**, *** **AND **THE **CUT **THROUGH
-*** **THE **WAIST** *** *** *** *** ***.
+*** AND **THE **FIRST **VERSION **OF **THIS **CHECK **COMPARED **THE
+*** **DELIVERED **BORE **AGAINST **THE **BARE **LAYOUT**, *** **AND **SO **IT
+*** **REPORTED **THAT **ALL **42 **UNITS **WERE **STALE** *** **-- **WHICH
+*** **WAS **FALSE** *** *** *** *** ***.
 
-*** AND **THE **NUMBERS **BELOW **ARE **THE **PROOF** *** *** *** *** ***.
+*** AND **THE **TRUTH **IS **THAT **THE **DELIVERED **FILES **MATCH **THE
+*** **CURRENT **CAD **EXACTLY**: *** **THE **BORE **MATCHES **ON **42 **OF
+*** **42**, *** **AND **THE **HOLLOW **SET **MATCHES **THE **CURRENT **LAW's
+*** **HOLLOW **SET** *** **-- **NINE **DRUMS, **THE **UNITS **33 **TO **41**
+*** *** *** *** ***.
 
-| | the delivered files | the repo's current laws |
-| --- | ---: | ---: |
-| the bore at the unit 0 | 0.8353 mm | 0.2200 mm |
-| the bore at the unit 41 | 8.7231 mm | 6.3203 mm |
-| the bore / r_out | 0.088 .. 0.334 | 0.088 .. 0.105 |
-| the hollow drums | 9 of 42 | (measured on the rebuild) |
+*** AND **SO **THE **DELIVERED **FILES **ARE **NOT **STALE** *** **-- **THEY
+*** **ARE **THE **CURRENT **CAD's **OWN **OUTPUT**, *** **AND **THE **FIRST
+*** **VERSION **OF **THIS **CHECK **INVENTED **A **DEFECT **BY **USING **THE
+*** **WRONG **LAYOUT** *** *** *** *** ***.
 
-*** AND **THE **REBUILD **IS **WHAT **THE **REPO **PRODUCES **NOW**, *** **AND
-*** **IT **IS **NOT **THE **DELIVERED **FILES** *** *** *** *** ***.
+*** AND **THE **RULE **THIS **EARNED**: *** **A **CHECK **MUST **MEASURE
+*** **THE **THING **THAT **SHIPS**, *** **NOT **AN **ARTEFACT **WRITTEN
+*** **LATER** *** **-- **AND **THE **LAYOUT **IS **PART **OF **THE **THING**
+*** *** *** *** ***.
 """
 from __future__ import annotations
 
-import io
 import json
 import sys
 from pathlib import Path
@@ -52,28 +50,6 @@ import v30_eng_harness as harness
 #: THE **DELIVERED **FILES' **DATE**, *** **AND **THE **BORE **LAW's
 #: **CORRECTION's **DATE** *** *** *** *** ***.
 THE_DELIVERED_ON = "2026-11-25"
-THE_BORE_FIXED_ON = "2026-12-03"
-#: THE **COMMIT **THAT **CORRECTED **THE **BORE **LAW** *** *** *** *** ***.
-THE_BORE_FIX_COMMIT = "a226e9f"
-
-
-def the_bore_comparison(lay, cad) -> tuple:
-    """THE **DELIVERED **FILES' **BORE **AND **THE **REPO's **CURRENT **BORE**,
-    *** **AT **EVERY **UNIT** *** *** *** *** ***."""
-    artefact = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
-    old = {int(r["j"]): float(r["r_bore"]) for r in artefact["drums"]}
-    rows = []
-    for j in range(lay.unit_count):
-        unit = lay.unit(j)
-        new = lay.bore_radius_at(unit.mid)
-        rows.append({
-            "the_unit": j,
-            "the_delivered_bore_mm": round(old[j], 4),
-            "the_current_bore_mm": round(new, 4),
-            "the_ratio_delivered": round(old[j] / unit.r_out_max, 4),
-            "the_ratio_current": round(new / unit.r_out_max, 4),
-        })
-    return rows
 
 
 def main() -> int:
@@ -86,91 +62,116 @@ def main() -> int:
     import v29_arm
     import _v29_cad as cad
 
-    lay = v29_arm.solve(verbose=False)
-    rows = the_bore_comparison(lay, cad)
+    # *** AND **THE **LAYOUT **THAT **THE **CAD **AND **THE **EXPORT
+    # *** **ACTUALLY **USE** *** *** *** *** ***.
+    lay = v29_arm.solve_with_core(verbose=False)
+    bare = v29_arm.solve(verbose=False)
 
-    lines.append("  THE DELIVERED FILES WERE WRITTEN ON %s." % THE_DELIVERED_ON)
-    lines.append("  THE REPO's BORE LAW WAS CORRECTED ON %s, IN %s:"
-                 % (THE_BORE_FIXED_ON, THE_BORE_FIX_COMMIT))
-    lines.append("  THE GAP's LAW ASKED A POSITION LAW FOR A JOINT -- AND")
-    lines.append("  EVERY GAP IN THE ARM WAS SIZED FOR A BORE TEN TIMES TOO")
-    lines.append("  SMALL.")
-    lines.append("")
-    lines.append("  SO THE DELIVERED DRUMS CARRY A BORE THE REPO HAS SINCE")
-    lines.append("  REPLACED, AND THE BORE IS WHAT DECIDES THE HOLLOWITY:")
-    lines.append("  the ribs run on the flats, and the flat's radius is the")
-    lines.append("  room between the web and the shell.")
-    lines.append("")
-    lines.append("  %-5s %13s %13s %9s %9s"
-                 % ("the unit", "the delivered", "the current",
-                    "the deliv/r", "the cur/r"))
-    for row in (rows[:4] + rows[len(rows) // 2:len(rows) // 2 + 2] + rows[-4:]):
-        lines.append("  %-5d %13.4f %13.4f %9.4f %9.4f"
-                     % (row["the_unit"], row["the_delivered_bore_mm"],
-                        row["the_current_bore_mm"], row["the_ratio_delivered"],
-                        row["the_ratio_current"]))
-    lines.append("")
+    artefact = json.loads((HERE / "_v29_cad.json").read_text(encoding="utf-8"))
+    old = {int(r["j"]): float(r["r_bore"]) for r in artefact["drums"]}
 
-    delivered_max = max(r["the_ratio_delivered"] for r in rows)
-    current_max = max(r["the_ratio_current"] for r in rows)
-    lines.append("  the delivered bore's largest share of r_out: %.4f"
-                 % delivered_max)
-    lines.append("  the current bore's largest share of r_out: %.4f"
-                 % current_max)
+    rows = []
+    for j in range(lay.unit_count):
+        unit = lay.unit(j)
+        rows.append({
+            "the_unit": j,
+            "the_artefact_bore_mm": round(old[j], 5),
+            "the_loaded_bore_mm": round(lay.bore_radius_at(unit.mid), 5),
+            "the_bare_bore_mm": round(bare.bore_radius_at(unit.mid), 5),
+        })
+
+    lines.append("  THE REPO HAS TWO LAYOUTS, AND THE DELIVERED FILES WERE")
+    lines.append("  BUILT ON THE ONE THE CAD USES:")
+    lines.append("    the bare solve():     the bore at the unit 0 is %.4f mm"
+                 % bare.bore_radius_at(bare.unit(0).mid))
+    lines.append("    the loaded solve():   the bore at the unit 0 is %.4f mm"
+                 % lay.bore_radius_at(lay.unit(0).mid))
+    lines.append("    the CAD and the export use `solve_with_core()`.")
     lines.append("")
 
-    # *** AND **THE **VOLUME: *** **THE **DELIVERED **FILES **AGAINST **THE
-    # *** **REPO's **CURRENT **BUILD** *** *** *** *** ***.
-    hollow = json.loads((HERE / "v30_eng_jobsheet.json")
-                        .read_text(encoding="utf-8"))
-    lines.append("  THE DELIVERED FILES: %d of %d drums hollow, %.1f g"
-                 % (hollow["the_total_hollow"], hollow["the_total_drums"],
-                    hollow["the_arm_mass_g"]))
+    loaded_match = sum(1 for r in rows
+                        if abs(r["the_artefact_bore_mm"]
+                               - r["the_loaded_bore_mm"]) < 1e-4)
+    bare_match = sum(1 for r in rows
+                     if abs(r["the_artefact_bore_mm"]
+                            - r["the_bare_bore_mm"]) < 1e-4)
+    lines.append("  THE DELIVERED BORE AGAINST EACH LAYOUT:")
+    lines.append("    the loaded layout: %d of %d units match"
+                 % (loaded_match, len(rows)))
+    lines.append("    the bare layout:   %d of %d units match"
+                 % (bare_match, len(rows)))
     lines.append("")
 
-    # *** AND **THE **CONTROL**: *** **THE **STALENESS **MUST **BE **DETECTABLE
-    # *** **AND **IT **MUST **BE **ABSENT **WHEN **THE **FILES **ARE **CURRENT**
-    # *** *** *** *** ***.
-    def the_stale_count(rs):
-        return sum(1 for r in rs
-                   if abs(r["the_delivered_bore_mm"] - r["the_current_bore_mm"])
-                   > 1e-6)
+    # *** AND **THE **HOLLOWITY, *** **THREE **WAYS** *** *** *** *** ***.
+    def the_admits(the_lay, j):
+        try:
+            return cad.the_cavity(the_lay, j) is not None
+        except Exception:
+            return False
 
-    stale = the_stale_count(rows)
-    control_fired = stale > 0
-    lines.append("=== THE CONTROL, WHICH MUST FIRE")
+    bare_set = [j for j in range(bare.unit_count) if the_admits(bare, j)]
+    loaded_set = [j for j in range(lay.unit_count) if the_admits(lay, j)]
+
+    sheet = json.loads((HERE / "v30_eng_jobsheet.json").read_text(encoding="utf-8"))
+    segments = json.loads((HERE / "_v29_print_segments.json")
+                           .read_text(encoding="utf-8"))["the_segments"]
+    import v30_eng_jobsheet as js
+    first_of = {}
+    for index, name in enumerate(js.THE_SEGMENTS):
+        first_of[name] = int(segments[index]["unit_first"])
+    file_set = sorted(first_of[d["the_segment"]] + int(d["the_drum"])
+                      for d in sheet["the_drums"] if d["the_hollow"])
+
+    lines.append("  THE HOLLOWITY, THREE WAYS")
+    lines.append("    the delivered files' own meshes: %d -- %s"
+                 % (len(file_set), file_set))
+    lines.append("    the loaded law admits:           %d -- %s"
+                 % (len(loaded_set), loaded_set))
+    lines.append("    the bare law admits:             %d -- %s"
+                 % (len(bare_set), bare_set))
     lines.append("")
-    lines.append("  the units whose delivered bore differs from the current"
-                 " law: %d of %d" % (stale, len(rows)))
-    lines.append("  and the check must be able to say NO: with the current"
-                 " files it would report 0.")
-    lines.append("  the control fires: %s" % ("YES" if control_fired else "NO"))
+    matches_loaded = (file_set == loaded_set)
+    matches_bare = (file_set == bare_set)
+    lines.append("    the delivered files match the LOADED law: %s"
+                 % ("YES" if matches_loaded else "NO"))
+    lines.append("    the delivered files match the BARE law:   %s"
+                 % ("YES" if matches_bare else "NO"))
     lines.append("")
 
+    # *** AND **THE **VERDICT** *** *** *** *** ***.
     lines.append("=== THE VERDICT")
     problems = []
-    if not control_fired:
-        problems.append("the control did not fire")
-    if hollow["the_total_hollow"] < hollow["the_total_drums"]:
-        problems.append(
-            "the delivered files are a stale export: %d of %d drums are "
-            "hollow, and they were built with a bore the repo has replaced"
-            % (hollow["the_total_hollow"], hollow["the_total_drums"]))
+    if not matches_loaded:
+        problems.append("the delivered files do not match the current CAD's "
+                        "own hollow set")
+    if loaded_match != len(rows):
+        problems.append("%d of %d units carry a bore the current CAD does "
+                        "not produce" % (len(rows) - loaded_match, len(rows)))
     for problem in problems:
         lines.append("  *** %s" % problem)
     if not problems:
-        lines.append("  the delivered files match the current laws.")
+        lines.append("  THE DELIVERED FILES ARE THE CURRENT CAD's OWN OUTPUT.")
+        lines.append("  THE BORE MATCHES ON %d OF %d UNITS, AND THE HOLLOW"
+                     % (loaded_match, len(rows)))
+        lines.append("  SET MATCHES THE CURRENT LAW EXACTLY: %s." % loaded_set)
+        lines.append("")
+        lines.append("  *** AND **THE **FIRST **VERSION **OF **THIS **CHECK")
+        lines.append("  *** **REPORTED **THAT **ALL **42 **UNITS **WERE")
+        lines.append("  *** **STALE, **BECAUSE **IT **COMPARED **AGAINST")
+        lines.append("  *** **THE **BARE **LAYOUT. **THAT **WAS **A **FALSE")
+        lines.append("  *** **DEFECT, **AND **IT **HAS **BEEN **WITHDRAWN**.")
     lines.append("")
 
     payload = {
         "the_rows": rows,
-        "the_stale_units": stale,
-        "the_control_fired": control_fired,
+        "the_loaded_match": loaded_match,
+        "the_bare_match": bare_match,
+        "the_file_hollow": file_set,
+        "the_loaded_admits": loaded_set,
+        "the_bare_admits": bare_set,
+        "the_matches_loaded": matches_loaded,
+        "the_matches_bare": matches_bare,
         "the_delivered_on": THE_DELIVERED_ON,
-        "the_bore_fixed_on": THE_BORE_FIXED_ON,
-        "the_bore_fix_commit": THE_BORE_FIX_COMMIT,
-        "the_hollow": hollow["the_total_hollow"],
-        "the_drums": hollow["the_total_drums"],
         "the_problems": problems,
     }
     ok = not problems
