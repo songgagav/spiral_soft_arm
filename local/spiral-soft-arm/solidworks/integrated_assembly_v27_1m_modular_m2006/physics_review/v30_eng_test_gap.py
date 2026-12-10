@@ -79,6 +79,9 @@ THE_CHECKS = [
      ["v30_eng_jobsheet.json"], "v30_eng_jobsheet"),
     ("18 the wall is 3 mm", "the pocket's wall, on the delivered 3mf",
      ["v30_eng_jobsheet.json"], "v30_eng_jobsheet"),
+    ("19 the arm's own weight does not break the core",
+     "the tipward weight's moment, on the delivered 3mf's and the core step",
+     ["v30_eng_weight.json"], "v30_eng_weight"),
 ]
 
 

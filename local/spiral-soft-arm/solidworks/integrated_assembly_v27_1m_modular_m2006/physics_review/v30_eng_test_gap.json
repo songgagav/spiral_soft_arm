@@ -15,7 +15,8 @@
   "13 the board, the motor circuit, the battery and the ESC",
   "14 the modular parts' installability",
   "15 the cable's bend at the root and its load path",
-  "16 the bay's and the chamber's sealing"
+  "16 the bay's and the chamber's sealing",
+  "19 the arm's own weight does not break the core"
  ],
  "the_gaps": [
   {
