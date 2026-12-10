@@ -132,7 +132,18 @@ def _the_crossing_parts(assembly, names, point, direction, span=140.0,
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **CHAMBER **WALL
+    # *** **IS **THE **WET/DRY **BOUNDARY**, *** **AND **IT **MOVED **FROM
+    # *** **r 128…132 **TO **r 138…142** *** **IN **THE **v30** *** **-- **AND
+    # *** **A **CHECK **THAT **HAD **THE **v27's **WALL **IN **IT **WAS
+    # *** **MEASURING **A **BOUNDARY **THAT **DOES **NOT **EXIST** *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+    # *** AND **THE **OUTSIDE **OF **THE **MACHINE **IS **A **CONTRACT **FACT**,
+    # *** **SO **THE **RAY **THAT **DECIDES **"WHAT **IS **OUTSIDE" **IS **READ
+    # *** **OUT **OF **IT** *** **-- **AND **NOT **A **130.0 **TYPED **IN
+    # *** **HERE** *** *** *** *** ***.
+    THE_OUTSIDE_R = float(contract.integration["chamber_outer_radius_mm"])
     import generate_v27_assembly as gen
     assembly = gen.build_v27_assembly(contract).components
     names = {index: name for index, name in enumerate(assembly)}
@@ -164,7 +175,7 @@ def main() -> int:
                   % (span[0], span[1], name))
         # the wet/dry boundary is the LAST thing before the outside
         outside = [name for name in crossings
-                   if crossings[name]["the_t"][1] > 130.0]
+                   if crossings[name]["the_t"][1] > THE_OUTSIDE_R]
         results.append({"the_motor": axis["the_name"],
                         "the_crossings": crossings})
 
@@ -227,6 +238,16 @@ def main() -> int:
         "the_chamber_z": [round(box.zmin, 1), round(box.zmax, 1)],
         "the_rows_in_span": in_span,
         "the_control_ok": control_ok,
+        # *** AND **THE **VERDICT**, *** **IN **THE **STANDARD **KEYS** *** **-- **FOR
+        # *** **THE **SAME **REASON **AS **THE **COVER's **ATTITUDE **AND **THE
+        # *** **PANEL **JOINT**: *** **AN **ARTEFACT **WITH **NO **VERDICT **KEY
+        # *** **IS **COUNTED **AS **COVERED **BY **DEFAULT** *** *** *** *** ***.
+        "the_wall_radii_mm": [round(min(radii), 1), round(max(radii), 1)],
+        "the_problems": ([] if in_span else
+                         ["the chamber wall does not span the wall-side "
+                          "fastener rows"]),
+        "the_verdict_ok": bool(in_span),
+        "the_ok": bool(in_span),
     }
     out_file = HERE / "v30_wet_dry_boundary.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),

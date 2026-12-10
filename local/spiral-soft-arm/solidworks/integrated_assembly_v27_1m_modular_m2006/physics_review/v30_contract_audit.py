@@ -44,6 +44,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+#: *** AND **THE **CONTRACT **MODULE **IS **ONE **LEVEL **UP** *** *** *** *** ***.
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
 
 #: THE **v30's **CHAMBER **WALL**, mm *** **-- **AND **IT **IS **READ **FROM
 #: *** **THE **CONTRACT **RATHER **THAN **TYPED **IN **HERE**, *** **FOR **THE

@@ -21,19 +21,7 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_blind_tap",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_boss_axes",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_boss_wall_overlap",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
       "the_has_artefact": true
@@ -46,12 +34,6 @@
     },
     {
       "the_check": "v30_fastener_azimuth",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_fastener_offsets",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
       "the_has_artefact": true
@@ -134,24 +116,6 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_rail_backing",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_rail_dovetail",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_rail_section",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_ray_reconcile",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
@@ -164,25 +128,7 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_screw_path",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_seam_plan",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_shift_verified",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_split_joint",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
       "the_has_artefact": true
@@ -192,14 +138,82 @@
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
       "the_has_artefact": true
+    },
+    {
+      "the_check": "v30_wet_dry_boundary",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
     }
   ],
-  "the_n_on_the_default_contract": 28,
+  "the_n_on_the_default_contract": 20,
   "the_n_with_a_stale_radius": 2,
+  "the_voided_checks": [
+    {
+      "the_check": "v30_boss_axes",
+      "the_void_by": "v30_ray_reconcile.json",
+      "the_void_reason": "THE **BOSS **WAS **BUILT **ON **THE **TILTED **FASTENER **AXIS**, *** **BUT **THE PANEL's **FACE **IS **SLOPED**, *** **SO **THE **BOSS **SAT **WHERE **NO **BOSS **WOULD **BE**, *** **AND **IT **REPORTED **2 **CLASHES **INSTEAD **OF **6**."
+    },
+    {
+      "the_check": "v30_clash_shifts",
+      "the_void_by": "v30_ray_reconcile.json",
+      "the_void_reason": "THE **MOTOR's **AXIS **AZIMUTH **WAS **SAMPLED **ON **A **5 deg **GRID** *** **WHILE **THE **MOTOR's **RADIAL **FOOTPRINT **IS **ABOUT **1 deg **WIDE**, *** **SO **THE **NEGATIVE **CONTROL **COULD **NOT **FIND **THE **MOTOR**."
+    },
+    {
+      "the_check": "v30_fastener_azimuth",
+      "the_void_by": "v30_offset_sweep.json",
+      "the_void_reason": "THE **PANEL's **NORMAL **WAS **TAKEN **FROM **THE **FIRST **FASTENER**, *** **INSTEAD **OF **THE **MEAN **OF **THE **TWO**."
+    },
+    {
+      "the_check": "v30_fastener_offsets",
+      "the_void_by": "v30_offset_sweep.json",
+      "the_void_reason": "THE **PANEL's **NORMAL **WAS **TAKEN **FROM **THE **FIRST **FASTENER**, *** **AND THE **OFFSET **WAS **REBUILT **ON **THE **WRONG **CIRCLE**."
+    },
+    {
+      "the_check": "v30_fastener_receiver",
+      "the_void_by": "v30_fastener_receiver_v27.json",
+      "the_void_reason": "*** THIS **FILE **IS **THE **SUPERSEDED **PRE-M02 **MEASUREMENT**: *** IT REPORTS THE TOP ROW (z +60) WITH A 1.5 mm BUDGET AND **NO **M3 RECEIVER **THAT **FITS**, *** AND **THAT **IS **HISTORY** *** **-- **THE TOP ROW's **BOSS **WAS **THICKENED **BY **1.5 mm** *** **(THE **M02 **BOSS SCHEME**, *** COMMIT deb85b4) *** **AND **THE **CURRENT **MEASUREMENT **IS v30_fastener_receiver_v27.json**, *** WHICH **REPORTS **3.0 mm **AND **TWO RECEIVERS **THAT **FIT** *** **-- **AND **A **SUPERSEDED **ARTEFACT **IS VOID, *** NOT DELETED** *** *** *** *** ***."
+    },
+    {
+      "the_check": "v30_hole_support",
+      "the_void_by": "v30_offset_sweep.json",
+      "the_void_reason": "THE **SAME **WRONG **CIRCLE**, *** **AND **THE **PROBE **RING **WAS **DRAWN **ON **THE **AXIS **POINT**, *** **WHICH **IS **0.1 mm **OUTSIDE **THE **PANEL**. *** **THE **MEASUREMENT **REPORTED **NO **MATERIAL **ANYWHERE**."
+    },
+    {
+      "the_check": "v30_inner_boss",
+      "the_void_by": "v30_machine_nut_boss.json",
+      "the_void_reason": "*** SCHEME **A** **IS **SUPERSEDED **BY **SCHEME **B**: *** THE v30's **CONTRACT **GIVES **THE **MIDDLE **TWO **ROWS **TO **THE CHAMBER **WALL**, *** SO **THE **COVER's **OWN **BOSS **LIST **IS EMPTY **AT **THEM** *** **-- **AND **THE **FIRST **VERSION **OF THIS **MODULE **LOADED **THE **v27's **CONTRACT **AND **REPORTED **'6 **COLLISIONS'** **ON **A **MACHINE **THAT **IS **NOT **THE ONE **THAT **SHIPS** *** **-- **AND **A **CHECK **THAT **PASSES **ON **ZERO **POSITIONS **IS **NOT **A **CHECK** *** *** *** *** ***."
+    },
+    {
+      "the_check": "v30_inner_boss_sweep",
+      "the_void_by": "v30_offset_sweep.json",
+      "the_void_reason": "THE **SWEEP's **OWN **GRID **COULD **NOT **SEE **THE **MOTOR**."
+    },
+    {
+      "the_check": "v30_middle_row_profile",
+      "the_void_by": "v30_fastener_backing.json",
+      "the_void_reason": "THE **PROFILE **WALKED **DOWN **THE **BOSS's **OWN **HOLE**, *** **SO **IT **SAW **NOTHING**. *** **THE **GAP's **SIGN **WAS **INVERTED**."
+    },
+    {
+      "the_check": "v30_panel_location_check",
+      "the_void_by": "v30_panel_bearer_check.py",
+      "the_void_reason": "the ribs and the inner support pads are FUSED INTO THE PANEL, so they cannot locate it against anything; and the engagement formula added the frame thickness to the panel thickness when the frame IS the panel. The negative control caught it: the engagement did not change when the frame thickness was set to zero."
+    },
+    {
+      "the_check": "v30_radial_room",
+      "the_void_by": "v30_ray_reconcile.json",
+      "the_void_reason": "THE **ROOM **CALCULATION **WAS **BROKEN**, *** **AND **ITS **NEGATIVE **CONTROL **FAILED**."
+    },
+    {
+      "the_check": "v30_shift_verified",
+      "the_void_by": "v30_offset_sweep.json",
+      "the_void_reason": "THE FASTENER **WAS **PLACED **ON **A **CIRCLE **OF **r 144.69**, *** **BUT **THE GENERATOR **PLACES **IT **AT **`apothem * normal + offset * tangent`**, *** **WHICH IS **A **STRAIGHT **OFFSET **IN **THE **PANEL's **OWN **PLANE**. *** **THE **CIRCLE WAS **3.4 mm **OUT **OF **PLACE**, *** **AND **SO **THE **CLEARED **WINDOW **WAS THE **WRONG **ONE**."
+    }
+  ],
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
   "the_problems": [
-    "28 check(s) build their geometry from the default contract",
+    "20 check(s) build their geometry from the default contract",
     "2 check(s) carry a hardcoded v27 wall radius"
   ],
   "the_verdict_ok": true,
