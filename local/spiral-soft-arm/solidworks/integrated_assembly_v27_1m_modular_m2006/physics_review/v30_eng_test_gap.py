@@ -191,6 +191,35 @@ THE_CHECKS = [
      "it -- A HARD-CODED 0.5215 L FROM THE OLD BUDGET, WHICH THE "
      "REWEIGH HAS SINCE CORRECTED",
      ["v30_trapped_air_trim.json"], "v30_trapped_air_trim"),
+    # *** AND **THE **CHECKS **THAT **WERE **ALREADY **WRITTEN **AND **NEVER
+    # *** **COUNTED** *** *** *** *** ***.
+    # *** AND **THE **EIGHTH **LEAK **IS **ONE **OF **THEM**: *** **IT **WAS
+    # *** **AN **OPEN **ITEM **IN **THE **SEALING's **OWN **CONCLUSION**, *** **AND
+    # *** **IT **IS **SETTLED **BY **THE **FLOOD **FILL** *** *** *** *** ***.
+    ("37 the eighth leak is settled",
+     "the canister-to-chamber annulus against every dry volume, by a flood "
+     "fill with and without the closure",
+     ["v30_eng_eighth_leak.json"], "v30_eng_eighth_leak"),
+    ("38 the core's strength on the delivered step",
+     "the core's stress on the STEP that ships, against the core law",
+     ["v30_eng_core.json"], "v30_eng_core"),
+    ("39 the drive's efficiency, end to end",
+     "from the motor's shaft to the arm's joint, through every stage",
+     ["v30_eng_efficiency.json"], "v30_eng_efficiency"),
+    ("40 the delivered drums against the rebuilt ones",
+     "the delivered 3MF's own drums against the current CAD, rebuilt drum "
+     "by drum, with the joints",
+     ["v30_eng_drums.json"], "v30_eng_drums"),
+    ("41 the printed wall's thread",
+     "whether the printed chamber wall can carry the blind tap's own "
+     "thread, and the nut seat behind it",
+     ["v30_self_tapper.json"], "v30_self_tapper"),
+    ("42 the arm's withdrawal prerequisites",
+     "what must be true before the arm can be taken out, per candidate",
+     ["v30_arm_withdrawal_v27.json"], "v30_arm_withdrawal"),
+    ("43 the electronics bay's service path",
+     "what has to come off, and in what order, to reach the electronics",
+     ["v30_electronics_service.json"], "v30_electronics_service"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**

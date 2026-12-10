@@ -33,7 +33,14 @@
   "32 the machine's buoyancy budget",
   "33 the machine's own geometry against the budget",
   "34 the motor port's own radial sealing path",
-  "35 the core's stress, with the gravity on it"
+  "35 the core's stress, with the gravity on it",
+  "37 the eighth leak is settled",
+  "38 the core's strength on the delivered step",
+  "39 the drive's efficiency, end to end",
+  "40 the delivered drums against the rebuilt ones",
+  "41 the printed wall's thread",
+  "42 the arm's withdrawal prerequisites",
+  "43 the electronics bay's service path"
  ],
  "the_gaps": [],
  "the_voided": [
