@@ -539,6 +539,33 @@ def main() -> int:
                         .read_text(encoding="utf-8"))
     the_budget_arm_g = float(budget["the_arms"]["V29"]["the_mass_g"])
     the_gap_g = the_arm_g - the_budget_arm_g
+    # *** AND **WHY **THE **TIP **CANNOT **BE **HOLLOWED **AS **IT **STANDS**
+    # *** *** *** *** ***.
+    lines.append("=== WHY THE TIP CANNOT BE HOLLOWED AS IT STANDS")
+    lines.append("")
+    lines.append("  the author's section is a CONCAVE triangle: three lobes at")
+    lines.append("  r_out, and three flats at 60/180/300 deg whose radius is")
+    lines.append("  only 0.4748 r_out. The bore is 0.48 .. 0.55 r_out over the")
+    lines.append("  arm, so at the tip the bore is WIDER THAN THE WAIST, and")
+    lines.append("  it cuts the concave section into THREE PIECES. There is")
+    lines.append("  then no room for a wall at all.")
+    lines.append("")
+    lines.append("  the contract already records this: V29参数契约.md says")
+    lines.append("  \"33 of the 42 drums once shipped in THREE PIECES\", and")
+    lines.append("  the drum-is-one-solid check caught it and was never asked")
+    lines.append("  to fail.")
+    lines.append("")
+    lines.append("  the V30's fix is the HUB section (v30_drum.the_hub_section):")
+    lines.append("  fill the waist in to r_face, so the section is a")
+    lines.append("  three-pointed star with a solid hub. That would hollow 24")
+    lines.append("  of the 42 -- but it changes r_face, and r_face IS the wall,")
+    lines.append("  and the wall is what sizes the core.")
+    lines.append("")
+    lines.append("  so the choice is: ship the arm as it is (1378 g of mostly")
+    lines.append("  solid TPU, 9 hollow drums), or rebuild it on the hub")
+    lines.append("  section and re-derive the core law with it.")
+    lines.append("")
+
     lines.append("=== THE DELIVERED ARM's MASS, AGAINST THE BUDGET's")
     lines.append("")
     lines.append("  the delivered 3mf's, measured: %.1f g of TPU 95A"
