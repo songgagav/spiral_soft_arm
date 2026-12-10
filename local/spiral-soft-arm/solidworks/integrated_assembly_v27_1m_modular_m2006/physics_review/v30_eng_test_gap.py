@@ -139,14 +139,14 @@ THE_CHECKS = [
      "the CAD's own dry mass against the CAD's own displacement, and "
      "the roll stability it implies",
      ["v30_roll_stability.json"], "v30_roll_stability"),
-    ("36 the motor port's own radial sealing path",
+    ("34 the motor port's own radial sealing path",
      "the cord's groove is filled, on every port of both candidates",
      ["v30_port_seal_path.json"], "v30_port_seal_path"),
-    ("37 the core's stress, with the gravity on it",
+    ("35 the core's stress, with the gravity on it",
      "the delivered core's own radius at every joint, against the cable's "
      "moment and the arm's own weight",
      ["v30_eng_core_stress.json"], "v30_eng_core_stress"),
-    ("38 the trapped air the budget had missed",
+    ("36 the trapped air the budget had missed",
      "how much air the sealing kit traps, against the budget that counts "
      "it -- A HARD-CODED 0.5215 L FROM THE OLD BUDGET, WHICH THE "
      "REWEIGH HAS SINCE CORRECTED",
@@ -172,7 +172,7 @@ THE_VOID = {
         "the same reason: the wall is 3 mm where the drum can hold it, and "
         "the drum's own size where it cannot. "
         "SUPERSEDED BY CHECK 20.",
-    "38 the trapped air the budget had missed":
+    "36 the trapped air the budget had missed":
         "the check compares the kit's trapped air against a HARD-CODED "
         "0.5215 L -- the M-01 budget's number from BEFORE the reweigh "
         "corrected it. The reweigh now carries the kit's correction as "

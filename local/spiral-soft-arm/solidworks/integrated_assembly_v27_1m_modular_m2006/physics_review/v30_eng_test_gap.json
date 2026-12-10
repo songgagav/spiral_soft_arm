@@ -30,8 +30,8 @@
   "30 the panels meet each other",
   "32 the machine's buoyancy budget",
   "33 the machine's own geometry against the budget",
-  "36 the motor port's own radial sealing path",
-  "37 the core's stress, with the gravity on it"
+  "34 the motor port's own radial sealing path",
+  "35 the core's stress, with the gravity on it"
  ],
  "the_gaps": [],
  "the_voided": [
@@ -48,7 +48,7 @@
    "the_why": "the ribs and the inner support pads are FUSED INTO THE PANEL, so they cannot locate it against anything, and the engagement formula added the frame thickness to the panel thickness when the frame IS the panel. ITS OWN NEGATIVE CONTROL CAUGHT IT: the engagement did not change when the frame thickness was set to zero. SUPERSEDED BY CHECK 29, WHICH MEASURES THE BEARER."
   },
   {
-   "the_check": "38 the trapped air the budget had missed",
+   "the_check": "36 the trapped air the budget had missed",
    "the_why": "the check compares the kit's trapped air against a HARD-CODED 0.5215 L -- the M-01 budget's number from BEFORE the reweigh corrected it. The reweigh now carries the kit's correction as -1217.7 g and its own budget passes with 0 failures, so the number this check calls a shortfall has ALREADY BEEN COUNTED. THE CHECK MEASURED A SUPERSEDED BASELINE."
   }
  ],
