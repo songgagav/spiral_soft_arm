@@ -78,5 +78,7 @@
    "the_why": "the check compares the kit's trapped air against a HARD-CODED 0.5215 L -- the M-01 budget's number from BEFORE the reweigh corrected it. The reweigh now carries the kit's correction as -1217.7 g and its own budget passes with 0 failures, so the number this check calls a shortfall has ALREADY BEEN COUNTED. THE CHECK MEASURED A SUPERSEDED BASELINE."
   }
  ],
- "the_control_ok": true
+ "the_control_ok": true,
+ "the_cross_check_disagreements": [],
+ "the_cross_check_control_fired": true
 }

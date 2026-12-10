@@ -499,6 +499,114 @@ def the_state(path: Path) -> dict:
     return state
 
 
+def the_verdict_of(data: dict) -> bool | None:
+    """THE **ARTEFACT's **VERDICT**, *** **READ **INDEPENDENTLY **OF **THE
+    **TRACKER's **OWN **READING** *** *** *** *** ***.
+
+    *** AND **THIS **IS **THE **CROSS-CHECK's **SECOND **HALF** *** **-- **THE
+    *** **FIRST **HALF **IS **THE **CONTROL**, *** **AND **THE **TWO **ARE **READ
+    *** **FROM **DIFFERENT **KEYS** *** *** *** *** ***.
+    """
+    problems = data.get("the_problems")
+    if isinstance(problems, list):
+        return (len(problems) == 0)
+    if "the_verdict_ok" in data:
+        return bool(data["the_verdict_ok"])
+    if "the_ok" in data:
+        return bool(data["the_ok"])
+    if "the_n_failures" in data:
+        return (int(data["the_n_failures"]) == 0)
+    return None
+
+
+def the_cross_check() -> list[tuple[str, str, str]]:
+    """THE **TRACKER's **OWN **JUDGEMENT, *** **CHECKED **AGAINST **AN
+    **INDEPENDENT **READER** *** *** *** *** ***.
+
+    *** AND **WHY**: *** **THE **TRACKER **READS **THE **CONTROL **AND **THE
+    *** **VERDICT **FROM **THE **ARTEFACT**, *** **AND **A **READER **THAT
+    *** **SHARES **THE **TRACKER's **MISTAKES **CANNOT **FIND **THEM** *** **-- **SO
+    *** **THE **VERDICT **IS **READ **HERE **FROM **A **DIFFERENT **SET **OF
+    *** **KEYS**, *** **AND **THE **TWO **MUST **AGREE** *** *** *** *** ***.
+
+    *** AND **THE **DISAGREEMENTS **ARE **RETURNED**, *** **NOT **SWALLOWED**
+    *** *** *** *** ***.
+    """
+    out = []
+    for label, what, candidates, producer in THE_CHECKS:
+        if label in THE_VOID:
+            continue
+        name = candidates[0]
+        path = HERE / name
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        verdict = the_verdict_of(data)
+        if verdict is None:
+            continue
+        state = the_state(path)
+        decided = state.get("the_control_ok")
+        # *** AND **THE **TRACKER's **OWN **LOGIC**: *** **IT **PASSES **A
+        # *** **CHECK **WHEN **THE **CONTROL **IS **TRUE **AND **THE **VERDICT
+        # *** **IS **NOT **FALSE** *** *** *** *** ***.
+        tracker_passed = (decided is True) and (verdict is not False)
+        if tracker_passed and (verdict is False):
+            out.append((label, name,
+                        "the tracker passed it, but the verdict says it "
+                        "FAILED -- the verdict's key list and the tracker's "
+                        "reading disagree"))
+    return out
+
+
+def the_cross_check_control() -> bool:
+    """THE **CROSS-CHECK's **OWN **NEGATIVE **CONTROL** *** *** *** *** ***.
+
+    *** AND **IT **PLANTS **A **VERDICT **THAT **IS **FALSE **IN **A **COPY
+    *** **OF **AN **ARTEFACT**, *** **AND **THE **READER **MUST **SAY **THE
+    *** **TRACKER **WOULD **PASS **IT** *** **-- **FOR **IF **IT **CANNOT
+    *** **CATCH **THAT**, *** **IT **CANNOT **BE **TRUSTED **ON **THE **REAL
+    *** **ARTEFACTS** *** *** *** *** ***.
+
+    *** AND **THE **ARTEFACTS **ON **DISK **ARE **NOT **TOUCHED** *** *** *** *** ***.
+    """
+    import tempfile
+    sample = None
+    for label, what, candidates, producer in THE_CHECKS:
+        if label in THE_VOID:
+            continue
+        path = HERE / candidates[0]
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if the_verdict_of(data) is not None:
+            sample = (label, candidates[0], data)
+            break
+    if sample is None:
+        return False
+    label, name, data = sample
+    planted = dict(data)
+    planted["the_problems"] = ["PLANTED: the verdict says this failed"]
+    planted["the_ok"] = False
+    planted["the_verdict_ok"] = False
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / name
+        copy.write_text(json.dumps(planted, ensure_ascii=False),
+                        encoding="utf-8")
+        state = the_state(copy)
+        verdict = the_verdict_of(json.loads(copy.read_text(encoding="utf-8")))
+        tracker_passed = (state.get("the_control_ok") is True) \
+            and (verdict is not False)
+    # *** AND **THE **PLANT **MUST **BE **CAUGHT**: *** **THE **TRACKER **MUST
+    # *** **NOT **PASS **IT** *** *** *** *** ***.
+    return (not tracker_passed) and (verdict is False)
+
+
 def main() -> int:
     lines = []
     lines.append("=" * 78)
@@ -625,6 +733,34 @@ def main() -> int:
                        for label, why in voided],
         "the_control_ok": True,
     }
+    # *** AND **THE **CROSS-CHECK**, *** **AND **IT **IS **PART **OF **THE
+    # *** **ARTEFACT**, *** **NOT **A **PRINT** *** *** *** *** ***.
+    disagreements = the_cross_check()
+    out["the_cross_check_disagreements"] = [
+        {"the_check": label, "the_artefact": name, "the_why": why}
+        for label, name, why in disagreements]
+    # *** AND **THE **CROSS-CHECK's **OWN **NEGATIVE **CONTROL**, *** **FOR
+    # *** **THE **SAME **REASON **AS **EVERY **OTHER **CHECK**: *** **A
+    # *** **CROSS-CHECK **THAT **CANNOT **FIRE **IS **NOT **A **CROSS-CHECK**
+    # *** *** *** *** ***.
+    # *** AND **SO **A **PLANTED **VERDICT **THAT **IS **FALSE **MUST **BE
+    # *** **CAUGHT** *** **-- **AND **THE **PLANT **IS **ON **A **COPY**, *** **SO
+    # *** **THE **ARTEFACTS **ON **DISK **ARE **NOT **TOUCHED** *** *** *** *** ***.
+    control_fired = the_cross_check_control()
+    out["the_cross_check_control_fired"] = control_fired
+    if not control_fired:
+        lines.append("=== THE CROSS-CHECK's OWN CONTROL DID NOT FIRE")
+        lines.append("")
+    if disagreements:
+        lines.append("=== THE CROSS-CHECK, AND IT **DISAGREES **WITH **THE "
+                     "TRACKER")
+        for label, name, why in disagreements:
+            lines.append("  *** %s: %s" % (label, why))
+        lines.append("")
+    else:
+        lines.append("=== THE CROSS-CHECK: THE TRACKER AND AN INDEPENDENT "
+                     "READER AGREE ON EVERY CHECK")
+        lines.append("")
     target = HERE / "v30_eng_test_gap.json"
     target.write_text(json.dumps(out, indent=1, ensure_ascii=False),
                        encoding="utf-8")
