@@ -36,7 +36,20 @@ sweep has to be reported, or the check cannot fail and is not a check.
 from __future__ import annotations
 
 import math
+import sys
+from pathlib import Path
 from typing import Any
+
+#: *** AND **THIS **SCRIPT'S **OWN **DIRECTORY **IS **ON **THE **PATH** *** **-- **AND
+#: *** **IT **HAS **TO **PUT **IT **THERE **ITSELF**, *** **BECAUSE **A **RUN
+#: *** **WITH **`-I`** *** (*** ISOLATED ***) **DOES **NOT **PUT **IT
+#: *** **THERE**, *** **AND **THE **IMPORT **BELOW **FAILED **WITHOUT
+#: *** **THIS** *** *** *** *** ***.
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+if str(_HERE.parent) not in sys.path:
+    sys.path.insert(0, str(_HERE.parent))
 
 import cadquery as cq
 

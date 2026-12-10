@@ -69,7 +69,7 @@ THE_CHECKS = [
     ("1c every hole can hold an M3 receiver",
      "the material behind each counterbore against the five M3 receivers' "
      "own lengths, on every one of the four fastener rows",
-     ["v30_fastener_receiver_v27.json"], "v30_fastener_receiver"),
+     ["v30_fastener_receiver_v30_m3508.json"], "v30_fastener_receiver"),
     # *** AND **THE **MACHINE-side **NUT **BOSS**: *** **IT **STANDS **ON
     # *** **THE **WALL's **INNER **FACE**, *** **WHERE **THE **MOTORS **ARE**
     # *** *** *** *** ***.

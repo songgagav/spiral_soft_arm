@@ -1,6 +1,7 @@
 {
  "the_covered": [
   "1  the assembly's completeness and convenience",
+  "1c every hole can hold an M3 receiver",
   "1d the inner nut boss clears the motors",
   "2  the cross pin's anti-pullout",
   "3  the CNC fit tolerances",
@@ -74,11 +75,6 @@
  ],
  "the_gaps": [
   {
-   "the_check": "1c every hole can hold an M3 receiver",
-   "the_artefact": "v30_fastener_receiver_v27.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
    "the_check": "19 the arm's own weight does not break the core",
    "the_artefact": "v30_eng_weight.json",
    "the_why": "the script reads v30_eng_cable.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
@@ -106,7 +102,7 @@
   {
    "the_check": "42 the arm's withdrawal prerequisites",
    "the_artefact": "v30_arm_withdrawal_v27.json",
-   "the_why": "the script reads generate_v27_assembly.py (STALE), v30_sealing_kit.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
   },
   {
    "the_check": "45 the seal's drag, dry and wet",
@@ -121,7 +117,7 @@
   {
    "the_check": "the contract audit",
    "the_artefact": "v30_contract_audit.json",
-   "the_why": "the control fired, but the check found 2 problem(s): 20 check(s) build their geometry from the default contract; 2 check(s) carry a hardcoded v27 wall radius"
+   "the_why": "the control fired, but the check found 2 problem(s): 9 check(s) build their geometry from the default contract; 2 check(s) carry a hardcoded v27 wall radius"
   }
  ],
  "the_voided": [

@@ -533,13 +533,14 @@ def _the_contract(name):
 
 
 def main() -> int:
-    # *** AND **THE **VOID **GUARD**: *** **A **SUPERSEDED **CHECK **MUST
-    # *** **NOT **BE **RUN**, *** **FOR **ITS **LAW **IS **THE **ONE **THAT
-    # *** **WAS **REPLACED** *** **-- **AND **A **PLAIN **RE-RUN **ERASES
-    # *** **THE **VOID **MARK**, *** **AND **THEN **THE **TRACKER **CANNOT
-    # *** **TELL **THAT **THE **CHECK **WAS **SUPERSEDED** *** *** *** *** ***.
-    import v30_artefact_guard as the_guard
-    the_guard.the_refuse_if_void("v30_fastener_receiver.json")
+    # *** AND **THE **VOID **GUARD** *** *** *** *** *** -- **AND **IT **GOES
+    # *** **AT **THE **WRITE**, *** **BECAUSE **THIS **CHECK **WRITES **ONE
+    # *** **ARTEFACT **PER **CANDIDATE** *** **-- **AND **THE **v27's
+    # *** **ARTEFACT **IS **VOID**, *** **WHILE **THE **v30's **IS **THE
+    # *** **LIVE **ONE** *** *** *** *** ***.
+    # *** AND **A **GUARD **ON **THE **WRONG **NAME **REFUSES **THE **WHOLE
+    # *** **SCRIPT**, *** **AND **SO **THE **v30's **MEASUREMENT **COULD **NOT
+    # *** **BE **MADE **AT **ALL** *** *** *** *** ***.
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="v27",
@@ -733,6 +734,12 @@ def main() -> int:
         print()
         print("*** THE VERDICT: PASSES -- every row has a receiver that fits")
     path = HERE / ("v30_fastener_receiver_%s.json" % args.candidate)
+    # *** AND **THE **VOID **GUARD, *** **ON **THE **ARTEFACT **THIS **RUN
+    # *** **ACTUALLY **WRITES** *** **-- **AND **IF **THAT **ONE **IS **VOID,
+    # *** **THEN **THIS **PARTICULAR **CANDIDATE's **MEASUREMENT **IS
+    # *** **SUPERSEDED**, *** **AND **IT **MUST **NOT **BE **MADE** *** *** *** *** ***.
+    import v30_artefact_guard as the_guard
+    the_guard.the_refuse_if_void(path.name)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8")
     print()

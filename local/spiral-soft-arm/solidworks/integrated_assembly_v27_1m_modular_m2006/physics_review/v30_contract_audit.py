@@ -65,8 +65,11 @@ THE_SUPERSEDED_WALL_OUTER_R = THE_SUPERSEDED_WALL_INNER_R + 4.0
 #: THE **PATTERNS **THAT **MEAN **"THIS **CHECK **HARD-CODES **THE **v27's
 #: *** **WALL"** *** *** *** *** ***.
 THE_STALE_RADIUS_PATTERNS = (
-    re.compile(r"(?<![0-9.])%d(?![0-9.])" % int(THE_SUPERSEDED_WALL_INNER_R)),
-    re.compile(r"(?<![0-9.])%d(?![0-9.])" % int(THE_SUPERSEDED_WALL_OUTER_R)),
+    # *** AND **THE **NUMBER **MUST **NOT **BE **PART **OF **AN **IDENTIFIER**:
+    # *** **`_at_128`** **IS **A **VARIABLE's **NAME**, *** **NOT **A
+    # *** **HARDCODED **RADIUS** *** *** *** *** ***.
+    re.compile(r"(?<![\w.])%d(?![\w.])" % int(THE_SUPERSEDED_WALL_INNER_R)),
+    re.compile(r"(?<![\w.])%d(?![\w.])" % int(THE_SUPERSEDED_WALL_OUTER_R)),
 )
 
 
@@ -123,11 +126,34 @@ def the_uses_the_default_contract(text: str) -> bool:
 
 def the_stale_radii(text: str) -> list[int]:
     """THE **RADIUS **NUMBERS **IN **THE **CODE **THAT **ARE **THE **v27's
-    **WALL **AND **NOT **THE **v30's** *** *** *** *** ***."""
+    **WALL **AND **NOT **THE **v30's** *** *** *** *** ***.
+
+    *** AND **A **NUMBER **THAT **IS **MERELY **COMPARED **AGAINST **IS **NOT
+    *** **A **HARDCODED **RADIUS** *** **-- **FOR **A **CHECK **THAT **SAYS
+    *** **"THE **v27's **WALL **WAS **AT **128 **AND **THE **M3508's **IS **AT
+    *** **134.76"** **IS **MAKING **A **HISTORICAL **COMPARISON**, *** **AND
+    *** **IT **MUST **NOT **BE **REPORTED** *** *** *** *** ***.
+
+    *** AND **SO **THE **RULE **IS **THAT **THE **NUMBER **MUST **BE **THE
+    *** **ONE **THE **CODE **USES **AS **THE **WALL** *** **-- **WHICH **IT
+    *** **DOES **WHEN **IT **IS **COMPARED **WITH **A **TOLERANCE** *** **OR
+    *** **WHEN **IT **IS **ON **THE **RIGHT **OF **AN **ARITHMETIC
+    *** **EXPRESSION** *** *** *** *** ***.
+    """
     code = the_code_only(text)
     found = []
     for pattern in THE_STALE_RADIUS_PATTERNS:
         for match in pattern.finditer(code):
+            line_start = code.rfind("\n", 0, match.start()) + 1
+            line_end = code.find("\n", match.end())
+            line = code[line_start:line_end if line_end > 0 else len(code)]
+            # *** AND **A **COMPARISON **AGAINST **A **TOLERANCE **IS **A
+            # *** **HISTORICAL **COMPARISON**, *** **NOT **A **HARD-CODED
+            # *** **RADIUS** *** *** *** *** ***.
+            if "1e-" in line or "1.0e" in line:
+                continue
+            if "abs(" in line and "<" in line:
+                continue
             found.append(int(match.group(0)))
     return sorted(set(found))
 

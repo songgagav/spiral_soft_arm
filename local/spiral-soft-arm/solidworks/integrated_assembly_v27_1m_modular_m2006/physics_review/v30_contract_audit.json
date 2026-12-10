@@ -9,18 +9,6 @@
   ],
   "the_rows": [
     {
-      "the_check": "v30_arm_configurations",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_axis_profile",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_boss_axes",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
@@ -45,12 +33,6 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_m2006_mount",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_m3508_integration",
       "the_uses_the_default_contract": false,
       "the_stale_wall_radii": [
@@ -65,24 +47,12 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_motor_boundary",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_motor_chamber_redesign",
       "the_uses_the_default_contract": false,
       "the_stale_wall_radii": [
         128,
         132
       ],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_motor_phase",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
       "the_has_artefact": true
     },
     {
@@ -104,49 +74,13 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_printable_base",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_radial_intervals",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_ray_reconcile",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_ring_tension",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
       "the_check": "v30_shift_verified",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_sw_hardware_feasibility_report",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_wet_dry_boundary",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
       "the_has_artefact": true
     }
   ],
-  "the_n_on_the_default_contract": 20,
+  "the_n_on_the_default_contract": 9,
   "the_n_with_a_stale_radius": 2,
   "the_voided_checks": [
     {
@@ -213,7 +147,7 @@
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
   "the_problems": [
-    "20 check(s) build their geometry from the default contract",
+    "9 check(s) build their geometry from the default contract",
     "2 check(s) carry a hardcoded v27 wall radius"
   ],
   "the_verdict_ok": true,
