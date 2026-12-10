@@ -39,7 +39,12 @@ if str(HERE) not in sys.path:
 DELIVERY = ROOT.parent / "integrated_assembly_v27_1m_modular_m2006_v29_hollow"
 
 #: THE **PARTS, *** **AND **WHERE **EACH **ONE **IS **NOW** *** *** *** *** ***.
+#: THE **PRINT **ORDER**, *** **AND **IT **IS **NOT **THE **ARM's **ORDER**
+#: *** **-- **THE **ROOT's **SEGMENT **GOES **FIRST** *** *** *** *** ***.
 THE_PARTS = [
+    ("SpiRobs_v29_打印段4_arm_segment_05.3mf",
+     "the arm's print segment 5: units 40 to 41, the root's drums -- "
+     "PRINT THIS FIRST, it is the only segment with hollow drums"),
     ("SpiRobs_v29_打印段0_arm_segment_01.3mf",
      "the arm's print segment 1: the tip's 24 barrel drums"),
     ("SpiRobs_v29_打印段1_arm_segment_02.3mf",
@@ -48,8 +53,6 @@ THE_PARTS = [
      "the arm's print segment 3: units 32 to 36"),
     ("SpiRobs_v29_打印段3_arm_segment_04.3mf",
      "the arm's print segment 4: units 37 to 39"),
-    ("SpiRobs_v29_打印段4_arm_segment_05.3mf",
-     "the arm's print segment 5: units 40 to 41, the root's drums"),
     ("SpiRobs_v29_弹性芯轴.step",
      "the elastic core: the tendon carrier, printed as one part"),
     ("SpiRobs_v29_1m模块化总装.3mf",
@@ -117,7 +120,13 @@ def main() -> int:
     sheet.append("")
     sheet.append("## 打印顺序")
     sheet.append("")
-    sheet.append("**从梢部往根部打。** 梢部的鼓最小最便宜，"
+    sheet.append("**先打根部那段（第 5 段），其余从梢部往根部打。**")
+    sheet.append("")
+    sheet.append("根部那段是**唯一有空腔的段**——空腔鼓是这条臂唯一没被"
+                "验证过的东西。如果它打出来是实的或者层间裂了，"
+                "后面 6.4 h 的打印全是白费。所以先学最贵的那件事。")
+    sheet.append("")
+    sheet.append("其余各段从梢部往根部打：梢部的鼓最小最便宜，"
                 "而且一段的关节只有在邻居已经在位时才测得准。")
     sheet.append("")
     sheet.append("| 顺序 | 零件 | 说明 |")
@@ -182,6 +191,19 @@ def main() -> int:
         sheet.append("| **实心鼓** | **%d 个**（单元 0–32：V29 的空腔律用作者"
                      "的**凹**截面，凹角放不下轮毂，实心；V30 已改成凸台截面"
                      "但未重算这批文件） |" % (the_drums - the_hollow))
+    sheet.append("| **实心鼓为什么不能就地改空** | **改不了**：作者的截面是"
+                 "**凹**三角形，腰部半径只有 0.4748·r_out，而轮毂在臂上"
+                 "是 0.48–0.55·r_out —— 到了尖端**轮毂比腰还粗**（单元 2："
+                 "腰 0.136 mm 对轮毂 0.934 mm），腰被轮毂切成三块，根本"
+                 "没有放壁厚的地方 |")
+    sheet.append("| **要全空腔要付什么代价** | **重算，不是修补**。V30 的"
+                 "**凸台截面**（`v30_drum.the_hub_section`，把腰填到 "
+                 "`r_face`）能把空腔从 9 个提到**至多 24 个**，但 `r_face` "
+                 "**就是壁厚**，壁厚决定芯轴，所以**芯轴律要重推**——"
+                 "这是 V30 重做，不是 V29 补件 |")
+    sheet.append("| **多出来的 180 g 有没有把芯轴压垮** | **没有**。臂自重 + "
+                 "缆索单股失效的弯矩，在芯轴上余量 **1.18x**（`v30_eng_weight`）"
+                 "|")
     sheet.append("| 5 段全部在 X1C 床内 | **是**（最大包围盒 237.4 mm） |")
     sheet.append("| 整条臂的质量 | **1378 g** TPU 95A |")
     sheet.append("| 整条臂的打印时间 | **6.4 h**（按 50 mm³/s） |")

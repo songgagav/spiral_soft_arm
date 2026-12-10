@@ -1,6 +1,13 @@
 {
  "the_parts": [
   {
+   "the_file": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_what": "the arm's print segment 5: units 40 to 41, the root's drums -- PRINT THIS FIRST, it is the only segment with hollow drums",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_bytes": 906204,
+   "the_sha256": "8de02b013bb88002a4e4f3e2e77e1475bcca9511da6f7f31421348bb9062342d"
+  },
+  {
    "the_file": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
    "the_what": "the arm's print segment 1: the tip's 24 barrel drums",
    "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段0_arm_segment_01.3mf",
@@ -27,13 +34,6 @@
    "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段3_arm_segment_04.3mf",
    "the_bytes": 908571,
    "the_sha256": "020f2d77cc63570a0d0469f02f7f2c67695cd06d95752d6324e7b91838d9680c"
-  },
-  {
-   "the_file": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
-   "the_what": "the arm's print segment 5: units 40 to 41, the root's drums",
-   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段4_arm_segment_05.3mf",
-   "the_bytes": 906204,
-   "the_sha256": "8de02b013bb88002a4e4f3e2e77e1475bcca9511da6f7f31421348bb9062342d"
   },
   {
    "the_file": "SpiRobs_v29_弹性芯轴.step",
@@ -89,12 +89,12 @@
   {
    "the_file": "交付清单.json",
    "the_bytes": 4089,
-   "the_sha256": "202d846410ea29dc7ef22879fee54e43a77be379c8ce1e3edf79448c6f613f53"
+   "the_sha256": "c2040775a05cc9964a499a82b183388ea8fc439f76360c6b02106402bed8c60e"
   },
   {
    "the_file": "打印作业单.md",
-   "the_bytes": 3211,
-   "the_sha256": "d1c53861b0f7c692d71c3f16b5086f106b18a1bb75647860fc333557f02754d7"
+   "the_bytes": 4384,
+   "the_sha256": "8d36e911fc408215cf151d2ff5df67738c2aa00f34452b1b7a688b29761e23dc"
   }
  ],
  "the_control_ok": true
