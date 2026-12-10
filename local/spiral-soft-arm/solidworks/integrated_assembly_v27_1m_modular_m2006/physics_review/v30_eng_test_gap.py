@@ -51,13 +51,17 @@ THE_CHECKS = [
      ["v30_eng_fasteners.json"], "v30_eng_fasteners"),
     ("6  the bolts' capacity", "the flange bolts",
      ["v30_eng_fasteners.json"], "v30_eng_fasteners"),
-    ("7  the current at a slow full stroke", "the motor's current draw",
+    ("7  the current at the design point", "the motor's current draw at "
+     "the arm's design torque, with the design seal drag -- ONE OPERATING "
+     "POINT, NOT A SWEEP; CHECK 24 SWEEPS THE TRAVEL",
      ["v30_eng_drive.json"], "v30_eng_drive"),
     ("8  the drive's efficiency", "the gearbox and the drum's efficiency",
      ["v30_eng_drive.json"], "v30_eng_drive"),
     ("9  the shaft seal's drag", "the seal's friction torque",
      ["v30_eng_drive.json"], "v30_eng_drive"),
-    ("10 the cable's friction", "the cable's friction in the drums",
+    ("10 the cable's friction at each hole", "the cable's friction GEOMETRY "
+     "at each hole -- the bend radius and the channel's fit -- NOT WHAT IT "
+     "COSTS; CHECK 25 COSTS IT",
      ["v30_eng_cable.json"], "v30_eng_cable"),
     ("11 the spool's usable turns", "the spool's wrap and its turns",
      ["v30_eng_drive.json"], "v30_eng_drive"),
