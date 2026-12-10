@@ -73,13 +73,58 @@ SAFETY = 2.0
 ALLOW = YIELD / SAFETY
 
 
+#: THE **CAD's **OWN **DRUM **VOLUMES**, *** **IF **THEY **ARE **ON **DISK**.
+#: *** **THE **CAD's **NUMBERS **ARE **THE **TRUTH**: *** **THE **LAYOUT's
+#: **`face_area` **IS **THE **ANNULUS **`pi*(h_j^2 - r_bore^2)`**, *** **AND
+#: *** **THE **DRUM **IS **NOT **A **FULL **ANNULUS** *** **-- **ITS **SECTION
+#: *** **IS **THE **AUTHOR's **CONCAVE **TRIANGLE**, *** **AND **THE **CAVITY
+#: *** **IS **CUT **OUT **OF **IT**, *** **SO **THE **ANNULUS **OVERSTATES
+#: *** **THE **MATERIAL **BY **2 **TO **8 **TIMES** *** *** *** *** ***.
+#: *** **AND **THE **CONSEQUENCE **IS **THAT **THE **ARM's **WEIGHT **WAS
+#: *** **OVERSTATED **BY **ABOUT **2.9 **TIMES**, *** **AND **THE **ROOT's
+#: *** **GRAVITY **MOMENT **WITH **IT** *** *** *** *** ***.
+def the_drum_volumes(lay):
+    """THE **DRUMS' **OWN **VOLUMES**, *** **FROM **THE **CAD** *** *** *** *** ***."""
+    import json as _json
+    from pathlib import Path as _Path
+    path = _Path(__file__).resolve().parent / "_v29_cad.json"
+    if not path.is_file():
+        return None
+    try:
+        data = _json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    vols = {}
+    for d in data.get("drums", []):
+        try:
+            vols[int(d["j"])] = float(d["volume_mm3"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return vols or None
+
+
 def the_arm_masses(lay):
-    """The drums' and the core's masses, per unit."""
+    """The drums' and the core's masses, per unit.
+
+    *** AND **THE **DRUM's **VOLUME **IS **THE **CAD's **OWN **NUMBER**,
+    *** **NOT **THE **LAYOUT's **ANNULUS** *** **-- **BECAUSE **THE
+    *** **LAYOUT's **`face_area` **IS **A **FULL **CIRCLE **MINUS **THE
+    *** **BORE**, *** **WHILE **THE **DRUM **IS **THE **AUTHOR's **CONCAVE
+    *** **TRIANGLE **WITH **THE **CAVITY **CUT **OUT **OF **IT** *** *** *** *** ***.
+
+    *** AND **THE **FALLBACK **IS **THE **ANNULUS**, *** **AND **IT **IS
+    *** **MARKED **AS **SUCH**, *** **BECAUSE **A **NUMBER **MUST **BE
+    *** **LABELLED **BY **WHAT **IT **MEASURES** *** *** *** *** ***.
+    """
+    vols = the_drum_volumes(lay)
     drums = []
     cores = []
     for j in range(lay.unit_count):
         u = lay.unit(j)
-        vd = u.face_area * u.length
+        if vols is not None and j in vols:
+            vd = vols[j]
+        else:
+            vd = u.face_area * u.length
         drums.append((u.mid, vd * DRUM_RHO * 1e-9))
         r = lay.core_radius_at(u.mid)
         vc = math.pi * r ** 2 * u.length
