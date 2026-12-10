@@ -199,9 +199,20 @@ def the_state(path: Path) -> dict:
                 "the_error": "%s: %s" % (type(exc).__name__, str(exc)[:80])}
     state = {"the_exists": True, "the_reads": True,
              "the_mtime": path.stat().st_mtime}
-    for key in ("the_control_ok", "the_ok", "ok", "the_verdict_ok"):
+    # *** AND **THE **CONTROL's **OWN **FLAG **COMES **FIRST**: *** **THE
+    # *** **HARNESS **WRITES **`the_control_ok`** **AS **THE **VERDICT's
+    # *** **BOOLEAN**, *** **SO **READING **IT **FIRST **MEANS **THE
+    # *** **TRACKER **READS **"THE **CONCLUSION" **WHERE **IT **MEANT **TO
+    # *** **READ **"THE **CONTROL"** *** *** *** *** ***.
+    # *** AND **THE **CHECKS **THAT **PLANT **A **DEFECT **AND **ASK
+    # *** **WHETHER **THE **SAME **RULE **CATCHES **IT **WRITE **THEIR
+    # *** **VERDICT **AS **`the_control_fired`**, *** **AND **THAT **IS
+    # *** **THE **FLAG **THAT **MEANS **WHAT **THE **TRACKER **WANTS** *** *** *** *** ***.
+    for key in ("the_control_fired", "the_control_ok", "the_ok", "ok",
+                "the_verdict_ok"):
         if key in data:
             state["the_control_ok"] = data[key]
+            state["the_control_key"] = key
             break
     return state
 
