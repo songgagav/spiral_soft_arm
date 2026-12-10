@@ -294,5 +294,9 @@
  "the_matches_bare": false,
  "the_delivered_on": "2026-11-25",
  "the_problems": [],
+ "the_control_fired": true,
+ "the_control_is_the_verdict": false,
+ "the_verdict_ok": true,
+ "the_ok": true,
  "the_control_ok": true
 }

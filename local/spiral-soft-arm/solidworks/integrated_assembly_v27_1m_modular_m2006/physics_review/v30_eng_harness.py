@@ -35,12 +35,25 @@ def the_write(name: str, payload: dict) -> Path:
 
 def the_read(name: str) -> dict:
     """THE **ARTEFACT's **CONTROL**, *** **AND **A **HARD **FAILURE **IF **IT
-    **HAS **NOT **PASSED** *** *** *** *** ***."""
+    **HAS **NOT **PASSED** *** *** *** *** ***.
+
+    *** AND **THE **READ **PREFERS **`the_control_fired`** *** **-- **AND **IF
+    *** **THE **ARTEFACT **SAYS **`the_control_is_the_verdict`**, *** **THEN
+    *** **`the_control_ok` **IS **THE **VERDICT **AND **NOT **A **CONTROL**,
+    *** **SO **IT **IS **NOT **USED **AS **ONE** *** *** *** *** ***.
+    """
     path = HERE / name
     if not path.exists():
         raise RuntimeError("the artefact %s does not exist, so it cannot be "
                            "used" % name)
     data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("the_control_is_the_verdict"):
+        # *** AND **THE **VERDICT **IS **STILL **A **GATE**: *** **AN **ARTEFACT
+        # *** **THAT **FAILED **CANNOT **BE **USED **AS **AN **INPUT** *** *** *** *** ***.
+        if not data.get("the_verdict_ok", data.get("the_ok")):
+            raise RuntimeError("the artefact %s failed its verdict, so its "
+                               "numbers cannot be used" % name)
+        return data
     if not data.get("the_control_ok"):
         raise RuntimeError("the artefact %s did not pass its own control, so "
                            "its numbers cannot be used" % name)
@@ -83,11 +96,46 @@ def the_require(condition: bool, what: str) -> None:
         raise AssertionError(what)
 
 
-def the_report(name: str, lines: list, ok: bool, payload: dict) -> Path:
+def the_report(name: str, lines: list, ok: bool, payload: dict,
+               control_fired: bool = None) -> Path:
     """THE **REPORT **AND **THE **ARTEFACT**, *** **AND **THE **ARTEFACT **GOES
-    **OUT **WITH **ITS **VERDICT** *** *** *** *** ***."""
+    **OUT **WITH **ITS **VERDICT** *** *** *** *** ***.
+
+    *** AND **THE **KEY's **NAME **WAS **WRONG**, *** **AND **THE **HARNESS's
+    **OWN **DOCSTRING **IS **WHERE **THE **WRONGNESS **STARTED** *** *** *** *** ***.
+
+    *** IT **SAID**: *** "EVERY **CHECK **WRITES **ITS **CONCLUSION **INTO **ITS
+    **JSON**, *** **UNDER **`the_control_ok`**" *** **-- **BUT **A **CONCLUSION
+    **IS **TWO **THINGS**: *** **THE **VERDICT **AND **THE **CONTROL** *** **-- **AND
+    *** **ONE **KEY **CANNOT **CARRY **BOTH** *** *** *** *** ***.
+
+    *** AND **SO **A **CHECK **THAT **WROTE **ITS **VERDICT **UNDER
+    **`the_control_ok`** **WAS **READ **BY **THE **TRACKER **AS **IF **THE
+    **CONTROL **HAD **FIRED** *** **-- **AND **THAT **IS **THE **SAME **TRAP
+    **AGAIN**, *** **WITH **THE **TRACKER **ON **THE **OTHER **SIDE **OF **IT**
+    *** *** *** *** ***.
+
+    *** AND **SO **NOW **THE **HARNESS **WRITES **BOTH**: *** **`the_verdict_ok`**
+    **IS **THE **VERDICT**, *** **`the_control_ok`** **IS **THE **CONTROL** *** **-- **AND
+    *** **THE **VERDICT **IS **ALSO **UNDER **`the_ok`**, *** **WHICH **IS **THE
+    *** **NAME **THE **OTHER **CHECKS **USE** *** *** *** *** ***.
+    """
     payload = dict(payload)
-    payload["the_control_ok"] = bool(ok)
+    payload["the_verdict_ok"] = bool(ok)
+    payload["the_ok"] = bool(ok)
+    # *** AND **THE **CONTROL**: *** **IF **THE **CALLER **ALREADY **SAID
+    # *** **WHETHER **IT **HAS **ONE**, *** **THAT **ANSWER **STANDS** *** **-- **A
+    # *** **CALLER **THAT **KNOWS **ITS **OWN **CONTROL **MUST **NOT **HAVE
+    # *** **IT **OVERWRITTEN **WITH **THE **VERDICT** *** *** *** *** ***.
+    if control_fired is None and "the_control_fired" in payload:
+        payload["the_control_ok"] = bool(payload["the_control_fired"])
+        payload["the_control_is_the_verdict"] = False
+    elif control_fired is None:
+        payload["the_control_ok"] = bool(ok)
+        payload["the_control_is_the_verdict"] = True
+    else:
+        payload["the_control_ok"] = bool(control_fired)
+        payload["the_control_is_the_verdict"] = False
     target = the_write(name, payload)
     print("\n".join(lines))
     print("")

@@ -425,6 +425,14 @@ def the_state(path: Path) -> dict:
             state["the_control_ok"] = data[key]
             state["the_control_key"] = key
             break
+    # *** AND **THE **HARNESS **NOW **SAYS **WHETHER **ITS **`the_control_ok`
+    # *** **IS **THE **VERDICT **OR **A **CONTROL** *** **-- **AND **WHEN **IT
+    # *** **IS **THE **VERDICT, *** **THE **CONTROL **MUST **BE **READ **FROM
+    # *** **`the_control_fired`** *** **-- **OR **THE **TRACKER **IS **BACK
+    # *** **TO **READING **THE **VERDICT **AS **THE **CONTROL** *** *** *** *** ***.
+    if data.get("the_control_is_the_verdict") and "the_control_fired" in data:
+        state["the_control_ok"] = data["the_control_fired"]
+        state["the_control_key"] = "the_control_fired"
     # *** AND **THE **ARTEFACTS **DO **NOT **AGREE **ON **THE **KEY's **NAME**,
     # *** **AND **THE **TRACKER **WAS **READING **NONE **OF **THE **ODD
     # *** **ONES** *** **-- **SO **A **CHECK **WITH **A **PERFECTLY **GOOD

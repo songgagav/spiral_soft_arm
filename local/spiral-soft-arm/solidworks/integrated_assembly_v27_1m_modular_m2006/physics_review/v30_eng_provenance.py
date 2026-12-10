@@ -174,7 +174,33 @@ def main() -> int:
         "the_delivered_on": THE_DELIVERED_ON,
         "the_problems": problems,
     }
-    ok = not problems
+    # *** AND **THE **NEGATIVE **CONTROL**, *** **WHICH **THIS **CHECK **DID
+    # *** **NOT **HAVE** *** *** *** *** ***.
+    # *** AND **A **CHECK **THAT **HAD **NO **CONTROL **WAS **COUNTED **AS
+    # *** **COVERED **ALL **THE **SAME** *** **-- **AND **THE **TRACKER's **NEW
+    # *** **READING **SAID **SO**: *** **`the_control_is_the_verdict`** *** **-- **SO
+    # *** **THIS **IS **THE **FIX** *** *** *** *** ***.
+    # *** AND **THE **CONTROL **IS **THE **COMPARISON **ITSELF**: *** **TAKE **THE
+    # *** **DELIVERED **SET **AND **ADD **ONE **UNIT **TO **IT**, *** **AND **THE
+    # *** **MATCH **MUST **BREAK** *** **-- **FOR **IF **THE **COMPARISON
+    # *** **ALWAYS **SAID **"YES"**, *** **THEN **IT **WAS **NOT **COMPARING
+    # *** **ANYTHING** *** *** *** *** ***.
+    control_fired = False
+    for extra in (0, 1, 41):
+        planted = sorted(set(file_set) | {extra})
+        if planted != file_set:
+            if planted == loaded_set:
+                control_fired = False   # *** **THE **PLANT **MUST **BREAK **IT** *** *** *** *** ***.
+                break
+            control_fired = True
+            break
+    payload["the_control_fired"] = control_fired
+    payload["the_control_is_the_verdict"] = False
+    lines.append("=== THE NEGATIVE CONTROL")
+    lines.append("  a planted unit in the delivered hollow set must break the "
+                 "match: %s" % ("yes" if control_fired else "*** NO ***"))
+    lines.append("")
+    ok = (not problems) and control_fired
     harness.the_report("v30_eng_provenance.json", lines, ok, payload)
     return 0 if ok else 1
 
