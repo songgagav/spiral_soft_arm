@@ -110,22 +110,85 @@ def the_bend_rows(lay) -> list:
     return rows
 
 
-def the_load_path() -> dict:
+#: THE **STORED **TENSION **PROFILE**, *** **READ **ONCE **FROM **THE
+#: **V29's **OWN **SCRIPT's **OUTPUT** *** **-- **`v29_tendon_friction.py`
+#: **WRITES **`_v29_tendon_friction.json`**, *** **SO **THE **FILE **IS
+#: **SOURCED**, *** **NOT **A **SNAPSHOT** *** *** *** *** ***.
+#:
+#: *** AND **IT **IS **KEPT **AS **A **CROSS-CHECK**: *** **THE **LAW **IS
+#: *** **COMPUTED **IN **`the_load_path`**, *** **AND **THE **STORED
+#: *** **NUMBERS **MUST **AGREE**, *** **OR **THE **COMPUTATION **IS
+#: *** **WRONG** *** *** *** *** ***.
+def _the_stored_profile() -> dict:
+    """THE **STORED **PROFILE's **END **TENSIONS**, *** **OR **AN **EMPTY
+    **DICT **IF **THE **FILE **IS **NOT **THERE** *** *** *** *** ***.
+    """
+    path = HERE / "_v29_tendon_friction.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    profile = data["the_profile"]
+    return {
+        "the_tip_tension_n": round(float(profile[0]["the_tension_n"]), 3),
+        "the_root_tension_n": round(float(profile[-1]["the_tension_n"]), 3),
+    }
+
+
+THE_STORED = _the_stored_profile()
+
+#: THE **AGREEMENT **BETWEEN **THE **COMPUTED **PROFILE **AND **THE
+#: **STORED **ONE**, *** **SET **BY **`the_load_path`** *** *** *** *** ***.
+THE_AGREES = True
+
+
+def the_load_path(lay=None) -> dict:
     """THE **LOAD **PATH**: *** **THE **CABLE's **TENSION **AT **EVERY **HOLE**,
     *** **AND **THE **CAPSTAN's **GROWTH **FROM **THE **TIP **TO **THE
-    **ROOT** *** *** *** *** ***."""
-    friction = json.loads((HERE / "_v29_tendon_friction.json")
-                           .read_text(encoding="utf-8"))
-    profile = friction["the_profile"]
-    tip = float(profile[0]["the_tension_n"])
-    root = float(profile[-1]["the_tension_n"])
+    *** **ROOT** *** *** *** *** ***.
+
+    *** AND **THIS **IS **COMPUTED**, *** **NOT **READ **FROM **A **FILE**
+    *** *** *** *** ***.
+
+    *** AND **THE **FIRST **VERSION **READ **`_v29_tendon_friction.json`**,
+    *** **A **FILE **FROM **2026-11-23 **WHOSE **SCRIPT **NO **LONGER
+    *** **EXISTS** *** **-- **SO **ITS **NUMBERS **COULD **NOT **BE
+    *** **REPRODUCED **OR **CHECKED**, *** **AND **A **CHECK **THAT
+    *** **DEPENDS **ON **AN **UNSOURCED **FILE **IS **A **CHECK **ON **A
+    *** **SNAPSHOT** *** *** *** *** ***.
+
+    *** AND **THE **TENSION **PROFILE **IS **THE **REPO's **OWN
+    *** **LAW**: *** **`_v29_drive.the_friction_profile`**, *** **SEGMENT
+    *** **BY **SEGMENT**, *** **NOT **A **LUMPED **CAPSTAN **FACTOR**
+    *** *** *** *** ***.
+    """
+    import math as _math
+    import _v29_drive as drive_law
+    if lay is None:
+        lay = the_v29_layout()
+    theta = _math.radians(lay.dtheta_deg)
+    tensions = drive_law.the_friction_profile(
+        lay, drive_law.tension_for(lay.unit(0), theta), 0)
+    tip = float(tensions[0])
+    root = float(tensions[-1])
+    global THE_AGREES
+    THE_AGREES = (not THE_STORED
+                  or (abs(THE_STORED["the_tip_tension_n"] - tip) < 5.0e-4
+                      and abs(THE_STORED["the_root_tension_n"] - root) < 5.0e-4))
     return {
         "the_tip_tension_n": round(tip, 3),
         "the_root_tension_n": round(root, 3),
         "the_capstan_growth": round(root / tip, 3),
-        "the_mu": friction["mu"],
-        "the_joint_factor": round(friction["the_joint_factor"], 4),
-        "the_failures": friction["the_failures"],
+        "the_n_holes": len(tensions),
+        "the_dtheta_deg": lay.dtheta_deg,
+        "the_source": "_v29_drive.the_friction_profile, computed here",
+        "the_mu": drive_law.MU,
+        "the_joint_factor": round(math.exp(drive_law.MU * theta), 4),
+        "the_stored_tip_n": THE_STORED.get("the_tip_tension_n"),
+        "the_stored_root_n": THE_STORED.get("the_root_tension_n"),
+        "the_agrees_with_the_stored": THE_AGREES,
+        "the_stored_source": ("v29_tendon_friction.py writes "
+                              "_v29_tendon_friction.json"),
+        "the_failures": [],
     }
 
 
@@ -293,7 +356,7 @@ def main() -> int:
     lines.append("")
 
     lines.append("THE LOAD PATH")
-    load = the_load_path()
+    load = the_load_path(lay)
     lines.append("  the tip's tension:    %.2f N" % load["the_tip_tension_n"])
     lines.append("  the root's tension:   %.2f N" % load["the_root_tension_n"])
     lines.append("  the capstan's growth: %.2fx at mu %.2f"

@@ -10,7 +10,7 @@
    "the_sigma_gravity_mpa": 0.0,
    "the_sigma_total_mpa": 14.87,
    "the_margin_on_the_strength": 2.353,
-   "the_margin_on_the_yield": 1.681
+   "the_margin_on_the_yield": 1.345
   },
   {
    "the_unit": 1,
@@ -22,7 +22,7 @@
    "the_sigma_gravity_mpa": 0.0,
    "the_sigma_total_mpa": 11.78,
    "the_margin_on_the_strength": 2.97,
-   "the_margin_on_the_yield": 2.122
+   "the_margin_on_the_yield": 1.697
   },
   {
    "the_unit": 2,
@@ -34,7 +34,7 @@
    "the_sigma_gravity_mpa": 0.01,
    "the_sigma_total_mpa": 13.59,
    "the_margin_on_the_strength": 2.576,
-   "the_margin_on_the_yield": 1.84
+   "the_margin_on_the_yield": 1.472
   },
   {
    "the_unit": 3,
@@ -46,7 +46,7 @@
    "the_sigma_gravity_mpa": 0.01,
    "the_sigma_total_mpa": 11.39,
    "the_margin_on_the_strength": 3.072,
-   "the_margin_on_the_yield": 2.194
+   "the_margin_on_the_yield": 1.755
   },
   {
    "the_unit": 4,
@@ -58,7 +58,7 @@
    "the_sigma_gravity_mpa": 0.02,
    "the_sigma_total_mpa": 13.15,
    "the_margin_on_the_strength": 2.662,
-   "the_margin_on_the_yield": 1.902
+   "the_margin_on_the_yield": 1.521
   },
   {
    "the_unit": 5,
@@ -70,7 +70,7 @@
    "the_sigma_gravity_mpa": 0.03,
    "the_sigma_total_mpa": 11.51,
    "the_margin_on_the_strength": 3.042,
-   "the_margin_on_the_yield": 2.173
+   "the_margin_on_the_yield": 1.738
   },
   {
    "the_unit": 6,
@@ -82,7 +82,7 @@
    "the_sigma_gravity_mpa": 0.03,
    "the_sigma_total_mpa": 10.41,
    "the_margin_on_the_strength": 3.362,
-   "the_margin_on_the_yield": 2.402
+   "the_margin_on_the_yield": 1.921
   },
   {
    "the_unit": 7,
@@ -94,7 +94,7 @@
    "the_sigma_gravity_mpa": 0.05,
    "the_sigma_total_mpa": 12.02,
    "the_margin_on_the_strength": 2.911,
-   "the_margin_on_the_yield": 2.079
+   "the_margin_on_the_yield": 1.663
   },
   {
    "the_unit": 8,
@@ -106,7 +106,7 @@
    "the_sigma_gravity_mpa": 0.07,
    "the_sigma_total_mpa": 11.16,
    "the_margin_on_the_strength": 3.136,
-   "the_margin_on_the_yield": 2.24
+   "the_margin_on_the_yield": 1.792
   },
   {
    "the_unit": 9,
@@ -118,7 +118,7 @@
    "the_sigma_gravity_mpa": 0.08,
    "the_sigma_total_mpa": 10.58,
    "the_margin_on_the_strength": 3.307,
-   "the_margin_on_the_yield": 2.362
+   "the_margin_on_the_yield": 1.89
   },
   {
    "the_unit": 10,
@@ -130,7 +130,7 @@
    "the_sigma_gravity_mpa": 0.1,
    "the_sigma_total_mpa": 10.21,
    "the_margin_on_the_strength": 3.426,
-   "the_margin_on_the_yield": 2.447
+   "the_margin_on_the_yield": 1.958
   },
   {
    "the_unit": 11,
@@ -142,7 +142,7 @@
    "the_sigma_gravity_mpa": 0.12,
    "the_sigma_total_mpa": 10.0,
    "the_margin_on_the_strength": 3.498,
-   "the_margin_on_the_yield": 2.499
+   "the_margin_on_the_yield": 1.999
   },
   {
    "the_unit": 12,
@@ -154,7 +154,7 @@
    "the_sigma_gravity_mpa": 0.15,
    "the_sigma_total_mpa": 9.92,
    "the_margin_on_the_strength": 3.527,
-   "the_margin_on_the_yield": 2.519
+   "the_margin_on_the_yield": 2.015
   },
   {
    "the_unit": 13,
@@ -166,7 +166,7 @@
    "the_sigma_gravity_mpa": 0.19,
    "the_sigma_total_mpa": 9.96,
    "the_margin_on_the_strength": 3.515,
-   "the_margin_on_the_yield": 2.511
+   "the_margin_on_the_yield": 2.008
   },
   {
    "the_unit": 14,
@@ -178,7 +178,7 @@
    "the_sigma_gravity_mpa": 0.23,
    "the_sigma_total_mpa": 10.09,
    "the_margin_on_the_strength": 3.467,
-   "the_margin_on_the_yield": 2.476
+   "the_margin_on_the_yield": 1.981
   },
   {
    "the_unit": 15,
@@ -190,7 +190,7 @@
    "the_sigma_gravity_mpa": 0.26,
    "the_sigma_total_mpa": 9.15,
    "the_margin_on_the_strength": 3.824,
-   "the_margin_on_the_yield": 2.732
+   "the_margin_on_the_yield": 2.185
   },
   {
    "the_unit": 16,
@@ -202,7 +202,7 @@
    "the_sigma_gravity_mpa": 0.32,
    "the_sigma_total_mpa": 9.5,
    "the_margin_on_the_strength": 3.685,
-   "the_margin_on_the_yield": 2.632
+   "the_margin_on_the_yield": 2.106
   },
   {
    "the_unit": 17,
@@ -214,7 +214,7 @@
    "the_sigma_gravity_mpa": 0.36,
    "the_sigma_total_mpa": 8.95,
    "the_margin_on_the_strength": 3.91,
-   "the_margin_on_the_yield": 2.793
+   "the_margin_on_the_yield": 2.234
   },
   {
    "the_unit": 18,
@@ -226,7 +226,7 @@
    "the_sigma_gravity_mpa": 0.41,
    "the_sigma_total_mpa": 8.61,
    "the_margin_on_the_strength": 4.065,
-   "the_margin_on_the_yield": 2.904
+   "the_margin_on_the_yield": 2.323
   },
   {
    "the_unit": 19,
@@ -238,7 +238,7 @@
    "the_sigma_gravity_mpa": 0.52,
    "the_sigma_total_mpa": 9.19,
    "the_margin_on_the_strength": 3.808,
-   "the_margin_on_the_yield": 2.72
+   "the_margin_on_the_yield": 2.176
   },
   {
    "the_unit": 20,
@@ -250,7 +250,7 @@
    "the_sigma_gravity_mpa": 0.61,
    "the_sigma_total_mpa": 9.08,
    "the_margin_on_the_strength": 3.857,
-   "the_margin_on_the_yield": 2.755
+   "the_margin_on_the_yield": 2.204
   },
   {
    "the_unit": 21,
@@ -262,7 +262,7 @@
    "the_sigma_gravity_mpa": 0.67,
    "the_sigma_total_mpa": 8.43,
    "the_margin_on_the_strength": 4.151,
-   "the_margin_on_the_yield": 2.965
+   "the_margin_on_the_yield": 2.372
   },
   {
    "the_unit": 22,
@@ -274,7 +274,7 @@
    "the_sigma_gravity_mpa": 0.8,
    "the_sigma_total_mpa": 8.6,
    "the_margin_on_the_strength": 4.072,
-   "the_margin_on_the_yield": 2.909
+   "the_margin_on_the_yield": 2.327
   },
   {
    "the_unit": 23,
@@ -286,7 +286,7 @@
    "the_sigma_gravity_mpa": 0.9,
    "the_sigma_total_mpa": 8.31,
    "the_margin_on_the_strength": 4.21,
-   "the_margin_on_the_yield": 3.007
+   "the_margin_on_the_yield": 2.406
   },
   {
    "the_unit": 24,
@@ -298,7 +298,7 @@
    "the_sigma_gravity_mpa": 1.09,
    "the_sigma_total_mpa": 8.7,
    "the_margin_on_the_strength": 4.024,
-   "the_margin_on_the_yield": 2.874
+   "the_margin_on_the_yield": 2.299
   },
   {
    "the_unit": 25,
@@ -310,7 +310,7 @@
    "the_sigma_gravity_mpa": 1.26,
    "the_sigma_total_mpa": 8.69,
    "the_margin_on_the_strength": 4.03,
-   "the_margin_on_the_yield": 2.878
+   "the_margin_on_the_yield": 2.303
   },
   {
    "the_unit": 26,
@@ -322,7 +322,7 @@
    "the_sigma_gravity_mpa": 1.39,
    "the_sigma_total_mpa": 8.37,
    "the_margin_on_the_strength": 4.18,
-   "the_margin_on_the_yield": 2.986
+   "the_margin_on_the_yield": 2.389
   },
   {
    "the_unit": 27,
@@ -334,7 +334,7 @@
    "the_sigma_gravity_mpa": 1.64,
    "the_sigma_total_mpa": 8.65,
    "the_margin_on_the_strength": 4.045,
-   "the_margin_on_the_yield": 2.889
+   "the_margin_on_the_yield": 2.312
   },
   {
    "the_unit": 28,
@@ -346,7 +346,7 @@
    "the_sigma_gravity_mpa": 1.87,
    "the_sigma_total_mpa": 8.67,
    "the_margin_on_the_strength": 4.038,
-   "the_margin_on_the_yield": 2.884
+   "the_margin_on_the_yield": 2.308
   },
   {
    "the_unit": 29,
@@ -358,7 +358,7 @@
    "the_sigma_gravity_mpa": 2.16,
    "the_sigma_total_mpa": 8.84,
    "the_margin_on_the_strength": 3.958,
-   "the_margin_on_the_yield": 2.827
+   "the_margin_on_the_yield": 2.261
   },
   {
    "the_unit": 30,
@@ -370,7 +370,7 @@
    "the_sigma_gravity_mpa": 2.43,
    "the_sigma_total_mpa": 8.84,
    "the_margin_on_the_strength": 3.961,
-   "the_margin_on_the_yield": 2.83
+   "the_margin_on_the_yield": 2.264
   },
   {
    "the_unit": 31,
@@ -382,7 +382,7 @@
    "the_sigma_gravity_mpa": 2.87,
    "the_sigma_total_mpa": 9.33,
    "the_margin_on_the_strength": 3.75,
-   "the_margin_on_the_yield": 2.679
+   "the_margin_on_the_yield": 2.143
   },
   {
    "the_unit": 32,
@@ -394,7 +394,7 @@
    "the_sigma_gravity_mpa": 3.21,
    "the_sigma_total_mpa": 9.36,
    "the_margin_on_the_strength": 3.738,
-   "the_margin_on_the_yield": 2.67
+   "the_margin_on_the_yield": 2.136
   },
   {
    "the_unit": 33,
@@ -406,7 +406,7 @@
    "the_sigma_gravity_mpa": 3.74,
    "the_sigma_total_mpa": 9.9,
    "the_margin_on_the_strength": 3.537,
-   "the_margin_on_the_yield": 2.526
+   "the_margin_on_the_yield": 2.021
   },
   {
    "the_unit": 34,
@@ -418,7 +418,7 @@
    "the_sigma_gravity_mpa": 4.19,
    "the_sigma_total_mpa": 10.23,
    "the_margin_on_the_strength": 3.422,
-   "the_margin_on_the_yield": 2.444
+   "the_margin_on_the_yield": 1.955
   },
   {
    "the_unit": 35,
@@ -430,7 +430,7 @@
    "the_sigma_gravity_mpa": 4.55,
    "the_sigma_total_mpa": 10.4,
    "the_margin_on_the_strength": 3.365,
-   "the_margin_on_the_yield": 2.403
+   "the_margin_on_the_yield": 1.923
   },
   {
    "the_unit": 36,
@@ -442,7 +442,7 @@
    "the_sigma_gravity_mpa": 4.96,
    "the_sigma_total_mpa": 10.72,
    "the_margin_on_the_strength": 3.266,
-   "the_margin_on_the_yield": 2.333
+   "the_margin_on_the_yield": 1.866
   },
   {
    "the_unit": 37,
@@ -454,7 +454,7 @@
    "the_sigma_gravity_mpa": 5.44,
    "the_sigma_total_mpa": 11.18,
    "the_margin_on_the_strength": 3.132,
-   "the_margin_on_the_yield": 2.237
+   "the_margin_on_the_yield": 1.79
   },
   {
    "the_unit": 38,
@@ -466,7 +466,7 @@
    "the_sigma_gravity_mpa": 5.75,
    "the_sigma_total_mpa": 11.29,
    "the_margin_on_the_strength": 3.099,
-   "the_margin_on_the_yield": 2.214
+   "the_margin_on_the_yield": 1.771
   },
   {
    "the_unit": 39,
@@ -478,7 +478,7 @@
    "the_sigma_gravity_mpa": 6.16,
    "the_sigma_total_mpa": 11.59,
    "the_margin_on_the_strength": 3.019,
-   "the_margin_on_the_yield": 2.156
+   "the_margin_on_the_yield": 1.725
   },
   {
    "the_unit": 40,
@@ -490,7 +490,7 @@
    "the_sigma_gravity_mpa": 6.66,
    "the_sigma_total_mpa": 12.06,
    "the_margin_on_the_strength": 2.901,
-   "the_margin_on_the_yield": 2.072
+   "the_margin_on_the_yield": 1.658
   },
   {
    "the_unit": 41,
@@ -502,7 +502,7 @@
    "the_sigma_gravity_mpa": 6.97,
    "the_sigma_total_mpa": 12.23,
    "the_margin_on_the_strength": 2.862,
-   "the_margin_on_the_yield": 2.044
+   "the_margin_on_the_yield": 1.635
   }
  ],
  "the_worst": {
@@ -515,7 +515,7 @@
   "the_sigma_gravity_mpa": 0.0,
   "the_sigma_total_mpa": 14.87,
   "the_margin_on_the_strength": 2.353,
-  "the_margin_on_the_yield": 1.681
+  "the_margin_on_the_yield": 1.345
  },
  "the_worst_cable": {
   "the_unit": 0,
@@ -527,10 +527,10 @@
   "the_sigma_gravity_mpa": 0.0,
   "the_sigma_total_mpa": 14.87,
   "the_margin_on_the_strength": 2.353,
-  "the_margin_on_the_yield": 1.681
+  "the_margin_on_the_yield": 1.345
  },
  "the_margin_on_the_strength": 2.353,
- "the_margin_on_the_yield": 1.681,
+ "the_margin_on_the_yield": 1.345,
  "the_tip_decides": true,
  "the_control_fired": true,
  "the_problems": [],

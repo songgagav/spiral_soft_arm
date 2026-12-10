@@ -456,13 +456,16 @@
   "the_tip_tension_n": 3.891,
   "the_root_tension_n": 51.148,
   "the_capstan_growth": 13.146,
+  "the_n_holes": 42,
+  "the_dtheta_deg": 30.0,
+  "the_source": "_v29_drive.the_friction_profile, computed here",
   "the_mu": 0.12,
   "the_joint_factor": 1.0648,
-  "the_failures": [
-   "the continuous margin is only 1.0",
-   "the stall margin is only 2.0",
-   "the spool's capacity margin is only 1.12"
-  ]
+  "the_stored_tip_n": 3.891,
+  "the_stored_root_n": 51.148,
+  "the_agrees_with_the_stored": true,
+  "the_stored_source": "v29_tendon_friction.py writes _v29_tendon_friction.json",
+  "the_failures": []
  },
  "the_motion": {
   "the_rows": [

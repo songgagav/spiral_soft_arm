@@ -46,10 +46,19 @@ except Exception:
 
 import v30_eng_harness as harness
 
-#: THE **CORE's **TENSILE **STRENGTH**, *** **IN **MPa** *** *** *** *** ***.
-THE_STRENGTH_MPA = 35.0
-#: THE **CORE's **YIELD**, *** **IN **MPa** *** *** *** *** ***.
-THE_YIELD_MPA = 25.0
+#: THE **CORE's **STRENGTH **AND **YIELD**, *** **TAKEN **FROM **THE
+#: **REPO's **OWN **CORE **MODULE** *** **-- **AND **NOT **HARD-CODED
+#: **HERE**, *** **BECAUSE **A **CHECK **THAT **INVENTS **ITS **OWN
+#: **MATERIAL **CONSTANT **IS **A **CHECK **ON **THE **CHECK** *** *** *** *** ***.
+#:
+#: *** AND **THE **STRENGTH **IS **THE **REAL **CRITERION**: *** **TPU's
+#: *** **YIELD **POINT **IS **NOT **A **HARD **LIMIT** *** **-- **THE
+#: *** **eSUN's **95A **STRETCHES **800 % **BEFORE **IT **BREAKS** *** **-- **SO
+#: *** **THE **CHECK **IS **THE **TENSILE **STRENGTH**, *** **AND **THE
+#: *** **YIELD **IS **REPORTED **ALONGSIDE **AS **THE **CONSERVATIVE
+#: *** **SECOND **NUMBER** *** *** *** *** ***.
+from v29_core import CORE_STRENGTH_MPA as THE_STRENGTH_MPA
+from v29_core import CORE_YIELD_MPA as THE_YIELD_MPA
 
 
 def main() -> int:
