@@ -131,6 +131,19 @@ THE_CHECKS = [
      "the ribs and the pads against the frame, and the engagement they "
      "have",
      ["v30_panel_location_check.json"], "v30_panel_location_check"),
+    ("32 the machine's buoyancy budget",
+     "the budget rebuilt on the reproduced baseline, with the kit's "
+     "trapped air in it, and the ballast band it leaves",
+     ["v30_ballast_size.json"], "v30_ballast_size"),
+    ("33 the machine's own geometry against the budget",
+     "the CAD's own dry mass against the CAD's own displacement, and "
+     "the roll stability it implies",
+     ["v30_roll_stability.json"], "v30_roll_stability"),
+    ("34 the trapped air the budget had missed",
+     "how much air the sealing kit traps, against the budget that counts "
+     "it -- A HARD-CODED 0.5215 L FROM THE OLD BUDGET, WHICH THE "
+     "REWEIGH HAS SINCE CORRECTED",
+     ["v30_trapped_air_trim.json"], "v30_trapped_air_trim"),
 ]
 
 #: THE **CHECKS **THAT **HAVE **BEEN **SUPERSEDED**, *** **AND **WHY**
@@ -152,6 +165,13 @@ THE_VOID = {
         "the same reason: the wall is 3 mm where the drum can hold it, and "
         "the drum's own size where it cannot. "
         "SUPERSEDED BY CHECK 20.",
+    "34 the trapped air the budget had missed":
+        "the check compares the kit's trapped air against a HARD-CODED "
+        "0.5215 L -- the M-01 budget's number from BEFORE the reweigh "
+        "corrected it. The reweigh now carries the kit's correction as "
+        "-1217.7 g and its own budget passes with 0 failures, so the "
+        "number this check calls a shortfall has ALREADY BEEN COUNTED. "
+        "THE CHECK MEASURED A SUPERSEDED BASELINE.",
     "31 the panels are located against the frame":
         "the ribs and the inner support pads are FUSED INTO THE PANEL, so "
         "they cannot locate it against anything, and the engagement formula "

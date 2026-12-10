@@ -128,7 +128,12 @@ def main() -> int:
     print()
 
     print("=== THE **COMPARISON **WITH **THE **BUDGET** ===")
+    # *** AND **THE **VERDICT **AND **THE **CONTROL **MUST **BE **KEPT
+    # *** **APART**: *** **ONE **FLAG **CANNOT **BE **BOTH **"THE **BUDGET
+    # *** **IS **WRONG" **AND **"THE **CONTROL **PASSED"**, *** **OR **THE
+    # *** **CONTROL's **REPORT **IS **ABOUT **THE **BUDGET** *** *** *** *** ***.
     ok = True
+    the_control_ok = True
     for candidate, item in results.items():
         delta_L = item["the_delta_L"]
         ratio = (delta_L / THE_BUDGET_BAY_AIR_L
@@ -155,7 +160,7 @@ def main() -> int:
         if abs(delta) < 1.0e-6:
             print("  *** THE DELTA IS ZERO -- THE MEASUREMENT CANNOT SEE THE "
                   "SEAL")
-            ok = False
+            the_control_ok = False
         else:
             print("  the delta is non-zero, so the measurement does see the "
                   "seal: YES (%.4f L)" % delta)
@@ -164,15 +169,15 @@ def main() -> int:
         _, raw = the_trapped_L("v27")
         if not raw["the_as_built"]["the_bay_reaches_the_sea"]:
             print("  *** THE AS-BUILT BAY DOES NOT REACH THE SEA")
-            ok = False
+            the_control_ok = False
         else:
             print("  the as-built bay reaches the sea: YES")
         if not raw["the_sealed"]["the_bay_is_trapped"]:
             print("  *** THE SEALED BAY IS NOT TRAPPED")
-            ok = False
+            the_control_ok = False
         else:
             print("  the sealed bay is trapped: YES")
-    print("  THE CONTROL: %s" % ("PASSES" if ok else "FAILS"))
+    print("  THE CONTROL: %s" % ("PASSES" if the_control_ok else "FAILS"))
     print()
 
     print("=== THE VERDICT **ON **THE **TRIM** ===")
@@ -189,7 +194,8 @@ def main() -> int:
     out = {
         "the_budget_bay_air_L": THE_BUDGET_BAY_AIR_L,
         "the_results": results,
-        "the_control_ok": ok,
+        "the_control_ok": the_control_ok,
+        "the_budget_ok": ok,
     }
     out_file = HERE / "v30_trapped_air_trim.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),

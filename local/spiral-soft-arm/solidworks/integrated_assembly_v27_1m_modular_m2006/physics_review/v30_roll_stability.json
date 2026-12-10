@@ -1,0 +1,1548 @@
+{
+ "the_stability": {
+  "v27": {
+   "the_candidate": "v27",
+   "the_dry_g": 11615.3,
+   "the_dry_without_the_kit_g": 6818.8,
+   "the_kit_mass_g": 4796.5,
+   "the_cog_z": -34.51,
+   "the_cog_xy": [
+    -0.69,
+    0.05
+   ],
+   "the_net_g": -885.1,
+   "the_sinks": false,
+   "the_budget_net_g": -1103.8,
+   "the_budget_displaced_l": 7.1706,
+   "the_buoyancy_g": 12500.4,
+   "the_mean_density_g_per_cm3": 0.9524,
+   "the_displaced_l": 12.1956,
+   "the_body_l": 4.2802,
+   "the_body_z": -77.33,
+   "the_arm_envelope_l": 2.6585,
+   "the_arm_z": 269.76,
+   "the_sealed_pockets": [
+    {
+     "the_cavity": "the chamber",
+     "the_index": 1,
+     "the_volume_l": 3.1636,
+     "the_centroid_z": -57.9,
+     "the_centroid_xy": [
+      0.0,
+      0.0
+     ],
+     "the_z_min": -110.0,
+     "the_z_max": -8.0,
+     "the_r_max": 128.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 19,
+     "the_volume_l": 1.8029,
+     "the_centroid_z": -123.36,
+     "the_centroid_xy": [
+      4.05,
+      -0.12
+     ],
+     "the_z_min": -235.0,
+     "the_z_max": -26.0,
+     "the_r_max": 73.0
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 16,
+     "the_volume_l": 0.1838,
+     "the_centroid_z": -15.53,
+     "the_centroid_xy": [
+      0.0,
+      -0.0
+     ],
+     "the_z_min": -65.5,
+     "the_z_max": -8.0,
+     "the_r_max": 68.5
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 17,
+     "the_volume_l": 0.0625,
+     "the_centroid_z": -2.74,
+     "the_centroid_xy": [
+      0.0,
+      0.0
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": 0.0,
+     "the_r_max": 60.5
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 7,
+     "the_volume_l": 0.0104,
+     "the_centroid_z": -21.75,
+     "the_centroid_xy": [
+      109.67,
+      16.96
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": -8.0,
+     "the_r_max": 127.5
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 8,
+     "the_volume_l": 0.0104,
+     "the_centroid_z": -21.75,
+     "the_centroid_xy": [
+      -69.52,
+      86.49
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": -8.0,
+     "the_r_max": 104.7
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 9,
+     "the_volume_l": 0.0104,
+     "the_centroid_z": -21.75,
+     "the_centroid_xy": [
+      -40.14,
+      -103.45
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": -8.0,
+     "the_r_max": 120.4
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 13,
+     "the_volume_l": 0.0038,
+     "the_centroid_z": -18.17,
+     "the_centroid_xy": [
+      124.42,
+      -53.14
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": 33.5,
+     "the_r_max": 127.5
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 14,
+     "the_volume_l": 0.0038,
+     "the_centroid_z": -18.17,
+     "the_centroid_xy": [
+      -108.23,
+      -81.18
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": 33.5,
+     "the_r_max": 116.6
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 15,
+     "the_volume_l": 0.0038,
+     "the_centroid_z": -18.17,
+     "the_centroid_xy": [
+      -16.19,
+      134.32
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": 33.5,
+     "the_r_max": 140.9
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 25,
+     "the_volume_l": 0.0005,
+     "the_centroid_z": -2.51,
+     "the_centroid_xy": [
+      -0.01,
+      0.01
+     ],
+     "the_z_min": -5.0,
+     "the_z_max": 0.0,
+     "the_r_max": 65.3
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 4,
+     "the_volume_l": 0.0002,
+     "the_centroid_z": 2.15,
+     "the_centroid_xy": [
+      -64.15,
+      32.69
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": 8.0,
+     "the_r_max": 67.3
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 5,
+     "the_volume_l": 0.0002,
+     "the_centroid_z": 2.15,
+     "the_centroid_xy": [
+      68.48,
+      22.25
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": 8.0,
+     "the_r_max": 71.6
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 18,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -35.88,
+      -62.14
+     ],
+     "the_z_min": -81.0,
+     "the_z_max": -71.0,
+     "the_r_max": 65.2
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 20,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -35.88,
+      62.14
+     ],
+     "the_z_min": -81.0,
+     "the_z_max": -71.0,
+     "the_r_max": 65.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 21,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      71.76,
+      -0.0
+     ],
+     "the_z_min": -81.0,
+     "the_z_max": -71.0,
+     "the_r_max": 72.6
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 22,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -12.5,
+     "the_centroid_xy": [
+      -23.5,
+      -40.7
+     ],
+     "the_z_min": -17.0,
+     "the_z_max": -8.0,
+     "the_r_max": 43.0
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 23,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -12.5,
+     "the_centroid_xy": [
+      47.0,
+      -0.0
+     ],
+     "the_z_min": -17.0,
+     "the_z_max": -8.0,
+     "the_r_max": 49.2
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 24,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -12.5,
+     "the_centroid_xy": [
+      -23.5,
+      40.7
+     ],
+     "the_z_min": -17.0,
+     "the_z_max": -8.0,
+     "the_r_max": 43.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 2,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.0,
+     "the_centroid_xy": [
+      -40.0,
+      -69.28
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -4.0,
+     "the_r_max": 72.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 3,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.0,
+     "the_centroid_xy": [
+      -40.0,
+      69.28
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -4.0,
+     "the_r_max": 72.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 6,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.0,
+     "the_centroid_xy": [
+      80.0,
+      0.0
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -4.0,
+     "the_r_max": 82.8
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 10,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.11,
+     "the_centroid_xy": [
+      -32.76,
+      114.74
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -2.8,
+     "the_r_max": 120.2
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 11,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.11,
+     "the_centroid_xy": [
+      -82.98,
+      -85.74
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -2.8,
+     "the_r_max": 91.8
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 12,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.11,
+     "the_centroid_xy": [
+      115.75,
+      -28.99
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -2.8,
+     "the_r_max": 121.9
+    }
+   ],
+   "the_air_l": 5.2569,
+   "the_bay_air_l": 0.1843,
+   "the_chamber_air_l": 3.1949,
+   "the_displaced_measured_l": 12.1956,
+   "the_cb_z": -1.92,
+   "the_bg_mm": 32.59,
+   "the_fully_submerged": false
+  },
+  "v30_m3508": {
+   "the_candidate": "v30_m3508",
+   "the_dry_g": 12825.1,
+   "the_dry_without_the_kit_g": 7064.9,
+   "the_kit_mass_g": 5760.2,
+   "the_cog_z": -35.89,
+   "the_cog_xy": [
+    -0.63,
+    0.05
+   ],
+   "the_net_g": -987.3,
+   "the_sinks": false,
+   "the_budget_net_g": -1082.2,
+   "the_budget_displaced_l": 7.1706,
+   "the_buoyancy_g": 13812.4,
+   "the_mean_density_g_per_cm3": 0.9517,
+   "the_displaced_l": 13.4755,
+   "the_body_l": 4.7621,
+   "the_body_z": -77.93,
+   "the_arm_envelope_l": 2.6577,
+   "the_arm_z": 269.75,
+   "the_sealed_pockets": [
+    {
+     "the_cavity": "the chamber",
+     "the_index": 1,
+     "the_volume_l": 3.9966,
+     "the_centroid_z": -58.75,
+     "the_centroid_xy": [
+      0.0,
+      0.0
+     ],
+     "the_z_min": -110.0,
+     "the_z_max": -8.0,
+     "the_r_max": 138.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 16,
+     "the_volume_l": 1.7771,
+     "the_centroid_z": -123.66,
+     "the_centroid_xy": [
+      4.11,
+      -0.12
+     ],
+     "the_z_min": -235.0,
+     "the_z_max": -26.0,
+     "the_r_max": 73.0
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 13,
+     "the_volume_l": 0.1838,
+     "the_centroid_z": -15.53,
+     "the_centroid_xy": [
+      0.0,
+      -0.0
+     ],
+     "the_z_min": -65.5,
+     "the_z_max": -8.0,
+     "the_r_max": 68.5
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 14,
+     "the_volume_l": 0.0625,
+     "the_centroid_z": -2.74,
+     "the_centroid_xy": [
+      0.0,
+      0.0
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": 0.0,
+     "the_r_max": 60.5
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 7,
+     "the_volume_l": 0.0106,
+     "the_centroid_z": -21.75,
+     "the_centroid_xy": [
+      110.0,
+      17.0
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": -8.0,
+     "the_r_max": 127.5
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 8,
+     "the_volume_l": 0.0106,
+     "the_centroid_z": -21.75,
+     "the_centroid_xy": [
+      -69.72,
+      86.76
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": -8.0,
+     "the_r_max": 104.7
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 9,
+     "the_volume_l": 0.0106,
+     "the_centroid_z": -21.75,
+     "the_centroid_xy": [
+      -40.28,
+      -103.76
+     ],
+     "the_z_min": -35.5,
+     "the_z_max": -8.0,
+     "the_r_max": 121.7
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 70,
+     "the_volume_l": 0.0005,
+     "the_centroid_z": -2.51,
+     "the_centroid_xy": [
+      -0.01,
+      0.01
+     ],
+     "the_z_min": -5.0,
+     "the_z_max": 0.0,
+     "the_r_max": 65.3
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 4,
+     "the_volume_l": 0.0002,
+     "the_centroid_z": 2.15,
+     "the_centroid_xy": [
+      -64.15,
+      32.69
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": 8.0,
+     "the_r_max": 67.3
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 5,
+     "the_volume_l": 0.0002,
+     "the_centroid_z": 2.15,
+     "the_centroid_xy": [
+      68.48,
+      22.25
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": 8.0,
+     "the_r_max": 71.6
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 15,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -35.88,
+      -62.14
+     ],
+     "the_z_min": -81.0,
+     "the_z_max": -71.0,
+     "the_r_max": 65.2
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 17,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -35.88,
+      62.14
+     ],
+     "the_z_min": -81.0,
+     "the_z_max": -71.0,
+     "the_r_max": 65.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 18,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      71.76,
+      -0.0
+     ],
+     "the_z_min": -81.0,
+     "the_z_max": -71.0,
+     "the_r_max": 72.6
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 19,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -12.5,
+     "the_centroid_xy": [
+      -23.5,
+      -40.7
+     ],
+     "the_z_min": -17.0,
+     "the_z_max": -8.0,
+     "the_r_max": 43.0
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 20,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -12.5,
+     "the_centroid_xy": [
+      47.0,
+      -0.0
+     ],
+     "the_z_min": -17.0,
+     "the_z_max": -8.0,
+     "the_r_max": 49.2
+    },
+    {
+     "the_cavity": "the bay",
+     "the_index": 21,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -12.5,
+     "the_centroid_xy": [
+      -23.5,
+      40.7
+     ],
+     "the_z_min": -17.0,
+     "the_z_max": -8.0,
+     "the_r_max": 43.0
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 22,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      128.3,
+      45.21
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 23,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      103.3,
+      88.51
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 24,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      25.0,
+      133.72
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 25,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      -25.0,
+      133.72
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 26,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      -103.3,
+      88.51
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 27,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      -128.3,
+      45.21
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 28,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      -128.3,
+      -45.21
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 29,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      -103.3,
+      -88.51
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 30,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      -25.0,
+      -133.72
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 31,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      25.0,
+      -133.72
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 32,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      103.3,
+      -88.51
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 33,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -84.0,
+     "the_centroid_xy": [
+      128.3,
+      -45.21
+     ],
+     "the_z_min": -86.8,
+     "the_z_max": -81.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 34,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      128.3,
+      45.21
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 35,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      103.3,
+      88.51
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 36,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      25.0,
+      133.72
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 37,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -25.0,
+      133.72
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 38,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -103.3,
+      88.51
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 39,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -128.3,
+      45.21
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 40,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -128.3,
+      -45.21
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 41,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -103.3,
+      -88.51
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 42,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      -25.0,
+      -133.72
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 43,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      25.0,
+      -133.72
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 135.1
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 44,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      103.3,
+      -88.51
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 106.2
+    },
+    {
+     "the_cavity": "the chamber",
+     "the_index": 45,
+     "the_volume_l": 0.0001,
+     "the_centroid_z": -76.0,
+     "the_centroid_xy": [
+      128.3,
+      -45.21
+     ],
+     "the_z_min": -78.8,
+     "the_z_max": -73.2,
+     "the_r_max": 131.1
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 2,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.0,
+     "the_centroid_xy": [
+      -40.0,
+      -69.28
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -4.0,
+     "the_r_max": 72.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 3,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.0,
+     "the_centroid_xy": [
+      -40.0,
+      69.28
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -4.0,
+     "the_r_max": 72.0
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 6,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.0,
+     "the_centroid_xy": [
+      80.0,
+      0.0
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -4.0,
+     "the_r_max": 82.8
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 10,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.11,
+     "the_centroid_xy": [
+      -32.76,
+      114.74
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -2.8,
+     "the_r_max": 120.2
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 11,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.11,
+     "the_centroid_xy": [
+      -82.98,
+      -85.74
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -2.8,
+     "the_r_max": 91.8
+    },
+    {
+     "the_cavity": "a leak catcher",
+     "the_index": 12,
+     "the_volume_l": 0.0,
+     "the_centroid_z": -5.11,
+     "the_centroid_xy": [
+      115.75,
+      -28.99
+     ],
+     "the_z_min": -6.0,
+     "the_z_max": -2.8,
+     "the_r_max": 121.9
+    }
+   ],
+   "the_air_l": 6.0557,
+   "the_bay_air_l": 0.1843,
+   "the_chamber_air_l": 4.0309,
+   "the_displaced_measured_l": 13.4755,
+   "the_cb_z": -8.36,
+   "the_bg_mm": 27.53,
+   "the_fully_submerged": false
+  }
+ },
+ "the_bank_heel": {
+  "v27": [
+   {
+    "the_azimuth_deg": 30.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": 19.48,
+    "the_cog_y": 11.63,
+    "the_cog_z": -64.79,
+    "the_offset_mm": 22.69,
+    "the_bg_mm": 32.59,
+    "the_new_bg_mm": 62.87,
+    "the_upright": true,
+    "the_heel_deg": 19.845
+   },
+   {
+    "the_azimuth_deg": 90.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -0.58,
+    "the_cog_y": 23.21,
+    "the_cog_z": -64.79,
+    "the_offset_mm": 23.22,
+    "the_bg_mm": 32.59,
+    "the_new_bg_mm": 62.87,
+    "the_upright": true,
+    "the_heel_deg": 20.269
+   },
+   {
+    "the_azimuth_deg": 150.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -20.64,
+    "the_cog_y": 11.63,
+    "the_cog_z": -64.79,
+    "the_offset_mm": 23.69,
+    "the_bg_mm": 32.59,
+    "the_new_bg_mm": 62.87,
+    "the_upright": true,
+    "the_heel_deg": 20.649
+   },
+   {
+    "the_azimuth_deg": 210.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -20.64,
+    "the_cog_y": -11.54,
+    "the_cog_z": -64.79,
+    "the_offset_mm": 23.65,
+    "the_bg_mm": 32.59,
+    "the_new_bg_mm": 62.87,
+    "the_upright": true,
+    "the_heel_deg": 20.617
+   },
+   {
+    "the_azimuth_deg": 270.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -0.58,
+    "the_cog_y": -23.12,
+    "the_cog_z": -64.79,
+    "the_offset_mm": 23.13,
+    "the_bg_mm": 32.59,
+    "the_new_bg_mm": 62.87,
+    "the_upright": true,
+    "the_heel_deg": 20.202
+   },
+   {
+    "the_azimuth_deg": 330.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": 19.48,
+    "the_cog_y": -11.54,
+    "the_cog_z": -64.79,
+    "the_offset_mm": 22.65,
+    "the_bg_mm": 32.59,
+    "the_new_bg_mm": 62.87,
+    "the_upright": true,
+    "the_heel_deg": 19.81
+   }
+  ],
+  "v30_m3508": [
+   {
+    "the_azimuth_deg": 30.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": 17.63,
+    "the_cog_y": 10.53,
+    "the_cog_z": -63.11,
+    "the_offset_mm": 20.54,
+    "the_bg_mm": 27.53,
+    "the_new_bg_mm": 54.75,
+    "the_upright": true,
+    "the_heel_deg": 20.563
+   },
+   {
+    "the_azimuth_deg": 90.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -0.54,
+    "the_cog_y": 21.02,
+    "the_cog_z": -63.11,
+    "the_offset_mm": 21.03,
+    "the_bg_mm": 27.53,
+    "the_new_bg_mm": 54.75,
+    "the_upright": true,
+    "the_heel_deg": 21.014
+   },
+   {
+    "the_azimuth_deg": 150.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -18.71,
+    "the_cog_y": 10.53,
+    "the_cog_z": -63.11,
+    "the_offset_mm": 21.47,
+    "the_bg_mm": 27.53,
+    "the_new_bg_mm": 54.75,
+    "the_upright": true,
+    "the_heel_deg": 21.413
+   },
+   {
+    "the_azimuth_deg": 210.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -18.71,
+    "the_cog_y": -10.45,
+    "the_cog_z": -63.11,
+    "the_offset_mm": 21.43,
+    "the_bg_mm": 27.53,
+    "the_new_bg_mm": 54.75,
+    "the_upright": true,
+    "the_heel_deg": 21.375
+   },
+   {
+    "the_azimuth_deg": 270.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": -0.54,
+    "the_cog_y": -20.94,
+    "the_cog_z": -63.11,
+    "the_offset_mm": 20.95,
+    "the_bg_mm": 27.53,
+    "the_new_bg_mm": 54.75,
+    "the_upright": true,
+    "the_heel_deg": 20.936
+   },
+   {
+    "the_azimuth_deg": 330.0,
+    "the_bank_radius_mm": 145.0,
+    "the_bank_z_mm": -224.0,
+    "the_bank_g": 1855.8,
+    "the_cog_x": 17.63,
+    "the_cog_y": -10.45,
+    "the_cog_z": -63.11,
+    "the_offset_mm": 20.49,
+    "the_bg_mm": 27.53,
+    "the_new_bg_mm": 54.75,
+    "the_upright": true,
+    "the_heel_deg": 20.523
+   }
+  ]
+ },
+ "the_flips": false,
+ "the_control_ok": true,
+ "the_self_check": [
+  {
+   "the_check": "the azimuth moves the offset",
+   "the_pass": true
+  },
+  {
+   "the_check": "the zero-radius probe is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the separating distance is positive",
+   "the_pass": true
+  },
+  {
+   "the_check": "the wider-bank probe is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the planted negative BG is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the three terms add up to the total",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_body_l": 4.2802,
+    "the_arm_l": 2.6585,
+    "the_air_l": 5.2569,
+    "the_sum_l": 12.1956,
+    "the_total_l": 12.1956
+   }
+  },
+  {
+   "the_check": "the three terms add up to the total",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_body_l": 4.7621,
+    "the_arm_l": 2.6577,
+    "the_air_l": 6.0557,
+    "the_sum_l": 13.4755,
+    "the_total_l": 13.4755
+   }
+  },
+  {
+   "the_check": "the planted mixed-unit arm is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the arm's envelope is not empty",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_arm_l": 2.6585,
+    "the_budget_arm_l": 2.601874570353723
+   }
+  },
+  {
+   "the_check": "the arm's envelope is not empty",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_arm_l": 2.6577,
+    "the_budget_arm_l": 2.601874570353723
+   }
+  },
+  {
+   "the_check": "the planted empty arm is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the displacement gap is decomposed",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_measured_l": 12.1956,
+    "the_budget_l": 7.1706,
+    "the_gap_l": 5.025,
+    "the_terms": {
+     "the_budget_displaced_l": 7.170566315192037,
+     "the_budget_dry_g": 7463.74124247101,
+     "the_v29_machine_l": 7.318479770353723,
+     "the_v29_arm_l": 2.601874570353723,
+     "the_v29_pods_l": 0.5048052000000001,
+     "the_motor_l": 0.11290040006892324,
+     "the_bay_delta_l": -0.02297436249190629,
+     "the_cells_delta_l": -0.237839492738703,
+     "the_v29_body_l": 4.2118,
+     "the_arm_l": 2.601874570353723
+    },
+    "the_cad_terms": {
+     "the_body_l": 4.2802,
+     "the_arm_l": 2.6585,
+     "the_air_l": 5.2569
+    },
+    "the_pass": true
+   }
+  },
+  {
+   "the_check": "the displacement gap is decomposed",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_measured_l": 13.4755,
+    "the_budget_l": 7.1706,
+    "the_gap_l": 6.3049,
+    "the_terms": {
+     "the_budget_displaced_l": 7.170566315192037,
+     "the_budget_dry_g": 7463.74124247101,
+     "the_v29_machine_l": 7.318479770353723,
+     "the_v29_arm_l": 2.601874570353723,
+     "the_v29_pods_l": 0.5048052000000001,
+     "the_motor_l": 0.31740719999999994,
+     "the_bay_delta_l": -0.02297436249190629,
+     "the_cells_delta_l": -0.44234629266977976,
+     "the_v29_body_l": 4.2118,
+     "the_arm_l": 2.601874570353723
+    },
+    "the_cad_terms": {
+     "the_body_l": 4.7621,
+     "the_arm_l": 2.6577,
+     "the_air_l": 6.0557
+    },
+    "the_pass": true
+   }
+  },
+  {
+   "the_check": "the sealed air agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the sealed air agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the geometry agrees with the corrected budget",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_geometry_g": -885.1,
+    "the_budget_g": -1103.8,
+    "the_gap_g": 218.7,
+    "the_tolerance_g": 305.7
+   }
+  },
+  {
+   "the_check": "the two accounts agree on the sign",
+   "the_pass": true
+  },
+  {
+   "the_check": "the mean density is physically possible",
+   "the_pass": true
+  },
+  {
+   "the_check": "the geometry agrees with the corrected budget",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_geometry_g": -987.3,
+    "the_budget_g": -1082.2,
+    "the_gap_g": 94.9,
+    "the_tolerance_g": 305.7
+   }
+  },
+  {
+   "the_check": "the two accounts agree on the sign",
+   "the_pass": true
+  },
+  {
+   "the_check": "the mean density is physically possible",
+   "the_pass": true
+  },
+  {
+   "the_check": "the body union agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the body union agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the arm union agrees with the budget",
+   "the_pass": true
+  },
+  {
+   "the_check": "the arm union agrees with the budget",
+   "the_pass": true
+  }
+ ],
+ "the_regression": [
+  {
+   "the_check": "the azimuth moves the offset",
+   "the_pass": true
+  },
+  {
+   "the_check": "the zero-radius probe is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the separating distance is positive",
+   "the_pass": true
+  },
+  {
+   "the_check": "the wider-bank probe is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the planted negative BG is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the three terms add up to the total",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_body_l": 4.2802,
+    "the_arm_l": 2.6585,
+    "the_air_l": 5.2569,
+    "the_sum_l": 12.1956,
+    "the_total_l": 12.1956
+   }
+  },
+  {
+   "the_check": "the three terms add up to the total",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_body_l": 4.7621,
+    "the_arm_l": 2.6577,
+    "the_air_l": 6.0557,
+    "the_sum_l": 13.4755,
+    "the_total_l": 13.4755
+   }
+  },
+  {
+   "the_check": "the planted mixed-unit arm is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the arm's envelope is not empty",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_arm_l": 2.6585,
+    "the_budget_arm_l": 2.601874570353723
+   }
+  },
+  {
+   "the_check": "the arm's envelope is not empty",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_arm_l": 2.6577,
+    "the_budget_arm_l": 2.601874570353723
+   }
+  },
+  {
+   "the_check": "the planted empty arm is caught",
+   "the_pass": true
+  },
+  {
+   "the_check": "the displacement gap is decomposed",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_measured_l": 12.1956,
+    "the_budget_l": 7.1706,
+    "the_gap_l": 5.025,
+    "the_terms": {
+     "the_budget_displaced_l": 7.170566315192037,
+     "the_budget_dry_g": 7463.74124247101,
+     "the_v29_machine_l": 7.318479770353723,
+     "the_v29_arm_l": 2.601874570353723,
+     "the_v29_pods_l": 0.5048052000000001,
+     "the_motor_l": 0.11290040006892324,
+     "the_bay_delta_l": -0.02297436249190629,
+     "the_cells_delta_l": -0.237839492738703,
+     "the_v29_body_l": 4.2118,
+     "the_arm_l": 2.601874570353723
+    },
+    "the_cad_terms": {
+     "the_body_l": 4.2802,
+     "the_arm_l": 2.6585,
+     "the_air_l": 5.2569
+    },
+    "the_pass": true
+   }
+  },
+  {
+   "the_check": "the displacement gap is decomposed",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_measured_l": 13.4755,
+    "the_budget_l": 7.1706,
+    "the_gap_l": 6.3049,
+    "the_terms": {
+     "the_budget_displaced_l": 7.170566315192037,
+     "the_budget_dry_g": 7463.74124247101,
+     "the_v29_machine_l": 7.318479770353723,
+     "the_v29_arm_l": 2.601874570353723,
+     "the_v29_pods_l": 0.5048052000000001,
+     "the_motor_l": 0.31740719999999994,
+     "the_bay_delta_l": -0.02297436249190629,
+     "the_cells_delta_l": -0.44234629266977976,
+     "the_v29_body_l": 4.2118,
+     "the_arm_l": 2.601874570353723
+    },
+    "the_cad_terms": {
+     "the_body_l": 4.7621,
+     "the_arm_l": 2.6577,
+     "the_air_l": 6.0557
+    },
+    "the_pass": true
+   }
+  },
+  {
+   "the_check": "the sealed air agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the sealed air agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the geometry agrees with the corrected budget",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v27",
+    "the_geometry_g": -885.1,
+    "the_budget_g": -1103.8,
+    "the_gap_g": 218.7,
+    "the_tolerance_g": 305.7
+   }
+  },
+  {
+   "the_check": "the two accounts agree on the sign",
+   "the_pass": true
+  },
+  {
+   "the_check": "the mean density is physically possible",
+   "the_pass": true
+  },
+  {
+   "the_check": "the geometry agrees with the corrected budget",
+   "the_pass": true,
+   "the_detail": {
+    "the_candidate": "v30_m3508",
+    "the_geometry_g": -987.3,
+    "the_budget_g": -1082.2,
+    "the_gap_g": 94.9,
+    "the_tolerance_g": 305.7
+   }
+  },
+  {
+   "the_check": "the two accounts agree on the sign",
+   "the_pass": true
+  },
+  {
+   "the_check": "the mean density is physically possible",
+   "the_pass": true
+  },
+  {
+   "the_check": "the body union agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the body union agrees with the trim",
+   "the_pass": true
+  },
+  {
+   "the_check": "the arm union agrees with the budget",
+   "the_pass": true
+  },
+  {
+   "the_check": "the arm union agrees with the budget",
+   "the_pass": true
+  }
+ ],
+ "the_ok": true,
+ "the_n_checks": 25,
+ "the_n_failures": 0
+}

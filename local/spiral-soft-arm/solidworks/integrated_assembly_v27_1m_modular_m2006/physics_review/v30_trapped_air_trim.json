@@ -20,5 +20,6 @@
       "the_delta_buoyancy_kg": 5.3879
     }
   },
-  "the_control_ok": false
+  "the_control_ok": true,
+  "the_budget_ok": false
 }
