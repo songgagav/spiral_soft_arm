@@ -17,13 +17,9 @@
   "14 the modular parts' installability",
   "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing",
-  "19 the arm's own weight does not break the core",
   "20 every drum that CAN hold the web and the 3 mm shell is hollow",
   "21 the delivered files are not a stale export",
   "22 every hollow drum is hollow to the full span its bore allows",
-  "23 the delivered core is the current law's core",
-  "24 the current over the whole travel, at low speed",
-  "25 the cable's friction, measured end to end",
   "26 the cover survives every attitude",
   "27 the cover panels fit the print bed",
   "28 the cover's depth and its pressure",
@@ -35,24 +31,31 @@
   "35 the core's stress, with the gravity on it",
   "37 the eighth leak is settled",
   "38 the core's strength on the delivered step",
-  "39 the drive's efficiency, end to end",
   "40 the delivered drums against the rebuilt ones",
   "41 the printed wall's thread",
-  "42 the arm's withdrawal prerequisites",
   "43 the electronics bay's service path",
   "44 the port's cord section",
   "46 which drive module the first product ships",
+  "the cover's rail carries the panels",
+  "the cover's dovetail locks",
+  "the cover's rail's section",
   "the cover's rail's geometry",
   "the seam plan",
+  "the split joint",
   "the top plate's seam",
   "the top plate's holes",
   "the boss's depth",
+  "the boss against the wall",
+  "the blind tap",
+  "the screw's path",
   "the screw's reach",
   "the printed wall's nut",
   "the offset sweep",
   "the offset sweep on the v30",
+  "the ray reconcile",
   "the radial intervals",
   "the ring's tension",
+  "the wet/dry boundary",
   "the O-ring's form",
   "the sealing kit's trim",
   "the motor chamber's redesign",
@@ -65,6 +68,7 @@
   "the first product's hollowness",
   "the M2006's mount",
   "the motor's phase",
+  "the ballast's pocket",
   "the ballast's sweep",
   "the printable base"
  ],
@@ -73,6 +77,36 @@
    "the_check": "1c every hole can hold an M3 receiver",
    "the_artefact": "v30_fastener_receiver_v27.json",
    "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
+  },
+  {
+   "the_check": "19 the arm's own weight does not break the core",
+   "the_artefact": "v30_eng_weight.json",
+   "the_why": "the script reads v30_eng_cable.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "23 the delivered core is the current law's core",
+   "the_artefact": "v30_eng_core_fit.json",
+   "the_why": "the script reads v30_eng_cable.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "24 the current over the whole travel, at low speed",
+   "the_artefact": "v30_eng_travel_current.json",
+   "the_why": "the script reads v30_eng_drive.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "25 the cable's friction, measured end to end",
+   "the_artefact": "v30_eng_cable_friction.json",
+   "the_why": "the script reads v30_eng_drive.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "39 the drive's efficiency, end to end",
+   "the_artefact": "v30_eng_efficiency.json",
+   "the_why": "the script reads v30_eng_drive.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "42 the arm's withdrawal prerequisites",
+   "the_artefact": "v30_arm_withdrawal_v27.json",
+   "the_why": "the script reads generate_v27_assembly.py (STALE), v30_sealing_kit.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
   },
   {
    "the_check": "45 the seal's drag, dry and wet",
@@ -85,59 +119,9 @@
    "the_why": "the control fired, but the check found 2 problem(s): at the diagnostic's own mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20"
   },
   {
-   "the_check": "the cover's rail carries the panels",
-   "the_artefact": "v30_rail_backing.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the cover's dovetail locks",
-   "the_artefact": "v30_rail_dovetail.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the cover's rail's section",
-   "the_artefact": "v30_rail_section.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the split joint",
-   "the_artefact": "v30_split_joint.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the boss against the wall",
-   "the_artefact": "v30_boss_wall_overlap.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the blind tap",
-   "the_artefact": "v30_blind_tap.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the screw's path",
-   "the_artefact": "v30_screw_path.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the ray reconcile",
-   "the_artefact": "v30_ray_reconcile.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the wet/dry boundary",
-   "the_artefact": "v30_wet_dry_boundary.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
-   "the_check": "the ballast's pocket",
-   "the_artefact": "v30_ballast_pocket.json",
-   "the_why": "the artefact is older than the script that wrote it, so it does not measure what the script now measures"
-  },
-  {
    "the_check": "the contract audit",
    "the_artefact": "v30_contract_audit.json",
-   "the_why": "the control fired, but the check found 2 problem(s): 28 check(s) build their geometry from the default contract; 2 check(s) carry a hardcoded v27 wall radius"
+   "the_why": "the control fired, but the check found 2 problem(s): 20 check(s) build their geometry from the default contract; 2 check(s) carry a hardcoded v27 wall radius"
   }
  ],
  "the_voided": [

@@ -53,7 +53,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
-import model_contract as mct  # noqa: E402
+import model_contract as mct
+import v30_cover_positions  # noqa: E402  # noqa: E402
 import root_cover  # noqa: E402
 
 #: THE **CHAMBER **WALL's **RADII**, mm *** *** *** *** ***.
@@ -111,7 +112,7 @@ def main() -> int:
     print("  z %.1f .. %.1f" % (box.zmin, box.zmax))
     print()
 
-    bosses = cover.nut_bosses
+    bosses = v30_cover_positions.the_positions(cover)
     by_row: dict[float, list[dict[str, Any]]] = {}
     for boss in bosses:
         by_row.setdefault(boss["the_row_z_mm"], []).append(boss)
@@ -220,6 +221,14 @@ def main() -> int:
     # the panel's material along the axis, from the boss's own report
     panel_material = 0.0
     for boss in bosses:
+        # *** AND **ONLY **THE **ROWS **THAT **HAVE **A **SEAT **BOSS** *** **-- **THE
+        # *** **v30's **WALL-SIDE **ROWS **HAVE **NO **BOSS**, *** **BECAUSE
+        # *** **THEIR **NUT **SITS **ON **THE **CHAMBER **WALL's **INNER **FACE**,
+        # *** **AND **THEY **CARRY **NO **PANEL's **MATERIAL **ALONG **THE
+        # *** **AXIS** *** **-- **AND **THIS **CHECK's **LAW **IS **ABOUT **THE
+        # *** **BLIND **TAP **IN **THE **PANEL's **OWN **BOSS** *** *** *** *** ***.
+        if "the_inner_face_t_mm" not in boss:
+            continue
         if boss["the_row_z_mm"] in THE_TAPPED_ROWS:
             panel_material = max(panel_material,
                                  boss["the_inner_face_t_mm"])

@@ -37,7 +37,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
-import model_contract as mct  # noqa: E402
+import model_contract as mct
+import v30_cover_positions  # noqa: E402  # noqa: E402
 import root_cover  # noqa: E402
 
 THE_ROWS = (-84.0, -76.0)
@@ -92,7 +93,7 @@ def main() -> int:
     import generate_v27_assembly as gen
     assembly = gen.build_v27_assembly(contract).components
 
-    bosses = cover.nut_bosses
+    bosses = v30_cover_positions.the_positions(cover)
     by_row: dict[float, list[dict[str, Any]]] = {}
     for boss in bosses:
         by_row.setdefault(boss["the_row_z_mm"], []).append(boss)
