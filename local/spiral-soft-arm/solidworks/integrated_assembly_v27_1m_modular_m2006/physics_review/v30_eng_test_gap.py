@@ -211,8 +211,24 @@ def main() -> int:
             mark = "VOID (superseded)"
             voided.append((label, THE_VOID[label]))
         elif state.get("the_exists") and state.get("the_control_ok") is True:
-            mark = "PASSING"
-            covered.append(label)
+            # *** AND **A **STALE **ARTEFACT **IS **NOT **A **PASS** *** **-- **SO
+            # *** **THE **ARTEFACT **MUST **BE **NEWER **THAN **THE **SCRIPT
+            # *** **THAT **WROTE **IT** *** *** *** *** ***.
+            stale = False
+            if producer:
+                producer_path = HERE / (producer + ".py")
+                if producer_path.exists():
+                    stale = (state.get("the_mtime", 0)
+                             < producer_path.stat().st_mtime)
+            if stale:
+                mark = "STALE (the producer is newer)"
+                gaps.append((label, name,
+                             "the artefact is older than the script that "
+                             "wrote it, so it does not measure what the "
+                             "script now measures"))
+            else:
+                mark = "PASSING"
+                covered.append(label)
         elif state.get("the_exists") and state.get("the_control_ok") is False:
             mark = "FAILING"
             gaps.append((label, name, "its own control says FAIL"))
