@@ -60,6 +60,24 @@ THE_PARTS = [
 ]
 
 
+def the_current_law_hollow(lay) -> int:
+    """THE **NUMBER **OF **DRUMS **THE **REPO's **CURRENT **LAWS **ADMIT **A
+    *** **CAVITY **IN** *** *** *** *** ***.
+
+    *** AND **IT **IS **THE **REPO's **OWN **LAW**: *** **`_v29_cad.the_cavity`**
+    *** **-- **THE **THREE **GATES**, *** **AND **THE **SPAN** *** *** *** *** ***.
+    """
+    import _v29_cad as cad
+    count = 0
+    for j in range(lay.unit_count):
+        try:
+            if cad.the_cavity(lay, j) is not None:
+                count += 1
+        except Exception:
+            pass
+    return count
+
+
 def the_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -240,8 +258,34 @@ def main() -> int:
         "文件,字节,SHA256\n" + "".join(
             "%s,%d,%s\n" % (row["the_file"], row["the_bytes"], row["the_sha256"])
             for row in files), encoding="utf-8")
+    # *** AND **THE **DELIVERY's **OWN **STATUS, *** **WRITTEN **INTO **THE
+    # *** **MANIFEST **AND **NOT **LEFT **TO **THE **READER** *** *** *** *** ***.
+    import v29_arm
+    lay = v29_arm.solve(verbose=False)
+    provenance = json.loads((HERE / "v30_eng_provenance.json")
+                             .read_text(encoding="utf-8"))
+    restated = json.loads((HERE / "v30_eng_restated.json")
+                           .read_text(encoding="utf-8"))
+    the_status = {
+        "the_exported_on": "2026-11-25",
+        "the_bore_law_fixed_on": "2026-12-03",
+        "the_bore_law_fix_commit": provenance["the_bore_fix_commit"],
+        "the_stale_units": provenance["the_stale_units"],
+        "the_restated_law_passes": "%d of %d" % (restated["the_good"],
+                                                 len(restated["the_rows"])),
+        # *** AND **THE **CURRENT **LAW's **OWN **COUNT**, *** **COMPUTED
+        # *** **HERE **RATHER **THAN **COPIED **FROM **THE **DELIVERED
+        # *** **FILES' **OWN **BORE** *** *** *** *** ***.
+        "the_state": ("SELF-CONSISTENT UNDER ITS OWN BORE LAW, AND STALE "
+                      "AGAINST THE REPO's CURRENT ONE. IT IS PRINTABLE AS "
+                      "IT STANDS; A RE-EXPORT UNDER THE CURRENT LAW WOULD "
+                      "HOLLOW %d OF 42 INSTEAD OF %d."
+                      % (the_current_law_hollow(lay),
+                         provenance["the_hollow"])),
+    }
     (DELIVERY / "交付清单.json").write_text(
         json.dumps({"the_parts": manifest, "the_files": files,
+                    "the_status": the_status,
                     "the_control_ok": True}, indent=1, ensure_ascii=False),
         encoding="utf-8")
 

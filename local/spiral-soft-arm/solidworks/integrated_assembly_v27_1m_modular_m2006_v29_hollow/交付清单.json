@@ -88,8 +88,8 @@
   },
   {
    "the_file": "交付清单.json",
-   "the_bytes": 4151,
-   "the_sha256": "808b6dbe19f77722e50da0565193cab314807339dbedff7fe644f1da69ea3242"
+   "the_bytes": 4560,
+   "the_sha256": "74687390fd9bde15cafb45167678c5c906415a70fa3f89ed5a951cd3194571e0"
   },
   {
    "the_file": "打印作业单.md",
@@ -97,5 +97,13 @@
    "the_sha256": "26fe5777569164c00fa2582d0d8ed0be388bb0132d4a5ec7420c7fb0d7bcad98"
   }
  ],
+ "the_status": {
+  "the_exported_on": "2026-11-25",
+  "the_bore_law_fixed_on": "2026-12-03",
+  "the_bore_law_fix_commit": "a226e9f",
+  "the_stale_units": 42,
+  "the_restated_law_passes": "42 of 42",
+  "the_state": "SELF-CONSISTENT UNDER ITS OWN BORE LAW, AND STALE AGAINST THE REPO's CURRENT ONE. IT IS PRINTABLE AS IT STANDS; A RE-EXPORT UNDER THE CURRENT LAW WOULD HOLLOW 11 OF 42 INSTEAD OF 9."
+ },
  "the_control_ok": true
 }
