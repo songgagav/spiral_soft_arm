@@ -420,11 +420,52 @@ def the_state(path: Path) -> dict:
     # *** **VERDICT **AS **`the_control_fired`**, *** **AND **THAT **IS
     # *** **THE **FLAG **THAT **MEANS **WHAT **THE **TRACKER **WANTS** *** *** *** *** ***.
     for key in ("the_control_fired", "the_control_ok", "the_ok", "ok",
-                "the_verdict_ok"):
+                "the_verdict_ok", "the_verdict_control_ok"):
         if key in data:
             state["the_control_ok"] = data[key]
             state["the_control_key"] = key
             break
+    # *** AND **THE **ARTEFACTS **DO **NOT **AGREE **ON **THE **KEY's **NAME**,
+    # *** **AND **THE **TRACKER **WAS **READING **NONE **OF **THE **ODD
+    # *** **ONES** *** **-- **SO **A **CHECK **WITH **A **PERFECTLY **GOOD
+    # *** **NEGATIVE **CONTROL **LOOKED **LIKE **IT **HAD **NONE** *** *** *** *** ***.
+    # *** AND **THE **ODD **ONES **CARRY **THE **CONTROL **INSIDE **A **BLOCK**
+    # *** **OF **NAMED **FLAGS**, *** **SO **THE **BLOCK's **OWN **`the_ok`**
+    # *** **IS **THE **CONTROL's **RESULT** *** *** *** *** ***.
+    if "the_control_ok" not in state:
+        block = data.get("the_negative_control")
+        if isinstance(block, dict) and "the_ok" in block:
+            state["the_control_ok"] = bool(block["the_ok"])
+            state["the_control_key"] = "the_negative_control.the_ok"
+        else:
+            # *** AND **THE **NAMED **FLAGS **WITHOUT **A **BLOCK**: *** **EVERY
+            # *** **ONE **OF **THEM **MUST **BE **TRUE**, *** **AND **IF **THERE
+            # *** **IS **NONE **AT **ALL**, *** **THEN **THERE **IS **NO
+            # *** **CONTROL** *** *** *** *** ***.
+            named = [v for k, v in data.items()
+                     if k.startswith("the_negative_control")
+                     and isinstance(v, bool)]
+            if named:
+                state["the_control_ok"] = all(named)
+                state["the_control_key"] = "the_negative_control*"
+            elif "the_negative_control" in data:
+                state["the_control_ok"] = bool(data["the_negative_control"])
+                state["the_control_key"] = "the_negative_control"
+    # *** AND **AND **ONE **MORE **THING: *** **A **NEGATIVE **CONTROL **THAT
+    # *** **REPORTS **FALSE **MAY **BE **THE **CONTROL **FIRING** *** **-- **THE
+    # *** **COMPOUND **ENVELOPE **MUST **NOT **FIT **THE **BED**, *** **AND **A
+    # *** **SMALL **BED **MUST **REJECT **EVERY **PANEL** *** **-- **SO **THE
+    # *** **TRACKER **MUST **NOT **READ **A **FALSE **NEGATIVE **CONTROL **AS
+    # *** **"THE **CONTROL **DID **NOT **FIRE"** *** *** *** *** ***.
+    # *** AND **SO **A **CHECK **THAT **CARRIES **A **NEGATIVE **CONTROL **AT
+    # *** **ALL **IS **NOT **A **CHECK **WITHOUT **ONE** *** **-- **IT **IS **A
+    # *** **CHECK **WHOSE **CONTROL **THE **TRACKER **CANNOT **INTERPRET**,
+    # *** **AND **THAT **MUST **BE **SAID **OUT **LOUD** *** *** *** *** ***.
+    if "the_control_ok" not in state:
+        state["the_control_ok"] = None
+        state["the_control_key"] = None
+        state["the_control_unreadable"] = any(
+            k.startswith("the_negative_control") for k in data)
     # *** AND **THE **CONTROL **IS **NOT **THE **VERDICT**: *** **A
     # *** **CONTROL **THAT **FIRED **IS **A **GOOD **CONTROL** *** **-- **IT
     # *** **PROVES **THE **RULE **CAN **CATCH **A **DEFECT** *** **-- **AND
@@ -535,7 +576,16 @@ def main() -> int:
             gaps.append((label, name, "its own control says FAIL"))
         elif state.get("the_exists"):
             mark = "NO CONTROL"
-            gaps.append((label, name, "it has no control flag to read"))
+            if state.get("the_control_unreadable"):
+                mark = "UNREADABLE CONTROL"
+                gaps.append((label, name,
+                             "it CARRIES a negative control, but the "
+                             "tracker cannot tell whether it fired -- a "
+                             "negative control that REPORTS FALSE may BE "
+                             "the control firing, so this is reported "
+                             "rather than passed"))
+            else:
+                gaps.append((label, name, "it has no control flag to read"))
         else:
             mark = "MISSING"
             gaps.append((label, name, "there is no artefact at all"))
