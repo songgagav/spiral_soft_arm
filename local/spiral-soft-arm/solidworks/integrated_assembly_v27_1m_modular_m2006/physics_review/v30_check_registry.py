@@ -57,6 +57,15 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     ("the top plate's holes",
      "every hole in the top plate",
      "v30_top_plate_holes.json", "v30_top_plate_holes"),
+    # *** AND **THE **DELIVERED **STEP**, *** **WHICH **IS **WHAT **GETS
+    # *** **PRINTED **AND **WHAT **EVERY **MEASUREMENT **READS** *** **-- **AND
+    # *** **THE **OLD **ONE **ON **DISK **IS **A **DIFFERENT **MACHINE** *** *** *** *** ***.
+    ("the delivered step is the machine that ships",
+     "every part of the v30 against the solids in the delivered STEP",
+     "v30_delivered_step.json", "v30_delivered_step"),
+    ("the step is exported from the machine that ships",
+     "the STEP written from the current assembly, and read back",
+     "v30_export_step.json", "v30_export_step"),
     ("the boss's depth",
      "each boss's depth against the nut it holds",
      "v30_boss_depth.json", "v30_boss_depth"),

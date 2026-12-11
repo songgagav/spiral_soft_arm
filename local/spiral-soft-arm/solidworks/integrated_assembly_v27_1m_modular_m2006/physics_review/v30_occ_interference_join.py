@@ -27,6 +27,13 @@ sys.path.insert(0, str(HERE.parent))
 
 import cadquery as cq  # noqa: E402
 
+#: *** AND **THE **STEP **IS **THE **ONE **OF **THE **MACHINE **THAT
+#: *** **SHIPS**, *** **AND **IT **IS **NAMED **AFTER **THE **CONTRACT's
+#: *** **OWN **SUFFIX** *** **-- **AND **THE **OLD **`SpiRobs_1000mm模块化总装.step`**
+#: *** **IS **A **DIFFERENT **MACHINE**, *** **EXPORTED **ON **12-08**, *** **AND
+#: *** **ITS **TWELVE **COVER **PANELS **ARE **NOT **THE **v30's** *** *** *** *** ***.
+from v30_step_matching import the_live_step  # noqa: E402
+
 
 def _the_signature(shape):
     """The volume and the centre of mass, which together identify a part."""
@@ -68,7 +75,7 @@ def _the_named_parts():
 
 
 def main() -> int:
-    step = (HERE.parent / "SpiRobs_1000mm模块化总装.step").resolve()
+    step = the_live_step().resolve()
     if not step.exists():
         print("THE STEP FILE DOES NOT EXIST: %s" % step)
         return 1
