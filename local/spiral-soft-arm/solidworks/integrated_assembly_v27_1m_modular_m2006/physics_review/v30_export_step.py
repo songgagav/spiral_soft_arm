@@ -107,6 +107,31 @@ def main() -> int:
         exportType="STEP",
         opt={"write_pcurves": False, "precision_mode": 0})
 
+    # *** AND **THE **STEP **CARRIES **THE **CANDIDATE's **ID **IN **ITS
+    # *** **HEADER**, *** **BECAUSE **A **STAMP **THAT **DISAGREES **WITH
+    # *** **THE **GEOMETRY **IS **WORSE **THAN **NO **STAMP** *** **-- **AND
+    # *** **THE **FILE's **NAME **ALONE **IS **NOT **IN **THE **FILE** *** **-- **AND
+    # *** **A **FILE **THAT **IS **RENAMED **CARRIES **NO **EVIDENCE **OF
+    # *** **WHAT **IT **IS** *** *** *** *** ***.
+    _stamp = contract.candidate_id
+    _text = target.read_text(encoding="utf-8", errors="replace")
+    # *** AND **THE **HEADER's **SPELLING **HAS **A **SPACE **IN **IT** *** **--
+    # *** **"Open **CASCADE **Shape **Model"** *** **AND **THE **FIRST **VERSION
+    # *** **LOOKED **FOR **"OpenCASCADE"** *** **AND **SO **IT **MATCHED
+    # *** **NOTHING** *** *** *** *** ***.
+    # *** AND **THE **PRODUCT's **NAME **IS **OCC's **OWN**, *** **SO **IT **IS
+    # *** **NOT **REPLACED** *** **-- **AND **THE **STAMP **GOES **IN **THE
+    # *** **FILE_NAME, **WHICH **IS **WHAT **A **READER **OPENS** *** *** *** *** ***.
+    _text = _text.replace("FILE_NAME('Open CASCADE Shape Model'",
+                          "FILE_NAME('%s'" % _stamp)
+    if _stamp not in _text:
+        raise RuntimeError(
+            "*** THE **STEP **HEADER **DID **NOT **TAKE **THE **STAMP **'%s' "
+            "*** **AND **A **FILE **WITHOUT **THE **CANDIDATE's **ID **IN **IT "
+            "*** **CARRIES **NO **EVIDENCE **OF **WHAT **IT **IS** *** *** *** *** ***."
+            % _stamp)
+    target.write_text(_text, encoding="utf-8")
+
     print("  written: %s (%.1f MB)"
           % (target.name, target.stat().st_size / 1.0e6))
     print()
