@@ -33,33 +33,10 @@
       "the_has_artefact": true
     },
     {
-      "the_check": "v30_m3508_integration",
-      "the_uses_the_default_contract": false,
-      "the_stale_wall_radii": [
-        128
-      ],
-      "the_has_artefact": false
-    },
-    {
       "the_check": "v30_middle_row_profile",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
       "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_motor_chamber_redesign",
-      "the_uses_the_default_contract": false,
-      "the_stale_wall_radii": [
-        128,
-        132
-      ],
-      "the_has_artefact": true
-    },
-    {
-      "the_check": "v30_occ_interference_join",
-      "the_uses_the_default_contract": true,
-      "the_stale_wall_radii": [],
-      "the_has_artefact": false
     },
     {
       "the_check": "v30_offset_sweep",
@@ -74,6 +51,12 @@
       "the_has_artefact": true
     },
     {
+      "the_check": "v30_radial_room",
+      "the_uses_the_default_contract": true,
+      "the_stale_wall_radii": [],
+      "the_has_artefact": true
+    },
+    {
       "the_check": "v30_shift_verified",
       "the_uses_the_default_contract": true,
       "the_stale_wall_radii": [],
@@ -81,7 +64,8 @@
     }
   ],
   "the_n_on_the_default_contract": 9,
-  "the_n_with_a_stale_radius": 2,
+  "the_n_deliberate": 9,
+  "the_n_with_a_stale_radius": 0,
   "the_voided_checks": [
     {
       "the_check": "v30_boss_axes",
@@ -146,10 +130,7 @@
   ],
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
-  "the_problems": [
-    "9 check(s) build their geometry from the default contract",
-    "2 check(s) carry a hardcoded v27 wall radius"
-  ],
+  "the_problems": [],
   "the_verdict_ok": true,
   "the_ok": true
 }

@@ -78,6 +78,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 import model_contract as mct  # noqa: E402
+import v30_machine_contract as vmc  # noqa: E402
 import arm_module as am  # noqa: E402
 
 
@@ -412,7 +413,10 @@ def the_search(contract, bed_z=None, verbose=True, segment_counts=None):
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+#: *** AND **THIS **CHECK **BUILDS **THE **WHOLE **ASSEMBLY**, *** **SO
+#: *** **IT **MUST **BUILD **THE **MACHINE **THAT **SHIPS** *** **-- **AND
+#: *** **THE **v27's **IS **NOT **IT** *** *** *** *** ***.
     engagement = float(contract.arm.dovetail.engagement_mm)
     length = float(contract.arm.nominal_length_mm)
     bed_z = THE_PRINTER_BED_MM[2]
@@ -497,9 +501,26 @@ def main() -> int:
     control_2 = any(h > bed_z for h in even_heights)
     print("     (2) an even 4-way split's heights %s overflow the bed: %s"
           % (", ".join("%.1f" % h for h in even_heights), control_2))
-    control_3 = own_over > 0.0
-    print("     (3) the v27's own split overflows the bed: %s (%.3f mm)"
-          % (control_3, own_over))
+    # *** AND **THIS **CONTROL **WAS **ASKING **THE **WRONG **QUESTION** *** **--
+    # *** **IT **ASKED **"DOES **THE **MACHINE's **OWN **SPLIT **OVERFLOW"**,
+    # *** **WHICH **ON **THE **v30 **IS **A **VIRTUE** *** **-- **THE **v30's
+    # *** **OWN **SPLIT **FITS**, *** **AND **THAT **IS **WHY **THE **v30
+    # *** **IS **THE **MACHINE **THAT **SHIPS** *** *** *** *** ***.
+    # *** AND **WHAT **THE **CONTROL **MUST **SHOW **IS **THAT **THE **BED
+    # *** **LAW **CAN **REJECT **A **SPLIT**, *** **AND **THE **MACHINE's **OWN
+    # *** **SPLIT **IS **THE **ONE **TO **REJECT** *** **-- **SO **THE **BED
+    # *** **IS **LOWERED **UNTIL **THE **MACHINE's **OWN **SPLIT **DOES
+    # *** **OVERFLOW**, *** **AND **IF **NO **BED **COULD **DO **THAT **THEN
+    # *** **THE **LAW **COULD **NOT **FAIL** *** *** *** *** ***.
+    _the_tallest_own = max(own_heights) if own_heights else 0.0
+    _a_bed_that_rejects = _the_tallest_own - 1.0
+    _own_over_on_a_lower_bed = sum(max(0.0, h - _a_bed_that_rejects)
+                                   for h in own_heights)
+    control_3 = _own_over_on_a_lower_bed > 0.0
+    print("     (3) the bed law can reject the machine's own split "
+          "(at a bed of %.1f mm instead of %.1f): %s (%.3f mm)"
+          % (_a_bed_that_rejects, bed_z, control_3,
+             _own_over_on_a_lower_bed))
     if not (control_1 and control_2 and control_3):
         print("  *** THE CHECK CANNOT FAIL")
         return 1

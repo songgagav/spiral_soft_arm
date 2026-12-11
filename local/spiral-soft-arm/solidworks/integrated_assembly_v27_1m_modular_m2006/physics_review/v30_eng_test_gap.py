@@ -216,7 +216,7 @@ THE_CHECKS = [
      ["v30_self_tapper.json"], "v30_self_tapper"),
     ("42 the arm's withdrawal prerequisites",
      "what must be true before the arm can be taken out, per candidate",
-     ["v30_arm_withdrawal_v27.json"], "v30_arm_withdrawal"),
+     ["v30_arm_withdrawal_v30_m3508.json"], "v30_arm_withdrawal"),
     ("43 the electronics bay's service path",
      "what has to come off, and in what order, to reach the electronics",
      ["v30_electronics_service.json"], "v30_electronics_service"),

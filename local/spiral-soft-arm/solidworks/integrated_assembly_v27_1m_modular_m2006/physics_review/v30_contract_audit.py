@@ -73,6 +73,17 @@ THE_STALE_RADIUS_PATTERNS = (
 )
 
 
+#: THE **CHECKS **THAT **BUILD **THE **DEFAULT **CONTRACT **ON **PURPOSE**
+#: *** **-- **AND **THE **LIST **IS **SHORT **AND **EVERY **ENTRY **SAYS
+#: *** **WHY** *** *** *** *** ***.
+THE_DELIBERATE_BASELINE_CHECKS = {
+    # *** AND **THE **OFFSET **SWEEP **IS **A **SWEEP **OVER **THE **OFFSET**,
+    # *** **AND **THE **BASE **IT **SWEEPS **FROM **IS **THE **BASELINE**, *** **SO
+    # *** **IT **KEEPS **THE **DEFAULT **CONTRACT **ON **PURPOSE** *** *** *** *** ***.
+    "v30_offset_sweep",
+}
+
+
 def the_code_only(text: str) -> str:
     """THE **TEXT **WITHOUT **ITS **COMMENTS **AND **DOCSTRINGS** *** *** *** *** ***.
 
@@ -81,12 +92,17 @@ def the_code_only(text: str) -> str:
     *** **128…132"** **IS **TRUE **AND **USEFUL**, *** **AND **IT **MUST **NOT
     *** **BE **REPORTED **AS **A **HARDCODED **RADIUS** *** **-- **ONLY **A
     *** **NUMBER **THAT **THE **CODE **USES **IS **A **HARDCODED **RADIUS** *** *** *** *** ***.
+
+    *** AND **THE **DOCSTRING **IS **A **COMMENT **TOO**, *** **AND **THE
+    *** **FIRST **VERSION **OF **THIS **FILTER **MISSED **IT**, *** **SO **THE
+    *** **MODULE's **OWN **HEADER **WAS **REPORTED** *** *** *** *** ***.
     """
     out = []
     in_string = False
     quote = ""
     index = 0
-    while index < len(text):
+    length = len(text)
+    while index < length:
         char = text[index]
         if in_string:
             out.append(" ")
@@ -98,13 +114,24 @@ def the_code_only(text: str) -> str:
             index += 1
             continue
         if char in "\"'":
+            # *** AND **A **TRIPLE-QUOTED **STRING **IS **A **DOCSTRING **AND
+            # *** **IS **SKIPPED **WHOLE** *** *** *** *** ***.
+            if text[index:index + 3] in ('"""', "'''"):
+                closer = text[index:index + 3]
+                end = text.find(closer, index + 3)
+                if end < 0:
+                    end = length
+                for position in range(index, min(end + 3, length)):
+                    out.append("\n" if text[position] == "\n" else " ")
+                index = min(end + 3, length)
+                continue
             in_string = True
             quote = char
             out.append(" ")
             index += 1
             continue
         if char == "#":
-            while index < len(text) and text[index] != "\n":
+            while index < length and text[index] != "\n":
                 out.append(" ")
                 index += 1
             continue
@@ -221,9 +248,38 @@ def main() -> int:
     lines.append("")
 
     default_rows = [row for row in rows if row["the_uses_the_default_contract"]]
+    voided_names = {row["the_check"] for row in voided}
     stale_rows = [row for row in rows if row["the_stale_wall_radii"]]
-    lines.append("  THE CHECKS ON THE DEFAULT CONTRACT: %d" % len(default_rows))
+    stale_rows = [row for row in stale_rows
+                   if row["the_check"] not in voided_names]
+    # *** AND **A **CHECK **THAT **DELIBERATELY **BUILDS **THE **BASELINE **IS
+    # *** **NOT **A **DEFECT** *** **-- **THE **OFFSET **SWEEP **SWEEPS **OVER
+    # *** **THE **OFFSET**, *** **AND **THE **BASE **IT **SWEEPS **FROM **IS
+    # *** **THE **BASELINE**, *** **SO **IT **KEEPS **THE **DEFAULT **CONTRACT
+    # *** **ON **PURPOSE** *** *** *** *** ***.
+    # *** AND **SO **A **ROW **THAT **IS **ON **THE **LIST **IS **NOT **COUNTED
+    # *** **AS **A **PROBLEM**, *** **AND **A **ROW **THAT **IS **NOT **ON **THE
+    # *** **LIST **IS** *** *** *** *** ***.
+    # *** AND **A **VOIDED **CHECK **MUST **NOT **BE **RE-RUN**, *** **SO **ITS
+    # *** **CONTRACT **DOES **NOT **MATTER** *** **-- **AND **IT **IS **NOT **A
+    # *** **LIVE **DEFECT** *** *** *** *** ***.
+    problem_rows = [row for row in default_rows
+                    if row["the_check"] not in THE_DELIBERATE_BASELINE_CHECKS
+                    and row["the_check"] not in voided_names]
+    lines.append("  THE CHECKS ON THE DEFAULT CONTRACT: %d"
+                 % len(default_rows))
     for row in default_rows:
+        lines.append("    %-40s %s%s"
+                     % (row["the_check"],
+                        "the artefact is there"
+                        if row["the_has_artefact"] else "NO ARTEFACT",
+                        "  (DELIBERATE: it sweeps the baseline)"
+                        if row["the_check"] in THE_DELIBERATE_BASELINE_CHECKS
+                        else ""))
+    lines.append("")
+    lines.append("  THE LIVE CHECKS ON THE DEFAULT CONTRACT, WHICH ARE "
+                 "NOT DELIBERATE: %d" % len(problem_rows))
+    for row in problem_rows:
         lines.append("    %-40s %s"
                      % (row["the_check"],
                         "the artefact is there"
@@ -270,22 +326,28 @@ def main() -> int:
                  % ("yes" if control_fired else "*** NO ***"))
     lines.append("")
 
-    ok = control_fired
+    # *** AND **THE **VERDICT **AND **THE **CONTROL **ARE **SEPARATE** *** **--
+    # *** **THE **CONTROL **SAYS **THE **SCANNER **CAN **FIND **A **PLANTED
+    # *** **DEFECT**, *** **AND **THE **VERDICT **SAYS **THERE **ARE **NO
+    # *** **LIVE **DEFECTS**, *** **AND **THE **AUDIT **PASSES **ONLY **WHEN
+    # *** **BOTH **ARE **TRUE** *** *** *** *** ***.
+    ok = control_fired and not problem_rows and not stale_rows
     payload = {
         "the_wall_mm": [THE_WALL_INNER_R, THE_WALL_OUTER_R],
         "the_superseded_wall_mm": [THE_SUPERSEDED_WALL_INNER_R,
                                    THE_SUPERSEDED_WALL_OUTER_R],
         "the_rows": rows,
         "the_n_on_the_default_contract": len(default_rows),
+        "the_n_deliberate": len(default_rows) - len(problem_rows),
         "the_n_with_a_stale_radius": len(stale_rows),
         "the_voided_checks": voided,
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
         "the_problems": ([
-            "%d check(s) build their geometry from the default contract"
-            % len(default_rows),
+            "%d live check(s) build their geometry from the default contract"
+            % len(problem_rows),
             "%d check(s) carry a hardcoded v27 wall radius" % len(stale_rows),
-        ] if (default_rows or stale_rows) else []),
+        ] if (problem_rows or stale_rows) else []),
         "the_verdict_ok": bool(ok),
         "the_ok": bool(ok),
     }

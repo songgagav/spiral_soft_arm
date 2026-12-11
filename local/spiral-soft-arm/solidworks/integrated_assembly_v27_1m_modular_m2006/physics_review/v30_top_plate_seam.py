@@ -61,6 +61,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 import model_contract as mct  # noqa: E402
+import v30_machine_contract as vmc  # noqa: E402
 
 #: THE **BED **THE **PRINTED **PIECES **MUST **FIT**, mm *** *** *** *** ***.
 THE_BED_MM = (240.0, 240.0, 240.0)
@@ -224,7 +225,10 @@ def _the_holes_left(before: cq.Shape, after: cq.Shape) -> dict[str, Any]:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+#: *** AND **THIS **CHECK **BUILDS **THE **WHOLE **ASSEMBLY**, *** **SO
+#: *** **IT **MUST **BUILD **THE **MACHINE **THAT **SHIPS** *** **-- **AND
+#: *** **THE **v27's **IS **NOT **IT** *** *** *** *** ***.
     import generate_v27_assembly as gen
     assembly = gen.build_v27_assembly(contract).components
     plate = assembly["fixed_top_plate"]

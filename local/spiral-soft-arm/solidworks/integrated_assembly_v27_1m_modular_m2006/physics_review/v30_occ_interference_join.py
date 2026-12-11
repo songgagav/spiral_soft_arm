@@ -54,8 +54,12 @@ def _the_step_solids(path: Path):
 def _the_named_parts():
     """The parts the generator builds, with their signatures."""
     import model_contract as mct
+    import v30_machine_contract as vmc
     import generate_v27_assembly as gen
-    contract = mct.load_contract()
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+#: *** AND **THIS **CHECK **BUILDS **THE **WHOLE **ASSEMBLY**, *** **SO
+#: *** **IT **MUST **BUILD **THE **MACHINE **THAT **SHIPS** *** **-- **AND
+#: *** **THE **v27's **IS **NOT **IT** *** *** *** *** ***.
     components = gen.build_v27_assembly(contract).components
     out = []
     for name in sorted(components):

@@ -40,17 +40,19 @@
   ],
   "the_v27s_own_split": {
     "the_boundaries_z_mm": [
-      249.7804,
-      501.6351,
-      744.3429
+      180.9336,
+      362.0677,
+      572.5516,
+      784.3307
     ],
     "the_built_heights_mm": [
-      261.7804,
-      263.8547,
-      254.7079,
-      255.6571
+      192.9336,
+      193.134,
+      222.4839,
+      223.7791,
+      215.6693
     ],
-    "the_total_overflow_mm": 13.6351
+    "the_total_overflow_mm": 0.0
   },
   "the_tip_integrity_grid": [
     {

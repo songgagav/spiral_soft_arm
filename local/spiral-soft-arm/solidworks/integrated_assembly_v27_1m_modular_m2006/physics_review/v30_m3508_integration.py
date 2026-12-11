@@ -56,6 +56,9 @@ except Exception:
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+#: *** AND **THE **CONTRACT **MODULE **IS **ONE **LEVEL **UP** *** *** *** *** ***.
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
 
 import v30_check as ck  # noqa: E402
 import v30_const as vconst  # noqa: E402
@@ -82,8 +85,21 @@ MARGIN = vconst.MARGIN_ROBUST
 #: *** *** (*** IT IS **A DIFFERENT CANDIDATE** ***). *** *** SEE
 #: *** *** [[a-superseded-artefact-is-void-not-deleted]] *** AND
 #: *** *** [[v29-m3508-swap-verdict]].
-CHAMBER_INNER_R = 128.0          # the V27's own wall, SUPERSEDED
-CHAMBER_INNER_R_DECIDED = 138.0  # the DECIDED wall, a 3.2415 mm clearance
+#: *** AND **BOTH **WALL's **RADII **ARE **READ **OUT **OF **THE **CONTRACT**,
+#: *** **NOT **TYPED **IN **HERE** *** **-- **THE **CONTRACT **IS **WHERE **THE
+#: *** **DECISION **LIVES**, *** **AND **A **SECOND **COPY **OF **A **NUMBER
+#: *** **IS **A **SECOND **COPY **OF **THE **CONTRACT** *** *** *** *** ***.
+import model_contract as _mct  # noqa: E402
+import v30_machine_contract as _vmc  # noqa: E402
+
+_THE_V30 = _mct.load_contract(overlay=_vmc.the_v30_machine_contract())
+#: THE **v30's **WALL**, mm *** *** *** *** ***.
+CHAMBER_INNER_R_DECIDED = float(_THE_V30.integration["chamber_inner_radius_mm"])
+#: THE **v27's **WALL**, mm *** **-- **THE **ONE **THIS **CHECK **COMPARES
+#: *** **AGAINST**, *** **AND **IT **IS **ALSO **IN **THE **CONTRACT**, *** **AS
+#: *** **THE **SUPERSEDED **ONE** *** *** *** *** ***.
+CHAMBER_INNER_R = float(
+    _THE_V30.integration.get("chamber_inner_radius_superseded_mm", 128.0))
 
 
 def the_m3508_case_radius():
