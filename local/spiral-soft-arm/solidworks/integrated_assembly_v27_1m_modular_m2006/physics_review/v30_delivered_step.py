@@ -72,10 +72,33 @@ import v30_occ_interference_join as join  # noqa: E402
 from v30_step_matching import the_matching, the_pairs  # noqa: E402
 
 
+def _the_panel_part_names() -> list:
+    """THE **COVER's **PANEL **PART **NAMES**, *** **FROM **THE **ASSEMBLY**
+    *** *** *** *** ***.
+
+    *** AND **A **PART **NAME **CANNOT **BE **RECOVERED **BY **STRIPPING **A
+    *** **SUFFIX**, *** **FOR **`fixed_cover_lower_panel_01`** **THE **`01` **IS
+    *** **PART **OF **THE **NAME** *** **-- **AND **STRIPPING **IT **GAVE **TWO
+    *** **NAMES **FOR **TWELVE **PANELS**, *** **AND **A **COUNT **OF **ZERO
+    *** **OF **TWO **LOOKS **LIKE **A **PASS** *** *** *** *** ***.
+    """
+    import model_contract as mct
+    import v30_machine_contract as vmc
+    import generate_v27_assembly as gen
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+    components = gen.build_v27_assembly(contract).components
+    return sorted(name for name in components
+                  if name.startswith("fixed_cover_") and "panel" in name)
+
+
 def main() -> int:
-    verdict = json.loads((HERE / "v30_occ_clash_verdict.json")
-                         .read_text(encoding="utf-8"))
-    step = Path(verdict["the_step"])
+    # *** AND **THE **DELIVERY **IS **THE **STEP **OF **THE **MACHINE **THAT
+    # *** **SHIPS**, *** **AND **IT **IS **NAMED **AFTER **THE **CONTRACT's
+    # *** **OWN **SUFFIX** *** **-- **AND **THE **OLD **ONE **ON **DISK**,
+    # *** **`SpiRobs_1000mm模块化总装.step`**, **IS **A **DIFFERENT
+    # *** **MACHINE** *** *** *** *** ***.
+    from v30_step_matching import the_live_step
+    step = the_live_step()
 
     parts = join._the_named_solids()
     step_solids = join._the_step_solids(step)
@@ -84,10 +107,24 @@ def main() -> int:
     # *** AND **THE **PANELS **ARE **THE **PART **THAT **MUST **BE **THERE**,
     # *** **AND **THEY **ARE **THE **PART **THAT **CHANGED**, *** **SO **THEY
     # *** **GET **THEIR **OWN **COUNT** *** *** *** *** ***.
-    panels = [name for name, _sig in parts
-              if name.startswith("fixed_cover_") and "panel" in name]
-    panels_missing = [name for name in panels
-                      if name in set(result["the_missing"])]
+    # *** AND **A **PART **MAY **BE **A **COMPOUND **OF **SEVERAL **SOLIDS**,
+    # *** **AND **THEN **ITS **SOLIDS **CARRY **A **SUFFIX**, *** **SO **THE
+    # *** **PANELS **ARE **COUNTED **BY **THEIR **PART **NAME** *** **-- **AND
+    # *** **THE **FIRST **VERSION **COUNTED **ZERO **OF **TWELVE**, *** **WHICH
+    # *** **IS **A **CLEAN **VERDICT **ON **TWELVE **PANELS **THAT **WERE
+    # *** **RIGHT **THERE** *** *** *** *** ***.
+    # *** AND **THE **PART **NAME **CANNOT **BE **RECOVERED **BY **STRIPPING
+    # *** **A **SUFFIX**, *** **FOR **`fixed_cover_lower_panel_01`** **THE
+    # *** **`01` **IS **PART **OF **THE **NAME** *** **-- **SO **THE **PART
+    # *** **NAMES **COME **FROM **THE **ASSEMBLY **ITSELF** *** *** *** *** ***.
+    panel_parts = set()
+    for name in _the_panel_part_names():
+        panel_parts.add(name)
+    matched_parts = set(result["the_matched"]) | set(result["the_missing"])
+    present = set(result["the_matched"])
+    panels_missing = sorted(name for name in panel_parts
+                            if not any(m.startswith(name) for m in present))
+    panels = sorted(panel_parts)
 
     print()
     print("=" * 78)
@@ -101,7 +138,7 @@ def main() -> int:
           % result["the_n_missing"])
     for name in result["the_missing"][:20]:
         print("    %s" % name)
-    print("  of which the cover panels: %d of %d"
+    print("  the cover panels that are NOT in the step: %d of %d"
           % (len(panels_missing), len(panels)))
     print()
 

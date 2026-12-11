@@ -28,9 +28,7 @@
   ],
   "the_control_fired": true,
   "the_control_passed": true,
-  "the_problems": [
-    "the M2006 P36: the design point needs 0.7800 N*m but the wet seal leaves only 0.7560 N*m -- the arm cannot close underwater"
-  ],
-  "the_ok": false,
-  "the_n_problems": 1
+  "the_problems": [],
+  "the_ok": true,
+  "the_n_problems": 0
 }

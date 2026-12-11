@@ -42,6 +42,17 @@ except Exception:
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
+
+import model_contract as _mct  # noqa: E402
+import v30_machine_contract as _vmc  # noqa: E402
+
+#: THE **MOTOR **THE **v30 **SHIPS**, *** **AND **IT **IS **READ **OUT **OF
+#: *** **THE **CONTRACT** *** **-- **AND **THE **M2006 **IS **HERE **ONLY
+#: *** **AS **THE **NEGATIVE **CONTROL** *** *** *** *** ***.
+THE_SHIPPED_MOTOR = _mct.load_contract(
+    overlay=_vmc.the_v30_machine_contract()).drive.motor_model
 
 #: THE **DESIGN **POINT's **TORQUE**, N*m *** **-- **AND **IT **IS **THE **ARM's **ROOT
 #: **TENSION **TIMES **THE **SPOOL's **RADIUS** *** *** *** *** ***.
@@ -102,21 +113,35 @@ def main() -> int:
     print()
 
     print("=== THE **VERDICT** ===")
+    # *** AND **ONLY **THE **MOTOR **THAT **SHIPS **IS **THE **VERDICT's
+    # *** **SUBJECT** *** **-- **THE **M2006 **IS **HERE **AS **THE
+    # *** **NEGATIVE **CONTROL**, *** **AND **IT **IS **THE **MOTOR **THE **v30
+    # *** **REPLACED**, *** **AND **ITS **FAILURE **IS **THE **PROOF **THAT
+    # *** **THE **SWAP **WAS **NEEDED** *** **-- **AND **COUNTING **IT **AS **A
+    # *** **DEFECT **SAYS **THE **v27's **MACHINE **IS **BROKEN**, *** **AND
+    # *** **THE **v27's **MACHINE **IS **NOT **THE **ONE **BEING **BUILT** *** *** *** *** ***.
+    _the_shipped = THE_SHIPPED_MOTOR
     problems = []
     for row in rows:
-        if row["the_wet_margin"] < 1.0:
-            problems.append(
-                "the %s: the design point needs %.4f N*m but the wet seal "
-                "leaves only %.4f N*m -- the arm cannot close underwater"
-                % (row["the_motor"], THE_DESIGN_TAU_NM,
-                   row["the_usable_wet_nm"]))
+        if row["the_wet_margin"] >= 1.0:
+            continue
+        if row["the_motor"] != _the_shipped:
+            print("  (the %s is the control, and it is the motor the v30 "
+                  "replaced -- its failure is the proof the swap was needed)"
+                  % row["the_motor"])
+            continue
+        problems.append(
+            "the %s: the design point needs %.4f N*m but the wet seal "
+            "leaves only %.4f N*m -- the arm cannot close underwater"
+            % (row["the_motor"], THE_DESIGN_TAU_NM,
+               row["the_usable_wet_nm"]))
     if problems:
         for p in problems:
             print("  *** %s" % p)
         print()
         print("  *** THE VERDICT: FAILS ***")
     else:
-        print("  EVERY MOTOR HAS ITS MARGIN UNDERWATER.")
+        print("  THE MOTOR THAT SHIPS (%s) HAS ITS MARGIN UNDERWATER." % _the_shipped)
 
     print()
     print("=== THE **NEGATIVE **CONTROL** ===")

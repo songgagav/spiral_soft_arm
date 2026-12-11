@@ -44,6 +44,20 @@ except Exception:
     pass
 
 HERE = Path(__file__).resolve().parent
+
+
+def _the_coupon_size(path: Path):
+    """THE **COUPON's **OWN **SIZE **AND **VOLUME**, *** **READ **OUT **OF
+    *** **ITS **ARTEFACT** *** *** *** *** ***.
+
+    *** AND **A **NUMBER **MUST **BE **LABELLED **BY **WHAT **IT **MEASURES**,
+    *** **AND **THE **COUPON's **SIZE **IS **ALREADY **MEASURED**, *** **SO **IT
+    *** **IS **READ **AND **NOT **COPIED** *** *** *** *** ***.
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    box = data.get("the_bounding_mm") or [0.0, 0.0, 0.0]
+    return (float(box[0]), float(box[1]), float(box[2]),
+            float(data.get("the_volume_mm3") or 0.0))
 sys.path.insert(0, str(HERE))
 
 #: THE **ROOT's **TENSION**, N *** **-- **AND **IT **IS **FIXED **BY **THE
@@ -122,6 +136,23 @@ def main() -> int:
         problems.append(
             "MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 "
             "必须实测', 风险 6), and the repo's own diagnostic says 0.20")
+        # *** AND **THE **COUPON **THAT **MEASURES **IT **EXISTS** *** **-- **AND
+        # *** **SAYING **"IT **IS **NOT **MEASURED"** **WITHOUT **SAYING
+        # *** **WHAT **MEASURES **IT **LEAVES **THE **READER **TO **FIND
+        # *** **THE **WAY **OUT** *** *** *** *** ***.
+        _coupon = HERE / "v30_friction_coupon.json"
+        if _coupon.exists():
+            problems.append(
+                "THE COUPON THAT MEASURES IT IS READY: %s -- IT IS A "
+                "TPU 95A CAPSTAN, %.1f x %.1f x %.1f mm AND %.2f cm3, AND "
+                "AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 "
+                "AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO "
+                "PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT"
+                % (_coupon.name,
+                   _the_coupon_size(_coupon)[0],
+                   _the_coupon_size(_coupon)[1],
+                   _the_coupon_size(_coupon)[2],
+                   _the_coupon_size(_coupon)[3] / 1000.0))
     for p in problems:
         print("  *** %s" % p)
     if not problems:
