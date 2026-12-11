@@ -1,0 +1,63 @@
+{
+  "the_material": "TPU 95A",
+  "the_cord_diameter_mm": 0.5,
+  "the_post_radius_mm": 1.5817,
+  "the_wrap_deg": [
+    180.0,
+    360.0
+  ],
+  "the_weights_g": [
+    50.0,
+    200.0
+  ],
+  "the_cases": [
+    {
+      "the_wrap_deg": 180.0,
+      "the_weight_g": 50.0,
+      "the_t_in_n": 0.4903,
+      "the_ratio_at_mu_012": 1.4579,
+      "the_ratio_at_mu_020": 1.8745,
+      "the_t_out_n_at_mu_012": 0.7149,
+      "the_t_out_n_at_mu_020": 0.9191
+    },
+    {
+      "the_wrap_deg": 180.0,
+      "the_weight_g": 200.0,
+      "the_t_in_n": 1.9613,
+      "the_ratio_at_mu_012": 1.4579,
+      "the_ratio_at_mu_020": 1.8745,
+      "the_t_out_n_at_mu_012": 2.8594,
+      "the_t_out_n_at_mu_020": 3.6764
+    },
+    {
+      "the_wrap_deg": 360.0,
+      "the_weight_g": 50.0,
+      "the_t_in_n": 0.4903,
+      "the_ratio_at_mu_012": 2.1254,
+      "the_ratio_at_mu_020": 3.5136,
+      "the_t_out_n_at_mu_012": 1.0422,
+      "the_t_out_n_at_mu_020": 1.7228
+    },
+    {
+      "the_wrap_deg": 360.0,
+      "the_weight_g": 200.0,
+      "the_t_in_n": 1.9613,
+      "the_ratio_at_mu_012": 2.1254,
+      "the_ratio_at_mu_020": 3.5136,
+      "the_t_out_n_at_mu_012": 4.1687,
+      "the_t_out_n_at_mu_020": 6.8913
+    }
+  ],
+  "the_bounding_mm": [
+    70.0,
+    40.0,
+    26.418
+  ],
+  "the_volume_mm3": 11360.479,
+  "the_fits_the_bed": true,
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

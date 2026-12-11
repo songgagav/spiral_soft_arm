@@ -1,145 +1,121 @@
 {
-  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_1000mm模块化总装.step",
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v30_m3508模块化总装.step",
   "the_press_fit_max_mm": 1.5,
   "the_pairs": [
     {
-      "the_first": "arm_root_flange",
-      "the_second": "arm_capture_sleeve",
-      "the_volume_mm3": 17788.1026,
+      "the_first": "solid_0",
+      "the_second": "solid_12",
+      "the_volume_mm3": 17787.9169,
       "the_thin_mm": 12.0,
       "the_longest_mm": 122.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_root_flange",
-      "the_second": "arm_register",
-      "the_volume_mm3": 8832.5458,
+      "the_first": "solid_10",
+      "the_second": "solid_12",
+      "the_volume_mm3": 8833.5024,
       "the_thin_mm": 5.0,
       "the_longest_mm": 130.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_top_plate",
-      "the_second": "fixed_output_support_land_01",
+      "the_first": "fixed_output_support_land_01",
+      "the_second": "fixed_top_plate",
       "the_volume_mm3": 2555.9381,
       "the_thin_mm": 8.0,
       "the_longest_mm": 31.286,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_top_plate",
-      "the_second": "fixed_output_support_land_02",
+      "the_first": "fixed_output_support_land_02",
+      "the_second": "fixed_top_plate",
       "the_volume_mm3": 2555.9381,
       "the_thin_mm": 8.0,
       "the_longest_mm": 38.495,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_top_plate",
-      "the_second": "fixed_output_support_land_03",
+      "the_first": "fixed_output_support_land_03",
+      "the_second": "fixed_top_plate",
       "the_volume_mm3": 2555.9381,
       "the_thin_mm": 8.0,
       "the_longest_mm": 35.389,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_top_plate",
-      "the_second": "solid_59",
+      "the_first": "solid_37",
+      "the_second": "fixed_top_plate",
       "the_volume_mm3": 2148.2846,
       "the_thin_mm": 8.0,
       "the_longest_mm": 54.19,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_top_plate",
-      "the_second": "solid_81",
+      "the_first": "solid_39",
+      "the_second": "fixed_top_plate",
       "the_volume_mm3": 2148.2846,
       "the_thin_mm": 8.0,
       "the_longest_mm": 62.573,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_top_plate",
-      "the_second": "solid_103",
+      "the_first": "solid_41",
+      "the_second": "fixed_top_plate",
       "the_volume_mm3": 2148.2846,
       "the_thin_mm": 8.0,
       "the_longest_mm": 54.19,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_43",
-      "the_second": "solid_59",
-      "the_volume_mm3": 1805.5612,
-      "the_thin_mm": 17.577,
-      "the_longest_mm": 58.3,
-      "the_is_a_press_fit": false
-    },
-    {
-      "the_first": "solid_43",
-      "the_second": "solid_81",
-      "the_volume_mm3": 1805.5612,
-      "the_thin_mm": 18.829,
-      "the_longest_mm": 59.278,
-      "the_is_a_press_fit": false
-    },
-    {
-      "the_first": "solid_43",
-      "the_second": "solid_103",
-      "the_volume_mm3": 1805.5612,
-      "the_thin_mm": 30.0,
-      "the_longest_mm": 44.53,
-      "the_is_a_press_fit": false
-    },
-    {
-      "the_first": "solid_43",
-      "the_second": "fixed_output_support_land_01",
-      "the_volume_mm3": 1294.0365,
-      "the_thin_mm": 3.989,
+      "the_first": "solid_37",
+      "the_second": "solid_43",
+      "the_volume_mm3": 738.6162,
+      "the_thin_mm": 6.22,
       "the_longest_mm": 30.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_43",
-      "the_second": "fixed_output_support_land_02",
-      "the_volume_mm3": 1294.0365,
-      "the_thin_mm": 14.855,
+      "the_first": "solid_39",
+      "the_second": "solid_43",
+      "the_volume_mm3": 738.6162,
+      "the_thin_mm": 5.483,
       "the_longest_mm": 30.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_43",
-      "the_second": "fixed_output_support_land_03",
-      "the_volume_mm3": 1294.0365,
-      "the_thin_mm": 12.341,
+      "the_first": "solid_41",
+      "the_second": "solid_43",
+      "the_volume_mm3": 738.6162,
+      "the_thin_mm": 11.236,
       "the_longest_mm": 30.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_root_flange",
-      "the_second": "solid_10",
-      "the_volume_mm3": 543.95,
+      "the_first": "solid_12",
+      "the_second": "solid_15",
+      "the_volume_mm3": 543.9509,
       "the_thin_mm": 4.0,
       "the_longest_mm": 20.588,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_root_flange",
-      "the_second": "solid_9",
-      "the_volume_mm3": 471.9513,
+      "the_first": "solid_12",
+      "the_second": "solid_14",
+      "the_volume_mm3": 471.9505,
       "the_thin_mm": 4.0,
       "the_longest_mm": 20.088,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_root_flange",
-      "the_second": "solid_8",
+      "the_first": "solid_12",
+      "the_second": "solid_13",
       "the_volume_mm3": 399.9507,
       "the_thin_mm": 4.0,
       "the_longest_mm": 18.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_root_flange",
+      "the_first": "solid_0",
       "the_second": "arm_root_backing",
       "the_volume_mm3": 381.7035,
       "the_thin_mm": 2.0,
@@ -148,30 +124,222 @@
     },
     {
       "the_first": "arm_root_backing",
-      "the_second": "arm_capture_sleeve",
+      "the_second": "solid_12",
       "the_volume_mm3": 381.7035,
       "the_thin_mm": 2.0,
       "the_longest_mm": 122.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_module_arm_segment_01",
-      "the_second": "arm_root_flange",
+      "the_first": "solid_45",
+      "the_second": "solid_99",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_46",
+      "the_second": "solid_100",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_47",
+      "the_second": "solid_101",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_48",
+      "the_second": "solid_102",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_49",
+      "the_second": "solid_103",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_50",
+      "the_second": "solid_104",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_51",
+      "the_second": "solid_105",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_52",
+      "the_second": "solid_106",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_53",
+      "the_second": "solid_107",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_54",
+      "the_second": "solid_108",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_55",
+      "the_second": "solid_109",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_56",
+      "the_second": "solid_110",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_57",
+      "the_second": "solid_111",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_58",
+      "the_second": "solid_112",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_59",
+      "the_second": "solid_113",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_60",
+      "the_second": "solid_114",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_61",
+      "the_second": "solid_115",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_62",
+      "the_second": "solid_116",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_63",
+      "the_second": "solid_117",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_64",
+      "the_second": "solid_118",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_65",
+      "the_second": "solid_119",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_66",
+      "the_second": "solid_120",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 4.2,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_67",
+      "the_second": "solid_121",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_68",
+      "the_second": "solid_122",
+      "the_volume_mm3": 251.0832,
+      "the_thin_mm": 8.637,
+      "the_longest_mm": 10.76,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_0",
+      "the_second": "solid_5",
       "the_volume_mm3": 221.3451,
       "the_thin_mm": 0.405,
       "the_longest_mm": 120.0,
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "arm_module_arm_segment_01",
-      "the_second": "arm_capture_sleeve",
+      "the_first": "solid_5",
+      "the_second": "solid_12",
       "the_volume_mm3": 221.3451,
       "the_thin_mm": 0.405,
       "the_longest_mm": 120.0,
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "solid_8",
+      "the_first": "solid_13",
       "the_second": "arm_terminal_adjustment_01",
       "the_volume_mm3": 213.6283,
       "the_thin_mm": 4.0,
@@ -179,7 +347,7 @@
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_9",
+      "the_first": "solid_14",
       "the_second": "arm_terminal_adjustment_02",
       "the_volume_mm3": 213.6283,
       "the_thin_mm": 4.0,
@@ -187,7 +355,7 @@
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_10",
+      "the_first": "solid_15",
       "the_second": "arm_terminal_adjustment_03",
       "the_volume_mm3": 213.6283,
       "the_thin_mm": 4.0,
@@ -195,103 +363,487 @@
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_26",
+      "the_first": "solid_164",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_27",
+      "the_first": "solid_165",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_28",
+      "the_first": "solid_166",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.0,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_31",
+      "the_first": "solid_167",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.928,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_32",
+      "the_first": "solid_168",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.928,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_33",
+      "the_first": "solid_169",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.928,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_36",
+      "the_first": "solid_170",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.928,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_37",
+      "the_first": "solid_171",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.928,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_plate",
-      "the_second": "solid_38",
+      "the_first": "solid_172",
+      "the_second": "removable_motor_plate",
       "the_volume_mm3": 96.0,
       "the_thin_mm": 3.0,
       "the_longest_mm": 8.928,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_input_support_post_01",
+      "the_first": "solid_37",
+      "the_second": "fixed_input_support_post_01",
+      "the_volume_mm3": 51.8991,
+      "the_thin_mm": 0.5,
+      "the_longest_mm": 25.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_39",
+      "the_second": "fixed_input_support_post_02",
+      "the_volume_mm3": 51.8991,
+      "the_thin_mm": 0.5,
+      "the_longest_mm": 25.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_41",
+      "the_second": "fixed_input_support_post_03",
+      "the_volume_mm3": 51.8991,
+      "the_thin_mm": 0.5,
+      "the_longest_mm": 25.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_45",
+      "the_second": "solid_57",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_45",
+      "the_second": "solid_111",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_46",
+      "the_second": "solid_58",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_46",
+      "the_second": "solid_112",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_47",
       "the_second": "solid_59",
-      "the_volume_mm3": 51.8991,
-      "the_thin_mm": 0.5,
-      "the_longest_mm": 25.0,
-      "the_is_a_press_fit": true
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_input_support_post_02",
-      "the_second": "solid_81",
-      "the_volume_mm3": 51.8991,
-      "the_thin_mm": 0.5,
-      "the_longest_mm": 25.0,
-      "the_is_a_press_fit": true
+      "the_first": "solid_47",
+      "the_second": "solid_113",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_input_support_post_03",
+      "the_first": "solid_48",
+      "the_second": "solid_60",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_48",
+      "the_second": "solid_114",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_49",
+      "the_second": "solid_61",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_49",
+      "the_second": "solid_115",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_50",
+      "the_second": "solid_62",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_50",
+      "the_second": "solid_116",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_51",
+      "the_second": "solid_63",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_51",
+      "the_second": "solid_117",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_52",
+      "the_second": "solid_64",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_52",
+      "the_second": "solid_118",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_53",
+      "the_second": "solid_65",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_53",
+      "the_second": "solid_119",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_54",
+      "the_second": "solid_66",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_54",
+      "the_second": "solid_120",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_55",
+      "the_second": "solid_67",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_55",
+      "the_second": "solid_121",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_56",
+      "the_second": "solid_68",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_56",
+      "the_second": "solid_122",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_57",
+      "the_second": "solid_99",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_58",
+      "the_second": "solid_100",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_59",
+      "the_second": "solid_101",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_60",
+      "the_second": "solid_102",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_61",
       "the_second": "solid_103",
-      "the_volume_mm3": 51.8991,
-      "the_thin_mm": 0.5,
-      "the_longest_mm": 25.0,
-      "the_is_a_press_fit": true
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_10",
+      "the_first": "solid_62",
+      "the_second": "solid_104",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_63",
+      "the_second": "solid_105",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_64",
+      "the_second": "solid_106",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_65",
+      "the_second": "solid_107",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_66",
+      "the_second": "solid_108",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_67",
+      "the_second": "solid_109",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_68",
+      "the_second": "solid_110",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_99",
+      "the_second": "solid_111",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_100",
+      "the_second": "solid_112",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_101",
+      "the_second": "solid_113",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_102",
+      "the_second": "solid_114",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_103",
+      "the_second": "solid_115",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_104",
+      "the_second": "solid_116",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_105",
+      "the_second": "solid_117",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_106",
+      "the_second": "solid_118",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_107",
+      "the_second": "solid_119",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_108",
+      "the_second": "solid_120",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 6.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_109",
+      "the_second": "solid_121",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_110",
+      "the_second": "solid_122",
+      "the_volume_mm3": 34.3352,
+      "the_thin_mm": 2.0,
+      "the_longest_mm": 7.296,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_15",
       "the_second": "arm_terminal_secondary_retention_03",
       "the_volume_mm3": 31.4159,
       "the_thin_mm": 2.0,
@@ -300,30 +852,78 @@
     },
     {
       "the_first": "removable_motor_01",
-      "the_second": "solid_27",
-      "the_volume_mm3": 30.8146,
+      "the_second": "solid_165",
+      "the_volume_mm3": 30.9069,
       "the_thin_mm": 1.0,
       "the_longest_mm": 7.759,
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "removable_motor_02",
-      "the_second": "solid_32",
-      "the_volume_mm3": 30.8146,
+      "the_first": "solid_162",
+      "the_second": "solid_168",
+      "the_volume_mm3": 30.9069,
       "the_thin_mm": 1.0,
-      "the_longest_mm": 8.576,
+      "the_longest_mm": 8.636,
       "the_is_a_press_fit": true
     },
     {
       "the_first": "removable_motor_03",
-      "the_second": "solid_37",
-      "the_volume_mm3": 30.8146,
+      "the_second": "solid_171",
+      "the_volume_mm3": 30.9069,
       "the_thin_mm": 1.0,
-      "the_longest_mm": 8.576,
+      "the_longest_mm": 8.636,
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "solid_9",
+      "the_first": "removable_motor_01",
+      "the_second": "solid_164",
+      "the_volume_mm3": 28.4795,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.543,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_01",
+      "the_second": "solid_166",
+      "the_volume_mm3": 28.4795,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.543,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_162",
+      "the_second": "solid_167",
+      "the_volume_mm3": 28.4795,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 8.533,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_162",
+      "the_second": "solid_169",
+      "the_volume_mm3": 28.4795,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.679,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_170",
+      "the_volume_mm3": 28.4795,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 7.679,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "removable_motor_03",
+      "the_second": "solid_172",
+      "the_volume_mm3": 28.4795,
+      "the_thin_mm": 1.0,
+      "the_longest_mm": 8.533,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_14",
       "the_second": "arm_terminal_secondary_retention_02",
       "the_volume_mm3": 28.2743,
       "the_thin_mm": 2.0,
@@ -331,55 +931,7 @@
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "removable_motor_01",
-      "the_second": "solid_26",
-      "the_volume_mm3": 26.4565,
-      "the_thin_mm": 1.0,
-      "the_longest_mm": 7.384,
-      "the_is_a_press_fit": true
-    },
-    {
-      "the_first": "removable_motor_01",
-      "the_second": "solid_28",
-      "the_volume_mm3": 26.4565,
-      "the_thin_mm": 1.0,
-      "the_longest_mm": 7.384,
-      "the_is_a_press_fit": true
-    },
-    {
-      "the_first": "removable_motor_02",
-      "the_second": "solid_31",
-      "the_volume_mm3": 26.4565,
-      "the_thin_mm": 1.0,
-      "the_longest_mm": 8.395,
-      "the_is_a_press_fit": true
-    },
-    {
-      "the_first": "removable_motor_02",
-      "the_second": "solid_33",
-      "the_volume_mm3": 26.4565,
-      "the_thin_mm": 1.0,
-      "the_longest_mm": 7.156,
-      "the_is_a_press_fit": true
-    },
-    {
-      "the_first": "removable_motor_03",
-      "the_second": "solid_36",
-      "the_volume_mm3": 26.4565,
-      "the_thin_mm": 1.0,
-      "the_longest_mm": 7.156,
-      "the_is_a_press_fit": true
-    },
-    {
-      "the_first": "removable_motor_03",
-      "the_second": "solid_38",
-      "the_volume_mm3": 26.4565,
-      "the_thin_mm": 1.0,
-      "the_longest_mm": 8.395,
-      "the_is_a_press_fit": true
-    },
-    {
-      "the_first": "solid_8",
+      "the_first": "solid_13",
       "the_second": "arm_terminal_secondary_retention_01",
       "the_volume_mm3": 25.1327,
       "the_thin_mm": 2.0,
@@ -387,7 +939,7 @@
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_bevel_input_envelope_01",
+      "the_first": "solid_31",
       "the_second": "fixed_bevel_output_envelope_01",
       "the_volume_mm3": 19.9965,
       "the_thin_mm": 4.95,
@@ -396,22 +948,406 @@
     },
     {
       "the_first": "fixed_bevel_input_envelope_02",
-      "the_second": "fixed_bevel_output_envelope_02",
+      "the_second": "solid_35",
       "the_volume_mm3": 19.9965,
       "the_thin_mm": 4.95,
       "the_longest_mm": 9.237,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "fixed_bevel_input_envelope_03",
-      "the_second": "fixed_bevel_output_envelope_03",
+      "the_first": "solid_33",
+      "the_second": "solid_36",
       "the_volume_mm3": 19.9965,
       "the_thin_mm": 4.95,
       "the_longest_mm": 9.237,
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "arm_root_flange",
+      "the_first": "solid_43",
+      "the_second": "solid_46",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_52",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_58",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_64",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_100",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_106",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_112",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_118",
+      "the_volume_mm3": 16.289,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_47",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_48",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_53",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_54",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_59",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_60",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_65",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_66",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_101",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_102",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_107",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_108",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_113",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_114",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_119",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_120",
+      "the_volume_mm3": 16.2888,
+      "the_thin_mm": 1.017,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": true
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_49",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_55",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_61",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_67",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_103",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_109",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_115",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_121",
+      "the_volume_mm3": 16.2887,
+      "the_thin_mm": 3.381,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_50",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_56",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_62",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_68",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_104",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_110",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_116",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_122",
+      "the_volume_mm3": 16.2886,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_45",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_51",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_57",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_63",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_99",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_105",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_111",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_43",
+      "the_second": "solid_117",
+      "the_volume_mm3": 16.2883,
+      "the_thin_mm": 2.5,
+      "the_longest_mm": 10.0,
+      "the_is_a_press_fit": false
+    },
+    {
+      "the_first": "solid_12",
       "the_second": "arm_terminal_secondary_retention_01",
       "the_volume_mm3": 12.7694,
       "the_thin_mm": 1.0,
@@ -419,7 +1355,7 @@
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "arm_root_flange",
+      "the_first": "solid_12",
       "the_second": "arm_terminal_secondary_retention_02",
       "the_volume_mm3": 12.7694,
       "the_thin_mm": 1.0,
@@ -427,7 +1363,7 @@
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "arm_root_flange",
+      "the_first": "solid_12",
       "the_second": "arm_terminal_secondary_retention_03",
       "the_volume_mm3": 12.7694,
       "the_thin_mm": 1.0,
@@ -459,15 +1395,15 @@
       "the_is_a_press_fit": false
     },
     {
-      "the_first": "solid_3",
-      "the_second": "solid_14",
+      "the_first": "solid_9",
+      "the_second": "solid_22",
       "the_volume_mm3": 1.3958,
       "the_thin_mm": 1.2,
       "the_longest_mm": 3.0,
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "solid_3",
+      "the_first": "solid_9",
       "the_second": "arm_tip_tendon_anchor_02",
       "the_volume_mm3": 1.3958,
       "the_thin_mm": 1.2,
@@ -475,7 +1411,7 @@
       "the_is_a_press_fit": true
     },
     {
-      "the_first": "solid_3",
+      "the_first": "solid_9",
       "the_second": "arm_tip_tendon_anchor_03",
       "the_volume_mm3": 1.3958,
       "the_thin_mm": 1.2,
@@ -483,6 +1419,6 @@
       "the_is_a_press_fit": true
     }
   ],
-  "the_press_fits": 20,
-  "the_not_press_fits": 40
+  "the_press_fits": 36,
+  "the_not_press_fits": 141
 }

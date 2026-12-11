@@ -66,6 +66,14 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     ("the step is exported from the machine that ships",
      "the STEP written from the current assembly, and read back",
      "v30_export_step.json", "v30_export_step"),
+    # *** AND **THE **FRICTION **COUPON**, *** **WHICH **IS **THE **ONE **PRINT
+    # *** **THAT **SETS **mu** *** **-- **AND **mu **IS **HARDCODED **AS **0.12**
+    # *** **AND **THE **DIAGNOSTIC's **OWN **VALUE **IS **0.20**, *** **AND **THE
+    # *** **TIP's **GRASP **DEPENDS **ON **WHICH **ONE **IS **TRUE** *** *** *** *** ***.
+    ("the friction coupon",
+     "the capstan coupon that measures mu, dry and wet, and the two "
+     "tensions each case must show",
+     "v30_friction_coupon.json", "v30_friction_coupon"),
     ("the boss's depth",
      "each boss's depth against the nut it holds",
      "v30_boss_depth.json", "v30_boss_depth"),

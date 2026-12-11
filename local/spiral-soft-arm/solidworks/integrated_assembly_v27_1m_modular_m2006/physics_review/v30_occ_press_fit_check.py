@@ -28,16 +28,16 @@ except Exception:
 
 import cadquery as cq
 
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 #: *** AND **THE **STEP **IS **THE **ONE **OF **THE **MACHINE **THAT
 #: *** **SHIPS**, *** **AND **IT **IS **NAMED **AFTER **THE **CONTRACT's
 #: *** **OWN **SUFFIX** *** **-- **AND **THE **OLD **`SpiRobs_1000mm模块化总装.step`**
 #: *** **IS **A **DIFFERENT **MACHINE**, *** **EXPORTED **ON **12-08**, *** **AND
 #: *** **ITS **TWELVE **COVER **PANELS **ARE **NOT **THE **v30's** *** *** *** *** ***.
 from v30_step_matching import the_live_step  # noqa: E402
-
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
 
 #: THE **OVERLAP's **THICKNESS **ABOVE **WHICH **IT **IS **NOT **A **PRESS **FIT**, mm *** *** *** *** ***.
 THE_PRESS_FIT_MAX_MM = 1.5
