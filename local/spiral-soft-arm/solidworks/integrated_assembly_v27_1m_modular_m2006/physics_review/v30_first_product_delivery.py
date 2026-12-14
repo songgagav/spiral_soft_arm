@@ -36,6 +36,15 @@ ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+#: *** (2026-12-14) *** **THIS **CHECK **IS **SUPERSEDED** *** *** *** *** ***.
+#: *** **IT **COLLECTED **THE **STRAIGHT **BARREL's **PARTS**, *** **AND **THE
+#: *** **CANDIDATE **THAT **SHIPS **HAS **THE **LOGARITHMIC **SPIRAL's **ARM**,
+#: *** **AND **THE **ARM **IS **SOLID**, *** **SO **EVERY **THING **THIS
+#: *** **SHEET **SAYS **ABOUT **HOLLOW **DRUMS **IS **ABOUT **ANOTHER
+#: *** **MACHINE** *** **-- **AND **THE **REPLACEMENT **IS
+#: *** **`v30_product_delivery.py`**, *** **WHICH **COLLECTS **THE
+#: *** **CANDIDATE's **OWN **PARTS** *** *** *** *** ***.
+#: *** AND **THIS **FILE **MUST **NOT **BE **RUN** *** *** *** *** ***.
 DELIVERY = ROOT.parent / "integrated_assembly_v27_1m_modular_m2006_v29_hollow"
 
 #: THE **PARTS, *** **AND **WHERE **EACH **ONE **IS **NOW** *** *** *** *** ***.
@@ -87,6 +96,18 @@ def the_sha256(path: Path) -> str:
 
 
 def main() -> int:
+    # *** AND **A **SUPERSEDED **CHECK **MUST **NOT **RUN** *** **-- **AND **IF
+    # *** **IT **DID **RUN**, *** **IT **WOULD **RE-COPY **THE **ANOTHER
+    # *** **MACHINE's **PARTS **INTO **A **DELIVERY **DIRECTORY **AND **MAKE
+    # *** **THE **PRODUCT's **DIRECTORY **LOOK **COMPLETE** *** *** *** *** ***.
+    print("*** THIS CHECK IS SUPERSEDED BY v30_product_delivery.py ***")
+    print("*** IT COLLECTED THE STRAIGHT BARREL's PARTS, AND THE CANDIDATE")
+    print("*** THAT SHIPS HAS THE LOGARITHMIC SPIRAL's ARM, AND IT IS SOLID.")
+    print("*** IT REFUSES TO RUN. ***")
+    return 2
+
+
+def _the_old_main() -> int:
     DELIVERY.mkdir(exist_ok=True)
     lines = []
     lines.append("=== THE FIRST EXPERIMENTAL PRODUCT's DELIVERY")

@@ -94,6 +94,13 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     # *** **CHECK **OF **ITS **OWN**: *** **A **FILE **WHOSE **READINGS **DO
     # *** **NOT **INVERT **TO **THE **mu **IT **CLAIMS **MUST **BE **REJECTED**
     # *** **AND **A **TAMPERED **FILE **MUST **BE **CAUGHT** *** *** *** *** ***.
+    # *** AND **THE **FIRST **PRODUCT's **DELIVERY**, *** **AND **IT **IS **THE
+    # *** **CANDIDATE's **OWN **PARTS** *** **-- **AND **NOT **THE **STRAIGHT
+    # *** **BARREL's** *** *** *** *** ***.
+    ("the first product is the candidate that ships",
+     "the parts collected into the product's own directory, the job sheet "
+     "from the files on disk, and every segment against the bed",
+     "v30_product_delivery.json", "v30_product_delivery"),
     ("the measured friction is a measurement",
      "the readings on disk, inverted through the capstan law, and the "
      "dry and wet readings both present",

@@ -1,0 +1,128 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_product_directory": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006_v30_product",
+  "the_parts": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+      "the_bytes": 28856745,
+      "the_sha256": "22d7539e958a2d56042f6bf669470fb384edd5bfc7c52dcc8b721be8f1da704e",
+      "the_kind": "the arm's print segment"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+      "the_bytes": 3040609,
+      "the_sha256": "e6b6d8a2befb826855273128133c8085e2e3d74fb7f6428946b6a67dbe2fb09e",
+      "the_kind": "the arm's print segment"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+      "the_bytes": 4674479,
+      "the_sha256": "765995f457cc37c39cfac2ab772b7e5dd2bacbe9916fc01d58b6d0f133e7cd03",
+      "the_kind": "the arm's print segment"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+      "the_bytes": 6785530,
+      "the_sha256": "feafbdf0889c3af2cbf03b2a37da9fd3f0c065cf86e7a527d6df485de1d3bd19",
+      "the_kind": "the arm's print segment"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+      "the_bytes": 18436096,
+      "the_sha256": "0498e85366cce02c825ebb390fe4650a732f62b0c57dcd6e053e25f2b0321b5a",
+      "the_kind": "the arm's print segment"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_摩擦Coupon_TPU95A.3mf",
+      "the_bytes": 55471,
+      "the_sha256": "7914f3dd977c9bff67ff3349162a2b504da89d04cbe03b4887cef936d8529bba",
+      "the_kind": "the friction coupon"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_1m模块化总装.3mf",
+      "the_bytes": 61508151,
+      "the_sha256": "901277e945e946baed9d55f2d9b882592366fdb47a29ee8484e238fb8dcbfb89",
+      "the_kind": "the whole assembly"
+    }
+  ],
+  "the_segments": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+      "the_unit_first": 0,
+      "the_unit_last": 4,
+      "the_bounds_mm": [
+        120.0,
+        119.999,
+        192.934
+      ],
+      "the_volume_mm3": 1085072.9,
+      "the_mass_g": 1312.938209,
+      "the_hours": 6.0281827777777774,
+      "the_fits_the_bed": true
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+      "the_unit_first": 4,
+      "the_unit_last": 7,
+      "the_bounds_mm": [
+        95.63,
+        95.63,
+        193.134
+      ],
+      "the_volume_mm3": 800376.1,
+      "the_mass_g": 968.455081,
+      "the_hours": 4.446533888888888,
+      "the_fits_the_bed": true
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+      "the_unit_first": 7,
+      "the_unit_last": 12,
+      "the_bounds_mm": [
+        76.209,
+        76.209,
+        222.484
+      ],
+      "the_volume_mm3": 513539.9,
+      "the_mass_g": 621.383279,
+      "the_hours": 2.8529994444444444,
+      "the_fits_the_bed": true
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+      "the_unit_first": 12,
+      "the_unit_last": 20,
+      "the_bounds_mm": [
+        52.203,
+        52.203,
+        223.779
+      ],
+      "the_volume_mm3": 217622.4,
+      "the_mass_g": 263.323104,
+      "the_hours": 1.2090133333333335,
+      "the_fits_the_bed": true
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+      "the_unit_first": 20,
+      "the_unit_last": 42,
+      "the_bounds_mm": [
+        28.497,
+        28.497,
+        215.554
+      ],
+      "the_volume_mm3": 42260.4,
+      "the_mass_g": 51.135084000000006,
+      "the_hours": 0.23478000000000002,
+      "the_fits_the_bed": true
+    }
+  ],
+  "the_arm_mass_g": 3217.2,
+  "the_print_hours": 14.77,
+  "the_manifest_rows": 8,
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

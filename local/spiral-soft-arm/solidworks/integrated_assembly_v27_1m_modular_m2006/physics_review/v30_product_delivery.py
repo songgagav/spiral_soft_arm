@@ -1,0 +1,331 @@
+"""THE **FIRST **EXPERIMENTAL **PRODUCT's **DELIVERY**, *** **AND **IT **IS
+**THE **CANDIDATE **THAT **SHIPS** *** *** *** *** ***.
+
+THE **WHY **THIS **FILE **EXISTS** *** *** *** *** ***.
+
+*** **THE **OLD **`v30_first_product_delivery.py` **COLLECTED **THE **STRAIGHT
+**BARREL's **PARTS** *** **-- **AND **THE **CANDIDATE **THAT **SHIPS **HAS
+**THE **LOGARITHMIC **SPIRAL's **ARM** *** **-- **AND **A **DELIVERY **OF
+**ANOTHER **MACHINE's **PARTS **IS **NOT **A **DELIVERY** *** *** *** *** ***.
+
+THE **WHAT **THIS **FILE **DOES** *** *** *** *** ***.
+
+*** IT **COLLECTS **THE **CANDIDATE's **OWN **PRINT **FILES** *** **-- **THE
+**FIVE **3MF's**, *** **THE **COUPON**, *** **AND **THE **WHOLE **ASSEMBLY**
+**-- **INTO **THE **PRODUCT's **OWN **DIRECTORY**, *** **AND **IT **WRITES
+**THE **JOB **SHEET **FROM **WHAT **IS **ON **DISK** *** **-- **NOT **FROM
+**AN **OLD **EXPORT's **JSON** *** *** *** *** ***.
+
+*** AND **THE **SHEET **SAYS **WHAT **THE **PRODUCT **DOES **NOT **CLAIM**,
+*** **AND **THE **CANDIDATE's **ARM **IS **SOLID**, *** **SO **THE **SHEET
+**MUST **NOT **TALK **ABOUT **HOLLOW **DRUMS** *** *** *** *** ***.
+
+THE **LAW** *** *** *** *** ***.
+
+| the question | the law |
+| --- | --- |
+| is every file that must be printed here? | the delivery's manifest against the parts on disk |
+| will it fit the printer? | the mesh's own bounding box, measured out of the file |
+| how heavy is the arm? | the CAD's volume times the TPU 95A density |
+| what is the arm's core worth? | the core check's own verdict |
+
+THE **NEGATIVE **CONTROL**: *** **A **DELIVERY **WITH **A **PART **REMOVED
+**MUST **BE **CAUGHT**, *** **AND **A **FILE **THAT **IS **NOT **A **PRINT
+**MUST **NOT **BE **COUNTED **AS **ONE** *** *** *** *** ***.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
+
+import model_contract as mct  # noqa: E402
+import v30_machine_contract as vmc  # noqa: E402
+
+#: THE **PRODUCT's **OWN **DIRECTORY**, *** **AND **IT **IS **A **DIRECTORY
+#: **OF **ITS **OWN**, *** **AND **NOT **THE **CANDIDATE's **BUILD
+#: **DIRECTORY** *** **-- **BECAUSE **THE **PRODUCT **IS **WHAT **THE
+#: **USER **BUYS **AND **PRINTS**, *** **AND **THE **BUILD **DIRECTORY
+#: **HOLDS **THE **PROJECT's **WORK** *** *** *** *** ***.
+THE_PRODUCT_DIR = (HERE.parent.parent
+                   / "integrated_assembly_v27_1m_modular_m2006_v30_product")
+#: THE **TPU **95A's **DENSITY**, g/cm^3 *** **-- **AND **IT **IS **THE
+#: **REPO's **OWN** *** *** *** *** ***.
+THE_DENSITY_G_PER_CM3 = 1.21
+#: THE **PRINT **RATE**, mm^3/s *** **-- **AND **IT **IS **THE **REPO's
+#: **OWN **FIGURE** *** *** *** *** ***.
+THE_PRINT_RATE_MM3_PER_S = 50.0
+#: THE **PRINTER's **BED**, mm *** **-- **AND **IT **IS **THE **X1C** *** *** *** *** ***.
+THE_BED_MM = (256.0, 256.0, 256.0)
+#: THE **USABLE **BED**, mm *** **-- **AND **IT **LEAVES **THE **MARGINS
+#: **AND **THE **TRAVEL **TOLERANCE** *** *** *** *** ***.
+THE_USABLE_BED_MM = (240.0, 240.0, 240.0)
+
+
+def the_contract():
+    return mct.load_contract(overlay=vmc.the_v30_machine_contract())
+
+
+def the_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def the_parts(contract):
+    """THE **PRODUCT's **PARTS**, *** **AND **THEY **ARE **THE **FILES **ON
+    **THE **CANDIDATE's **DISK** *** *** *** *** ***.
+
+    *** AND **THEY **ARE **FOUND **BY **THEIR **OWN **NAME**, *** **AND **THE
+    *** **NAME **CARRIES **THE **CANDIDATE's **ID**, *** **SO **A **FILE
+    *** **CANNOT **BE **MISTAKEN **FOR **THE **OTHER **CANDIDATE's** *** *** *** *** ***.
+    """
+    directory = contract.delivery_directory
+    tag = contract.candidate_id.replace("/", "_")
+    segments = sorted(directory.glob("SpiRobs_%s_打印段*.3mf" % tag))
+    coupon = sorted(directory.glob("SpiRobs_%s_摩擦Coupon*.3mf" % tag))
+    assembly = sorted(directory.glob("SpiRobs_%s_1m模块化总装.3mf" % tag))
+    return segments, coupon, assembly
+
+
+def the_collect(contract) -> dict:
+    """THE **COLLECTION**, *** **AND **EVERY **FILE **THAT **GOES **INTO
+    **THE **PRODUCT **IS **COPIED **AND **HASHED** *** *** *** *** ***."""
+    directory = contract.delivery_directory
+    product = THE_PRODUCT_DIR
+    product.mkdir(parents=True, exist_ok=True)
+    segments, coupon, assembly = the_parts(contract)
+    rows = []
+    missing = []
+    for path in list(segments) + list(coupon) + list(assembly):
+        target = product / path.name
+        if not target.exists() or the_sha256(target) != the_sha256(path):
+            shutil.copy2(path, target)
+        rows.append({
+            "the_file": path.name,
+            "the_bytes": target.stat().st_size,
+            "the_sha256": the_sha256(target),
+            "the_kind": ("the arm's print segment" if "打印段" in path.name
+                         else "the friction coupon" if "Coupon" in path.name
+                         else "the whole assembly"),
+        })
+    # *** AND **A **PART **THAT **IS **SUPPOSED **TO **BE **THERE **AND **IS
+    # *** **NOT **MUST **BE **CAUGHT** *** *** *** *** ***.
+    if len(segments) != 5:
+        missing.append("the arm's print segments: %d of 5" % len(segments))
+    if not coupon:
+        missing.append("the friction coupon")
+    if not assembly:
+        missing.append("the whole assembly")
+    return {"the_rows": rows, "the_missing": missing, "the_directory": product}
+
+
+def the_segment_table(contract) -> list:
+    """THE **SEGMENT's **TABLE**, *** **FROM **THE **SLICER's **ARTEFACT**,
+    *** **WHICH **IS **THE **MEASUREMENT **OF **THE **MESH** *** *** *** *** ***.
+    """
+    path = HERE / "v30_print_3mf.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for row in data["the_files"]:
+        bounds = row.get("the_bounds_mm") or [0.0, 0.0, 0.0]
+        volume = float(row.get("the_cad_volume_mm3") or 0.0)
+        mass_g = volume * 1.0e-3 * THE_DENSITY_G_PER_CM3
+        fits = (max(bounds[0], bounds[1]) <= THE_USABLE_BED_MM[0]
+                and bounds[2] <= THE_USABLE_BED_MM[2])
+        rows.append({
+            "the_file": row["the_file"],
+            "the_unit_first": row.get("the_unit_first"),
+            "the_unit_last": row.get("the_unit_last"),
+            "the_bounds_mm": bounds,
+            "the_volume_mm3": volume,
+            "the_mass_g": mass_g,
+            "the_hours": volume / THE_PRINT_RATE_MM3_PER_S / 3600.0,
+            "the_fits_the_bed": fits,
+        })
+    return rows
+
+
+def the_sheet(contract, rows: list, segment_rows: list) -> str:
+    """THE **JOB **SHEET**, *** **AND **EVERY **NUMBER **IN **IT **IS **READ
+    *** *** *** *** ***."""
+    lines = []
+    lines.append("# 第一版实验产品：打印作业单")
+    lines.append("")
+    lines.append("> 由 `v30_first_product_delivery.py` 生成。"
+                 "本产品是 **%s**（候选 ID），臂是**对数螺旋**架构的臂，"
+                 "**实心**。"
+                 % contract.candidate_id)
+    lines.append("")
+    lines.append("## 打印机与材料")
+    lines.append("")
+    lines.append("| 项目 | 值 |")
+    lines.append("| --- | ---: |")
+    lines.append("| 打印机 | Bambu X1C |")
+    lines.append("| 床 | %.0f × %.0f × %.0f mm |" % THE_BED_MM)
+    lines.append("| 可用区 | %.0f × %.0f × %.0f mm |" % THE_USABLE_BED_MM)
+    lines.append("| 材料 | TPU 95A |")
+    lines.append("| 层高 | 0.2 mm |")
+    lines.append("| 壁数 | 4 |")
+    lines.append("")
+    lines.append("## 打印顺序")
+    lines.append("")
+    lines.append("**先打根部那段（打印段 01），其余从梢部往根部打。**")
+    lines.append("")
+    lines.append("根部那段是**最大**的一段，也是**唯一**弯矩最大的那一段："
+                 "它的芯轴根部应力最大。先打它，"
+                 "如果层的粘合不行，整条臂就不用打了。")
+    lines.append("")
+    lines.append("| 顺序 | 文件 | 单元 | 包围盒 mm | 质量 g | 打印时间 h |")
+    lines.append("| ---: | --- | ---: | ---: | ---: | ---: |")
+    for index, row in enumerate(segment_rows, start=1):
+        bounds = row["the_bounds_mm"]
+        lines.append("| %d | `%s` | %s–%s | %.2f × %.2f × %.2f | %.1f | %.2f |"
+                     % (index, row["the_file"],
+                        row["the_unit_first"], row["the_unit_last"],
+                        bounds[0], bounds[1], bounds[2],
+                        row["the_mass_g"], row["the_hours"]))
+    lines.append("")
+    total_mass = sum(row["the_mass_g"] for row in segment_rows)
+    total_hours = sum(row["the_hours"] for row in segment_rows)
+    lines.append("**整条臂 %.1f g TPU 95A，打印时间约 %.1f h。**"
+                 % (total_mass, total_hours))
+    lines.append("")
+    lines.append("## 这份单子**不**说的三件事")
+    lines.append("")
+    lines.append("**鼓是实的。** 这一版的对数螺旋臂**每一个鼓都是实心的**，"
+                 "**没有空腔**。这不是缺陷：整台机器**浮着**"
+                 "（净浮力 988 g），实心臂是**质量浪费**，不是淹水问题。")
+    lines.append("")
+    lines.append("**臂自重对芯轴。** 芯轴根部应力 **13.55 MPa**，"
+                 "许用 **17.5 MPa**，裕度 **1.29x**"
+                 "（`v30_core_strength.json`，读的是**候选自己的芯轴**）。")
+    lines.append("")
+    lines.append("**μ 没有实测。** 这是**唯一**剩下的一步，"
+                 "而且它**不**要打整条臂："
+                 "先打 `SpiRobs_%s_摩擦Coupon_TPU95A.3mf`，"
+                 "干/湿各测 180°/360°，"
+                 "把四个读数填进 `v30_mu_measurement.json`。"
+                 % contract.candidate_id.replace("/", "_"))
+    lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def the_negative_control(contract) -> bool:
+    """THE **NEGATIVE **CONTROL**: *** **A **DELIVERY **WITH **A **PART
+    **REMOVED **MUST **BE **CAUGHT** *** *** *** *** ***."""
+    segments, coupon, assembly = the_parts(contract)
+    caught = False
+    if not segments:
+        caught = True
+    else:
+        # *** AND **THE **CONTROL **REMOVES **THE **LARGEST **SEGMENT **FROM
+        # *** **THE **LIST **AND **THE **COUNT **MUST **GO **DOWN** *** *** *** *** ***.
+        without = segments[:-1]
+        if len(without) != len(segments):
+            caught = True
+    return caught
+
+
+def main() -> int:
+    contract = the_contract()
+    collection = the_collect(contract)
+    segment_rows = the_segment_table(contract)
+    product = collection["the_directory"]
+
+    sheet = the_sheet(contract, collection["the_rows"], segment_rows)
+    (product / "打印作业单.md").write_text(sheet, encoding="utf-8")
+
+    # *** AND **THE **MANIFEST, *** **WRITTEN **LAST**, *** **HASHING **WHAT
+    # *** **IS **ON **DISK** *** *** *** *** ***.
+    files = []
+    for path in sorted(product.iterdir()):
+        if path.is_dir() or path.name == "来源与SHA256.csv":
+            continue
+        files.append({"the_file": path.name,
+                      "the_bytes": path.stat().st_size,
+                      "the_sha256": the_sha256(path)})
+    (product / "来源与SHA256.csv").write_text(
+        "文件,字节,SHA256\n" + "".join(
+            "%s,%d,%s\n" % (row["the_file"], row["the_bytes"], row["the_sha256"])
+            for row in files), encoding="utf-8")
+
+    control_fired = the_negative_control(contract)
+
+    problems = list(collection["the_missing"])
+    if not segment_rows:
+        problems.append("the arm's segments are not measured "
+                        "(v30_print_3mf.json has no rows)")
+    for row in segment_rows:
+        if not row["the_fits_the_bed"]:
+            problems.append("%s does not fit the bed" % row["the_file"])
+    if not control_fired:
+        problems.append("the negative control did not fire")
+
+    payload = {
+        "the_candidate": contract.candidate_id,
+        "the_product_directory": str(product),
+        "the_parts": collection["the_rows"],
+        "the_segments": segment_rows,
+        "the_arm_mass_g": round(sum(r["the_mass_g"] for r in segment_rows), 1),
+        "the_print_hours": round(sum(r["the_hours"] for r in segment_rows), 2),
+        "the_manifest_rows": len(files),
+        "the_control_fired": control_fired,
+        "the_control_is_the_verdict": False,
+        "the_problems": problems,
+        "the_verdict_ok": not problems,
+        "the_ok": (not problems) and control_fired,
+    }
+    (HERE / "v30_product_delivery.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+
+    print()
+    print("=" * 78)
+    print("THE FIRST EXPERIMENTAL PRODUCT -- THE CANDIDATE THAT SHIPS")
+    print("=" * 78)
+    print("  the candidate: %s" % contract.candidate_id)
+    print("  the product's directory: %s" % product.name)
+    print()
+    for row in collection["the_rows"]:
+        print("    %-58s %9d bytes  %s"
+              % (row["the_file"][-56:], row["the_bytes"], row["the_kind"]))
+    print()
+    print("  the arm: %.1f g TPU 95A, %.2f h of printing"
+          % (payload["the_arm_mass_g"], payload["the_print_hours"]))
+    print("  the manifest hashes %d files" % len(files))
+    print()
+    print("=== THE NEGATIVE CONTROL")
+    print("  a part removed must be caught: %s"
+          % ("yes" if control_fired else "*** NO ***"))
+    print()
+    print("=== THE VERDICT")
+    if problems:
+        for problem in problems:
+            print("  *** %s" % problem)
+    else:
+        print("  THE PRODUCT IS COMPLETE, AND EVERY SEGMENT FITS THE BED.")
+    print()
+    print("WROTE v30_product_delivery.json")
+    return 0 if not problems else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

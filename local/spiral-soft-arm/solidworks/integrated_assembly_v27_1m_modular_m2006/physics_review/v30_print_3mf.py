@@ -163,6 +163,56 @@ def _the_3mf_volume(path: Path) -> float:
     return abs(total)
 
 
+def _the_units_of(index: int, n_segments: int, split_units: list,
+                  unit_count: int) -> tuple:
+    """THE **UNITS **A **SEGMENT **CARRIES**, *** **AND **THEY **COME **FROM
+    **THE **CONTRACT's **OWN **SPLIT** *** *** *** *** ***.
+
+    *** AND **A **SEGMENT **MAY **CARRY **ONE **UNIT **MORE **THAN **ITS
+    **SPAN **SAYS**, *** **BECAUSE **ADJACENT **SEGMENTS **SHARE **THE
+    **JOINT's **UNIT** *** *** *** *** ***.
+    """
+    boundaries = [0] + list(split_units) + [int(unit_count)]
+    first = boundaries[index - 1]
+    last = boundaries[index] if index < n_segments else int(unit_count)
+    # *** AND **THE **SEGMENT **THAT **CARRIES **THE **JOINT's **UNIT **IS
+    # *** **THE **ONE **THAT **REACHES **BACK **INTO **IT** *** *** *** *** ***.
+    if index < n_segments:
+        first = min(first, split_units[index - 1])
+    return (int(first), int(last))
+
+
+def _the_mesh_bounds(path: Path):
+    """THE **BOUNDING **BOX **OF **THE **MESH **IN **THE **FILE** *** *** *** *** ***.
+    """
+    import zipfile
+    import xml.etree.ElementTree as etree
+    try:
+        with zipfile.ZipFile(path) as archive:
+            raw = None
+            for name in archive.namelist():
+                if name.endswith(".model"):
+                    raw = archive.read(name)
+                    break
+        if raw is None:
+            return None
+        tree = etree.fromstring(raw)
+        namespace = ""
+        if tree.tag.startswith("{"):
+            namespace = tree.tag[:tree.tag.index("}") + 1]
+        xs, ys, zs = [], [], []
+        for vertex in tree.findall(".//%svertex" % namespace):
+            xs.append(float(vertex.get("x")))
+            ys.append(float(vertex.get("y")))
+            zs.append(float(vertex.get("z")))
+        if not xs:
+            return None
+        return [round(max(xs) - min(xs), 3), round(max(ys) - min(ys), 3),
+                round(max(zs) - min(zs), 3)]
+    except Exception:
+        return None
+
+
 def _the_export(shape, path: Path) -> None:
     """ONE **3MF**, *** **ONE **OBJECT** *** *** *** *** ***.
 
@@ -208,6 +258,12 @@ def main() -> int:
     names = _the_segment_names(components)
     print("  the arm's print segments: %d" % len(names))
 
+    # *** AND **THE **SEGMENT's **UNITS **AND **ITS **BOUNDS**, *** **SO **A
+    # *** **PRINT **ORDER **AND **A **BED **CHECK **CAN **BE **MADE **FROM
+    # *** **THE **ARTEFACT **INSTEAD **OF **FROM **AN **OLD **EXPORT's
+    # *** **JSON** *** *** *** *** ***.
+    split_units = [int(unit) for unit in contract.arm.split_unit_indices]
+
     written = []
     for index, name in enumerate(names, start=1):
         shape = components[name]
@@ -221,7 +277,11 @@ def main() -> int:
                             % (tag, index, name))
         _the_export(local, path)
         n_objects = _the_3mf_objects(path)
-        written.append((path, n_objects, len(local.Solids())))
+        the_units = _the_units_of(index, len(names), split_units,
+                                 contract.arm.unit_count)
+        the_bounds = _the_mesh_bounds(path)
+        written.append((path, n_objects, len(local.Solids()), the_units,
+                        the_bounds))
         print("    %-58s %8.2f MB, %d file parts, %d solid(s)"
               % (path.name, path.stat().st_size / 1.0e6, n_objects,
                  len(local.Solids())))
@@ -310,7 +370,7 @@ def main() -> int:
         body = body.val() if hasattr(body, "val") else body
         exact_volumes[written[index][0].name] = body.Volume()
 
-    for path, n_objects, n_solids in written:
+    for path, n_objects, n_solids, the_units, the_bounds in written:
         if not path.exists() or path.stat().st_size < 1024:
             problems.append("%s was not written" % path.name)
         elif n_objects == 0:
@@ -363,8 +423,14 @@ def main() -> int:
         "the_files": [{"the_file": path.name,
                        "the_bytes": path.stat().st_size,
                        "the_n_file_parts": n_objects,
-                       "the_n_solids": n_solids}
-                      for path, n_objects, n_solids in written],
+                       "the_n_solids": n_solids,
+                       "the_unit_first": the_units[0],
+                       "the_unit_last": the_units[1],
+                       "the_bounds_mm": the_bounds,
+                       "the_cad_volume_mm3": round(
+                           exact_volumes[path.name], 1)}
+                      for path, n_objects, n_solids, the_units, the_bounds
+                      in written],
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
         "the_problems": problems,
