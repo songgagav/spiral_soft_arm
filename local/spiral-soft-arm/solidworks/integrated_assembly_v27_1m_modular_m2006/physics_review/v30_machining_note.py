@@ -56,6 +56,11 @@ import v30_machine_contract as vmc  # noqa: E402
 #: *** **DIAGNOSTIC **REPORT **IS **NOT **A **CONTRACT** *** *** *** *** ***.
 #: THE **MATERIALS **IN **CHINESE**, *** **FOR **THE **NOTE **THE **USER
 #: *** **READS** *** *** *** *** ***.
+#: THE **MATERIALS **IN **CHINESE** *** *** *** *** ***.
+THE_CHINESE_MATERIAL = {
+    "printed, TPU 95A or PA": "3D 打印件，TPU 95A 或 PA",
+}
+
 THE_CHINESE_NAMES = {
     "printed plastic (what the budget priced it at)":
         "打印塑料（**预算就是按这个算的**）",
@@ -71,6 +76,13 @@ def the_base_material(contract):
     for key in ("fixed_base_material", "base_material"):
         if key in integration:
             return str(integration[key])
+    # *** AND (2026-12-14) *** **THE **USER **DECIDED **THE **BASE **IS **A
+    # *** **PRINTED **PART**, *** **AND **THAT **DECISION **LIVES **IN **THE
+    # *** **CONTRACT's **OWN **MATERIALS **SECTION** *** **-- **AND **SO **IT
+    # *** **IS **FOUND **HERE **AND **NOT **TYPED **IN** *** *** *** *** ***.
+    materials = integration.get("the_materials") or {}
+    if materials.get("the_fixed_base"):
+        return str(materials["the_fixed_base"])
     return None
 
 
@@ -79,16 +91,24 @@ def the_note(contract) -> str:
     """
     integration = getattr(contract, "integration", {}) or {}
     lines = []
-    lines.append("# 固定基座：加工说明")
+    lines.append("# 固定基座：打印说明")
     lines.append("")
     lines.append("> 由 `v30_machining_note.py` 生成，"
                  "候选 **%s**。" % contract.candidate_id)
+    lines.append("")
+    lines.append("**基座是打印件**（用户 2026-12-14 决定），"
+                 "所以**没有机加工厂**——这份说明是给打印和装配看的。")
     lines.append("")
     lines.append("## 材料")
     lines.append("")
     material = the_base_material(contract)
     if material:
-        lines.append("**%s**。" % material)
+        lines.append("**%s**" % THE_CHINESE_MATERIAL.get(material, material))
+        lines.append("")
+        lines.append("**但是：壁厚 4 mm 的水密壁，"
+                     "TPU 95A 泡久了会吸水变软。"
+                     "**建议电机舱壁用 PA 或 PETG，臂体仍用 TPU 95A**"
+                     "（臂体要弹性）。**这一条要您定。**")
     else:
         lines.append("**契约里没有写。** "
                      "诊断报告把它记作「CNC，1.20 kg」，"
@@ -201,17 +221,28 @@ def main() -> int:
     product = (HERE.parent.parent
                / "integrated_assembly_v27_1m_modular_m2006_v30_product")
     product.mkdir(parents=True, exist_ok=True)
-    path = product / "固定基座_加工说明.md"
+    path = product / "固定基座_打印说明.md"
     path.write_text(text, encoding="utf-8")
 
     material = the_base_material(contract)
 
     # ---- the negative control ----
-    # *** AND **A **MATERIAL **THAT **IS **NOT **IN **THE **CONTRACT **MUST
-    # *** **BE **REPORTED **AS **UNDECIDED** *** *** *** *** ***.
-    control_fired = (material is None
-                      and "契约里没有写" in text
-                      and "要由您填" in text)
+    # *** AND **THE **MATERIAL **MUST **COME **FROM **THE **CONTRACT** *** **AND
+    # *** **IT **MUST **NOT **BE **A **STRING **THAT **WAS **TYPED **INTO
+    # *** **THE **NOTE** *** **-- **AND **A **CONTROL **THAT **CANNOT **FIRE
+    # *** **IS **NOT **A **CONTROL** *** *** *** *** ***.
+    #
+    # *** AND (2026-12-14) *** **THE **CONTROL **CHANGED **WITH **THE
+    # *** **DECISION**: *** **BEFORE, **IT **ASKED **THAT **AN **UNDECIDED
+    # *** **MATERIAL **BE **REPORTED **AS **UNDECIDED**; *** **NOW **IT **ASKS
+    # *** **THAT **A **DECIDED **MATERIAL **BE **SAID **AS **DECIDED **AND
+    # *** **NOT **HANDED **BACK **TO **THE **USER** *** *** *** *** ***.
+    if material is None:
+        control_fired = ("契约里没有写" in text and "要由您填" in text)
+    else:
+        control_fired = (THE_CHINESE_MATERIAL.get(material, material) in text
+                          and "要由您填" not in text
+                          and "契约里没有写" not in text)
     print()
     print("=" * 78)
     print("THE MACHINE SHOP's NOTE")
@@ -220,8 +251,13 @@ def main() -> int:
     print("  the base's material: %s" % (material or "*** NOT IN THE CONTRACT ***"))
     print()
     print("=== THE NEGATIVE CONTROL")
-    print("  a material that is not in the contract must be reported as "
-          "undecided: %s" % ("yes" if control_fired else "*** NO ***"))
+    if material is None:
+        print("  a material that is not in the contract must be reported as "
+              "undecided: %s" % ("yes" if control_fired else "*** NO ***"))
+    else:
+        print("  a decided material must be said as decided and not handed "
+              "back to the user: %s"
+              % ("yes" if control_fired else "*** NO ***"))
     print()
     print("WROTE %s" % path.name)
 
