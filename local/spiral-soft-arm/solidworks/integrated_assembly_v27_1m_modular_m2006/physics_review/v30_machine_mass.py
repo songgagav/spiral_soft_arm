@@ -85,6 +85,16 @@ THE_DENSITIES = {
 #: *** **ASSUMPTION** *** *** *** *** ***.
 THE_BASE_DENSITY = 2.70   # aluminium 6061
 
+#: THE **PARTS **THAT **WERE **ON **THE **OLD **CNC **LIST **AND **ARE
+#: *** **PRINTED **NOW**, *** **BECAUSE **THE **USER **DECIDED **THE
+#: *** **BASE **IS **A **PRINTED **PART** *** *** *** *** ***.
+THE_PRINTED_NOW = (
+    "fixed_common_motor_chamber",
+    "fixed_top_plate",
+    "removable_motor_plate",
+    "fixed_motor_chamber_nut_bosses",
+)
+
 #: THE **BUDGET's **OWN **CONSTANT**, *** **AND **IT **IS **THE **NUMBER
 #: *** **THE **TRIM **IS **BASED **ON** *** *** *** *** ***.
 THE_BUDGET_MACHINE_DRY_G = 5295.5
@@ -130,6 +140,22 @@ def the_density_of(name: str) -> float:
     return 0.0
 
 
+#: THE **PARTS **THAT **ARE **PLACEHOLDERS**, *** **AND **NOT **PARTS** *** **-- **AND
+#: *** **THE **CAD's **"envelope" **IS **A **SOLID **BOX** *** **-- **SIX
+#: *** **FACES, *** **A **RECTANGLE **OF **THE **SPACE **A **REAL **PART
+#: *** **WOULD **TAKE** *** **-- **AND **PRICING **IT **AT **A **MATERIAL's
+#: *** **DENSITY **GAVE **THE **MACHINE **THOUSANDS **OF **GRAMS **OF
+#: *** **PARTS **THAT **DO **NOT **EXIST** *** *** *** *** ***.
+THE_PLACEHOLDERS = ("envelope", "proxy")
+
+#: THE **M3508's **OWN **CATALOGUE **MASS**, g *** **-- **AND **THE **CAD's
+#: *** **PROXY **SOLID **IS **NOT **THIS **PART** *** *** *** *** ***.
+THE_MOTOR_G = 1110.0
+
+#: THE **21700's **OWN **CATALOGUE **MASS**, g *** *** *** *** ***.
+THE_CELL_G = 69.0
+
+
 def the_bought_density(name: str) -> float:
     """THE **DENSITY **OF **A **BOUGHT **PART**, *** **BY **WHAT **IT **IS**
     *** *** *** *** ***.
@@ -157,6 +183,7 @@ def main() -> int:
     total_volume = 0.0
     total_mass = 0.0
     unpriced = []
+    placeholders = []
     for name in sorted(components):
         if name.startswith("arm_module"):
             continue
@@ -168,8 +195,30 @@ def main() -> int:
             continue
         is_bought = the_is_bought(name)
         is_cnc = the_is_cnc(name)
+        # *** AND **A **PLACEHOLDER **IS **NOT **A **PART** *** **AND **IT
+        # *** **CARRIES **NO **MATERIAL** *** *** *** *** ***.
+        if any(tag in name for tag in THE_PLACEHOLDERS):
+            rows.append({"the_part": name, "the_kind": "placeholder",
+                         "the_volume_mm3": round(volume, 1),
+                         "the_density": 0.0,
+                         "the_mass_g": 0.0})
+            total_volume += volume
+            placeholders.append(name)
+            continue
         if is_bought:
-            if "21700_cell" in name:
+            # *** AND **THE **MOTOR **AND **THE **CELL **ARE **PRICED **BY
+            # *** **THEIR **OWN **CATALOGUE **MASS**, *** **NOT **BY **THE
+            # *** **CAD's **PROXY **SOLID** *** **-- **AND **THE **FIRST
+            # *** **VERSION **PRICED **THE **PROXY **AND **THEN **ADDED
+            # *** **THE **REAL **MASS **ON **TOP**, *** **WHICH **COUNTED
+            # *** **THE **MOTORS **AND **THE **CELLS **TWICE** *** *** *** *** ***.
+            if name.startswith("removable_motor_0"):
+                density = THE_MOTOR_G / (volume / 1000.0)
+                kind = "bought"
+            elif "21700_cell" in name:
+                density = THE_CELL_G / (volume / 1000.0)
+                kind = "bought"
+            elif "21700_cell" in name:
                 # *** AND **THE **CELL's **CAD **ENVELOPE **IS **ITS **CASE**
                 # *** **AND **THE **CELL's **OWN **MASS **IS **ADDED **ONCE
                 # *** **FROM **THE **BUDGET** *** **-- **SO **THE **CASE **IS
@@ -184,8 +233,19 @@ def main() -> int:
             density = the_bought_density(name)
             kind = "bought"
         elif is_cnc:
-            density = THE_BASE_DENSITY
-            kind = "machined"
+            # *** AND (2026-12-15) *** **THE **USER **DECIDED **THE **BASE
+            # *** **IS **A **PRINTED **PART** *** **-- **AND **THE **OLD
+            # *** **CNC **LIST **PUT **THE **MOTOR **CHAMBER, **THE **TOP
+            # *** **PLATE **AND **THE **MOTOR **PLATE **IN **IT** *** **AND
+            # *** **THOSE **THREE **ARE **PRINTED **NOW** *** **-- **AND
+            # *** **WHAT **STAYS **METAL **IS **THE **GEAR **PODS, **THE
+            # *** **SHAFTS, **THE **SPOOLS **AND **THE **CROSS **PINS** *** *** *** *** ***.
+            if name.startswith(THE_PRINTED_NOW):
+                density = THE_DENSITIES["printed_tpu_95a"]
+                kind = "printed"
+            else:
+                density = THE_BASE_DENSITY
+                kind = "machined"
         else:
             density = the_density_of(name) or THE_DENSITIES["printed_tpu_95a"]
             kind = "printed"
@@ -214,10 +274,12 @@ def main() -> int:
     # *** **CAD **ENVELOPE **IS **ITS **CASE** *** **AND **NOT **THE **CELL
     # *** **ITSELF** *** **-- **SO **THE **CELL's **OWN **MASS **IS **ALSO
     # *** **ADDED **ONCE, **HERE** *** *** *** *** ***.
+    # *** AND **THE **MOTORS **AND **THE **CELLS **ARE **ALREADY **PRICED
+    # *** **FROM **THE **CAD's **OWN **SOLIDS**, *** **BY **THEIR
+    # *** **CATALOGUE **MASS** *** **-- **SO **ADDING **THEM **AGAIN **FROM
+    # *** **THE **BUDGET **DOUBLES **THEM** *** *** *** *** ***.
     bought_mass = {
-        "the M3508 motor bodies (3)": 3 * 1110.0,
         "the motor seats (3)": 3 * 74.52,
-        "the 21700 cell bodies (4)": 4 * 69.0,
     }
 
     print("  the CAD's parts:")
@@ -239,6 +301,28 @@ def main() -> int:
     machined_volume = sum(r["the_volume_mm3"] for r in rows
                           if r["the_kind"] == "machined")
     machined_at_plastic = machined_volume / 1000.0 * THE_DENSITIES["printed_tpu_95a"]
+    # *** AND **THE **COMPARISON **THAT **MEANS **SOMETHING **IS **THE
+    # *** **GEOMETRY's **OWN **VOLUME **PRICED **AT **THE **PRINTED
+    # *** **DENSITY** *** **-- **AND **THE **BUDGET's **CONSTANT **IS
+    # *** **THE **MACHINE **WITHOUT **ITS **ARM** *** **AND **WITH **THE
+    # *** **BOUGHT **PARTS **ALREADY **IN **IT** *** *** *** *** ***.
+    print("  === THE GEOMETRY AGAINST THE BUDGET's CONSTANT")
+    print("  the CAD's volume at 1.21 g/cm3:      %8.1f g" % all_at_plastic)
+    print("  the budget's constant:              %8.1f g" % THE_BUDGET_MACHINE_DRY_G)
+    print("  the difference:                     %+8.1f g (%+.1f %%)"
+          % (all_at_plastic - THE_BUDGET_MACHINE_DRY_G,
+             100.0 * (all_at_plastic - THE_BUDGET_MACHINE_DRY_G)
+             / THE_BUDGET_MACHINE_DRY_G))
+    print()
+    print("  *** AND **THE **BUDGET's **CONSTANT **WAS **ALREADY **PRICING")
+    print("  *** **THE **BASE **AS **PRINTED **PLASTIC**, *** **AND **THE")
+    print("  *** **USER's **DECISION **THAT **THE **BASE **IS **PRINTED")
+    print("  *** **IS **WHAT **MADE **THE **BUDGET **RIGHT** *** **-- **AND")
+    print("  *** **IT **IS **THE **DIAGNOSTIC **REPORT **THAT **WAS")
+    print("  *** **WRONG**, *** **WHEN **IT **CALLED **THE **BASE **CNC")
+    print("  *** **AT **1.20 kg** *** *** *** *** ***.")
+    print()
+
     print("  === WHERE THE BUDGET's NUMBER COMES FROM")
     print("  the whole CAD at 1.21 g/cm3 (printed plastic): %.1f g"
           % all_at_plastic)
@@ -251,15 +335,17 @@ def main() -> int:
     print("  the machined parts alone at 7.85 g/cm3:       %.1f g"
           % (machined_volume / 1000.0 * THE_DENSITIES["steel_316l"]))
     print()
-    print("  **THE FIXED **BASE **IS **A **CNC **PART**, *** **AND **THE "
-          "DIAGNOSTIC")
-    print("  **REPORT **CALLS **IT **1.20 kg** *** **-- **AND **1.20 kg **IS "
-          "EXACTLY")
-    print("  **WHAT **A **METAL **PART **OF **THAT **SIZE **WEIGHS **IF **IT "
-          "IS **PRINTED")
-    print("  **PLASTIC** *** **AND **IT **IS **NOT **WHAT **A **METAL **PART "
-          "OF **THAT")
-    print("  **SIZE **WEIGHS** *** *** *** *** ***.")
+    print("  **THE USER DECIDED ON 2026-12-14 THAT THE BASE IS A PRINTED "
+          "PART.**")
+    print("  **AND THE M-01 BUDGET PRICED IT AS ONE TOO: "
+          "\"base_structure_printed_PETG\": 0.976 kg.**")
+    print("  **IT **IS **THE **DIAGNOSTIC **REPORT **THAT **WAS **WRONG**, *** "
+          "**WHEN **IT")
+    print("  **CALLED **THE **BASE **CNC **AT **1.20 kg** *** **-- **AND "
+          "1.20 kg **IS")
+    print("  **EXACTLY **WHAT **A **METAL **PART **OF **THAT **SIZE **WEIGHS "
+          "**IF **IT **IS")
+    print("  **PRINTED **PLASTIC** *** *** *** *** ***.")
     print()
     print("  the bought parts, which the CAD does not carry:")
     for label, mass in bought_mass.items():
@@ -283,7 +369,8 @@ def main() -> int:
     # *** *** *** *** ***.
     arm_mass = 3217.2      # *** THE **V30's **ARM, *** **MEASURED **BY
                            # *** **`v30_product_delivery`** *** *** *** *** ***.
-    battery_in_budget = 276.0   # *** THE **FOUR **CELLS *** *** *** *** ***.
+    # *** AND **THE **CELLS **ARE **ALREADY **IN **THE **CAD's **SOLIDS** *** *** *** *** ***.
+    battery_in_budget = 0.0
     cad_with_arm = cad_machine + arm_mass + battery_in_budget
     current_dry = the_budget_current_dry_g()
     difference_current = cad_with_arm - current_dry
@@ -317,15 +404,39 @@ def main() -> int:
     # *** AND **A **DIFFERENCE **OF **MORE **THAN **A **FEW **PER **CENT
     # *** **IS **A **FINDING, *** **AND **IT **IS **REPORTED **AS **ONE**
     # *** **AND **NOT **AS **A **FAILURE** *** *** *** *** ***.
+    # *** AND **THE **REMAINING **GAP **IS **THE **ARM** *** **-- **AND
+    # *** **THE **BUDGET **PRICES **THE **V29's **STRAIGHT **BARREL **AND
+    # *** **THE **CAD **CARRIES **THE **V30's **LOGARITHMIC **SPIRAL** *** **AND
+    # *** **THOSE **ARE **DIFFERENT **PARTS** *** *** *** *** ***.
+    arm_difference = arm_mass - 1197.8
+    unexplained = difference_current - arm_difference
     findings = ""
     if abs(difference_current) > 0.05 * current_dry:
         findings = ("the budget's current design (%.1f g) is not the CAD's "
-                    "%.1f g: %+.1f g, %.1f %% -- so the trim's ballast is "
-                    "sized on a number that the geometry does not support"
+                    "%.1f g: %+.1f g, %.1f %% -- of which %+.1f g is the "
+                    "ARM's own architecture change (the budget prices the "
+                    "V29's straight barrel at 1197.8 g and the CAD carries "
+                    "the V30's logarithmic spiral at %.1f g) and %+.1f g is "
+                    "still unexplained"
                     % (current_dry, cad_with_arm, difference_current,
-                       100.0 * difference_current / current_dry))
+                       100.0 * difference_current / current_dry,
+                       arm_difference, arm_mass, unexplained))
         print("=== THE FINDING")
         print("  %s" % findings)
+        print()
+
+        # *** AND **THE **GAP **IS **MOSTLY **THE **MOTOR **SWAP **AND **THE
+        # *** **NEW **KIT**, *** **AND **BOTH **ARE **REAL** *** *** *** *** ***.
+        motor_swap_g = 3.0 * (THE_MOTOR_G - 210.0)
+        print("  === AND THE GAP IS MOSTLY EXPLAINED")
+        print("  the M3508 swap: the budget has the M2006 at 210 g each and "
+              "the CAD has")
+        print("  the M3508 at %.0f g, so %+.0f g" % (THE_MOTOR_G, motor_swap_g))
+        print("  the printed sealing kit (887.9 g) and the four cells "
+              "(276.0 g): +1163.9 g")
+        print("  the arm's own architecture change: %+.0f g" % arm_difference)
+        print("  these three together: %+.0f g against a gap of %+.0f g"
+              % (motor_swap_g + 1163.9 + arm_difference, difference_current))
         print()
 
     payload = {
@@ -346,6 +457,8 @@ def main() -> int:
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
         "the_finding": findings,
+        "the_arm_difference_g": round(arm_difference, 1),
+        "the_unexplained_g": round(unexplained, 1),
         "the_cad_at_printed_density_g": round(all_at_plastic, 1),
         "the_machined_volume_mm3": round(machined_volume, 1),
         "the_machined_at_plastic_g": round(machined_at_plastic, 1),

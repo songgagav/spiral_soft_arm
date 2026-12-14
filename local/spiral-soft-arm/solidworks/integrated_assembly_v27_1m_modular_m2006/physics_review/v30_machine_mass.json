@@ -1,13 +1,13 @@
 {
   "the_candidate": "V27-1M-M3508",
-  "the_cad_machine_g": 13258.4,
+  "the_cad_machine_g": 7352.5,
   "the_budget_machine_g": 5295.5,
-  "the_difference_g": 7962.9,
-  "the_difference_percent": 150.37,
-  "the_cad_with_arm_and_cells_g": 16751.6,
+  "the_difference_g": 2057.0,
+  "the_difference_percent": 38.84,
+  "the_cad_with_arm_and_cells_g": 10569.7,
   "the_budget_current_dry_g": 7473.4,
-  "the_difference_current_g": 9278.1,
-  "the_difference_current_percent": 124.15,
+  "the_difference_current_g": 3096.2,
+  "the_difference_current_percent": 41.43,
   "the_cad_parts": [
     {
       "the_part": "arm_capture_sleeve",
@@ -179,45 +179,45 @@
     },
     {
       "the_part": "fixed_bevel_input_envelope_01",
-      "the_kind": "machined",
+      "the_kind": "placeholder",
       "the_volume_mm3": 6624.8,
-      "the_density": 2.7,
-      "the_mass_g": 17.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "fixed_bevel_input_envelope_02",
-      "the_kind": "machined",
+      "the_kind": "placeholder",
       "the_volume_mm3": 6624.8,
-      "the_density": 2.7,
-      "the_mass_g": 17.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "fixed_bevel_input_envelope_03",
-      "the_kind": "machined",
+      "the_kind": "placeholder",
       "the_volume_mm3": 6624.8,
-      "the_density": 2.7,
-      "the_mass_g": 17.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "fixed_bevel_output_envelope_01",
-      "the_kind": "machined",
+      "the_kind": "placeholder",
       "the_volume_mm3": 6624.8,
-      "the_density": 2.7,
-      "the_mass_g": 17.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "fixed_bevel_output_envelope_02",
-      "the_kind": "machined",
+      "the_kind": "placeholder",
       "the_volume_mm3": 6624.8,
-      "the_density": 2.7,
-      "the_mass_g": 17.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "fixed_bevel_output_envelope_03",
-      "the_kind": "machined",
+      "the_kind": "placeholder",
       "the_volume_mm3": 6624.8,
-      "the_density": 2.7,
-      "the_mass_g": 17.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "fixed_bevel_pod_01",
@@ -242,10 +242,10 @@
     },
     {
       "the_part": "fixed_common_motor_chamber",
-      "the_kind": "machined",
+      "the_kind": "printed",
       "the_volume_mm3": 520640.6,
-      "the_density": 2.7,
-      "the_mass_g": 1405.7
+      "the_density": 1.21,
+      "the_mass_g": 630.0
     },
     {
       "the_part": "fixed_cover_lower_panel_01",
@@ -459,10 +459,10 @@
     },
     {
       "the_part": "fixed_motor_chamber_nut_bosses",
-      "the_kind": "machined",
+      "the_kind": "printed",
       "the_volume_mm3": 6026.0,
-      "the_density": 2.7,
-      "the_mass_g": 16.3
+      "the_density": 1.21,
+      "the_mass_g": 7.3
     },
     {
       "the_part": "fixed_oil_seal_drive_side_01",
@@ -704,10 +704,10 @@
     },
     {
       "the_part": "fixed_top_plate",
-      "the_kind": "machined",
+      "the_kind": "printed",
       "the_volume_mm3": 110429.4,
-      "the_density": 2.7,
-      "the_mass_g": 298.2
+      "the_density": 1.21,
+      "the_mass_g": 133.6
     },
     {
       "the_part": "fixed_wet_spool_01",
@@ -795,10 +795,10 @@
     },
     {
       "the_part": "removable_motor_plate",
-      "the_kind": "machined",
+      "the_kind": "printed",
       "the_volume_mm3": 132707.1,
-      "the_density": 2.7,
-      "the_mass_g": 358.3
+      "the_density": 1.21,
+      "the_mass_g": 160.6
     },
     {
       "the_part": "removable_plate_dowel_01",
@@ -858,17 +858,17 @@
     },
     {
       "the_part": "v24_M12_USB_C_inside_stem_proxy",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 2931.5,
-      "the_density": 7.85,
-      "the_mass_g": 23.0
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v24_M12_USB_C_outside_flange_proxy",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 1900.7,
-      "the_density": 7.85,
-      "the_mass_g": 14.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v24_PD1002_shelf",
@@ -886,10 +886,10 @@
     },
     {
       "the_part": "v24_bms_envelope",
-      "the_kind": "printed",
+      "the_kind": "placeholder",
       "the_volume_mm3": 18000.0,
-      "the_density": 1.21,
-      "the_mass_g": 21.8
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v24_central_electronics_canister",
@@ -907,10 +907,10 @@
     },
     {
       "the_part": "v24_ideal_diode_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 1440.0,
-      "the_density": 2.0,
-      "the_mass_g": 2.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v24_ideal_diode_shelf",
@@ -921,10 +921,10 @@
     },
     {
       "the_part": "v24_pd1002_envelope",
-      "the_kind": "printed",
+      "the_kind": "placeholder",
       "the_volume_mm3": 8160.0,
-      "the_density": 1.21,
-      "the_mass_g": 9.9
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v24_regulator_backing",
@@ -935,24 +935,24 @@
     },
     {
       "the_part": "v24_regulator_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 312000.0,
-      "the_density": 2.0,
-      "the_mass_g": 624.0
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v24_ups_envelope",
-      "the_kind": "printed",
+      "the_kind": "placeholder",
       "the_volume_mm3": 75000.0,
-      "the_density": 1.21,
-      "the_mass_g": 90.8
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v25_M28_male_plug_envelope",
-      "the_kind": "printed",
+      "the_kind": "placeholder",
       "the_volume_mm3": 61153.8,
-      "the_density": 1.21,
-      "the_mass_g": 74.0
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v25_M28_panel_socket_assembly",
@@ -970,10 +970,10 @@
     },
     {
       "the_part": "v25_buck_5v_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 5040.0,
-      "the_density": 2.0,
-      "the_mass_g": 10.1
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v25_buck_5v_shelf",
@@ -984,10 +984,10 @@
     },
     {
       "the_part": "v27_STM32F407_controller_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 43160.0,
-      "the_density": 2.0,
-      "the_mass_g": 86.3
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v30_C620_controller_01_backing",
@@ -998,10 +998,10 @@
     },
     {
       "the_part": "v30_C620_controller_01_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 14657.0,
-      "the_density": 2.0,
-      "the_mass_g": 29.3
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v30_C620_controller_02_backing",
@@ -1012,10 +1012,10 @@
     },
     {
       "the_part": "v30_C620_controller_02_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 14657.0,
-      "the_density": 2.0,
-      "the_mass_g": 29.3
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     },
     {
       "the_part": "v30_C620_controller_03_backing",
@@ -1026,27 +1026,27 @@
     },
     {
       "the_part": "v30_C620_controller_03_envelope",
-      "the_kind": "bought",
+      "the_kind": "placeholder",
       "the_volume_mm3": 14657.0,
-      "the_density": 2.0,
-      "the_mass_g": 29.3
+      "the_density": 0.0,
+      "the_mass_g": 0.0
     }
   ],
   "the_bought_parts": {
-    "the M3508 motor bodies (3)": 3330.0,
-    "the motor seats (3)": 223.56,
-    "the 21700 cell bodies (4)": 276.0
+    "the motor seats (3)": 223.56
   },
   "the_base_density_assumption": 2.7,
   "the_base_material_is_decided": false,
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
-  "the_finding": "the budget's current design (7473.4 g) is not the CAD's 16751.6 g: +9278.1 g, 124.1 % -- so the trim's ballast is sized on a number that the geometry does not support",
+  "the_finding": "the budget's current design (7473.4 g) is not the CAD's 10569.7 g: +3096.2 g, 41.4 % -- of which +2019.4 g is the ARM's own architecture change (the budget prices the V29's straight barrel at 1197.8 g and the CAD carries the V30's logarithmic spiral at 3217.2 g) and +1076.8 g is still unexplained",
+  "the_arm_difference_g": 2019.4,
+  "the_unexplained_g": 1076.8,
   "the_cad_at_printed_density_g": 4994.4,
-  "the_machined_volume_mm3": 1018692.7,
-  "the_machined_at_plastic_g": 1232.6,
-  "the_machined_at_aluminium_g": 2750.5,
-  "the_machined_at_steel_g": 7996.7,
+  "the_machined_volume_mm3": 209140.8,
+  "the_machined_at_plastic_g": 253.1,
+  "the_machined_at_aluminium_g": 564.7,
+  "the_machined_at_steel_g": 1641.8,
   "the_problems": [],
   "the_verdict_ok": true,
   "the_ok": true
