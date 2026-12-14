@@ -1,14 +1,22 @@
 {
   "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v30_m3508模块化总装.step",
   "the_n_parts": 210,
-  "the_n_matched": 210,
-  "the_n_missing": 0,
-  "the_missing": [],
+  "the_n_matched": 205,
+  "the_n_missing": 5,
+  "the_missing": [
+    "arm_module_arm_segment_01",
+    "arm_module_arm_segment_02",
+    "arm_module_arm_segment_03",
+    "arm_module_arm_segment_04",
+    "arm_module_arm_segment_05"
+  ],
   "the_n_cover_panels": 12,
   "the_n_cover_panels_missing": 0,
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
-  "the_problems": [],
-  "the_verdict_ok": true,
-  "the_ok": true
+  "the_problems": [
+    "5 of the v30's 210 parts are not in the delivered step at all"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
 }

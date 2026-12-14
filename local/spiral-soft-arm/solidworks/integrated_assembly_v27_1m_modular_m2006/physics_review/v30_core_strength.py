@@ -72,10 +72,11 @@ THE_DENSITY = 1.21e-6
 #: THE **CORE's **RADIUS **AS **A **FRACTION **OF **THE **OUTER **RADIUS**
 #: *** **-- **AND **IT **IS **THE **LAW **IN **`arm_module.py`**, *** **AND
 #: **NOT **A **COPY** *** *** *** *** ***.
-THE_CORE_FRACTION = 0.10
+import arm_module as _arm_module
+THE_CORE_FRACTION = _arm_module.THE_CORE_RADIUS_FRACTION
 #: THE **CORE's **SMALLEST **RADIUS**, mm *** **-- **AND **IT **IS **THE
 #: **FLOOR **IN **`arm_module.py`** *** *** *** *** ***.
-THE_CORE_MIN_R = 0.25
+THE_CORE_MIN_R = _arm_module.THE_CORE_MIN_RADIUS_MM
 #: THE **STATIONS **THE **STRESS **IS **READ **AT**, *** **AND **THE **STEP**
 #: *** *** *** *** ***.
 THE_STEP_MM = 5.0
