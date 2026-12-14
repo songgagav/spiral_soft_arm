@@ -1,0 +1,914 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_n_printed": 89,
+  "the_total_volume_mm3": 3098262.8,
+  "the_usable_bed_mm": 240.0,
+  "the_rows": [
+    {
+      "the_name": "arm_capture_sleeve",
+      "the_volume_mm3": 17788.10255241637,
+      "the_bounds_mm": [
+        122.0,
+        122.0,
+        12.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_dovetail_lock_01",
+      "the_volume_mm3": 690.1066961031661,
+      "the_bounds_mm": [
+        86.05,
+        51.41,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_dovetail_lock_02",
+      "the_volume_mm3": 552.8292616367665,
+      "the_bounds_mm": [
+        69.23,
+        41.7,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_dovetail_lock_03",
+      "the_volume_mm3": 383.14003373153815,
+      "the_bounds_mm": [
+        48.44,
+        29.7,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_dovetail_lock_04",
+      "the_volume_mm3": 215.57097397728043,
+      "the_bounds_mm": [
+        27.91,
+        17.85,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_register",
+      "the_volume_mm3": 8832.545833295102,
+      "the_bounds_mm": [
+        130.0,
+        130.0,
+        5.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_root_backing",
+      "the_volume_mm3": 25373.85846488135,
+      "the_bounds_mm": [
+        176.0,
+        176.0,
+        2.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_root_flange",
+      "the_volume_mm3": 134738.7104326032,
+      "the_bounds_mm": [
+        180.0,
+        180.0,
+        17.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_tendon_terminals",
+      "the_volume_mm3": 3860.8566394729833,
+      "the_bounds_mm": [
+        130.33,
+        150.24,
+        8.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_terminal_adjustment_01",
+      "the_volume_mm3": 251.3274122871834,
+      "the_bounds_mm": [
+        20.0,
+        4.0,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_terminal_adjustment_02",
+      "the_volume_mm3": 251.3274122871835,
+      "the_bounds_mm": [
+        13.46,
+        19.32,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_terminal_adjustment_03",
+      "the_volume_mm3": 251.32741228718356,
+      "the_bounds_mm": [
+        13.46,
+        19.32,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 37.699111843077496,
+      "the_bounds_mm": [
+        2.0,
+        12.0,
+        2.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 37.69911184307752,
+      "the_bounds_mm": [
+        11.39,
+        7.73,
+        2.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 37.69911184307753,
+      "the_bounds_mm": [
+        11.39,
+        7.73,
+        2.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_tip_tendon_anchor_01",
+      "the_volume_mm3": 2.544690049407732,
+      "the_bounds_mm": [
+        1.2,
+        1.2,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_tip_tendon_anchor_02",
+      "the_volume_mm3": 2.5446900494077322,
+      "the_bounds_mm": [
+        1.2,
+        1.2,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "arm_tip_tendon_anchor_03",
+      "the_volume_mm3": 2.544690049407732,
+      "the_bounds_mm": [
+        1.2,
+        1.2,
+        3.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bearing_inner_01",
+      "the_volume_mm3": 1800.085466617148,
+      "the_bounds_mm": [
+        22.0,
+        6.0,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bearing_inner_02",
+      "the_volume_mm3": 1800.085466617148,
+      "the_bounds_mm": [
+        16.2,
+        22.05,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bearing_inner_03",
+      "the_volume_mm3": 1800.085466617148,
+      "the_bounds_mm": [
+        16.2,
+        22.05,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bearing_outer_01",
+      "the_volume_mm3": 1800.085466617148,
+      "the_bounds_mm": [
+        22.0,
+        6.0,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bearing_outer_02",
+      "the_volume_mm3": 1800.085466617148,
+      "the_bounds_mm": [
+        16.2,
+        22.05,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bearing_outer_03",
+      "the_volume_mm3": 1800.0854666171472,
+      "the_bounds_mm": [
+        16.2,
+        22.05,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_input_envelope_01",
+      "the_volume_mm3": 6624.8379048967845,
+      "the_bounds_mm": [
+        33.02,
+        33.02,
+        14.2
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_input_envelope_02",
+      "the_volume_mm3": 6624.839909525923,
+      "the_bounds_mm": [
+        33.02,
+        33.02,
+        14.2
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_input_envelope_03",
+      "the_volume_mm3": 6624.796039977255,
+      "the_bounds_mm": [
+        33.02,
+        33.02,
+        14.2
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_output_envelope_01",
+      "the_volume_mm3": 6624.839204979334,
+      "the_bounds_mm": [
+        33.02,
+        14.2,
+        33.02
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_output_envelope_02",
+      "the_volume_mm3": 6624.804328901343,
+      "the_bounds_mm": [
+        23.88,
+        29.75,
+        33.02
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_output_envelope_03",
+      "the_volume_mm3": 6624.804328918986,
+      "the_bounds_mm": [
+        23.88,
+        29.75,
+        33.02
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_pod_01",
+      "the_volume_mm3": 45538.37009223843,
+      "the_bounds_mm": [
+        38.0,
+        58.3,
+        74.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_pod_02",
+      "the_volume_mm3": 45538.370092238445,
+      "the_bounds_mm": [
+        69.49,
+        62.06,
+        74.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_bevel_pod_03",
+      "the_volume_mm3": 45538.37009223844,
+      "the_bounds_mm": [
+        69.49,
+        62.06,
+        74.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_common_motor_chamber",
+      "the_volume_mm3": 520640.58786494826,
+      "the_bounds_mm": [
+        284.0,
+        284.0,
+        102.0
+      ],
+      "the_fits": false
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_01",
+      "the_volume_mm3": 56007.19347505145,
+      "the_bounds_mm": [
+        91.85,
+        153.76,
+        156.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_02",
+      "the_volume_mm3": 68772.19347505187,
+      "the_bounds_mm": [
+        177.55,
+        12.36,
+        156.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_03",
+      "the_volume_mm3": 68772.1934750514,
+      "the_bounds_mm": [
+        91.85,
+        153.76,
+        156.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_04",
+      "the_volume_mm3": 56007.19347505181,
+      "the_bounds_mm": [
+        91.85,
+        153.76,
+        156.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_05",
+      "the_volume_mm3": 66356.89347505188,
+      "the_bounds_mm": [
+        177.55,
+        12.36,
+        156.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_lower_panel_06",
+      "the_volume_mm3": 68772.19347505146,
+      "the_bounds_mm": [
+        91.85,
+        153.76,
+        156.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_01",
+      "the_volume_mm3": 69655.1059232294,
+      "the_bounds_mm": [
+        107.35,
+        148.56,
+        144.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_02",
+      "the_volume_mm3": 54578.84975707818,
+      "the_bounds_mm": [
+        169.55,
+        42.18,
+        144.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_03",
+      "the_volume_mm3": 69655.09343518669,
+      "the_bounds_mm": [
+        107.35,
+        148.56,
+        144.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_04",
+      "the_volume_mm3": 54578.8632932301,
+      "the_bounds_mm": [
+        107.35,
+        148.56,
+        144.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_05",
+      "the_volume_mm3": 69655.09495817492,
+      "the_bounds_mm": [
+        169.55,
+        58.3,
+        144.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_cover_upper_panel_06",
+      "the_volume_mm3": 54578.85045306611,
+      "the_bounds_mm": [
+        107.35,
+        148.56,
+        144.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_drive_plate_dowel_socket_01",
+      "the_volume_mm3": 87.96459430051434,
+      "the_bounds_mm": [
+        7.5,
+        7.5,
+        8.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_drive_plate_dowel_socket_02",
+      "the_volume_mm3": 87.9645943005143,
+      "the_bounds_mm": [
+        7.5,
+        7.5,
+        8.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_drive_plate_register_seat",
+      "the_volume_mm3": 4197.1677851959685,
+      "the_bounds_mm": [
+        169.0,
+        169.0,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_bearing_1_01",
+      "the_volume_mm3": 1800.0854666171476,
+      "the_bounds_mm": [
+        22.0,
+        22.0,
+        6.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_bearing_1_02",
+      "the_volume_mm3": 1800.0854666171476,
+      "the_bounds_mm": [
+        22.0,
+        22.0,
+        6.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_bearing_1_03",
+      "the_volume_mm3": 1800.0854666171476,
+      "the_bounds_mm": [
+        22.0,
+        22.0,
+        6.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_bearing_2_01",
+      "the_volume_mm3": 1800.0854666171476,
+      "the_bounds_mm": [
+        22.0,
+        22.0,
+        6.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_bearing_2_02",
+      "the_volume_mm3": 1800.0854666171476,
+      "the_bounds_mm": [
+        22.0,
+        22.0,
+        6.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_bearing_2_03",
+      "the_volume_mm3": 1800.0854666171476,
+      "the_bounds_mm": [
+        22.0,
+        22.0,
+        6.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_support_post_01",
+      "the_volume_mm3": 2374.3843116566286,
+      "the_bounds_mm": [
+        25.0,
+        25.0,
+        22.88
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_support_post_02",
+      "the_volume_mm3": 2374.3843116566286,
+      "the_bounds_mm": [
+        25.0,
+        25.0,
+        22.88
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_input_support_post_03",
+      "the_volume_mm3": 2374.384311656627,
+      "the_bounds_mm": [
+        25.0,
+        25.0,
+        22.88
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_labyrinth_drive_side_01",
+      "the_volume_mm3": 106.02875205865548,
+      "the_bounds_mm": [
+        16.0,
+        1.0,
+        16.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_labyrinth_drive_side_02",
+      "the_volume_mm3": 106.02875205865547,
+      "the_bounds_mm": [
+        8.87,
+        14.36,
+        16.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_labyrinth_drive_side_03",
+      "the_volume_mm3": 106.02875205865566,
+      "the_bounds_mm": [
+        8.87,
+        14.36,
+        16.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_labyrinth_outboard_01",
+      "the_volume_mm3": 106.02875205865548,
+      "the_bounds_mm": [
+        16.0,
+        1.0,
+        16.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_labyrinth_outboard_02",
+      "the_volume_mm3": 106.02875205865561,
+      "the_bounds_mm": [
+        8.87,
+        14.36,
+        16.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_labyrinth_outboard_03",
+      "the_volume_mm3": 106.02875205865548,
+      "the_bounds_mm": [
+        8.87,
+        14.36,
+        16.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_motor_chamber_nut_bosses",
+      "the_volume_mm3": 6025.995974252423,
+      "the_bounds_mm": [
+        265.07,
+        271.43,
+        18.0
+      ],
+      "the_fits": false
+    },
+    {
+      "the_name": "fixed_oil_seal_drive_side_01",
+      "the_volume_mm3": 2100.099711053339,
+      "the_bounds_mm": [
+        22.0,
+        7.0,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_oil_seal_drive_side_02",
+      "the_volume_mm3": 2100.099711053339,
+      "the_bounds_mm": [
+        17.06,
+        22.55,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_oil_seal_drive_side_03",
+      "the_volume_mm3": 2100.099711053339,
+      "the_bounds_mm": [
+        17.06,
+        22.55,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_oil_seal_outboard_01",
+      "the_volume_mm3": 2100.099711053339,
+      "the_bounds_mm": [
+        22.0,
+        7.0,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_oil_seal_outboard_02",
+      "the_volume_mm3": 2100.099711053338,
+      "the_bounds_mm": [
+        17.06,
+        22.55,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_oil_seal_outboard_03",
+      "the_volume_mm3": 2100.0997110533385,
+      "the_bounds_mm": [
+        17.06,
+        22.55,
+        22.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_root_dowel_01",
+      "the_volume_mm3": 226.19467105846505,
+      "the_bounds_mm": [
+        6.0,
+        6.0,
+        8.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_root_dowel_02",
+      "the_volume_mm3": 226.194671058465,
+      "the_bounds_mm": [
+        6.0,
+        6.0,
+        8.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_root_guard_hex",
+      "the_volume_mm3": 64250.395439974214,
+      "the_bounds_mm": [
+        185.37,
+        194.79,
+        36.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_root_receiver",
+      "the_volume_mm3": 118307.77690834839,
+      "the_bounds_mm": [
+        180.0,
+        180.0,
+        8.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "fixed_top_plate",
+      "the_volume_mm3": 110429.38449472567,
+      "the_bounds_mm": [
+        250.0,
+        216.51,
+        8.0
+      ],
+      "the_fits": false
+    },
+    {
+      "the_name": "removable_motor_cradle_01",
+      "the_volume_mm3": 384.00000000000006,
+      "the_bounds_mm": [
+        8.0,
+        14.0,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "removable_motor_cradle_02",
+      "the_volume_mm3": 383.9999999999998,
+      "the_bounds_mm": [
+        16.12,
+        13.93,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "removable_motor_cradle_03",
+      "the_volume_mm3": 384.0000000000003,
+      "the_bounds_mm": [
+        16.12,
+        13.93,
+        4.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "removable_motor_plate",
+      "the_volume_mm3": 132707.10594245396,
+      "the_bounds_mm": [
+        254.0,
+        219.97,
+        10.0
+      ],
+      "the_fits": false
+    },
+    {
+      "the_name": "v24_4S_cell_carrier",
+      "the_volume_mm3": 40434.750260613466,
+      "the_bounds_mm": [
+        50.8,
+        58.0,
+        75.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v24_bms_envelope",
+      "the_volume_mm3": 18000.0,
+      "the_bounds_mm": [
+        60.0,
+        30.0,
+        10.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v24_central_electronics_canister",
+      "the_volume_mm3": 533790.3784996759,
+      "the_bounds_mm": [
+        151.0,
+        150.0,
+        222.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v24_controller_backing",
+      "the_volume_mm3": 10799.999999999996,
+      "the_bounds_mm": [
+        15.0,
+        54.0,
+        88.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v24_pd1002_envelope",
+      "the_volume_mm3": 8160.0,
+      "the_bounds_mm": [
+        48.0,
+        34.0,
+        5.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v24_ups_envelope",
+      "the_volume_mm3": 75000.0,
+      "the_bounds_mm": [
+        15.0,
+        50.0,
+        100.0
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v25_M28_male_plug_envelope",
+      "the_volume_mm3": 61153.849895697225,
+      "the_bounds_mm": [
+        33.0,
+        33.0,
+        71.5
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v25_M28_panel_socket_assembly",
+      "the_volume_mm3": 25025.21648433891,
+      "the_bounds_mm": [
+        36.0,
+        36.0,
+        38.5
+      ],
+      "the_fits": true
+    },
+    {
+      "the_name": "v25_bottom_lid_with_M28_recess",
+      "the_volume_mm3": 198534.7348712283,
+      "the_bounds_mm": [
+        150.0,
+        150.0,
+        13.0
+      ],
+      "the_fits": true
+    }
+  ],
+  "the_too_big": [
+    "fixed_common_motor_chamber",
+    "fixed_motor_chamber_nut_bosses",
+    "fixed_top_plate",
+    "removable_motor_plate"
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "fixed_common_motor_chamber is 284.0 x 284.0 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned",
+    "fixed_motor_chamber_nut_bosses is 265.1 x 271.4 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned",
+    "fixed_top_plate is 250.0 x 216.5 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned",
+    "removable_motor_plate is 254.0 x 220.0 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}
