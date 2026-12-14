@@ -89,6 +89,16 @@
    "the_check": "47 the friction's sensitivity",
    "the_artefact": "v30_mu_sensitivity.json",
    "the_why": "the control fired, but the check found 3 problem(s): at the diagnostic's own mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20; THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT"
+  },
+  {
+   "the_check": "the candidate's own core carries the arm that ships",
+   "the_artefact": "v30_core_strength.json",
+   "the_why": "the control fired, but the check found 1 problem(s): the core is overloaded at the root: 26.45 MPa against 17.5, a margin of 0.6617x -- and the core's law (0.10 of the outer radius) leaves it overloaded from the root to z 500 mm"
+  },
+  {
+   "the_check": "the slicer's files are the candidate's own arm",
+   "the_artefact": "v30_print_3mf.json",
+   "the_why": "its own control says FAIL"
   }
  ],
  "the_voided": [

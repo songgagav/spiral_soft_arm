@@ -1,0 +1,74 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_delivery": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006_v30_m3508",
+  "the_n_segments": 5,
+  "the_the_volumes_mm3": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+      "the_mesh_volume_mm3": 1084502.9,
+      "the_cad_volume_mm3": 1084501.2,
+      "the_relative_error": -0.0
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+      "the_mesh_volume_mm3": 800069.6,
+      "the_cad_volume_mm3": 800088.6,
+      "the_relative_error": 2e-05
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+      "the_mesh_volume_mm3": 513329.5,
+      "the_cad_volume_mm3": 513342.0,
+      "the_relative_error": 2e-05
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+      "the_mesh_volume_mm3": 217540.6,
+      "the_cad_volume_mm3": 217545.8,
+      "the_relative_error": 2e-05
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+      "the_mesh_volume_mm3": 42245.6,
+      "the_cad_volume_mm3": 42246.7,
+      "the_relative_error": 3e-05
+    }
+  ],
+  "the_files": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+      "the_bytes": 28852081,
+      "the_n_file_parts": 3,
+      "the_n_solids": 1
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+      "the_bytes": 3035224,
+      "the_n_file_parts": 3,
+      "the_n_solids": 1
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+      "the_bytes": 4660131,
+      "the_n_file_parts": 3,
+      "the_n_solids": 1
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+      "the_bytes": 6789961,
+      "the_n_file_parts": 3,
+      "the_n_solids": 1
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+      "the_bytes": 18419838,
+      "the_n_file_parts": 3,
+      "the_n_solids": 1
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

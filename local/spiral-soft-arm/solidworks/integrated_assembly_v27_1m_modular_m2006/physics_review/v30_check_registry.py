@@ -66,6 +66,22 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     ("the step is exported from the machine that ships",
      "the STEP written from the current assembly, and read back",
      "v30_export_step.json", "v30_export_step"),
+    # *** AND **THE **SLICER's **FILES**, *** **WHICH **ARE **THE **ONE **THING
+    # *** **THE **USER **PUTS **INTO **THE **PRINTER** *** **-- **AND **THE
+    # *** **OLD **DELIVERY's **3MF **IS **THE **STRAIGHT **BARREL's **ARM**,
+    # *** **AND **THE **CANDIDATE **THAT **SHIPS **HAS **THE **LOGARITHMIC
+    # *** **SPIRAL's **ARM** *** *** *** *** ***.
+    # *** AND **THE **CANDIDATE's **OWN **CORE**, *** **WHICH **IS **A
+    # *** **DIFFERENT **PART **FROM **THE **DELIVERED **CORE** *** **-- **AND
+    # *** **THE **ARM **IT **CARRIES **IS **ALSO **A **DIFFERENT **PART**,
+    # *** **AND **IT **IS **TWICE **AS **HEAVY** *** *** *** *** ***.
+    ("the candidate's own core carries the arm that ships",
+     "the core's bending stress against the arm's own weight, by the "
+     "core's own law in arm_module.py",
+     "v30_core_strength.json", "v30_core_strength"),
+    ("the slicer's files are the candidate's own arm",
+     "one 3MF per arm segment, read back, and the mesh against the CAD",
+     "v30_print_3mf.json", "v30_print_3mf"),
     # *** AND **THE **FRICTION **COUPON**, *** **WHICH **IS **THE **ONE **PRINT
     # *** **THAT **SETS **mu** *** **-- **AND **mu **IS **HARDCODED **AS **0.12**
     # *** **AND **THE **DIAGNOSTIC's **OWN **VALUE **IS **0.20**, *** **AND **THE
