@@ -119,6 +119,11 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
      "each ring cut into arcs with a seam, an O-ring groove on every end "
      "face, and the arcs rebuild the ring against its own material",
      "v30_kit_arcs.json", "v30_kit_arcs"),
+    # *** AND **THE **USER **DECIDED **THE **BASE **IS **PRINTED** *** *** *** *** ***.
+    ("the parts that need the user's decision are on the list",
+     "every part that cannot be printed and cannot be bought, against the "
+     "contract's own material candidate",
+     "v30_material_decisions.json", "v30_material_decisions"),
     # *** AND **THE **MATERIAL **DECISION **NEEDS **A **NUMBER** *** *** *** *** ***.
     ("the base's material is bounded by the trim",
      "each candidate material's ballast, against the room in the six lower "

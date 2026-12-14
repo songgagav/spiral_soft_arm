@@ -405,6 +405,39 @@ def the_v30_machine_contract(base=None):
         -76.0,
     )
     integration["root_cover"] = _cover
+
+    # ---- THE MATERIALS (2026-12-14): **THE USER's **DECISION** ----
+    # *** AND **THIS **IS **A **DECISION **AND **NOT **A **DEFAULT**, *** **AND
+    # *** **IT **LIVES **IN **THE **CONTRACT **BECAUSE **A **MATERIAL
+    # *** **THAT **IS **A **STRING **IN **A **SCRIPT **IS **A **MATERIAL
+    # *** **THAT **NOBODY **AUTHORISED** *** **-- **SEE
+    # *** *** *** [[the-sealing-kit-was-steel-because-i-typed-it]] *** *** *** *** ***.
+    #
+    # *** THE **USER's **WORDS**: *** "基座也是3D打印材料，只能使用3D打印材料
+    # *** **和部分无法购买的部件使用CNC加工，如果有部件需要用其他材料，向我提出"
+    # *** *** *** *** ***.
+    #
+    # *** AND **SO **THE **DIAGNOSTIC **REPORT's **"THE **FIXED **BASE **IS
+    # *** **CNC **AT **1.20 kg" **IS **THE **THING **THAT **WAS **WRONG** *** **-- **AND
+    # *** **THE **BUDGET's **5295.5 g **WAS **ALREADY **PRICING **THE **BASE
+    # *** **AS **PRINTED **PLASTIC** *** **AND **WAS **RIGHT** *** *** *** *** ***.
+    integration["the_materials"] = {
+        "the_fixed_base": "printed, TPU 95A or PA",
+        "the_fixed_base_density_g_per_cm3": 1.21,
+        "the_machined_parts": (
+            "only the parts that cannot be bought and cannot be printed: "
+            "the shafts, the bearings' seats, the spools, the bevel gears, "
+            "the cross pins and the screws"
+        ),
+        "the_decided_on": "2026-12-14",
+        "the_decided_by": "the user",
+        "the_rule": (
+            "3D printing for everything that can be printed; CNC only for "
+            "the parts that cannot be bought and cannot be printed; anything "
+            "else comes back to the user"
+        ),
+    }
+
     c["integration"] = integration
 
     # ---- THE C620's SNAPSHOT: **THE ELECTRONICS **BEFORE **THE C610's** ----
