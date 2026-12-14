@@ -43,6 +43,876 @@
       "the_bytes": 61508151,
       "the_sha256": "901277e945e946baed9d55f2d9b882592366fdb47a29ee8484e238fb8dcbfb89",
       "the_kind": "the whole assembly"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_capture_sleeve.3mf",
+      "the_bytes": 388662,
+      "the_sha256": "8e70bb2b7de7a507578f3a6567309b984819d5a6e7fb3be28468b8284deb71ca",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_01.3mf",
+      "the_bytes": 78025,
+      "the_sha256": "420a775a07ea0e9f150f8ca25c0132c9f4f7f32716e9da0221c19939d6f13ee4",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_02.3mf",
+      "the_bytes": 77537,
+      "the_sha256": "620a7515efcf1be611a917d3d230f765e6ebcd86af1180c83865beffb237248b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_03.3mf",
+      "the_bytes": 78201,
+      "the_sha256": "6a47d728117181c66bc60e7b2e2acb22a9723f4f28bbd56b4b8b9ad8db99876e",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_04.3mf",
+      "the_bytes": 78884,
+      "the_sha256": "c86eb90b607ca3e362c13de888da10d78a46c4b21a35d0ebeadec3bcaed1e186",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_register.3mf",
+      "the_bytes": 251851,
+      "the_sha256": "b79f88636ad2e4cc2cb7cf18fa8bb3501f9953a874644b62a790a893d2632fb7",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_root_backing.3mf",
+      "the_bytes": 440457,
+      "the_sha256": "2d2237f8e2f5ee6aa5113c879f745acac86a00f9a3b2690e1963900f3cb6a5b8",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_root_flange.3mf",
+      "the_bytes": 1676166,
+      "the_sha256": "56587979dfb0187dc79964188ce917db357aff978c055d7c8ce09048d3533501",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_01.3mf",
+      "the_bytes": 51809,
+      "the_sha256": "ce127733d1d4e9c8fd0fbf36baf022e097e9ca1391b50810f80277a55bf11507",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_02.3mf",
+      "the_bytes": 73132,
+      "the_sha256": "4755bb6c984daf93867764b7d291110bc0bce4ee430208d4fc915ac8fefb1cdc",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_03.3mf",
+      "the_bytes": 73307,
+      "the_sha256": "1a17974dc7ee70792a9d1384aefc18ebfaed606cbbfab555c497a339b5406a11",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_01.3mf",
+      "the_bytes": 54177,
+      "the_sha256": "c67f232697f0be6afe765e313ab5d1dcef3508b188ffdc34494cc9c189194eba",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_02.3mf",
+      "the_bytes": 72670,
+      "the_sha256": "5b8432f9829a01aa4f1a437c777295ab48765e78075e1a0597eba3ea089704ac",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_03.3mf",
+      "the_bytes": 72977,
+      "the_sha256": "13873cb0747ae66e91ac0ab72fb803b8b2b79922bb9076251c1201bafe709357",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_01.3mf",
+      "the_bytes": 58761,
+      "the_sha256": "529e2a0243ec8f1ee1750c0233b99b1fdb54f0fe52bed5f760ab4571477db974",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_02.3mf",
+      "the_bytes": 71133,
+      "the_sha256": "f386c544087b59cdf8e01bedc18d926ba993ef52525b95c19a035a9bb36d23e2",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_03.3mf",
+      "the_bytes": 71477,
+      "the_sha256": "6099065dd49501c50eed3d4eaedb24629cc536db846dee96ad9854cd0d9b73c6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_01.3mf",
+      "the_bytes": 109472,
+      "the_sha256": "c85ddb8c5622d9c2474192c5749fb21e230cb367d6546e353b1f33744f645254",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_02.3mf",
+      "the_bytes": 120735,
+      "the_sha256": "6b8bf5a25d5dba55887950680eb5b8bafd48920772b5fe0e208379385ba3d6f6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_03.3mf",
+      "the_bytes": 120789,
+      "the_sha256": "ce8cd2b705368d2914ca23d84f9ef7d0dc346de04ddfdbb016cba660139504c8",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_01.3mf",
+      "the_bytes": 120783,
+      "the_sha256": "174163b373a3ae64f48d60e9fe57b77cfc0e64172fe3962cdcb978aebf4c5c5c",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_02.3mf",
+      "the_bytes": 163373,
+      "the_sha256": "efec34e72317bdcff01e67eba3733ef0e3e870cc2b4b93489b9a24636c4ed899",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_03.3mf",
+      "the_bytes": 159763,
+      "the_sha256": "7ea0161cb219787afc142b15e90ad0a9d4ce4087f80cb587652112f14ce60362",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_01.3mf",
+      "the_bytes": 120635,
+      "the_sha256": "c252a002656cd5dd71703ae11c5d14ec6a4d2d57aa31dd4bdf117b5a0c7d0a8d",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_02.3mf",
+      "the_bytes": 158571,
+      "the_sha256": "99ce4af709f745191ab9399bd218e5799120eff06b8233033175172cd56bf4b1",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_03.3mf",
+      "the_bytes": 160630,
+      "the_sha256": "d039b7455894235efc281a552acde6b556edc1423b535ad585e90f259767ecc7",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_input_envelope_01.3mf",
+      "the_bytes": 394436,
+      "the_sha256": "1017ff833a40b950e414de7e8dd7e9c5e81df9bd98104ec778ebf55b5a74ccf6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_input_envelope_02.3mf",
+      "the_bytes": 402426,
+      "the_sha256": "5f48feb49eedb4718b609b84636137fd30ad44fccefc30eae85ac3b18eb2fe0c",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_input_envelope_03.3mf",
+      "the_bytes": 398323,
+      "the_sha256": "96ac53f69be12b0714531b454294971cf1102f918bf8924959e8c45a9732a75e",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_output_envelope_01.3mf",
+      "the_bytes": 405122,
+      "the_sha256": "f4521cd82e6bfd2be895b9983bc7c17c8aa28e1e280233c607c0918cd68b733e",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_output_envelope_02.3mf",
+      "the_bytes": 483261,
+      "the_sha256": "b8be71418bb695e84024d58f8df33fbd24bdf75a21019f34a91d1e98037e15e2",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_output_envelope_03.3mf",
+      "the_bytes": 476911,
+      "the_sha256": "41554b46722bca3bf3c922128a73b78b4399ef080d1a6c325686e62b1e601209",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_pod_01_01.3mf",
+      "the_bytes": 209658,
+      "the_sha256": "1b68dec96c4d472329a37d939920a75fda58c10e370809830190c0219c26a441",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_pod_01_02.3mf",
+      "the_bytes": 121093,
+      "the_sha256": "76eb7ed2d53ee682902a16b76bdf2e6304b05c47b5367c16be977db999f0010b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_pod_02_01.3mf",
+      "the_bytes": 275978,
+      "the_sha256": "ab9715d34e1020d12a88593ae9f5253fa1067a9bcb66ad758fac793d6346189f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_pod_02_02.3mf",
+      "the_bytes": 163067,
+      "the_sha256": "49089ec4ac64951168236f5791b23e2260c1f45ccc284ca274c892288ba3c90b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_pod_03_01.3mf",
+      "the_bytes": 272219,
+      "the_sha256": "fa3f9e9515cc580de1215c35dbd7fa1bdc5d7aacd5da7467ce00583890bb5e71",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bevel_pod_03_02.3mf",
+      "the_bytes": 162692,
+      "the_sha256": "fcbd05427b7c12dfb41f08143a42f9a4dba4b479f91cbfa61fd7ba8ede1b73f6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_02.3mf",
+      "the_bytes": 471025,
+      "the_sha256": "aa46723bbb801c3eb9ee9c08eda3bc068d3552b858c58f177db4cdde894e1df0",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_03.3mf",
+      "the_bytes": 80041,
+      "the_sha256": "d904d329c495aa2be98b7897e01b12eeadeade88972c6d610d63b9d2db483bc3",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_04.3mf",
+      "the_bytes": 79617,
+      "the_sha256": "338832ee052ff9a3ea74b673117cc2c3dffa0d552856aaa701085d40bb15df48",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_05.3mf",
+      "the_bytes": 61836,
+      "the_sha256": "4f4932e9a12f31e90619a8f281247f14fdb95a0a3318e1e577267f9dff558c95",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_06.3mf",
+      "the_bytes": 61816,
+      "the_sha256": "e8aac415333d34d43828e269922d195ce95fa8fd755fcf0ea9010880f7d6413d",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_07.3mf",
+      "the_bytes": 79893,
+      "the_sha256": "42722b854175267a4ed3660b345cc8b13d0248f4b72f61826ecc00dd0db4bb68",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_08.3mf",
+      "the_bytes": 79966,
+      "the_sha256": "33b43ce8a9d3ede0062b3a15ff6b021f17c1ca9b8eb4f604eb32150f727c3e87",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_09.3mf",
+      "the_bytes": 80263,
+      "the_sha256": "82f20f81b5491e4525dd91114329cf321818b1109a1e69be19b3384d0a9e54d9",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_10.3mf",
+      "the_bytes": 79860,
+      "the_sha256": "6b5bd49dbbff9e27c8cc268ec41adc9d26cfb25b2c943e9fab6323595e4b84b2",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_11.3mf",
+      "the_bytes": 62206,
+      "the_sha256": "9c840674a3c1c188ff504ed6f6689c8ccfdf9e64d45cb8a34fbc562aeb80b5b2",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_12.3mf",
+      "the_bytes": 62086,
+      "the_sha256": "6eb85b0305f7893adec94c6726f95d6d6985bbe5d49fe0a0a0657985612aa16c",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_13.3mf",
+      "the_bytes": 79766,
+      "the_sha256": "c181a0d36b8806da6b9d8842eaf7fcf1a6b472d5f60a859bba20c2466246f92b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_14.3mf",
+      "the_bytes": 79835,
+      "the_sha256": "21d7889b85af093f5797b54c49223a2ce889332cdb9e7d991ae3a472b8198968",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_15.3mf",
+      "the_bytes": 80059,
+      "the_sha256": "0a3765f9da6e13d83b937a69714ab1ca6b0e527d0fde21002a568dade44adb4f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_16.3mf",
+      "the_bytes": 79600,
+      "the_sha256": "880bf519b39db5e6ca50b39479031b999b5a1c54fc715e70401356c2efa875b4",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_17.3mf",
+      "the_bytes": 61887,
+      "the_sha256": "ab630bcb10b8b74e215e841e729d3a30e4932a014337aa862b452d9da052f2c3",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_18.3mf",
+      "the_bytes": 61855,
+      "the_sha256": "910c44b78532d8e29fe9af4d8a5ec595e1f5fa1a4036e06e4de2ccedc5ef269f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_19.3mf",
+      "the_bytes": 79913,
+      "the_sha256": "c9ebcfffc556c09a7f9038def103023d1515b496c5f7a77fc66884168b24d76d",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_20.3mf",
+      "the_bytes": 79994,
+      "the_sha256": "8844a0312088efbf33b18db8dbff4b52c2438d866c6b8f11fb1cd78820c64525",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_21.3mf",
+      "the_bytes": 80274,
+      "the_sha256": "4b3b702ef84cf6be29a244e301d90a8bde37b277b92c1af576575d604f5ea20a",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_22.3mf",
+      "the_bytes": 79835,
+      "the_sha256": "fde2e72caaaa7adccedd41b949788724ec90b4d0581d78ebdf0a3e112083f158",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_23.3mf",
+      "the_bytes": 62155,
+      "the_sha256": "117fe282a30f169d1cf5ad6e0bedf596b011c7ffc664e13945ec53d3f4b9e2c2",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_24.3mf",
+      "the_bytes": 62024,
+      "the_sha256": "f03c63b81d967a77d2facd6f5ccb39d34b65fabe3375aeeb81871a02c5e4ac2b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_25.3mf",
+      "the_bytes": 79780,
+      "the_sha256": "af72503cf83b00cfab47ab54c3052d91ed99c937ac323469e7e8db43589ef012",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_common_motor_chamber_26.3mf",
+      "the_bytes": 79864,
+      "the_sha256": "7f8e6ae70c1a8a7011eb4f82335ed2d47d27ef6fdd180f531e5cc0abe6e28b73",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_01.3mf",
+      "the_bytes": 725892,
+      "the_sha256": "ed070e9c99d84d2423f207da4d02eeb0c861fbc7641800f8a9f996733d148c15",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_02.3mf",
+      "the_bytes": 581528,
+      "the_sha256": "5d3738b49cdecee396bcd9595eaa796739ac8ed67562cf66f25b410f0aed312f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_03.3mf",
+      "the_bytes": 743703,
+      "the_sha256": "4fa6153aef2b12e54691122a3b6c4d2430093f41d15743d9a165ea5075e8a707",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_04.3mf",
+      "the_bytes": 743484,
+      "the_sha256": "49db6f26fde322efce7a0baf6baf4946310fd35c05508cf6e33a8deaeaabdd01",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_05.3mf",
+      "the_bytes": 585181,
+      "the_sha256": "eff278b06f930a98d8fbfc6e44d1266d7ec0dc60b4bc9ec01ff2ee9d829abe42",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_06.3mf",
+      "the_bytes": 723252,
+      "the_sha256": "44663be94c1784cbb402bb2655e6179a768150376e2000cfc4f978766e00db10",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_01.3mf",
+      "the_bytes": 885187,
+      "the_sha256": "a2c5a7b2da4422cdc198299d7cbfe87e40ea778c5350c61827996f66737e4022",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_02.3mf",
+      "the_bytes": 731118,
+      "the_sha256": "6692e566eea0088e21f0535be599bc80d917181b1e7f67d7f590973e3b491c3e",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_03.3mf",
+      "the_bytes": 884493,
+      "the_sha256": "c89e68a4904e3ea702285c4102ef47ca6e2a475873da873dc32afbc5bd4e48d5",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_04.3mf",
+      "the_bytes": 835593,
+      "the_sha256": "ccd7cc6dc510c0f86bdfbe523c2b3c25e0094464438b4d5bf4a755f960dde6ae",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_05.3mf",
+      "the_bytes": 788218,
+      "the_sha256": "8b676fb916ffd09cced765a21ff8b492eb4e2890271eb42ccccad8e9e2881ca6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_06.3mf",
+      "the_bytes": 831883,
+      "the_sha256": "629a75a104a5656648779df9e5cd08c7de5d88faf12ebc792cf0232c1021d3c3",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_dowel_socket_01.3mf",
+      "the_bytes": 120503,
+      "the_sha256": "e19675090ca05efc57e7600b8e13b528518cec4ce16ece5bd5f1d8e84ffbed56",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_dowel_socket_02.3mf",
+      "the_bytes": 119405,
+      "the_sha256": "7c44948e6aeffc3d4cf887162034eae10b2a97e7da719cf4f391ed6a899b1ba6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_register_seat.3mf",
+      "the_bytes": 119210,
+      "the_sha256": "e07d2ee46faeb9afa082512d0ad295f30057771b15e2ff77041b9b5c54ad101f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_01.3mf",
+      "the_bytes": 118886,
+      "the_sha256": "955c811f439e46661ce2e280662c739e98d95ac4a7032acced4d4325f02fa1c0",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_02.3mf",
+      "the_bytes": 119123,
+      "the_sha256": "349fc7922720d494350909630a7829b2dae461ce856f2435503d77ae8198a308",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_03.3mf",
+      "the_bytes": 117429,
+      "the_sha256": "834ae8f045ac6e0ca2542947fc7bb5a89bf18f89dde37585f5a8fcab56ea894f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_01.3mf",
+      "the_bytes": 118861,
+      "the_sha256": "4a80a5623774f3f183d4557ffa9042bbde3542d1b98063ada815955d50edc676",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_02.3mf",
+      "the_bytes": 119116,
+      "the_sha256": "a22a8421e3246c50e8f209ee8069c3538482596dfbf335f32b8a3d1567b0bf15",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_03.3mf",
+      "the_bytes": 117422,
+      "the_sha256": "33c5825bd67c37a05617e457a9f4ec9c78dbc7d5622f1b6c65e4527989a4a445",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_support_post_01.3mf",
+      "the_bytes": 120172,
+      "the_sha256": "88362eed67c5dddd91fe392b4a188c333a499d0aeb6043a75d848a6477bc5242",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_support_post_02.3mf",
+      "the_bytes": 120225,
+      "the_sha256": "4211ae7bd2da9ade6399e9352eddc07026153a19c917b8784cc9fce717c38b25",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_support_post_03.3mf",
+      "the_bytes": 118879,
+      "the_sha256": "d4c0db88fa860fb0e29fef3f34073ba0c31f234b8d9ad13b15dd5ba8e1bd2921",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_01.3mf",
+      "the_bytes": 120370,
+      "the_sha256": "b9469b00455f051315dc58ad0b7a63c71f73c6ac7a86420b888ab7e0c794af64",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_02.3mf",
+      "the_bytes": 159945,
+      "the_sha256": "6b3036067856ea8e0a471957a77d2740826b3e0c7c6d478f1ad749398657aa70",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_03.3mf",
+      "the_bytes": 158985,
+      "the_sha256": "92a427fb4312b8afc5e0dabcf9dd7ab6df203dd9fe586a2c02b785cc34989af1",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_01.3mf",
+      "the_bytes": 120210,
+      "the_sha256": "5b80d45a5764665442cbea42e0078e0de3f033e7ba23ba67e42e3beb9ef0c857",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_02.3mf",
+      "the_bytes": 158208,
+      "the_sha256": "8792e74100913b1684743319c8d4d3040d32879ba50f6a6d599acdf7292be7f4",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_03.3mf",
+      "the_bytes": 160360,
+      "the_sha256": "3044220347b14da13ce10252f38f1c5d0f023dd46582c1ab44c6abafb28f061b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_01.3mf",
+      "the_bytes": 80038,
+      "the_sha256": "74d3f86681b35c7dfb1787516ef87198811d61de3f396acd771291ad9318cbd6",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_02.3mf",
+      "the_bytes": 79616,
+      "the_sha256": "10b182535c9c3ee0b3490d3592ce1fec290ed5b75f552fa2a9b6935ed7ea3b67",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_03.3mf",
+      "the_bytes": 61834,
+      "the_sha256": "d6dc4bd97c56d67a90c8b4edb8c6a31b9ab271f8e30c93880948d38bf954ed39",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_04.3mf",
+      "the_bytes": 61816,
+      "the_sha256": "9fe1128507e56e6224e3e761e3b1249d8b9673f2fc215272b7a0263a182a2876",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_05.3mf",
+      "the_bytes": 79896,
+      "the_sha256": "20b3e3042261e3b6649b56a9275eebf9ba8703d8f39db6fd4d5027374f713f71",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_06.3mf",
+      "the_bytes": 79967,
+      "the_sha256": "f5732cd525ae5fb4e91f8521b475cbec2e77cbde5a5e11f6416103b20e507d41",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_07.3mf",
+      "the_bytes": 80261,
+      "the_sha256": "0cb44f12ad94fdfe9f11655b3ee3378d5e4688b5090d649268a8461e632c2156",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_08.3mf",
+      "the_bytes": 79859,
+      "the_sha256": "6e6e52589e612e93c0c46ee7f7a7d3ff761f07dcce3dc7b466a207b6924ae454",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_09.3mf",
+      "the_bytes": 62205,
+      "the_sha256": "09298216470c3be2dca27ad702d4fe2cf7f965f2661c2aaf09c160d7eb2c9f44",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_10.3mf",
+      "the_bytes": 62088,
+      "the_sha256": "5f3aac7995999d300f1cc6d1e0d3dad0c0facab4d17ac4ae56dc6b321ace1048",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_11.3mf",
+      "the_bytes": 79767,
+      "the_sha256": "07709a5385d4353ef7c7c177fb64c3883edb79550687ae60f6c7db72eb575a71",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_12.3mf",
+      "the_bytes": 79837,
+      "the_sha256": "098e6608b2f66cf338f27e2a9326041aa7cf2ec06245bd5c6a5a2ecbf64efd06",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_13.3mf",
+      "the_bytes": 80059,
+      "the_sha256": "5cf7bc803a18fc0854f4c4f72c284838ea0b9723f973a22427ba815a11bc0c54",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_14.3mf",
+      "the_bytes": 79601,
+      "the_sha256": "f2e6265f8836eb968a109f645a61ac911b3ab31fcb97365a281e35f389962fb8",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_15.3mf",
+      "the_bytes": 61888,
+      "the_sha256": "c648987d3690ea42a35856cf63e7d69a45a5cb49fc45096a54ebec02ad496bbb",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_16.3mf",
+      "the_bytes": 61856,
+      "the_sha256": "4a7183fea79f63f799018f01e8b121523e2e03b8361c41cb9d1fb49a9bdad46e",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_17.3mf",
+      "the_bytes": 79914,
+      "the_sha256": "838f146c104e0221f246ad615e31c62dee040b60e30b5d91cf6a35ddf60a4936",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_18.3mf",
+      "the_bytes": 79994,
+      "the_sha256": "deebb7644fe805f7d4a012db6cc080129f043a8c94df984652c241244561f311",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_19.3mf",
+      "the_bytes": 80272,
+      "the_sha256": "da0f10e839034e649f0062e4d77bde40f9726b9669924375c1d0a4d10d8b121b",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_20.3mf",
+      "the_bytes": 79834,
+      "the_sha256": "8b5eb5a725e012a685b6a38b83220a641b01955f62eb044ac3c7261e6bedef78",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_21.3mf",
+      "the_bytes": 62152,
+      "the_sha256": "520721bf92a9544a06e299f1a9fe2823a6aea95b7f833f5145f3ddd399e3e934",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_22.3mf",
+      "the_bytes": 62022,
+      "the_sha256": "829912ccfa02780711db591bda501ce79563521a9f60a92194280137e5784756",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_23.3mf",
+      "the_bytes": 79783,
+      "the_sha256": "07e755789efb1490922ff4ed194c762996a31f4dca6249cfbaaeb142113a2f2d",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_motor_chamber_nut_bosses_24.3mf",
+      "the_bytes": 79864,
+      "the_sha256": "89ed3e276f6f0749647c4daf1569f3c8337b207bc6e508614d45dca35fccd2c4",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_01.3mf",
+      "the_bytes": 120847,
+      "the_sha256": "ac5becb854df8435df260d82974df85910028ad9f616a3615d460a655a7f3b03",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_02.3mf",
+      "the_bytes": 160606,
+      "the_sha256": "b538ace01c5d27590d82384f1b2660a60f49fd1359eb3b683ca3329ccd203c18",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_03.3mf",
+      "the_bytes": 160548,
+      "the_sha256": "589b89ca37c59404228439b87e6f5b10df12695010a4da5533b9f37990c17d48",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_01.3mf",
+      "the_bytes": 120360,
+      "the_sha256": "ce0ab8c5a55134077f69ecec8239cd90a5ca08ca52d6a8caaedbd9fb560d4b67",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_02.3mf",
+      "the_bytes": 160140,
+      "the_sha256": "e01b370e2e083cd38b62ea45fa60126f8bdbdfb00eb8e9ec16e39903f5e1659d",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_03.3mf",
+      "the_bytes": 161180,
+      "the_sha256": "b99cd2bd900d3b395e991490ad70456ab0fb967ec33dfd87a6b4a42ea8226229",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_dowel_01.3mf",
+      "the_bytes": 57740,
+      "the_sha256": "821c25bbb550418dec5d0e20a582cb267f209aa77dbfb9a79b682d3f81ba83f8",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_dowel_02.3mf",
+      "the_bytes": 57740,
+      "the_sha256": "277d544708ad37d5d6107846cc2ff9da79a7f39bc70df9c2c1ff13a28c4c31e3",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_guard_hex.3mf",
+      "the_bytes": 165563,
+      "the_sha256": "c10dd39f0c6505bd53498d0df3e2faa595721c67d15fb9eec82bed2f36758e77",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_receiver.3mf",
+      "the_bytes": 886042,
+      "the_sha256": "3414937151358b00ad0b8f1eefedc7a9cbc7f997510b4d35dd5bfbda6033ee54",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_01_01.3mf",
+      "the_bytes": 1281,
+      "the_sha256": "828bb88a5e1509b54045b10369836a96c0c1edcd09c64023584bd2ec4b8b6526",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_01_02.3mf",
+      "the_bytes": 1284,
+      "the_sha256": "d86b7938017c41cd054037af01b5cde8871b77320e61425e9caca7c240314099",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_01_03.3mf",
+      "the_bytes": 1281,
+      "the_sha256": "2235c6d18e21b20f188f79358cc1d40946979fd53d580d6428ab939f4944185d",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_02_01.3mf",
+      "the_bytes": 1327,
+      "the_sha256": "763828babb81f18e946c1defb9842d43ba1358ebded3421679f3e03af9b1b03a",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_02_02.3mf",
+      "the_bytes": 1324,
+      "the_sha256": "36acfcc0d1995febc4303b04fa1db4c72c0982710b64de84b753d83866081c2c",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_02_03.3mf",
+      "the_bytes": 1330,
+      "the_sha256": "d1b1e1fe7197b0b5bb48ba0e4417f804d9acc406b191b6d1f5f28fd0f3eaef16",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_03_01.3mf",
+      "the_bytes": 1328,
+      "the_sha256": "94762a23c87c4f3f9bb67cc1cdb1646b6b1a9c435d4c0d0999e71eed272c4f77",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_03_02.3mf",
+      "the_bytes": 1329,
+      "the_sha256": "3809c7ecf28954430db012f03a02b5a11698f45a23acb2cfffa254a5dbdb039a",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_removable_motor_cradle_03_03.3mf",
+      "the_bytes": 1330,
+      "the_sha256": "1b8e3376fffa71980e5a8c506ad5efa98cb7b5ac85220d6fb5d5916589bbe5fb",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_4S_cell_carrier.3mf",
+      "the_bytes": 444878,
+      "the_sha256": "5f57890747737b96a601396cac7dad0500b4178e544dfca607698ecfcc398e6c",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_bms_envelope.3mf",
+      "the_bytes": 1245,
+      "the_sha256": "fb6efffa2aaca20ba7fdd6971e71620c6d60ca40d64f4a0c5db83018cbe34acb",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_central_electronics_canister.3mf",
+      "the_bytes": 1979642,
+      "the_sha256": "61c92a2721f41fd9b0e0f8903400ec2634c41fe600516f10a9fa352d62cc2743",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_controller_backing.3mf",
+      "the_bytes": 1485,
+      "the_sha256": "fdbbede398361632c244187a93d8a511eabe7eee86515b366dd4cca52c5251a5",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_pd1002_envelope.3mf",
+      "the_bytes": 1248,
+      "the_sha256": "33edb2359b740cb092e4a98027f6a81bb162cf72e47affd75f035551945c9f9e",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_ups_envelope.3mf",
+      "the_bytes": 1248,
+      "the_sha256": "b6ddb2f4c15735a6f00562354aefc625dcfa5a943fa6e2e6b1163225ae0b500f",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_bottom_lid_with_M28_recess.3mf",
+      "the_bytes": 884989,
+      "the_sha256": "9104c417f6aaf67abd2ebc247262966386ec2ce44ad9868c65f6f21bef8db358",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_M28_male_plug_envelope.3mf",
+      "the_bytes": 54941,
+      "the_sha256": "5d12a61e94a62d76388903fcc2f753114eb6db889c8118605fea6f0c5b3cb940",
+      "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_M28_panel_socket_assembly.3mf",
+      "the_bytes": 121464,
+      "the_sha256": "6a6b35ce76170a33a44210a366b6ebb540682de156354578621ae01768d12aca",
+      "the_kind": "a part of the machine"
     }
   ],
   "the_segments": [
@@ -117,9 +987,581 @@
       "the_fits_the_bed": true
     }
   ],
+  "the_machine_parts": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_capture_sleeve.3mf",
+      "the_leaf": "arm_capture_sleeve",
+      "the_volume_mm3": 17788.1,
+      "the_mass_g": 21.523601,
+      "the_hours": 0.09882277777777776,
+      "the_bytes": 388662
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_01.3mf",
+      "the_leaf": "arm_dovetail_lock_01",
+      "the_volume_mm3": 690.1,
+      "the_mass_g": 0.835021,
+      "the_hours": 0.003833888888888889,
+      "the_bytes": 78025
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_02.3mf",
+      "the_leaf": "arm_dovetail_lock_02",
+      "the_volume_mm3": 552.8,
+      "the_mass_g": 0.6688879999999999,
+      "the_hours": 0.003071111111111111,
+      "the_bytes": 77537
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_03.3mf",
+      "the_leaf": "arm_dovetail_lock_03",
+      "the_volume_mm3": 383.1,
+      "the_mass_g": 0.46355100000000005,
+      "the_hours": 0.0021283333333333336,
+      "the_bytes": 78201
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_04.3mf",
+      "the_leaf": "arm_dovetail_lock_04",
+      "the_volume_mm3": 215.6,
+      "the_mass_g": 0.260876,
+      "the_hours": 0.0011977777777777779,
+      "the_bytes": 78884
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_register.3mf",
+      "the_leaf": "arm_register",
+      "the_volume_mm3": 8832.5,
+      "the_mass_g": 10.687325,
+      "the_hours": 0.04906944444444444,
+      "the_bytes": 251851
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_root_backing.3mf",
+      "the_leaf": "arm_root_backing",
+      "the_volume_mm3": 25373.9,
+      "the_mass_g": 30.702419000000003,
+      "the_hours": 0.14096611111111113,
+      "the_bytes": 440457
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_root_flange.3mf",
+      "the_leaf": "arm_root_flange",
+      "the_volume_mm3": 134738.7,
+      "the_mass_g": 163.03382700000003,
+      "the_hours": 0.7485483333333335,
+      "the_bytes": 1676166
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_01.3mf",
+      "the_leaf": "arm_tendon_terminals_01",
+      "the_volume_mm3": 1143.0,
+      "the_mass_g": 1.38303,
+      "the_hours": 0.00635,
+      "the_bytes": 51809
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_02.3mf",
+      "the_leaf": "arm_tendon_terminals_02",
+      "the_volume_mm3": 1287.0,
+      "the_mass_g": 1.55727,
+      "the_hours": 0.007149999999999999,
+      "the_bytes": 73132
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_03.3mf",
+      "the_leaf": "arm_tendon_terminals_03",
+      "the_volume_mm3": 1431.0,
+      "the_mass_g": 1.73151,
+      "the_hours": 0.00795,
+      "the_bytes": 73307
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_01.3mf",
+      "the_leaf": "arm_terminal_adjustment_01",
+      "the_volume_mm3": 251.3,
+      "the_mass_g": 0.30407300000000004,
+      "the_hours": 0.001396111111111111,
+      "the_bytes": 54177
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_02.3mf",
+      "the_leaf": "arm_terminal_adjustment_02",
+      "the_volume_mm3": 251.3,
+      "the_mass_g": 0.30407300000000004,
+      "the_hours": 0.001396111111111111,
+      "the_bytes": 72670
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_03.3mf",
+      "the_leaf": "arm_terminal_adjustment_03",
+      "the_volume_mm3": 251.3,
+      "the_mass_g": 0.30407300000000004,
+      "the_hours": 0.001396111111111111,
+      "the_bytes": 72977
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_01.3mf",
+      "the_leaf": "arm_terminal_secondary_retention_01",
+      "the_volume_mm3": 37.7,
+      "the_mass_g": 0.045617000000000005,
+      "the_hours": 0.00020944444444444445,
+      "the_bytes": 58761
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_02.3mf",
+      "the_leaf": "arm_terminal_secondary_retention_02",
+      "the_volume_mm3": 37.7,
+      "the_mass_g": 0.045617000000000005,
+      "the_hours": 0.00020944444444444445,
+      "the_bytes": 71133
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_03.3mf",
+      "the_leaf": "arm_terminal_secondary_retention_03",
+      "the_volume_mm3": 37.7,
+      "the_mass_g": 0.045617000000000005,
+      "the_hours": 0.00020944444444444445,
+      "the_bytes": 71477
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_01.3mf",
+      "the_leaf": "arm_tip_tendon_anchor_01",
+      "the_volume_mm3": 2.5,
+      "the_mass_g": 0.003025,
+      "the_hours": 1.388888888888889e-05,
+      "the_bytes": 109472
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_02.3mf",
+      "the_leaf": "arm_tip_tendon_anchor_02",
+      "the_volume_mm3": 2.5,
+      "the_mass_g": 0.003025,
+      "the_hours": 1.388888888888889e-05,
+      "the_bytes": 120735
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_03.3mf",
+      "the_leaf": "arm_tip_tendon_anchor_03",
+      "the_volume_mm3": 2.5,
+      "the_mass_g": 0.003025,
+      "the_hours": 1.388888888888889e-05,
+      "the_bytes": 120789
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_01.3mf",
+      "the_leaf": "fixed_bearing_inner_01",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 120783
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_02.3mf",
+      "the_leaf": "fixed_bearing_inner_02",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 163373
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_03.3mf",
+      "the_leaf": "fixed_bearing_inner_03",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 159763
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_01.3mf",
+      "the_leaf": "fixed_bearing_outer_01",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 120635
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_02.3mf",
+      "the_leaf": "fixed_bearing_outer_02",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 158571
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_03.3mf",
+      "the_leaf": "fixed_bearing_outer_03",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 160630
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_01.3mf",
+      "the_leaf": "fixed_cover_lower_panel_01",
+      "the_volume_mm3": 56007.2,
+      "the_mass_g": 67.768712,
+      "the_hours": 0.3111511111111111,
+      "the_bytes": 725892
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_02.3mf",
+      "the_leaf": "fixed_cover_lower_panel_02",
+      "the_volume_mm3": 68772.2,
+      "the_mass_g": 83.214362,
+      "the_hours": 0.3820677777777778,
+      "the_bytes": 581528
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_03.3mf",
+      "the_leaf": "fixed_cover_lower_panel_03",
+      "the_volume_mm3": 68772.2,
+      "the_mass_g": 83.214362,
+      "the_hours": 0.3820677777777778,
+      "the_bytes": 743703
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_04.3mf",
+      "the_leaf": "fixed_cover_lower_panel_04",
+      "the_volume_mm3": 56007.2,
+      "the_mass_g": 67.768712,
+      "the_hours": 0.3111511111111111,
+      "the_bytes": 743484
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_05.3mf",
+      "the_leaf": "fixed_cover_lower_panel_05",
+      "the_volume_mm3": 66356.9,
+      "the_mass_g": 80.291849,
+      "the_hours": 0.3686494444444444,
+      "the_bytes": 585181
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_06.3mf",
+      "the_leaf": "fixed_cover_lower_panel_06",
+      "the_volume_mm3": 68772.2,
+      "the_mass_g": 83.214362,
+      "the_hours": 0.3820677777777778,
+      "the_bytes": 723252
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_01.3mf",
+      "the_leaf": "fixed_cover_upper_panel_01",
+      "the_volume_mm3": 69655.1,
+      "the_mass_g": 84.28267100000001,
+      "the_hours": 0.3869727777777778,
+      "the_bytes": 885187
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_02.3mf",
+      "the_leaf": "fixed_cover_upper_panel_02",
+      "the_volume_mm3": 54578.8,
+      "the_mass_g": 66.040348,
+      "the_hours": 0.30321555555555557,
+      "the_bytes": 731118
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_03.3mf",
+      "the_leaf": "fixed_cover_upper_panel_03",
+      "the_volume_mm3": 69655.1,
+      "the_mass_g": 84.28267100000001,
+      "the_hours": 0.3869727777777778,
+      "the_bytes": 884493
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_04.3mf",
+      "the_leaf": "fixed_cover_upper_panel_04",
+      "the_volume_mm3": 54578.9,
+      "the_mass_g": 66.040469,
+      "the_hours": 0.30321611111111113,
+      "the_bytes": 835593
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_05.3mf",
+      "the_leaf": "fixed_cover_upper_panel_05",
+      "the_volume_mm3": 69655.1,
+      "the_mass_g": 84.28267100000001,
+      "the_hours": 0.3869727777777778,
+      "the_bytes": 788218
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_06.3mf",
+      "the_leaf": "fixed_cover_upper_panel_06",
+      "the_volume_mm3": 54578.9,
+      "the_mass_g": 66.040469,
+      "the_hours": 0.30321611111111113,
+      "the_bytes": 831883
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_dowel_socket_01.3mf",
+      "the_leaf": "fixed_drive_plate_dowel_socket_01",
+      "the_volume_mm3": 88.0,
+      "the_mass_g": 0.10647999999999999,
+      "the_hours": 0.0004888888888888889,
+      "the_bytes": 120503
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_dowel_socket_02.3mf",
+      "the_leaf": "fixed_drive_plate_dowel_socket_02",
+      "the_volume_mm3": 88.0,
+      "the_mass_g": 0.10647999999999999,
+      "the_hours": 0.0004888888888888889,
+      "the_bytes": 119405
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_register_seat.3mf",
+      "the_leaf": "fixed_drive_plate_register_seat",
+      "the_volume_mm3": 4197.2,
+      "the_mass_g": 5.078612,
+      "the_hours": 0.023317777777777778,
+      "the_bytes": 119210
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_01.3mf",
+      "the_leaf": "fixed_input_bearing_1_01",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 118886
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_02.3mf",
+      "the_leaf": "fixed_input_bearing_1_02",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 119123
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_03.3mf",
+      "the_leaf": "fixed_input_bearing_1_03",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 117429
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_01.3mf",
+      "the_leaf": "fixed_input_bearing_2_01",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 118861
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_02.3mf",
+      "the_leaf": "fixed_input_bearing_2_02",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 119116
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_03.3mf",
+      "the_leaf": "fixed_input_bearing_2_03",
+      "the_volume_mm3": 1800.1,
+      "the_mass_g": 2.178121,
+      "the_hours": 0.010000555555555554,
+      "the_bytes": 117422
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_01.3mf",
+      "the_leaf": "fixed_labyrinth_drive_side_01",
+      "the_volume_mm3": 106.0,
+      "the_mass_g": 0.12825999999999999,
+      "the_hours": 0.0005888888888888889,
+      "the_bytes": 120370
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_02.3mf",
+      "the_leaf": "fixed_labyrinth_drive_side_02",
+      "the_volume_mm3": 106.0,
+      "the_mass_g": 0.12825999999999999,
+      "the_hours": 0.0005888888888888889,
+      "the_bytes": 159945
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_03.3mf",
+      "the_leaf": "fixed_labyrinth_drive_side_03",
+      "the_volume_mm3": 106.0,
+      "the_mass_g": 0.12825999999999999,
+      "the_hours": 0.0005888888888888889,
+      "the_bytes": 158985
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_01.3mf",
+      "the_leaf": "fixed_labyrinth_outboard_01",
+      "the_volume_mm3": 106.0,
+      "the_mass_g": 0.12825999999999999,
+      "the_hours": 0.0005888888888888889,
+      "the_bytes": 120210
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_02.3mf",
+      "the_leaf": "fixed_labyrinth_outboard_02",
+      "the_volume_mm3": 106.0,
+      "the_mass_g": 0.12825999999999999,
+      "the_hours": 0.0005888888888888889,
+      "the_bytes": 158208
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_03.3mf",
+      "the_leaf": "fixed_labyrinth_outboard_03",
+      "the_volume_mm3": 106.0,
+      "the_mass_g": 0.12825999999999999,
+      "the_hours": 0.0005888888888888889,
+      "the_bytes": 160360
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_01.3mf",
+      "the_leaf": "fixed_oil_seal_drive_side_01",
+      "the_volume_mm3": 2100.1,
+      "the_mass_g": 2.541121,
+      "the_hours": 0.011667222222222221,
+      "the_bytes": 120847
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_02.3mf",
+      "the_leaf": "fixed_oil_seal_drive_side_02",
+      "the_volume_mm3": 2100.1,
+      "the_mass_g": 2.541121,
+      "the_hours": 0.011667222222222221,
+      "the_bytes": 160606
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_03.3mf",
+      "the_leaf": "fixed_oil_seal_drive_side_03",
+      "the_volume_mm3": 2100.1,
+      "the_mass_g": 2.541121,
+      "the_hours": 0.011667222222222221,
+      "the_bytes": 160548
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_01.3mf",
+      "the_leaf": "fixed_oil_seal_outboard_01",
+      "the_volume_mm3": 2100.1,
+      "the_mass_g": 2.541121,
+      "the_hours": 0.011667222222222221,
+      "the_bytes": 120360
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_02.3mf",
+      "the_leaf": "fixed_oil_seal_outboard_02",
+      "the_volume_mm3": 2100.1,
+      "the_mass_g": 2.541121,
+      "the_hours": 0.011667222222222221,
+      "the_bytes": 160140
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_03.3mf",
+      "the_leaf": "fixed_oil_seal_outboard_03",
+      "the_volume_mm3": 2100.1,
+      "the_mass_g": 2.541121,
+      "the_hours": 0.011667222222222221,
+      "the_bytes": 161180
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_dowel_01.3mf",
+      "the_leaf": "fixed_root_dowel_01",
+      "the_volume_mm3": 226.2,
+      "the_mass_g": 0.273702,
+      "the_hours": 0.0012566666666666666,
+      "the_bytes": 57740
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_dowel_02.3mf",
+      "the_leaf": "fixed_root_dowel_02",
+      "the_volume_mm3": 226.2,
+      "the_mass_g": 0.273702,
+      "the_hours": 0.0012566666666666666,
+      "the_bytes": 57740
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_receiver.3mf",
+      "the_leaf": "fixed_root_receiver",
+      "the_volume_mm3": 118307.8,
+      "the_mass_g": 143.152438,
+      "the_hours": 0.6572655555555555,
+      "the_bytes": 886042
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_4S_cell_carrier.3mf",
+      "the_leaf": "v24_4S_cell_carrier",
+      "the_volume_mm3": 40434.8,
+      "the_mass_g": 48.926108,
+      "the_hours": 0.2246377777777778,
+      "the_bytes": 444878
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_bms_envelope.3mf",
+      "the_leaf": "v24_bms_envelope",
+      "the_volume_mm3": 18000.0,
+      "the_mass_g": 21.78,
+      "the_hours": 0.1,
+      "the_bytes": 1245
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_central_electronics_canister.3mf",
+      "the_leaf": "v24_central_electronics_canister",
+      "the_volume_mm3": 533790.4,
+      "the_mass_g": 645.8863840000001,
+      "the_hours": 2.9655022222222223,
+      "the_bytes": 1979642
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_controller_backing.3mf",
+      "the_leaf": "v24_controller_backing",
+      "the_volume_mm3": 10800.0,
+      "the_mass_g": 13.068,
+      "the_hours": 0.06,
+      "the_bytes": 1485
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_pd1002_envelope.3mf",
+      "the_leaf": "v24_pd1002_envelope",
+      "the_volume_mm3": 8160.0,
+      "the_mass_g": 9.8736,
+      "the_hours": 0.04533333333333333,
+      "the_bytes": 1248
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_ups_envelope.3mf",
+      "the_leaf": "v24_ups_envelope",
+      "the_volume_mm3": 75000.0,
+      "the_mass_g": 90.75,
+      "the_hours": 0.4166666666666667,
+      "the_bytes": 1248
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_M28_male_plug_envelope.3mf",
+      "the_leaf": "v25_M28_male_plug_envelope",
+      "the_volume_mm3": 61153.8,
+      "the_mass_g": 73.996098,
+      "the_hours": 0.33974333333333334,
+      "the_bytes": 54941
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_M28_panel_socket_assembly.3mf",
+      "the_leaf": "v25_M28_panel_socket_assembly",
+      "the_volume_mm3": 25025.2,
+      "the_mass_g": 30.280492000000002,
+      "the_hours": 0.1390288888888889,
+      "the_bytes": 121464
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_bottom_lid_with_M28_recess.3mf",
+      "the_leaf": "v25_bottom_lid_with_M28_recess",
+      "the_volume_mm3": 198534.7,
+      "the_mass_g": 240.226987,
+      "the_hours": 1.1029705555555556,
+      "the_bytes": 884989
+    }
+  ],
+  "the_machine_mass_g": 2516.3,
+  "the_machine_hours": 11.55,
   "the_arm_mass_g": 3217.2,
   "the_print_hours": 14.77,
-  "the_manifest_rows": 8,
+  "the_manifest_rows": 153,
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
   "the_problems": [],

@@ -112,7 +112,10 @@ def the_collect(contract) -> dict:
     segments, coupon, assembly = the_parts(contract)
     rows = []
     missing = []
-    for path in list(segments) + list(coupon) + list(assembly):
+    # *** AND **THE **MACHINE's **OWN **PRINTED **PARTS** *** **-- **AND
+    # *** **THEY **ARE **THE **FILES **THE **EXPORTER **WROTE** *** *** *** *** ***.
+    machine = sorted((THE_PRODUCT_DIR / "machine_parts").glob("*.3mf"))
+    for path in list(segments) + list(coupon) + list(assembly) + list(machine):
         target = product / path.name
         if not target.exists() or the_sha256(target) != the_sha256(path):
             shutil.copy2(path, target)
@@ -122,6 +125,7 @@ def the_collect(contract) -> dict:
             "the_sha256": the_sha256(target),
             "the_kind": ("the arm's print segment" if "打印段" in path.name
                          else "the friction coupon" if "Coupon" in path.name
+                         else "a part of the machine" if "机件" in path.name
                          else "the whole assembly"),
         })
     # *** AND **A **PART **THAT **IS **SUPPOSED **TO **BE **THERE **AND **IS
@@ -132,7 +136,32 @@ def the_collect(contract) -> dict:
         missing.append("the friction coupon")
     if not assembly:
         missing.append("the whole assembly")
+    if not machine:
+        missing.append("the machine's printed parts")
     return {"the_rows": rows, "the_missing": missing, "the_directory": product}
+
+
+def the_machine_table(contract) -> list:
+    """THE **MACHINE's **PRINTED **PARTS**, *** **FROM **THE **EXPORTER's **OWN
+    **ARTEFACT**, *** **WHICH **IS **THE **MEASUREMENT **OF **THE **FILES**
+    *** *** *** *** ***.
+    """
+    path = HERE / "v30_machine_parts.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for row in data["the_files"]:
+        volume = float(row.get("the_cad_volume_mm3") or 0.0)
+        rows.append({
+            "the_file": row["the_file"],
+            "the_leaf": row.get("the_leaf"),
+            "the_volume_mm3": volume,
+            "the_mass_g": volume * 1.0e-3 * THE_DENSITY_G_PER_CM3,
+            "the_hours": volume / THE_PRINT_RATE_MM3_PER_S / 3600.0,
+            "the_bytes": row.get("the_bytes"),
+        })
+    return rows
 
 
 def the_segment_table(contract) -> list:
@@ -163,7 +192,8 @@ def the_segment_table(contract) -> list:
     return rows
 
 
-def the_sheet(contract, rows: list, segment_rows: list) -> str:
+def the_sheet(contract, rows: list, segment_rows: list,
+              machine_rows: list) -> str:
     """THE **JOB **SHEET**, *** **AND **EVERY **NUMBER **IN **IT **IS **READ
     *** *** *** *** ***."""
     lines = []
@@ -208,6 +238,31 @@ def the_sheet(contract, rows: list, segment_rows: list) -> str:
     lines.append("**整条臂 %.1f g TPU 95A，打印时间约 %.1f h。**"
                  % (total_mass, total_hours))
     lines.append("")
+    lines.append("## 机器的打印件")
+    lines.append("")
+    if machine_rows:
+        lines.append("机器本体有 **%d 个打印件**，全部在 `machine_parts/` 里，"
+                     "**每一个都单独一个 3MF**，可以直接送切片。"
+                     % len(machine_rows))
+        lines.append("")
+        lines.append("| 文件 | 质量 g | 打印时间 h |")
+        lines.append("| --- | ---: | ---: |")
+        for row in machine_rows:
+            lines.append("| `%s` | %.1f | %.2f |"
+                         % (row["the_file"], row["the_mass_g"],
+                            row["the_hours"]))
+        lines.append("")
+        lines.append("**机器的打印件共 %.1f g TPU 95A，约 %.1f h。**"
+                     % (sum(r["the_mass_g"] for r in machine_rows),
+                        sum(r["the_hours"] for r in machine_rows)))
+        lines.append("")
+        lines.append("**不打印的东西：** 固定基座（含电机舱、顶板、根部接收器）"
+                     "是**一整块 CNC 加工件**（1.20 kg），"
+                     "它的 STEP 在 `../integrated_assembly_v27_1m_modular_m2006_v30_m3508/`。"
+                     "轴、线盘、轴承、电机、电池、电调是**采购件**。")
+    else:
+        lines.append("**机器的打印件还没有导出。**")
+    lines.append("")
     lines.append("## 这份单子**不**说的三件事")
     lines.append("")
     lines.append("**鼓是实的。** 这一版的对数螺旋臂**每一个鼓都是实心的**，"
@@ -250,7 +305,9 @@ def main() -> int:
     segment_rows = the_segment_table(contract)
     product = collection["the_directory"]
 
-    sheet = the_sheet(contract, collection["the_rows"], segment_rows)
+    machine_rows = the_machine_table(contract)
+    sheet = the_sheet(contract, collection["the_rows"], segment_rows,
+                       machine_rows)
     (product / "打印作业单.md").write_text(sheet, encoding="utf-8")
 
     # *** AND **THE **MANIFEST, *** **WRITTEN **LAST**, *** **HASHING **WHAT
@@ -284,6 +341,11 @@ def main() -> int:
         "the_product_directory": str(product),
         "the_parts": collection["the_rows"],
         "the_segments": segment_rows,
+        "the_machine_parts": machine_rows,
+        "the_machine_mass_g": round(
+            sum(r["the_mass_g"] for r in machine_rows), 1),
+        "the_machine_hours": round(
+            sum(r["the_hours"] for r in machine_rows), 2),
         "the_arm_mass_g": round(sum(r["the_mass_g"] for r in segment_rows), 1),
         "the_print_hours": round(sum(r["the_hours"] for r in segment_rows), 2),
         "the_manifest_rows": len(files),
@@ -310,6 +372,9 @@ def main() -> int:
     print()
     print("  the arm: %.1f g TPU 95A, %.2f h of printing"
           % (payload["the_arm_mass_g"], payload["the_print_hours"]))
+    print("  the machine's printed parts: %d, %.1f g TPU 95A, %.2f h"
+          % (len(machine_rows), payload["the_machine_mass_g"],
+             payload["the_machine_hours"]))
     print("  the manifest hashes %d files" % len(files))
     print()
     print("=== THE NEGATIVE CONTROL")
