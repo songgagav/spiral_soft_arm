@@ -1,0 +1,132 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_n_arcs": 4,
+  "the_seam_gap_deg": 0.5,
+  "the_rows": [
+    {
+      "the_tag": "G4 the inner slot ring",
+      "the_ring_volume_mm3": 92840.3,
+      "the_n_arcs": 4,
+      "the_arc_bounds_mm": [
+        [
+          138.45,
+          138.45,
+          8.0
+        ],
+        [
+          138.45,
+          138.45,
+          8.0
+        ],
+        [
+          138.45,
+          138.45,
+          8.0
+        ],
+        [
+          138.45,
+          138.45,
+          8.0
+        ]
+      ],
+      "the_rebuilt_volume_mm3": 91739.0,
+      "the_seam_loss_mm3": 1101.3,
+      "the_fits": true
+    },
+    {
+      "the_tag": "G5 the outer slot wall",
+      "the_ring_volume_mm3": 386625.7,
+      "the_n_arcs": 4,
+      "the_arc_bounds_mm": [
+        [
+          147.28,
+          147.28,
+          72.0
+        ],
+        [
+          147.28,
+          147.28,
+          72.0
+        ],
+        [
+          147.28,
+          147.28,
+          72.0
+        ],
+        [
+          147.28,
+          147.28,
+          72.0
+        ]
+      ],
+      "the_rebuilt_volume_mm3": 382039.4,
+      "the_seam_loss_mm3": 4586.4,
+      "the_fits": true
+    },
+    {
+      "the_tag": "G6 the hull floor",
+      "the_ring_volume_mm3": 188244.2,
+      "the_n_arcs": 4,
+      "the_arc_bounds_mm": [
+        [
+          141.68,
+          141.68,
+          4.0
+        ],
+        [
+          141.68,
+          141.68,
+          4.0
+        ],
+        [
+          141.68,
+          141.68,
+          4.0
+        ],
+        [
+          141.68,
+          141.68,
+          4.0
+        ]
+      ],
+      "the_rebuilt_volume_mm3": 186011.2,
+      "the_seam_loss_mm3": 2233.1,
+      "the_fits": true
+    },
+    {
+      "the_tag": "G7 the chamber's ceiling",
+      "the_ring_volume_mm3": 111331.8,
+      "the_n_arcs": 4,
+      "the_arc_bounds_mm": [
+        [
+          138.82,
+          138.82,
+          2.0
+        ],
+        [
+          138.82,
+          138.82,
+          2.0
+        ],
+        [
+          138.82,
+          138.82,
+          2.0
+        ],
+        [
+          138.82,
+          138.82,
+          2.0
+        ]
+      ],
+      "the_rebuilt_volume_mm3": 110011.1,
+      "the_seam_loss_mm3": 1320.7,
+      "the_fits": true
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

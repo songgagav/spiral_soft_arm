@@ -40,6 +40,29 @@ import v30_sealing_kit as kit_module  # noqa: E402
 #: THE **SUBDIRECTORY's **NAME**, *** **INSIDE **THE **DELIVERY **DIRECTORY** *** *** *** *** ***.
 THE_KIT_DIR_NAME = "sealing_kit"
 
+#: *** (2026-12-14) *** **THE **KIT **IS **PRINTED**, *** **AND **NOT **MACHINED**
+#: *** **OUT **OF **316L** *** *** *** *** ***.
+#:
+#: *** **THE **MATERIAL **WAS **"316L stainless steel" **AND **NOBODY **EVER
+#: *** **AUTHORISED **IT** *** **-- **THE **CONTRACT **NEVER **SAID **WHAT
+#: *** **THE **KIT **IS **MADE **OF**, *** **AND **THE **STRING **WAS **A
+#: *** **CONSTANT **I **TYPED **INTO **THIS **FILE** *** *** *** *** ***.
+#:
+#: *** AND **IT **WAS **NOT **A **COSMETIC **STRING**: *** **THE **KIT's
+#: *** **MASS **IS **5760.2 g **OF **STEEL**, *** **AND **THAT **MASS **IS
+#: *** **IN **THE **BUDGET**, *** **AND **THE **BUDGET's **WHOLE **BALLAST
+#: *** **BAND **IS **305.9 g** *** *** *** *** ***.
+#:
+#: *** AND **THE **USER **DECIDED **ON **2026-12-14**: *** **THE **KIT **IS
+#: *** **A **3D **PRINTED **PART** *** *** *** *** ***.
+#:
+#: *** AND **THE **DENSITY **IS **NOW **DECLARED **HERE**, *** **IN **THE
+#: *** **FILE **THAT **WRITES **THE **MANIFEST**, *** **AND **THE **BUDGET
+#: *** **READS **IT **FROM **THERE** *** **-- **AND **THERE **IS **ONE
+#: *** **DENSITY **IN **THE **PROJECT**, *** **NOT **TWO** *** *** *** *** ***.
+THE_KIT_MATERIAL = "TPU 95A, 3D printed"
+THE_KIT_DENSITY_G_PER_CM3 = 1.21
+
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -100,7 +123,13 @@ def the_export(candidate: str) -> dict:
         "the_candidate_id": contract.candidate_id,
         "the_note": "EVERY RING IS BUILT FROM THIS CANDIDATE's OWN SOLIDS. "
                     "NOTHING IS COPIED FROM ANOTHER MACHINE.",
-        "the_material": "316L stainless steel",
+        "the_material": THE_KIT_MATERIAL,
+        "the_density_g_per_cm3": THE_KIT_DENSITY_G_PER_CM3,
+        "the_material_decision": (
+            "THE USER DECIDED ON 2026-12-14 THAT THE SEALING KIT IS A 3D "
+            "PRINTED PART. IT WAS 316L STAINLESS STEEL BEFORE THAT, AND THAT "
+            "WAS A CONSTANT NOBODY AUTHORISED, AND IT PUT 5760.2 g OF STEEL "
+            "INTO THE BUDGET."),
         "the_geometry": geometry,
         "the_parts": entries,
         "the_n_parts": len(entries),

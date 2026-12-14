@@ -19,7 +19,28 @@ import cadquery as cq  # noqa: E402
 import v30_sealing_kit as kit  # noqa: E402
 import generate_v27_assembly as gen  # noqa: E402
 
-#: THE **STEEL's **DENSITY**, *** **THE **PROJECT's **OWN **CONSTANT** *** *** *** *** ***.
+#: *** (2026-12-14) *** **THE **KIT **IS **PRINTED**, *** **AND **THE
+#: *** **DENSITY **IS **READ **FROM **THE **KIT's **OWN **MANIFEST** *** *** *** *** ***.
+#:
+#: *** AND **THE **OLD **CONSTANT **WAS **7.850 g/cm³ **OF **316L** *** **-- **AND
+#: *** **IT **PUT **5760.2 g **OF **STEEL **INTO **THE **BUDGET**, *** **AND
+#: *** **NOBODY **EVER **AUTHORISED **THE **MATERIAL** *** *** *** *** ***.
+#:
+#: *** AND **THE **DENSITY **LIVES **IN **THE **MANIFEST **THAT **THE
+#: *** **EXPORTER **WRITES**, *** **AND **THIS **FILE **READS **IT **FROM
+#: *** **THERE** *** **-- **AND **THERE **IS **ONE **NUMBER **IN **THE
+#: *** **PROJECT**, *** **NOT **TWO** *** *** *** *** ***.
+def the_kit_density(contract) -> float:
+    """THE **KIT's **DENSITY**, *** **FROM **THE **KIT's **OWN **MANIFEST**
+    *** *** *** *** ***.
+    """
+    manifest = contract.delivery_directory / "sealing_kit" / "the_manifest.json"
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    return float(data["the_density_g_per_cm3"])
+
+
+#: THE **STEEL's **DENSITY**, *** **KEPT **ONLY **AS **A **FALLBACK **FOR **A
+#: *** **MANIFEST **THAT **PREDATES **THE **MATERIAL **DECISION** *** *** *** *** ***.
 STEEL_G_PER_CM3 = 7.850
 
 #: THE **SEAWATER's **DENSITY**, *** **THE **PROJECT's **OWN **CONSTANT** *** *** *** *** ***.
@@ -147,6 +168,12 @@ def main() -> int:
     for candidate in ("v27", "v30_m3508", "short"):
         base, kit_solids = the_candidate(candidate)
         manifest = the_manifest(candidate)
+        # *** AND **THE **MATERIAL **IS **THE **KIT's **OWN**, *** **AS **ITS
+        # *** **MANIFEST **DECLARES **IT** *** **-- **AND **ON **2026-12-14
+        # *** **THE **USER **CHOSE **A **3D **PRINTED **KIT**, *** **AND **THE
+        # *** **DENSITY **CHANGED **FROM **7.850 **TO **1.21 g/cm³** *** *** *** *** ***.
+        rho = float(manifest.get("the_density_g_per_cm3", STEEL_G_PER_CM3))
+        the_material = manifest.get("the_material", "316L stainless steel")
 
         union_a = the_submerged_union_L(base)
         union_b = the_submerged_union_L(base + kit_solids)
@@ -215,13 +242,15 @@ def main() -> int:
             # *** AND **THE **MASS **IS **THE **MATERIAL **OUTSIDE **THE **MACHINE** *** **-- **NOT
             # *** **THE **UNION**, *** **WHICH **IS **AN **ENVELOPE** *** *** *** *** ***.
             "the_kit_mass_g": round(kit_growth_L * 1.0e6 / 1000.0
-                                    * STEEL_G_PER_CM3, 1),
+                                    * rho, 1),
+            "the_kit_density_g_per_cm3": rho,
+            "the_kit_material": the_material,
             # *** AND **THE **OLD **FIGURE **IS **KEPT**, *** **SO **THE **CORRECTION
             # *** **IS **AUDITABLE** *** *** *** *** ***.
             "the_kit_mass_from_the_union_g": round(kit_union_L * 1.0e6 / 1000.0
-                                                   * STEEL_G_PER_CM3, 1),
+                                                   * rho, 1),
             "the_kit_mass_from_the_sum_less_overlap_g": round(
-                (kit_sum_L - overlap_L) * 1.0e6 / 1000.0 * STEEL_G_PER_CM3, 1),
+                (kit_sum_L - overlap_L) * 1.0e6 / 1000.0 * rho, 1),
             "the_identity_gap_L": round(identity_gap_L, 6),
         }
         print("  %s" % candidate)
@@ -241,9 +270,9 @@ def main() -> int:
         print("        *** AND **THE **IDENTITY **GIVES **%.6f L, *** **SO **THE "
               "**TWO **ROUTES **AGREE **TO **%.4f L"
               % (kit_intersection_L, identity_gap_L))
-        print("     *** SO THE KIT's MASS IS %.1f g OF 316L, *** **NOT **%.1f g"
+        print("     *** SO THE KIT's MASS IS %.1f g OF %s, *** **NOT **%.1f g"
               % (results[candidate]["the_kit_mass_g"],
-                 manifest_L * 1.0e6 / 1000.0 * STEEL_G_PER_CM3))
+                 the_material, manifest_L * 1.0e6 / 1000.0 * rho))
         print("        *** AND **NOT **%.1f g, *** **WHICH **IS **THE **UNION**"
               % results[candidate]["the_kit_mass_from_the_union_g"])
         print("        *** AND **NOT **%.1f g, *** **WHICH **IS **THE **SUM **LESS "
@@ -373,7 +402,7 @@ def main() -> int:
         outside_L = item["the_kit_material_outside_the_machine_L"]
         union_L = item["the_kit_union_L"]
         mass_g = item["the_kit_mass_g"]
-        union_mass_g = union_L * 1.0e6 / 1000.0 * STEEL_G_PER_CM3
+        union_mass_g = union_L * 1.0e6 / 1000.0 * rho
         if abs(mass_g - union_mass_g) < 1.0:
             print("  *** %s: THE MASS IS THE UNION -- THE KIT's **OVERLAP **IS"
                   % candidate)
