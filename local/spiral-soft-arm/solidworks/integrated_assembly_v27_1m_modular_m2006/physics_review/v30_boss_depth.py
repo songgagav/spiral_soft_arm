@@ -169,17 +169,34 @@ def main() -> int:
               "%.1f mm3" % (name, azimuth, volume))
         if volume <= 1.0e-6:
             ok = False
-    # and the depth must actually change the clash
-    shallow = [item for item in results if item["the_depth_mm"] == 3.0]
-    deep = [item for item in results if item["the_depth_mm"] == 7.5]
-    if shallow and deep:
-        changed = shallow[0]["the_worst_mm3"] != deep[0]["the_worst_mm3"]
-        print("  the depth changes the clash: %s (%.2f at 3.0 mm, %.2f at "
-              "7.5 mm)"
-              % ("YES" if changed else "NO", shallow[0]["the_worst_mm3"],
-                 deep[0]["the_worst_mm3"]))
-        if not changed:
+        # *** AND **THE **DEPTH **MUST **ACTUALLY **CHANGE **THE **CLASH** *** **AND
+        # *** **IT **MUST **BE **MEASURED **AT **A **PLACE **WHERE **THERE
+        # *** **IS **A **CLASH** *** **-- **AND **THE **FIRST **VERSION
+        # *** **COMPARED **THE **SWEEP's **OWN **WORST **AT **TWO **DEPTHS**
+        # *** **AND **THE **SWEEP **CLEARS **AT **EVERY **DEPTH**, *** **SO
+        # *** **IT **COMPARED **ZERO **AGAINST **ZERO **AND **THE
+        # *** **CONTROL **COULD **NOT **FIRE** *** *** *** *** ***.
+        depths = []
+        for depth in (3.0, 6.5, 7.5):
+            probe = _the_boss(azimuth, THE_WALL_ROWS[0], wall_inner, depth)
+            try:
+                clash = motor.intersect(probe)
+            except Exception:
+                clash = None
+            depths.append(0.0 if clash is None else clash.Volume())
+        if not depths[0] or not depths[-1]:
+            print("     the depth does NOT change the clash at %s's axis "
+                  "(%.2f at 3.0 mm, %.2f at 7.5 mm) -- so the depth is not "
+                  "what the reading sees" % (name, depths[0], depths[-1]))
             ok = False
+        elif depths[0] == depths[-1]:
+            print("     the depth does NOT change the clash at %s's axis "
+                  "(%.2f at 3.0 mm, %.2f at 7.5 mm)"
+                  % (name, depths[0], depths[-1]))
+            ok = False
+        else:
+            print("     the depth changes the clash at %s's axis: "
+                  "%.2f -> %.2f mm3" % (name, depths[0], depths[-1]))
     control_ok = ok
     print("  THE CONTROL: %s"
           % ("PASSES -- the sweep sees a boss that is really in the way, "
