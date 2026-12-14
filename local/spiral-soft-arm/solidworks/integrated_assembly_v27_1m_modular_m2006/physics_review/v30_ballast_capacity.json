@@ -1,0 +1,58 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_room_cm3": 359.2,
+  "the_ballast_now_g": 1606.9,
+  "the_max_base_g": 2322.8,
+  "the_max_base_density_g_per_cm3": 2.28,
+  "the_rows": [
+    {
+      "the_material": "printed plastic (what the budget priced it at)",
+      "the_density": 1.21,
+      "the_base_g": 1232.6,
+      "the_delta_g": 0.0,
+      "the_net_without_ballast_g": -886.3,
+      "the_ballast_needed_g": 1090.2,
+      "the_ballast_needed_cm3": 138.9,
+      "the_room_cm3": 359.2,
+      "the_band_g": 306.0,
+      "the_net_after_g": 203.9,
+      "the_fits": true,
+      "the_in_band": true
+    },
+    {
+      "the_material": "aluminium 6061",
+      "the_density": 2.7,
+      "the_base_g": 2750.5,
+      "the_delta_g": 1517.9,
+      "the_net_without_ballast_g": 631.6,
+      "the_ballast_needed_g": 0.0,
+      "the_ballast_needed_cm3": 0.0,
+      "the_room_cm3": 359.2,
+      "the_band_g": 306.0,
+      "the_net_after_g": 631.6,
+      "the_fits": true,
+      "the_in_band": false
+    },
+    {
+      "the_material": "316L stainless steel",
+      "the_density": 7.85,
+      "the_base_g": 7996.7,
+      "the_delta_g": 6764.1,
+      "the_net_without_ballast_g": 5877.8,
+      "the_ballast_needed_g": 0.0,
+      "the_ballast_needed_cm3": 0.0,
+      "the_room_cm3": 359.2,
+      "the_band_g": 306.0,
+      "the_net_after_g": 5877.8,
+      "the_fits": true,
+      "the_in_band": false
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "at least one candidate material cannot be trimmed into the target band"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}
