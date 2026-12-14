@@ -197,6 +197,44 @@ def the_sealing_check() -> dict:
             "the_ok": ok}
 
 
+def _the_buoyancy_paragraph() -> list:
+    """THE **BUOYANCY **FIGURE**, *** **READ **FROM **THE **CURRENT **CAD**
+    *** **AND **NOT **WRITTEN **DOWN** *** *** *** *** ***.
+
+    *** AND **THE **FIGURE **IS **THE **MACHINE's **OWN**, *** **AND **IT
+    *** **IS **COMPUTED **BY **THE **PROJECT's **OWN **ROLL **STABILITY**,
+    *** **WHICH **BUILDS **THE **v30 **CANDIDATE** *** **-- **AND **A
+    *** **HARD-CODED **NUMBER **ABOUT **A **SUPERSEDED **DELIVERY **IS **A
+    *** **NUMBER **ABOUT **A **MACHINE **THAT **DOES **NOT **SHIP** *** *** *** *** ***.
+    """
+    try:
+        import v30_roll_stability as roll
+        stability = roll.the_stability("v30_m3508")
+    except Exception as exc:
+        return ["  and the buoyancy figure could not be computed: %s" % exc]
+    net = stability["the_net_g"]
+    sinks = stability["the_sinks"]
+    return [
+        "",
+        "  and the buoyancy figure is READ FROM THE CURRENT CAD, NOT "
+        "WRITTEN DOWN: the dry mass is %.1f g and the net is %+.1f g, so "
+        "the machine %s." % (stability["the_dry_g"], net,
+                              "SINKS" if sinks else "FLOATS"),
+        # *** AND **A **NUMBER **MUST **BE **LABELLED **BY **WHAT **IT
+        # *** **MEASURES**, *** **AND **THE **FIRST **VERSION **CALLED
+        # *** **THE **TOTAL **DISPLACEMENT **"THE **SEALED **AIR"** *** **-- **AND
+        # *** **THE **SEALED **AIR **IS **6.0557 L **AND **THE **TOTAL
+        # *** **DISPLACEMENT **IS **13.4755 L**, *** **AND **THEY **ARE
+        # *** **NOT **THE **SAME **NUMBER** *** *** *** *** ***.
+        "  the mean density is %.4f g/cm3 against the sea water's %.4f, "
+        "and %.4f L of the %.4f L of displacement is the sealed air."
+        % (stability["the_mean_density_g_per_cm3"], 1.025,
+           stability["the_air_l"], stability["the_displaced_measured_l"]),
+        "  (the 2026-12-10 decision that the ballast is not this product's "
+        "point still stands.)",
+    ]
+
+
 def the_negative_control() -> bool:
     """THE **NEGATIVE **CONTROL**: *** **A **DELIVERY **WITH **A **PART
     **REMOVED **MUST **BE **CAUGHT** *** *** *** *** ***."""
@@ -308,10 +346,16 @@ def main() -> int:
     else:
         lines.append("  the first product is COMPLETE, ASSEMBLES, and is SEALED.")
         lines.append("")
-        lines.append("  and it still does not claim a buoyancy figure: the drums")
-        lines.append("  flood, so the machine sinks at about 8 N.  That is the")
-        lines.append("  2026-12-10 decision, and the ballast is not this")
-        lines.append("  product's point.")
+        # *** AND **THE **BUOYANCY **FIGURE **IS **READ**, *** **NOT
+        # *** **WRITTEN **DOWN** *** **-- **AND **THE **FIRST **VERSION
+        # *** **HARD-CODED **"THE **DRUMS **FLOOD, **SO **THE **MACHINE
+        # *** **SINKS **AT **ABOUT **8 **N"**, *** **AND **THAT **IS **A
+        # *** **NUMBER **ABOUT **THE **OLD **DELIVERY**, *** **WHOSE **ARM
+        # *** **WAS **THE **STRAIGHT **BARREL's** *** **-- **AND **THE
+        # *** **CURRENT **CANDIDATE's **ARM **IS **SOLID**, *** **SO **IT
+        # *** **DOES **NOT **FLOOD**, *** **AND **THE **FIGURE **IS **A
+        # *** **FACT **ABOUT **THE **MACHINE **THAT **SHIPS** *** *** *** *** ***.
+        lines.extend(_the_buoyancy_paragraph())
     lines.append("")
 
     payload = {
