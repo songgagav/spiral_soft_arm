@@ -119,6 +119,12 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
      "each ring cut into arcs with a seam, an O-ring groove on every end "
      "face, and the arcs rebuild the ring against its own material",
      "v30_kit_arcs.json", "v30_kit_arcs"),
+    # *** AND **THE **MACHINE's **DRY **MASS **WAS **A **HARD-CODED
+    # *** **CONSTANT** *** *** *** *** ***.
+    ("the machine's dry mass is measured on the CAD",
+     "every solid's volume, priced by what it is, against the budget's "
+     "own constant -- and the difference is reported",
+     "v30_machine_mass.json", "v30_machine_mass"),
     # *** AND **THE **STEP's **CHINESE **NAMES **WERE **MANGLED** *** *** *** *** ***.
     ("the step files' names are readable",
      "every product name in every STEP, reversed once through latin-1 and "
