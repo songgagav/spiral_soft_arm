@@ -53,31 +53,31 @@
    "the_z_mm": -87.0,
    "the_state": "open to the sea",
    "the_pocket": 0,
-   "the_pocket_l": 56.6616
+   "the_pocket_l": 56.6614
   },
   {
    "the_z_mm": -90.0,
    "the_state": "open to the sea",
    "the_pocket": 0,
-   "the_pocket_l": 56.6616
+   "the_pocket_l": 56.6614
   },
   {
    "the_z_mm": -100.0,
    "the_state": "open to the sea",
    "the_pocket": 0,
-   "the_pocket_l": 56.6616
+   "the_pocket_l": 56.6614
   },
   {
    "the_z_mm": -110.0,
    "the_state": "open to the sea",
    "the_pocket": 0,
-   "the_pocket_l": 56.6616
+   "the_pocket_l": 56.6614
   },
   {
    "the_z_mm": -120.0,
    "the_state": "open to the sea",
    "the_pocket": 0,
-   "the_pocket_l": 56.6616
+   "the_pocket_l": 56.6614
   }
  ],
  "the_bay_pocket": 19,
@@ -90,5 +90,8 @@
  "the_chamber_leaks_without_g1": true,
  "the_control_fired": true,
  "the_problems": [],
- "the_control_ok": true
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
 }
