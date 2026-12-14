@@ -48,6 +48,11 @@ if str(HERE.parent) not in sys.path:
 #: THE **CANDIDATE **MATERIALS **FOR **THE **BASE**, *** **AND **THEIR
 #: *** **DENSITIES** *** **-- **AND **EVERY **ONE **OF **THEM **IS **A
 #: *** **MATERIAL **THE **MACHINE **SHOP **COULD **QUOTE** *** *** *** *** ***.
+#:
+#: *** AND (2026-12-14) *** **THE **USER **DECIDED **THE **BASE **IS **A
+#: *** **PRINTED **PART** *** **-- **AND **THE **FIRST **ROW **IS **NO
+#: *** **LONGER **A **HYPOTHESIS**, *** **IT **IS **THE **DECISION** *** **AND
+#: *** **THE **OTHER **TWO **ARE **THE **BOUND **AROUND **IT** *** *** *** *** ***.
 THE_CANDIDATES = (
     ("printed plastic (what the budget priced it at)", 1.21),
     ("aluminium 6061", 2.70),
@@ -115,6 +120,10 @@ def main() -> int:
     # *** **AMOUNT **OF **SHOT **CAN **BRING **IT **BACK** *** *** *** *** ***.
     base_at_limit_g = target_lo_g - net_now_g + the_base_as_priced_g
     max_density = base_at_limit_g / (machined_mm3 / 1000.0)
+    print("  **THE USER DECIDED ON 2026-12-14 THAT THE BASE IS A PRINTED")
+    print("  **PART.**  THE FIRST ROW IS THEREFORE THE DECISION, NOT A")
+    print("  **HYPOTHESIS, AND THE OTHER TWO ROWS ARE THE BOUND AROUND IT.")
+    print()
     print("  === THE MAXIMUM DENSITY THE BASE MAY HAVE")
     print("  the machine's net with no ballast at all must not be past the")
     print("  band's light end (%.1f g), or no amount of shot can trim it back."
