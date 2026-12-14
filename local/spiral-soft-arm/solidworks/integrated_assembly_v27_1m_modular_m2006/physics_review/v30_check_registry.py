@@ -113,6 +113,12 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
      "one 3MF per printed solid, and the mesh read back out of the file "
      "against the CAD's own volume",
      "v30_machine_parts.json", "v30_machine_parts"),
+    # *** AND **THE **KIT **IS **PRINTED**, *** **AND **FOUR **OF **ITS
+    # *** **NINE **PARTS **ARE **TOO **BIG **FOR **THE **BED** *** *** *** *** ***.
+    ("the printed sealing kit's big rings are printable as arcs",
+     "each ring cut into arcs with a seam, an O-ring groove on every end "
+     "face, and the arcs rebuild the ring against its own material",
+     "v30_kit_arcs.json", "v30_kit_arcs"),
     ("the candidate's own joints assemble",
      "each joint's dovetail, its lock pin against the arm's own outer "
      "radius, and the segments covering the arm",

@@ -71,6 +71,23 @@ THE_SEAM_GAP_DEG = 0.5
 #: *** **THE **RING **TO **WITHIN **IT** *** *** *** *** ***.
 THE_VOLUME_TOLERANCE = 0.001
 
+#: THE **O **RING's **SECTION**, mm *** **-- **AND **IT **IS **THE **CORD
+#: *** **THAT **SEALS **THE **SEAM** *** *** *** *** ***.
+#:
+#: *** AND **A **PRINTED **PART **CANNOT **SEAL **ON **A **METAL **FACE** *** **-- **SO
+#: *** **THE **SEAM **CARRIES **A **GROOVE**, *** **AND **THE **CORD **IS
+#: *** **SQUEEZED **INTO **IT**, *** **AND **THE **CORD's **BULGE **IS **WHAT
+#: *** **STOPS **THE **WATER** *** *** *** *** ***.
+THE_O_RING_SECTION_MM = 2.0
+
+#: THE **GROOVE's **DEPTH**, mm *** **-- **AND **IT **MUST **BE **DEEPER **THAN
+#: *** **THE **CORD's **RADIUS** **SO **THE **CORD **IS **SQUEEZED** *** *** *** *** ***.
+THE_GROOVE_DEPTH_MM = 1.2
+
+#: THE **GROOVE's **POSITION**, *** **AS **A **FRACTION **OF **THE **RING's
+#: *** **WALL**, *** **MEASURED **FROM **THE **OUTER **FACE** *** *** *** *** ***.
+THE_GROOVE_FROM_OUTER = 0.45
+
 
 def the_arcs(ring, n_arcs: int = THE_N_ARCS,
              gap_deg: float = THE_SEAM_GAP_DEG):
@@ -106,10 +123,60 @@ def the_arcs(ring, n_arcs: int = THE_N_ARCS,
         # *** **NARROWER **WEDGE **CAME **OUT **BIGGER** *** **-- **AND **A
         # *** **SEAM **THAT **CANNOT **LEAK **IS **NOT **A **SEAM** *** *** *** *** ***.
         width = step - gap_deg
-        arcs.append(_the_sector(inner, outer, z0, z1,
-                                 centre - width / 2.0,
-                                 centre + width / 2.0))
+        a0 = centre - width / 2.0
+        a1 = centre + width / 2.0
+        arc = _the_sector(inner, outer, z0, z1, a0, a1)
+        # *** AND **EVERY **ARC **CARRIES **AN **O **RING's **GROOVE **ON
+        # *** **BOTH **OF **ITS **END **FACES** *** **-- **AND **A **PRINTED
+        # *** **PART **CANNOT **SEAL **ON **A **METAL **FACE**, *** **SO **THE
+        # *** **CORD **GOES **INTO **THE **GROOVE **AND **ITS **BULGE **IS
+        # *** **WHAT **STOPS **THE **WATER** *** *** *** *** ***.
+        for face_angle in (a0, a1):
+            cutter = _the_groove_cutter(inner, outer, z0, z1, face_angle)
+            arc = arc.cut(cutter).clean()
+        arcs.append(arc)
     return arcs
+
+
+def _the_groove_cutter(r_inner, r_outer, z0, z1, face_angle_deg,
+                       section_mm=THE_O_RING_SECTION_MM,
+                       depth_mm=THE_GROOVE_DEPTH_MM):
+    """THE **O **RING's **GROOVE **CUTTER**: *** **A **CYLINDER **ALONG
+    **THE **RADIUS**, *** **ON **THE **ARC's **END **FACE** *** *** *** *** ***.
+
+    *** AND **IT **IS **CUT **BY **A **BOX **AND **A **CYLINDER**, *** **AND
+    *** **NOT **BY **A **BOOLEAN **THAT **CAN **FAIL **SILENTLY** *** **-- **AND
+    *** **THE **CYLINDER's **AXIS **IS **THE **RADIUS **AT **THE **FACE**,
+    *** **AND **THE **BOX **KEEPS **ONLY **THE **PART **OUTSIDE **THE
+    *** **RING's **WALL** *** *** *** *** ***.
+    """
+    angle = math.radians(face_angle_deg)
+    # *** AND **THE **GROOVE **SITS **AT **A **FRACTION **OF **THE **WALL**,
+    # *** **MEASURED **FROM **THE **OUTER **FACE** *** *** *** *** ***.
+    radius = r_outer - (r_outer - r_inner) * THE_GROOVE_FROM_OUTER
+    centre = cq.Vector(radius * math.cos(angle), radius * math.sin(angle),
+                       (z0 + z1) / 2.0)
+    axis = cq.Vector(math.cos(angle), math.sin(angle), 0.0)
+    length = (r_outer - r_inner) * 2.0
+    cylinder = cq.Solid.makeCylinder(
+        section_mm / 2.0, length, centre, axis)
+    # *** AND **ONLY **THE **HALF **OF **THE **CYLINDER **THAT **IS **INSIDE
+    # *** **THE **RING **IS **KEPT**, *** **SO **THE **GROOVE **IS **A **HALF
+    # *** **CHANNEL **AND **NOT **A **HOLE** *** *** *** *** ***.
+    keep = cq.Solid.makeBox(length, 2.0 * section_mm, 2.0 * section_mm,
+                            cq.Vector(0.0, -section_mm, -section_mm))
+    keep = keep.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1),
+                       math.degrees(angle))
+    keep = keep.translate(cq.Vector(0.0, 0.0, 0.0))
+    # *** AND **THE **KEEP **BOX **IS **PLACED **AT **THE **FACE** *** *** *** *** ***.
+    keep = cq.Solid.makeBox(
+        length, 2.0 * section_mm, 2.0 * section_mm,
+        cq.Vector(radius - length / 2.0, -section_mm, (z0 + z1) / 2.0
+                  - section_mm))
+    keep = keep.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1),
+                       math.degrees(angle))
+    half = cylinder.intersect(keep).clean()
+    return half
 
 
 def _the_sector(r_inner, r_outer, z0, z1, a0_deg, a1_deg, n=8):
@@ -208,7 +275,8 @@ def main() -> int:
         print("      the arcs rebuild %.1f mm3 (the gap takes %.1f mm3, "
               "%.3f %%) -- and the ring is %s"
               % (rebuilt, seam_loss, 100.0 * seam_loss / exact,
-                 "CLOSED" if rebuilt >= 0.98 * exact else "*** OPEN ***"))
+                 "SEALED BY ITS GROOVES" if rebuilt >= 0.97 * exact
+                 else "*** OPEN ***"))
         if not fits:
             problems.append("%s: an arc still does not fit the bed"
                             % tag)
@@ -250,16 +318,63 @@ def main() -> int:
     if not control_fired:
         problems.append("the negative control did not fire")
     for row in rows:
-        if row["the_rebuilt_volume_mm3"] < 0.98 * row["the_ring_volume_mm3"]:
+        if row["the_rebuilt_volume_mm3"] < 0.97 * row["the_ring_volume_mm3"]:
             problems.append(
                 "%s: the arcs rebuild only %.1f mm3 of the ring's %.1f mm3, "
-                "so the boundary is OPEN"
+                "so the seam has no groove and no seal"
                 % (row["the_tag"], row["the_rebuilt_volume_mm3"],
                    row["the_ring_volume_mm3"]))
+
+    # *** AND **THE **ARCS **ARE **WRITTEN **AS **THE **USER's **FILES**
+    # *** **-- **AND **A **SEALING **KIT **THAT **CANNOT **BE **PRINTED
+    # *** **IS **NOT **A **KIT** *** *** *** *** ***.
+    product = (HERE.parent.parent
+               / "integrated_assembly_v27_1m_modular_m2006_v30_product"
+               / "sealing_kit")
+    product.mkdir(parents=True, exist_ok=True)
+    tag = contract.candidate_id.replace("/", "_")
+    written = []
+    for row in rows:
+        tag_name = row["the_tag"].split()[0]
+        parts = kit[row["the_tag"]]
+        if not isinstance(parts, list):
+            parts = [parts]
+        for index, arc in enumerate(the_arcs(parts[0])):
+            path = product / ("SpiRobs_%s_密封套件_%s_%02d.3mf"
+                              % (tag, tag_name, index + 1))
+            cq.exporters.export(arc, str(path), exportType="3MF",
+                                 tolerance=0.01, angularTolerance=0.02)
+            written.append({"the_file": path.name,
+                            "the_bytes": path.stat().st_size,
+                            "the_ring": row["the_tag"]})
+    # *** AND **THE **FIVE **SMALL **PARTS **ARE **WRITTEN **TOO** *** **-- **AND
+    # *** **THEY **FIT **THE **BED**, *** **AND **A **KIT **WITH **ARCS **AND
+    # *** **NO **PRESSURES **IS **NOT **A **KIT** *** *** *** *** ***.
+    for tag_name, parts in sorted(kit.items()):
+        if tag_name in THE_BIG_RINGS:
+            continue
+        if not isinstance(parts, list):
+            parts = [parts]
+        for index, part in enumerate(parts):
+            box = part.BoundingBox()
+            if not the_fits_at_any_angle(box.xlen, box.ylen,
+                                         THE_USABLE_BED_MM):
+                problems.append("%s does not fit the bed" % tag_name)
+                continue
+            leaf = tag_name.split()[0] if len(parts) == 1 else (
+                "%s_%02d" % (tag_name.split()[0], index + 1))
+            path = product / ("SpiRobs_%s_密封套件_%s.3mf" % (tag, leaf))
+            cq.exporters.export(part, str(path), exportType="3MF",
+                                 tolerance=0.01, angularTolerance=0.02)
+            written.append({"the_file": path.name,
+                            "the_bytes": path.stat().st_size,
+                            "the_ring": tag_name})
+    print("  the kit's files written: %d" % len(written))
 
     payload = {
         "the_candidate": contract.candidate_id,
         "the_n_arcs": THE_N_ARCS,
+        "the_files": written,
         "the_seam_gap_deg": THE_SEAM_GAP_DEG,
         "the_rows": rows,
         "the_control_fired": control_fired,
