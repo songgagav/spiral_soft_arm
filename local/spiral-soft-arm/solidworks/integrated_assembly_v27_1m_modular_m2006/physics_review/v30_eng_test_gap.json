@@ -28,6 +28,7 @@
   "26 the cover survives every attitude",
   "27 the cover panels fit the print bed",
   "28 the cover's depth and its pressure",
+  "29 the panels are held by their bearers",
   "30 the panels meet each other",
   "32 the machine's buoyancy budget",
   "33 the machine's own geometry against the budget",
@@ -41,13 +42,19 @@
   "42 the arm's withdrawal prerequisites",
   "43 the electronics bay's service path",
   "44 the port's cord section",
+  "45 the seal's drag, dry and wet",
   "46 which drive module the first product ships",
   "the cover's rail carries the panels",
   "the cover's dovetail locks",
   "the cover's rail's section",
+  "the cover's rail's geometry",
   "the seam plan",
   "the split joint",
   "the top plate's seam",
+  "the top plate's holes",
+  "the delivered step is the machine that ships",
+  "the step is exported from the machine that ships",
+  "the friction coupon",
   "the boss's depth",
   "the boss against the wall",
   "the blind tap",
@@ -74,38 +81,14 @@
   "the motor's phase",
   "the ballast's pocket",
   "the ballast's sweep",
-  "the printable base"
+  "the printable base",
+  "the contract audit"
  ],
  "the_gaps": [
   {
-   "the_check": "29 the panels are held by their bearers",
-   "the_artefact": "v30_panel_bearer_check.json",
-   "the_why": "the script reads v30_occ_interference_join.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
-  },
-  {
-   "the_check": "45 the seal's drag, dry and wet",
-   "the_artefact": "v30_seal_drag_wet.json",
-   "the_why": "the control fired, but the check found 1 problem(s): the M2006 P36: the design point needs 0.7800 N*m but the wet seal leaves only 0.7560 N*m -- the arm cannot close underwater"
-  },
-  {
    "the_check": "47 the friction's sensitivity",
    "the_artefact": "v30_mu_sensitivity.json",
-   "the_why": "the control fired, but the check found 2 problem(s): at the diagnostic's own mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20"
-  },
-  {
-   "the_check": "the cover's rail's geometry",
-   "the_artefact": "v30_rail_geometry.json",
-   "the_why": "the script reads v30_occ_interference_join.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
-  },
-  {
-   "the_check": "the top plate's holes",
-   "the_artefact": "v30_top_plate_holes.json",
-   "the_why": "the script reads v30_occ_interference_join.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
-  },
-  {
-   "the_check": "the contract audit",
-   "the_artefact": "v30_contract_audit.json",
-   "the_why": "the control fired, but the check found 2 problem(s): 8 live check(s) build their geometry from the default contract; 0 check(s) carry a hardcoded v27 wall radius"
+   "the_why": "the control fired, but the check found 3 problem(s): at the diagnostic's own mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20; THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT"
   }
  ],
  "the_voided": [
