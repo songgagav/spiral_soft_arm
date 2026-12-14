@@ -313,6 +313,10 @@ def the_finalize(name: str):
     import v30_machine_contract as _vmc
     _contract = _mct.load_contract(overlay=_vmc.the_v30_machine_contract())
     _tag = _contract.candidate_id.replace("/", "_")
+    # *** AND **IT **IS **EVERY **3MF **OF **THE **CANDIDATE**, *** **AND **NOT
+    # *** **ONLY **THE **PRINT **SEGMENTS**: *** **THE **FRICTION **COUPON **IS
+    # *** **A **3MF **TOO**, *** **AND **IT **IS **THE **ONE **PRINT **THAT
+    # *** **SETS **mu** *** *** *** *** ***.
     for _path in sorted(directory.glob("SpiRobs_%s_*.3mf" % _tag)):
         produced.append(_path)
 

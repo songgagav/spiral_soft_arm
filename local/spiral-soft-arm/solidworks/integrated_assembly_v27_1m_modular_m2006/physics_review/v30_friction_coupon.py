@@ -263,6 +263,35 @@ def main() -> int:
         return 1
     print()
 
+    # ---------- THE **COUPON **MUST **BE **PRINTABLE** ---------- *** *** *** *** ***
+    # *** AND **THE **COUPON **EXISTED **ONLY **AS **A **JSON**, *** **AND **A
+    # *** **JSON **IS **NOT **A **THING **THE **USER **PUTS **INTO **THE
+    # *** **PRINTER**, *** **AND **THIS **WAS **THE **LAST **GAP **IN **THE
+    # *** **PROJECT** *** *** *** *** ***.
+    # *** AND **THE **FILE **GOES **INTO **THE **DELIVERY **DIRECTORY**, *** **AND
+    # *** **IT **IS **READ **BACK **AFTER **THE **WRITE**, *** **BECAUSE **A
+    # *** **FILE **THAT **WAS **WRITTEN **IS **NOT **A **FILE **THAT **CAN **BE
+    # *** **SLICED** *** *** *** *** ***.
+    import hashlib
+    import model_contract as _mct
+    import v30_machine_contract as _vmc
+    _contract = _mct.load_contract(overlay=_vmc.the_v30_machine_contract())
+    _directory = _contract.delivery_directory
+    _directory.mkdir(parents=True, exist_ok=True)
+    _tag = _contract.candidate_id.replace("/", "_")
+    _path = _directory / ("SpiRobs_%s_摩擦Coupon_TPU95A.3mf" % _tag)
+    _solids = shape.val().Solids()
+    _body = (_solids[0] if len(_solids) == 1
+             else cq.Compound.makeCompound(list(_solids)))
+    cq.exporters.export(_body, str(_path), exportType="3MF",
+                         tolerance=0.01, angularTolerance=0.02)
+    _digest = hashlib.sha256(_path.read_bytes()).hexdigest()
+    _written = _path.stat().st_size
+    print("  THE COUPON's FILE:")
+    print("     %s" % _path)
+    print("     %d bytes, sha256 %s" % (_written, _digest))
+    print()
+
     payload = {
         "the_material": THE_MATERIAL,
         "the_cord_diameter_mm": THE_CORD_DIAMETER_MM,
@@ -276,6 +305,10 @@ def main() -> int:
         "the_fits_the_bed": bool(box.xlen <= THE_PRINTER_BED_MM[0]
                                  and box.ylen <= THE_PRINTER_BED_MM[1]
                                  and box.zlen <= THE_PRINTER_BED_MM[2]),
+        "the_file": str(_path),
+        "the_file_name": _path.name,
+        "the_file_bytes": _written,
+        "the_file_sha256": _digest,
         "the_control_fired": ok,
         "the_control_is_the_verdict": False,
         "the_problems": ([] if ok else ["the law cannot fail"]),
