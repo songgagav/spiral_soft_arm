@@ -147,11 +147,21 @@ def main() -> int:
     at_judged = the_tip_tension(judged_mu)
     judged_percent = 100.0 * at_judged / THE_DESIGN_TIP_TENSION_N
     if judged_percent < 50.0:
-        problems.append(
-            "at mu %.2f the tip's grasp is %.4f N, %.2f %% of the design -- "
-            "the payload's hold is %.1fx weaker than the design assumes"
-            % (judged_mu, at_judged, judged_percent,
-               THE_DESIGN_TIP_TENSION_N / at_judged))
+        if THE_MEASURED_MU is None:
+            problems.append(
+                "MU IS NOT MEASURED, SO THE DIAGNOSTIC's mu %.2f IS USED FOR "
+                "THE JUDGEMENT, AND AT IT THE TIP's GRASP IS %.4f N, %.2f %% "
+                "OF THE DESIGN -- the payload's hold is %.1fx weaker than the "
+                "design assumes"
+                % (judged_mu, at_judged, judged_percent,
+                   THE_DESIGN_TIP_TENSION_N / at_judged))
+        else:
+            problems.append(
+                "at the MEASURED mu %.2f the tip's grasp is %.4f N, %.2f %% "
+                "of the design -- the payload's hold is %.1fx weaker than the "
+                "design assumes"
+                % (judged_mu, at_judged, judged_percent,
+                   THE_DESIGN_TIP_TENSION_N / at_judged))
     if THE_MEASURED_MU is not None and diag_percent < 50.0:
         # *** AND **THE **DIAGNOSTIC's **VALUE **IS **STILL **WORTH **SAYING**,
         # *** **BUT **IT **IS **NOT **A **VERDICT **NOW** *** **-- **IT **IS
@@ -169,6 +179,15 @@ def main() -> int:
         # *** **THE **WAY **OUT** *** *** *** *** ***.
         _coupon = HERE / "v30_friction_coupon.json"
         if _coupon.exists():
+            # *** AND **THE **COUPON **MUST **BE **A **PRINT**, *** **AND **A
+            # *** **JSON **IS **NOT **A **THING **THE **USER **PUTS **INTO
+            # *** **THE **PRINTER** *** *** *** *** ***.
+            _file = ""
+            try:
+                _data = json.loads(_coupon.read_text(encoding="utf-8"))
+                _file = _data.get("the_file_name", "")
+            except Exception:
+                _file = ""
             problems.append(
                 "THE COUPON THAT MEASURES IT IS READY: %s -- IT IS A "
                 "TPU 95A CAPSTAN, %.1f x %.1f x %.1f mm AND %.2f cm3, AND "
@@ -180,6 +199,13 @@ def main() -> int:
                    _the_coupon_size(_coupon)[1],
                    _the_coupon_size(_coupon)[2],
                    _the_coupon_size(_coupon)[3] / 1000.0))
+            if _file:
+                problems.append(
+                    "AND THE COUPON IS A PRINTABLE FILE: %s, IN THE "
+                    "DELIVERY DIRECTORY -- AND THE READINGS GO INTO "
+                    "v30_mu_measurement.json, WHICH IS ON DISK WITH A "
+                    "TEMPLATE IN IT, FOUR READINGS, DRY AND WET AT 180 AND "
+                    "360 DEG" % _file)
     for p in problems:
         print("  *** %s" % p)
     if not problems:

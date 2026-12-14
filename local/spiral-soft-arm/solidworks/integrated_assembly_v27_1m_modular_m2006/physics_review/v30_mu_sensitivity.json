@@ -58,10 +58,11 @@
   "the_percent_at_the_diagnostics_mu": 17.95,
   "the_control_fired": true,
   "the_problems": [
-    "at mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes",
+    "MU IS NOT MEASURED, SO THE DIAGNOSTIC's mu 0.20 IS USED FOR THE JUDGEMENT, AND AT IT THE TIP's GRASP IS 0.6985 N, 17.95 % OF THE DESIGN -- the payload's hold is 5.6x weaker than the design assumes",
     "MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20",
-    "THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT"
+    "THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT",
+    "AND THE COUPON IS A PRINTABLE FILE: SpiRobs_V27-1M-M3508_摩擦Coupon_TPU95A.3mf, IN THE DELIVERY DIRECTORY -- AND THE READINGS GO INTO v30_mu_measurement.json, WHICH IS ON DISK WITH A TEMPLATE IN IT, FOUR READINGS, DRY AND WET AT 180 AND 360 DEG"
   ],
   "the_ok": false,
-  "the_n_problems": 3
+  "the_n_problems": 4
 }
