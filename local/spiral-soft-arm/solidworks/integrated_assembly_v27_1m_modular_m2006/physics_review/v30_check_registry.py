@@ -100,6 +100,12 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     # *** AND **THE **ARM **IS **SOLID**, *** **AND **THAT **IS **THIS
     # *** **ARCHITECTURE's **FACT**, *** **AND **THE **QUESTION **IS
     # *** **"DOES **IT **SINK **THE **MACHINE**" *** *** *** *** ***.
+    # *** AND **THE **CANDIDATE's **OWN **JOINTS**, *** **AND **NOT **THE
+    # *** **STRAIGHT **BARREL's** *** *** *** *** ***.
+    ("the candidate's own joints assemble",
+     "each joint's dovetail, its lock pin against the arm's own outer "
+     "radius, and the segments covering the arm",
+     "v30_product_joints.json", "v30_product_joints"),
     ("the solid arm does not sink the machine",
      "the arm's own mass against the machine's net, read from the roll "
      "stability's own artefact",
