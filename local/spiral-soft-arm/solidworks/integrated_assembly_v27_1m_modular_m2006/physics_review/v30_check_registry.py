@@ -90,6 +90,14 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
      "the capstan coupon that measures mu, dry and wet, and the two "
      "tensions each case must show",
      "v30_friction_coupon.json", "v30_friction_coupon"),
+    # *** AND **THE **READER **OF **THE **MEASUREMENT**, *** **AND **IT **IS **A
+    # *** **CHECK **OF **ITS **OWN**: *** **A **FILE **WHOSE **READINGS **DO
+    # *** **NOT **INVERT **TO **THE **mu **IT **CLAIMS **MUST **BE **REJECTED**
+    # *** **AND **A **TAMPERED **FILE **MUST **BE **CAUGHT** *** *** *** *** ***.
+    ("the measured friction is a measurement",
+     "the readings on disk, inverted through the capstan law, and the "
+     "dry and wet readings both present",
+     "v30_mu_measured.json", "v30_mu_measured"),
     ("the boss's depth",
      "each boss's depth against the nut it holds",
      "v30_boss_depth.json", "v30_boss_depth"),

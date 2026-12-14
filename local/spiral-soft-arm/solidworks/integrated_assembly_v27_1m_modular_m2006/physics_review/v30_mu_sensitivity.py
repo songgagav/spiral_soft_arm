@@ -76,7 +76,19 @@ THE_UNIT_COUNT = 42
 #: **SAYS **MUST **BE **MEASURED** *** *** *** *** ***.
 THE_REPO_MU = 0.12
 THE_DIAGNOSTIC_MU = 0.20
-THE_MEASURED_MU = None      # *** **THE **NUMBER **THE **TEST **WILL **GIVE** *** *** *** *** ***.
+#: *** AND **IT **IS **READ **FROM **THE **DISK**, *** **AND **NOT **A
+#: *** **CONSTANT **IN **THIS **SCRIPT** *** **-- **BECAUSE **A **CONSTANT
+#: *** **IN **A **SCRIPT **IS **A **NUMBER **NOBODY **MEASURED** *** *** *** *** ***.
+def _the_measured_mu():
+    """THE **MEASURED **mu**, *** **OR **NONE** *** *** *** *** ***."""
+    try:
+        import v30_mu_measured as measured
+        return measured.the_read_measurement()["the_measured"]
+    except Exception:
+        return None
+
+
+THE_MEASURED_MU = _the_measured_mu()
 
 
 def the_growth(mu: float, n: int = THE_UNIT_COUNT,
@@ -125,13 +137,28 @@ def main() -> int:
     problems = []
     at_diag = the_tip_tension(THE_DIAGNOSTIC_MU)
     diag_percent = 100.0 * at_diag / THE_DESIGN_TIP_TENSION_N
-    if diag_percent < 50.0:
+    # *** AND **THE **VERDICT **IS **JUDGED **AT **THE **MEASURED **mu**, *** **AND
+    # *** **NOT **AT **THE **DIAGNOSTIC's** *** **-- **BECAUSE **THE **WHOLE
+    # *** **POINT **OF **MEASURING **mu **IS **TO **KNOW **WHETHER **THE
+    # *** **DESIGN **SURVIVES **THE **REAL **FRICTION** *** **-- **AND **A
+    # *** **VERDICT **THAT **ALWAYS **USES **0.20 **IS **A **VERDICT **ABOUT
+    # *** **A **NUMBER **NOBODY **MEASURED** *** *** *** *** ***.
+    judged_mu = THE_MEASURED_MU if THE_MEASURED_MU is not None         else THE_DIAGNOSTIC_MU
+    at_judged = the_tip_tension(judged_mu)
+    judged_percent = 100.0 * at_judged / THE_DESIGN_TIP_TENSION_N
+    if judged_percent < 50.0:
         problems.append(
-            "at the diagnostic's own mu %.2f the tip's grasp is %.4f N, "
-            "%.2f %% of the design -- the payload's hold is %.1fx weaker than "
-            "the design assumes"
-            % (THE_DIAGNOSTIC_MU, at_diag, diag_percent,
-               THE_DESIGN_TIP_TENSION_N / at_diag))
+            "at mu %.2f the tip's grasp is %.4f N, %.2f %% of the design -- "
+            "the payload's hold is %.1fx weaker than the design assumes"
+            % (judged_mu, at_judged, judged_percent,
+               THE_DESIGN_TIP_TENSION_N / at_judged))
+    if THE_MEASURED_MU is not None and diag_percent < 50.0:
+        # *** AND **THE **DIAGNOSTIC's **VALUE **IS **STILL **WORTH **SAYING**,
+        # *** **BUT **IT **IS **NOT **A **VERDICT **NOW** *** **-- **IT **IS
+        # *** **WHAT **THE **MEASUREMENT **WILL **BE **COMPARED **AGAINST** *** *** *** *** ***.
+        print("  (and the diagnostic's mu %.2f would give %.2f %% of the "
+              "design -- so the measurement must say whether it is right)"
+              % (THE_DIAGNOSTIC_MU, diag_percent))
     if THE_MEASURED_MU is None:
         problems.append(
             "MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 "
