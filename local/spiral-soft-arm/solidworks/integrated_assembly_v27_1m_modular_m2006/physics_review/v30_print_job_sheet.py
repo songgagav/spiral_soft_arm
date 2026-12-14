@@ -85,6 +85,55 @@ def _the_contract(name):
     return mct.load_contract(mct.PARAMETERS_PATH, overlay=overlay)
 
 
+def _the_slicer_files(directory: Path, contract):
+    """THE **SLICER's **FILES**, *** **ON **THE **DISK**, *** **BY **THE
+    **CANDIDATE's **OWN **ID** *** *** *** *** ***.
+
+    *** AND **THE **JOB **SHEET **IS **WHAT **THE **USER **PRINTS **FROM**,
+    *** **AND **THE **OLD **SHEET **LISTED **THE **SUPERSEDED **`v27` **STL's**
+    *** **-- **WHICH **ARE **RECORDED **AS **VOID** *** *** *** *** ***.
+    """
+    tag = contract.candidate_id.replace("/", "_")
+    return sorted(directory.glob("SpiRobs_%s_打印段*.3mf" % tag))
+
+
+def _the_mesh_bounds(path: Path):
+    """THE **BOUNDING **BOX **OF **A **3MF's **MESH**, *** **MEASURED **OUT
+    **OF **THE **FILE** *** *** *** *** ***.
+
+    *** AND **THE **FILE **IS **WHAT **THE **SLICER **WILL **READ**, *** **AND
+    *** **A **SHEET **THAT **QUOTES **A **BOUNDING **BOX **FROM **AN **OLD
+    *** **EXPORT **IS **QUOTING **A **NUMBER **ABOUT **A **FILE **THAT **IS
+    *** **NO **LONGER **PRINTED** *** *** *** *** ***.
+    """
+    import zipfile
+    import xml.etree.ElementTree as etree
+    try:
+        with zipfile.ZipFile(path) as archive:
+            raw = None
+            for name in archive.namelist():
+                if name.endswith(".model"):
+                    raw = archive.read(name)
+                    break
+        if raw is None:
+            return None
+        tree = etree.fromstring(raw)
+        namespace = ""
+        if tree.tag.startswith("{"):
+            namespace = tree.tag[:tree.tag.index("}") + 1]
+        xs, ys, zs = [], [], []
+        for vertex in tree.findall(".//%svertex" % namespace):
+            xs.append(float(vertex.get("x")))
+            ys.append(float(vertex.get("y")))
+            zs.append(float(vertex.get("z")))
+        if not xs:
+            return None
+        return {"x": (min(xs), max(xs)), "y": (min(ys), max(ys)),
+                "z": (min(zs), max(zs))}
+    except Exception:
+        return None
+
+
 def _the_segment_rows(directory: Path):
     path = directory / "V27打印段导出.json"
     if not path.is_file():
@@ -171,16 +220,28 @@ def the_job_sheet(name: str) -> str:
     add("")
     add("| 段 | 文件 | 单元 | 成品高度 mm | 贴床 XY mm | 床内 |")
     add("| --- | --- | --- | ---: | ---: | --- |")
+    # *** AND **THE **ROW **IS **THE **SLICER's **FILE **THAT **IS **ON **THE
+    # *** **DISK**, *** **AND **ITS **SIZE **IS **MEASURED **OUT **OF **THE
+    # *** **MESH** *** *** *** *** ***.
+    slicers = _the_slicer_files(directory, contract)
     for index, segment in enumerate(segments, start=1):
         bounds = segment["local_bounds_mm"]
         x = float(bounds["x"][1]) - float(bounds["x"][0])
         y = float(bounds["y"][1]) - float(bounds["y"][0])
         height = float(segment["finished_print_height_mm"])
         units = segment.get("unit_range_in_arm", ["?", "?"])
+        the_file = segment["file"]
+        if index <= len(slicers):
+            the_file = slicers[index - 1].name
+            measured = _the_mesh_bounds(slicers[index - 1])
+            if measured is not None:
+                x = measured["x"][1] - measured["x"][0]
+                y = measured["y"][1] - measured["y"][0]
+                height = measured["z"][1] - measured["z"][0]
         fits = (max(x, y) <= THE_USABLE_BED_MM[0]
                 and height <= THE_USABLE_BED_MM[2])
         add("| %02d | `%s` | %s–%s | %.2f | %.2f × %.2f | %s |"
-            % (index, segment["file"], units[0], units[1], height, x, y,
+            % (index, the_file, units[0], units[1], height, x, y,
                "是" if fits else "**否**"))
     add("")
     add("**相邻两段共用一个分段单元**（上表的单元范围首尾相接处重叠），"
