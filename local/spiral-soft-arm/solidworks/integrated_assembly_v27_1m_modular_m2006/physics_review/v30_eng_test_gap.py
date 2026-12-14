@@ -267,6 +267,24 @@ THE_CHECKS = THE_CHECKS + [
 #: *** **PROVEN **IMPOSSIBLE **MUST **NOT **GO **ON **REPORTING **A **FAILURE**
 #: *** **THAT **IS **NOT **A **FAILURE** *** *** *** *** ***.
 THE_VOID = {
+    # *** AND **THIS **ONE **MEASURED **THE **ARM **THAT **DOES **NOT
+    # *** **SHIP** *** *** *** *** ***.
+    # *** AND **IT **REPORTED **A **MARGIN **OF **1.18x** *** **-- **AND **THE
+    # *** **ARM **IT **READ **IS **THE **STRAIGHT **BARREL's**, *** **AT
+    # *** **1513.7 **g**, *** **AND **THE **CANDIDATE **THAT **SHIPS **HAS
+    # *** **THE **LOGARITHMIC **SPIRAL's **ARM **AT **3215.8 **g**, *** **AND
+    # *** **THE **ROOT's **MOMENT **GOES **FROM **3902 **TO **8976 **N*mm**,
+    # *** **AND **THE **CORE **IS **A **DIFFERENT **PART **TOO** *** *** *** *** ***.
+    # *** AND **THE **REPLACEMENT **IS **THE **CHECK **THAT **MEASURES **THE
+    # *** **CANDIDATE's **OWN **CORE **AGAINST **THE **ARM **THAT **SHIPS** *** *** *** *** ***.
+    "19 the arm's own weight does not break the core":
+        "the check reads the DELIVERED 3MF's, and the delivered arm is the "
+        "STRAIGHT BARREL's (1513.7 g), and the candidate that ships has the "
+        "LOGARITHMIC SPIRAL's arm (3215.8 g), and the root's moment goes "
+        "from 3902 to 8976 N*mm, and the core is a different part too -- so "
+        "its 1.18x margin is about another machine. SUPERSEDED BY "
+        "v30_core_strength",
+
     # *** AND **THIS **ONE **IS **A **CASE **OF **THE **CHECK **ASKING **THE
     # *** **WRONG **QUESTION** *** *** *** *** ***.
     # *** AND **THE **MEASUREMENT **IS **RIGHT**: *** **24 **OF **THE **48

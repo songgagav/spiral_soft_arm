@@ -18,7 +18,6 @@
   "14 the modular parts' installability",
   "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing",
-  "19 the arm's own weight does not break the core",
   "20 every drum that CAN hold the web and the 3 mm shell is hollow",
   "21 the delivered files are not a stale export",
   "22 every hollow drum is hollow to the full span its bore allows",
@@ -54,6 +53,8 @@
   "the top plate's holes",
   "the delivered step is the machine that ships",
   "the step is exported from the machine that ships",
+  "the candidate's own core carries the arm that ships",
+  "the slicer's files are the candidate's own arm",
   "the friction coupon",
   "the boss's depth",
   "the boss against the wall",
@@ -88,17 +89,12 @@
   {
    "the_check": "47 the friction's sensitivity",
    "the_artefact": "v30_mu_sensitivity.json",
-   "the_why": "the control fired, but the check found 3 problem(s): at the diagnostic's own mu 0.20 the tip's grasp is 0.6985 N, 17.95 % of the design -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20; THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT"
+   "the_why": "the control fired, but the check found 4 problem(s): MU IS NOT MEASURED, SO THE DIAGNOSTIC's mu 0.20 IS USED FOR THE JUDGEMENT, AND AT IT THE TIP's GRASP IS 0.6985 N, 17.95 % OF THE DESIGN -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20; THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT; AND THE COUPON IS A PRINTABLE FILE: SpiRobs_V27-1M-M3508_摩擦Coupon_TPU95A.3mf, IN THE DELIVERY DIRECTORY -- AND THE READINGS GO INTO v30_mu_measurement.json, WHICH IS ON DISK WITH A TEMPLATE IN IT, FOUR READINGS, DRY AND WET AT 180 AND 360 DEG"
   },
   {
-   "the_check": "the candidate's own core carries the arm that ships",
-   "the_artefact": "v30_core_strength.json",
-   "the_why": "the control fired, but the check found 1 problem(s): the core is overloaded at the root: 26.45 MPa against 17.5, a margin of 0.6617x -- and the core's law (0.10 of the outer radius) leaves it overloaded from the root to z 500 mm"
-  },
-  {
-   "the_check": "the slicer's files are the candidate's own arm",
-   "the_artefact": "v30_print_3mf.json",
-   "the_why": "its own control says FAIL"
+   "the_check": "the measured friction is a measurement",
+   "the_artefact": "v30_mu_measured.json",
+   "the_why": "the control fired, but the check found 4 problem(s): the dry reading at 180 deg gives mu nan, which is not a friction coefficient; the dry reading at 360 deg gives mu nan, which is not a friction coefficient; the wet reading at 180 deg gives mu nan, which is not a friction coefficient; the wet reading at 360 deg gives mu nan, which is not a friction coefficient"
   }
  ],
  "the_voided": [
@@ -113,6 +109,10 @@
   {
    "the_check": "18 the wall is 3 mm",
    "the_why": "the same reason: the wall is 3 mm where the drum can hold it, and the drum's own size where it cannot. SUPERSEDED BY CHECK 20."
+  },
+  {
+   "the_check": "19 the arm's own weight does not break the core",
+   "the_why": "the check reads the DELIVERED 3MF's, and the delivered arm is the STRAIGHT BARREL's (1513.7 g), and the candidate that ships has the LOGARITHMIC SPIRAL's arm (3215.8 g), and the root's moment goes from 3902 to 8976 N*mm, and the core is a different part too -- so its 1.18x margin is about another machine. SUPERSEDED BY v30_core_strength"
   },
   {
    "the_check": "31 the panels are located against the frame",
