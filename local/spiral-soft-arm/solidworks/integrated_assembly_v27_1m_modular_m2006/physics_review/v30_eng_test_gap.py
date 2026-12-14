@@ -316,6 +316,14 @@ THE_VOID = {
         "the same reason: the wall is 3 mm where the drum can hold it, and "
         "the drum's own size where it cannot. "
         "SUPERSEDED BY CHECK 20.",
+    "20 every drum that CAN hold the web and the 3 mm shell is hollow":
+        "the law's PREMISE DOES NOT HOLD FOR THE CANDIDATE: it asks whether "
+        "a drum that could hold a 3 mm shell IS hollow, and it counts 9 of "
+        "42 -- but those nine are the STRAIGHT BARREL's drums, and the "
+        "candidate that ships has the LOGARITHMIC SPIRAL's arm, whose "
+        "drums are ALL SOLID, because that architecture has NO CAVITY AT "
+        "ALL. So a count of nine is a count of the wrong arm. "
+        "SUPERSEDED BY v30_product_solidity",
     "36 the trapped air the budget had missed":
         "the check compares the kit's trapped air against a HARD-CODED "
         "0.5215 L -- the M-01 budget's number from BEFORE the reweigh "

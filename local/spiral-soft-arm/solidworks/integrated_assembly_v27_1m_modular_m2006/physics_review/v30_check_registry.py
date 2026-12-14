@@ -97,6 +97,13 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     # *** AND **THE **FIRST **PRODUCT's **DELIVERY**, *** **AND **IT **IS **THE
     # *** **CANDIDATE's **OWN **PARTS** *** **-- **AND **NOT **THE **STRAIGHT
     # *** **BARREL's** *** *** *** *** ***.
+    # *** AND **THE **ARM **IS **SOLID**, *** **AND **THAT **IS **THIS
+    # *** **ARCHITECTURE's **FACT**, *** **AND **THE **QUESTION **IS
+    # *** **"DOES **IT **SINK **THE **MACHINE**" *** *** *** *** ***.
+    ("the solid arm does not sink the machine",
+     "the arm's own mass against the machine's net, read from the roll "
+     "stability's own artefact",
+     "v30_product_solidity.json", "v30_product_solidity"),
     ("the first product is the candidate that ships",
      "the parts collected into the product's own directory, the job sheet "
      "from the files on disk, and every segment against the bed",

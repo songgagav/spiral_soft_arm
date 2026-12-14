@@ -18,7 +18,6 @@
   "14 the modular parts' installability",
   "15 the cable's bend at the root and its load path",
   "16 the bay's and the chamber's sealing",
-  "20 every drum that CAN hold the web and the 3 mm shell is hollow",
   "21 the delivered files are not a stale export",
   "22 every hollow drum is hollow to the full span its bore allows",
   "23 the delivered core is the current law's core",
@@ -56,6 +55,8 @@
   "the candidate's own core carries the arm that ships",
   "the slicer's files are the candidate's own arm",
   "the friction coupon",
+  "the solid arm does not sink the machine",
+  "the first product is the candidate that ships",
   "the boss's depth",
   "the boss against the wall",
   "the blind tap",
@@ -113,6 +114,10 @@
   {
    "the_check": "19 the arm's own weight does not break the core",
    "the_why": "the check reads the DELIVERED 3MF's, and the delivered arm is the STRAIGHT BARREL's (1513.7 g), and the candidate that ships has the LOGARITHMIC SPIRAL's arm (3215.8 g), and the root's moment goes from 3902 to 8976 N*mm, and the core is a different part too -- so its 1.18x margin is about another machine. SUPERSEDED BY v30_core_strength"
+  },
+  {
+   "the_check": "20 every drum that CAN hold the web and the 3 mm shell is hollow",
+   "the_why": "the law's PREMISE DOES NOT HOLD FOR THE CANDIDATE: it asks whether a drum that could hold a 3 mm shell IS hollow, and it counts 9 of 42 -- but those nine are the STRAIGHT BARREL's drums, and the candidate that ships has the LOGARITHMIC SPIRAL's arm, whose drums are ALL SOLID, because that architecture has NO CAVITY AT ALL. So a count of nine is a count of the wrong arm. SUPERSEDED BY v30_product_solidity"
   },
   {
    "the_check": "31 the panels are located against the frame",
