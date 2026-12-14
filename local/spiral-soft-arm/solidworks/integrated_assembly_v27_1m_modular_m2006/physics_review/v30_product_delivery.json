@@ -913,6 +913,204 @@
       "the_bytes": 121464,
       "the_sha256": "6a6b35ce76170a33a44210a366b6ebb540682de156354578621ae01768d12aca",
       "the_kind": "a part of the machine"
+    },
+    {
+      "the_file": "SpiRobs_固定传动密封基座.step",
+      "the_bytes": 6822228,
+      "the_sha256": "5e6849d9763e152e8d301107f0a6f3305c0f2a92365f66a8237cb6c571ddabdb",
+      "the_kind": "a machined part"
+    },
+    {
+      "the_file": "SpiRobs_M3508三电机驱动模块.step",
+      "the_bytes": 312180,
+      "the_sha256": "c4caa8c4dc11355d8832d29e4f55259b738c94d9f91c327a1cce0fd8f7ec539f",
+      "the_kind": "a machined part"
+    },
+    {
+      "the_file": "SpiRobs_开放式六边形包覆附件.step",
+      "the_bytes": 3911471,
+      "the_sha256": "ea01098b64d13d76ec51921f39b8e6206463848b798d3d376f5ca0d74597c4c0",
+      "the_kind": "a machined part"
+    },
+    {
+      "the_file": "G1_01.step",
+      "the_bytes": 39306,
+      "the_sha256": "9fd852d8ab54c1ce9d2729ca99b446c8fef64b02af11f3584061f789aa8da4ad",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G1_02.step",
+      "the_bytes": 38194,
+      "the_sha256": "8dc2d6864f6285526c0d8801d744e65daeb53db0df409699d81f0acd0c7aac14",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G1_03.step",
+      "the_bytes": 38153,
+      "the_sha256": "d12a31517b1afe9c4ff0cc1e11e0acc3202bb893d2d53ac8c6bb4deb6bf1c0bd",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G2_04.step",
+      "the_bytes": 5690,
+      "the_sha256": "5aedaf4f4c66444d0ed20040c461d1e70b77e2802bfeed0ceb3c9da9eee0dae5",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G3_05.step",
+      "the_bytes": 5684,
+      "the_sha256": "94b1cd47ad2ab3cdf6ccbe7f4734eabe33a704214844838745349b73eec3b8ff",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G4_06.step",
+      "the_bytes": 9368,
+      "the_sha256": "04af3ab5cddcaa936b90a01a573975d9132884d6661f21dcb6f7b96601c24f0b",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G5_07.step",
+      "the_bytes": 9431,
+      "the_sha256": "4a711874bee7ae2ced6b5dd23cd57997e91b9fe490a98af4b0636d4689864992",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G6_08.step",
+      "the_bytes": 9361,
+      "the_sha256": "8c4af957e91d827b12eb7379f083a3d100f384c668eaa39f7b528771f2b52b1d",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "G7_09.step",
+      "the_bytes": 9365,
+      "the_sha256": "4e1d206c96870cd187c9b5de55b584d42d7ea775651f3848d9bdbf87beebeeb4",
+      "the_kind": "the kit's reference drawing"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G1_01.3mf",
+      "the_bytes": 82818,
+      "the_sha256": "5ec3077639edb2d0a0c41fc8ede75e803fd91242651eb088cd5c81df2a3734f3",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G1_02.3mf",
+      "the_bytes": 93930,
+      "the_sha256": "c1703186b7d2899a70e83a41525abe523d2d88fb47de9ec6925d4082b001d987",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G1_03.3mf",
+      "the_bytes": 94173,
+      "the_sha256": "5e4030d401acb5bf96629b5e91e04cd235f4ba3fa0bd5e65c16f5f9b5504c81c",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G2.3mf",
+      "the_bytes": 55089,
+      "the_sha256": "9cd920fe0a518cfcd9b6465933b891dcc1d0c9bff08a5fb2c5a47abc09b30617",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G3.3mf",
+      "the_bytes": 54782,
+      "the_sha256": "7a00155b3c78a1b4fff94261d1be495d544706a50c98f82772e2bb33a83ca967",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G4_01.3mf",
+      "the_bytes": 74011,
+      "the_sha256": "8d8c509d41941f14179807cf45512aa3794c4633ed960a0f5303de0ab10a2e65",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G4_02.3mf",
+      "the_bytes": 80634,
+      "the_sha256": "3df89c275f0b25d462f958b96eac1a6fa565085f358b934753cc4de16e6875f9",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G4_03.3mf",
+      "the_bytes": 74392,
+      "the_sha256": "420c6e393d09c85cbadbb5f932b1b729077b1efcba78318fb3b08f217307bdfc",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G4_04.3mf",
+      "the_bytes": 81119,
+      "the_sha256": "b6c0981800ae86616aecc3c8f998531f1dd47fb2e096ec38a23bbf4fc0b7b2ee",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G5_01.3mf",
+      "the_bytes": 73290,
+      "the_sha256": "6569259b4441420b628382db5859b8420bf965429f6e17d1ed73119c2800f5ee",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G5_02.3mf",
+      "the_bytes": 79404,
+      "the_sha256": "965a8a21a5711769e9022d73f414de35acf2052fb14bc72b8573eb08ddbd6764",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G5_03.3mf",
+      "the_bytes": 73578,
+      "the_sha256": "c681b97c854dcb36ae1e72932b50e86c761393f691d9e8b466cd5f006515b2d4",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G5_04.3mf",
+      "the_bytes": 79887,
+      "the_sha256": "65e86da9a4a24156cff4858dece5fce289f27093cb1ae940763ee6da96bebedd",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G6_01.3mf",
+      "the_bytes": 72634,
+      "the_sha256": "a811cc5254eb43da50deee5fe5f03328a902b083eb0f65127c97a4500f36de73",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G6_02.3mf",
+      "the_bytes": 78920,
+      "the_sha256": "6fe00f83044c440ce1ab18e3828dabc30c441da8cbfa02083ca6ccf2ee0c2d59",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G6_03.3mf",
+      "the_bytes": 72881,
+      "the_sha256": "65fc76912e832f5669635531792794e7ecb97fddd37a540690a2cbcb254e9fe0",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G6_04.3mf",
+      "the_bytes": 78894,
+      "the_sha256": "25b75a3ad69db5fa6c44871dbae51024213ee2a264e0e225f667e1cbb44d8979",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G7_01.3mf",
+      "the_bytes": 73503,
+      "the_sha256": "4f41130a26748ce6179d447c4a706064ac237336c0f232944b38df9a5f994513",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G7_02.3mf",
+      "the_bytes": 80753,
+      "the_sha256": "a0b3375aac0f5582dbfa3ad7a12e296066c8c39d7ca690d966b3b8df2a66e798",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G7_03.3mf",
+      "the_bytes": 73917,
+      "the_sha256": "5254e464f4ea30a123a798f45a9a86e61054d975a656535cbb2afa43fad23fc6",
+      "the_kind": "a part of the sealing kit"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_密封套件_G7_04.3mf",
+      "the_bytes": 81084,
+      "the_sha256": "86bbc01cb24a7c6b311ead580ba6c332184cfbf1f8da7215b50476a824e2f082",
+      "the_kind": "a part of the sealing kit"
     }
   ],
   "the_segments": [
@@ -1561,7 +1759,7 @@
   "the_machine_hours": 11.55,
   "the_arm_mass_g": 3217.2,
   "the_print_hours": 14.77,
-  "the_manifest_rows": 153,
+  "the_manifest_rows": 186,
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
   "the_problems": [],

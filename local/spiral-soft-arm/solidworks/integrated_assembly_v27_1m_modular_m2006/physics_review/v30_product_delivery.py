@@ -115,7 +115,10 @@ def the_collect(contract) -> dict:
     # *** AND **THE **MACHINE's **OWN **PRINTED **PARTS** *** **-- **AND
     # *** **THEY **ARE **THE **FILES **THE **EXPORTER **WROTE** *** *** *** *** ***.
     machine = sorted((THE_PRODUCT_DIR / "machine_parts").glob("*.3mf"))
-    for path in list(segments) + list(coupon) + list(assembly) + list(machine):
+    machined = the_machined_parts(contract)
+    kit_parts = the_kit_parts(contract)
+    for path in (list(segments) + list(coupon) + list(assembly)
+                 + list(machine) + list(machined) + list(kit_parts)):
         target = product / path.name
         if not target.exists() or the_sha256(target) != the_sha256(path):
             shutil.copy2(path, target)
@@ -125,8 +128,11 @@ def the_collect(contract) -> dict:
             "the_sha256": the_sha256(target),
             "the_kind": ("the arm's print segment" if "打印段" in path.name
                          else "the friction coupon" if "Coupon" in path.name
+                         else "a part of the sealing kit" if "密封套件" in path.name
+                         else "the kit's reference drawing" if path.name.startswith("G")
                          else "a part of the machine" if "机件" in path.name
-                         else "the whole assembly"),
+                         else "the whole assembly" if path.suffix == ".3mf"
+                         else "a machined part"),
         })
     # *** AND **A **PART **THAT **IS **SUPPOSED **TO **BE **THERE **AND **IS
     # *** **NOT **MUST **BE **CAUGHT** *** *** *** *** ***.
@@ -138,7 +144,83 @@ def the_collect(contract) -> dict:
         missing.append("the whole assembly")
     if not machine:
         missing.append("the machine's printed parts")
+    # *** AND **THE **MACHINED **PARTS **MUST **BE **THERE **TOO** *** **-- **A
+    # *** **DELIVERY **OF **PRINTS **ALONE **IS **NOT **A **MACHINE** *** *** *** *** ***.
+    if not kit_parts:
+        missing.append("the printed sealing kit")
+    if not machined:
+        missing.append("the machine's machined parts")
+    else:
+        names = {path.name for path in machined}
+        for wanted in ("SpiRobs_固定传动密封基座.step",
+                       "SpiRobs_M3508三电机驱动模块.step",
+                       "SpiRobs_开放式六边形包覆附件.step"):
+            if wanted not in names:
+                missing.append(wanted)
+        # *** AND **THE **KIT's **STEPs **ARE **THE **REFERENCE **FOR **THE
+        # *** **PRINTED **ARCS**, *** **NOT **A **PART **TO **BE **MACHINED**
+        # *** **-- **THEY **ARE **THE **GEOMETRY **THE **ARCS **CAME **FROM**
+        # *** **AND **THEY **STAY **IN **THE **DELIVERY **AS **THE **DRAWING**
+        # *** *** *** *** ***.
+        if not any(name.startswith("G") for name in names):
+            missing.append("the sealing kit's reference STEPs")
     return {"the_rows": rows, "the_missing": missing, "the_directory": product}
+
+
+def the_machined_parts(contract):
+    """THE **PARTS **THAT **ARE **MACHINED **RATHER **THAN **PRINTED** *** *** *** *** ***.
+
+    *** AND **THEY **ARE **AS **MUCH **A **PART **OF **THE **PRODUCT **AS
+    *** **THE **PRINTS **ARE** *** **-- **A **USER **WHO **HAS **ONLY **THE
+    *** **PRINTS **CANNOT **ASSEMBLE **THE **MACHINE**, *** **AND **A
+    *** **DELIVERY **THAT **OMITS **THEM **IS **A **DELIVERY **OF **PARTS**
+    *** **AND **NOT **A **DELIVERY **OF **A **MACHINE** *** *** *** *** ***.
+
+    *** AND **THEY **ARE **FOUND **BY **THEIR **OWN **NAMES** *** **-- **THE
+    *** **FIXED **BASE**, *** **THE **DRIVE **MODULE**, *** **THE **COVER**,
+    *** **AND **THE **NINE **SEALING **KIT's **PARTS** *** *** *** *** ***.
+    """
+    directory = contract.delivery_directory
+    kit = directory / "sealing_kit"
+    found = []
+    for name in ("SpiRobs_固定传动密封基座.step",
+                 "SpiRobs_M3508三电机驱动模块.step",
+                 "SpiRobs_开放式六边形包覆附件.step"):
+        path = directory / name
+        if path.exists():
+            found.append(path)
+    if kit.is_dir():
+        # *** AND **THE **KIT's **STEPs **ARE **THE **REFERENCE **FOR **THE
+        # *** **PRINTED **ARCS** *** **-- **THEY **ARE **NOT **PARTS **TO
+        # *** **BE **MACHINED**, *** **AND **LISTING **THEM **AS **SUCH
+        # *** **WOULD **TELL **THE **USER **TO **BUY **STEEL **FOR **A **KIT
+        # *** **THAT **IS **PRINTED** *** *** *** *** ***.
+        found.extend(sorted(kit.glob("G*.step")))
+    return found
+
+
+def the_reference_steps(contract):
+    """THE **KIT's **REFERENCE **STEPs** *** *** *** *** ***.
+    """
+    kit = contract.delivery_directory / "sealing_kit"
+    if not kit.is_dir():
+        return []
+    return sorted(kit.glob("G*.step"))
+
+
+def the_kit_parts(contract):
+    """THE **PRINTED **SEALING **KIT**, *** **AS **THE **FILES **THE **ARC
+    **SPLIT **WROTE** *** *** *** *** ***.
+
+    *** AND (2026-12-14) *** **THE **KIT **IS **PRINTED**, *** **NOT
+    *** **MACHINED** *** **-- **IT **WAS **316L **AND **THAT **WAS **NEVER
+    *** **AUTHORISED** *** *** *** *** ***.
+    """
+    directory = contract.delivery_directory
+    product = THE_PRODUCT_DIR / "sealing_kit"
+    if not product.is_dir():
+        return []
+    return sorted(product.glob("*.3mf"))
 
 
 def the_machine_table(contract) -> list:
@@ -257,9 +339,66 @@ def the_sheet(contract, rows: list, segment_rows: list,
                         sum(r["the_hours"] for r in machine_rows)))
         lines.append("")
         lines.append("**不打印的东西：** 固定基座（含电机舱、顶板、根部接收器）"
-                     "是**一整块 CNC 加工件**（1.20 kg），"
-                     "它的 STEP 在 `../integrated_assembly_v27_1m_modular_m2006_v30_m3508/`。"
+                     "是**一整块 CNC 加工件**（1.20 kg）。"
                      "轴、线盘、轴承、电机、电池、电调是**采购件**。")
+        lines.append("")
+        lines.append("### 密封套件（打印件，21 个文件）")
+        lines.append("")
+        lines.append("| 文件 | 是什么 |")
+        lines.append("| --- | --- |")
+        for row in rows:
+            if row["the_kind"] != "a part of the sealing kit":
+                continue
+            name = row["the_file"]
+            lines.append("| `%s` | %s |"
+                         % (name,
+                            "电机口压盖（G1，三个电机口各一个）"
+                            if "_G1_" in name
+                            else "M28 插座堵头（G2）"
+                            if "_G2." in name
+                            else "芯轴烟囱帽（G3）"
+                            if "_G3." in name
+                            else "内槽环 G4 的一段（4 段中的 1 段）"
+                            if "_G4_" in name
+                            else "外槽壁 G5 的一段（4 段中的 1 段）"
+                            if "_G5_" in name
+                            else "舱底检修板 G6 的一段（4 段中的 1 段）"
+                            if "_G6_" in name
+                            else "舱顶盖 G7 的一段（4 段中的 1 段）"
+                            if "_G7_" in name else "密封套件"))
+        lines.append("")
+        lines.append("**四个大环（G4/G5/G6/G7）每个切成 4 段**，因为它们"
+                     "278~296 mm 宽，**超出 X1C 的 240 mm 床**。"
+                     "每段的两个端面上各有一条 **O 圈槽**——"
+                     "打印件**不能**靠金属面密封，靠的是**压在槽里的 O 圈**。")
+        lines.append("")
+        lines.append("**套件是打印件，不是 316L。** "
+                     "套件质量 **887.9 g**（原按 316L 算是 5760.2 g），"
+                     "这个差别**已经进到配平预算里**了。")
+        lines.append("")
+        lines.append("### 加工件（要另外找机加工厂）")
+        lines.append("")
+        lines.append("| 文件 | 是什么 |")
+        lines.append("| --- | --- |")
+        for row in rows:
+            if row["the_kind"] != "a machined part":
+                continue
+            lines.append("| `%s` | %s |"
+                         % (row["the_file"],
+                            ("固定基座（电机舱 + 顶板 + 根部接收器 + 轴承座）"
+                             if "固定传动密封基座" in row["the_file"]
+                             else "三电机驱动模块" if "三电机驱动模块" in row["the_file"]
+                             else "开放式六边形包覆（12 块板 + 根部护罩）"
+                             if "包覆附件" in row["the_file"]
+                             else "加工件")))
+        lines.append("")
+        lines.append("**套件是打印件**（TPU 95A）。"
+                     "G1 是三个电机口的压盖，G2 是 M28 插座堵头"
+                     "（**抽电子仓之前必须先拆它**），"
+                     "G3 是芯轴烟囱帽，G4 是内槽环，G5 是外槽壁，"
+                     "G6 是可拆检修底板，G7 是舱顶盖。"
+                     "**装上以后电子仓和电机舱是密闭的**，"
+                     "困住 **5.2574 L** 空气。")
     else:
         lines.append("**机器的打印件还没有导出。**")
     lines.append("")
