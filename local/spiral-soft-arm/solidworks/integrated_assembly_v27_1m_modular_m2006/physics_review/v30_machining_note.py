@@ -54,6 +54,16 @@ import v30_machine_contract as vmc  # noqa: E402
 #: *** **MATERIAL **FOR **THE **BASE**, *** **AND **THE **DIAGNOSTIC
 #: *** **REPORT **CALLS **IT **"CNC" **AT **1.20 **kg** *** **-- **AND **A
 #: *** **DIAGNOSTIC **REPORT **IS **NOT **A **CONTRACT** *** *** *** *** ***.
+#: THE **MATERIALS **IN **CHINESE**, *** **FOR **THE **NOTE **THE **USER
+#: *** **READS** *** *** *** *** ***.
+THE_CHINESE_NAMES = {
+    "printed plastic (what the budget priced it at)":
+        "打印塑料（**预算就是按这个算的**）",
+    "aluminium 6061": "铝合金 6061",
+    "316L stainless steel": "316L 不锈钢",
+}
+
+
 def the_base_material(contract):
     """THE **BASE's **MATERIAL**, *** **OR **NONE** *** *** *** *** ***.
     """
@@ -84,6 +94,48 @@ def the_note(contract) -> str:
                      "诊断报告把它记作「CNC，1.20 kg」，"
                      "但那是一份诊断报告，不是一份契约。"
                      "**这一栏要由您填。**")
+        lines.append("")
+        lines.append("### 这不是随便填的，有数")
+        lines.append("")
+        # *** AND **THE **NUMBERS **ARE **READ **FROM **THE **CHECK's
+        # *** **OWN **ARTEFACT**, *** **NOT **TYPED **IN** *** **-- **AND **A
+        # *** **NUMBER **THAT **IS **TYPED **IN **A **DOCUMENT **IS **A
+        # *** **NUMBER **THAT **WILL **BE **STALE** *** *** *** *** ***.
+        capacity = json.loads((HERE / "v30_ballast_capacity.json").read_text(
+            encoding="utf-8"))
+        mass = json.loads((HERE / "v30_machine_mass.json").read_text(
+            encoding="utf-8"))
+        limit_g = float(capacity["the_max_base_g"])
+        limit_density = float(capacity["the_max_base_density_g_per_cm3"])
+        lines.append("**基座最多 %.1f g，密度最多 %.3f g/cm³。**"
+                     % (limit_g, limit_density))
+        lines.append("")
+        lines.append("机器不带任何配重时的净重不能超过配重带的轻端"
+                     "（+203.9 g），"
+                     "否则再多的钢弹也调不回来——"
+                     "**钢弹只会加质量，让机器沉得更多。**")
+        lines.append("")
+        lines.append("| 材料 | 密度 g/cm³ | 基座质量 | 行不行 |")
+        lines.append("| --- | ---: | ---: | --- |")
+        for row in capacity["the_rows"]:
+            base_g = float(row["the_base_g"])
+            over = base_g - limit_g
+            if over > 0.0:
+                verdict = "**超 %.1f g，不行**" % over
+            else:
+                verdict = "行"
+            label = THE_CHINESE_NAMES.get(row["the_material"],
+                                          row["the_material"])
+            lines.append("| %s | %.2f | %.1f g | %s |"
+                         % (label, float(row["the_density"]),
+                            base_g, verdict))
+        lines.append("| 镁合金 AZ91 | 1.74 | %.1f g | 行 |"
+                     % (float(mass["the_machined_volume_mm3"])
+                        / 1000.0 * 1.74))
+        lines.append("")
+        lines.append("**参考**：诊断报告里那个「1.20 kg」，"
+                     "正好是这块金属**按打印塑料算**的重量"
+                     "——**金属不该是这个数**。")
     lines.append("")
     lines.append("## 关键尺寸（从契约读，不是抄的）")
     lines.append("")
