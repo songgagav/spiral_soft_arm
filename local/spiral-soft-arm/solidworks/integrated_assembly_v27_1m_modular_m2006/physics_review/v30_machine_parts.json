@@ -1,0 +1,439 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_product_parts_directory": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006_v30_product\\machine_parts",
+  "the_n_files": 71,
+  "the_files": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_capture_sleeve.3mf",
+      "the_bytes": 388662,
+      "the_cad_volume_mm3": 17788.1,
+      "the_leaf": "arm_capture_sleeve"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_01.3mf",
+      "the_bytes": 78025,
+      "the_cad_volume_mm3": 690.1,
+      "the_leaf": "arm_dovetail_lock_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_02.3mf",
+      "the_bytes": 77537,
+      "the_cad_volume_mm3": 552.8,
+      "the_leaf": "arm_dovetail_lock_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_03.3mf",
+      "the_bytes": 78201,
+      "the_cad_volume_mm3": 383.1,
+      "the_leaf": "arm_dovetail_lock_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_dovetail_lock_04.3mf",
+      "the_bytes": 78884,
+      "the_cad_volume_mm3": 215.6,
+      "the_leaf": "arm_dovetail_lock_04"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_register.3mf",
+      "the_bytes": 251851,
+      "the_cad_volume_mm3": 8832.5,
+      "the_leaf": "arm_register"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_root_backing.3mf",
+      "the_bytes": 440457,
+      "the_cad_volume_mm3": 25373.9,
+      "the_leaf": "arm_root_backing"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_root_flange.3mf",
+      "the_bytes": 1676166,
+      "the_cad_volume_mm3": 134738.7,
+      "the_leaf": "arm_root_flange"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_01.3mf",
+      "the_bytes": 51809,
+      "the_cad_volume_mm3": 1143.0,
+      "the_leaf": "arm_tendon_terminals_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_02.3mf",
+      "the_bytes": 73132,
+      "the_cad_volume_mm3": 1287.0,
+      "the_leaf": "arm_tendon_terminals_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tendon_terminals_03.3mf",
+      "the_bytes": 73307,
+      "the_cad_volume_mm3": 1431.0,
+      "the_leaf": "arm_tendon_terminals_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_01.3mf",
+      "the_bytes": 54177,
+      "the_cad_volume_mm3": 251.3,
+      "the_leaf": "arm_terminal_adjustment_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_02.3mf",
+      "the_bytes": 72670,
+      "the_cad_volume_mm3": 251.3,
+      "the_leaf": "arm_terminal_adjustment_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_adjustment_03.3mf",
+      "the_bytes": 72977,
+      "the_cad_volume_mm3": 251.3,
+      "the_leaf": "arm_terminal_adjustment_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_01.3mf",
+      "the_bytes": 58761,
+      "the_cad_volume_mm3": 37.7,
+      "the_leaf": "arm_terminal_secondary_retention_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_02.3mf",
+      "the_bytes": 71133,
+      "the_cad_volume_mm3": 37.7,
+      "the_leaf": "arm_terminal_secondary_retention_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_terminal_secondary_retention_03.3mf",
+      "the_bytes": 71477,
+      "the_cad_volume_mm3": 37.7,
+      "the_leaf": "arm_terminal_secondary_retention_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_01.3mf",
+      "the_bytes": 109472,
+      "the_cad_volume_mm3": 2.5,
+      "the_leaf": "arm_tip_tendon_anchor_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_02.3mf",
+      "the_bytes": 120735,
+      "the_cad_volume_mm3": 2.5,
+      "the_leaf": "arm_tip_tendon_anchor_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_arm_tip_tendon_anchor_03.3mf",
+      "the_bytes": 120789,
+      "the_cad_volume_mm3": 2.5,
+      "the_leaf": "arm_tip_tendon_anchor_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_01.3mf",
+      "the_bytes": 120783,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_bearing_inner_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_02.3mf",
+      "the_bytes": 163373,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_bearing_inner_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_inner_03.3mf",
+      "the_bytes": 159763,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_bearing_inner_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_01.3mf",
+      "the_bytes": 120635,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_bearing_outer_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_02.3mf",
+      "the_bytes": 158571,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_bearing_outer_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_bearing_outer_03.3mf",
+      "the_bytes": 160630,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_bearing_outer_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_01.3mf",
+      "the_bytes": 725892,
+      "the_cad_volume_mm3": 56007.2,
+      "the_leaf": "fixed_cover_lower_panel_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_02.3mf",
+      "the_bytes": 581528,
+      "the_cad_volume_mm3": 68772.2,
+      "the_leaf": "fixed_cover_lower_panel_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_03.3mf",
+      "the_bytes": 743703,
+      "the_cad_volume_mm3": 68772.2,
+      "the_leaf": "fixed_cover_lower_panel_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_04.3mf",
+      "the_bytes": 743484,
+      "the_cad_volume_mm3": 56007.2,
+      "the_leaf": "fixed_cover_lower_panel_04"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_05.3mf",
+      "the_bytes": 585181,
+      "the_cad_volume_mm3": 66356.9,
+      "the_leaf": "fixed_cover_lower_panel_05"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_lower_panel_06.3mf",
+      "the_bytes": 723252,
+      "the_cad_volume_mm3": 68772.2,
+      "the_leaf": "fixed_cover_lower_panel_06"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_01.3mf",
+      "the_bytes": 885187,
+      "the_cad_volume_mm3": 69655.1,
+      "the_leaf": "fixed_cover_upper_panel_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_02.3mf",
+      "the_bytes": 731118,
+      "the_cad_volume_mm3": 54578.8,
+      "the_leaf": "fixed_cover_upper_panel_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_03.3mf",
+      "the_bytes": 884493,
+      "the_cad_volume_mm3": 69655.1,
+      "the_leaf": "fixed_cover_upper_panel_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_04.3mf",
+      "the_bytes": 835593,
+      "the_cad_volume_mm3": 54578.9,
+      "the_leaf": "fixed_cover_upper_panel_04"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_05.3mf",
+      "the_bytes": 788218,
+      "the_cad_volume_mm3": 69655.1,
+      "the_leaf": "fixed_cover_upper_panel_05"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_cover_upper_panel_06.3mf",
+      "the_bytes": 831883,
+      "the_cad_volume_mm3": 54578.9,
+      "the_leaf": "fixed_cover_upper_panel_06"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_dowel_socket_01.3mf",
+      "the_bytes": 120503,
+      "the_cad_volume_mm3": 88.0,
+      "the_leaf": "fixed_drive_plate_dowel_socket_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_dowel_socket_02.3mf",
+      "the_bytes": 119405,
+      "the_cad_volume_mm3": 88.0,
+      "the_leaf": "fixed_drive_plate_dowel_socket_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_drive_plate_register_seat.3mf",
+      "the_bytes": 119210,
+      "the_cad_volume_mm3": 4197.2,
+      "the_leaf": "fixed_drive_plate_register_seat"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_01.3mf",
+      "the_bytes": 118886,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_input_bearing_1_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_02.3mf",
+      "the_bytes": 119123,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_input_bearing_1_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_1_03.3mf",
+      "the_bytes": 117429,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_input_bearing_1_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_01.3mf",
+      "the_bytes": 118861,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_input_bearing_2_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_02.3mf",
+      "the_bytes": 119116,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_input_bearing_2_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_input_bearing_2_03.3mf",
+      "the_bytes": 117422,
+      "the_cad_volume_mm3": 1800.1,
+      "the_leaf": "fixed_input_bearing_2_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_01.3mf",
+      "the_bytes": 120370,
+      "the_cad_volume_mm3": 106.0,
+      "the_leaf": "fixed_labyrinth_drive_side_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_02.3mf",
+      "the_bytes": 159945,
+      "the_cad_volume_mm3": 106.0,
+      "the_leaf": "fixed_labyrinth_drive_side_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_drive_side_03.3mf",
+      "the_bytes": 158985,
+      "the_cad_volume_mm3": 106.0,
+      "the_leaf": "fixed_labyrinth_drive_side_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_01.3mf",
+      "the_bytes": 120210,
+      "the_cad_volume_mm3": 106.0,
+      "the_leaf": "fixed_labyrinth_outboard_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_02.3mf",
+      "the_bytes": 158208,
+      "the_cad_volume_mm3": 106.0,
+      "the_leaf": "fixed_labyrinth_outboard_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_labyrinth_outboard_03.3mf",
+      "the_bytes": 160360,
+      "the_cad_volume_mm3": 106.0,
+      "the_leaf": "fixed_labyrinth_outboard_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_01.3mf",
+      "the_bytes": 120847,
+      "the_cad_volume_mm3": 2100.1,
+      "the_leaf": "fixed_oil_seal_drive_side_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_02.3mf",
+      "the_bytes": 160606,
+      "the_cad_volume_mm3": 2100.1,
+      "the_leaf": "fixed_oil_seal_drive_side_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_drive_side_03.3mf",
+      "the_bytes": 160548,
+      "the_cad_volume_mm3": 2100.1,
+      "the_leaf": "fixed_oil_seal_drive_side_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_01.3mf",
+      "the_bytes": 120360,
+      "the_cad_volume_mm3": 2100.1,
+      "the_leaf": "fixed_oil_seal_outboard_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_02.3mf",
+      "the_bytes": 160140,
+      "the_cad_volume_mm3": 2100.1,
+      "the_leaf": "fixed_oil_seal_outboard_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_oil_seal_outboard_03.3mf",
+      "the_bytes": 161180,
+      "the_cad_volume_mm3": 2100.1,
+      "the_leaf": "fixed_oil_seal_outboard_03"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_dowel_01.3mf",
+      "the_bytes": 57740,
+      "the_cad_volume_mm3": 226.2,
+      "the_leaf": "fixed_root_dowel_01"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_dowel_02.3mf",
+      "the_bytes": 57740,
+      "the_cad_volume_mm3": 226.2,
+      "the_leaf": "fixed_root_dowel_02"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_fixed_root_receiver.3mf",
+      "the_bytes": 886042,
+      "the_cad_volume_mm3": 118307.8,
+      "the_leaf": "fixed_root_receiver"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_4S_cell_carrier.3mf",
+      "the_bytes": 444878,
+      "the_cad_volume_mm3": 40434.8,
+      "the_leaf": "v24_4S_cell_carrier"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_bms_envelope.3mf",
+      "the_bytes": 1245,
+      "the_cad_volume_mm3": 18000.0,
+      "the_leaf": "v24_bms_envelope"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_central_electronics_canister.3mf",
+      "the_bytes": 1979642,
+      "the_cad_volume_mm3": 533790.4,
+      "the_leaf": "v24_central_electronics_canister"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_controller_backing.3mf",
+      "the_bytes": 1485,
+      "the_cad_volume_mm3": 10800.0,
+      "the_leaf": "v24_controller_backing"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_pd1002_envelope.3mf",
+      "the_bytes": 1248,
+      "the_cad_volume_mm3": 8160.0,
+      "the_leaf": "v24_pd1002_envelope"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v24_ups_envelope.3mf",
+      "the_bytes": 1248,
+      "the_cad_volume_mm3": 75000.0,
+      "the_leaf": "v24_ups_envelope"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_M28_male_plug_envelope.3mf",
+      "the_bytes": 54941,
+      "the_cad_volume_mm3": 61153.8,
+      "the_leaf": "v25_M28_male_plug_envelope"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_M28_panel_socket_assembly.3mf",
+      "the_bytes": 121464,
+      "the_cad_volume_mm3": 25025.2,
+      "the_leaf": "v25_M28_panel_socket_assembly"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_机件_v25_bottom_lid_with_M28_recess.3mf",
+      "the_bytes": 884989,
+      "the_cad_volume_mm3": 198534.7,
+      "the_leaf": "v25_bottom_lid_with_M28_recess"
+    }
+  ],
+  "the_too_big": [],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

@@ -102,6 +102,17 @@ THE_TABLE: list[tuple[str, str, str, str]] = [
     # *** **"DOES **IT **SINK **THE **MACHINE**" *** *** *** *** ***.
     # *** AND **THE **CANDIDATE's **OWN **JOINTS**, *** **AND **NOT **THE
     # *** **STRAIGHT **BARREL's** *** *** *** *** ***.
+    # *** AND **THE **MACHINE's **OWN **PRINTED **PARTS**, *** **AND **THE
+    # *** **THREE **BIG **PARTS **THAT **DO **NOT **FIT **THE **BED** *** *** *** *** ***.
+    ("every printed part of the machine fits the bed",
+     "each printed solid's own bounding box, at any angle, against the "
+     "usable bed -- and the parts that are machined, not printed, are not "
+     "held to it",
+     "v30_machine_bed.json", "v30_machine_bed"),
+    ("the machine's printed parts are on disk as slicer's files",
+     "one 3MF per printed solid, and the mesh read back out of the file "
+     "against the CAD's own volume",
+     "v30_machine_parts.json", "v30_machine_parts"),
     ("the candidate's own joints assemble",
      "each joint's dovetail, its lock pin against the arm's own outer "
      "radius, and the segments covering the arm",

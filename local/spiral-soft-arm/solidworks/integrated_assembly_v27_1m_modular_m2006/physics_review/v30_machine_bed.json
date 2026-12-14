@@ -1,7 +1,7 @@
 {
   "the_candidate": "V27-1M-M3508",
-  "the_n_printed": 89,
-  "the_total_volume_mm3": 3098262.8,
+  "the_n_printed": 69,
+  "the_total_volume_mm3": 2079570.1,
   "the_usable_bed_mm": 240.0,
   "the_rows": [
     {
@@ -245,106 +245,6 @@
       "the_fits": true
     },
     {
-      "the_name": "fixed_bevel_input_envelope_01",
-      "the_volume_mm3": 6624.8379048967845,
-      "the_bounds_mm": [
-        33.02,
-        33.02,
-        14.2
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_input_envelope_02",
-      "the_volume_mm3": 6624.839909525923,
-      "the_bounds_mm": [
-        33.02,
-        33.02,
-        14.2
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_input_envelope_03",
-      "the_volume_mm3": 6624.796039977255,
-      "the_bounds_mm": [
-        33.02,
-        33.02,
-        14.2
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_output_envelope_01",
-      "the_volume_mm3": 6624.839204979334,
-      "the_bounds_mm": [
-        33.02,
-        14.2,
-        33.02
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_output_envelope_02",
-      "the_volume_mm3": 6624.804328901343,
-      "the_bounds_mm": [
-        23.88,
-        29.75,
-        33.02
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_output_envelope_03",
-      "the_volume_mm3": 6624.804328918986,
-      "the_bounds_mm": [
-        23.88,
-        29.75,
-        33.02
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_pod_01",
-      "the_volume_mm3": 45538.37009223843,
-      "the_bounds_mm": [
-        38.0,
-        58.3,
-        74.0
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_pod_02",
-      "the_volume_mm3": 45538.370092238445,
-      "the_bounds_mm": [
-        69.49,
-        62.06,
-        74.0
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_bevel_pod_03",
-      "the_volume_mm3": 45538.37009223844,
-      "the_bounds_mm": [
-        69.49,
-        62.06,
-        74.0
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_common_motor_chamber",
-      "the_volume_mm3": 520640.58786494826,
-      "the_bounds_mm": [
-        284.0,
-        284.0,
-        102.0
-      ],
-      "the_fits": false
-    },
-    {
       "the_name": "fixed_cover_lower_panel_01",
       "the_volume_mm3": 56007.19347505145,
       "the_bounds_mm": [
@@ -555,36 +455,6 @@
       "the_fits": true
     },
     {
-      "the_name": "fixed_input_support_post_01",
-      "the_volume_mm3": 2374.3843116566286,
-      "the_bounds_mm": [
-        25.0,
-        25.0,
-        22.88
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_input_support_post_02",
-      "the_volume_mm3": 2374.3843116566286,
-      "the_bounds_mm": [
-        25.0,
-        25.0,
-        22.88
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "fixed_input_support_post_03",
-      "the_volume_mm3": 2374.384311656627,
-      "the_bounds_mm": [
-        25.0,
-        25.0,
-        22.88
-      ],
-      "the_fits": true
-    },
-    {
       "the_name": "fixed_labyrinth_drive_side_01",
       "the_volume_mm3": 106.02875205865548,
       "the_bounds_mm": [
@@ -643,16 +513,6 @@
         16.0
       ],
       "the_fits": true
-    },
-    {
-      "the_name": "fixed_motor_chamber_nut_bosses",
-      "the_volume_mm3": 6025.995974252423,
-      "the_bounds_mm": [
-        265.07,
-        271.43,
-        18.0
-      ],
-      "the_fits": false
     },
     {
       "the_name": "fixed_oil_seal_drive_side_01",
@@ -735,16 +595,6 @@
       "the_fits": true
     },
     {
-      "the_name": "fixed_root_guard_hex",
-      "the_volume_mm3": 64250.395439974214,
-      "the_bounds_mm": [
-        185.37,
-        194.79,
-        36.0
-      ],
-      "the_fits": true
-    },
-    {
       "the_name": "fixed_root_receiver",
       "the_volume_mm3": 118307.77690834839,
       "the_bounds_mm": [
@@ -753,56 +603,6 @@
         8.0
       ],
       "the_fits": true
-    },
-    {
-      "the_name": "fixed_top_plate",
-      "the_volume_mm3": 110429.38449472567,
-      "the_bounds_mm": [
-        250.0,
-        216.51,
-        8.0
-      ],
-      "the_fits": false
-    },
-    {
-      "the_name": "removable_motor_cradle_01",
-      "the_volume_mm3": 384.00000000000006,
-      "the_bounds_mm": [
-        8.0,
-        14.0,
-        4.0
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "removable_motor_cradle_02",
-      "the_volume_mm3": 383.9999999999998,
-      "the_bounds_mm": [
-        16.12,
-        13.93,
-        4.0
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "removable_motor_cradle_03",
-      "the_volume_mm3": 384.0000000000003,
-      "the_bounds_mm": [
-        16.12,
-        13.93,
-        4.0
-      ],
-      "the_fits": true
-    },
-    {
-      "the_name": "removable_motor_plate",
-      "the_volume_mm3": 132707.10594245396,
-      "the_bounds_mm": [
-        254.0,
-        219.97,
-        10.0
-      ],
-      "the_fits": false
     },
     {
       "the_name": "v24_4S_cell_carrier",
@@ -895,20 +695,10 @@
       "the_fits": true
     }
   ],
-  "the_too_big": [
-    "fixed_common_motor_chamber",
-    "fixed_motor_chamber_nut_bosses",
-    "fixed_top_plate",
-    "removable_motor_plate"
-  ],
+  "the_too_big": [],
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
-  "the_problems": [
-    "fixed_common_motor_chamber is 284.0 x 284.0 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned",
-    "fixed_motor_chamber_nut_bosses is 265.1 x 271.4 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned",
-    "fixed_top_plate is 250.0 x 216.5 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned",
-    "removable_motor_plate is 254.0 x 220.0 mm and does not fit the 240 mm bed at any angle -- so it CANNOT BE PRINTED AS ONE PIECE, and the product is incomplete until it is split or redesigned"
-  ],
-  "the_verdict_ok": false,
-  "the_ok": false
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
 }

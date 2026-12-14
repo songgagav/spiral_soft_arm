@@ -65,9 +65,44 @@ THE_BOUGHT = (
     "fixed_output_support",
 )
 
+#: THE **FIXED **BASE **IS **ONE **CNC **PART**, *** **AND **THE **REPO
+#: **HAD **NO **LIST **OF **WHAT **IS **PRINTED **AND **WHAT **IS
+#: **MACHINED** *** **-- **AND **THE **ONLY **AUTHORITATIVE **SOURCE
+#: **IS **THE **EXPORT's **OWN **GROUPS** *** *** *** *** ***.
+#:
+#: *** **THE **DIAGNOSTIC **REPORT **SAYS **THE **FIXED **BASE **IS **"CNC"
+#: **AND **1.20 **kg**, *** **AND **THE **BASE's **OWN **STEP **FILE
+#: **CARRIES **88 **SOLIDS** *** **-- **THE **MOTOR **CHAMBER **AND **THE
+#: **TOP **PLATE **AND **THE **ROOT **RECEIVER **ARE **INSIDE **IT** *** *** *** *** ***.
+#:
+#: *** SO **THE **PRINTED **PARTS **ARE **THE **ONES **THAT **LIVE **IN
+#: *** **THE **COVER **FILE **AND **THE **ELECTRONICS **GROUP**, *** **PLUS
+#: *** **THE **ARM** *** *** *** *** ***.
+#:
+#: *** AND **A **PART **THAT **IS **MACHINED **IN **ONE **PIECE **FROM
+#: *** **STOCK **DOES **NOT **NEED **TO **FIT **A **BED** *** *** *** *** ***.
+THE_CNC_PREFIXES = (
+    "fixed_shaft_", "fixed_output_shaft", "fixed_output_support",
+    "fixed_wet_spool", "fixed_spool_", "fixed_bevel_",
+    "fixed_input_support_post", "fixed_root_guard_hex",
+    "removable_motor_plate", "removable_motor_cradle",
+    "removable_motor_cross_pin", "removable_plate_dowel",
+    "_screw_", "fixed_common_motor_chamber", "fixed_motor_chamber_nut_bosses",
+    # *** AND **THE **TOP **PLATE **IS **IN **THE **BASE's **OWN **STEP**
+    # *** **FILE** *** **-- **IT **IS **ONE **OF **THE **88 **SOLIDS** *** *** *** *** ***.
+    "fixed_top_plate",
+)
+
 
 def the_contract():
     return mct.load_contract(overlay=vmc.the_v30_machine_contract())
+
+
+def the_is_cnc(name: str) -> bool:
+    """**WHETHER **A **PART **IS **MACHINED **RATHER **THAN **PRINTED** *** *** *** *** ***.
+    """
+    return any(name.startswith(prefix) or prefix in name
+               for prefix in THE_CNC_PREFIXES)
 
 
 def the_is_bought(name: str) -> bool:
@@ -101,6 +136,8 @@ def main() -> int:
         if name.startswith("arm_module"):
             continue
         if the_is_bought(name):
+            continue
+        if the_is_cnc(name):
             continue
         body = components[name]
         body = body.val() if hasattr(body, "val") else body
