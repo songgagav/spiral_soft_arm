@@ -66,6 +66,7 @@ THE **NEGATIVE **CONTROL** *** *** *** *** ***.
 from __future__ import annotations
 
 import json
+import shutil
 import math
 import sys
 from pathlib import Path
@@ -291,6 +292,94 @@ def main() -> int:
     print("     %s" % _path)
     print("     %d bytes, sha256 %s" % (_written, _digest))
     print()
+
+    # *** AND (2026-12-15) *** **THE **COUPON **GOES **INTO **THE
+    # *** **PRODUCT **DIRECTORY **AS **WELL**, *** **BECAUSE **THE **PRODUCT
+    # *** **DIRECTORY **IS **WHERE **THE **USER **LOOKS **FOR **WHAT **TO
+    # *** **PRINT**, *** **AND **A **COUPON **THAT **IS **ONLY **IN **THE
+    # *** **CANDIDATE's **DIRECTORY **IS **A **COUPON **THAT **IS **NOT
+    # *** **ON **THE **JOB **LIST** *** *** *** *** ***.
+    _product = (HERE.parent.parent
+                / "integrated_assembly_v27_1m_modular_m2006_v30_product")
+    _product.mkdir(parents=True, exist_ok=True)
+    _product_path = _product / _path.name
+    if not _product_path.exists():
+        shutil.copy2(_path, _product_path)
+
+    # *** AND **THE **COUPON **NEEDS **A **JOB **SHEET **IN **CHINESE** *** **--
+    # *** **AND **THE **SHEET **SAYS **WHAT **TO **HANG, *** **HOW **TO
+    # *** **WRAP, *** **WHERE **TO **READ, *** **AND **WHAT **THE **READING
+    # *** **MEANS** *** *** *** *** ***.
+    _rows = the_rows()
+    _note = []
+    _note.append("# 摩擦 coupon 测量作业单")
+    _note.append("")
+    _note.append("> 由 `v30_friction_coupon.py` 生成，"
+                 "候选 **%s**。" % _contract.candidate_id)
+    _note.append("")
+    _note.append("## 这是什么")
+    _note.append("")
+    _note.append("**μ 决定这支臂能不能抓得住东西**，而现在仓库里"
+                 "μ 是 0.12、诊断报告说 0.20。"
+                 "**在这四个读数出来之前，臂的末端抓握力是不知道的。**")
+    _note.append("")
+    _note.append("coupon 是**同样的 TPU 95A**、**同样的 0.5 mm UHMWPE 绳**、"
+                 "**同样的接触半径**（柱半径 = 臂末端孔半径 + 绳半径），"
+                 "所以它测的就是臂上真实的那个摩擦。")
+    _note.append("")
+    _note.append("## 需要的东西")
+    _note.append("")
+    _note.append("- 这个 coupon（已经切好，%s，%d 字节）"
+                 % (_path.name, _written))
+    _note.append("- 一根 **0.5 mm UHMWPE 绳**（臂上用的那种），约 30 cm")
+    _note.append("- 一个**弹簧秤**，量程 0–5 N，分度 0.1 N 最好")
+    _note.append("- 两个能挂的砝码：**50 g** 和 **200 g**（挂绳的自由端）")
+    _note.append("- 一盆**海水**（或者加盐的水，1.025 g/cm³）")
+    _note.append("")
+    _note.append("## 怎么做（每一个 case）")
+    _note.append("")
+    _note.append("1. 把绳绕在 coupon 的柱上，绕 **%s**（一根柱是 180°，"
+                 "绕过柱再回来一圈是 360°）"
+                 % " 或 ".join("%.0f°" % w for w in THE_WRAP_DEG))
+    _note.append("2. 一端挂砝码，另一端用手拉，**拉的那一头挂弹簧秤**")
+    _note.append("3. **慢慢拉**，直到砝码**刚好被提起来**，读弹簧秤——"
+                 "这个读数就是 T_out")
+    _note.append("4. 记下读数（N）")
+    _note.append("5. **干**做一遍四个 case，然后**泡在海水里**再做一遍四个 case")
+    _note.append("")
+    _note.append("## 每个 case 必须读到什么")
+    _note.append("")
+    _note.append("| 介质 | 砝码 | 绕角 | T_in | μ=0.12 时应读 | "
+                 "μ=0.20 时应读 |")
+    _note.append("| --- | ---: | ---: | ---: | ---: | ---: |")
+    for _medium in ("干", "湿"):
+        for _r in _rows:
+            _note.append("| %s | %.0f g | %.0f° | %.4f N | %.4f N | %.4f N |"
+                         % (_medium, _r["the_weight_g"], _r["the_wrap_deg"],
+                            _r["the_t_in_n"],
+                            _r["the_t_out_n_at_mu_012"],
+                            _r["the_t_out_n_at_mu_020"]))
+    _note.append("")
+    _note.append("**同一介质里，四个读数必须反推出同一个 μ。**"
+                 "差得多，就说明缠绕角没数对、或者绳在柱上打滑了。")
+    _note.append("")
+    _note.append("## 读数填到哪")
+    _note.append("")
+    _note.append("填 `physics_review/v30_mu_measurement.json` 的 "
+                 "`the_scale_n`（单位 N）和 `the_mu`。")
+    _note.append("然后跑 `python physics_review/v30_mu_measured.py`，"
+                 "它会自己判断 μ 是否落在可接受的区间里。")
+    _note.append("")
+    _note.append("## 一次做不了全部的话")
+    _note.append("")
+    _note.append("**先做干的 360°、200 g 那一组**——"
+                 "μ=0.12 读 4.1687 N，μ=0.20 读 6.8913 N，"
+                 "**差 65 %**，一个读数就能分开两个假设。"
+                 "这一组做出来，臂的末端抓握力就从「不知道」变成一个数。")
+    _note.append("")
+    _note_path = _product / "摩擦coupon测量作业单.md"
+    _note_path.write_text("\n".join(_note) + "\n", encoding="utf-8")
+    print("  the job sheet written: %s" % _note_path.name)
 
     payload = {
         "the_material": THE_MATERIAL,
