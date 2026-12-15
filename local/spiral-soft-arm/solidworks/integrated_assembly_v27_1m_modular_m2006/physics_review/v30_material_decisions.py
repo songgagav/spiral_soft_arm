@@ -92,8 +92,8 @@ THE_NEEDS_A_DECISION = (
         "the_says": "the wall is 4 mm thick and it is the boundary between "
                     "the sea and the dry bay",
         "the_why": (
-            "this is the one place where a printed wall is a question, not a "
-            "decision: a 4 mm printed wall holds water if it is printed "
+            "this was the one place where a printed wall was a question, not "
+            "a decision: a 4 mm printed wall holds water if it is printed "
             "well, but it is the part that fails first, and its failure is "
             "silent -- the machine floods and the arm stops"
         ),
@@ -101,7 +101,10 @@ THE_NEEDS_A_DECISION = (
             "print it in PA rather than TPU, or make it in two printed "
             "shells with an O-ring between them, or leave the wall alone"
         ),
-        "the_needs_the_user": True,
+        "the_decided": "printed, PETG",
+        "the_decided_on": "2026-12-15",
+        "the_decided_by": "the user",
+        "the_needs_the_user": False,
     },
     {
         "the_part": "the pressure seal (Trelleborg Stefa TRP000100, NBR)",
@@ -128,7 +131,10 @@ THE_NEEDS_A_DECISION = (
             "buy a 1:1 or 1:1.5 miter gear pair in the 16.5 mm envelope "
             "-- they are catalogue items"
         ),
-        "the_needs_the_user": True,
+        "the_decided": "BUY IT -- KHK SM1.25-25H x 2 per drive, 6 in all",
+        "the_decided_on": "2026-12-15",
+        "the_decided_by": "the user (buy it if it can be bought)",
+        "the_needs_the_user": False,
     },
     {
         "the_part": "the O-rings for the printed kit's seams",
@@ -158,12 +164,17 @@ def main() -> int:
 
     needs = [row for row in THE_NEEDS_A_DECISION
              if row.get("the_needs_the_user")]
+    decided = [row for row in THE_NEEDS_A_DECISION
+               if row.get("the_decided")]
     for row in THE_NEEDS_A_DECISION:
-        mark = "*** ASK ***" if row.get("the_needs_the_user") else "buy it"
+        mark = "*** ASK ***" if row.get("the_needs_the_user") else "decided"
         print("  [%s] %s" % (mark, row["the_part"]))
         print("      the contract says: %s" % row["the_says"])
         print("      why it cannot be printed: %s" % row["the_why"])
         print("      the way out: %s" % row["the_alternative"])
+        if row.get("the_decided"):
+            print("      DECIDED: %s (the user, %s)"
+                  % (row["the_decided"], row.get("the_decided_on", "")))
         print()
 
     # ---- the negative control ----
@@ -195,6 +206,8 @@ def main() -> int:
         "the_materials": materials,
         "the_rows": THE_NEEDS_A_DECISION,
         "the_needs_the_user": [row["the_part"] for row in needs],
+        "the_decided": {row["the_part"]: row["the_decided"]
+                        for row in decided},
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
         "the_problems": problems,

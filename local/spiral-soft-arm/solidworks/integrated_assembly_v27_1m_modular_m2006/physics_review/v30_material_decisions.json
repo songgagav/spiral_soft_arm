@@ -3,6 +3,9 @@
   "the_materials": {
     "the_fixed_base": "printed, TPU 95A or PA",
     "the_fixed_base_density_g_per_cm3": 1.21,
+    "the_motor_chamber_wall": "printed, PETG",
+    "the_motor_chamber_wall_density_g_per_cm3": 1.27,
+    "the_motor_chamber_wall_why": "it is the wet/dry boundary, it is the part that fails first, and its failure is silent -- the machine floods and the arm stops; TPU 95A absorbs water and goes soft",
     "the_machined_parts": "only the parts that cannot be bought and cannot be printed: the shafts, the bearings' seats, the spools, the bevel gears, the cross pins and the screws",
     "the_decided_on": "2026-12-14",
     "the_decided_by": "the user",
@@ -34,9 +37,12 @@
       "the_part": "the motor chamber's wall (the wet/dry boundary)",
       "the_contract": "chamber_inner_radius_mm 138.0, chamber_outer_radius_mm 142.0",
       "the_says": "the wall is 4 mm thick and it is the boundary between the sea and the dry bay",
-      "the_why": "this is the one place where a printed wall is a question, not a decision: a 4 mm printed wall holds water if it is printed well, but it is the part that fails first, and its failure is silent -- the machine floods and the arm stops",
+      "the_why": "this was the one place where a printed wall was a question, not a decision: a 4 mm printed wall holds water if it is printed well, but it is the part that fails first, and its failure is silent -- the machine floods and the arm stops",
       "the_alternative": "print it in PA rather than TPU, or make it in two printed shells with an O-ring between them, or leave the wall alone",
-      "the_needs_the_user": true
+      "the_decided": "printed, PETG",
+      "the_decided_on": "2026-12-15",
+      "the_decided_by": "the user",
+      "the_needs_the_user": false
     },
     {
       "the_part": "the pressure seal (Trelleborg Stefa TRP000100, NBR)",
@@ -52,7 +58,10 @@
       "the_says": "the pod's envelope is 38 mm radial",
       "the_why": "a 90 degree bevel gear's pitch cone must be accurate and its teeth must not chip; a printed gear at this size is a candidate for the first experiment but not for the machine",
       "the_alternative": "buy a 1:1 or 1:1.5 miter gear pair in the 16.5 mm envelope -- they are catalogue items",
-      "the_needs_the_user": true
+      "the_decided": "BUY IT -- KHK SM1.25-25H x 2 per drive, 6 in all",
+      "the_decided_on": "2026-12-15",
+      "the_decided_by": "the user (buy it if it can be bought)",
+      "the_needs_the_user": false
     },
     {
       "the_part": "the O-rings for the printed kit's seams",
@@ -63,10 +72,11 @@
       "the_needs_the_user": false
     }
   ],
-  "the_needs_the_user": [
-    "the motor chamber's wall (the wet/dry boundary)",
-    "the bevel gears"
-  ],
+  "the_needs_the_user": [],
+  "the_decided": {
+    "the motor chamber's wall (the wet/dry boundary)": "printed, PETG",
+    "the bevel gears": "BUY IT -- KHK SM1.25-25H x 2 per drive, 6 in all"
+  },
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
   "the_problems": [],

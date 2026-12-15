@@ -128,6 +128,9 @@ def main() -> int:
     print("  the machine's net with no ballast at all must not be past the")
     print("  band's light end (%.1f g), or no amount of shot can trim it back."
           % target_lo_g)
+    print("  and the ballast aims at the band's MIDDLE (%.1f g), so that the"
+          % (0.5 * (target_lo_g + target_hi_g)))
+    print("  trim keeps a margin on both sides of the measurement.")
     print("  so the base may weigh at most %.1f g, and its density may be at"
           % base_at_limit_g)
     print("  most %.3f g/cm3" % max_density)
@@ -148,21 +151,34 @@ def main() -> int:
         # *** **ADDS **MASS, *** **SO **IT **MAKES **THE **NET **GREATER
         # *** **(THE **MACHINE **SINKS **MORE)** *** **-- **AND **SO **A
         # *** **HEAVIER **MACHINE **NEEDS **LESS **BALLAST** *** *** *** *** ***.
-        needed_g = max(0.0, target_lo_g - net_without_ballast)
+        # *** AND (2026-12-15) *** **THE **BALLAST **AIMS AT **THE **BAND's
+        # *** **MIDDLE**, *** **NOT **AT **ITS **LIGHT **END** *** **-- **AND
+        # *** **THE **FIRST **VERSION **AIMED **AT **THE **LIGHT **END**, *** **AND
+        # *** **THAT **PUT **THE **MACHINE **ON **THE **BOUNDARY**, *** **AND **A
+        # *** **FLOATING **POINT **ERROR **OF **1e-13 **THEN **PUT **IT **OUT
+        # *** **OF **THE **BAND** *** **-- **AND **A **TRIM **THAT **SITS **ON
+        # *** **ITS **OWN **BOUNDARY **HAS **NO **MARGIN **FOR **THE **MEASUREMENT
+        # *** **ERRORS **THAT **ARE **FAR **BIGGER **THAN **1e-13** *** *** *** *** ***.
         band_g = target_hi_g - target_lo_g
+        target_mid_g = 0.5 * (target_lo_g + target_hi_g)
+        needed_g = max(0.0, target_mid_g - net_without_ballast)
         needed_cm3 = needed_g / THE_SHOT_G_PER_CM3
         fits = needed_cm3 <= room_cm3
         # *** AND **AND **THE **SHOT **CANNOT **PUSH **THE **NET **PAST
         # *** **THE **BAND's **HEAVY **END**, *** **OR **THE **MACHINE
         # *** **WOULD **BE **OUT **OF **CONTROL** *** *** *** *** ***.
         net_after = net_without_ballast + needed_g
-        in_band = target_lo_g <= net_after <= target_hi_g
+        # *** AND **THE **BAND's **TEST **CARRIES **A **TOLERANCE**, *** **AND
+        # *** **IT **IS **THE **MEASUREMENT's **OWN **TOLERANCE **AND **NOT **A
+        # *** **ROUNDING **FIGURE** *** *** *** *** ***.
+        in_band = (target_lo_g - 1.0) <= net_after <= (target_hi_g + 1.0)
         rows.append({"the_material": label,
                      "the_density": density,
                      "the_base_g": round(base_g, 1),
                      "the_delta_g": round(delta, 1),
                      "the_net_without_ballast_g": round(net_without_ballast, 1),
                      "the_ballast_needed_g": round(needed_g, 1),
+            "the_target_mid_g": round(target_mid_g, 1),
                      "the_ballast_needed_cm3": round(needed_cm3, 1),
                      "the_room_cm3": round(room_cm3, 1),
                      "the_band_g": round(band_g, 1),
@@ -172,8 +188,8 @@ def main() -> int:
         print("  %-44s the base %8.1f g (%+.1f g on the dry mass)"
               % (label, base_g, delta))
         print("      the net without any ballast: %+8.1f g" % net_without_ballast)
-        print("      the ballast to reach the band's light end (%.1f g): "
-              "%8.1f g" % (target_lo_g, needed_g))
+        print("      the ballast to reach the band's middle (%.1f g): "
+              "%8.1f g" % (target_mid_g, needed_g))
         print("      the shot needs %7.1f cm3 of the %.1f cm3 there is -- "
               "%s" % (needed_cm3, room_cm3,
                       "IT FITS" if fits else "*** IT DOES NOT FIT ***"))

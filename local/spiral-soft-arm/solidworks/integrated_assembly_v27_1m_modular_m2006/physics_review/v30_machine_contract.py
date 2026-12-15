@@ -424,6 +424,19 @@ def the_v30_machine_contract(base=None):
     integration["the_materials"] = {
         "the_fixed_base": "printed, TPU 95A or PA",
         "the_fixed_base_density_g_per_cm3": 1.21,
+        # *** AND (2026-12-15) *** **THE **MOTOR **CHAMBER's **WALL **IS
+        # *** **THE **WET/DRY **BOUNDARY**, *** **AND **THE **USER **CHOSE
+        # *** **PETG **FOR **IT** *** **-- **AND **THE **REASON **IS **THAT
+        # *** **TPU **95A **ABSORBS **WATER **AND **GOES **SOFT**, *** **AND
+        # *** **THE **WALL **IS **THE **PART **THAT **FAILS **FIRST**, *** **AND
+        # *** **ITS **FAILURE **IS **SILENT** *** *** *** *** ***.
+        "the_motor_chamber_wall": "printed, PETG",
+        "the_motor_chamber_wall_density_g_per_cm3": 1.27,
+        "the_motor_chamber_wall_why": (
+            "it is the wet/dry boundary, it is the part that fails first, "
+            "and its failure is silent -- the machine floods and the arm "
+            "stops; TPU 95A absorbs water and goes soft"
+        ),
         "the_machined_parts": (
             "only the parts that cannot be bought and cannot be printed: "
             "the shafts, the bearings' seats, the spools, the bevel gears, "
