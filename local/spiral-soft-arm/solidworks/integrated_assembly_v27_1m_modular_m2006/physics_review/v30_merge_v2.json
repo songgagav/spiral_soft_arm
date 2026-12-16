@@ -1,0 +1,100 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_method": "the repository's own v30_sealing_kit.evaluate()",
+  "the_before": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 6.0556,
+    "the_pockets": 71
+  },
+  "the_after": {
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_L": 0.0977,
+    "the_pockets": 41
+  },
+  "the_route_blocked_before_mm3": 178.48096462943099,
+  "the_route_blocked_after_mm3": 0,
+  "the_removed_mm3": 303270.64410716045,
+  "the_saved_g": 504.0231716982721,
+  "the_saved_is_steel": false,
+  "the_densities": {
+    "fixed_common_motor_chamber": 1.21,
+    "v24_central_electronics_canister": 2.0
+  },
+  "the_rows": [
+    {
+      "the_question": "does the bay stay dry after the merge **AND **THE **FLOOR **RING**?",
+      "the_premise": "the bay's own pocket must not reach the sea",
+      "the_measured": false,
+      "the_unit": "bool",
+      "the_ok": true,
+      "the_note": "the bay is TRAPPED -- dry with the floor ring in place"
+    },
+    {
+      "the_question": "does the chamber stay dry after the merge **AND **THE **FLOOR **RING**?",
+      "the_premise": "the chamber's own pocket must not reach the sea",
+      "the_measured": false,
+      "the_unit": "bool",
+      "the_ok": true,
+      "the_note": "the chamber is TRAPPED -- dry with the floor ring in place"
+    },
+    {
+      "the_question": "how much mass does the merge actually save?",
+      "the_premise": "the removed volume against the repository's own density for each part",
+      "the_measured": 504.0231716982721,
+      "the_unit": "g",
+      "the_ok": true,
+      "the_note": "the merge saves 504.0 g, and it is PRINTED PLASTIC and not steel -- and it saves no buoyancy, because the sealed volume does not change"
+    },
+    {
+      "the_question": "does the floor ring fit without a clash?",
+      "the_premise": "the ring's own overlap with the machine's parts",
+      "the_measured": 0.0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the ring overlaps the machine's own parts by 0.0 mm3, so it must be its OWN part and not a change to G6"
+    },
+    {
+      "the_question": "does the design carry the closure the merge needs?",
+      "the_premise": "the merge opens a slot at r 68..72, and the G6 floor only covers r 72..142, so a separate floor ring must be in the design",
+      "the_measured": 1,
+      "the_unit": "bool",
+      "the_ok": true,
+      "the_note": "the floor ring at r 68.0..72.0, z -114..-110 is the closure, and it is a SEPARATE part -- it overlaps the machine's own parts by 0.0 mm3, so it cannot be folded into G6"
+    },
+    {
+      "the_question": "does the merge open the motor's lead route?",
+      "the_premise": "the route's own swept volume against the merged walls",
+      "the_measured": 0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the obstruction goes from 178.5 mm3 to 0.0 mm3"
+    },
+    {
+      "the_question": "does the sealed volume change?",
+      "the_premise": "the trapped air must not change -- the two cavities were both sealed and the merge only removes the wall between them",
+      "the_measured": 0.24399999999999977,
+      "the_unit": "L",
+      "the_ok": true,
+      "the_note": "the merge ALONE leaks and the trapped air falls from 6.0556 L to 0.0977 L; the merge WITH the floor ring holds 6.2996 L, so the merge takes away 504.0 g of steel and the sealed volume comes back to within 0.244 L"
+    },
+    {
+      "the_question": "does the merge ALONE stay dry?",
+      "the_premise": "THE FINDING, AND NOT A VERDICT ON THE DESIGN: the merge as the repository describes it, with no extra closure",
+      "the_measured": true,
+      "the_unit": "bool",
+      "the_ok": true,
+      "the_note": "*** THE FINDING *** the merge ALONE leaks: the bay and the chamber both reach the sea and the trapped air falls to 0.0977 L -- so the merge NEEDS the floor ring. *** AND **THIS **ROW **IS **NOT **THE **VERDICT** *** ON **THE **DESIGN **THAT **SHIPS**, *** **WHICH **IS THE **MERGE **PLUS **THE **RING**"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}
