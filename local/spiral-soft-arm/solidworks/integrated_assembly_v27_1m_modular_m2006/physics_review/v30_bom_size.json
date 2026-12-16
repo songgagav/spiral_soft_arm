@@ -1,0 +1,162 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_cad_solids": 151,
+  "the_placeholders": 30,
+  "the_real_solids": 121,
+  "the_kinds": 49,
+  "the_kinds_list": [
+    "arm_capture_sleeve",
+    "arm_dovetail_lock",
+    "arm_module_arm_segment",
+    "arm_register",
+    "arm_root_flange",
+    "arm_tendon_terminals",
+    "arm_terminal_adjustment",
+    "arm_terminal_secondary_retention",
+    "arm_tip_tendon_anchor",
+    "fixed_bearing_inner",
+    "fixed_bearing_outer",
+    "fixed_bevel_pod",
+    "fixed_common_motor_chamber",
+    "fixed_cover_lower_panel",
+    "fixed_cover_upper_panel",
+    "fixed_drive_plate_dowel_socket",
+    "fixed_drive_plate_register_seat",
+    "fixed_input_bearing_1",
+    "fixed_input_bearing_2",
+    "fixed_input_support_post",
+    "fixed_labyrinth_drive_side",
+    "fixed_labyrinth_outboard",
+    "fixed_motor_chamber_nut_bosses",
+    "fixed_oil_seal_drive_side",
+    "fixed_oil_seal_outboard",
+    "fixed_output_shaft",
+    "fixed_output_support_cartridge",
+    "fixed_output_support_cartridge_screw_01",
+    "fixed_output_support_cartridge_screw_02",
+    "fixed_output_support_cartridge_screw_03",
+    "fixed_output_support_land",
+    "fixed_root_dowel",
+    "fixed_root_guard_hex",
+    "fixed_root_receiver",
+    "fixed_shaft",
+    "fixed_spool_drive_pin",
+    "fixed_spool_retainer",
+    "fixed_top_plate",
+    "fixed_wet_spool",
+    "removable_motor",
+    "removable_motor_cradle",
+    "removable_motor_cross_pin",
+    "removable_motor_plate",
+    "removable_plate_dowel",
+    "v24_21700_cell",
+    "v24_4S_cell_carrier",
+    "v24_central_electronics_canister",
+    "v25_M28_panel_socket_assembly",
+    "v25_bottom_lid_with_M28_recess"
+  ],
+  "the_fastener_solids": 25,
+  "the_fastener_kinds": [
+    "arm_dovetail_lock",
+    "fixed_drive_plate_dowel_socket",
+    "fixed_output_support_cartridge_screw_01",
+    "fixed_output_support_cartridge_screw_02",
+    "fixed_output_support_cartridge_screw_03",
+    "fixed_root_dowel",
+    "fixed_spool_drive_pin",
+    "fixed_spool_retainer",
+    "removable_motor_cross_pin",
+    "removable_plate_dowel"
+  ],
+  "the_metal": [
+    {
+      "the_contract_key": "input_shaft_material_candidate",
+      "the_value": "CNC 316L stainless steel; one-piece motor socket and stepped input shaft"
+    },
+    {
+      "the_contract_key": "output_support_cartridge_material_candidate",
+      "the_value": "CNC 316L or aluminum sleeve; bearing and seal seat fits require post-machining"
+    },
+    {
+      "the_contract_key": "fixed_shaft_material_candidate",
+      "the_value": "316L stainless steel; polished seal journal"
+    },
+    {
+      "the_contract_key": "wet_spool_drive_pin_material_candidate",
+      "the_value": "316L removable radial spool drive pin; extraction tool access unverified"
+    },
+    {
+      "the_contract_key": "wet_spool_retainer_material_candidate",
+      "the_value": "stainless steel external retaining ring; supplier dimensions pending"
+    },
+    {
+      "the_contract_key": "input_shaft_cross_pin_material_candidate",
+      "the_value": "316L stainless removable cross-pin; keeper type not selected"
+    },
+    {
+      "the_contract_key": "gear_hardware_review",
+      "the_value": "KHK S45C steel, Hardened Plus H series"
+    },
+    {
+      "the_contract_key": "bearing_candidate",
+      "the_value": "NSK 6900"
+    },
+    {
+      "the_contract_key": "pressure_seal_candidate",
+      "the_value": "Trelleborg Stefa TRP000100"
+    }
+  ],
+  "the_assembly_steps": 44,
+  "the_duplicate_groups": [
+    {
+      "the_volume_mm3": 34.872,
+      "the_kinds": [
+        "fixed_output_support_cartridge_screw_01",
+        "fixed_output_support_cartridge_screw_02",
+        "fixed_output_support_cartridge_screw_03"
+      ],
+      "the_savings": 2
+    },
+    {
+      "the_volume_mm3": 106.029,
+      "the_kinds": [
+        "fixed_labyrinth_drive_side",
+        "fixed_labyrinth_outboard"
+      ],
+      "the_savings": 1
+    },
+    {
+      "the_volume_mm3": 226.195,
+      "the_kinds": [
+        "fixed_root_dowel",
+        "removable_plate_dowel"
+      ],
+      "the_savings": 1
+    },
+    {
+      "the_volume_mm3": 1800.085,
+      "the_kinds": [
+        "fixed_bearing_inner",
+        "fixed_bearing_outer",
+        "fixed_input_bearing_1",
+        "fixed_input_bearing_2"
+      ],
+      "the_savings": 3
+    },
+    {
+      "the_volume_mm3": 2100.1,
+      "the_kinds": [
+        "fixed_oil_seal_drive_side",
+        "fixed_oil_seal_outboard"
+      ],
+      "the_savings": 1
+    }
+  ],
+  "the_kinds_after_merging": 41,
+  "the_assembly_sections": 11,
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}
