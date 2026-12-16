@@ -1,0 +1,60 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_rows": [
+    {
+      "the_route": "the motor to the ESC",
+      "the_question": "does the motor have a tail to draw a lead from?",
+      "the_premise": "the motor's own tail is inside the motor's own body",
+      "the_measured": 98.40000010000003,
+      "the_unit": "mm",
+      "the_ok": true,
+      "the_note": "the three motors span z -135.6 .. -37.2"
+    },
+    {
+      "the_route": "the motor to the ESC",
+      "the_question": "can the lead bend above the chamber's own floor?",
+      "the_premise": "the motor's tail is above the chamber's own floor, so the lead can bend without touching the floor",
+      "the_measured": -25.600000000000023,
+      "the_unit": "mm",
+      "the_ok": false,
+      "the_note": "the motors' lowest point is -25.6 mm above the chamber's floor"
+    },
+    {
+      "the_route": "the motor to the ESC",
+      "the_question": "can the power lead pass through the gland's own bore?",
+      "the_premise": "the gland's own bore is the cord's own width",
+      "the_measured": -2.4,
+      "the_unit": "mm",
+      "the_ok": false,
+      "the_note": "the gland's bore is 1.6 mm and the power lead is 4.0 mm, so the lead does NOT fit -- the gland is a CORD's gland and not a power lead's gland"
+    },
+    {
+      "the_route": "the ESC to the arm",
+      "the_question": "do the arm's own terminals meet the top plate's own register?",
+      "the_premise": "the terminals and the register are one joint",
+      "the_measured": 0.0,
+      "the_unit": "mm",
+      "the_ok": true,
+      "the_note": "the terminals and the register are 0.000 mm apart"
+    },
+    {
+      "the_route": "the ESC to the arm",
+      "the_question": "does the arm's root have room to turn inside the chamber?",
+      "the_premise": "the root's flange must clear the chamber's own bore",
+      "the_measured": 52.0,
+      "the_unit": "mm",
+      "the_ok": true,
+      "the_note": "the root's flange reaches r 90 and the chamber's bore is at r 142, so the root has 52 mm of room"
+    }
+  ],
+  "the_power_lead_mm": 4.0,
+  "the_signal_lead_mm": 2.6,
+  "the_control_fired": false,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "the motor to the ESC / can the lead bend above the chamber's own floor?",
+    "the motor to the ESC / can the power lead pass through the gland's own bore?"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}
