@@ -1,3 +1,27 @@
+"""*** (2026-12-17) *** **VOID** *** *** *** *** ***.
+
+*** **THIS **MODULE's **PREMISE **WAS **WRONG**, *** **AND **IT **IS **VOID**.
+*** **NOT **DELETED** *** **-- **SEE **[[a-superseded-artefact-is-void-not-deleted]]** *** *** *** *** ***.
+
+*** **WHAT **THE **PREMISE **WAS** *** *** *** *** ***.
+
+*** **IT **TREATED **THE **MOTOR **CHAMBER's **INSIDE **AS **IF **IT **HELD
+*** **WATER**, *** **AND **ASKED **"CAN **THE **WATER **REACH **THE
+*** **ELECTRONICS"** *** *** *** *** ***.
+
+*** **AND **THAT **IS **FALSE**: *** **THE **MOTOR **CHAMBER **IS **ONE **OF
+*** **THE **TWO **CAVITIES **THE **PROJECT **SEALS** (*** F3: *** "只给电子仓
+*** **和电机做密封" ***)*, *** **SO **IT **IS **A **DRY **CAVITY**, *** **AND
+*** **THE **WATER **NEVER **WAS **IN **IT** *** **-- **AND **THE **MERGE
+*** **REMOVES **THE **WALL **BETWEEN **TWO **DRY **CAVITIES** *** **AND
+*** **NOT **THE **WALL **BETWEEN **A **DRY **ONE **AND **A **WET **ONE** *** *** *** *** ***.
+
+*** AND **THE **REPLACEMENT **IS **`v30_merge_v2.py`** *** **-- **AND **THE
+*** **REPOSITORY's **OWN **`v30_motor_chamber_redesign.py`** **ALREADY
+*** **SAID **THIS** *** **-- **IT **MEASURED **THE **MERGE **ON
+*** **2026-12-09** *** **AND **FOUND **THAT **THE **SEALED **VOLUME **IS
+*** **UNCHANGED** *** *** *** *** ***.
+
 """THE **MERGE's **PRICE**, *** **MEASURED **BY **THE **WATER **THAT
 **COULD **REACH **THE **ELECTRONICS** *** *** *** *** ***.
 

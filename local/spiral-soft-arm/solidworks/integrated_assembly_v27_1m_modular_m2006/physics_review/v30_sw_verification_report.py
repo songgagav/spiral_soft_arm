@@ -143,27 +143,55 @@ def main() -> int:
     lines.append("**而且有地方可改**：过线孔在 r 62–80，电芯在 r ≤ 52.6，"
                  "**两者从没相交**，密封件往内长还有 **9.4 mm** 空间。")
     lines.append("")
-    lines.append("### 4.2 合并电子仓和电机仓（您之前提过的方案）")
+    lines.append("### 4.2 合并电子仓和电机仓（您 2026-12-17 定的方案）")
     lines.append("")
+    m2 = the_load("v30_merge_v2.json")
     lines.append("| 项 | 数值 |")
     lines.append("| --- | ---: |")
     lines.append("| 现在线缆被挡 | %.1f mm³ |"
-                 % cable.get("the_blocked_now_mm3", 0.0))
-    lines.append("| 合并后被挡 | **%.1f mm³** |"
-                 % cable.get("the_blocked_after_the_merge_mm3", 0.0))
-    lines.append("| 省下的 316L | **%.1f g** |"
-                 % merge.get("the_steel_removed_g", 0.0))
-    lines.append("| 合并开出的口子 | **%.0f mm²（约 %.2f L 水）** |"
-                 % (merge.get("the_opening_area_mm2", 0.0),
-                    merge.get("the_opening_area_mm2", 0.0) * 84.0 / 1.0e6))
+                 % m2.get("the_route_blocked_before_mm3", 0.0))
+    lines.append("| **合并后被挡** | **%.1f mm³** |"
+                 % m2.get("the_route_blocked_after_mm3", 0.0))
+    lines.append("| **省下的 316L** | **%.1f g** |"
+                 % m2.get("the_steel_removed_g", 0.0))
     lines.append("")
-    lines.append("**合并确实打通线缆（178.5 → 0.0 mm³），但代价是"
-                 "电芯和调速器都在合并带 z −110…−26 里，"
-                 "水从 18146 mm² 的口子直接灌进电子仓——机器是水下工作的。**")
+    lines.append("**合并确实打通线缆（%.1f → %.1f mm³）。**"
+                 % (m2.get("the_route_blocked_before_mm3", 0.0),
+                    m2.get("the_route_blocked_after_mm3", 0.0)))
     lines.append("")
-    lines.append("**所以合并不是答案本身，答案是：把过线孔的密封件换成"
-                 "配 4 mm 电源线的规格。** 孔够大、有地方可长、不淹电子件、"
-                 "不省那 2426 g 钢也不加浮力。")
+    lines.append("**但合并单独做会漏**，这是用仓库自己的口袋法量出来的：")
+    lines.append("")
+    lines.append("| 状态 | 电子仓 | 电机仓 | 困住的空气 |")
+    lines.append("| --- | --- | --- | ---: |")
+    if m2.get("the_before"):
+        b = m2["the_before"]
+        lines.append("| 合并前 | %s | %s | **%.4f L** |"
+                     % ("干（TRAPPED）" if not b["the_bay_reaches_the_sea"]
+                        else "通海",
+                        "干（TRAPPED）" if not b["the_chamber_reaches_the_sea"]
+                        else "通海", b["the_trapped_L"]))
+    if m2.get("the_after"):
+        a = m2["the_after"]
+        lines.append("| **合并后（不加底环）** | %s | %s | **%.4f L** |"
+                     % ("**通海**" if a["the_bay_reaches_the_sea"] else "干",
+                        "**通海**" if a["the_chamber_reaches_the_sea"] else "干",
+                        a["the_trapped_L"]))
+    lines.append("")
+    lines.append("**漏在哪**：切掉罐壁和电机仓内壳之后，原来由两层壳共同围出的"
+                 "**r 68…72 环缝**变成了通到海的路——**G6 舱底只盖 r 72…142**。")
+    lines.append("")
+    lines.append("**修法（已实测）**：加一道**独立底环**"
+                 "**r 68…72、z −114…−110**，两个腔重新变干，"
+                 "困住 **6.2996 L**（比合并前还多 0.244 L），"
+                 "环本身 **55.2 g 316L**，与机器零件零重叠。")
+    lines.append("")
+    lines.append("**内径必须 ≤ r 68**：罐壁在 r 68…73 有台阶，"
+                 "内径 69.5 就封不住（实测）。")
+    lines.append("")
+    lines.append("**合并省下的钢不会变成浮力**——两个腔本来都封着，"
+                 "合并只是去掉中间的墙，**密封体积不变**。"
+                 "所以机器轻了 %.1f g 而浮力没少，**配重将来仍要补这一份**。"
+                 % m2.get("the_steel_removed_g", 0.0))
     lines.append("")
 
     # ---- 5. what is still open ----
@@ -171,11 +199,10 @@ def main() -> int:
     lines.append("")
     lines.append("| 项 | 状态 |")
     lines.append("| --- | --- |")
-    lines.append("| 电芯之间的连接件（镍片） | **CAD 里没有**，"
-                 "是外购件，所以串联关系无法从几何确认 |")
+    lines.append("| 电芯之间的连接件（镍片） | **已在电池组内**，不算缺口 |")
     lines.append("| 密封绳的截面规格 | **任何地方都没写**，"
                  "1.6 mm 的槽配多粗的绳没法算压扁量 |")
-    lines.append("| 电源线过孔的密封件 | 要换成配 4 mm 线径的规格 |")
+    lines.append("| 电源线过孔的密封件 | **合并后删掉三个孔、三个 gland、三个 O 圈**（F14），不用换规格 |")
     lines.append("| 摩擦系数 μ | 仓库里是 0.12，诊断报告说 0.20，"
                  "**coupon 已经切好，等八个读数** |")
     lines.append("")
