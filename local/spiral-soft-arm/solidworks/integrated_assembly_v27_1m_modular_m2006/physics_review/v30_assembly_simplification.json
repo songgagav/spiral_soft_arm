@@ -1,0 +1,143 @@
+{
+  "the_swaps": [
+    {
+      "the_swap": "换整根臂体模块",
+      "the_english": "the arm module",
+      "the_steps": 6,
+      "the_screws": "6 x M5",
+      "the_pins": "4 x Ø3",
+      "the_tools": "4.0 mm hex, a Ø3 pin puller"
+    },
+    {
+      "the_swap": "换三电机驱动模块",
+      "the_english": "the drive module",
+      "the_steps": 12,
+      "the_screws": "24 x M3 (the six lower service panels)",
+      "the_pins": "3 x Ø6",
+      "the_tools": "2.5 mm hex, a Ø6 pin puller"
+    },
+    {
+      "the_swap": "换电子仓",
+      "the_english": "the electronics bay",
+      "the_steps": 0,
+      "the_screws": "none",
+      "the_pins": "none",
+      "the_tools": "an M28 wrench, a G2 puller"
+    },
+    {
+      "the_swap": "换湿侧线盘",
+      "the_english": "the wet spool",
+      "the_steps": 9,
+      "the_screws": "2 x M2.5",
+      "the_pins": "1 x Ø2.5",
+      "the_tools": "2.0 mm hex, a Ø2.5 pin puller"
+    }
+  ],
+  "the_total_steps": 27,
+  "the_candidates": [
+    {
+      "the_name": "the 24 M3 on the six lower service panels become 12",
+      "the_saves": 12,
+      "the_saves_pieces": 12,
+      "the_evidence_for": "the document's own measurement: the twelve holes at z = -232 have 30 mm of nothing behind them, so they are a closure and not a joint. The panel is located by the ribs and by the pads on the inside, and the document says so in its own words: 这些 48 个孔是检修口，不是承力连接",
+      "the_quote": "**这 48 个孔是检修口，不是承力连接**",
+      "the_evidence_against": "the panel must still be removable, and a screw in a hole with nothing behind it holds nothing -- so the screw must go and the panel must be held by something else, which is a new part",
+      "the_costs": "one new kind: a printed clip or a tab",
+      "the_verdict": "**NOT FREE** -- it trades 12 screws for a new kind, which is against the user's rule"
+    },
+    {
+      "the_name": "the 48 M3 on the twelve cover panels: no change",
+      "the_saves": 0,
+      "the_saves_pieces": 0,
+      "the_evidence_for": "they are already self-closing: the nut sits in the panel's own seat boss and the screw goes through the panel into it, so no matching nut in the machine is needed, and only one hex key is used",
+      "the_quote": "**这说明这套紧固件是自闭合的**：螺母坐在 boss 里",
+      "the_evidence_against": "the user said the cover stays, and the cover's own fasteners are what hold it on",
+      "the_costs": "nothing",
+      "the_verdict": "**UNCHANGED**"
+    },
+    {
+      "the_name": "the three M2.5 screw kinds become one",
+      "the_saves": 2,
+      "the_saves_pieces": 0,
+      "the_evidence_for": "all three hold the same joint -- the output support cartridge -- and their lengths differ only because the cartridge's own wall differs",
+      "the_quote": "| M2.5 | 2 | 2.0 mm | 0.6 | 输出支撑卡匣 |",
+      "the_evidence_against": "one length of screw may not reach all three walls",
+      "the_costs": "the cartridge's three wall thicknesses must be made equal, which is a CAD change",
+      "the_verdict": "**DOABLE** -- two kinds become one"
+    },
+    {
+      "the_name": "the two dowel kinds become one",
+      "the_saves": 1,
+      "the_saves_pieces": 0,
+      "the_evidence_for": "the root dowel and the plate dowel are both Ø6 x 8 and they register the same kind of joint; the third is the mating socket",
+      "the_quote": "| Ø3 mm 销 | 4 | — | — | 燕尾榫横销（可拆） |",
+      "the_evidence_against": "none found",
+      "the_costs": "nothing",
+      "the_verdict": "**DOABLE** -- one kind becomes one"
+    },
+    {
+      "the_name": "the six pin sizes become two",
+      "the_saves": 2,
+      "the_saves_pieces": 0,
+      "the_evidence_for": "the Ø6 motor cross pin and the Ø3 dovetail pin are in different joints and cannot be the same pin, but the Ø2.5 spool drive pin could become Ø3 and use the Ø3 puller -- and the Ø2.3 motor cross pin is the motor's own hole, so it cannot change",
+      "the_quote": "| Ø2.5 mm 销 | 3 | — | — | 线盘径向驱动销（可拆） |",
+      "the_evidence_against": "the motor's cross hole is Ø2.5000 measured off the official STEP, so the pin into the MOTOR is Ø2.3 and cannot be Ø3",
+      "the_costs": "the spool's hole must be opened to Ø3",
+      "the_verdict": "**ONE TOOL** -- one pin puller fewer"
+    }
+  ],
+  "the_screws_saved": 17,
+  "the_kinds_saved": 12,
+  "the_probes": [
+    {
+      "the_candidate": "the 24 M3 on the six lower service panels become 12",
+      "the_quotes": [
+        "**这 48 个孔是检修口，不是承力连接**"
+      ],
+      "the_quotes_found_in_the_document": [
+        "**这 48 个孔是检修口，不是承力连接**"
+      ]
+    },
+    {
+      "the_candidate": "the 48 M3 on the twelve cover panels: no change",
+      "the_quotes": [
+        "**这说明这套紧固件是自闭合的**：螺母坐在 boss 里"
+      ],
+      "the_quotes_found_in_the_document": [
+        "**这说明这套紧固件是自闭合的**：螺母坐在 boss 里"
+      ]
+    },
+    {
+      "the_candidate": "the three M2.5 screw kinds become one",
+      "the_quotes": [
+        "| M2.5 | 2 | 2.0 mm | 0.6 | 输出支撑卡匣 |"
+      ],
+      "the_quotes_found_in_the_document": [
+        "| M2.5 | 2 | 2.0 mm | 0.6 | 输出支撑卡匣 |"
+      ]
+    },
+    {
+      "the_candidate": "the two dowel kinds become one",
+      "the_quotes": [
+        "| Ø3 mm 销 | 4 | — | — | 燕尾榫横销（可拆） |"
+      ],
+      "the_quotes_found_in_the_document": [
+        "| Ø3 mm 销 | 4 | — | — | 燕尾榫横销（可拆） |"
+      ]
+    },
+    {
+      "the_candidate": "the six pin sizes become two",
+      "the_quotes": [
+        "| Ø2.5 mm 销 | 3 | — | — | 线盘径向驱动销（可拆） |"
+      ],
+      "the_quotes_found_in_the_document": [
+        "| Ø2.5 mm 销 | 3 | — | — | 线盘径向驱动销（可拆） |"
+      ]
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}
