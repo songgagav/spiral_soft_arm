@@ -1,0 +1,54 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_bore_now_mm": 15.0,
+  "the_bore_needed_mm": 6.0,
+  "the_lead_mm": 4.0,
+  "the_relief_z_mm": -76.0,
+  "the_relief_r_mm": [
+    62.0,
+    80.0
+  ],
+  "the_cells_outer_r_mm": 52.6,
+  "the_inward_room_mm": 9.399999999999999,
+  "the_rows": [
+    {
+      "the_question": "does the lead fit the port's own hole?",
+      "the_premise": "the port's own relief against the lead's own diameter",
+      "the_measured": 11.0,
+      "the_unit": "mm",
+      "the_ok": true,
+      "the_note": "the port's own hole is 15.0 mm and the lead is 4.0 mm, so the lead DOES go through the hole -- it is the SEAL that is too small, not the hole"
+    },
+    {
+      "the_question": "can the port grow to take the lead?",
+      "the_premise": "the bore the lead needs against the wall's room",
+      "the_measured": 6.0,
+      "the_unit": "mm",
+      "the_ok": true,
+      "the_note": "the bore must grow to 6.0 mm, and it may grow to r 27.4 before it reaches the cells"
+    },
+    {
+      "the_question": "does the gland seal around the LEAD?",
+      "the_premise": "the gland's own groove against the lead's own diameter",
+      "the_measured": -2.4,
+      "the_unit": "mm",
+      "the_ok": false,
+      "the_note": "the gland is a CORD's gland: its groove is 1.600 mm and it seals a 1.6 mm cord, and the lead is 4.0 mm, so the gland does NOT seal the lead -- the gland needs a lead-sized cord and its own groove, or the lead needs its own seal"
+    },
+    {
+      "the_question": "does the port still seal around the CORD?",
+      "the_premise": "the gland's own groove against the cord's width",
+      "the_measured": 1.6,
+      "the_unit": "mm",
+      "the_ok": true,
+      "the_note": "the gland seals the 1.6 mm cord in its 1.6 mm groove, and the cord's own section is not specified anywhere -- so that is a second open item"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "does the gland seal around the LEAD?"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}
