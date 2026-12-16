@@ -1,0 +1,3949 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v30_m3508模块化总装.step",
+  "the_sw_component_count": 211,
+  "the_cad_solid_count": 210,
+  "the_matched": 202,
+  "the_worst_com_error_mm": 0.0003845605551654335,
+  "the_worst_volume_error_mm3": 0.7058856457006186,
+  "the_rows": [
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1",
+      "the_sw_volume_mm3": 6401805.601785658,
+      "the_sw_com_mm": [
+        -1.1593834807328414,
+        0.05471049547753883,
+        64.0210662286194
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.5.step-1",
+      "the_sw_volume_mm3": 215.57097397727296,
+      "the_sw_com_mm": [
+        2.725543308300552e-14,
+        2.1848152037783167e-12,
+        790.3306500647001
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_dovetail_lock_04",
+      "the_matched": true,
+      "the_volume_error_mm3": -7.474909580196254e-12,
+      "the_com_error_mm": [
+        3.0419685736062544e-14,
+        2.1811235756830835e-12,
+        -1.0231815394945443e-12
+      ],
+      "the_com_error_mm_max": 2.1811235756830835e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.2.step-1",
+      "the_sw_volume_mm3": 690.1066961030939,
+      "the_sw_com_mm": [
+        4.378559432922652e-13,
+        9.426355394357167e-12,
+        186.93364339500002
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_dovetail_lock_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -7.219114195322618e-11,
+      "the_com_error_mm": [
+        4.4246860894843116e-13,
+        9.428332251066953e-12,
+        -8.242295734817162e-12
+      ],
+      "the_com_error_mm_max": 9.428332251066953e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.4.step-1",
+      "the_sw_volume_mm3": 383.14003373151814,
+      "the_sw_com_mm": [
+        -2.5284659094557e-12,
+        7.63281359679801e-12,
+        578.5515762128599
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_dovetail_lock_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.000888343900442e-11,
+      "the_com_error_mm": [
+        -2.525498669603096e-12,
+        7.629549632960146e-12,
+        -8.412825991399586e-12
+      ],
+      "the_com_error_mm_max": 8.412825991399586e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.11.step-1",
+      "the_sw_volume_mm3": 8833.612783882043,
+      "the_sw_com_mm": [
+        -0.00024025561229561347,
+        4.5627840913122356e-06,
+        -2.507026245585409
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1",
+      "the_sw_volume_mm3": 134738.19085990574,
+      "the_sw_com_mm": [
+        -0.007763692527948749,
+        -0.0984761215867405,
+        3.844555958634607
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_root_flange",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.5195726974634454,
+      "the_com_error_mm": [
+        -3.0279086402301356e-05,
+        -0.0003845605551654335,
+        -1.8718936105610595e-05
+      ],
+      "the_com_error_mm_max": 0.0003845605551654335
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.15.step-1",
+      "the_sw_volume_mm3": 1286.9522131576755,
+      "the_sw_com_mm": [
+        -37.50000000000061,
+        64.95190528383208,
+        -0.017575996120591995
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_tendon_terminals",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.432454155292362e-11,
+      "the_com_error_mm": [
+        -6.181721801112872e-13,
+        -8.384404281969182e-13,
+        4.85722573273506e-17
+      ],
+      "the_com_error_mm_max": 8.384404281969182e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.3.step-1",
+      "the_sw_volume_mm3": 552.8292616367345,
+      "the_sw_com_mm": [
+        -2.7053974858601337e-12,
+        1.0655350377659921e-11,
+        368.06766183504
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_dovetail_lock_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.205968823749572e-11,
+      "the_com_error_mm": [
+        -2.7053974858601337e-12,
+        1.0655350377659921e-11,
+        -8.412825991399586e-12
+      ],
+      "the_com_error_mm_max": 1.0655350377659921e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.8.step-1",
+      "the_sw_volume_mm3": 513540.062414958,
+      "the_sw_com_mm": [
+        3.714072059954037e-05,
+        -0.00012411075636287893,
+        452.54744540604526
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_module_arm_segment_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.1830192503402941,
+      "the_com_error_mm": [
+        3.1307115829114763e-06,
+        -3.3168434409872798e-06,
+        -5.465589498498957e-05
+      ],
+      "the_com_error_mm_max": 5.465589498498957e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.6.step-1",
+      "the_sw_volume_mm3": 1085072.6822146894,
+      "the_sw_com_mm": [
+        -8.392510496211293e-05,
+        0.00019784329295736622,
+        88.98838567962252
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_module_arm_segment_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.26314521906897426,
+      "the_com_error_mm": [
+        3.6009773766779694e-06,
+        -1.7024172144823276e-06,
+        1.6799206861151106e-06
+      ],
+      "the_com_error_mm_max": 3.6009773766779694e-06
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1",
+      "the_sw_volume_mm3": 17787.949602954082,
+      "the_sw_com_mm": [
+        7.170894463252064e-08,
+        -4.605667182335703e-09,
+        6.001186557106155
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_capture_sleeve",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.15294946228823392,
+      "the_com_error_mm": [
+        3.406294764598519e-05,
+        -0.00024290989806480406,
+        2.7518784493807402e-05
+      ],
+      "the_com_error_mm_max": 0.00024290989806480406
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1",
+      "the_sw_volume_mm3": 42260.33096701029,
+      "the_sw_com_mm": [
+        0.002546866517271054,
+        -0.005814633994223421,
+        851.2404130601144
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_module_arm_segment_05",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.08315620579378447,
+      "the_com_error_mm": [
+        -1.6564511871125075e-05,
+        -1.5891166498873364e-05,
+        7.644736012935027e-05
+      ],
+      "the_com_error_mm_max": 7.644736012935027e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.9.step-1",
+      "the_sw_volume_mm3": 217622.53189386695,
+      "the_sw_com_mm": [
+        8.503723113608617e-05,
+        -0.0002938131198691178,
+        657.7901198089667
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_module_arm_segment_04",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.1500578222621698,
+      "the_com_error_mm": [
+        1.713828346956161e-06,
+        -3.3992700173883983e-06,
+        -6.913545917086594e-05
+      ],
+      "the_com_error_mm_max": 6.913545917086594e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.7.step-1",
+      "the_sw_volume_mm3": 800376.3510571147,
+      "the_sw_com_mm": [
+        2.4301309831322663e-05,
+        -7.971537177804896e-05,
+        261.2737365467691
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_module_arm_segment_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.2522252259077504,
+      "the_com_error_mm": [
+        3.640227374616821e-06,
+        -4.281105502254795e-06,
+        -3.801849840101568e-05
+      ],
+      "the_com_error_mm_max": 3.801849840101568e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.12.step-1",
+      "the_sw_volume_mm3": 25373.858464881345,
+      "the_sw_com_mm": [
+        -8.149929322908121e-17,
+        -1.8761137301334498e-14,
+        9
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_root_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.637978807091713e-12,
+      "the_com_error_mm": [
+        -6.37077700706665e-16,
+        -9.728507708795716e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 9.728507708795716e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.14.step-1",
+      "the_sw_volume_mm3": 1142.9522131576616,
+      "the_sw_com_mm": [
+        75.00000000000001,
+        -8.141881860058053e-19,
+        -0.019790387424295827
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_tendon_terminals",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.2737367544323206e-13,
+      "the_com_error_mm": [
+        2.842170943040401e-14,
+        -3.641157662105931e-17,
+        6.938893903907228e-17
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.25.step-1",
+      "the_sw_volume_mm3": 2.544690049407734,
+      "the_sw_com_mm": [
+        -0.6875,
+        -1.1907849302040001,
+        998.4999999999999
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_tip_tendon_anchor_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.220446049250313e-15,
+      "the_com_error_mm": [
+        9.992007221626409e-16,
+        -3.97237798210881e-13,
+        -1.1368683772161603e-13
+      ],
+      "the_com_error_mm_max": 3.97237798210881e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.27.step-1",
+      "the_sw_volume_mm3": 1800.0854666172424,
+      "the_sw_com_mm": [
+        -4.7705265805037955,
+        124.26279441627857,
+        12.750000000000002
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_bearing_inner_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 9.43600753089413e-11,
+      "the_com_error_mm": [
+        -1.270095140171179e-12,
+        -9.677592061052565e-12,
+        5.329070518200751e-15
+      ],
+      "the_com_error_mm_max": 9.677592061052565e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.20.step-1",
+      "the_sw_volume_mm3": 37.69911184307752,
+      "the_sw_com_mm": [
+        75,
+        -3.4283823780624023e-16,
+        -4.6334082496201256e-17
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_terminal_secondary_retention_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.1316282072803006e-14,
+      "the_com_error_mm": [
+        0.0,
+        -5.313155522633376e-16,
+        -1.876920683390243e-16
+      ],
+      "the_com_error_mm_max": 5.313155522633376e-16
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.21.step-1",
+      "the_sw_volume_mm3": 37.699111843068636,
+      "the_sw_com_mm": [
+        -37.49999999999518,
+        64.95190528383333,
+        -3.2912470829399044e-17
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_terminal_secondary_retention_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -8.881784197001252e-12,
+      "the_com_error_mm": [
+        4.803268893738277e-12,
+        4.263256414560601e-13,
+        -2.2866476650809227e-17
+      ],
+      "the_com_error_mm_max": 4.803268893738277e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.17.step-1",
+      "the_sw_volume_mm3": 251.32741228718356,
+      "the_sw_com_mm": [
+        73,
+        6.582494165879811e-17,
+        -3.898171832519374e-17
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_terminal_adjustment_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.7053025658242404e-13,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        9.928983558904923e-18,
+        2.7200585052901684e-16
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.18.step-1",
+      "the_sw_volume_mm3": 251.3274122871751,
+      "the_sw_com_mm": [
+        -36.50000000000105,
+        63.219854476262825,
+        6.582494165879814e-17
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_terminal_adjustment_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -8.412825991399586e-12,
+      "the_com_error_mm": [
+        -1.0658141036401503e-12,
+        -1.2079226507921703e-12,
+        3.835767349535705e-18
+      ],
+      "the_com_error_mm_max": 1.2079226507921703e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.16.step-1",
+      "the_sw_volume_mm3": 1430.9522131583676,
+      "the_sw_com_mm": [
+        -37.49999999999646,
+        -64.95190528383058,
+        -0.01580728335848567
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "arm_tendon_terminals",
+      "the_matched": true,
+      "the_volume_error_mm3": 7.062226359266788e-10,
+      "the_com_error_mm": [
+        3.559819106158102e-12,
+        2.3021584638627246e-12,
+        7.636252741249905e-15
+      ],
+      "the_com_error_mm_max": 3.559819106158102e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.19.step-1",
+      "the_sw_volume_mm3": 251.32741228708795,
+      "the_sw_com_mm": [
+        -36.49999999999899,
+        -63.21985447625826,
+        5.466721600741179e-50
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_terminal_adjustment_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -9.561063052387908e-11,
+      "the_com_error_mm": [
+        1.0444978215673473e-12,
+        5.7482907322992105e-12,
+        -5.415039260219179e-17
+      ],
+      "the_com_error_mm_max": 5.7482907322992105e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.22.step-1",
+      "the_sw_volume_mm3": 37.699111843068636,
+      "the_sw_com_mm": [
+        -37.49999999999567,
+        -64.95190528382918,
+        3.291247082939905e-17
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_terminal_secondary_retention_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -8.895995051716454e-12,
+      "the_com_error_mm": [
+        4.355626970209414e-12,
+        3.709033080667723e-12,
+        2.3957821935182084e-17
+      ],
+      "the_com_error_mm_max": 4.355626970209414e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.24.step-1",
+      "the_sw_volume_mm3": 2.544690049407734,
+      "the_sw_com_mm": [
+        -0.6875,
+        1.1907849302040001,
+        998.4999999999999
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_tip_tendon_anchor_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.7763568394002505e-15,
+      "the_com_error_mm": [
+        -4.440892098500626e-16,
+        3.9679370900103095e-13,
+        -1.1368683772161603e-13
+      ],
+      "the_com_error_mm_max": 3.9679370900103095e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.23.step-1",
+      "the_sw_volume_mm3": 2.544690049407734,
+      "the_sw_com_mm": [
+        1.3750000000000002,
+        8.62642505375591e-49,
+        998.4999999999999
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "arm_tip_tendon_anchor_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.220446049250313e-15,
+      "the_com_error_mm": [
+        6.661338147750939e-16,
+        -4.639455724421345e-18,
+        -1.1368683772161603e-13
+      ],
+      "the_com_error_mm_max": 1.1368683772161603e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.26.step-1",
+      "the_sw_volume_mm3": 1800.0854666171467,
+      "the_sw_com_mm": [
+        110,
+        -57.99999999999999,
+        12.749999999999998
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_bearing_inner_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.3642420526593924e-12,
+      "the_com_error_mm": [
+        1.4210854715202004e-14,
+        7.105427357601002e-15,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.28.step-1",
+      "the_sw_volume_mm3": 1800.0854666066455,
+      "the_sw_com_mm": [
+        -105.22947341945965,
+        -66.26279441627109,
+        12.750000000000002
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_bearing_inner_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.0502617442398332e-08,
+      "the_com_error_mm": [
+        3.781508439715253e-11,
+        1.7124079931818414e-11,
+        1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 3.781508439715253e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.32.step-1",
+      "the_sw_volume_mm3": 6624.8545789574355,
+      "the_sw_com_mm": [
+        109.8533848065376,
+        -28.999998894542156,
+        -4.793909589633194
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_bevel_input_envelope_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.016674060650984757,
+      "the_com_error_mm": [
+        3.465602227947784e-05,
+        1.879091893641771e-06,
+        -1.3106817199570742e-05
+      ],
+      "the_com_error_mm_max": 3.465602227947784e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.33.step-1",
+      "the_sw_volume_mm3": 6624.856749491511,
+      "the_sw_com_mm": [
+        -29.81195940798316,
+        109.63582305727257,
+        -4.793903614563765
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_bevel_input_envelope_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.016839965588587802,
+      "the_com_error_mm": [
+        -2.0917299597300598e-05,
+        2.83963050122793e-05,
+        -5.940273964277765e-06
+      ],
+      "the_com_error_mm_max": 2.83963050122793e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.29.step-1",
+      "the_sw_volume_mm3": 1800.0854666171472,
+      "the_sw_com_mm": [
+        109.99999999999999,
+        16.5,
+        12.75
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_bearing_outer_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -9.094947017729282e-13,
+      "the_com_error_mm": [
+        0.0,
+        0.0,
+        -1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 1.7763568394002505e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.30.step-1",
+      "the_sw_volume_mm3": 1800.085466615426,
+      "the_sw_com_mm": [
+        -69.28941916244172,
+        87.01279441628805,
+        12.75
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_bearing_outer_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.7221282178070396e-09,
+      "the_com_error_mm": [
+        1.5063505998114124e-12,
+        -1.8474111129762605e-13,
+        3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 1.5063505998114124e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.34.step-1",
+      "the_sw_volume_mm3": 6624.856749490816,
+      "the_sw_com_mm": [
+        -80.04142822842117,
+        -80.63582571253961,
+        -4.79390361456528
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_bevel_input_envelope_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0607095135610507,
+      "the_com_error_mm": [
+        -4.360131526937039e-07,
+        -2.561737476014514e-05,
+        -3.075873448388222e-05
+      ],
+      "the_com_error_mm_max": 3.075873448388222e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.35.step-1",
+      "the_sw_volume_mm3": 6624.856749488518,
+      "the_sw_com_mm": [
+        109.85338763641161,
+        -46.5439036145611,
+        12.749997344735663
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_bevel_output_envelope_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.017544509184517665,
+      "the_com_error_mm": [
+        3.447599375761001e-05,
+        -6.948182054600238e-06,
+        -7.082837250038665e-06
+      ],
+      "the_com_error_mm_max": 3.447599375761001e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.31.step-1",
+      "the_sw_volume_mm3": 1800.085466619893,
+      "the_sw_com_mm": [
+        -40.710580837538245,
+        -103.51279441621195,
+        12.75
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_bearing_outer_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.7457645046524704e-09,
+      "the_com_error_mm": [
+        1.858069254012662e-11,
+        7.631228982063476e-11,
+        0.0
+      ],
+      "the_com_error_mm_max": 7.631228982063476e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1",
+      "the_sw_volume_mm3": 45410.252016834114,
+      "the_sw_com_mm": [
+        109.99999999999999,
+        -31.21254306980984,
+        -0.17900777282116265
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_bevel_pod_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -8.731149137020111e-11,
+      "the_com_error_mm": [
+        4.263256414560601e-14,
+        7.105427357601002e-15,
+        3.22519788653608e-14
+      ],
+      "the_com_error_mm_max": 4.263256414560601e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.45.step-1",
+      "the_sw_volume_mm3": 155719.38545328387,
+      "the_sw_com_mm": [
+        2.6011324746777913e-05,
+        -1.4948934544720826e-06,
+        -58.79713368944044
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.33720210948376916,
+      "the_com_error_mm": [
+        1.655096950210795e-05,
+        9.139291426228676e-05,
+        1.8523235212342115e-07
+      ],
+      "the_com_error_mm_max": 9.139291426228676e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1",
+      "the_sw_volume_mm3": 358895.5447460969,
+      "the_sw_com_mm": [
+        5.75338322285953e-14,
+        -1.0583099049031109e-58,
+        -58.99999999999984
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.2223608791828156e-09,
+      "the_com_error_mm": [
+        -2.7462211480361506e-13,
+        1.7657380531735295e-13,
+        2.0605739337042905e-13
+      ],
+      "the_com_error_mm_max": 2.7462211480361506e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1",
+      "the_sw_volume_mm3": 251.08316559393822,
+      "the_sw_com_mm": [
+        103.18818844047773,
+        88.4432816656912,
+        -84
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 8.776623872108757e-11,
+      "the_com_error_mm": [
+        -3.581135388230905e-12,
+        -2.4158453015843406e-12,
+        -4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 3.581135388230905e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1",
+      "the_sw_volume_mm3": 251.08316558979632,
+      "the_sw_com_mm": [
+        -103.18818844047537,
+        88.4432816656856,
+        -83.99999999999999
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.0542715851188404e-09,
+      "the_com_error_mm": [
+        5.9259264162392356e-12,
+        -8.01492205937393e-12,
+        -1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 8.01492205937393e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.36.step-1",
+      "the_sw_volume_mm3": 6624.858147506615,
+      "the_sw_com_mm": [
+        -14.618489616659996,
+        118.40776885471269,
+        12.749995195180363
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_bevel_output_envelope_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.05381860527177196,
+      "the_com_error_mm": [
+        -3.800451935376259e-07,
+        3.035122840344684e-05,
+        -4.806286410641292e-06
+      ],
+      "the_com_error_mm_max": 3.035122840344684e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.37.step-1",
+      "the_sw_volume_mm3": 6624.854972183,
+      "the_sw_com_mm": [
+        -95.23488851964817,
+        -71.86386549609597,
+        12.749997194595354
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_bevel_output_envelope_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.050643264014070155,
+      "the_com_error_mm": [
+        -2.3589271876289786e-05,
+        -1.3200499324739212e-05,
+        -2.8068713184836724e-06
+      ],
+      "the_com_error_mm_max": 2.3589271876289786e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.41.step-1",
+      "the_sw_volume_mm3": 128.11807540371586,
+      "the_sw_com_mm": [
+        -43.9581761017469,
+        101.63779441628283,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_bevel_pod_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.929461283609271e-10,
+      "the_com_error_mm": [
+        1.4992451724538114e-12,
+        -5.4569682106375694e-12,
+        5.329070518200751e-15
+      ],
+      "the_com_error_mm_max": 5.4569682106375694e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.39.step-1",
+      "the_sw_volume_mm3": 128.1180754042087,
+      "the_sw_com_mm": [
+        110.00000000000001,
+        -12.75,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_bevel_pod_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1368683772161603e-13,
+      "the_com_error_mm": [
+        4.263256414560601e-14,
+        1.7763568394002505e-15,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 4.263256414560601e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1",
+      "the_sw_volume_mm3": 45410.252016858096,
+      "the_sw_com_mm": [
+        -27.969144784833233,
+        110.86906595118894,
+        -0.17900777282440747
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_bevel_pod_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.385058905929327e-08,
+      "the_com_error_mm": [
+        -4.53681536782824e-12,
+        -4.263256414560601e-12,
+        -3.2328306698303777e-12
+      ],
+      "the_com_error_mm_max": 4.53681536782824e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1",
+      "the_sw_volume_mm3": 45410.25201679802,
+      "the_sw_com_mm": [
+        -82.03085521520234,
+        -79.65652288132392,
+        -0.17900777280949492
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_bevel_pod_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.616150934249163e-08,
+      "the_com_error_mm": [
+        -3.0951241569709964e-11,
+        5.933031843596837e-11,
+        1.166200469526757e-11
+      ],
+      "the_com_error_mm_max": 5.933031843596837e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.43.step-1",
+      "the_sw_volume_mm3": 128.11807540445633,
+      "the_sw_com_mm": [
+        -66.0418238982573,
+        -88.88779441629069,
+        12.749999999999998
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_bevel_pod_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.475815108482493e-10,
+      "the_com_error_mm": [
+        -5.6701310313655995e-12,
+        -2.4584778657299466e-12,
+        5.329070518200751e-15
+      ],
+      "the_com_error_mm_max": 5.6701310313655995e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1",
+      "the_sw_volume_mm3": 251.08316559385597,
+      "the_sw_com_mm": [
+        25.000000000000004,
+        133.58523884499445,
+        -84
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.7980287238024175e-12,
+      "the_com_error_mm": [
+        3.552713678800501e-15,
+        -8.29913915367797e-12,
+        -4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 8.29913915367797e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1",
+      "the_sw_volume_mm3": 251.08316559373455,
+      "the_sw_com_mm": [
+        128.1881978281903,
+        45.142017085660974,
+        -83.99999999999989
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1596057447604835e-10,
+      "the_com_error_mm": [
+        -3.240074875066057e-12,
+        -2.0889956431346945e-12,
+        9.947598300641403e-14
+      ],
+      "the_com_error_mm_max": 3.240074875066057e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1",
+      "the_sw_volume_mm3": 251.08316559379216,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        133.5852388449944,
+        -84.00000000000021
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.800870894745458e-11,
+      "the_com_error_mm": [
+        -8.810729923425242e-13,
+        -8.355982572538778e-12,
+        -2.5579538487363607e-13
+      ],
+      "the_com_error_mm_max": 8.355982572538778e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1",
+      "the_sw_volume_mm3": 251.08316559379205,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        -133.5852388449644,
+        -83.99999999999979
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.8122395785176195e-11,
+      "the_com_error_mm": [
+        -8.739675649849232e-13,
+        3.8397729440475814e-11,
+        2.1316282072803006e-13
+      ],
+      "the_com_error_mm_max": 3.8397729440475814e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1",
+      "the_sw_volume_mm3": 251.083165593856,
+      "the_sw_com_mm": [
+        25,
+        -133.5852388449645,
+        -84
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.8264504332328215e-12,
+      "the_com_error_mm": [
+        0.0,
+        3.83124643121846e-11,
+        0.0
+      ],
+      "the_com_error_mm_max": 3.83124643121846e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.59.step-1",
+      "the_sw_volume_mm3": 251.08316559393816,
+      "the_sw_com_mm": [
+        103.18818844047772,
+        88.4432816656912,
+        -76
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 8.773781701165717e-11,
+      "the_com_error_mm": [
+        -3.609557097661309e-12,
+        -2.4442670110147446e-12,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.609557097661309e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.61.step-1",
+      "the_sw_volume_mm3": 251.08316559379205,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        133.5852388449944,
+        -76.00000000000021
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.8122395785176195e-11,
+      "the_com_error_mm": [
+        -8.739675649849232e-13,
+        -8.355982572538778e-12,
+        -2.2737367544323206e-13
+      ],
+      "the_com_error_mm_max": 8.355982572538778e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1",
+      "the_sw_volume_mm3": 251.08316559379904,
+      "the_sw_com_mm": [
+        128.1881978281917,
+        -45.142017085657514,
+        -83.99999999999993
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.155698090675287e-11,
+      "the_com_error_mm": [
+        -1.9042545318370685e-12,
+        5.5422333389287814e-12,
+        4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 5.5422333389287814e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1",
+      "the_sw_volume_mm3": 251.08316559269622,
+      "the_sw_com_mm": [
+        -128.18819782815535,
+        45.14201708564465,
+        -84.00000000000001
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1543761502252892e-09,
+      "the_com_error_mm": [
+        3.8255620893323794e-11,
+        -1.8403056856186595e-11,
+        -4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 3.8255620893323794e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.65.step-1",
+      "the_sw_volume_mm3": 251.08316559276835,
+      "the_sw_com_mm": [
+        -103.18818844047198,
+        -88.4432816656783,
+        -76.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.0820713214343414e-09,
+      "the_com_error_mm": [
+        9.350742402602918e-12,
+        1.5347723092418164e-11,
+        -1.7053025658242404e-13
+      ],
+      "the_com_error_mm_max": 1.5347723092418164e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.67.step-1",
+      "the_sw_volume_mm3": 251.083165593856,
+      "the_sw_com_mm": [
+        25,
+        -133.5852388449645,
+        -76
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.8264504332328215e-12,
+      "the_com_error_mm": [
+        3.552713678800501e-15,
+        3.83124643121846e-11,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.83124643121846e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.69.step-1",
+      "the_sw_volume_mm3": 251.0831655937991,
+      "the_sw_com_mm": [
+        128.1881978281917,
+        -45.142017085657514,
+        -75.99999999999993
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.150013748789206e-11,
+      "the_com_error_mm": [
+        -1.9326762412674725e-12,
+        5.5422333389287814e-12,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.5422333389287814e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1",
+      "the_sw_volume_mm3": 251.08316559249735,
+      "the_sw_com_mm": [
+        -128.18819782816888,
+        -45.142017085648234,
+        -84.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.3531575859815348e-09,
+      "the_com_error_mm": [
+        2.467004378559068e-11,
+        1.482902689531329e-11,
+        -2.1316282072803006e-13
+      ],
+      "the_com_error_mm_max": 2.467004378559068e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1",
+      "the_sw_volume_mm3": 251.08316559276835,
+      "the_sw_com_mm": [
+        -103.18818844047198,
+        -88.4432816656783,
+        -84.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.0820997431437718e-09,
+      "the_com_error_mm": [
+        9.336531547887716e-12,
+        1.531930138298776e-11,
+        -2.4158453015843406e-13
+      ],
+      "the_com_error_mm_max": 1.531930138298776e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1",
+      "the_sw_volume_mm3": 251.08316559381782,
+      "the_sw_com_mm": [
+        103.18818844048027,
+        -88.44328166568734,
+        -83.99999999999982
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.277023097325582e-11,
+      "the_com_error_mm": [
+        -1.0231815394945443e-12,
+        6.281197784119286e-12,
+        1.5631940186722204e-13
+      ],
+      "the_com_error_mm_max": 6.281197784119286e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.58.step-1",
+      "the_sw_volume_mm3": 251.08316559373455,
+      "the_sw_com_mm": [
+        128.1881978281903,
+        45.142017085660974,
+        -75.99999999999987
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1601741789490916e-10,
+      "the_com_error_mm": [
+        -3.240074875066057e-12,
+        -2.0961010704922955e-12,
+        1.2789769243681803e-13
+      ],
+      "the_com_error_mm_max": 3.240074875066057e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.60.step-1",
+      "the_sw_volume_mm3": 251.0831655938559,
+      "the_sw_com_mm": [
+        25.000000000000004,
+        133.58523884499445,
+        -76
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.7411853049416095e-12,
+      "the_com_error_mm": [
+        0.0,
+        -8.327560863108374e-12,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 8.327560863108374e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.62.step-1",
+      "the_sw_volume_mm3": 251.0831655897963,
+      "the_sw_com_mm": [
+        -103.18818844047537,
+        88.44328166568562,
+        -75.99999999999999
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.054328428537701e-09,
+      "the_com_error_mm": [
+        5.9401372709544376e-12,
+        -7.986500349943526e-12,
+        1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 7.986500349943526e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.63.step-1",
+      "the_sw_volume_mm3": 251.08316559269625,
+      "the_sw_com_mm": [
+        -128.18819782815535,
+        45.14201708564466,
+        -76.00000000000001
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1543477285158588e-09,
+      "the_com_error_mm": [
+        3.82840426027542e-11,
+        -1.8395951428828994e-11,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.82840426027542e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.64.step-1",
+      "the_sw_volume_mm3": 251.08316559249735,
+      "the_sw_com_mm": [
+        -128.18819782816888,
+        -45.142017085648234,
+        -76.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.3532144294003956e-09,
+      "the_com_error_mm": [
+        2.467004378559068e-11,
+        1.4836132322670892e-11,
+        -1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 2.467004378559068e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.66.step-1",
+      "the_sw_volume_mm3": 251.0831655937921,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        -133.5852388449644,
+        -75.99999999999977
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.806555236631539e-11,
+      "the_com_error_mm": [
+        -8.739675649849232e-13,
+        3.8397729440475814e-11,
+        1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 3.8397729440475814e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.68.step-1",
+      "the_sw_volume_mm3": 251.08316559381782,
+      "the_sw_com_mm": [
+        103.18818844048027,
+        -88.44328166568734,
+        -75.9999999999998
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.2798652682686225e-11,
+      "the_com_error_mm": [
+        -1.0373923942097463e-12,
+        6.266986929404084e-12,
+        1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 6.266986929404084e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.77.step-1",
+      "the_sw_volume_mm3": 54579.01123591471,
+      "the_sw_com_mm": [
+        -0.0024539303824122785,
+        144.30296750735678,
+        -5.56791404667608
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_cover_upper_panel_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.16147883653320605,
+      "the_com_error_mm": [
+        -6.396406255766533e-06,
+        -6.735979067684639e-05,
+        0.00016685064786958748
+      ],
+      "the_com_error_mm_max": 0.00016685064786958748
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.79.step-1",
+      "the_sw_volume_mm3": 54578.894334780314,
+      "the_sw_com_mm": [
+        -124.96882381823696,
+        -72.15365876246501,
+        -5.568014953168969
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_cover_upper_panel_04",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.031041550217196345,
+      "the_com_error_mm": [
+        4.4496365575241725e-05,
+        -2.794629142499616e-05,
+        5.184993691287332e-05
+      ],
+      "the_com_error_mm_max": 5.184993691287332e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.73.step-1",
+      "the_sw_volume_mm3": 0,
+      "the_sw_com_mm": [
+        0,
+        0,
+        0
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.78.step-1",
+      "the_sw_volume_mm3": 69655.15557279017,
+      "the_sw_com_mm": [
+        -122.77136815998618,
+        70.87986601861033,
+        -4.10862146659789
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_cover_upper_panel_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.062137603483279236,
+      "the_com_error_mm": [
+        2.2549335795929437e-05,
+        -1.2296651632937028e-05,
+        5.9989640740276684e-05
+      ],
+      "the_com_error_mm_max": 5.9989640740276684e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.76.step-1",
+      "the_sw_volume_mm3": 69655.16286278982,
+      "the_sw_com_mm": [
+        122.76944425728965,
+        70.88319833100589,
+        -4.1086140424039685
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_cover_upper_panel_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.05693956041068304,
+      "the_com_error_mm": [
+        -2.531858265797382e-05,
+        -5.076541782500499e-07,
+        5.720798638542135e-05
+      ],
+      "the_com_error_mm_max": 5.720798638542135e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.74.step-1",
+      "the_sw_volume_mm3": 0,
+      "the_sw_com_mm": [
+        0,
+        0,
+        0
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.75.step-1",
+      "the_sw_volume_mm3": 0,
+      "the_sw_com_mm": [
+        0,
+        0,
+        0
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.70.step-1",
+      "the_sw_volume_mm3": 0,
+      "the_sw_com_mm": [
+        0,
+        0,
+        0
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.72.step-1",
+      "the_sw_volume_mm3": 0,
+      "the_sw_com_mm": [
+        0,
+        0,
+        0
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.71.step-1",
+      "the_sw_volume_mm3": 0,
+      "the_sw_com_mm": [
+        0,
+        0,
+        0
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.80.step-1",
+      "the_sw_volume_mm3": 69655.17979244722,
+      "the_sw_com_mm": [
+        0.0019434345577659857,
+        -141.76304702806624,
+        -4.108599994211744
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_cover_upper_panel_05",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.08483427230385132,
+      "the_com_error_mm": [
+        2.487300875112712e-05,
+        3.493267735166228e-05,
+        8.023056719164146e-05
+      ],
+      "the_com_error_mm_max": 8.023056719164146e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-2",
+      "the_sw_volume_mm3": 251.083165593856,
+      "the_sw_com_mm": [
+        25,
+        -133.5852388449645,
+        -84
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.8264504332328215e-12,
+      "the_com_error_mm": [
+        0.0,
+        3.83124643121846e-11,
+        0.0
+      ],
+      "the_com_error_mm_max": 3.83124643121846e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.61.step-2",
+      "the_sw_volume_mm3": 251.08316559379205,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        133.5852388449944,
+        -76.00000000000021
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.8122395785176195e-11,
+      "the_com_error_mm": [
+        -8.739675649849232e-13,
+        -8.355982572538778e-12,
+        -2.2737367544323206e-13
+      ],
+      "the_com_error_mm_max": 8.355982572538778e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-2",
+      "the_sw_volume_mm3": 251.08316559379904,
+      "the_sw_com_mm": [
+        128.1881978281917,
+        -45.142017085657514,
+        -83.99999999999993
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.155698090675287e-11,
+      "the_com_error_mm": [
+        -1.9042545318370685e-12,
+        5.5422333389287814e-12,
+        4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 5.5422333389287814e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-2",
+      "the_sw_volume_mm3": 251.08316559381782,
+      "the_sw_com_mm": [
+        103.18818844048027,
+        -88.44328166568734,
+        -83.99999999999982
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.277023097325582e-11,
+      "the_com_error_mm": [
+        -1.0231815394945443e-12,
+        6.281197784119286e-12,
+        1.5631940186722204e-13
+      ],
+      "the_com_error_mm_max": 6.281197784119286e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.59.step-2",
+      "the_sw_volume_mm3": 251.08316559393816,
+      "the_sw_com_mm": [
+        103.18818844047772,
+        88.4432816656912,
+        -76
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 8.773781701165717e-11,
+      "the_com_error_mm": [
+        -3.609557097661309e-12,
+        -2.4442670110147446e-12,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.609557097661309e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.60.step-2",
+      "the_sw_volume_mm3": 251.0831655938559,
+      "the_sw_com_mm": [
+        25.000000000000004,
+        133.58523884499445,
+        -76
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.7411853049416095e-12,
+      "the_com_error_mm": [
+        0.0,
+        -8.327560863108374e-12,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 8.327560863108374e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.124.step-1",
+      "the_sw_volume_mm3": 2100.0997110533385,
+      "the_sw_com_mm": [
+        110,
+        -8.5,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_oil_seal_drive_side_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.547473508864641e-13,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        1.7763568394002505e-15,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.62.step-2",
+      "the_sw_volume_mm3": 251.0831655897963,
+      "the_sw_com_mm": [
+        -103.18818844047537,
+        88.44328166568562,
+        -75.99999999999999
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.054328428537701e-09,
+      "the_com_error_mm": [
+        5.9401372709544376e-12,
+        -7.986500349943526e-12,
+        1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 7.986500349943526e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-2",
+      "the_sw_volume_mm3": 251.08316559379205,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        -133.5852388449644,
+        -83.99999999999979
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.8122395785176195e-11,
+      "the_com_error_mm": [
+        -8.739675649849232e-13,
+        3.8397729440475814e-11,
+        2.1316282072803006e-13
+      ],
+      "the_com_error_mm_max": 3.8397729440475814e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.58.step-2",
+      "the_sw_volume_mm3": 251.08316559373455,
+      "the_sw_com_mm": [
+        128.1881978281903,
+        45.142017085660974,
+        -75.99999999999987
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1601741789490916e-10,
+      "the_com_error_mm": [
+        -3.240074875066057e-12,
+        -2.0961010704922955e-12,
+        1.2789769243681803e-13
+      ],
+      "the_com_error_mm_max": 3.240074875066057e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.65.step-2",
+      "the_sw_volume_mm3": 251.08316559276835,
+      "the_sw_com_mm": [
+        -103.18818844047198,
+        -88.4432816656783,
+        -76.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.0820713214343414e-09,
+      "the_com_error_mm": [
+        9.350742402602918e-12,
+        1.5347723092418164e-11,
+        -1.7053025658242404e-13
+      ],
+      "the_com_error_mm_max": 1.5347723092418164e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.63.step-2",
+      "the_sw_volume_mm3": 251.08316559269625,
+      "the_sw_com_mm": [
+        -128.18819782815535,
+        45.14201708564466,
+        -76.00000000000001
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1543477285158588e-09,
+      "the_com_error_mm": [
+        3.82840426027542e-11,
+        -1.8395951428828994e-11,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.82840426027542e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.66.step-2",
+      "the_sw_volume_mm3": 251.0831655937921,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        -133.5852388449644,
+        -75.99999999999977
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.806555236631539e-11,
+      "the_com_error_mm": [
+        -8.739675649849232e-13,
+        3.8397729440475814e-11,
+        1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 3.8397729440475814e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.67.step-2",
+      "the_sw_volume_mm3": 251.083165593856,
+      "the_sw_com_mm": [
+        25,
+        -133.5852388449645,
+        -76
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.8264504332328215e-12,
+      "the_com_error_mm": [
+        3.552713678800501e-15,
+        3.83124643121846e-11,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.83124643121846e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.68.step-2",
+      "the_sw_volume_mm3": 251.08316559381782,
+      "the_sw_com_mm": [
+        103.18818844048027,
+        -88.44328166568734,
+        -75.9999999999998
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.2798652682686225e-11,
+      "the_com_error_mm": [
+        -1.0373923942097463e-12,
+        6.266986929404084e-12,
+        1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 6.266986929404084e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.64.step-2",
+      "the_sw_volume_mm3": 251.08316559249735,
+      "the_sw_com_mm": [
+        -128.18819782816888,
+        -45.142017085648234,
+        -76.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.3532144294003956e-09,
+      "the_com_error_mm": [
+        2.467004378559068e-11,
+        1.4836132322670892e-11,
+        -1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 2.467004378559068e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.69.step-2",
+      "the_sw_volume_mm3": 251.0831655937991,
+      "the_sw_com_mm": [
+        128.1881978281917,
+        -45.142017085657514,
+        -75.99999999999993
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.150013748789206e-11,
+      "the_com_error_mm": [
+        -1.9326762412674725e-12,
+        5.5422333389287814e-12,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.5422333389287814e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.133.step-1",
+      "the_sw_volume_mm3": 3975.725163043278,
+      "the_sw_com_mm": [
+        110.00000000054186,
+        16.35674825718572,
+        12.749999998273301
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_support_cartridge_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.0167209438805003e-06,
+      "the_com_error_mm": [
+        5.419309445642284e-10,
+        -2.1815651507495204e-09,
+        -1.7266934548842983e-09
+      ],
+      "the_com_error_mm_max": 2.1815651507495204e-09
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.136.step-1",
+      "the_sw_volume_mm3": 34.8716784548467,
+      "the_sw_com_mm": [
+        110.00000000000001,
+        27.271621621621623,
+        -1.7500000000000002
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_output_support_cartridge_screw_01_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.842170943040401e-14,
+      "the_com_error_mm": [
+        0.0,
+        3.552713678800501e-15,
+        -2.220446049250313e-16
+      ],
+      "the_com_error_mm_max": 3.552713678800501e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.125.step-1",
+      "the_sw_volume_mm3": 2100.09971105266,
+      "the_sw_com_mm": [
+        -47.638784067823984,
+        99.51279441628132,
+        12.749999999999998
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_oil_seal_drive_side_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -6.789377948734909e-10,
+      "the_com_error_mm": [
+        8.270717444247566e-12,
+        -6.963318810448982e-12,
+        0.0
+      ],
+      "the_com_error_mm_max": 8.270717444247566e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.130.step-1",
+      "the_sw_volume_mm3": 6078.749265615278,
+      "the_sw_com_mm": [
+        109.98520218943055,
+        -17.483330032626796,
+        12.749999264738692
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_shaft_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.031051299393766385,
+      "the_com_error_mm": [
+        -1.1499911067858193e-07,
+        6.434570421376407e-05,
+        -6.167847500293533e-06
+      ],
+      "the_com_error_mm_max": 6.434570421376407e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.129.step-1",
+      "the_sw_volume_mm3": 2100.0997110490594,
+      "the_sw_com_mm": [
+        -47.63878406783104,
+        -99.51279441626677,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_oil_seal_outboard_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.279172571841627e-09,
+      "the_com_error_mm": [
+        1.2931877790833823e-12,
+        2.1458390619955026e-11,
+        1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 2.1458390619955026e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.126.step-1",
+      "the_sw_volume_mm3": 2100.0997110530607,
+      "the_sw_com_mm": [
+        -62.36121593216672,
+        -91.01279441627928,
+        12.750000000000002
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_oil_seal_drive_side_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.7830537874251604e-10,
+      "the_com_error_mm": [
+        1.0658141036401503e-12,
+        8.93862761586206e-12,
+        1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 8.93862761586206e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.128.step-1",
+      "the_sw_volume_mm3": 2100.0997110530607,
+      "the_sw_com_mm": [
+        -62.36121593216617,
+        91.01279441628708,
+        12.750000000000002
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_oil_seal_outboard_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.773958840407431e-10,
+      "the_com_error_mm": [
+        1.5418777365994174e-12,
+        -1.1937117960769683e-12,
+        -1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 1.5418777365994174e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.127.step-1",
+      "the_sw_volume_mm3": 2100.0997110533385,
+      "the_sw_com_mm": [
+        110,
+        8.5,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_oil_seal_outboard_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.547473508864641e-13,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        -1.7763568394002505e-15,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.131.step-1",
+      "the_sw_volume_mm3": 6078.75461094308,
+      "the_sw_com_mm": [
+        -39.85159832144183,
+        103.99164368299549,
+        12.749995741316049
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_shaft_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.01812604083261249,
+      "the_com_error_mm": [
+        -3.250996305581566e-05,
+        -1.6914691371994195e-05,
+        -4.244997185764987e-06
+      ],
+      "the_com_error_mm_max": 3.250996305581566e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.132.step-1",
+      "the_sw_volume_mm3": 6078.754610940095,
+      "the_sw_com_mm": [
+        -70.13360605005354,
+        -86.50831836925899,
+        12.74999574131697
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_shaft_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.018126049478269124,
+      "the_com_error_mm": [
+        3.090355339452344e-05,
+        -1.9697099531867934e-05,
+        -4.245000608804617e-06
+      ],
+      "the_com_error_mm_max": 3.090355339452344e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.134.step-1",
+      "the_sw_volume_mm3": 3975.725161810535,
+      "the_sw_com_mm": [
+        -69.16535951188955,
+        87.08442028892546,
+        12.749999999999405
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_support_cartridge_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.249470526294317e-06,
+      "the_com_error_mm": [
+        4.029402589367237e-09,
+        2.3207746835396392e-09,
+        -5.915268275202834e-13
+      ],
+      "the_com_error_mm_max": 4.029402589367237e-09
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.135.step-1",
+      "the_sw_volume_mm3": 3975.725161804755,
+      "the_sw_com_mm": [
+        -40.834640488116605,
+        -103.44116854362714,
+        12.749999999999218
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_support_cartridge_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.255242179671768e-06,
+      "the_com_error_mm": [
+        -4.035527467749489e-09,
+        2.344819449717761e-09,
+        -7.762679388179095e-13
+      ],
+      "the_com_error_mm_max": 4.035527467749489e-09
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.145.step-1",
+      "the_sw_volume_mm3": 226.1946710584651,
+      "the_sw_com_mm": [
+        68.47606917325099,
+        22.249223594996,
+        0
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "fixed_root_dowel_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.684341886080802e-14,
+      "the_com_error_mm": [
+        -5.684341886080802e-14,
+        -2.0961010704922955e-13,
+        6.282577148569911e-17
+      ],
+      "the_com_error_mm_max": 2.0961010704922955e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.139.step-1",
+      "the_sw_volume_mm3": 34.871678454826885,
+      "the_sw_com_mm": [
+        -78.61791712671923,
+        81.62698360547734,
+        27.250000000000004
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_output_support_cartridge_screw_02_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.9760193481488386e-11,
+      "the_com_error_mm": [
+        2.0463630789890885e-12,
+        -1.1368683772161603e-13,
+        0.0
+      ],
+      "the_com_error_mm_max": 2.0463630789890885e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.143.step-1",
+      "the_sw_volume_mm3": 33827.6353104222,
+      "the_sw_com_mm": [
+        -68.49642082475609,
+        87.47063222001137,
+        -2.5124694354883537
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_support_land_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.9071892388165e-09,
+      "the_com_error_mm": [
+        6.66489086142974e-12,
+        -3.709033080667723e-12,
+        -3.1303848402330914e-12
+      ],
+      "the_com_error_mm_max": 6.66489086142974e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.140.step-1",
+      "the_sw_volume_mm3": 34.87167845485414,
+      "the_sw_com_mm": [
+        -31.38208287325872,
+        -108.89860522702064,
+        -1.7500000000000002
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_output_support_cartridge_screw_03_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 7.460698725481052e-12,
+      "the_com_error_mm": [
+        2.0044410575792426e-11,
+        7.844391802791506e-11,
+        2.220446049250313e-16
+      ],
+      "the_com_error_mm_max": 7.844391802791506e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.141.step-1",
+      "the_sw_volume_mm3": 34.87167845485414,
+      "the_sw_com_mm": [
+        -31.38208287325872,
+        -108.89860522702064,
+        27.249999999999996
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_output_support_cartridge_screw_03_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 7.460698725481052e-12,
+      "the_com_error_mm": [
+        2.0044410575792426e-11,
+        7.841549631848466e-11,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 7.841549631848466e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.138.step-1",
+      "the_sw_volume_mm3": 34.871678454826885,
+      "the_sw_com_mm": [
+        -78.61791712671923,
+        81.62698360547734,
+        -1.7500000000000002
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_output_support_cartridge_screw_02_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.9760193481488386e-11,
+      "the_com_error_mm": [
+        2.0463630789890885e-12,
+        -1.1368683772161603e-13,
+        -2.220446049250313e-16
+      ],
+      "the_com_error_mm_max": 2.0463630789890885e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.144.step-1",
+      "the_sw_volume_mm3": 33827.63531032302,
+      "the_sw_com_mm": [
+        -41.503579175216174,
+        -103.05495661248128,
+        -2.512469435491844
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_support_land_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -9.52641130425036e-08,
+      "the_com_error_mm": [
+        2.1159962670935784e-11,
+        8.022027486731531e-11,
+        -6.618705583605333e-12
+      ],
+      "the_com_error_mm_max": 8.022027486731531e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.148.step-1",
+      "the_sw_volume_mm3": 118307.07102270269,
+      "the_sw_com_mm": [
+        0.05816101651231063,
+        -0.0734874595158927,
+        -4.558130474904345
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "fixed_root_receiver",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.7058856457006186,
+      "the_com_error_mm": [
+        2.0349702646381418e-05,
+        -1.9810983096460455e-05,
+        -1.689937553184251e-05
+      ],
+      "the_com_error_mm_max": 2.0349702646381418e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.142.step-1",
+      "the_sw_volume_mm3": 33827.635310418285,
+      "the_sw_com_mm": [
+        109.99999999999999,
+        15.584324392546442,
+        -2.5124694354852353
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_output_support_land_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.4551915228366852e-11,
+      "the_com_error_mm": [
+        0.0,
+        1.7763568394002505e-15,
+        -7.549516567451064e-15
+      ],
+      "the_com_error_mm_max": 7.549516567451064e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.137.step-1",
+      "the_sw_volume_mm3": 34.8716784548467,
+      "the_sw_com_mm": [
+        110.00000000000001,
+        27.271621621621623,
+        27.25
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_output_support_cartridge_screw_01_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.1316282072803006e-14,
+      "the_com_error_mm": [
+        1.4210854715202004e-14,
+        7.105427357601002e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.146.step-1",
+      "the_sw_volume_mm3": 226.1946710584651,
+      "the_sw_com_mm": [
+        -64.15246974156001,
+        32.687315981247,
+        0
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "fixed_root_dowel_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.1368683772161603e-13,
+      "the_com_error_mm": [
+        2.4726887204451486e-12,
+        -3.694822225952521e-13,
+        6.282577148569913e-17
+      ],
+      "the_com_error_mm_max": 2.4726887204451486e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.158.step-1",
+      "the_sw_volume_mm3": 110429.3844483111,
+      "the_sw_com_mm": [
+        0.07107098526441497,
+        -0.2652405292473101,
+        -4.058150239944632
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "fixed_top_plate",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.6414570533670485e-05,
+      "the_com_error_mm": [
+        -1.517117265148471e-10,
+        2.2881130323781917e-10,
+        -1.8602381857135697e-09
+      ],
+      "the_com_error_mm_max": 1.8602381857135697e-09
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.147.step-1",
+      "the_sw_volume_mm3": 64250.39543994963,
+      "the_sw_com_mm": [
+        -1.9447927691519655,
+        7.271770070095453,
+        20.216689898632467
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "fixed_root_guard_hex",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.4585460778325796e-08,
+      "the_com_error_mm": [
+        1.9838131137817072e-11,
+        5.345945908175054e-12,
+        2.540190280342358e-12
+      ],
+      "the_com_error_mm_max": 1.9838131137817072e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.149.step-1",
+      "the_sw_volume_mm3": 4407.976558958375,
+      "the_sw_com_mm": [
+        110.17238325753723,
+        -29.000002437773556,
+        -28.952324628664655
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_shaft_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.007573993469122797,
+      "the_com_error_mm": [
+        1.3798838693901416e-06,
+        -2.7367651718179786e-06,
+        -1.0692873949835757e-05
+      ],
+      "the_com_error_mm_max": 1.0692873949835757e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.151.step-1",
+      "the_sw_volume_mm3": 4407.972860839912,
+      "the_sw_com_mm": [
+        -80.20092968120083,
+        -80.91208885862034,
+        -28.952329167097652
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_shaft_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.011085181820817525,
+      "the_com_error_mm": [
+        4.84705776671035e-06,
+        -1.1962293498868348e-05,
+        3.152701330932928e-05
+      ],
+      "the_com_error_mm_max": 3.152701330932928e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.152.step-1",
+      "the_sw_volume_mm3": 93.26603190344694,
+      "the_sw_com_mm": [
+        110,
+        -4.2127962661630786e-17,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_spool_drive_pin_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.263256414560601e-14,
+      "the_com_error_mm": [
+        0.0,
+        -1.1759700448951546e-16,
+        -1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 1.7763568394002505e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.156.step-1",
+      "the_sw_volume_mm3": 128.6796350905427,
+      "the_sw_com_mm": [
+        -58.63730669589136,
+        93.16279441628849,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_spool_retainer_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.95191443405929e-10,
+      "the_com_error_mm": [
+        3.289812866569264e-12,
+        1.9895196601282805e-13,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 3.289812866569264e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.157.step-1",
+      "the_sw_volume_mm3": 128.67963509054275,
+      "the_sw_com_mm": [
+        -51.36269330409917,
+        -97.36279441627923,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_spool_retainer_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.948788046021946e-10,
+      "the_com_error_mm": [
+        6.252776074688882e-12,
+        9.00968188943807e-12,
+        -1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 9.00968188943807e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.150.step-1",
+      "the_sw_volume_mm3": 4407.972860841146,
+      "the_sw_com_mm": [
+        -29.971459584231084,
+        109.91208694036449,
+        -28.95232916710303
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_shaft_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.009397021328368282,
+      "the_com_error_mm": [
+        -9.039697644652733e-06,
+        3.6138462604640154e-06,
+        -3.293644698842968e-05
+      ],
+      "the_com_error_mm_max": 3.293644698842968e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.153.step-1",
+      "the_sw_volume_mm3": 93.26603190344557,
+      "the_sw_com_mm": [
+        -55.00000000000005,
+        95.2627944162851,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_spool_drive_pin_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.4495071809506044e-12,
+      "the_com_error_mm": [
+        -8.526512829121202e-14,
+        -3.140598892059643e-12,
+        0.0
+      ],
+      "the_com_error_mm_max": 3.140598892059643e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.155.step-1",
+      "the_sw_volume_mm3": 128.67963509103794,
+      "the_sw_com_mm": [
+        110,
+        4.199999999999999,
+        12.75
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_spool_retainer_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.684341886080802e-14,
+      "the_com_error_mm": [
+        2.842170943040401e-14,
+        8.881784197001252e-16,
+        5.329070518200751e-15
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.154.step-1",
+      "the_sw_volume_mm3": 93.26603190330097,
+      "the_sw_com_mm": [
+        -54.99999999999577,
+        -95.26279441626744,
+        12.750000000000002
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_spool_drive_pin_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.460165321987006e-10,
+      "the_com_error_mm": [
+        4.277467269275803e-12,
+        2.0804691303055733e-11,
+        -1.7763568394002505e-15
+      ],
+      "the_com_error_mm_max": 2.0804691303055733e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.165.step-1",
+      "the_sw_volume_mm3": 127.9999999999999,
+      "the_sw_com_mm": [
+        92.75851616472501,
+        -33.99999999999999,
+        -136.59999999999997
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -9.947598300641403e-14,
+      "the_com_error_mm": [
+        0.0,
+        7.105427357601002e-15,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.169.step-1",
+      "the_sw_volume_mm3": 128.0000000000551,
+      "the_sw_com_mm": [
+        -21.264521372610073,
+        94.83123141600088,
+        -136.6
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.516653800441418e-11,
+      "the_com_error_mm": [
+        3.680611371237319e-12,
+        -4.831690603168681e-13,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 3.680611371237319e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.160.step-1",
+      "the_sw_volume_mm3": 1857.8090773012673,
+      "the_sw_com_mm": [
+        -55.00000063141196,
+        95.26279039580882,
+        12.750002585314196
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_wet_spool_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.009838166983399788,
+      "the_com_error_mm": [
+        -7.301757349864602e-07,
+        -2.556054610636238e-06,
+        1.3063549335612379e-06
+      ],
+      "the_com_error_mm_max": 2.556054610636238e-06
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.171.step-1",
+      "the_sw_volume_mm3": 127.99999999998619,
+      "the_sw_com_mm": [
+        -75.82412181103001,
+        -63.33123141599556,
+        -136.6
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.389821591146756e-11,
+      "the_com_error_mm": [
+        3.467448550509289e-12,
+        5.7767124417296145e-12,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.7767124417296145e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.168.step-1",
+      "the_sw_volume_mm3": 127.99999999992411,
+      "the_sw_com_mm": [
+        -16.934394353689008,
+        97.33123141599725,
+        -136.6
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -7.581490990560269e-11,
+      "the_com_error_mm": [
+        2.55440113505756e-12,
+        -4.092726157978177e-12,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 4.092726157978177e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.166.step-1",
+      "the_sw_volume_mm3": 128,
+      "the_sw_com_mm": [
+        92.758516164725,
+        -28.999999999999996,
+        -136.59999999999997
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        3.552713678800501e-15,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.159.step-1",
+      "the_sw_volume_mm3": 1857.8112066810916,
+      "the_sw_com_mm": [
+        109.99999937982957,
+        9.507155068782408e-08,
+        12.74999723103403
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_wet_spool_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.02368697168435574,
+      "the_com_error_mm": [
+        -6.201703399710823e-07,
+        -7.628763667685072e-06,
+        -6.147686294788457e-05
+      ],
+      "the_com_error_mm_max": 6.147686294788457e-05
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.161.step-1",
+      "the_sw_volume_mm3": 1857.8090773029037,
+      "the_sw_com_mm": [
+        -54.99999620245043,
+        -95.26279295286335,
+        12.750002585313734
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_wet_spool_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.009838072707452739,
+      "the_com_error_mm": [
+        2.5787396253917905e-06,
+        6.457191261688422e-07,
+        1.3064344450697263e-06
+      ],
+      "the_com_error_mm_max": 2.5787396253917905e-06
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1",
+      "the_sw_volume_mm3": 102747.13221365835,
+      "the_sw_com_mm": [
+        109.98518407581453,
+        -28.99999997246089,
+        -98.34644279851116
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "removable_motor_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -0.0016520306817255914,
+      "the_com_error_mm": [
+        1.5288436827631813e-07,
+        2.8022842712971396e-08,
+        -4.64197043470449e-07
+      ],
+      "the_com_error_mm_max": 4.64197043470449e-07
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1",
+      "the_sw_volume_mm3": 102747.13876711334,
+      "the_sw_com_mm": [
+        -29.877855177403394,
+        109.7499631346137,
+        -98.34644040950218
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "removable_motor_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.01774619153002277,
+      "the_com_error_mm": [
+        -2.7334753127661315e-08,
+        -4.693552710932636e-07,
+        7.867069399480897e-06
+      ],
+      "the_com_error_mm_max": 7.867069399480897e-06
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1",
+      "the_sw_volume_mm3": 102747.13876711468,
+      "the_sw_com_mm": [
+        -80.10732855027722,
+        -80.74996316152759,
+        -98.34644040950144
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "removable_motor_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.00669900061620865,
+      "the_com_error_mm": [
+        1.8235039078717818e-07,
+        1.5841231970625813e-07,
+        2.7561337532233665e-06
+      ],
+      "the_com_error_mm_max": 2.7561337532233665e-06
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.167.step-1",
+      "the_sw_volume_mm3": 128,
+      "the_sw_com_mm": [
+        92.758516164725,
+        -23.999999999999993,
+        -136.59999999999997
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        7.105427357601002e-15,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.170.step-1",
+      "the_sw_volume_mm3": 128.0000000000551,
+      "the_sw_com_mm": [
+        -25.59464839153007,
+        92.33123141600088,
+        -136.6
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.5209170568559784e-11,
+      "the_com_error_mm": [
+        5.879741138414829e-12,
+        -4.547473508864641e-13,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 5.879741138414829e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.81.step-1",
+      "the_sw_volume_mm3": 54578.94358670205,
+      "the_sw_com_mm": [
+        124.971295926317,
+        -72.14933956157691,
+        -5.567972957767759
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_cover_upper_panel_06",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.09313363594264956,
+      "the_com_error_mm": [
+        -2.2620980629994847e-05,
+        5.652418367674272e-05,
+        0.00010723751566299455
+      ],
+      "the_com_error_mm_max": 0.00010723751566299455
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.89.step-1",
+      "the_sw_volume_mm3": 1800.085466617147,
+      "the_sw_com_mm": [
+        -29.885263290249995,
+        109.76279441628,
+        -24.000000000000004
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_input_bearing_2_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -6.821210263296962e-13,
+      "the_com_error_mm": [
+        1.2612133559741778e-12,
+        -8.256506589532364e-12,
+        0.0
+      ],
+      "the_com_error_mm_max": 8.256506589532364e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.92.step-1",
+      "the_sw_volume_mm3": 2374.3843116566286,
+      "the_sw_com_mm": [
+        -29.885263290250002,
+        109.76279441628002,
+        -24.562499999999993
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_input_support_post_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        1.2505552149377763e-12,
+        -8.22808488010196e-12,
+        2.1316282072803006e-14
+      ],
+      "the_com_error_mm_max": 8.22808488010196e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.87.step-1",
+      "the_sw_volume_mm3": 1800.0854666171476,
+      "the_sw_com_mm": [
+        -80.11473670973999,
+        -80.76279441628,
+        -32
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_input_bearing_1_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        8.768097359279636e-12,
+        8.199663170671556e-12,
+        0.0
+      ],
+      "the_com_error_mm_max": 8.768097359279636e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.88.step-1",
+      "the_sw_volume_mm3": 1800.0854666171472,
+      "the_sw_com_mm": [
+        109.99999999999999,
+        -29.000000000000004,
+        -24
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_input_bearing_2_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.547473508864641e-13,
+      "the_com_error_mm": [
+        0.0,
+        0.0,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 3.552713678800501e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.90.step-1",
+      "the_sw_volume_mm3": 1800.085466617147,
+      "the_sw_com_mm": [
+        -80.11473670974001,
+        -80.76279441628002,
+        -24.000000000000004
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_input_bearing_2_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -6.821210263296962e-13,
+      "the_com_error_mm": [
+        8.739675649849232e-12,
+        8.185452315956354e-12,
+        -7.105427357601002e-15
+      ],
+      "the_com_error_mm_max": 8.739675649849232e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.91.step-1",
+      "the_sw_volume_mm3": 2374.3843116566295,
+      "the_sw_com_mm": [
+        110,
+        -29.000000000000004,
+        -24.562499999999993
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_input_support_post_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 9.094947017729282e-13,
+      "the_com_error_mm": [
+        0.0,
+        -7.105427357601002e-15,
+        2.1316282072803006e-14
+      ],
+      "the_com_error_mm_max": 2.1316282072803006e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.82.step-1",
+      "the_sw_volume_mm3": 87.96459430051428,
+      "the_sw_com_mm": [
+        86.06742803667301,
+        26.313453425046003,
+        -135.6
+      ],
+      "the_candidates": 2,
+      "the_cad_name": "fixed_drive_plate_dowel_socket_01",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.684341886080802e-14,
+      "the_com_error_mm": [
+        -1.5631940186722204e-13,
+        -3.161915174132446e-13,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.161915174132446e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.84.step-1",
+      "the_sw_volume_mm3": 4197.167785195962,
+      "the_sw_com_mm": [
+        -2.827310356766114e-14,
+        0,
+        -131.6
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "fixed_drive_plate_register_seat",
+      "the_matched": true,
+      "the_volume_error_mm3": -6.366462912410498e-12,
+      "the_com_error_mm": [
+        2.2135663488071346e-13,
+        6.028009484522823e-15,
+        -5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 2.2135663488071346e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.83.step-1",
+      "the_sw_volume_mm3": 87.96459430051428,
+      "the_sw_com_mm": [
+        -82.84543681072,
+        35.165801564035,
+        -135.6
+      ],
+      "the_candidates": 2,
+      "the_cad_name": "fixed_drive_plate_dowel_socket_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.842170943040401e-14,
+      "the_com_error_mm": [
+        -3.552713678800501e-13,
+        3.552713678800501e-13,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.552713678800501e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.85.step-1",
+      "the_sw_volume_mm3": 1800.0854666171476,
+      "the_sw_com_mm": [
+        110,
+        -29,
+        -32
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_input_bearing_1_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        1.4210854715202004e-14,
+        3.552713678800501e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.86.step-1",
+      "the_sw_volume_mm3": 1800.0854666171476,
+      "the_sw_com_mm": [
+        -29.88526329025,
+        109.76279441628002,
+        -32
+      ],
+      "the_candidates": 12,
+      "the_cad_name": "fixed_input_bearing_1_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        1.2576606422953773e-12,
+        -8.242295734817162e-12,
+        0.0
+      ],
+      "the_com_error_mm_max": 8.242295734817162e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-2",
+      "the_sw_volume_mm3": 251.08316559379216,
+      "the_sw_com_mm": [
+        -25.000000000000874,
+        133.5852388449944,
+        -84.00000000000021
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.800870894745458e-11,
+      "the_com_error_mm": [
+        -8.810729923425242e-13,
+        -8.355982572538778e-12,
+        -2.5579538487363607e-13
+      ],
+      "the_com_error_mm_max": 8.355982572538778e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.96.step-1",
+      "the_sw_volume_mm3": 106.02875205824789,
+      "the_sw_com_mm": [
+        -65.91192008767894,
+        -88.96279441627915,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_labyrinth_drive_side_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.077662651980063e-10,
+      "the_com_error_mm": [
+        5.030642569181509e-12,
+        9.066525308298878e-12,
+        0.0
+      ],
+      "the_com_error_mm_max": 9.066525308298878e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-2",
+      "the_sw_volume_mm3": 251.08316559373455,
+      "the_sw_com_mm": [
+        128.1881978281903,
+        45.142017085660974,
+        -83.99999999999989
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1596057447604835e-10,
+      "the_com_error_mm": [
+        -3.240074875066057e-12,
+        -2.0889956431346945e-12,
+        9.947598300641403e-14
+      ],
+      "the_com_error_mm_max": 3.240074875066057e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.98.step-1",
+      "the_sw_volume_mm3": 106.02875205824785,
+      "the_sw_com_mm": [
+        -65.91192008768148,
+        88.96279441628863,
+        12.749999999999998
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_labyrinth_outboard_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.077662651980063e-10,
+      "the_com_error_mm": [
+        2.4442670110147446e-12,
+        3.410605131648481e-13,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 2.4442670110147446e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-2",
+      "the_sw_volume_mm3": 251.08316559385597,
+      "the_sw_com_mm": [
+        25.000000000000004,
+        133.58523884499445,
+        -84
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.7980287238024175e-12,
+      "the_com_error_mm": [
+        3.552713678800501e-15,
+        -8.29913915367797e-12,
+        -4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 8.29913915367797e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.93.step-1",
+      "the_sw_volume_mm3": 2374.3843116566295,
+      "the_sw_com_mm": [
+        -80.11473670974,
+        -80.76279441628002,
+        -24.562499999999993
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "fixed_input_support_post_03",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.7284841053187847e-12,
+      "the_com_error_mm": [
+        8.810729923425242e-12,
+        8.171241461241152e-12,
+        1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 8.810729923425242e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.97.step-1",
+      "the_sw_volume_mm3": 106.02875205865564,
+      "the_sw_com_mm": [
+        110,
+        12.599999999999998,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_labyrinth_outboard_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.5631940186722204e-13,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        -3.552713678800501e-15,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.95.step-1",
+      "the_sw_volume_mm3": 106.02875205824937,
+      "the_sw_com_mm": [
+        -44.08807991230976,
+        101.56279441628163,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_labyrinth_drive_side_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.0610359519632766e-10,
+      "the_com_error_mm": [
+        6.288303211476887e-12,
+        -6.565414878423326e-12,
+        7.105427357601002e-15
+      ],
+      "the_com_error_mm_max": 6.565414878423326e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.99.step-1",
+      "the_sw_volume_mm3": 106.02875205824947,
+      "the_sw_com_mm": [
+        -44.0880799122916,
+        -101.56279441620914,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_labyrinth_outboard_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.0601833006803645e-10,
+      "the_com_error_mm": [
+        2.453504066579626e-11,
+        7.911182819952955e-11,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 7.911182819952955e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.94.step-1",
+      "the_sw_volume_mm3": 106.02875205865564,
+      "the_sw_com_mm": [
+        110,
+        -12.599999999999998,
+        12.75
+      ],
+      "the_candidates": 6,
+      "the_cad_name": "fixed_labyrinth_drive_side_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.5631940186722204e-13,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        3.552713678800501e-15,
+        -3.552713678800501e-15
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-2",
+      "the_sw_volume_mm3": 251.08316559393822,
+      "the_sw_com_mm": [
+        103.18818844047773,
+        88.4432816656912,
+        -84
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": 8.776623872108757e-11,
+      "the_com_error_mm": [
+        -3.581135388230905e-12,
+        -2.4158453015843406e-12,
+        -4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 3.581135388230905e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-2",
+      "the_sw_volume_mm3": 251.08316558979632,
+      "the_sw_com_mm": [
+        -103.18818844047537,
+        88.4432816656856,
+        -83.99999999999999
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -4.0542715851188404e-09,
+      "the_com_error_mm": [
+        5.9259264162392356e-12,
+        -8.01492205937393e-12,
+        -1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 8.01492205937393e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-2",
+      "the_sw_volume_mm3": 251.08316559269622,
+      "the_sw_com_mm": [
+        -128.18819782815535,
+        45.14201708564465,
+        -84.00000000000001
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.1543761502252892e-09,
+      "the_com_error_mm": [
+        3.8255620893323794e-11,
+        -1.8403056856186595e-11,
+        -4.263256414560601e-14
+      ],
+      "the_com_error_mm_max": 3.8255620893323794e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-2",
+      "the_sw_volume_mm3": 251.08316559249735,
+      "the_sw_com_mm": [
+        -128.18819782816888,
+        -45.142017085648234,
+        -84.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.3531575859815348e-09,
+      "the_com_error_mm": [
+        2.467004378559068e-11,
+        1.482902689531329e-11,
+        -2.1316282072803006e-13
+      ],
+      "the_com_error_mm_max": 2.467004378559068e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-2",
+      "the_sw_volume_mm3": 251.08316559276835,
+      "the_sw_com_mm": [
+        -103.18818844047198,
+        -88.4432816656783,
+        -84.0000000000002
+      ],
+      "the_candidates": 48,
+      "the_cad_name": "fixed_common_motor_chamber",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.0820997431437718e-09,
+      "the_com_error_mm": [
+        9.336531547887716e-12,
+        1.531930138298776e-11,
+        -2.4158453015843406e-13
+      ],
+      "the_com_error_mm_max": 1.531930138298776e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.177.step-1",
+      "the_sw_volume_mm3": 132707.10594242267,
+      "the_sw_com_mm": [
+        -0.00769305809105851,
+        -0.1467922929131723,
+        -138.39647617775046
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "removable_motor_plate",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.128661774098873e-08,
+      "the_com_error_mm": [
+        -2.737052771928372e-12,
+        1.6810580705239886e-11,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 1.6810580705239886e-11
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.182.step-1",
+      "the_sw_volume_mm3": 25608.456523224057,
+      "the_sw_com_mm": [
+        -31,
+        12.5,
+        -64.895
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "v24_21700_cell_3",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.637978807091713e-12,
+      "the_com_error_mm": [
+        -3.552713678800501e-15,
+        1.7763568394002505e-15,
+        -1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.179.step-1",
+      "the_sw_volume_mm3": 226.19467105846533,
+      "the_sw_com_mm": [
+        -82.84543681072,
+        35.165801564035,
+        -135.59999999999997
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "removable_plate_dowel_02",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.126388037344441e-13,
+      "the_com_error_mm": [
+        -3.552713678800501e-13,
+        3.623767952376511e-13,
+        8.526512829121202e-14
+      ],
+      "the_com_error_mm_max": 3.623767952376511e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.184.step-1",
+      "the_sw_volume_mm3": 40434.7502606104,
+      "the_sw_com_mm": [
+        -18.579476289302708,
+        1.8605797297327527e-14,
+        -71.82435805246767
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_4S_cell_carrier",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.0631781555712223e-09,
+      "the_com_error_mm": [
+        -2.2737367544323206e-12,
+        1.6238039949625197e-13,
+        1.6768808563938364e-12
+      ],
+      "the_com_error_mm_max": 2.2737367544323206e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.172.step-1",
+      "the_sw_volume_mm3": 127.99999999998624,
+      "the_sw_com_mm": [
+        -71.49399479211002,
+        -65.83123141599556,
+        -136.6
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.3841372492606752e-11,
+      "the_com_error_mm": [
+        1.2647660696529783e-12,
+        5.7838178690872155e-12,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 5.7838178690872155e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.173.step-1",
+      "the_sw_volume_mm3": 127.99999999970913,
+      "the_sw_com_mm": [
+        -67.1638677731844,
+        -68.3312314159945,
+        -136.60000000000002
+      ],
+      "the_candidates": 9,
+      "the_cad_name": "removable_motor_cradle_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -2.909530394390458e-10,
+      "the_com_error_mm": [
+        4.689582056016661e-12,
+        6.835421118012164e-12,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 6.835421118012164e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.175.step-1",
+      "the_sw_volume_mm3": 66.47610054995637,
+      "the_sw_com_mm": [
+        -29.885263290249927,
+        109.76279441628262,
+        -47.19999998845
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "removable_motor_cross_pin_02",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.637978807091713e-12,
+      "the_com_error_mm": [
+        1.3322676295501878e-12,
+        -5.6274984672199935e-12,
+        3.467448550509289e-12
+      ],
+      "the_com_error_mm_max": 5.6274984672199935e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.181.step-1",
+      "the_sw_volume_mm3": 25608.456523224057,
+      "the_sw_com_mm": [
+        -5.999999999999999,
+        -12.5,
+        -64.895
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "v24_21700_cell_2",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.637978807091713e-12,
+      "the_com_error_mm": [
+        1.7763568394002505e-15,
+        1.7763568394002505e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 1.7763568394002505e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.176.step-1",
+      "the_sw_volume_mm3": 66.47610054995634,
+      "the_sw_com_mm": [
+        -80.11473670974203,
+        -80.76279441628627,
+        -47.19999998845
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "removable_motor_cross_pin_03",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.666400516522117e-12,
+      "the_com_error_mm": [
+        6.721734280290548e-12,
+        1.9326762412674725e-12,
+        3.460343123151688e-12
+      ],
+      "the_com_error_mm_max": 6.721734280290548e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.178.step-1",
+      "the_sw_volume_mm3": 226.19467105846533,
+      "the_sw_com_mm": [
+        86.067428036673,
+        26.313453425046,
+        -135.59999999999997
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "removable_plate_dowel_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.5579538487363607e-13,
+      "the_com_error_mm": [
+        -1.9895196601282805e-13,
+        -3.126388037344441e-13,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 3.126388037344441e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.174.step-1",
+      "the_sw_volume_mm3": 66.47610054996002,
+      "the_sw_com_mm": [
+        110,
+        -29,
+        -47.19999998844999
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "removable_motor_cross_pin_01",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.4210854715202004e-14,
+      "the_com_error_mm": [
+        1.4210854715202004e-14,
+        -3.552713678800501e-15,
+        3.47455397786689e-12
+      ],
+      "the_com_error_mm_max": 3.47455397786689e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.180.step-1",
+      "the_sw_volume_mm3": 25608.456523224057,
+      "the_sw_com_mm": [
+        -31,
+        -12.5,
+        -64.895
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "v24_21700_cell_1",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.637978807091713e-12,
+      "the_com_error_mm": [
+        -3.552713678800501e-15,
+        -1.7763568394002505e-15,
+        -1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.183.step-1",
+      "the_sw_volume_mm3": 25608.456523224057,
+      "the_sw_com_mm": [
+        -5.999999999999999,
+        12.5,
+        -64.895
+      ],
+      "the_candidates": 4,
+      "the_cad_name": "v24_21700_cell_4",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        0.0,
+        0.0,
+        -1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.195.step-1",
+      "the_sw_volume_mm3": 8160.000000000008,
+      "the_sw_com_mm": [
+        -2.0274034621397717e-15,
+        -38,
+        -221.5
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_pd1002_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 8.185452315956354e-12,
+      "the_com_error_mm": [
+        -2.3114899419703265e-15,
+        0.0,
+        0.0
+      ],
+      "the_com_error_mm_max": 2.3114899419703265e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.185.step-1",
+      "the_sw_volume_mm3": 4352.000000000005,
+      "the_sw_com_mm": [
+        -1.5205525966048286e-15,
+        34.99999999999999,
+        -226
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_BMS_shelf",
+      "the_matched": true,
+      "the_volume_error_mm3": 4.547473508864641e-12,
+      "the_com_error_mm": [
+        -2.028316362278981e-15,
+        -7.105427357601002e-15,
+        -5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.188.step-1",
+      "the_sw_volume_mm3": 3600.0000000000036,
+      "the_sw_com_mm": [
+        0,
+        -36.99999999999999,
+        -226
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_PD1002_shelf",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.637978807091713e-12,
+      "the_com_error_mm": [
+        6.16790569236198e-17,
+        7.105427357601002e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 7.105427357601002e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.187.step-1",
+      "the_sw_volume_mm3": 1900.6635554218262,
+      "the_sw_com_mm": [
+        5.570639690794157e-16,
+        -75.5,
+        -202.00000000000003
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_M12_USB_C_outside_flange_proxy",
+      "the_matched": true,
+      "the_volume_error_mm3": 9.094947017729282e-13,
+      "the_com_error_mm": [
+        9.919371951066183e-16,
+        0.0,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.190.step-1",
+      "the_sw_volume_mm3": 18000.00000000002,
+      "the_sw_com_mm": [
+        2.2058149668080717e-15,
+        35,
+        -219
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_bms_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.8189894035458565e-11,
+      "the_com_error_mm": [
+        2.714667186427935e-15,
+        0.0,
+        0.0
+      ],
+      "the_com_error_mm_max": 2.714667186427935e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.192.step-1",
+      "the_sw_volume_mm3": 10799.999999999989,
+      "the_sw_com_mm": [
+        26.9412962962963,
+        0,
+        -142.1574074074074
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_controller_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": -7.275957614183426e-12,
+      "the_com_error_mm": [
+        0.0,
+        4.1645699234828106e-16,
+        1.1368683772161603e-13
+      ],
+      "the_com_error_mm_max": 1.1368683772161603e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.193.step-1",
+      "the_sw_volume_mm3": 1440.0000000000014,
+      "the_sw_com_mm": [
+        33.00000000000001,
+        -31.000000000000004,
+        -214.5
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_ideal_diode_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.3642420526593924e-12,
+      "the_com_error_mm": [
+        0.0,
+        -3.552713678800501e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 3.552713678800501e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.186.step-1",
+      "the_sw_volume_mm3": 2931.4829369177073,
+      "the_sw_com_mm": [
+        0,
+        -59.00000000000001,
+        -202
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_M12_USB_C_inside_stem_proxy",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.2737367544323206e-12,
+      "the_com_error_mm": [
+        5.184882047211001e-16,
+        -1.4210854715202004e-14,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.189.step-1",
+      "the_sw_volume_mm3": 12665.999999999996,
+      "the_sw_com_mm": [
+        9.423101215853464,
+        3.657201508208555e-15,
+        -155.59711037423023
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_UPS_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        -1.7763568394002505e-15,
+        4.125062428486404e-15,
+        8.526512829121202e-14
+      ],
+      "the_com_error_mm_max": 8.526512829121202e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.191.step-1",
+      "the_sw_volume_mm3": 533806.6539317949,
+      "the_sw_com_mm": [
+        0.0009080144261432561,
+        -0.022091271079509756,
+        -114.64572777835018
+      ],
+      "the_candidates": 0,
+      "the_matched": false
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.194.step-1",
+      "the_sw_volume_mm3": 1152.000000000001,
+      "the_sw_com_mm": [
+        33.00000000000001,
+        -30.000000000000004,
+        -218.00000000000003
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_ideal_diode_shelf",
+      "the_matched": true,
+      "the_volume_error_mm3": 1.1368683772161603e-12,
+      "the_com_error_mm": [
+        7.105427357601002e-15,
+        -3.552713678800501e-15,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.201.step-1",
+      "the_sw_volume_mm3": 198534.73487121984,
+      "the_sw_com_mm": [
+        -1.7594520225683362e-14,
+        -1.473665466397025e-14,
+        -233.96304679219196
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v25_bottom_lid_with_M28_recess",
+      "the_matched": true,
+      "the_volume_error_mm3": -8.469214662909508e-09,
+      "the_com_error_mm": [
+        -1.9900418857053894e-12,
+        3.5784872493497025e-15,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 1.9900418857053894e-12
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.196.step-1",
+      "the_sw_volume_mm3": 23440.00000000002,
+      "the_sw_com_mm": [
+        -38.69112627986348,
+        1.2986453302880287e-14,
+        -168.0870307167236
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_regulator_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.546585164964199e-11,
+      "the_com_error_mm": [
+        0.0,
+        1.1614475307125076e-14,
+        -5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.197.step-1",
+      "the_sw_volume_mm3": 312000.00000000006,
+      "the_sw_com_mm": [
+        -23.5,
+        0,
+        -153
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_regulator_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 5.820766091346741e-11,
+      "the_com_error_mm": [
+        0.0,
+        2.9150471210670777e-16,
+        0.0
+      ],
+      "the_com_error_mm_max": 2.9150471210670777e-16
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.198.step-1",
+      "the_sw_volume_mm3": 75000.00000000003,
+      "the_sw_com_mm": [
+        17.5,
+        0,
+        -148
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v24_ups_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 2.9103830456733704e-11,
+      "the_com_error_mm": [
+        0.0,
+        3.0316490059097607e-16,
+        0.0
+      ],
+      "the_com_error_mm_max": 3.0316490059097607e-16
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.203.step-1",
+      "the_sw_volume_mm3": 2391.999999999994,
+      "the_sw_com_mm": [
+        51,
+        6.999220567756383e-16,
+        -143
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v25_buck_5v_shelf",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.9117155615240335e-12,
+      "the_com_error_mm": [
+        7.105427357601002e-15,
+        6.41997377229978e-16,
+        -2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.200.step-1",
+      "the_sw_volume_mm3": 25025.216484338314,
+      "the_sw_com_mm": [
+        -2.283281128996687e-14,
+        0,
+        -226.32017306491676
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v25_M28_panel_socket_assembly",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.966285243630409e-10,
+      "the_com_error_mm": [
+        -5.399955544905342e-13,
+        -3.626646910204653e-14,
+        1.9895196601282805e-13
+      ],
+      "the_com_error_mm_max": 5.399955544905342e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.202.step-1",
+      "the_sw_volume_mm3": 5040.000000000006,
+      "the_sw_com_mm": [
+        46.49999999999999,
+        0,
+        -142.99999999999997
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v25_buck_5v_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 6.366462912410498e-12,
+      "the_com_error_mm": [
+        -7.105427357601002e-15,
+        1.6917684184764292e-17,
+        2.842170943040401e-14
+      ],
+      "the_com_error_mm_max": 2.842170943040401e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.199.step-1",
+      "the_sw_volume_mm3": 61153.849895697225,
+      "the_sw_com_mm": [
+        -5.691831624403666e-16,
+        0,
+        -280.75
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v25_M28_male_plug_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        -2.2348739860320806e-15,
+        7.382714020573726e-16,
+        -5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.204.step-1",
+      "the_sw_volume_mm3": 43159.999999999985,
+      "the_sw_com_mm": [
+        33,
+        -6.13294244710308e-16,
+        -136.49999999999997
+      ],
+      "the_candidates": 1,
+      "the_cad_name": "v27_STM32F407_controller_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 0.0,
+      "the_com_error_mm": [
+        -7.105427357601002e-15,
+        -7.502663383508093e-16,
+        5.684341886080802e-14
+      ],
+      "the_com_error_mm_max": 5.684341886080802e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.205.step-1",
+      "the_sw_volume_mm3": 2883.599999999993,
+      "the_sw_com_mm": [
+        57.749999999999986,
+        0,
+        -78.3
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "v30_C620_controller_01_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": -7.275957614183426e-12,
+      "the_com_error_mm": [
+        -7.105427357601002e-15,
+        -7.484649604214537e-17,
+        0.0
+      ],
+      "the_com_error_mm_max": 7.105427357601002e-15
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.209.step-1",
+      "the_sw_volume_mm3": 2883.60000000141,
+      "the_sw_com_mm": [
+        -28.87500000000096,
+        -50.01296706854618,
+        -78.3
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "v30_C620_controller_03_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": -3.637978807091713e-12,
+      "the_com_error_mm": [
+        2.7000623958883807e-13,
+        7.034373084024992e-13,
+        0.0
+      ],
+      "the_com_error_mm_max": 7.034373084024992e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.207.step-1",
+      "the_sw_volume_mm3": 2883.6000000001663,
+      "the_sw_com_mm": [
+        -28.874999999999357,
+        50.01296706855014,
+        -78.3
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "v30_C620_controller_02_backing",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.002220859751105e-12,
+      "the_com_error_mm": [
+        -4.334310688136611e-13,
+        6.252776074688882e-13,
+        0.0
+      ],
+      "the_com_error_mm_max": 6.252776074688882e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.206.step-1",
+      "the_sw_volume_mm3": 14656.980000000003,
+      "the_sw_com_mm": [
+        49.99999999999999,
+        0,
+        -78.3
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "v30_C620_controller_01_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": 3.637978807091713e-12,
+      "the_com_error_mm": [
+        -1.4210854715202004e-14,
+        1.4974515485184542e-16,
+        0.0
+      ],
+      "the_com_error_mm_max": 1.4210854715202004e-14
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.208.step-1",
+      "the_sw_volume_mm3": 14656.97999999576,
+      "the_sw_com_mm": [
+        -24.999999999995367,
+        43.30127018922088,
+        -78.3
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "v30_C620_controller_02_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": -1.8189894035458565e-12,
+      "the_com_error_mm": [
+        -3.588240815588506e-13,
+        -7.105427357601002e-15,
+        0.0
+      ],
+      "the_com_error_mm_max": 3.588240815588506e-13
+    },
+    {
+      "the_sw_name": "SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.210.step-1",
+      "the_sw_volume_mm3": 14656.979999994652,
+      "the_sw_com_mm": [
+        -24.99999999999561,
+        -43.30127018922006,
+        -78.30000000000001
+      ],
+      "the_candidates": 3,
+      "the_cad_name": "v30_C620_controller_03_envelope",
+      "the_matched": true,
+      "the_volume_error_mm3": -5.4569682106375694e-12,
+      "the_com_error_mm": [
+        -1.3500311979441904e-13,
+        2.6290081223123707e-13,
+        -1.4210854715202004e-14
+      ],
+      "the_com_error_mm_max": 2.6290081223123707e-13
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false
+}
