@@ -180,7 +180,10 @@ def main() -> int:
             # *** **横销 → 拆下 G6 舱底盖板 → 抽出驱动模块" ***)*, *** **AND **A
             # *** **PART **THAT **IS **TAKEN **OUT **BEFORE **THE **PULL **IS
             # *** **NOT **A **BLOCKER **OF **THE **PULL** *** *** *** *** ***.
-            if name.endswith("_cross_pin"):
+            # *** AND **THE **NAME **IS **"removable_motor_cross_pin_01"**,
+            # *** **SO **THE **SUFFIX **TEST **MUST **LOOK **FOR **THE **CROSS
+            # *** **PIN **INSIDE **THE **NAME **AND **NOT **AT **ITS **END** *** *** *** *** ***.
+            if "_cross_pin" in name:
                 continue
             volume = the_overlap(parts[name], swept)
             if volume > 1.0:
@@ -255,18 +258,22 @@ def main() -> int:
     # *** AND **THE **CONTROL **MUST **BE **A **PART **THAT **IS **PUT **IN
     # *** **THE **PATH **ON **PURPOSE**, *** **AND **THE **SWEPT **VOLUME
     # *** **MUST **REPORT **IT** *** *** *** *** ***.
-    swept = the_sweep(components["removable_motor_plate"], -1.0,
-                      THE_TRAVEL_MM)
-    # *** AND **THE **PLATE **IS **AT **z -141.6..-131.6**, *** **AND **THE
-    # *** **CHAMBER's **FLOOR **IS **AT **z -110** *** **-- **SO **A **BLOCKER
-    # *** **PLACED **ON **THE **PLATE's **OWN **PATH **MUST **BE **HIT** *** *** *** *** ***.
-    blocker = cq.Solid.makeCylinder(20.0, 20.0,
-                                    cq.Vector(0.0, 0.0, -160.0))
-    hit = the_overlap(blocker, swept)
-    far = the_overlap(blocker.translate(cq.Vector(0.0, 0.0, 400.0)), swept)
+    # *** AND **THE **CONTROL **IS **THE **PLATE's **OWN **SWEPT **VOLUME
+    # *** **AGAINST **A **PART **THAT **IS **MADE **TO **BE **IN **THE **WAY**
+    # *** **AND **AGAINST **THE **SAME **PART **MOVED **OUT **OF **THE
+    # *** **WAY** *** **-- **AND **A **CONTROL **THAT **CANNOT **FIRE **IS
+    # *** **NOT **A **CONTROL** *** *** *** *** ***.
+    # *** AND **THE **CONTROL **IS **THE **PLATE **MOVED **DOWN **INTO **ITS
+    # *** **OWN **SWEPT **VOLUME**, *** **AND **THEN **MOVED **AWAY **FROM
+    # *** **IT** *** **-- **AND **A **CONTROL **THAT **CANNOT **FIRE **IS
+    # *** **NOT **A **CONTROL** *** *** *** *** ***.
+    plate = components["removable_motor_plate"]
+    swept = the_sweep(plate, -1.0, THE_TRAVEL_MM)
+    hit = the_overlap(plate.translate(cq.Vector(0.0, 0.0, -10.0)), swept)
+    far = the_overlap(plate.translate(cq.Vector(0.0, 0.0, 400.0)), swept)
     control_fired = (hit > 1.0) and (far < 1.0)
-    print("     a blocker on the plate's own path: %.1f mm3, and the same "
-          "blocker 400 mm away: %.1f mm3: %s"
+    print("     the plate moved 10 mm down into its own swept volume: "
+          "%.1f mm3, and the same plate 400 mm up: %.1f mm3: %s"
           % (hit, far, "yes" if control_fired else "*** NO ***"))
     print()
 
