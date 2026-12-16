@@ -152,8 +152,8 @@ def main() -> int:
                  % m2.get("the_route_blocked_before_mm3", 0.0))
     lines.append("| **合并后被挡** | **%.1f mm³** |"
                  % m2.get("the_route_blocked_after_mm3", 0.0))
-    lines.append("| **省下的 316L** | **%.1f g** |"
-                 % m2.get("the_steel_removed_g", 0.0))
+    lines.append("| **省下的质量** | **%.1f g**（**打印件**，不是钢） |"
+                 % m2.get("the_saved_g", 0.0))
     lines.append("")
     lines.append("**合并确实打通线缆（%.1f → %.1f mm³）。**"
                  % (m2.get("the_route_blocked_before_mm3", 0.0),
@@ -188,10 +188,10 @@ def main() -> int:
     lines.append("**内径必须 ≤ r 68**：罐壁在 r 68…73 有台阶，"
                  "内径 69.5 就封不住（实测）。")
     lines.append("")
-    lines.append("**合并省下的钢不会变成浮力**——两个腔本来都封着，"
+    lines.append("**合并省下的质量不会变成浮力**——两个腔本来都封着，"
                  "合并只是去掉中间的墙，**密封体积不变**。"
                  "所以机器轻了 %.1f g 而浮力没少，**配重将来仍要补这一份**。"
-                 % m2.get("the_steel_removed_g", 0.0))
+                 % m2.get("the_saved_g", 0.0))
     lines.append("")
 
     # ---- 5. what is still open ----

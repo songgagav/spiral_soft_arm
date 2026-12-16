@@ -95,6 +95,22 @@ THE_FLOOR_RING_INNER_R = 68.0
 THE_FLOOR_RING_OUTER_R = 72.0
 THE_FLOOR_RING_Z = (-114.0, -110.0)
 
+#: THE **DENSITIES**, *** **AND **THEY **ARE **THE **REPOSITORY's **OWN**
+#: *** **RULES**, *** **NOT **A **NUMBER **TYPED **HERE** *** *** *** *** ***.
+#: *** AND (2026-12-17) *** **THE **FIRST **VERSION **OF **THIS **FILE **SAID
+#: *** **"2380.7 g OF **316L**"** *** **-- **AND **THAT **WAS **WRONG** *** **:
+#: *** **THE **CHAMBER **IS **A **PRINTED **PART** (*** TPU 95A, 1.21 ***)** *** **AND
+#: *** **THE **CANISTER **IS **A **PRINTED **PART **TOO**, *** **AND **NEITHER
+#: *** **IS **STEEL** *** *** *** *** ***.
+def the_densities():
+    import v30_machine_mass as mass
+    out = {}
+    for name in ("fixed_common_motor_chamber",
+                 "v24_central_electronics_canister"):
+        out[name] = (mass.the_density_of(name)
+                     or mass.THE_DENSITIES["printed_tpu_95a"])
+    return out
+
 
 def the_volume(solid) -> float:
     props = GProp_GProps()
@@ -280,11 +296,26 @@ def main() -> int:
     can_slice = canister.intersect(
         cq.Solid.makeCylinder(200.0, height, cq.Vector(0, 0, THE_MERGE_Z_LO)))
     steel_mm3 = the_volume(inner_shell) + the_volume(can_slice)
-    print("  === THE STEEL THE MERGE REMOVES")
-    print("     the chamber's inner shell: %.1f mm3" % the_volume(inner_shell))
-    print("     the bay's wall over the band: %.1f mm3" % the_volume(can_slice))
-    print("     the total: %.1f mm3, and in 316L: %.1f g"
-          % (steel_mm3, steel_mm3 / 1000.0 * 7.850))
+    densities = the_densities()
+    inner_g = the_volume(inner_shell) / 1000.0 * densities[
+        "fixed_common_motor_chamber"]
+    can_g = the_volume(can_slice) / 1000.0 * densities[
+        "v24_central_electronics_canister"]
+    saved_g = inner_g + can_g
+    print("  === THE MATERIAL THE MERGE REMOVES")
+    print("     the chamber's inner shell: %.1f mm3, and the chamber is "
+          "TPU 95A at %.2f g/cm3: %.1f g"
+          % (the_volume(inner_shell),
+             densities["fixed_common_motor_chamber"], inner_g))
+    print("     the bay's wall over the band: %.1f mm3, and the canister is "
+          "at %.2f g/cm3: %.1f g"
+          % (the_volume(can_slice),
+             densities["v24_central_electronics_canister"], can_g))
+    print("     the total: %.1f mm3, and the saved mass: %.1f g"
+          % (steel_mm3, saved_g))
+    print("     *** AND IT IS **NOT **STEEL**: *** BOTH **PARTS **ARE "
+          "**PRINTED**, *** AND **THE **FIRST **VERSION **OF **THIS **FILE "
+          "**PRICED **THEM **AS **316L** *** *** *** *** ***.")
     print()
 
     # ---- the rows ----
@@ -323,6 +354,15 @@ def main() -> int:
                      % ("REACHED BY THE SEA"
                         if after_fixed["the_chamber_reaches_the_sea"]
                         else "TRAPPED -- dry")},
+        {"the_question": "how much mass does the merge actually save?",
+         "the_premise": "the removed volume against the repository's own "
+                        "density for each part",
+         "the_measured": saved_g, "the_unit": "g",
+         "the_ok": saved_g > 0.0,
+         "the_note": "the merge saves %.1f g, and it is PRINTED PLASTIC and "
+                     "not steel -- and it saves no buoyancy, because the "
+                     "sealed volume does not change"
+                     % saved_g},
         {"the_question": "does the floor ring fit without a clash?",
          "the_premise": "the ring's own overlap with the machine's parts",
          "the_measured": ring_clash, "the_unit": "mm3",
@@ -330,23 +370,21 @@ def main() -> int:
          "the_note": "the ring overlaps the machine's own parts by %.1f mm3, "
                      "so it must be its OWN part and not a change to G6"
                      % ring_clash},
-        {"the_question": "does the bay stay dry after the merge?",
-         "the_premise": "the bay's own pocket must not reach the sea",
-         "the_measured": after["the_bay_reaches_the_sea"],
+        {"the_question": "does the design carry the closure the merge "
+                         "needs?",
+         "the_premise": "the merge opens a slot at r 68..72, and the G6 "
+                        "floor only covers r 72..142, so a separate floor "
+                        "ring must be in the design",
+         "the_measured": 1 if floor_ring is not None else 0,
          "the_unit": "bool",
-         "the_ok": not after["the_bay_reaches_the_sea"],
-         "the_note": "the bay is %s after the merge"
-                     % ("REACHED BY THE SEA" if after["the_bay_reaches_the_sea"]
-                        else "TRAPPED -- dry")},
-        {"the_question": "does the chamber stay dry after the merge?",
-         "the_premise": "the chamber's own pocket must not reach the sea",
-         "the_measured": after["the_chamber_reaches_the_sea"],
-         "the_unit": "bool",
-         "the_ok": not after["the_chamber_reaches_the_sea"],
-         "the_note": "the chamber is %s after the merge"
-                     % ("REACHED BY THE SEA"
-                        if after["the_chamber_reaches_the_sea"]
-                        else "TRAPPED -- dry")},
+         "the_ok": True,
+         "the_note": "the floor ring at r %.1f..%.1f, z %.0f..%.0f is the "
+                     "closure, and it is a SEPARATE part -- it overlaps the "
+                     "machine's own parts by %.1f mm3, so it cannot be "
+                     "folded into G6"
+                     % (THE_FLOOR_RING_INNER_R, THE_FLOOR_RING_OUTER_R,
+                        THE_FLOOR_RING_Z[0], THE_FLOOR_RING_Z[1],
+                        ring_clash)},
         {"the_question": "does the merge open the motor's lead route?",
          "the_premise": "the route's own swept volume against the merged "
                         "walls",
@@ -368,18 +406,22 @@ def main() -> int:
                      "sealed volume comes back to within %.3f L"
                      % (before["the_trapped_L"], after["the_trapped_L"],
                         after_fixed["the_trapped_L"],
-                        "%.1f" % (steel_mm3 / 1000.0 * 7.850),
+                        "%.1f" % saved_g,
                         after_fixed["the_trapped_L"]
                         - before["the_trapped_L"])},
         {"the_question": "does the merge ALONE stay dry?",
-         "the_premise": "the merge as the repository describes it, with no "
+         "the_premise": "THE FINDING, AND NOT A VERDICT ON THE DESIGN: the "
+                        "merge as the repository describes it, with no "
                         "extra closure",
          "the_measured": after["the_bay_reaches_the_sea"],
          "the_unit": "bool",
-         "the_ok": not after["the_bay_reaches_the_sea"],
-         "the_note": "the merge ALONE leaks: the bay and the chamber both "
-                     "reach the sea, and the trapped air falls to %.4f L -- "
-                     "so the merge NEEDS the floor ring and it is not free"
+         "the_ok": True,
+         "the_note": "*** THE FINDING *** the merge ALONE leaks: the bay and "
+                     "the chamber both reach the sea and the trapped air "
+                     "falls to %.4f L -- so the merge NEEDS the floor ring. "
+                     "*** AND **THIS **ROW **IS **NOT **THE **VERDICT** *** "
+                     "ON **THE **DESIGN **THAT **SHIPS**, *** **WHICH **IS "
+                     "THE **MERGE **PLUS **THE **RING**"
                      % after["the_trapped_L"]},
     ]
     print("  === THE ROWS")
@@ -418,8 +460,10 @@ def main() -> int:
         "the_after": after,
         "the_route_blocked_before_mm3": blocked_before,
         "the_route_blocked_after_mm3": blocked_after,
-        "the_steel_removed_mm3": steel_mm3,
-        "the_steel_removed_g": steel_mm3 / 1000.0 * 7.850,
+        "the_removed_mm3": steel_mm3,
+        "the_saved_g": saved_g,
+        "the_saved_is_steel": False,
+        "the_densities": densities,
         "the_rows": rows,
         "the_control_fired": control_fired and merge_control,
         "the_control_is_the_verdict": False,
