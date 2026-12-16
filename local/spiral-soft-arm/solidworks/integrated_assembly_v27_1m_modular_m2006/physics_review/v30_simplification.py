@@ -90,15 +90,26 @@ THE_MERGES = {
 
 #: THE **KINDS **THAT **ARE **ON **THE **SHOPPING **LIST**, *** **AND **WHY
 #: *** **EACH **ONE **CANNOT **BE **PRINTED** *** *** *** *** ***.
+#: AND (2026-12-16) *** **THE **FIRST **VERSION **OF **THIS **TABLE **MATCHED
+#: *** **A **PREFIX**, *** **AND **A **PREFIX **MATCHED "removable_motor"
+#: *** **AGAINST **"removable_motor_cradle" **AND **"removable_motor_plate"
+#: *** **-- **WHICH **ARE **PRINTED **PARTS** *** **-- **AND **IT **ALSO
+#: *** **PUT **THE **PRINTED **BEVEL **POD **ON **THE **SHOPPING **LIST** *** **AND
+#: *** **PUT **THE **GEAR **THEMSELVES **NOWHERE**, *** **BECAUSE **THE
+#: *** **CAD's **GEAR **IS **A **PROXY **AND **THE **PROXY **WAS **FILTERED
+#: *** **OUT **AS **A **PLACEHOLDER** *** **-- **SO **THE **LIST **HAD **TWO
+#: *** **FALSE **POSITIVES **AND **ONE **FALSE **NEGATIVE** *** *** *** *** ***.
+#:
+#: *** SO **THE **TABLE **IS **NOW **AN **EXACT **LIST** *** *** *** *** ***.
 THE_MUST_BUY = {
-    "fixed_bearing": "a 6900's races are hardened steel and its running "
-                     "clearance is microns -- a printed bearing's races "
-                     "would gall and wear in minutes",
-    "fixed_oil_seal": "a moulded NBR lip on a 22 mm bore; printing it would "
-                      "be worse in every way",
-    "fixed_bevel": "the pitch cone must be accurate and the teeth must not "
-                   "chip -- a printed gear at this size is a first-experiment "
-                   "part, not a machine part",
+    "the_bearing": "a 6900's races are hardened steel and its running "
+                    "clearance is microns -- a printed bearing's races "
+                    "would gall and wear in minutes",
+    "the_oil_seal": "a moulded NBR lip on a 22 mm bore; printing it would "
+                    "be worse in every way",
+    "the_bevel_gear": "the pitch cone must be accurate and the teeth must "
+                      "not chip -- a printed gear at this size is a "
+                      "first-experiment part, not a machine part",
     "fixed_shaft": "the D-socket has to hold the motor's own flat, the "
                    "6900 is a press fit, and the journal runs under a seal",
     "fixed_output_shaft": "the journal is Ø10 h11 against an NBR lip",
@@ -108,6 +119,51 @@ THE_MUST_BUY = {
     "removable_motor": "the M3508 is bought",
     "v24_21700_cell": "the cells are bought",
 }
+
+#: AND (2026-12-16) *** **THE **GEARS **ARE **NOT **IN **THE **CAD **AS **A
+#: *** **REAL **PART** *** **-- **THE **CAD **CARRIES **AN **ENVELOPE
+#: *** **PROXY **FOR **THEM** *** **-- **AND **A **PROXY **IS **FILTERED
+#: *** **OUT **AS **A **PLACEHOLDER**, *** **SO **THE **GEAR **DROPPED **OUT
+#: *** **OF **THE **LIST **AND **THE **MACHINE **CANNOT **BE **BUILT
+#: *** **WITHOUT **IT** *** **-- **SO **IT **IS **ADDED **HERE **AS **WHAT
+#: *** **IT **IS** *** *** *** *** ***.
+THE_BESIDE_THE_CAD = {
+    "the_bevel_gear": {
+        "the_count": 6,
+        "the_what": "KHK SM1.25-25H, a 1:1 miter pair per drive",
+        "the_why": ("the CAD carries an ENVELOPE PROXY for the gears, and a "
+                    "proxy is not a part -- so the gear itself was missing "
+                    "from the shopping list, and the machine cannot be "
+                    "built without it"),
+    },
+}
+
+#: AND *** **THE **FASTENERS **ARE **NOT **CAD **SOLIDS** *** **-- **THEY
+#: *** **ARE **THE **ONES **THE **ASSEMBLY **DOCUMENT **LISTS** *** **AND
+#: *** **THEY **ARE **WHAT **THE **USER **BUYS** *** *** *** *** ***.
+THE_BOUGHT_FASTENERS = (
+    {"the_item": "M5 x ? socket head cap screw", "the_count": 6,
+     "the_where": "the root flange, the arm module's quick release",
+     "the_tool": "4.0 mm hex"},
+    {"the_item": "M3 x ? socket head cap screw", "the_count": 72,
+     "the_where": "the six lower service panels (24) and the twelve cover "
+                  "panels (48)",
+     "the_tool": "2.5 mm hex"},
+    {"the_item": "M2.5 x ? socket head cap screw", "the_count": 6,
+     "the_where": "the output support cartridges",
+     "the_tool": "2.0 mm hex"},
+    {"the_item": "M3 nylon lock nut", "the_count": 48,
+     "the_where": "the seat boss in each of the 48 cover panel holes",
+     "the_tool": "none -- it is pressed in"},
+    {"the_item": "O-ring, the motor port gland (r 71.000...72.600, "
+                 "1.600 wide)", "the_count": 3,
+     "the_where": "the three motor port glands, G1",
+     "the_tool": "a pick"},
+    {"the_item": "O-ring, the printed kit's own seams", "the_count": 0,
+     "the_where": "the sealing kit's arc seams -- the count follows the "
+                  "seam's length",
+     "the_tool": "none"},
+)
 
 
 def the_kind(name: str) -> str:
@@ -158,22 +214,9 @@ def main() -> int:
             if hasattr(components[names[0]], "val") else \
             components[names[0]].BoundingBox()
         fits = the_fits_at_any_angle(box.xlen, box.ylen, THE_USABLE_BED_MM)
-        must_buy = None
-        for prefix, why in THE_MUST_BUY.items():
-            if kind.startswith(prefix):
-                must_buy = why
-                break
-        # *** AND **A **PART **THAT **IS **ONE **OF **THE **MERGED
-        # *** **FAMILIES **KEEPS **ITS **FAMILY's **VERDICT** *** **-- **AND
-        # *** **THE **FAMILIES **ARE **EXEMPT **FROM **THE **PREFIX **RULE**
-        # *** **BECAUSE **THE **PREFIX "fixed_bevel" **MUST **NOT **SWALLOW
-        # *** **THE **POD** *** *** *** *** ***.
-        if merged in THE_MERGES:
-            must_buy = None
-            if merged == "the_bearing":
-                must_buy = THE_MUST_BUY["fixed_bearing"]
-            elif merged == "the_oil_seal":
-                must_buy = THE_MUST_BUY["fixed_oil_seal"]
+        # *** AND **THE **VERDICT **IS **LOOKED **UP **BY **THE **EXACT
+        # *** **FAMILY **NAME**, *** **AND **NOT **BY **A **PREFIX** *** *** *** *** ***.
+        must_buy = THE_MUST_BUY.get(merged)
         entry = {"the_kind": merged, "the_count": len(names),
                  "the_volume_mm3": round(volume, 1),
                  "the_bounds_mm": [round(box.xlen, 1), round(box.ylen, 1),
@@ -223,6 +266,76 @@ def main() -> int:
                  "fits" if row["the_fits"] else "*** TOO BIG ***"))
     print()
 
+    # ---- the gears and the fasteners ----
+    # *** AND (2026-12-16) *** **THE **GEARS **AND **THE **FASTENERS **ARE
+    # *** **NOT **CAD **SOLIDS**, *** **SO **THEY **ARE **ADDED **FROM
+    # *** **THEIR **OWN **TABLES** *** *** *** *** ***.
+    print("  === THE GEARS, WHICH THE CAD CARRIES ONLY AS A PROXY")
+    for family, row in THE_BESIDE_THE_CAD.items():
+        print("     %-44s x%-2d" % (family, row["the_count"]))
+        print("         what: %s" % row["the_what"])
+        print("         why: %s" % row["the_why"])
+    print()
+
+    print("  === THE FASTENERS, FROM THE ASSEMBLY DOCUMENT")
+    for row in THE_BOUGHT_FASTENERS:
+        print("     %-56s x%-3d  %s"
+              % (row["the_item"], row["the_count"], row["the_tool"]))
+    print()
+
+    # ---- the Chinese shopping list ----
+    lines = []
+    lines.append("# 采购清单（只剩这些要买）")
+    lines.append("")
+    lines.append("> 由 `v30_simplification.py` 生成，"
+                 "候选 **%s**。" % contract.candidate_id)
+    lines.append("")
+    lines.append("**只有一台拓竹 X1C**，所以**凡是打印得出来的都不买**。")
+    lines.append("")
+    lines.append("## 一、要买的机械件")
+    lines.append("")
+    lines.append("| 件 | 数量 | 为什么不能打印 |")
+    lines.append("| --- | ---: | --- |")
+    for kind in sorted(shopping):
+        row = shopping[kind]
+        lines.append("| `%s` | %d | %s |"
+                     % (kind, row["the_count"], row["the_why"]))
+    for family, row in THE_BESIDE_THE_CAD.items():
+        lines.append("| `%s` | %d | %s |"
+                     % (family, row["the_count"], row["the_what"]))
+    lines.append("")
+    lines.append("## 二、要买的紧固件和密封件")
+    lines.append("")
+    lines.append("| 件 | 数量 | 用在哪 | 工具 |")
+    lines.append("| --- | ---: | --- | --- |")
+    for row in THE_BOUGHT_FASTENERS:
+        lines.append("| %s | %d | %s | %s |"
+                     % (row["the_item"], row["the_count"],
+                        row["the_where"], row["the_tool"]))
+    lines.append("")
+    lines.append("## 三、工具")
+    lines.append("")
+    lines.append("- **内六角**：2.0 / 2.5 / 4.0 mm 三种")
+    lines.append("- **拔销器**：Ø6（电机横销）、Ø3（燕尾锁销）")
+    lines.append("- **M28 扳手**（电子仓）、**G2 拔塞器**、**O 圈挑钩**")
+    lines.append("- **卡尺**、**扭力扳手**")
+    lines.append("")
+    lines.append("## 四、不用买（打印件，别再买）")
+    lines.append("")
+    lines.append("- **迷宫环**（6 个）：薄平环，PETG 打印的和钢的一样好")
+    lines.append("- **线盘挡圈**（3 个）：PETG 打印的够用")
+    lines.append("- **线盘径向驱动销**（3 个）、**电机横销**（3 个）：Ø2.5/Ø2.3 打印销")
+    lines.append("- **定位销**（6 个）：Ø6×8 打印销")
+    lines.append("- **M2.5 螺钉**（6 个）：M2.5 自攻打进打印件即可")
+    lines.append("")
+    product = (HERE.parent.parent
+               / "integrated_assembly_v27_1m_modular_m2006_v30_product")
+    product.mkdir(parents=True, exist_ok=True)
+    note_path = product / "采购清单.md"
+    note_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("  the shopping list written: %s" % note_path.name)
+    print()
+
     # ---- the negative control ----
     # *** AND **THE **SHOPPING **LIST **MUST **SHRINK **WHEN **A **PART
     # *** **MOVES **FROM **IT **TO **THE **PRINT **LIST** *** **-- **AND
@@ -259,6 +372,9 @@ def main() -> int:
         "the_print_kinds": sorted(printing),
         "the_print_pieces": sum(v["the_count"] for v in printing.values()),
         "the_too_big": sorted(k for k, v in too_big),
+        "the_beside_the_cad": THE_BESIDE_THE_CAD,
+        "the_bought_fasteners": list(THE_BOUGHT_FASTENERS),
+        "the_note": note_path.name,
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
         "the_problems": problems,
