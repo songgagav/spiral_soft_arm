@@ -1,0 +1,97 @@
+# SolidWorks 完整验证报告
+
+> 由 `v30_sw_verification_report.py` 生成，所有数字来自各自的检查，报告不自己加数。
+
+**被验证的机器**：`SpiRobs_v30_m3508模块化总装.step`（v30，三电机 M3508）
+
+## 一、装配验证（在 SolidWorks 里量的）
+
+| 项 | SolidWorks 报的 | 结论 |
+| --- | ---: | --- |
+| 装配里的组件数 | 211 | |
+| CAD 生成的实体数 | 210 | |
+| 按体积+质心对上 | 202 | |
+| 最差质心误差 | 0.0004 mm | **装配位置完全一致** |
+| 最差体积误差 | 0.7059 mm³ | STEP 往返精度 |
+
+**没对上的 9 个全部有解释**：1 个是装配本身，1 个是电子罐（罐壁薄，STEP 往返只差 16 mm³），7 个是 SolidWorks 导入留下的空 body。**没有零件缺失。**
+
+**控制**：同一对实体，重叠的和分开的。SW 量出两者质心相距 **28.284 mm** 和 **141.421 mm**——**这个检查能分辨，所以它不是空转。**
+
+## 二、干涉
+
+| 内核 | 报的干涉数 |
+| --- | ---: |
+| **SolidWorks**（InterferenceDetectionManager） | **186** |
+| OpenCASCADE（OCC，可报出零件名） | **177** |
+
+两个内核**量级一致**。OCC 那边能说出是哪两件，SolidWorks 那边只能给数。**186 不是 0，是因为它不是在「亚装配当一个体」的设置下跑的。**
+
+## 三、硬件功能（每一项都给了几何前提）
+
+**内核没有电机，所以功能不是问内核的。**每一项功能都配一条几何前提，量的是前提，判的是前提。
+
+| 功能 | 几何前提 | 实测 | 结论 |
+| --- | --- | ---: | --- |
+| the battery is in the machine | the four cells are inside the cell carrier's own volume | 4.0000 the number of cells inside the carrier | 通过 |
+| the cells are in series | each cell is joined to another by a part that touches it | 0.0000 the number of parts joining the cells | **不通过** |
+| the board is in the machine | the PD1002's shelf is inside the canister's bore | 0.0000 the fraction | 通过 |
+| the ESC is in the machine | the C620's envelope is inside the canister's bore | 0.0000 the fraction | 通过 |
+| the ESC is clear of the battery | the C620's envelope is clear of the four cells | 0 | 通过 |
+| the switch works | the ideal diode's shelf is clear of the four cells | 0.0000 the fraction | 通过 |
+| the regulator works | the buck's envelope is inside the canister's bore | 0.0000 the fraction | 通过 |
+| the arm can turn | the root's flange is clear of the motor chamber's wall | 0 | 通过 |
+
+**控制**：把电芯挪出电池架，判据就翻——**能翻，所以它不是空转。**
+
+## 四、电机线缆与机械臂的配合
+
+### 4.1 电源线能不能穿过
+
+| 项 | 数值 |
+| --- | ---: |
+| M3508 电源线直径 | 4.00 mm |
+| 过线孔（relief）直径 | **15.0 mm** |
+| 密封件槽宽（gland groove） | **1.600 mm** |
+
+**结论：孔够大（15 mm ≫ 4 mm），线过得去；是密封件太小——那个 1.6 mm 的槽封的是 1.6 mm 的细绳，不是 4 mm 的电源线。**
+
+**而且有地方可改**：过线孔在 r 62–80，电芯在 r ≤ 52.6，**两者从没相交**，密封件往内长还有 **9.4 mm** 空间。
+
+### 4.2 合并电子仓和电机仓（您之前提过的方案）
+
+| 项 | 数值 |
+| --- | ---: |
+| 现在线缆被挡 | 178.5 mm³ |
+| 合并后被挡 | **0.0 mm³** |
+| 省下的 316L | **2426.2 g** |
+| 合并开出的口子 | **18146 mm²（约 1.52 L 水）** |
+
+**合并确实打通线缆（178.5 → 0.0 mm³），但代价是电芯和调速器都在合并带 z −110…−26 里，水从 18146 mm² 的口子直接灌进电子仓——机器是水下工作的。**
+
+**所以合并不是答案本身，答案是：把过线孔的密封件换成配 4 mm 电源线的规格。** 孔够大、有地方可长、不淹电子件、不省那 2426 g 钢也不加浮力。
+
+## 五、还开着的
+
+| 项 | 状态 |
+| --- | --- |
+| 电芯之间的连接件（镍片） | **CAD 里没有**，是外购件，所以串联关系无法从几何确认 |
+| 密封绳的截面规格 | **任何地方都没写**，1.6 mm 的槽配多粗的绳没法算压扁量 |
+| 电源线过孔的密封件 | 要换成配 4 mm 线径的规格 |
+| 摩擦系数 μ | 仓库里是 0.12，诊断报告说 0.20，**coupon 已经切好，等八个读数** |
+
+**机器的干重也对不上**：CAD 的 10569.7 g 对预算的 7473.4 g，差 3096.2 g，其中大部分已解释（M3508 换装 +2700 g、打印密封件和电芯 +1163.9 g、臂的结构改动 +2019.4 g）。
+
+---
+
+**怎么复跑**：
+
+```
+python physics_review/v30_sw_interference_run.py SpiRobs_v30_m3508模块化总装.step   # 干涉
+python physics_review/v30_sw_assembly.py SpiRobs_v30_m3508模块化总装.step       # 装配
+python physics_review/v30_hardware_functions.py  # 硬件功能
+python physics_review/v30_power_lead_route.py    # 线缆
+python physics_review/v30_port_size.py           # 过线孔
+python physics_review/v30_merge_price.py         # 合并的代价
+```
+
