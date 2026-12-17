@@ -197,7 +197,29 @@ def main() -> int:
     lines.append("")
 
     # ---- 5. what is still open ----
-    lines.append("## 五、还开着的")
+    lines.append("## 五、模块化（F12）")
+    lines.append("")
+    wd = the_load("v30_motor_module_withdrawal.json")
+    if wd:
+        lines.append("| 项 | 实测 |")
+        lines.append("| --- | ---: |")
+        lines.append("| 驱动模块 −Z 抽 280 mm 的阻挡（合并后） | **%d 个零件** |"
+                     % len(wd.get("the_hits", {}).get(
+                         "after / the drive module alone", [])))
+        lines.append("| 电调自己向下走的阻挡 | **%d 个零件** |"
+                     % len(wd.get("the_hits", {}).get(
+                         "after / the ESC alone", [])))
+        lines.append("")
+        lines.append("**驱动模块抽出来是通的**（那三个横销按工艺文档**先拔掉**，"
+                     "不算阻挡），**合并不影响它**。")
+        lines.append("")
+        lines.append("**但电调在 r 39…59（罐内），电机在 r 113.8（罐外）——"
+                     "「电调随电机一起换」不可能靠一起往下抽实现。**")
+        lines.append("按您的决定（F16），电调改装到**电子仓与电机仓的连接通道**"
+                     "r 72…90，那一圈有 **768584.6 mm³** 空着。")
+        lines.append("")
+
+    lines.append("## 六、还开着的")
     lines.append("")
     lines.append("| 项 | 状态 |")
     lines.append("| --- | --- |")
