@@ -721,6 +721,28 @@ def the_v30_machine_contract(base=None):
             "the_material_is": "printed TPU 95A at 1.21 g/cm3",
             "the_measured_by": "physics_review/v30_esc_placement.py",
         },
+        # *** AND (2026-12-17) *** **THE **ESC **MOVES **OUT **OF **THE **BAY
+        # *** **INTO **THE **CHANNEL**, *** **AND **SO **ITS **BACKING **IS **A
+        # *** **NEW **PART**, *** **AND **THE **OLD **ONE **STAYS **IN **THE
+        # *** **BAY** *** *** *** *** ***.
+        "the_esc_mount": {
+            "the_esc_envelope_mm": [11.5, 25.8, 49.4],
+            # *** AND (2026-12-17) *** **THE **PLACE **IS **MEASURED**, *** **AND
+            # *** **IT **IS **r 81** *** **AND **IT **IS **THE **FIRST **OF **92
+            # *** **CLEAN **PLACES **THAT **CAN **BE **WITHDRAWN** *** *** *** *** ***.
+            "the_esc_centre_radius_mm": 81.0,
+            "the_esc_z_mm": -103.0,
+            "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
+            "the_clean_places_found": 92,
+            "the_places_scanned": 190,
+            "the_clash_mm3": 0.0,
+            "the_esc_is_a_new_part": True,
+            "the_old_backing_stays_in_the_bay": True,
+            "the_new_backing_is_not_in_the_cad_yet": True,
+            "the_withdrawal_direction": "-Z, with the motor module",
+            "the_withdrawal_travel_mm": 280.0,
+            "the_measured_by": "physics_review/v30_esc_placement.py",
+        },
     }
     return c
 

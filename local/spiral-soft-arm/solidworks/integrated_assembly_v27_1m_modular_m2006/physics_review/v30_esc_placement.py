@@ -216,7 +216,15 @@ def main() -> int:
     # *** **VERSION **CUT **THE **BAND **AT **r 72**, *** **AND **SO **THE
     # *** **ESC's **OWN **INNER **EDGE **FELL **OUTSIDE **THE **FREE **SPACE**
     # *** **AND **EVERY **PLACE **READ **AS **BLOCKED** *** *** *** *** ***.
-    band = cq.Solid.makeCylinder(THE_CHANNEL_R_HI, band_hi - band_lo,
+    # *** AND (2026-12-17) *** **THE **FREE **SPACE **MUST **BE **WIDER
+    # *** **THAN **THE **CHANNEL**, *** **BECAUSE **THE **ESC's **OWN
+    # *** **CORNERS **REACH **PAST **ITS **CENTRE's **RADIUS**: *** **AT
+    # *** **r 88 **THE **BODY's **CORNER **IS **AT **r 94.6**, *** **AND **THE
+    # *** **FIRST **VERSION **CUT **THE **BAND **AT **r 90**, *** **AND **SO
+    # *** **THE **FIT **TEST **SAID **"BLOCKED"** **WHILE **THE **WITHDRAWAL
+    # *** **WAS **CLEAR** *** *** *** *** ***.
+    THE_FREE_BAND_R = THE_CHANNEL_R_HI + 20.0
+    band = cq.Solid.makeCylinder(THE_FREE_BAND_R, band_hi - band_lo,
                                  cq.Vector(0, 0, band_lo))
     free = band
     # *** AND (2026-12-17) *** **THE **ESC's **OWN **BACKINGS **ARE **NOT
@@ -236,9 +244,8 @@ def main() -> int:
         except Exception:
             continue
     free_volume = the_volume(free)
-    print("     the channel r %.0f..%.0f, z %.0f..%.0f: %.1f mm3 of band"
-          % (THE_CHANNEL_R_LO, THE_CHANNEL_R_HI, band_lo, band_hi,
-             the_volume(band)))
+    print("     the free band r 0..%.0f, z %.0f..%.0f: %.1f mm3"
+          % (THE_FREE_BAND_R, band_lo, band_hi, the_volume(band)))
     print("     the free space in it: %.1f mm3" % free_volume)
     print()
 
@@ -291,11 +298,19 @@ def main() -> int:
     rejections = []
     for row in clean:
         blocked = None
-        # *** **THE **MODULE **IS **THE **ESC **PLUS **ITS **OWN **BACKING**,
-        # *** **AND **IT **IS **MOVED **AS **ONE** *** *** *** *** ***.
-        module = the_module(components, esc_names[0], backing_names[0])
+        # *** AND (2026-12-17) *** **THE **OLD **BACKING **STAYS **IN **THE
+        # *** **BAY** (*** OR **IS **REMOVED **WITH **THE **ELECTRONICS**),
+        # *** **AND **THE **ESC's **NEW **BACKING **IS **A **NEW **PART**
+        # *** **THAT **IS **NOT **IN **THE **CAD **YET** *** **-- **AND **SO
+        # *** **THE **WITHDRAWAL **IS **MEASURED **ON **THE **ESC's **OWN
+        # *** **BODY**, *** **AND **THE **NEW **BACKING **IS **A **NEW
+        # *** **PART **TO **BUILD** *** *** *** *** ***.
+        module = components[esc_names[0]]
         placed = the_at(module, row["the_radius_mm"], 0.0, row["the_z_mm"])
         swept = the_sweep(placed, -1.0, THE_TRAVEL)
+        # *** AND **THE **THREE **ESC's **GO **TOGETHER **ON **THE **MOTOR's
+        # *** **MODULE**, *** **AND **THE **MEASUREMENT **IS **ON **ONE **OF
+        # *** **THEM** *** *** *** *** ***.
         for name, solid in components.items():
             if name.startswith("fixed_cover_") or name in the_module_parts:
                 continue
@@ -462,8 +477,13 @@ def main() -> int:
     # *** AND **THE **CONTROL **PUTS **THE **SAME **BODY **ON **THE **AXIS**,
     # *** **WHERE **THE **BATTERY **CELLS **ARE** *** *** *** *** ***.
     axis_body = the_at(components[esc_names[0]], 30.0, 0.0, z_ref)
+    # *** AND (2026-12-17) *** **THE **CELLS **ARE **FOUR **AND **THEY
+    # *** **SIT **AT **FOUR **AZIMUTHS**, *** **AND **SO **A **PROBE **AT
+    # *** **az 0 **CAN **LAND **BETWEEN **THEM** *** **-- **AND **THE **CELL
+    # *** **CARRIER **IS **A **RING** *** **(r 29.8..52.6)**, *** **AND **IT
+    # *** **IS **THE **THING **THE **PROBE **MUST **HIT** *** *** *** *** ***.
     cell_names = [name for name in sorted(components)
-                  if "21700_cell" in name]
+                  if "21700_cell" in name or "cell_carrier" in name]
     hit = 0.0
     for name in cell_names:
         hit = max(hit, the_overlap(axis_body, components[name]))
