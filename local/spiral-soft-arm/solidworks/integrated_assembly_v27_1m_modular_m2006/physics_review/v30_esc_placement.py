@@ -117,6 +117,24 @@ def the_at(body, radius, az, z_ref):
     return body.translate(shift)
 
 
+def the_module(components, esc_name, backing_name):
+    """THE **ESC **AND **ITS **OWN **BACKING**, *** **AS **ONE **BODY** *** *** *** *** ***.
+
+    *** AND (2026-12-17) *** **THE **FIRST **VERSION **MOVED **THE **ESC's
+    *** **ENVELOPE **AND **LEFT **THE **BACKING **WHERE **IT **WAS**, *** **AND
+    *** **SO **THE **SWEEP **HIT **THE **BACKING** *** **AT **r 33..67**
+    *** **WHILE **THE **ESC **WAS **AT **r 88** *** **-- **AND **THE **BACKING
+    *** **IS **BOLTED **TO **THE **ESC **AND **LEAVES **WITH **IT** *** *** *** *** ***.
+    """
+    body = components[esc_name]
+    if backing_name and backing_name in components:
+        try:
+            body = body.fuse(components[backing_name])
+        except Exception:
+            pass
+    return body
+
+
 def main() -> int:
     contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     merge = contract.integration["the_merge"]
@@ -201,8 +219,17 @@ def main() -> int:
     band = cq.Solid.makeCylinder(THE_CHANNEL_R_HI, band_hi - band_lo,
                                  cq.Vector(0, 0, band_lo))
     free = band
+    # *** AND (2026-12-17) *** **THE **ESC's **OWN **BACKINGS **ARE **NOT
+    # *** **OBSTACLES**: *** **THE **BACKING **IS **BOLTED **TO **THE **ESC
+    # *** **AND **IT **LEAVES **WITH **IT**, *** **AND **THE **FIRST **VERSION
+    # *** **LEFT **THE **BACKINGS **IN **THE **FREE **SPACE**, *** **AND **SO
+    # *** **THE **ESC **STOPPED **AT **r 64** *** **-- **IT **HIT **ITS **OWN
+    # *** **BACKING** *** *** *** *** ***.
+    the_module_parts = set(esc_names) | set(backing_names)
     for name, solid in components.items():
         if name.startswith("fixed_cover_"):
+            continue
+        if name in the_module_parts:
             continue
         try:
             free = free.cut(solid)
@@ -250,47 +277,42 @@ def main() -> int:
     # *** AND **THE **CHOSEN **PLACE **IS **THE **ONE **THAT **CAN **LEAVE**,
     # *** **AND **NOT **JUST **THE **ONE **THAT **FITS** *** *** *** *** ***.
     #
-    # *** AND (2026-12-17) *** **THE **SERVICE **PATH **IS **TWO **STAGES**,
-    # *** **AND **NOT **ONE**: *** **STAGE **ONE **IS **INWARD, **FROM **THE
-    # *** **CHANNEL **INTO **THE **BAY** (*** r 72 **AND **DOWN**)*** **AND
-    # *** **STAGE **TWO **IS **UPWARD, **OUT **OF **THE **BAY's **TOP** *** **--
-    # *** **AND **THE **FIRST **VERSION **ASKED **THE **WHOLE **WAY **TO
-    # *** **REACH **THE **AXIS**, *** **AND **THAT **IS **NOT **THE **LAW**:
-    # *** **THE **ESC **GOES **INTO **THE **BAY**, *** **AND **UP **AND **OUT**
-    # *** *** *** *** ***.
-    THE_STAGE_ONE_R = 60.0
+    # *** AND (2026-12-17) *** **F12 **SAYS **THE **ESC **CHANGES **WITH
+    # *** **THE **MOTOR **MODULE**, *** **AND **SO **THE **LAW **IS **THE
+    # *** **MOTOR's **OWN **PATH**: *** **THE **ESC **RIDES **ON **THE
+    # *** **MOTOR **MODULE **AND **GOES **DOWN **WITH **IT** *** **-- **AND
+    # *** **THE **EARLIER **VERSION **ASKED **THE **ESC **TO **LEAVE **ON
+    # *** **ITS **OWN**, *** **INWARD **AND **THEN **UPWARD**, *** **AND
+    # *** **THAT **PATH **IS **CLOSED**: *** **THE **BAY's **TOP **IS **THE
+    # *** **TOP **PLATE **AND **THE **ARM's **ROOT**, *** **AND **THE **BAY's
+    # *** **INSIDE **IS **FOUR **CELLS** *** *** *** *** ***.
+    THE_TRAVEL = 280.0
     chosen = None
     rejections = []
     for row in clean:
         blocked = None
-        # *** **STAGE **ONE: **INWARD, **FROM **THE **CHANNEL **INTO **THE
-        # *** **BAY** *** *** *** *** ***.
-        for step in range(0, 40):
-            radius = row["the_radius_mm"] - step * 1.0
-            if radius <= THE_STAGE_ONE_R:
-                break
-            moved = the_at(components[esc_names[0]], radius, 0.0, row["the_z_mm"])
-            try:
-                volume = the_volume(moved.cut(free))
-            except Exception:
-                volume = the_volume(moved)
-            if volume > 1.0:
-                blocked = ("inward", radius, volume)
-                break
-        if blocked:
-            rejections.append((row, blocked))
-            continue
-        # *** **STAGE **TWO: **UPWARD, **OUT **OF **THE **BAY's **TOP** *** *** *** *** ***.
-        moved = the_at(components[esc_names[0]], THE_STAGE_ONE_R, 0.0,
-                       row["the_z_mm"])
-        box = moved.BoundingBox()
-        up_swept = the_sweep(moved, 1.0, 300.0)
+        # *** **THE **MODULE **IS **THE **ESC **PLUS **ITS **OWN **BACKING**,
+        # *** **AND **IT **IS **MOVED **AS **ONE** *** *** *** *** ***.
+        module = the_module(components, esc_names[0], backing_names[0])
+        placed = the_at(module, row["the_radius_mm"], 0.0, row["the_z_mm"])
+        swept = the_sweep(placed, -1.0, THE_TRAVEL)
         for name, solid in components.items():
-            if name.startswith("fixed_cover_") or name in esc_names:
+            if name.startswith("fixed_cover_") or name in the_module_parts:
                 continue
-            volume = the_overlap(solid, up_swept)
+            # *** AND **THE **REPOSITORY's **OWN **ORDER**: *** **THE **HATCH
+            # *** **G6 **COMES **OUT **FIRST, **THEN **THE **DRIVE** *** **-- **AND
+            # *** **THE **CROSS **PINS **ARE **REMOVED **FIRST** *** *** *** *** ***.
+            if name in ("v25_bottom_lid_with_M28_recess",
+                        "removable_motor_plate",
+                        "fixed_drive_plate_register_seat",
+                        "removable_plate_dowel_01",
+                        "removable_plate_dowel_02"):
+                continue
+            if "_cross_pin" in name:
+                continue
+            volume = the_overlap(solid, swept)
             if volume > 1.0:
-                blocked = ("upward", name, volume)
+                blocked = ("downward", name, volume)
                 break
         if blocked:
             rejections.append((row, blocked))

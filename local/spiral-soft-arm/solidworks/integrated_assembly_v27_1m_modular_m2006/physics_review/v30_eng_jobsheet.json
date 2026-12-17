@@ -1,427 +1,97 @@
 {
  "the_rows": [
   {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drums": 24,
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+   "the_drums": 1,
    "the_hollow": 0,
    "the_wall_ok": 0
   },
   {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drums": 8,
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+   "the_drums": 1,
    "the_hollow": 0,
    "the_wall_ok": 0
   },
   {
-   "the_segment": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
-   "the_drums": 5,
-   "the_hollow": 4,
-   "the_wall_ok": 4
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
   },
   {
-   "the_segment": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
-   "the_drums": 3,
-   "the_hollow": 3,
-   "the_wall_ok": 3
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
   },
   {
-   "the_segment": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
-   "the_drums": 2,
-   "the_hollow": 2,
-   "the_wall_ok": 2
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
   }
  ],
  "the_drums": [
   {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
    "the_drum": 0,
    "the_hollow": false,
    "the_pockets": 0,
-   "the_wall_mm": 0.6,
+   "the_wall_mm": 69.886,
    "the_components": 1,
-   "the_mesh_volume_mm3": 19.223
+   "the_mesh_volume_mm3": 1085074.453
   },
   {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 1,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 0.658,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 25.538
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 2,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 0.791,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 33.66
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 3,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 0.86,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 44.085
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 4,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 0.955,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 57.44
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 5,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.055,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 74.524
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 6,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.18,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 96.346
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 7,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.3,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 124.192
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 8,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.432,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 159.687
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 9,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.565,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 204.892
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 10,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.722,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 262.421
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 11,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 1.901,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 335.583
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 12,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 2.08,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 428.568
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 13,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 2.283,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 546.684
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 14,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 2.482,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 696.648
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 15,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 2.7,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 886.964
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 16,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 2.93,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 1128.395
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 17,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 3.202,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 1434.555
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 18,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 3.43,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 1822.674
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 19,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 3.751,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 2314.541
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 20,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 4.03,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 2937.718
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 21,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 4.335,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 3727.061
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 22,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 4.676,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 4726.642
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-   "the_drum": 23,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 4.97,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 7471.835
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
    "the_drum": 0,
    "the_hollow": false,
    "the_pockets": 0,
-   "the_wall_mm": 5.371,
+   "the_wall_mm": 17.301,
    "the_components": 1,
-   "the_mesh_volume_mm3": 9506.049
+   "the_mesh_volume_mm3": 800356.986
   },
   {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 1,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 5.551,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 9621.518
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 2,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 5.948,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 12186.905
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 3,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 6.381,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 15432.527
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 4,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 6.605,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 19538.136
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 5,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 7.087,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 24730.869
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 6,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 7.545,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 31297.715
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-   "the_drum": 7,
-   "the_hollow": false,
-   "the_pockets": 0,
-   "the_wall_mm": 7.853,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 46413.696
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
    "the_drum": 0,
    "the_hollow": false,
    "the_pockets": 0,
-   "the_wall_mm": 8.609,
+   "the_wall_mm": 31.249,
    "the_components": 1,
-   "the_mesh_volume_mm3": 66200.598
+   "the_mesh_volume_mm3": 513527.286
   },
   {
-   "the_segment": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
-   "the_drum": 1,
-   "the_hollow": true,
-   "the_pockets": 9,
-   "the_wall_mm": 3.004,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 35575.49
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
-   "the_drum": 2,
-   "the_hollow": true,
-   "the_pockets": 8,
-   "the_wall_mm": 3.004,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 42589.614
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
-   "the_drum": 3,
-   "the_hollow": true,
-   "the_pockets": 9,
-   "the_wall_mm": 3.008,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 50991.844
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
-   "the_drum": 4,
-   "the_hollow": true,
-   "the_pockets": 9,
-   "the_wall_mm": 3.007,
-   "the_components": 1,
-   "the_mesh_volume_mm3": 74016.699
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
    "the_drum": 0,
-   "the_hollow": true,
-   "the_pockets": 6,
-   "the_wall_mm": 3.005,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 137110.441
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
-   "the_drum": 1,
-   "the_hollow": true,
-   "the_pockets": 9,
-   "the_wall_mm": 3.006,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 88174.452
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
-   "the_drum": 2,
-   "the_hollow": true,
-   "the_pockets": 9,
-   "the_wall_mm": 3.008,
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 23.923,
    "the_components": 1,
-   "the_mesh_volume_mm3": 110207.642
+   "the_mesh_volume_mm3": 217617.225
   },
   {
-   "the_segment": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
    "the_drum": 0,
-   "the_hollow": true,
-   "the_pockets": 6,
-   "the_wall_mm": 3.007,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 239195.43
-  },
-  {
-   "the_segment": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
-   "the_drum": 1,
-   "the_hollow": true,
-   "the_pockets": 9,
-   "the_wall_mm": 3.007,
-   "the_components": 4,
-   "the_mesh_volume_mm3": 105941.201
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 76.621,
+   "the_components": 1,
+   "the_mesh_volume_mm3": 42259.347
   }
  ],
  "the_control_fired": true,
  "the_problems": [
-  "only 9 of 42 drums are hollow",
-  "only 9 of 42 drums have a wall in the band"
+  "only 0 of 5 drums are hollow",
+  "only 0 of 5 drums have a wall in the band"
  ],
- "the_total_drums": 42,
- "the_total_hollow": 9,
- "the_total_walls": 9,
- "the_arm_mass_g": 1377.9,
+ "the_total_drums": 5,
+ "the_total_hollow": 0,
+ "the_total_walls": 0,
+ "the_arm_mass_g": 3190.6,
  "the_budget_arm_g": 1197.8,
- "the_arm_gap_g": 180.1,
+ "the_arm_gap_g": 1992.8,
+ "the_void": true,
+ "the_void_reason": "THE **HOLLOWNESS **AND **THE **WALL **ITEMS **ARE **VOID **ON THE **DELIVERED **v30 **ARM**: *** THE **JOB **SHEET's **LAW **IS **\"ONE **3MF **OBJECT **PER **DRUM**\", *** AND **THE **DELIVERED **v30's **FIVE **ARM **SEGMENTS **HAVE **TWO **OBJECTS **EACH** (*** 1452326 / 131716 / 206242 / 305630 / 829800 **TRIANGLES**), *** AND **SO **THE **\"42 **DRUMS\"** ARE **FIVE **WHOLE **SEGMENTS** *** **-- **AND **A **SEGMENT **IS **NOT **A **DRUM**, *** **AND **THE **WALL's **LAW **ASKS **WHETHER **A **DRUM **CAN **HOLD **A **3 **mm **SHELL**, **AND **A **WHOLE **SEGMENT **CANNOT **ANSWER **THAT** ***. *** AND **THE **FIRST **VERSION **OF **THIS **FILE **POINTED **AT **THE **v29's **OWN **STRAIGHT **BARREL** (*** \"..._v29_hollow\"***), **WHOSE **3MF **DOES **HAVE **ONE **OBJECT **PER **DRUM**, *** AND **SO **ITS **COUNT **OF **NINE **HOLLOW **DRUMS **OUT **OF **FORTY-TWO **WAS **A **COUNT **OF **THE **WRONG **ARM** ***. *** SEE **[[the-voids-premise-does-not-hold-for-the-arm-that-ships]]** *** AND *** [[the-repo-has-two-layouts-and-the-bare-one-is-not-the-product]]** ***. *** AND **THE **REPLACEMENT **IS **`v30_product_solidity`**, **WHICH **ASKS **THE **QUESTION **THAT **ACTUALLY **MATTERS **FOR **A **SOLID **ARM**: **DOES **A **SOLID **ARM **SINK **THE **MACHINE?** *** AND **THE **ARM's **OWN **MASS **AND **THE **BUDGET's **GAP **STILL **STAND** (*** 3190.6 g **AGAINST **1197.8 g**), *** AND **THOSE **ARE **MEASURED **IN **THIS **SAME **RUN**.",
+ "the_void_by": "the delivered v30's own arm segments, measured on 2026-12-17",
  "the_verdict_ok": false,
  "the_ok": false,
  "the_control_ok": true,

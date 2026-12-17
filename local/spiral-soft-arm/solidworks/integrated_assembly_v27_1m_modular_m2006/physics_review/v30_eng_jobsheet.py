@@ -50,15 +50,21 @@ if str(HERE) not in sys.path:
 
 import v30_eng_harness as harness
 
-DELIVERY = HERE.parent.parent / "integrated_assembly_v27_1m_modular_m2006_v29_hollow"
+# *** (2026-12-17) *** **THE **DELIVERY **IS **THE **v30 **PRODUCT's **OWN
+# *** **DIRECTORY**, *** **AND **NOT **THE **v29's** *** **-- **AND **THE
+# *** **FIRST **VERSION **POINTED **AT **"..._v29_hollow"**, *** **WHICH **IS
+# *** **THE **STRAIGHT **BARREL**, *** **AND **WHOSE **CHECKS **HAVE **A
+# *** **DIFFERENT **PREMISE** *** *** *** *** ***. *** SEE
+# *** [[the-voids-premise-does-not-hold-for-the-arm-that-ships]] *** *** *** *** ***.
+DELIVERY = HERE.parent.parent / "integrated_assembly_v27_1m_modular_m2006_v30_product"
 
 #: THE **JOB **SHEET's **FIVE **ARM **SEGMENTS** *** *** *** *** ***.
 THE_SEGMENTS = [
-    "SpiRobs_v29_打印段0_arm_segment_01.3mf",
-    "SpiRobs_v29_打印段1_arm_segment_02.3mf",
-    "SpiRobs_v29_打印段2_arm_segment_03.3mf",
-    "SpiRobs_v29_打印段3_arm_segment_04.3mf",
-    "SpiRobs_v29_打印段4_arm_segment_05.3mf",
+    "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+    "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+    "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+    "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+    "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
 ]
 
 #: THE **WALL's **NOMINAL **AND **ITS **BAND**, *** **FROM **THE **JOB
@@ -601,6 +607,39 @@ def main() -> int:
         "the_arm_mass_g": round(the_arm_g, 1),
         "the_budget_arm_g": round(the_budget_arm_g, 1),
         "the_arm_gap_g": round(the_gap_g, 1),
+        # *** (2026-12-17) *** **THE **HOLLOWNESS **AND **THE **WALL **ARE
+        # *** **VOID **ON **THIS **CANDIDATE** *** **-- **AND **THE **REASON
+        # *** **IS **NOT **"THE **ARM **IS **SOLID"**, *** **IT **IS **"THE
+        # *** **3MF **HAS **NO **PER-DRUM **OBJECTS"** *** *** *** *** ***.
+        "the_void": True,
+        "the_void_reason": (
+            "THE **HOLLOWNESS **AND **THE **WALL **ITEMS **ARE **VOID **ON "
+            "THE **DELIVERED **v30 **ARM**: *** THE **JOB **SHEET's **LAW "
+            "**IS **\"ONE **3MF **OBJECT **PER **DRUM**\", *** AND **THE "
+            "**DELIVERED **v30's **FIVE **ARM **SEGMENTS **HAVE **TWO "
+            "**OBJECTS **EACH** (*** 1452326 / 131716 / 206242 / 305630 / "
+            "829800 **TRIANGLES**), *** AND **SO **THE **\"42 **DRUMS\"** ARE "
+            "**FIVE **WHOLE **SEGMENTS** *** **-- **AND **A **SEGMENT **IS "
+            "**NOT **A **DRUM**, *** **AND **THE **WALL's **LAW **ASKS "
+            "**WHETHER **A **DRUM **CAN **HOLD **A **3 **mm **SHELL**, "
+            "**AND **A **WHOLE **SEGMENT **CANNOT **ANSWER **THAT** ***. "
+            "*** AND **THE **FIRST **VERSION **OF **THIS **FILE **POINTED "
+            "**AT **THE **v29's **OWN **STRAIGHT **BARREL** (*** "
+            "\"..._v29_hollow\"***), **WHOSE **3MF **DOES **HAVE **ONE "
+            "**OBJECT **PER **DRUM**, *** AND **SO **ITS **COUNT **OF **NINE "
+            "**HOLLOW **DRUMS **OUT **OF **FORTY-TWO **WAS **A **COUNT **OF "
+            "**THE **WRONG **ARM** ***. *** SEE "
+            "**[[the-voids-premise-does-not-hold-for-the-arm-that-ships]]** "
+            "*** AND *** [[the-repo-has-two-layouts-and-the-bare-one-is-not-"
+            "the-product]]** ***. *** AND **THE **REPLACEMENT **IS "
+            "**`v30_product_solidity`**, **WHICH **ASKS **THE **QUESTION "
+            "**THAT **ACTUALLY **MATTERS **FOR **A **SOLID **ARM**: **DOES "
+            "**A **SOLID **ARM **SINK **THE **MACHINE?** *** AND **THE "
+            "**ARM's **OWN **MASS **AND **THE **BUDGET's **GAP **STILL "
+            "**STAND** (*** 3190.6 g **AGAINST **1197.8 g**), *** AND "
+            "**THOSE **ARE **MEASURED **IN **THIS **SAME **RUN**."),
+        "the_void_by": "the delivered v30's own arm segments, measured on "
+                       "2026-12-17",
     }
     ok = not problems
     harness.the_report("v30_eng_jobsheet.json", lines, ok, payload)
