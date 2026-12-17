@@ -578,5 +578,8 @@
  "the_control_fired": true,
  "_the_motor": "M3508 P19",
  "the_problems": [],
- "the_control_ok": true
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
 }

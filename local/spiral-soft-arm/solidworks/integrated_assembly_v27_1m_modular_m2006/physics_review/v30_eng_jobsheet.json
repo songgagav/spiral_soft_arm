@@ -422,5 +422,8 @@
  "the_arm_mass_g": 1377.9,
  "the_budget_arm_g": 1197.8,
  "the_arm_gap_g": 180.1,
- "the_control_ok": false
+ "the_verdict_ok": false,
+ "the_ok": false,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
 }

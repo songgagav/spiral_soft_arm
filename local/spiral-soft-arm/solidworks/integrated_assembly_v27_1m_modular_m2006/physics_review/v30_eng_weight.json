@@ -772,5 +772,8 @@
  },
  "the_control_fired": true,
  "the_problems": [],
- "the_control_ok": true
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
 }

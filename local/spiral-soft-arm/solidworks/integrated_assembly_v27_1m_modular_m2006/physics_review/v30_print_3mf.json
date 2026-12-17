@@ -37,7 +37,7 @@
   "the_files": [
     {
       "the_file": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
-      "the_bytes": 28856745,
+      "the_bytes": 28856735,
       "the_n_file_parts": 3,
       "the_n_solids": 1,
       "the_unit_first": 0,
@@ -51,7 +51,7 @@
     },
     {
       "the_file": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
-      "the_bytes": 3040609,
+      "the_bytes": 3040611,
       "the_n_file_parts": 3,
       "the_n_solids": 1,
       "the_unit_first": 4,
@@ -65,7 +65,7 @@
     },
     {
       "the_file": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
-      "the_bytes": 4674479,
+      "the_bytes": 4674482,
       "the_n_file_parts": 3,
       "the_n_solids": 1,
       "the_unit_first": 7,
@@ -79,7 +79,7 @@
     },
     {
       "the_file": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
-      "the_bytes": 6785530,
+      "the_bytes": 6785533,
       "the_n_file_parts": 3,
       "the_n_solids": 1,
       "the_unit_first": 12,
@@ -93,7 +93,7 @@
     },
     {
       "the_file": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
-      "the_bytes": 18436096,
+      "the_bytes": 18436098,
       "the_n_file_parts": 3,
       "the_n_solids": 1,
       "the_unit_first": 20,

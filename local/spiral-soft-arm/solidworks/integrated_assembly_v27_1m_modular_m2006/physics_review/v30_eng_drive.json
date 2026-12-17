@@ -58,5 +58,8 @@
   "*** RETRACTED ON 2026-12-11: THE SEAL's DRAG IS NOT DISCOUNTED BY THE GEARBOX's EFFICIENCY, AND THE LAW's ORDER IS RIGHT -- THE EFFICIENCY TERM IS THE GEARBOX's, AND THE DIAGNOSTIC REPORT's OWN TABLE PUTS THE SEAL OUTSIDE IT ('单级伞齿轮 0.96 × 轴承/密封 0.90 ≈ 0.86, 接近，但 水下轴封另计') -- SO THE SEAL IS DISCOUNTED ONCE, AND `cont * eff - seal` IS THE RIGHT LAW -- AND THE FIGURE BELOW, 0.7912 Nm AGAINST 0.7800 Nm, IS THE WRONG ONE: IT ASSUMES THE SEAL IS UPSTREAM OF THE EFFICIENCY. SEE `v30_seal_drag_wet.py`, WHICH IS THE FINDING THAT SURVIVES",
   "THE **REAL **ONE: **THE **REPO **USES **THE **DRY **SEAL's **DRAG (0.08 N*m) **ON **A **MACHINE **THAT **WORKS **UNDERWATER**, *** AND **THE **SAME **DIAGNOSTIC **REPORT **PUTS **THE **WET **DRAG AT **0.104 N*m** *** **-- **SO **THE **M2006 **HAS **0.7560 N*m**, NOT **0.7800**, *** **AND **THE **DESIGN **POINT **TAKES **103.18 % OF **IT** *** **-- **THE **ARM **CANNOT **CLOSE **UNDERWATER** **WITH **THE **M2006** *** **SEE **`v30_seal_drag_wet.py`**"
  ],
- "the_control_ok": true
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
 }

@@ -2,8 +2,8 @@
   "the_panels": [
     {
       "the_name": "fixed_cover_lower_panel_01",
-      "the_volume_mm3": 51767.0,
-      "the_mass_g": 62.64,
+      "the_volume_mm3": 56007.2,
+      "the_mass_g": 67.77,
       "the_z": [
         -236.0,
         -80.0
@@ -12,8 +12,8 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_01",
-      "the_volume_mm3": 64307.5,
-      "the_mass_g": 77.81,
+      "the_volume_mm3": 69655.1,
+      "the_mass_g": 84.28,
       "the_z": [
         -80.0,
         64.0
@@ -22,8 +22,8 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_02",
-      "the_volume_mm3": 64532.0,
-      "the_mass_g": 78.08,
+      "the_volume_mm3": 68772.2,
+      "the_mass_g": 83.21,
       "the_z": [
         -236.0,
         -80.0
@@ -32,8 +32,8 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_02",
-      "the_volume_mm3": 50671.2,
-      "the_mass_g": 61.31,
+      "the_volume_mm3": 54578.8,
+      "the_mass_g": 66.04,
       "the_z": [
         -80.0,
         64.0
@@ -42,8 +42,8 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_03",
-      "the_volume_mm3": 64532.0,
-      "the_mass_g": 78.08,
+      "the_volume_mm3": 68772.2,
+      "the_mass_g": 83.21,
       "the_z": [
         -236.0,
         -80.0
@@ -52,8 +52,8 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_03",
-      "the_volume_mm3": 64307.5,
-      "the_mass_g": 77.81,
+      "the_volume_mm3": 69655.1,
+      "the_mass_g": 84.28,
       "the_z": [
         -80.0,
         64.0
@@ -62,8 +62,8 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_04",
-      "the_volume_mm3": 51767.0,
-      "the_mass_g": 62.64,
+      "the_volume_mm3": 56007.2,
+      "the_mass_g": 67.77,
       "the_z": [
         -236.0,
         -80.0
@@ -72,8 +72,8 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_04",
-      "the_volume_mm3": 50671.3,
-      "the_mass_g": 61.31,
+      "the_volume_mm3": 54578.9,
+      "the_mass_g": 66.04,
       "the_z": [
         -80.0,
         64.0
@@ -82,8 +82,8 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_05",
-      "the_volume_mm3": 62055.0,
-      "the_mass_g": 75.09,
+      "the_volume_mm3": 66356.9,
+      "the_mass_g": 80.29,
       "the_z": [
         -236.0,
         -80.0
@@ -92,8 +92,8 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_05",
-      "the_volume_mm3": 64307.5,
-      "the_mass_g": 77.81,
+      "the_volume_mm3": 69655.1,
+      "the_mass_g": 84.28,
       "the_z": [
         -80.0,
         64.0
@@ -102,8 +102,8 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_06",
-      "the_volume_mm3": 64532.0,
-      "the_mass_g": 78.08,
+      "the_volume_mm3": 68772.2,
+      "the_mass_g": 83.21,
       "the_z": [
         -236.0,
         -80.0
@@ -112,8 +112,8 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_06",
-      "the_volume_mm3": 50671.2,
-      "the_mass_g": 61.31,
+      "the_volume_mm3": 54578.9,
+      "the_mass_g": 66.04,
       "the_z": [
         -80.0,
         64.0
@@ -121,11 +121,11 @@
       "the_z_centre": -8.0
     }
   ],
-  "the_total_mass_g": 851.99,
+  "the_total_mass_g": 916.44,
   "the_worst_panel": {
     "the_name": "fixed_cover_lower_panel_01",
-    "the_volume_mm3": 51767.0,
-    "the_mass_g": 62.64,
+    "the_volume_mm3": 56007.2,
+    "the_mass_g": 67.77,
     "the_z": [
       -236.0,
       -80.0
@@ -133,8 +133,8 @@
     "the_z_centre": -158.0
   },
   "the_lever_m": 0.158,
-  "the_weight_n": 0.6143,
-  "the_moment_nm": 0.09706,
+  "the_weight_n": 0.6646,
+  "the_moment_nm": 0.10501,
   "the_panel_thickness_mm": 2.4,
   "the_arm_dovetail": {
     "the_bottom_mm": 10.0,

@@ -1,514 +1,941 @@
 SOLIDWORKS_ACTIVATED the revision = 34.0.0
-the document count = 150
-=== the document arm_module_arm_segment_01.step.sldprt the type 1
+the document count = 188
+=== the document Open CASCADE STEP translator 7.9 1.1.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_module_arm_segment_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.2.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_module_arm_segment_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.3.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_module_arm_segment_04.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.4.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_root_flange.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.5.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_root_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.6.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_register.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.7.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_capture_sleeve.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.8.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_tendon_terminals.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.9.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_dovetail_lock_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.10.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_dovetail_lock_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.11.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_dovetail_lock_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.12.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_tip_tendon_anchor_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.13.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_tip_tendon_anchor_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.14.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_tip_tendon_anchor_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.15.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_terminal_adjustment_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.16.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_terminal_secondary_retention_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.17.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_terminal_adjustment_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.18.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_terminal_secondary_retention_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.19.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_terminal_adjustment_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.20.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document arm_terminal_secondary_retention_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.21.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_plate.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.22.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.23.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_cross_pin_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.24.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_cradle_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.25.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.26.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_cross_pin_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.27.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_cradle_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.28.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.29.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_cross_pin_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.30.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_motor_cradle_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.31.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_plate_dowel_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.32.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document removable_plate_dowel_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.33.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_top_plate.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.34.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_root_receiver.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.35.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_common_motor_chamber.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.36.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_drive_plate_register_seat.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.37.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_drive_plate_dowel_socket_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.38.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_drive_plate_dowel_socket_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.39.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bearing_inner_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.40.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bearing_outer_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.41.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_oil_seal_drive_side_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.42.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_labyrinth_drive_side_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.43.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_oil_seal_outboard_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.44.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_labyrinth_outboard_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.45.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_spool_retainer_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.46.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_spool_drive_pin_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.47.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_bearing_1_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.48.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_bearing_2_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.49.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_support_post_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.50.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_pod_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.51.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_land_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.52.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.53.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_screw_01_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.54.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_screw_01_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.55.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_input_envelope_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.56.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_output_envelope_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.57.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_wet_spool_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.58.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_shaft_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.59.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_shaft_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.60.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bearing_inner_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.61.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bearing_outer_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.62.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_oil_seal_drive_side_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.63.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_labyrinth_drive_side_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.64.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_oil_seal_outboard_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.65.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_labyrinth_outboard_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.66.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_spool_retainer_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.67.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_spool_drive_pin_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.68.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_bearing_1_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.69.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_bearing_2_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.70.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_support_post_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.71.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_pod_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.72.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_land_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.73.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.74.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_screw_02_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.75.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_screw_02_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.76.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_input_envelope_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.77.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_output_envelope_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.78.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_wet_spool_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.79.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_shaft_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.80.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_shaft_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.81.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bearing_inner_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.82.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bearing_outer_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.83.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_oil_seal_drive_side_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.84.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_labyrinth_drive_side_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.85.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_oil_seal_outboard_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.86.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_labyrinth_outboard_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.87.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_spool_retainer_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.88.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_spool_drive_pin_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.89.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_bearing_1_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.90.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_bearing_2_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.91.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_input_support_post_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.92.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_pod_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.93.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_land_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.94.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.95.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_screw_03_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.96.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_support_cartridge_screw_03_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.97.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_input_envelope_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.98.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_bevel_output_envelope_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.99.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_wet_spool_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.124.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_shaft_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.125.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_output_shaft_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.126.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_lower_panel_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.127.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_upper_panel_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.128.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_lower_panel_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.129.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_upper_panel_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.130.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_lower_panel_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.131.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_upper_panel_03.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.132.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_lower_panel_04.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.133.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_upper_panel_04.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.134.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_lower_panel_05.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.135.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_upper_panel_05.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.136.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_lower_panel_06.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.137.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_cover_upper_panel_06.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.138.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_root_guard_hex.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.139.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_root_dowel_01.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.140.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document fixed_root_dowel_02.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.141.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_central_electronics_canister.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.142.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_21700_cell_1.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.143.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_21700_cell_2.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.144.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_21700_cell_3.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.145.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_21700_cell_4.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.146.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_4S_cell_carrier.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.147.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_ups_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.148.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_regulator_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.149.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_pd1002_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.150.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_ideal_diode_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.151.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_bms_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.152.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_controller_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.153.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_UPS_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.154.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_regulator_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.155.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_PD1002_shelf.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.156.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_ideal_diode_shelf.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.157.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_BMS_shelf.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.158.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_M12_USB_C_inside_stem_proxy.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.159.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v24_M12_USB_C_outside_flange_proxy.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.160.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v25_bottom_lid_with_M28_recess.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.161.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v25_M28_male_plug_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.162.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v25_buck_5v_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.163.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v25_buck_5v_shelf.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.164.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_STM32F407_controller_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.165.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_C610_controller_01_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.166.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_C610_controller_01_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.167.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_C610_controller_02_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.168.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_C610_controller_02_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.169.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_C610_controller_03_envelope.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.170.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v27_C610_controller_03_backing.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.171.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document v25_M28_panel_socket_assembly.step.sldprt the type 1
+=== the document Open CASCADE STEP translator 7.9 1.172.step.sldprt the type 1
   the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
-=== the document SpiRobs_1000mm模块化总装.step.SLDASM the type 2
-  the component count = 148
+=== the document Open CASCADE STEP translator 7.9 1.173.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.174.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.175.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.176.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.177.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.178.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.179.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.180.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.181.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.182.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.183.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.184.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.185.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.186.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.187.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.188.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.189.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.190.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.191.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.192.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.193.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.194.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.195.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.196.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.197.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.198.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.199.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.200.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.201.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.202.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.203.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.204.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.205.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.206.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.207.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.208.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.209.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document Open CASCADE STEP translator 7.9 1.210.step.sldprt the type 1
+  the components raised InvalidCastException: 无法将类型为“System.__ComObject”的 COM 对象强制转换为接口类型“SolidWorks.Interop.sldworks.IAssemblyDoc”。此操作失败的原因是对 IID 为“{83A33D35-27C5-11CE-BFD4-00400513BB57}”的接口的 COM 组件调用 QueryInterface 因以下错误而失败: 不支持此接口 (异常来自 HRESULT:0x80004002 (E_NOINTERFACE))。
+=== the document SpiRobs_v30_m3508模块化总装.step.SLDASM the type 2
+  the component count = 210
   CHECKINTERFERENCE_FAILED: COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))
   IDM_NULL on this document
-=== the document SpiRobs_1000mm模块化总装 the type 2
-  the component count = 149
+=== the document SpiRobs_v30_m3508模块化总装 the type 2
+  the component count = 211
   CHECKINTERFERENCE_FAILED: COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))
   the manager's Update raised COMException: 未知名称。 (异常来自 HRESULT:0x80020006 (DISP_E_UNKNOWNNAME))
-  CHECKINTERFERENCE_OK the count = 69
+  CHECKINTERFERENCE_OK the count = 186
     interference[0] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1
     interference[1] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.11.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.11.step-1
     interference[2] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.143.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.143.step-1
     interference[3] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.144.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.144.step-1
     interference[4] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.142.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.142.step-1
     interference[5] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1
     interference[6] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1
     interference[7] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1
     interference[8] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1
     interference[9] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1
     interference[10] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1
     interference[11] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
     interference[12] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
     interference[13] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_common_motor_chamber.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
     interference[14] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.12.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.12.step-1
     interference[15] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1
     interference[16] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.142.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.142.step-1
     interference[17] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_backing.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_backing.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.143.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.143.step-1
     interference[18] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.144.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.144.step-1
     interference[19] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.59.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.59.step-1
     interference[20] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1
     interference[21] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_top_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1
     interference[22] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.67.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.67.step-1
     interference[23] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.60.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.60.step-1
     interference[24] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1
     interference[25] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.68.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.68.step-1
     interference[26] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1
     interference[27] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.69.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.69.step-1
     interference[28] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1
     interference[29] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1
     interference[30] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.61.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.61.step-1
     interference[31] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1
     interference[32] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.66.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.66.step-1
     interference[33] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.58.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.58.step-1
     interference[34] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1
     interference[35] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_plate.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1
     interference[36] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_02.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_02.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.65.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.65.step-1
     interference[37] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_03.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_03.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.63.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.63.step-1
     interference[38] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_input_support_post_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1
     interference[39] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.64.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.64.step-1
     interference[40] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1
     interference[41] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1
     interference[42] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.62.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.62.step-1
     interference[43] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.6.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.6.step-1
     interference[44] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.1.step-1
     interference[45] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.14.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.14.step-1
     interference[46] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_02.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.15.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.15.step-1
     interference[47] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_03.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.16.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.16.step-1
     interference[48] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.169.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.169.step-1
     interference[49] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/removable_motor_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.170.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.170.step-1
     interference[50] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_tendon_terminals.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.166.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.166.step-1
     interference[51] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.167.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.167.step-1
     interference[52] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_02.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_02.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.165.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.165.step-1
     interference[53] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_03.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/fixed_bevel_input_envelope_03.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.172.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.172.step-1
     interference[54] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_02.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_02.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.171.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.171.step-1
     interference[55] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_03.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_03.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.168.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.168.step-1
     interference[56] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_01.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_terminal_adjustment_01.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.173.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.173.step-1
     interference[57] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.38.step-1
     interference[58] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.40.step-1
     interference[59] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.42.step-1
     interference[60] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1
     interference[61] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-2
     interference[62] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_root_flange.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.50.step-1
     interference[63] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.63.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.63.step-1
     interference[64] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1
     interference[65] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-1
     interference[66] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.51.step-2
     interference[67] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.62.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.62.step-1
     interference[68] the volume = 0.0000 mm3  the possible = False  the fastener = False
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
-      the part: SpiRobs_1000mm模块化总装.step-1/arm_module_arm_segment_04.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-2
+    interference[69] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1
+    interference[70] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.56.step-1
+    interference[71] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.68.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.68.step-1
+    interference[72] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.64.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.64.step-1
+    interference[73] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-2
+    interference[74] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1
+    interference[75] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.52.step-1
+    interference[76] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.65.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.65.step-1
+    interference[77] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1
+    interference[78] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-2
+    interference[79] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.53.step-1
+    interference[80] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.59.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.59.step-1
+    interference[81] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-2
+    interference[82] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1
+    interference[83] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.47.step-1
+    interference[84] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.67.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.67.step-1
+    interference[85] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1
+    interference[86] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-2
+    interference[87] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1
+    interference[88] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.66.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.66.step-1
+    interference[89] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.55.step-1
+    interference[90] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-2
+    interference[91] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.54.step-1
+    interference[92] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1
+    interference[93] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.60.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.60.step-1
+    interference[94] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-2
+    interference[95] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.61.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.61.step-1
+    interference[96] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-2
+    interference[97] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1
+    interference[98] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.49.step-1
+    interference[99] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.48.step-1
+    interference[100] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1
+    interference[101] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-2
+    interference[102] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.58.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.58.step-1
+    interference[103] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.46.step-1
+    interference[104] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1
+    interference[105] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-1
+    interference[106] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-2
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.57.step-2
+    interference[107] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.69.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.69.step-1
+    interference[108] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.16.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.16.step-1
+    interference[109] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1
+    interference[110] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1
+    interference[111] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1
+    interference[112] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1
+    interference[113] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1
+    interference[114] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.163.step-1
+    interference[115] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1
+    interference[116] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.162.step-1
+    interference[117] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.164.step-1
+    interference[118] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.15.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.15.step-1
+    interference[119] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.14.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.14.step-1
+    interference[120] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.32.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.32.step-1
+    interference[121] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.33.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.33.step-1
+    interference[122] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.34.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.34.step-1
+    interference[123] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[124] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[125] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[126] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[127] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[128] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[129] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[130] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[131] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[132] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[133] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[134] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[135] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[136] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[137] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[138] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[139] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[140] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[141] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[142] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[143] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[144] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[145] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[146] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[147] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[148] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[149] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[150] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[151] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[152] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[153] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[154] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[155] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[156] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[157] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[158] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[159] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[160] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[161] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[162] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[163] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[164] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[165] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[166] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[167] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[168] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[169] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[170] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.44.step-1
+    interference[171] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.18.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.18.step-1
+    interference[172] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.19.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.19.step-1
+    interference[173] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.17.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.17.step-1
+    interference[174] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+    interference[175] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+    interference[176] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+    interference[177] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+    interference[178] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+    interference[179] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.13.step-1
+    interference[180] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+    interference[181] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+    interference[182] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+    interference[183] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+    interference[184] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+    interference[185] the volume = 0.0000 mm3  the possible = False  the fastener = False
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1
+      the part: SpiRobs_v30_m3508模块化总装.step-1/Open CASCADE STEP translator 7.9 1.10.step-1

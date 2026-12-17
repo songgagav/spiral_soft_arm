@@ -3,7 +3,7 @@
   "the_panels": [
     {
       "the_name": "fixed_cover_lower_panel_01",
-      "the_shell_inner_r": 166.0,
+      "the_shell_inner_r": 177.55,
       "the_z_bounds": [
         -236.0,
         -80.0
@@ -13,7 +13,7 @@
           "the_z": -230.0,
           "the_n_behind": 3,
           "the_nearest_r": 75.0,
-          "the_gap_mm": 91.0,
+          "the_gap_mm": 102.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -36,7 +36,7 @@
           "the_z": -200.0,
           "the_n_behind": 6,
           "the_nearest_r": 78.75,
-          "the_gap_mm": 87.25,
+          "the_gap_mm": 98.8,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -74,7 +74,7 @@
           "the_z": -170.0,
           "the_n_behind": 7,
           "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_gap_mm": 109.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -115,10 +115,15 @@
         },
         {
           "the_z": -140.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_n_behind": 10,
+          "the_nearest_r": 127.0,
+          "the_gap_mm": 50.55,
           "the_behind": [
+            {
+              "the_name": "removable_motor_plate",
+              "the_inner_r": 82.0,
+              "the_outer_r": 127.0
+            },
             {
               "the_name": "v24_central_electronics_canister",
               "the_inner_r": 63.0,
@@ -168,14 +173,29 @@
         },
         {
           "the_z": -110.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 12,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
+              "the_name": "removable_motor_01",
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
+            },
+            {
+              "the_name": "removable_motor_02",
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
+            },
+            {
+              "the_name": "removable_motor_03",
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
+            },
+            {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -221,29 +241,29 @@
         },
         {
           "the_z": -90.0,
-          "the_n_behind": 11,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 17,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -279,6 +299,36 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
+            },
+            {
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         }
@@ -286,7 +336,7 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_01",
-      "the_shell_inner_r": 161.01,
+      "the_shell_inner_r": 172.56,
       "the_z_bounds": [
         -80.0,
         64.0
@@ -295,28 +345,28 @@
         {
           "the_z": -60.0,
           "the_n_behind": 17,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 29.01,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 30.56,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -354,47 +404,47 @@
               "the_outer_r": 34.19
             },
             {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_01_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_02_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_03_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         },
         {
           "the_z": -30.0,
-          "the_n_behind": 26,
+          "the_n_behind": 23,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -505,21 +555,6 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
-            },
-            {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
             }
           ]
         },
@@ -527,12 +562,12 @@
           "the_z": -10.0,
           "the_n_behind": 17,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -620,12 +655,12 @@
           "the_z": 10.0,
           "the_n_behind": 87,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
-              "the_inner_r": 5.94,
-              "the_outer_r": 5.94
+              "the_inner_r": 7.43,
+              "the_outer_r": 7.43
             },
             {
               "the_name": "arm_root_flange",
@@ -1063,7 +1098,7 @@
           "the_z": 30.0,
           "the_n_behind": 11,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -1126,7 +1161,7 @@
           "the_z": 60.0,
           "the_n_behind": 1,
           "the_nearest_r": 55.63,
-          "the_gap_mm": 105.38,
+          "the_gap_mm": 116.93,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -1139,7 +1174,7 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_02",
-      "the_shell_inner_r": 166.0,
+      "the_shell_inner_r": 177.55,
       "the_z_bounds": [
         -236.0,
         -80.0
@@ -1149,7 +1184,7 @@
           "the_z": -230.0,
           "the_n_behind": 3,
           "the_nearest_r": 75.0,
-          "the_gap_mm": 91.0,
+          "the_gap_mm": 102.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -1172,7 +1207,7 @@
           "the_z": -200.0,
           "the_n_behind": 6,
           "the_nearest_r": 78.75,
-          "the_gap_mm": 87.25,
+          "the_gap_mm": 98.8,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -1210,7 +1245,7 @@
           "the_z": -170.0,
           "the_n_behind": 7,
           "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_gap_mm": 109.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -1251,10 +1286,15 @@
         },
         {
           "the_z": -140.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_n_behind": 10,
+          "the_nearest_r": 127.0,
+          "the_gap_mm": 50.55,
           "the_behind": [
+            {
+              "the_name": "removable_motor_plate",
+              "the_inner_r": 82.0,
+              "the_outer_r": 127.0
+            },
             {
               "the_name": "v24_central_electronics_canister",
               "the_inner_r": 63.0,
@@ -1304,14 +1344,29 @@
         },
         {
           "the_z": -110.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 12,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
+              "the_name": "removable_motor_01",
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
+            },
+            {
+              "the_name": "removable_motor_02",
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
+            },
+            {
+              "the_name": "removable_motor_03",
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
+            },
+            {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -1357,29 +1412,29 @@
         },
         {
           "the_z": -90.0,
-          "the_n_behind": 11,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 17,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -1415,6 +1470,36 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
+            },
+            {
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         }
@@ -1422,7 +1507,7 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_02",
-      "the_shell_inner_r": 161.01,
+      "the_shell_inner_r": 172.56,
       "the_z_bounds": [
         -80.0,
         64.0
@@ -1431,28 +1516,28 @@
         {
           "the_z": -60.0,
           "the_n_behind": 17,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 29.01,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 30.56,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -1490,47 +1575,47 @@
               "the_outer_r": 34.19
             },
             {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_01_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_02_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_03_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         },
         {
           "the_z": -30.0,
-          "the_n_behind": 26,
+          "the_n_behind": 23,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -1641,21 +1726,6 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
-            },
-            {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
             }
           ]
         },
@@ -1663,12 +1733,12 @@
           "the_z": -10.0,
           "the_n_behind": 17,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -1756,12 +1826,12 @@
           "the_z": 10.0,
           "the_n_behind": 87,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
-              "the_inner_r": 5.94,
-              "the_outer_r": 5.94
+              "the_inner_r": 7.43,
+              "the_outer_r": 7.43
             },
             {
               "the_name": "arm_root_flange",
@@ -2199,7 +2269,7 @@
           "the_z": 30.0,
           "the_n_behind": 11,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -2262,7 +2332,7 @@
           "the_z": 60.0,
           "the_n_behind": 1,
           "the_nearest_r": 55.63,
-          "the_gap_mm": 105.38,
+          "the_gap_mm": 116.93,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -2275,7 +2345,7 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_03",
-      "the_shell_inner_r": 166.0,
+      "the_shell_inner_r": 177.55,
       "the_z_bounds": [
         -236.0,
         -80.0
@@ -2285,7 +2355,7 @@
           "the_z": -230.0,
           "the_n_behind": 3,
           "the_nearest_r": 75.0,
-          "the_gap_mm": 91.0,
+          "the_gap_mm": 102.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -2308,7 +2378,7 @@
           "the_z": -200.0,
           "the_n_behind": 6,
           "the_nearest_r": 78.75,
-          "the_gap_mm": 87.25,
+          "the_gap_mm": 98.8,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -2346,7 +2416,7 @@
           "the_z": -170.0,
           "the_n_behind": 7,
           "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_gap_mm": 109.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -2387,10 +2457,15 @@
         },
         {
           "the_z": -140.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_n_behind": 10,
+          "the_nearest_r": 127.0,
+          "the_gap_mm": 50.55,
           "the_behind": [
+            {
+              "the_name": "removable_motor_plate",
+              "the_inner_r": 82.0,
+              "the_outer_r": 127.0
+            },
             {
               "the_name": "v24_central_electronics_canister",
               "the_inner_r": 63.0,
@@ -2440,14 +2515,29 @@
         },
         {
           "the_z": -110.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 12,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
+              "the_name": "removable_motor_01",
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
+            },
+            {
+              "the_name": "removable_motor_02",
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
+            },
+            {
+              "the_name": "removable_motor_03",
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
+            },
+            {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -2493,29 +2583,29 @@
         },
         {
           "the_z": -90.0,
-          "the_n_behind": 11,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 17,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -2551,6 +2641,36 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
+            },
+            {
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         }
@@ -2558,7 +2678,7 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_03",
-      "the_shell_inner_r": 161.01,
+      "the_shell_inner_r": 172.56,
       "the_z_bounds": [
         -80.0,
         64.0
@@ -2567,28 +2687,28 @@
         {
           "the_z": -60.0,
           "the_n_behind": 17,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 29.01,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 30.56,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -2626,47 +2746,47 @@
               "the_outer_r": 34.19
             },
             {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_01_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_02_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_03_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         },
         {
           "the_z": -30.0,
-          "the_n_behind": 26,
+          "the_n_behind": 23,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -2777,21 +2897,6 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
-            },
-            {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
             }
           ]
         },
@@ -2799,12 +2904,12 @@
           "the_z": -10.0,
           "the_n_behind": 17,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -2892,12 +2997,12 @@
           "the_z": 10.0,
           "the_n_behind": 87,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
-              "the_inner_r": 5.94,
-              "the_outer_r": 5.94
+              "the_inner_r": 7.43,
+              "the_outer_r": 7.43
             },
             {
               "the_name": "arm_root_flange",
@@ -3335,7 +3440,7 @@
           "the_z": 30.0,
           "the_n_behind": 11,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -3398,7 +3503,7 @@
           "the_z": 60.0,
           "the_n_behind": 1,
           "the_nearest_r": 55.63,
-          "the_gap_mm": 105.38,
+          "the_gap_mm": 116.93,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -3411,7 +3516,7 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_04",
-      "the_shell_inner_r": 166.0,
+      "the_shell_inner_r": 177.55,
       "the_z_bounds": [
         -236.0,
         -80.0
@@ -3421,7 +3526,7 @@
           "the_z": -230.0,
           "the_n_behind": 3,
           "the_nearest_r": 75.0,
-          "the_gap_mm": 91.0,
+          "the_gap_mm": 102.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -3444,7 +3549,7 @@
           "the_z": -200.0,
           "the_n_behind": 6,
           "the_nearest_r": 78.75,
-          "the_gap_mm": 87.25,
+          "the_gap_mm": 98.8,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -3482,7 +3587,7 @@
           "the_z": -170.0,
           "the_n_behind": 7,
           "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_gap_mm": 109.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -3523,10 +3628,15 @@
         },
         {
           "the_z": -140.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_n_behind": 10,
+          "the_nearest_r": 127.0,
+          "the_gap_mm": 50.55,
           "the_behind": [
+            {
+              "the_name": "removable_motor_plate",
+              "the_inner_r": 82.0,
+              "the_outer_r": 127.0
+            },
             {
               "the_name": "v24_central_electronics_canister",
               "the_inner_r": 63.0,
@@ -3576,14 +3686,29 @@
         },
         {
           "the_z": -110.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 12,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
+              "the_name": "removable_motor_01",
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
+            },
+            {
+              "the_name": "removable_motor_02",
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
+            },
+            {
+              "the_name": "removable_motor_03",
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
+            },
+            {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -3629,29 +3754,29 @@
         },
         {
           "the_z": -90.0,
-          "the_n_behind": 11,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 17,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -3687,6 +3812,36 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
+            },
+            {
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         }
@@ -3694,7 +3849,7 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_04",
-      "the_shell_inner_r": 161.01,
+      "the_shell_inner_r": 172.56,
       "the_z_bounds": [
         -80.0,
         64.0
@@ -3703,28 +3858,28 @@
         {
           "the_z": -60.0,
           "the_n_behind": 17,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 29.01,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 30.56,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -3762,47 +3917,47 @@
               "the_outer_r": 34.19
             },
             {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_01_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_02_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_03_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         },
         {
           "the_z": -30.0,
-          "the_n_behind": 26,
+          "the_n_behind": 23,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -3913,21 +4068,6 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
-            },
-            {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
             }
           ]
         },
@@ -3935,12 +4075,12 @@
           "the_z": -10.0,
           "the_n_behind": 17,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -4028,12 +4168,12 @@
           "the_z": 10.0,
           "the_n_behind": 87,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
-              "the_inner_r": 5.94,
-              "the_outer_r": 5.94
+              "the_inner_r": 7.43,
+              "the_outer_r": 7.43
             },
             {
               "the_name": "arm_root_flange",
@@ -4471,7 +4611,7 @@
           "the_z": 30.0,
           "the_n_behind": 11,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -4534,7 +4674,7 @@
           "the_z": 60.0,
           "the_n_behind": 1,
           "the_nearest_r": 55.63,
-          "the_gap_mm": 105.38,
+          "the_gap_mm": 116.93,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -4547,7 +4687,7 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_05",
-      "the_shell_inner_r": 166.0,
+      "the_shell_inner_r": 177.55,
       "the_z_bounds": [
         -236.0,
         -80.0
@@ -4557,7 +4697,7 @@
           "the_z": -230.0,
           "the_n_behind": 3,
           "the_nearest_r": 75.0,
-          "the_gap_mm": 91.0,
+          "the_gap_mm": 102.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -4580,7 +4720,7 @@
           "the_z": -200.0,
           "the_n_behind": 6,
           "the_nearest_r": 78.75,
-          "the_gap_mm": 87.25,
+          "the_gap_mm": 98.8,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -4618,7 +4758,7 @@
           "the_z": -170.0,
           "the_n_behind": 7,
           "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_gap_mm": 109.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -4659,10 +4799,15 @@
         },
         {
           "the_z": -140.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_n_behind": 10,
+          "the_nearest_r": 127.0,
+          "the_gap_mm": 50.55,
           "the_behind": [
+            {
+              "the_name": "removable_motor_plate",
+              "the_inner_r": 82.0,
+              "the_outer_r": 127.0
+            },
             {
               "the_name": "v24_central_electronics_canister",
               "the_inner_r": 63.0,
@@ -4712,14 +4857,29 @@
         },
         {
           "the_z": -110.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 12,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
+              "the_name": "removable_motor_01",
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
+            },
+            {
+              "the_name": "removable_motor_02",
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
+            },
+            {
+              "the_name": "removable_motor_03",
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
+            },
+            {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -4765,29 +4925,29 @@
         },
         {
           "the_z": -90.0,
-          "the_n_behind": 11,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 17,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -4823,6 +4983,36 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
+            },
+            {
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         }
@@ -4830,7 +5020,7 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_05",
-      "the_shell_inner_r": 161.01,
+      "the_shell_inner_r": 172.56,
       "the_z_bounds": [
         -80.0,
         64.0
@@ -4839,28 +5029,28 @@
         {
           "the_z": -60.0,
           "the_n_behind": 17,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 29.01,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 30.56,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -4898,47 +5088,47 @@
               "the_outer_r": 34.19
             },
             {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_01_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_02_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_03_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         },
         {
           "the_z": -30.0,
-          "the_n_behind": 26,
+          "the_n_behind": 23,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -5049,21 +5239,6 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
-            },
-            {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
             }
           ]
         },
@@ -5071,12 +5246,12 @@
           "the_z": -10.0,
           "the_n_behind": 17,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -5164,12 +5339,12 @@
           "the_z": 10.0,
           "the_n_behind": 87,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
-              "the_inner_r": 5.94,
-              "the_outer_r": 5.94
+              "the_inner_r": 7.43,
+              "the_outer_r": 7.43
             },
             {
               "the_name": "arm_root_flange",
@@ -5607,7 +5782,7 @@
           "the_z": 30.0,
           "the_n_behind": 11,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -5670,7 +5845,7 @@
           "the_z": 60.0,
           "the_n_behind": 1,
           "the_nearest_r": 55.63,
-          "the_gap_mm": 105.38,
+          "the_gap_mm": 116.93,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -5683,7 +5858,7 @@
     },
     {
       "the_name": "fixed_cover_lower_panel_06",
-      "the_shell_inner_r": 166.0,
+      "the_shell_inner_r": 177.55,
       "the_z_bounds": [
         -236.0,
         -80.0
@@ -5693,7 +5868,7 @@
           "the_z": -230.0,
           "the_n_behind": 3,
           "the_nearest_r": 75.0,
-          "the_gap_mm": 91.0,
+          "the_gap_mm": 102.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -5716,7 +5891,7 @@
           "the_z": -200.0,
           "the_n_behind": 6,
           "the_nearest_r": 78.75,
-          "the_gap_mm": 87.25,
+          "the_gap_mm": 98.8,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -5754,7 +5929,7 @@
           "the_z": -170.0,
           "the_n_behind": 7,
           "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_gap_mm": 109.55,
           "the_behind": [
             {
               "the_name": "v24_central_electronics_canister",
@@ -5795,10 +5970,15 @@
         },
         {
           "the_z": -140.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 68.0,
-          "the_gap_mm": 98.0,
+          "the_n_behind": 10,
+          "the_nearest_r": 127.0,
+          "the_gap_mm": 50.55,
           "the_behind": [
+            {
+              "the_name": "removable_motor_plate",
+              "the_inner_r": 82.0,
+              "the_outer_r": 127.0
+            },
             {
               "the_name": "v24_central_electronics_canister",
               "the_inner_r": 63.0,
@@ -5848,14 +6028,29 @@
         },
         {
           "the_z": -110.0,
-          "the_n_behind": 9,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 12,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
+              "the_name": "removable_motor_01",
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
+            },
+            {
+              "the_name": "removable_motor_02",
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
+            },
+            {
+              "the_name": "removable_motor_03",
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
+            },
+            {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -5901,29 +6096,29 @@
         },
         {
           "the_z": -90.0,
-          "the_n_behind": 11,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 34.0,
+          "the_n_behind": 17,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 35.55,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 134.17,
+              "the_outer_r": 134.17
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 110.12,
+              "the_outer_r": 110.12
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 100.09,
+              "the_outer_r": 100.09
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -5959,6 +6154,36 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
+            },
+            {
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
+            },
+            {
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
+            },
+            {
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         }
@@ -5966,7 +6191,7 @@
     },
     {
       "the_name": "fixed_cover_upper_panel_06",
-      "the_shell_inner_r": 161.01,
+      "the_shell_inner_r": 172.56,
       "the_z_bounds": [
         -80.0,
         64.0
@@ -5975,28 +6200,28 @@
         {
           "the_z": -60.0,
           "the_n_behind": 17,
-          "the_nearest_r": 132.0,
-          "the_gap_mm": 29.01,
+          "the_nearest_r": 142.0,
+          "the_gap_mm": 30.56,
           "the_behind": [
             {
               "the_name": "removable_motor_01",
-              "the_inner_r": 125.59,
-              "the_outer_r": 125.59
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_02",
-              "the_inner_r": 111.18,
-              "the_outer_r": 111.18
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "removable_motor_03",
-              "the_inner_r": 105.52,
-              "the_outer_r": 105.52
+              "the_inner_r": 114.74,
+              "the_outer_r": 117.01
             },
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -6034,47 +6259,47 @@
               "the_outer_r": 34.19
             },
             {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_01_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_01_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_01_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_02_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_02_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_02_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             },
             {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
+              "the_name": "v30_C620_controller_03_envelope",
+              "the_inner_r": 46.09,
+              "the_outer_r": 57.22
             },
             {
-              "the_name": "v27_C610_controller_03_backing",
-              "the_inner_r": 59.22,
-              "the_outer_r": 61.21
+              "the_name": "v30_C620_controller_03_backing",
+              "the_inner_r": 58.33,
+              "the_outer_r": 60.28
             }
           ]
         },
         {
           "the_z": -30.0,
-          "the_n_behind": 26,
+          "the_n_behind": 23,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -6185,21 +6410,6 @@
               "the_name": "v24_4S_cell_carrier",
               "the_inner_r": 2.81,
               "the_outer_r": 34.19
-            },
-            {
-              "the_name": "v27_C610_controller_01_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_02_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
-            },
-            {
-              "the_name": "v27_C610_controller_03_envelope",
-              "the_inner_r": 37.18,
-              "the_outer_r": 59.11
             }
           ]
         },
@@ -6207,12 +6417,12 @@
           "the_z": -10.0,
           "the_n_behind": 17,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "fixed_common_motor_chamber",
-              "the_inner_r": 128.0,
-              "the_outer_r": 132.0
+              "the_inner_r": 138.0,
+              "the_outer_r": 142.0
             },
             {
               "the_name": "fixed_common_motor_chamber",
@@ -6300,12 +6510,12 @@
           "the_z": 10.0,
           "the_n_behind": 87,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
-              "the_inner_r": 5.94,
-              "the_outer_r": 5.94
+              "the_inner_r": 7.43,
+              "the_outer_r": 7.43
             },
             {
               "the_name": "arm_root_flange",
@@ -6743,7 +6953,7 @@
           "the_z": 30.0,
           "the_n_behind": 11,
           "the_nearest_r": 143.56,
-          "the_gap_mm": 17.45,
+          "the_gap_mm": 29.0,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -6806,7 +7016,7 @@
           "the_z": 60.0,
           "the_n_behind": 1,
           "the_nearest_r": 55.63,
-          "the_gap_mm": 105.38,
+          "the_gap_mm": 116.93,
           "the_behind": [
             {
               "the_name": "arm_module_arm_segment_01",
@@ -6846,12 +7056,12 @@
       ],
       "the_corners": [
         [
-          158.92153903091742,
-          -16.793390669504774
+          170.4685444147099,
+          -21.497162202811406
         ],
         [
-          149.00000000000003,
-          -13.826315944502808
+          157.66025403784437,
+          -17.16964366514561
         ]
       ]
     },
@@ -6882,12 +7092,12 @@
       ],
       "the_corners": [
         [
-          79.00000000000001,
-          -216.89611541307906
+          84.77350269189627,
+          -232.6696181049753
         ],
         [
-          -78.99999999999999,
-          -58.89611541307906
+          -84.77350269189624,
+          -63.122612721182804
         ]
       ]
     },
@@ -6897,33 +7107,33 @@
       "the_gaps": [
         {
           "the_z": -220.4,
-          "the_gap_mm": 6.355287432313019e-14
+          "the_gap_mm": 5.123796534383003e-14
         },
         {
           "the_z": -189.2,
-          "the_gap_mm": 6.355287432313019e-14
+          "the_gap_mm": 5.123796534383003e-14
         },
         {
           "the_z": -158.0,
-          "the_gap_mm": 6.355287432313019e-14
+          "the_gap_mm": 5.123796534383003e-14
         },
         {
           "the_z": -126.8,
-          "the_gap_mm": 6.355287432313019e-14
+          "the_gap_mm": 5.123796534383003e-14
         },
         {
           "the_z": -95.6,
-          "the_gap_mm": 6.355287432313019e-14
+          "the_gap_mm": 5.123796534383003e-14
         }
       ],
       "the_corners": [
         [
-          -81.99999999999994,
-          -109.64805770653948
+          -87.7735026918962,
+          -117.53480905248762
         ],
         [
-          -161.00000000000006,
-          -30.648057706539547
+          -170.46854441470992,
+          -31.561306360591416
         ]
       ]
     },
@@ -6954,12 +7164,12 @@
       ],
       "the_corners": [
         [
-          -158.92153903091733,
-          16.79339066950481
+          -170.4685444147099,
+          21.49716220281144
         ],
         [
-          -148.99999999999997,
-          13.826315944502838
+          -157.6602540378444,
+          17.169643665145646
         ]
       ]
     },
@@ -6990,12 +7200,12 @@
       ],
       "the_corners": [
         [
-          -79.00000000000003,
-          216.89611541307906
+          -84.77350269189628,
+          232.6696181049753
         ],
         [
-          78.99999999999997,
-          58.89611541307906
+          84.77350269189623,
+          63.122612721182804
         ]
       ]
     },
@@ -7026,12 +7236,12 @@
       ],
       "the_corners": [
         [
-          79.92153903091733,
-          108.44805770653966
+          87.7735026918962,
+          117.53480905248782
         ],
         [
-          158.92153903091727,
-          29.448057706539508
+          170.46854441470978,
+          31.56130636059141
         ]
       ]
     }

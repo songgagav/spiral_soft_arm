@@ -2048,12 +2048,56 @@ def preflight_v27(result: V27AssemblyResult) -> dict[str, Any]:
     return audit
 
 
+def _the_ascii_name(stem: str) -> str:
+    """THE **ASCII **NAME **OF **AN **ASSEMBLY**, *** **FROM **A **CHINESE
+    **FILE **STEM** *** *** *** *** ***.
+    """
+    try:
+        stem.encode("ascii")
+        return stem
+    except UnicodeEncodeError:
+        return "SpiRobs_assembly"
+
+
+def _fix_the_mojibake(step_text: str) -> str:
+    """THE **STEP's **CHINESE **NAMES **COME **OUT **DOUBLE-ENCODED** *** *** *** *** ***.
+
+    *** (2026-12-14) *** **CADQUERY's **OWN **EXPORTER **WRITES **A **UTF-8
+    *** **ASSEMBLY **NAME **AS **EVERY **BYTE **TURNED **INTO **TWO**
+    *** **BYTES** *** **-- **SO **"固定传动密封基座" **ARRIVES **AS
+    *** **"åºå®..."** *** **AND **A **MACHINE **SHOP **READS
+    *** **A **MANGLED **PART **NAME** *** *** *** *** ***.
+
+    *** AND **THE **FIX **IS **THE **REVERSE **OF **THE **ENCODE** *** **-- **AND
+    *** **IT **IS **ONLY **APPLIED **TO **A **STRING **THAT **REALLY **IS
+    *** **MANGLED**, *** **SO **AN **ASCII **NAME **IS **NEVER **TOUCHED**
+    *** *** *** *** ***.
+    """
+    def _repair(match: "re.Match[str]") -> str:
+        text = match.group(0)
+        try:
+            repaired = text.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return text
+        return repaired if repaired != text else text
+
+    return re.sub(r"[-ÿ]{3,}", _repair, step_text)
+
+
 def _export_assembly(names: Iterable[str], result: V27AssemblyResult, path: Path) -> None:
-    assembly = cq.Assembly(name=path.stem)
+    # *** (2026-12-14) *** **THE **ASSEMBLY's **OWN **NAME **IS **ASCII**
+    # *** **-- **AND **THAT **IS **THE **ROOT **FIX**, *** **BECAUSE **A
+    # *** **CHINESE **NAME **COMES **OUT **OF **THE **EXPORTER **DOUBLE-
+    # *** **ENCODED** *** **AND **A **MACHINE **SHOP **READS **A **MANGLED
+    # *** **NAME** *** **-- **AND **THE **REPAIR **BELOW **IS **STILL
+    # *** **KEPT, *** **BECAUSE **A **PART **NAME **COULD **ALSO **BE
+    # *** **CHINESE** *** *** *** *** ***.
+    assembly = cq.Assembly(name=_the_ascii_name(path.stem))
     for name in names:
         assembly.add(result.components[name], name=name)
     assembly.export(str(path), exportType="STEP", unit="MM")
     step_text = path.read_text(encoding="utf-8")
+    step_text = _fix_the_mojibake(step_text)
     step_text, replacement_count = re.subn(
         r"(FILE_NAME\('[^']*',)'[^']+'",
         r"\1'2000-01-01T00:00:00'",
@@ -2069,10 +2113,11 @@ def _export_assembly(names: Iterable[str], result: V27AssemblyResult, path: Path
 
 
 def _export_single_shape(shape: cq.Shape, path: Path) -> None:
-    assembly = cq.Assembly(name=path.stem)
-    assembly.add(shape, name=f"{path.stem}_solid")
+    assembly = cq.Assembly(name=_the_ascii_name(path.stem))
+    assembly.add(shape, name=f"{_the_ascii_name(path.stem)}_solid")
     assembly.export(str(path), exportType="STEP", unit="MM")
     step_text = path.read_text(encoding="utf-8")
+    step_text = _fix_the_mojibake(step_text)
     step_text, replacement_count = re.subn(
         r"(FILE_NAME\('[^']*',)'[^']+'",
         r"\1'2000-01-01T00:00:00'",

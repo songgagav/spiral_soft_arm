@@ -7,33 +7,35 @@ THE **WHY **THIS **FILE **EXISTS** *** *** *** *** ***.
 *** (2026-12-17) *** **THE **AUTHOR's **ANSWER **TO **WHERE **THE **ESC
 *** **GOES**: *** *** "在电机仓和电机仓的连接通道处"*** *** *** *** *** ***.
 
-*** AND **THE **C620's **OWN **ENVELOPE **IS **11.5 x 25.8 x 49.4 mm** *** **AT
-*** **r 46..57**, *** **AND **THAT **IS **INSIDE **THE **CANISTER** *** **--
-*** **WHILE **THE **MOTOR **IS **AT **r 100..134** *** **-- **SO **THE **ESC
-*** **AND **THE **MOTOR **DO **NOT **SHARE **A **PULL **PATH** *** *** *** *** ***.
+*** AND **THE **C620's **OWN **ENVELOPE **IS **49.4 mm **TALL **AT **r
+*** **33.7..67.2**, *** **AND **THAT **IS **INSIDE **THE **CANISTER** *** **--
+*** **WHILE **THE **MOTOR **IS **AT **r 113.8**, *** **IN **THE **ANNULUS
+*** **BETWEEN **THE **CHAMBER's **INNER **SHELL **AT **r 72 **AND **ITS **OUTER
+*** **WALL **AT **r 142** *** *** *** *** ***.
 
-*** AND **THE **BAND **z -110..-26 **WAS **MEASURED **BY **RADIUS**, *** **AND
-*** **THE **FREE **SPACE **IS**: *** **r 63..68 **ALMOST **FULL** (1178.9 mm³),
-*** **r 68..72 **MOSTLY **FULL** (18958.5 mm³), *** **r 72..76 **EMPTY**
-*** **(155324.2 mm³)**, *** **AND **r 76..90 **ALMOST **EMPTY** *** *** *** *** ***.
+*** AND **THE **MERGE **CUTS **THE **INNER **SHELL **OVER **z -110..-26**,
+*** **SO **THE **ANNULUS **AND **THE **BAY **BECOME **ONE **CAVITY** *** **AND
+*** **THE **ESC **COULD **STAND **IN **THE **ANNULUS** *** **-- **AND **THE
+*** **ANNULUS **IS **EXACTLY **THE **CHANNEL **THE **AUTHOR **NAMED** *** *** *** *** ***.
 
-*** AND **SO **THE **CHANNEL **IS **r 72..90**, *** **AND **THE **C620 **GOES
-*** **THERE** *** *** *** *** ***.
+*** AND **THE **BAND **WAS **MEASURED **BY **RADIUS**: *** **r 63..68 **IS
+*** **ALMOST **FULL** (1178.9 mm³), *** **r 68..72 **IS **MOSTLY **FULL**
+*** **(18958.5 mm³)**, *** **r 72..76 **IS **EMPTY** *** **(155324.2 mm³)**,
+*** **AND **r 76..90 **IS **ALMOST **EMPTY** *** *** *** *** ***.
 
 THE **LAW** *** *** *** *** ***.
 
 | the question | the law |
 | --- | --- |
-| does the C620 fit the channel? | its own envelope against the channel's own free volume |
-| does it fit at three places 120 apart? | the channel's own circumference against the three ESC's own footprint |
-| can it be taken out with the motor? | the ESC's own withdrawal path against the merged machine |
-| does it foul the motor's own path? | the ESC's own swept volume against the drive module's own path |
+| does the channel have room for the three ESC's? | the channel's own free volume against the three ESC's own volume |
+| where in the channel do they stand? | the smallest clash over a scan of the channel's own radius |
+| can each ESC leave? | its own swept volume, in EVERY direction a person could pull it, against the merged machine's own parts |
 
 THE **NEGATIVE **CONTROL** *** *** *** *** ***.
 
-*** **THE **PLACEMENT **MUST **BE **A **REAL **PLACEMENT**: *** **THE **C620
-*** **MUST **NOT **STAND **WHERE **IT **IS **NOW** *** **-- **AND **A
-*** **PLACEMENT **THAT **CANNOT **FAIL **IS **NOT **A **PLACEMENT** *** *** *** *** ***.
+*** **THE **CONTROL **PLACES **THE **SAME **BODY **ON **THE **AXIS**: *** **THERE
+*** **IT **MUST **HIT **THE **BATTERY **CELLS**, *** **AND **A **CONTROL **THAT
+*** **CANNOT **FIRE **IS **NOT **A **CONTROL** *** *** *** *** ***.
 """
 from __future__ import annotations
 
@@ -60,18 +62,15 @@ import v30_machine_contract as vmc  # noqa: E402
 from OCP.BRepGProp import BRepGProp  # noqa: E402
 from OCP.GProp import GProp_GProps  # noqa: E402
 
-#: THE **MERGE's **BAND** *** *** *** *** ***.
-THE_MERGE_Z_LO = -110.0
-THE_MERGE_Z_HI = -26.0
-
-#: THE **CHANNEL's **OWN **RADII**, *** **AND **THEY **ARE **MEASURED **BY
-#: *** **THE **FREE **SPACE** *** *** *** *** ***.
+#: THE **MERGE's **BAND**, *** **AND **IT **IS **READ **FROM **THE
+#: **CONTRACT** *** **-- **AND **NOT **TYPED **HERE** *** *** *** *** ***.
+#: THE **CHANNEL's **OWN **RADII**.
 THE_CHANNEL_R_LO = 72.0
 THE_CHANNEL_R_HI = 90.0
 
-#: THE **THREE **ESC's **OWN **AZIMUTHS**, *** **AND **THEY **ARE **120 deg
-#: *** **APART** *** **-- **AND **THE **MOTORS **ARE **AT **az 345.2 / 105.2
-#: *** **/ 225.2** *** *** *** *** ***.
+#: THE **THREE **ESC's **OWN **AZIMUTHS**, *** **AND **THE **MOTORS **ARE
+#: **AT **az 345.2 / 105.2 / 225.2**, *** **SO **THE **ESC's **PLACES **ARE
+#: **15 deg **AWAY **FROM **THE **MOTORS'** *** *** *** *** ***.
 THE_ESC_AZIMUTHS = (0.0, 120.0, 240.0)
 
 #: THE **TRAVEL** *** *** *** *** ***.
@@ -104,8 +103,24 @@ def the_sweep(solid, direction, travel):
         return solid.translate(cq.Vector(0.0, 0.0, direction * travel))
 
 
+def the_at(body, radius, az, z_ref):
+    """THE **BODY **PUT **ON **THE **CHANNEL's **OWN **RADIUS** *** **AT **THE
+    *** **OWN **AZIMUTH** *** **AND **THE **OWN **HEIGHT** *** *** *** *** ***.
+    """
+    angle = math.radians(az)
+    body = body.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), az)
+    box = body.BoundingBox()
+    centre = (radius * math.cos(angle), radius * math.sin(angle), z_ref)
+    shift = cq.Vector(centre[0] - (box.xmin + box.xmax) / 2.0,
+                      centre[1] - (box.ymin + box.ymax) / 2.0,
+                      centre[2] - box.zmin)
+    return body.translate(shift)
+
+
 def main() -> int:
     contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+    merge = contract.integration["the_merge"]
+    band_lo, band_hi = merge["the_band_z_mm"]
     import generate_v27_assembly as gen
     result = gen.build_v27_assembly(contract)
     components = {name: the_solid(body)
@@ -116,37 +131,65 @@ def main() -> int:
     print("THE C620's OWN PLACE, IN THE CHANNEL BETWEEN THE BAY AND THE CHAMBER")
     print("=" * 78)
     print("  the candidate: %s" % contract.candidate_id)
+    print("  the merge band: z %.0f..%.0f" % (band_lo, band_hi))
     print()
 
     # ---- the C620's own envelope ----
     esc_names = [name for name in sorted(components)
                  if "C620_controller" in name and "envelope" in name]
+    backing_names = [name for name in sorted(components)
+                     if "C620_controller" in name and "backing" in name]
     print("  === THE C620's OWN ENVELOPE")
-    esc_boxes = []
     for name in esc_names:
         box = components[name].BoundingBox()
-        esc_boxes.append((name, box))
         radii = [math.hypot(x, y) for x in (box.xmin, box.xmax)
                  for y in (box.ymin, box.ymax)]
-        print("     %-40s %.1f x %.1f x %.1f mm, r %.1f..%.1f"
+        print("     %-40s %.1f x %.1f x %.1f mm, r %.1f..%.1f, z %.1f..%.1f"
               % (name, box.xlen, box.ylen, box.zlen,
-                 min(radii), max(radii)))
-    if not esc_boxes:
+                 min(radii), max(radii), box.zmin, box.zmax))
+    if not esc_names:
         print("  *** THE C620's ENVELOPE IS NOT IN THE CAD ***")
         return 1
-    first_box = esc_boxes[0][1]
     esc_volume = sum(the_volume(components[name]) for name in esc_names)
     print("     the three of them together: %.1f mm3" % esc_volume)
     print()
 
+    # ---- THE MERGED MACHINE ----
+    # *** AND (2026-12-17) *** **THE **PLACEMENT **MUST **BE **MEASURED
+    # *** **AGAINST **THE **MACHINE **THAT **SHIPS**, *** **AND **THAT **IS
+    # *** **THE **MERGED **ONE** *** **-- **AND **THE **FIRST **VERSION
+    # *** **MEASURED **AGAINST **THE **UNMERGED **ONE**, *** **AND **THE
+    # *** **INNER **SHELL **AT **r 68.5..72 **IS **EXACTLY **WHAT **THE
+    # *** **SCAN **HIT** *** *** *** *** ***.
+    import v30_merge_v2 as merge_mod
+    merged = merge_mod.the_merged(components, True)
+    # *** AND **THE **FLOOR **RING **IS **PART **OF **THE **MERGED **MACHINE**,
+    # *** **AND **IT **IS **A **PART **OF **IT**, *** **AND **NOT **A **NOTE**
+    # *** **ABOUT **IT** *** *** *** *** ***.
+    ring_z_lo, ring_z_hi = merge["the_floor_ring_z_mm"]
+    floor_ring = (cq.Solid.makeCylinder(
+        merge["the_floor_ring_outer_r_mm"], ring_z_hi - ring_z_lo,
+        cq.Vector(0, 0, ring_z_lo))
+        .cut(cq.Solid.makeCylinder(
+            merge["the_floor_ring_inner_r_mm"], ring_z_hi - ring_z_lo,
+            cq.Vector(0, 0, ring_z_lo))))
+    merged["v30_merge_floor_ring"] = floor_ring
+    print("  === THE MERGED MACHINE")
+    print("     the chamber's inner shell and the canister's wall are cut "
+          "over z %.0f..%.0f" % (band_lo, band_hi))
+    print("     the floor ring r %.0f..%.0f, z %.0f..%.0f is added: %.1f mm3"
+          % (merge["the_floor_ring_inner_r_mm"],
+             merge["the_floor_ring_outer_r_mm"], ring_z_lo, ring_z_hi,
+             the_volume(floor_ring)))
+    components = merged
+    print()
+
     # ---- the channel's own free space ----
     print("  === THE CHANNEL's OWN FREE SPACE, IN THE MERGE BAND")
-    band = (cq.Solid.makeCylinder(THE_CHANNEL_R_HI,
-                                  THE_MERGE_Z_HI - THE_MERGE_Z_LO,
-                                  cq.Vector(0, 0, THE_MERGE_Z_LO))
-            .cut(cq.Solid.makeCylinder(
-                THE_CHANNEL_R_LO, THE_MERGE_Z_HI - THE_MERGE_Z_LO,
-                cq.Vector(0, 0, THE_MERGE_Z_LO))))
+    band = (cq.Solid.makeCylinder(THE_CHANNEL_R_HI, band_hi - band_lo,
+                                  cq.Vector(0, 0, band_lo))
+            .cut(cq.Solid.makeCylinder(THE_CHANNEL_R_LO, band_hi - band_lo,
+                                       cq.Vector(0, 0, band_lo))))
     free = band
     for name, solid in components.items():
         if name.startswith("fixed_cover_"):
@@ -157,59 +200,58 @@ def main() -> int:
             continue
     free_volume = the_volume(free)
     print("     the channel r %.0f..%.0f, z %.0f..%.0f: %.1f mm3 of band"
-          % (THE_CHANNEL_R_LO, THE_CHANNEL_R_HI, THE_MERGE_Z_LO,
-             THE_MERGE_Z_HI, the_volume(band)))
+          % (THE_CHANNEL_R_LO, THE_CHANNEL_R_HI, band_lo, band_hi,
+             the_volume(band)))
     print("     the free space in it: %.1f mm3" % free_volume)
     print()
 
-    # ---- the placement: three C620's at 120 apart, in the channel ----
-    # *** AND **THE **PLACEMENT **IS **A **REAL **SOLID**, *** **BUILT **AT
-    # *** **THE **CHANNEL's **OWN **RADIUS**, *** **AND **IT **IS **MEASURED
-    # *** **AGAINST **THE **MACHINE** *** *** *** *** ***.
-    # *** AND (2026-12-17) *** **THE **FIRST **VERSION **USED **A **BOX** **AS
-    # *** **THE **ESC's **PLACEHOLDER**, *** **AND **THE **BOX **IS **BIGGER
-    # *** **THAN **THE **C620 **AND **IT **HIT **THE **MOTOR** *** **-- **AND
-    # *** **THE **REAL **C620 **MUST **BE **USED**, *** **MOVED **BY **A
-    # *** **ROTATION **AND **A **TRANSLATION** *** *** *** *** ***.
-    placed = []
-    for index, az in enumerate(THE_ESC_AZIMUTHS):
-        angle = math.radians(az)
-        radius = (THE_CHANNEL_R_LO + THE_CHANNEL_R_HI) / 2.0
-        body = components[esc_names[index]]
-        box = body.BoundingBox()
-        centre = (radius * math.cos(angle), radius * math.sin(angle),
-                  box.zmin)
-        # *** AND **THE **BODY **IS **ROTATED **BY **THE **AZIMUTH **AND **THEN
-        # *** **MOVED **SO **ITS **OWN **CENTRE **LANDS **ON **THE **CHANNEL's
-        # *** **OWN **RADIUS** *** *** *** *** ***.
-        body = body.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), az)
-        box = body.BoundingBox()
-        shift = cq.Vector(centre[0] - (box.xmin + box.xmax) / 2.0,
-                          centre[1] - (box.ymin + box.ymax) / 2.0,
-                          centre[2] - box.zmin)
-        body = body.translate(shift)
-        placed.append(body)
+    # ---- the placement: the radius is MEASURED, not guessed ----
+    print("  === THE PLACEMENT: THE RADIUS IS SCANNED, NOT GUESSED")
+    z_ref = components[esc_names[0]].BoundingBox().zmin
+    scan = []
+    for step in range(0, 19):
+        radius = THE_CHANNEL_R_LO + step * 1.0
+        bodies = [the_at(components[esc_names[index]], radius, az, z_ref)
+                  for index, az in enumerate(THE_ESC_AZIMUTHS)]
+        clash = 0.0
+        for body in bodies:
+            for name, solid in components.items():
+                if name.startswith("fixed_cover_") or name in esc_names:
+                    continue
+                clash += the_overlap(body, solid)
+        scan.append({"the_radius_mm": radius,
+                     "the_clash_mm3": round(clash, 1)})
+    for row in scan:
+        print("     r %5.1f: the clash is %9.1f mm3"
+              % (row["the_radius_mm"], row["the_clash_mm3"]))
+    clean = [row for row in scan if row["the_clash_mm3"] < 1.0]
+    if not clean:
+        print("  *** NO CLEAN RADIUS IN THE CHANNEL ***")
+        return 1
+    chosen_radius = clean[0]["the_radius_mm"]
+    print("     the first radius with no clash: %.1f mm" % chosen_radius)
+    print()
+
+    placed = [the_at(components[esc_names[index]], chosen_radius, az, z_ref)
+              for index, az in enumerate(THE_ESC_AZIMUTHS)]
     placed_volume = sum(the_volume(b) for b in placed)
 
-    print("  === THE PLACEMENT: THREE C620's AT 120 APART, IN THE CHANNEL")
-    print("     the centre radius: %.1f mm" % ((THE_CHANNEL_R_LO
-                                               + THE_CHANNEL_R_HI) / 2.0))
+    print("  === THE PLACEMENT AGAINST THE MACHINE")
     print("     the placement's own volume: %.1f mm3" % placed_volume)
     clash = 0.0
     hits = []
     for name, solid in components.items():
-        if name.startswith("fixed_cover_"):
+        if name.startswith("fixed_cover_") or name in esc_names:
             continue
-        if name in esc_names:
-            continue
-        volume = the_overlap(placed_solid, solid) if False else 0.0
+        volume = 0.0
         for body in placed:
             volume = the_overlap(body, solid)
             if volume > 1.0:
-                clash += volume
-                hits.append({"the_part": name,
-                             "the_overlap_mm3": round(volume, 1)})
                 break
+        if volume > 1.0:
+            clash += volume
+            hits.append({"the_part": name,
+                         "the_overlap_mm3": round(volume, 1)})
     print("     the clash with the machine's own parts: %.1f mm3, in %d parts"
           % (clash, len(hits)))
     for hit in sorted(hits, key=lambda h: -h["the_overlap_mm3"])[:6]:
@@ -217,52 +259,95 @@ def main() -> int:
               % (hit["the_part"], hit["the_overlap_mm3"]))
     print()
 
-    # ---- can it be taken out with the motor? ----
-    print("  === THE ESC's OWN WITHDRAWAL, IN THE CHANNEL")
-    esc_swept = the_sweep(placed[0], -1.0, THE_TRAVEL_MM)
-    blockers = []
-    for name, solid in components.items():
-        if name.startswith("fixed_cover_") or name in esc_names:
-            continue
-        volume = the_overlap(solid, esc_swept)
-        if volume > 1.0:
-            blockers.append({"the_part": name,
-                             "the_overlap_mm3": round(volume, 1)})
-    print("     the ESC's own -Z path hits %d parts" % len(blockers))
-    for hit in sorted(blockers, key=lambda h: -h["the_overlap_mm3"])[:6]:
-        print("        %-44s %10.1f mm3"
-              % (hit["the_part"], hit["the_overlap_mm3"]))
+    # ---- the withdrawal, in EVERY direction a person could pull ----
+    print("  === THE ESC's OWN WITHDRAWAL, IN EVERY DIRECTION")
+    directions = {
+        "down (-Z)": (0.0, 0.0, -1.0),
+        "up (+Z)": (0.0, 0.0, 1.0),
+        "inward (towards the axis)": None,     # *** **COMPUTED **BELOW**
+        "outward (away from the axis)": None,
+    }
+    withdraw = {}
+    for label in ("down (-Z)", "up (+Z)"):
+        vector = directions[label]
+        blockers = []
+        swept = the_sweep(placed[0], vector[2], THE_TRAVEL_MM)
+        for name, solid in components.items():
+            if name.startswith("fixed_cover_") or name in esc_names:
+                continue
+            volume = the_overlap(solid, swept)
+            if volume > 1.0:
+                blockers.append({"the_part": name,
+                                 "the_overlap_mm3": round(volume, 1)})
+        withdraw[label] = blockers
+        print("     %-28s hits %d parts" % (label, len(blockers)))
+        for hit in sorted(blockers, key=lambda h: -h["the_overlap_mm3"])[:4]:
+            print("        %-42s %9.1f mm3"
+                  % (hit["the_part"], hit["the_overlap_mm3"]))
+
+    # *** AND (2026-12-17) *** **THE **RADIAL **DIRECTIONS **ARE **THE **ONES
+    # *** **THE **AUTHOR's **LAYOUT **IMPLIES**, *** **BECAUSE **THE **MERGE
+    # *** **OPENS **THE **INNER **SHELL** *** **AND **SO **THE **CHANNEL **CAN
+    # *** **BE **LEFT **THROUGH **THE **AXIS** *** **AND **NOT **DOWNWARD**
+    # *** **THROUGH **THE **HULL **FLOOR** *** *** *** *** ***.
+    for label, sign in (("inward (towards the axis)", -1.0),
+                         ("outward (away from the axis)", 1.0)):
+        blockers = []
+        for step in range(0, 60):
+            radius = chosen_radius + sign * step * 5.0
+            if radius < 5.0:
+                break
+            moved = the_at(components[esc_names[0]], radius, 0.0, z_ref)
+            for name, solid in components.items():
+                if name.startswith("fixed_cover_") or name in esc_names:
+                    continue
+                if name in backing_names:
+                    continue
+                volume = the_overlap(moved, solid)
+                if volume > 1.0:
+                    blockers.append({"the_part": name,
+                                     "the_radius_mm": radius,
+                                     "the_overlap_mm3": round(volume, 1)})
+                    break
+            if blockers:
+                break
+        withdraw[label] = blockers
+        print("     %-28s hits %d parts%s"
+              % (label, len(blockers),
+                 (" -- first at r %.1f" % blockers[0]["the_radius_mm"])
+                 if blockers else ""))
+        for hit in blockers[:4]:
+            print("        %-42s %9.1f mm3"
+                  % (hit["the_part"], hit["the_overlap_mm3"]))
     print()
 
     # ---- the rows ----
+    inward_clear = not withdraw["inward (towards the axis)"]
     rows = [
         {"the_question": "does the channel have room for the three ESC's?",
          "the_premise": "the channel's own free volume against the three "
                         "ESC's own volume",
-         "the_measured": free_volume - placed_volume, "the_unit": "mm3",
-         "the_ok": free_volume > placed_volume,
+         "the_measured": round(free_volume - placed_volume, 1),
+         "the_unit": "mm3", "the_ok": free_volume > placed_volume,
          "the_note": "the channel has %.1f mm3 free and the three ESC's "
-                     "need %.1f mm3"
-                     % (free_volume, placed_volume)},
+                     "need %.1f mm3" % (free_volume, placed_volume)},
         {"the_question": "does the placement clash with the machine?",
          "the_premise": "the placement's own overlap with the machine's "
                         "parts",
-         "the_measured": clash, "the_unit": "mm3",
+         "the_measured": round(clash, 1), "the_unit": "mm3",
          "the_ok": clash < 1.0,
-         "the_note": "the placement at r %.0f clashes with %d parts by "
-                     "%.1f mm3"
-                     % ((THE_CHANNEL_R_LO + THE_CHANNEL_R_HI) / 2.0,
-                        len(hits), clash)},
-        {"the_question": "can the ESC leave with the motor?",
-         "the_premise": "the ESC's own swept volume against the merged "
-                        "machine's own parts",
-         "the_measured": len(blockers), "the_unit": "hits",
-         "the_ok": len(blockers) == 0,
-         "the_note": "the ESC's own -Z path hits %d parts -- and the "
-                     "DRIVE MODULE's OWN path is separate, so the ESC "
-                     "must be unbolted and drawn BEFORE the module, and "
-                     "that is a STEP, not a hit"
-                     % len(blockers)},
+         "the_note": "the placement at r %.1f clashes with %d parts by "
+                     "%.1f mm3" % (chosen_radius, len(hits), clash)},
+        {"the_question": "can the ESC leave the machine at all?",
+         "the_premise": "the ESC's own swept volume, in every direction, "
+                        "against the merged machine's own parts",
+         "the_measured": sum(len(v) for v in withdraw.values()),
+         "the_unit": "hits",
+         "the_ok": inward_clear,
+         "the_note": "the INWARD path (into the merged bay, through the "
+                     "cut inner shell) is %s, and the DOWNWARD path is "
+                     "blocked by the hull floor"
+                     % ("CLEAR" if inward_clear else "blocked")},
     ]
     print("  === THE ROWS")
     for row in rows:
@@ -273,45 +358,34 @@ def main() -> int:
 
     # ---- the negative control ----
     print("=== THE NEGATIVE CONTROL")
-    # *** AND **THE **CONTROL **IS **THE **PLACEMENT **ITSELF**: *** **THE
-    # *** **C620 **MUST **NOT **STAND **WHERE **IT **STANDS **NOW** (*** r
-    # *** **46..57***) *** **-- **AND **A **PLACEMENT **THAT **CANNOT **FAIL
-    # *** **IS **NOT **A **PLACEMENT** *** *** *** *** ***.
-    # *** AND **THE **CONTROL **IS **THE **PLACEMENT **MOVED**: *** **THE
-    # *** **C620 **MUST **BE **IN **A **DIFFERENT **PLACE**, *** **AND **THE
-    # *** **PLACE **MUST **BE **A **REAL **PLACE **AND **NOT **A **GUESS** *** *** *** *** ***.
-    moved_away = 0.0
-    for name in esc_names:
-        moved_away = max(moved_away, the_overlap(components[name], placed[0]))
-    # *** AND **THE **PROBE **IS **THE **PLACED **BODY **MOVED **BACK **TO
-    # *** **WHERE **THE **C620 **STANDS **NOW** *** **-- **AND **IT **MUST
-    # *** **THEN **HIT **THE **MACHINE** *** *** *** *** ***.
-    probe = placed[0].translate(
-        cq.Vector(components[esc_names[0]].BoundingBox().xmin
-                  - placed[0].BoundingBox().xmin,
-                  components[esc_names[0]].BoundingBox().ymin
-                  - placed[0].BoundingBox().ymin,
-                  components[esc_names[0]].BoundingBox().zmin
-                  - placed[0].BoundingBox().zmin))
-    hit = the_overlap(probe, components["v24_central_electronics_canister"])
-    control_fired = (moved_away < 1.0) and (hit > 1.0)
-    print("     the C620's own envelope against the channel's placement: "
-          "%.1f mm3, and the same envelope put back where it stands now: "
-          "%.1f mm3: %s"
-          % (moved_away, hit, "yes" if control_fired else "*** NO ***"))
+    # *** AND **THE **CONTROL **PUTS **THE **SAME **BODY **ON **THE **AXIS**,
+    # *** **WHERE **THE **BATTERY **CELLS **ARE** *** *** *** *** ***.
+    axis_body = the_at(components[esc_names[0]], 30.0, 0.0, z_ref)
+    cell_names = [name for name in sorted(components)
+                  if "21700_cell" in name]
+    hit = 0.0
+    for name in cell_names:
+        hit = max(hit, the_overlap(axis_body, components[name]))
+    control_fired = (hit > 1.0) and (clash < 1.0)
+    print("     the C620 put on the axis against the battery cells: "
+          "%.1f mm3, and the same C620 in the channel: %.1f mm3: %s"
+          % (hit, clash, "yes" if control_fired else "*** NO ***"))
     print()
 
     problems = [row["the_question"] for row in rows if not row["the_ok"]]
     payload = {
         "the_candidate": contract.candidate_id,
+        "the_merge_band_z_mm": [band_lo, band_hi],
         "the_channel_r_mm": [THE_CHANNEL_R_LO, THE_CHANNEL_R_HI],
+        "the_chosen_radius_mm": chosen_radius,
+        "the_scan": scan,
         "the_esc_names": esc_names,
         "the_esc_volume_mm3": esc_volume,
         "the_placed_volume_mm3": placed_volume,
         "the_channel_free_mm3": free_volume,
         "the_clash_mm3": clash,
         "the_clash_hits": hits,
-        "the_withdrawal_blockers": blockers,
+        "the_withdrawal": withdraw,
         "the_rows": rows,
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
@@ -329,8 +403,8 @@ def main() -> int:
         for problem in problems:
             print("    - %s" % problem)
     else:
-        print("  PASSES -- the ESC fits the channel and comes out with the "
-              "motor")
+        print("  PASSES -- the ESC fits the channel and comes out through "
+              "the axis")
     print()
     print("WROTE v30_esc_placement.json")
     return 0 if not problems and control_fired else 1

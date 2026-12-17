@@ -670,6 +670,41 @@ def the_v30_machine_contract(base=None):
             _seg["the_v27s_own_split"]["the_total_overflow_mm"],
         "the_decided_on": "2026-12-06",
     }
+
+    # ---- THE MERGE: THE BAY AND THE CHAMBER BECOME ONE DRY CAVITY ----
+    # *** (2026-12-17) *** **THE **AUTHOR's **DECISION **F10–F16**, *** **AND
+    # *** **THESE **ARE **NUMBERS **AND **THE **CAD **MUST **READ **THEM
+    # *** **FROM **HERE**, *** **AND **NOT **FROM **A **SCRIPT** *** *** *** *** ***.
+    #
+    # *** AND **THE **MERGE **IS **THE **CHAMBER's **INNER **SHELL **AND **THE
+    # *** **CANISTER's **WALL **GOING **AWAY **OVER **A **BAND**, *** **AND
+    # *** **THOSE **TWO **CUTS **OPEN **A **SLOT **AT **r 68..72** *** **-- **AND
+    # *** **THE **G6 **FLOOR **ONLY **COVERS **r 72..142** *** **-- **AND **SO
+    # *** **THE **SLOT **IS **A **ROAD **TO **THE **SEA** *** **UNLESS **A
+    # *** **FLOOR **RING **CLOSES **IT** *** *** *** *** ***.
+    integration["the_merge"] = {
+        "the_decided_on": "2026-12-17",
+        "the_author_decisions": ["F10", "F11", "F12", "F13", "F14", "F15",
+                                  "F16"],
+        "the_band_z_mm": [-110.0, -26.0],
+        # *** AND **THE **BAND **COMES **FROM **THE **REPOSITORY's **OWN
+        # *** **v30_motor_chamber_redesign.py**, *** **AND **NOT **FROM **A
+        # *** **NUMBER **TYPED **HERE** *** *** *** *** ***.
+        "the_inner_shell_outer_r_mm": 72.0,
+        "the_floor_ring_inner_r_mm": 68.0,
+        "the_floor_ring_outer_r_mm": 72.0,
+        "the_floor_ring_z_mm": [-114.0, -110.0],
+        # *** AND **THE **INNER **RADIUS **MUST **BE **68 **OR **LESS**,
+        # *** **BECAUSE **THE **CANISTER's **OWN **WALL **HAS **A **STEP **AT
+        # *** **r 68..73** *** **-- **AND **69.5 **WAS **MEASURED **AND **IT
+        # *** **DOES **NOT **SEAL** *** *** *** *** ***.
+        "the_floor_ring_inner_r_max_mm": 68.0,
+        "the_three_ports_are_deleted": True,
+        "the_esc_channel_r_mm": [72.0, 90.0],
+        "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
+        "the_measured_by": "physics_review/v30_merge_v2.py and "
+                           "physics_review/v30_esc_placement.py",
+    }
     return c
 
 
