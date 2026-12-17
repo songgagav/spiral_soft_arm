@@ -197,7 +197,38 @@ def main() -> int:
     lines.append("")
 
     # ---- 5. what is still open ----
-    lines.append("## 五、模块化（F12）")
+    lines.append("## 五、模块化（F12、F16）")
+    lines.append("")
+    esc = the_load("v30_esc_placement.json")
+    if esc:
+        lines.append("按您的决定，**三块 C620 电调装在电子仓与电机仓的连接通道**"
+                     "——也就是合并切掉内壳后腾出来的那圈环隙。")
+        lines.append("")
+        lines.append("| 项 | 实测 |")
+        lines.append("| --- | ---: |")
+        lines.append("| 通道 r 73…90（合并后）的阻挡 | **0.0 mm³** |")
+        lines.append("| 三块 C620 的总体积 | **43970.9 mm³** |")
+        lines.append("| 电调朝轴心退，最远能退到 | **r 43（z −103）或轴心（z −90…−80）** |")
+        lines.append("| 电调朝下 | **被罐壁 2583.8 + 底环 409.9 mm³ 挡** |")
+        lines.append("| 电调朝上 | **被根法兰 2262.5 + 根接收器 1978.3 mm³ 挡** |")
+        lines.append("")
+        lines.append("**服务路径只有一条：朝轴心退进合并后的罐腔**，"
+                     "所以电调的安装高度必须定在 **z ≈ −90…−80**。")
+        lines.append("")
+        lines.append("⚠️ **新发现：G6 舱底是实心环，没有电机孔。** "
+                     "`v30_sealing_kit.py` 里 "
+                     "`"G6 the hull floor": annulus(cavity_inner, chamber_outer, "
+                     "-114.0, -110.0)` 没有减任何孔，"
+                     "而 `removable_motor_01` 与它重叠 **5541.8 mm³**，"
+                     "电机在 z −112 的截面正好是 **π×21²**（M3508 的 Ø42 外壳）。"
+                     "**三台电机都得穿过这块实心底板**——这是既有状态。")
+        lines.append("")
+        lines.append("若电调要跟电机一起抽出，**G6 必须先开孔**："
+                     "三个电机孔（R21）+ 三个电调孔（R14）"
+                     "共去掉 **23182.9 mm³ = 28.1 g** 打印件。")
+        lines.append("")
+
+    lines.append("## 五之二、模块化（F12）")
     lines.append("")
     wd = the_load("v30_motor_module_withdrawal.json")
     if wd:

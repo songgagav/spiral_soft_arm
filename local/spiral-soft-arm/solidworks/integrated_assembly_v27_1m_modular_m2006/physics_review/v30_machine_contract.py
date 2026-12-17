@@ -704,6 +704,23 @@ def the_v30_machine_contract(base=None):
         "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
         "the_measured_by": "physics_review/v30_merge_v2.py and "
                            "physics_review/v30_esc_placement.py",
+        # *** AND (2026-12-17) *** **THE **HULL **FLOOR **G6 **IS **A **SOLID
+        # *** **ANNULUS **WITH **NO **HOLES**, *** **AND **THREE **M3508's
+        # *** **PASS **THROUGH **IT** *** **-- **AND **IF **THE **ESC **IS
+        # *** **TO **LEAVE **WITH **THE **MOTOR**, *** **THE **FLOOR **MUST
+        # *** **CARRY **THEIR **HOLES** *** *** *** *** ***.
+        "the_hull_floor_holes": {
+            "the_motor_azimuths_deg": [345.2, 105.2, 225.2],
+            "the_motor_hole_r_mm": 21.0,
+            "the_motor_hole_r_source": "the M3508's own casing radius, "
+                                       "21.0 mm",
+            "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
+            "the_esc_hole_r_mm": 14.0,
+            "the_measured_cost_mm3": 23182.9,
+            "the_measured_cost_g": 28.1,
+            "the_material_is": "printed TPU 95A at 1.21 g/cm3",
+            "the_measured_by": "physics_review/v30_esc_placement.py",
+        },
     }
     return c
 

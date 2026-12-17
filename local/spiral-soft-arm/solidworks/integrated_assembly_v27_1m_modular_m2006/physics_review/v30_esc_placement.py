@@ -185,11 +185,21 @@ def main() -> int:
     print()
 
     # ---- the channel's own free space ----
+    # *** AND (2026-12-17) *** **THE **FREE **SPACE **IS **COMPUTED **ON **THE
+    # *** **MERGED **MACHINE**, *** **AND **IT **IS **COMPUTED **ONCE** *** **--
+    # *** **AND **THE **FIT **TEST **IS **A **CONTAINMENT **TEST **AGAINST
+    # *** **THAT **ONE **SOLID**, *** **AND **NOT **200 **PAIRWISE
+    # *** **BOOLEANS** *** *** *** *** ***.
     print("  === THE CHANNEL's OWN FREE SPACE, IN THE MERGE BAND")
-    band = (cq.Solid.makeCylinder(THE_CHANNEL_R_HI, band_hi - band_lo,
-                                  cq.Vector(0, 0, band_lo))
-            .cut(cq.Solid.makeCylinder(THE_CHANNEL_R_LO, band_hi - band_lo,
-                                       cq.Vector(0, 0, band_lo))))
+    # *** AND (2026-12-17) *** **THE **FREE **SPACE **REACHES **TO **THE
+    # *** **AXIS**, *** **AND **NOT **ONLY **TO **r 72**: *** **THE **MERGE
+    # *** **OPENS **THE **CANISTER's **WALL**, *** **SO **THE **BAY **AND
+    # *** **THE **ANNULUS **ARE **ONE **CAVITY** *** **-- **AND **THE **FIRST
+    # *** **VERSION **CUT **THE **BAND **AT **r 72**, *** **AND **SO **THE
+    # *** **ESC's **OWN **INNER **EDGE **FELL **OUTSIDE **THE **FREE **SPACE**
+    # *** **AND **EVERY **PLACE **READ **AS **BLOCKED** *** *** *** *** ***.
+    band = cq.Solid.makeCylinder(THE_CHANNEL_R_HI, band_hi - band_lo,
+                                 cq.Vector(0, 0, band_lo))
     free = band
     for name, solid in components.items():
         if name.startswith("fixed_cover_"):
@@ -205,32 +215,101 @@ def main() -> int:
     print("     the free space in it: %.1f mm3" % free_volume)
     print()
 
-    # ---- the placement: the radius is MEASURED, not guessed ----
-    print("  === THE PLACEMENT: THE RADIUS IS SCANNED, NOT GUESSED")
+    # ---- the placement: the radius AND the height are MEASURED ----
+    # *** AND (2026-12-17) *** **THE **HEIGHT **MATTERS **AS **MUCH **AS
+    # *** **THE **RADIUS**: *** **THE **MERGE's **BAND **IS **z -110..-26**,
+    # *** **AND **ABOVE **z -26 **THE **CHAMBER's **WALL **IS **BACK**,
+    # *** **AND **AT **z -103 **THE **STM32 **BLOCKS **THE **INWARD **PATH**
+    # *** **-- **AND **BETWEEN **z -90 **AND **z -80 **THE **WHOLE **WAY **IN
+    # *** **IS **CLEAR** *** *** *** *** ***.
+    print("  === THE PLACEMENT: THE RADIUS AND THE HEIGHT ARE SCANNED")
     z_ref = components[esc_names[0]].BoundingBox().zmin
+    heights = [z_ref + step for step in range(0, 50, 5)]
     scan = []
-    for step in range(0, 19):
-        radius = THE_CHANNEL_R_LO + step * 1.0
-        bodies = [the_at(components[esc_names[index]], radius, az, z_ref)
-                  for index, az in enumerate(THE_ESC_AZIMUTHS)]
-        clash = 0.0
-        for body in bodies:
-            for name, solid in components.items():
-                if name.startswith("fixed_cover_") or name in esc_names:
-                    continue
-                clash += the_overlap(body, solid)
-        scan.append({"the_radius_mm": radius,
-                     "the_clash_mm3": round(clash, 1)})
-    for row in scan:
-        print("     r %5.1f: the clash is %9.1f mm3"
-              % (row["the_radius_mm"], row["the_clash_mm3"]))
+    for height in heights:
+        for step in range(0, 19):
+            radius = THE_CHANNEL_R_LO + step * 1.0
+            bodies = [the_at(components[esc_names[index]], radius, az, height)
+                      for index, az in enumerate(THE_ESC_AZIMUTHS)]
+            # *** AND **THE **FIT **TEST **IS **A **CONTAINMENT **TEST**: *** **HOW
+            # *** **MUCH **OF **THE **BODY **IS **INSIDE **THE **FREE **SPACE**
+            # *** **-- **AND **A **BODY **THAT **IS **FULLY **INSIDE **IS **CLEAR**
+            # *** *** *** *** ***.
+            clash = 0.0
+            for body in bodies:
+                try:
+                    clash += the_volume(body.cut(free))
+                except Exception:
+                    clash += the_volume(body)
+            scan.append({"the_radius_mm": radius, "the_z_mm": height,
+                         "the_clash_mm3": round(clash, 1)})
     clean = [row for row in scan if row["the_clash_mm3"] < 1.0]
     if not clean:
-        print("  *** NO CLEAN RADIUS IN THE CHANNEL ***")
+        print("  *** NO CLEAN PLACE IN THE CHANNEL ***")
         return 1
-    chosen_radius = clean[0]["the_radius_mm"]
-    print("     the first radius with no clash: %.1f mm" % chosen_radius)
-    print()
+    # *** AND **THE **CHOSEN **PLACE **IS **THE **ONE **THAT **CAN **LEAVE**,
+    # *** **AND **NOT **JUST **THE **ONE **THAT **FITS** *** *** *** *** ***.
+    #
+    # *** AND (2026-12-17) *** **THE **SERVICE **PATH **IS **TWO **STAGES**,
+    # *** **AND **NOT **ONE**: *** **STAGE **ONE **IS **INWARD, **FROM **THE
+    # *** **CHANNEL **INTO **THE **BAY** (*** r 72 **AND **DOWN**)*** **AND
+    # *** **STAGE **TWO **IS **UPWARD, **OUT **OF **THE **BAY's **TOP** *** **--
+    # *** **AND **THE **FIRST **VERSION **ASKED **THE **WHOLE **WAY **TO
+    # *** **REACH **THE **AXIS**, *** **AND **THAT **IS **NOT **THE **LAW**:
+    # *** **THE **ESC **GOES **INTO **THE **BAY**, *** **AND **UP **AND **OUT**
+    # *** *** *** *** ***.
+    THE_STAGE_ONE_R = 60.0
+    chosen = None
+    rejections = []
+    for row in clean:
+        blocked = None
+        # *** **STAGE **ONE: **INWARD, **FROM **THE **CHANNEL **INTO **THE
+        # *** **BAY** *** *** *** *** ***.
+        for step in range(0, 40):
+            radius = row["the_radius_mm"] - step * 1.0
+            if radius <= THE_STAGE_ONE_R:
+                break
+            moved = the_at(components[esc_names[0]], radius, 0.0, row["the_z_mm"])
+            try:
+                volume = the_volume(moved.cut(free))
+            except Exception:
+                volume = the_volume(moved)
+            if volume > 1.0:
+                blocked = ("inward", radius, volume)
+                break
+        if blocked:
+            rejections.append((row, blocked))
+            continue
+        # *** **STAGE **TWO: **UPWARD, **OUT **OF **THE **BAY's **TOP** *** *** *** *** ***.
+        moved = the_at(components[esc_names[0]], THE_STAGE_ONE_R, 0.0,
+                       row["the_z_mm"])
+        box = moved.BoundingBox()
+        up_swept = the_sweep(moved, 1.0, 300.0)
+        for name, solid in components.items():
+            if name.startswith("fixed_cover_") or name in esc_names:
+                continue
+            volume = the_overlap(solid, up_swept)
+            if volume > 1.0:
+                blocked = ("upward", name, volume)
+                break
+        if blocked:
+            rejections.append((row, blocked))
+            continue
+        chosen = row
+        break
+    if chosen is None:
+        print("  *** NO PLACE IN THE CHANNEL CAN BE SERVICED ***")
+        for row, blocked in rejections[:12]:
+            print("     r %5.1f z %7.1f: it fits, but the %s path is blocked "
+                  "at %s" % (row["the_radius_mm"], row["the_z_mm"],
+                             blocked[0], blocked[1]))
+        return 1
+    chosen_radius = chosen["the_radius_mm"]
+    z_ref = chosen["the_z_mm"]
+    print("     the chosen place: r %.1f, z %.1f"
+          % (chosen_radius, z_ref))
+    print("     the clean places found: %d of %d scanned"
+          % (len(clean), len(scan)))
 
     placed = [the_at(components[esc_names[index]], chosen_radius, az, z_ref)
               for index, az in enumerate(THE_ESC_AZIMUTHS)]
