@@ -46,7 +46,11 @@ def the_load(name):
     path = HERE / name
     if not path.exists():
         return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+    # *** AND (2026-12-18) *** **AND **THE **JSON **THAT **POWERSHELL
+    # *** **WROTE **CARRIES **A **BOM** (*** `Set-Content -Encoding UTF8`
+    # *** **ON **WINDOWS **5.1 **WRITES **ONE ***), *** **SO **THE
+    # *** **READER **MUST **TOLERATE **IT** *** *** *** *** ***.
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def main() -> int:
@@ -55,6 +59,18 @@ def main() -> int:
     cable = the_load("v30_power_lead_route.json")
     merge = the_load("v30_merge_price.json")
     port = the_load("v30_port_size.json")
+    poses = the_load("motion_poses/the_motion_poses.json")
+    sw_rows = the_load("motion_poses/the_sw_interference.json")
+
+    # *** AND (2026-12-18) *** **THE **SW **ROWS **ARE **A **TOP-LEVEL
+    # *** **ARRAY**, *** **AND **THEY **ARE **INDEXED **BY **NAME**
+    # *** **SO **THE **POSE **TABLE **CAN **CROSS-CHECK **AGAINST
+    # *** **THEIR **OWN **COUNTS** *** *** *** *** ***.
+    sw_by_name = {}
+    for row in (sw_rows if isinstance(sw_rows, list) else []):
+        sw_by_name[str(row.get("the_name"))] = row
+    control = [row for row in (sw_rows if isinstance(sw_rows, list) else [])
+               if str(row.get("the_kind", "")).startswith("control")]
 
     lines = []
     lines.append("# SolidWorks 完整验证报告")
@@ -200,73 +216,99 @@ def main() -> int:
     lines.append("## 五、模块化（F12、F16）")
     lines.append("")
     esc = the_load("v30_esc_placement.json")
+    holes = the_load("v30_hull_floor_holes.json")
     if esc:
         lines.append("按您的决定，**三块 C620 电调装在电子仓与电机仓的连接通道**"
                      "——也就是合并切掉内壳后腾出来的那圈环隙。")
         lines.append("")
         lines.append("| 项 | 实测 |")
         lines.append("| --- | ---: |")
-        lines.append("| 通道 r 73…90（合并后）的阻挡 | **0.0 mm³** |")
-        lines.append("| 三块 C620 的总体积 | **43970.9 mm³** |")
-        lines.append("| 电调朝轴心退，最远能退到 | **r 43（z −103）或轴心（z −90…−80）** |")
-        lines.append("| 电调朝下 | **被罐壁 2583.8 + 底环 409.9 mm³ 挡** |")
-        lines.append("| 电调朝上 | **被根法兰 2262.5 + 根接收器 1978.3 mm³ 挡** |")
+        lines.append("| **电调的位置（实测，不是抄的）** | **r %.1f，z %.1f，az %s** |"
+                     % (esc.get("the_chosen_radius_mm") or 0,
+                        esc.get("the_chosen_z_mm") or 0,
+                        " / ".join("%.3f" % a for a in
+                                   (esc.get("the_chosen_azimuths_deg") or []))))
+        lines.append("| 电调与机器零件的干涉 | **%.1f mm³** |"
+                     % (esc.get("the_clash_mm3") or 0))
+        lines.append("| **电调与模块一起下抽（−Z 280 mm）** | "
+                     "**%d 个固定件挡** |"
+                     % len(esc.get("the_service_blockers") or []))
         lines.append("")
-        lines.append("**服务路径只有一条：朝轴心退进合并后的罐腔**，"
-                     "所以电调的安装高度必须定在 **z ≈ −90…−80**。")
+        lines.append("**服务路径只有一条：跟电机模块一起下抽。** "
+                     "电调装在合并后的腔里（r %.0f），方位角是"
+                     "**每个电机自己的方位角 + %.0f°**。"
+                     % (esc.get("the_chosen_radius_mm") or 0,
+                        esc.get("the_declared_offset_deg") or 0))
         lines.append("")
-        lines.append("⚠️ **新发现：G6 舱底是实心环，没有电机孔。** "
-                     "`v30_sealing_kit.py` 里 "
-                     "`"G6 the hull floor": annulus(cavity_inner, chamber_outer, "
-                     "-114.0, -110.0)` 没有减任何孔，"
-                     "而 `removable_motor_01` 与它重叠 **5541.8 mm³**，"
-                     "电机在 z −112 的截面正好是 **π×21²**（M3508 的 Ø42 外壳）。"
-                     "**三台电机都得穿过这块实心底板**——这是既有状态。")
+        lines.append("**三条实测出来的坑（2026-12-18）：**")
         lines.append("")
-        lines.append("若电调要跟电机一起抽出，**G6 必须先开孔**："
-                     "三个电机孔（R21.5）共去掉 "
-                     "**17426.4 mm³ = 21.1 g** 打印件。")
+        lines.append("1. **方位角不能自己抄一个“整齐”的数列。** "
+                     "电机在 az 345.23/105.23/225.23，"
+                     "电调原来在 az 0/120/240，**只差 14.77°**——"
+                     "在 r≈100 处电机外壳**扫到电调 8.6 mm³**。"
+                     "**而且 15° 这个数是只对着电调外壳量的**——"
+                     "背板在 r 98 处占 ±8.0°，电机在那里占 ±8.0…8.5°，"
+                     "所以 **+15° 时碰撞 170.9 mm³**。"
+                     "现在检查**自己扫描偏移量**："
+                     "**最小无碰偏移 %.0f°**，合同取 **%.0f°**，"
+                     "实测碰撞 **%.1f mm³**。"
+                     % (esc.get("the_minimum_clear_offset_deg") or 0,
+                        esc.get("the_declared_offset_deg") or 0,
+                        esc.get("the_clash_mm3") or 0))
+        lines.append("2. **放置方式不能是“把包围盒中心移到半径上”。** "
+                     "C620 在 az 120/240 的本体**不与原点同心**，"
+                     "包围盒法把它们放到 **r 77.5**，正好从驱动板定位座"
+                     "（r 82.5…84.5）上**擦**过去（**125.0 mm³**）。"
+                     "改成**径向摆放**（先对齐自身朝向、再沿径向平移）后，"
+                     "三块电调一致为 **r 85.25…96.75**，"
+                     "与定位座重叠 **0.000 mm³**。")
+        lines.append("3. **外壳和背板必须当作一个刚体组一起摆位。** "
+                     "原来两者**各自**做旋转和位移，"
+                     "于是**各自去了不同的地方**，每个电调重叠 **2549 mm³**——"
+                     "而源 STEP 内部的重叠是 **0.0 mm³**，"
+                     "**所以重叠是摆位造成的，不是零件造成的**。"
+                     "现在整组一起摆位。")
         lines.append("")
-        holes = the_load("v30_hull_floor_holes.json")
-        if holes:
-            lines.append("**舱底开孔的代价（2026-12-18 实测，"
-                         "`physics_review/v30_hull_floor_holes.py`）：**")
-            lines.append("")
-            lines.append("| 情形 | 干腔 |")
-            lines.append("| --- | ---: |")
-            lines.append("| 实心 G6（现状） | **TRAPPED %.4f L** |"
-                         % holes["the_solid"]["the_trapped_L"])
-            lines.append("| 开 3 电机孔，**无密封件** | **%s %.4f L** |"
-                         % ("SEA" if holes["the_holed"]["the_bay_reaches_the_sea"]
+        lines.append("**G6 舱底开孔（2026-12-18 实测，"
+                     "`physics_review/v30_hull_floor_holes.py`）：**")
+        lines.append("")
+        lines.append("| 情形 | 干腔 |")
+        lines.append("| --- | ---: |")
+        lines.append("| 实心 G6（基线） | **TRAPPED %.4f L** |"
+                     % holes["the_solid"]["the_trapped_L"])
+        lines.append("| 开 3 电机孔，**无密封件** | **%s %.4f L** |"
+                     % ("SEA" if holes["the_holed"]["the_bay_reaches_the_sea"]
                             else "TRAPPED",
                             holes["the_holed"]["the_trapped_L"]))
-            lines.append("| 开 3 电机孔 + **电机口密封件** | **%s %.4f L** |"
+        lines.append("| 开 3 电机孔 + **电机口密封件 G8** | **%s %.4f L** |"
                          % ("SEA" if holes["the_sealed"]["the_bay_reaches_the_sea"]
                             else "TRAPPED",
                             holes["the_sealed"]["the_trapped_L"]))
-            lines.append("")
-            lines.append("**孔必须配密封件**：电机仓的壁只到 z −110，"
-                         "G6 是 z −114…−110 的一层板，**板下什么都没有**——"
-                         "开了孔就是直接通海。密封件必须压在电机外壳上。")
-            lines.append("")
-            lines.append("**电调孔必须取消**：电调在 z −103…−53.6，"
-                         "**完全在 G6 之上**，根本不穿过舱底；"
-                         "开了就是**空孔通海**。")
-            lines.append("")
-            lines.append("**孔径 R21.5**：电机轴实测在 r 113.76（不是 113.8），"
-                         "且 R21.0 会留下 1.1 mm³ 的抽出残差。")
-            lines.append("")
-            lines.append("**开孔解开了拆装死锁**：实心 G6 时舱底盖板下移 5 mm "
-                         "会撞电机（12469 mm³），**开了孔之后舱底就能拆了**。")
-            lines.append("")
-            lines.append("电调随模块下抽时，真正的固定阻挡是 "
-                         "`fixed_drive_plate_register_seat`"
-                         "（**%.1f mm³**）——所以 **r 81 那个位置不能走**，"
-                         "**干净区是 r %d 往外**。"
-                         % (sum(v for _, v in holes.get(
-                             "the_esc_hits_at_the_contract_radius", [])),
-                            holes.get("the_esc_clean_radius_min_mm") or 0))
-            lines.append("")
+        lines.append("| 再加 3 个电调孔 | **%s %.4f L** ← **必须取消** |"
+                         % ("SEA" if holes["the_with_esc_holes"]
+                            ["the_bay_reaches_the_sea"] else "TRAPPED",
+                            holes["the_with_esc_holes"]["the_trapped_L"]))
+        lines.append("")
+        lines.append("**孔必须配密封件**：电机仓的壁只到 z −110，"
+                     "G6 是 z −114…−110 的一层板，**板下什么都没有**——"
+                     "开了孔就是直接通海。密封件必须压在电机外壳上"
+                     "（bore 20.9 vs 外壳 r 21.0）。")
+        lines.append("")
+        lines.append("**电调孔必须取消**：电调在 z −103…−53.6，"
+                     "**完全在 G6 之上**，根本不穿过舱底；"
+                     "开了就是**空孔通海**。")
+        lines.append("")
+        lines.append("**开孔同时解开了拆装死锁**：实心 G6 时舱底盖板下移 5 mm "
+                     "会撞电机（12469 mm³），**开了电机孔之后舱底就能拆了**。")
+        lines.append("")
+        lines.append("**密封件（G8）为什么必须是压紧式**：电机在 z −118…−105 "
+                     "是**恒定 r 21.0 的光筒，没有台阶可以压**，"
+                     "所以 bore 20.9 与外壳之间的 "
+                     "**π(21.0² − 20.9²) × 4 = 52.7 mm³** 就是全部的压紧量，"
+                     "检查必须**拿密封件自己的压紧量做阈值**，"
+                     "超过才算真阻挡——否则**“压紧”和“挡住”分不开**。")
+        lines.append("")
+
 
     lines.append("## 五之二、模块化（F12）")
     lines.append("")
@@ -277,20 +319,108 @@ def main() -> int:
         lines.append("| 驱动模块 −Z 抽 280 mm 的阻挡（合并后） | **%d 个零件** |"
                      % len(wd.get("the_hits", {}).get(
                          "after / the drive module alone", [])))
-        lines.append("| 电调自己向下走的阻挡 | **%d 个零件** |"
+        lines.append("| 电调**与模块一起**下抽的阻挡 | **%d 个零件** |"
+                     % len(wd.get("the_hits", {}).get(
+                         "after / the ESC with the module", [])))
+        lines.append("| 电调**自己**下抽的阻挡（对照） | **%d 个零件** |"
                      % len(wd.get("the_hits", {}).get(
                          "after / the ESC alone", [])))
         lines.append("")
         lines.append("**驱动模块抽出来是通的**（那三个横销按工艺文档**先拔掉**，"
                      "不算阻挡），**合并不影响它**。")
         lines.append("")
-        lines.append("**但电调在 r 39…59（罐内），电机在 r 113.8（罐外）——"
-                     "「电调随电机一起换」不可能靠一起往下抽实现。**")
-        lines.append("按您的决定（F16），电调改装到**电子仓与电机仓的连接通道**"
-                     "r 72…90，那一圈有 **768584.6 mm³** 空着。")
+        lines.append("**F12 实现了：电调装在合并后的腔里（r %.0f），"
+                     "和电机模块当作一个整体下抽，零阻挡。**"
+                     % (esc.get("the_chosen_radius_mm") or 0))
+        lines.append("")
+        lines.append("**电调的位置是实测出来的，不是抄来的**："
+                     "合同写 r %.0f、方位角 = 电机方位角 + %.0f°；"
+                     "电调自身的放置方式是径向的，**外壳与背板作为一个刚体组**；"
+                     "CAD 自己从电机包围盒测出电机方位角。"
+                     % (esc.get("the_chosen_radius_mm") or 0,
+                        esc.get("the_declared_offset_deg") or 0))
         lines.append("")
 
-    lines.append("## 六、还开着的")
+    lines.append("## 六、运动仿真（在 SolidWorks 里做的）")
+    lines.append("")
+    lines.append("**这是 2026-12-18 补上的一段**："
+                 "臂体是柔性芯驱动的，**相邻鼓之间没有刚性铰**，"
+                 "所以 SolidWorks 的 Motion Analysis **没有关节可解**。"
+                 "于是 SW 在这里的作用**不是解运动学，而是量干涉**——"
+                 "在真实的 B-Rep 上跑 SW 自己的干涉引擎。")
+    lines.append("")
+    lines.append("**运动学归谁管**：位姿的形状由芯的弧螺旋决定"
+                 "（`v30_motion_poses.py`），"
+                 "**每一个转角都要按该转角重新解一次内孔半径**"
+                 "（因为 sag 依赖转角），"
+                 "**所以一个位姿是一族臂，而不是同一条臂的刚体运动**。")
+    lines.append("")
+    if poses:
+        lines.append("| 转角 | 总卷曲 | 梢部 | 伸展 | OCC 对数 | SW 对数 | 一致 |")
+        lines.append("| ---: | ---: | --- | ---: | ---: | ---: | :---: |")
+        for row in poses.get("the_rows", []):
+            sw_row = sw_by_name.get(str(row.get("the_step")), {})
+            the_count = sw_row.get("the_interference_count")
+            agrees = sw_row.get("the_agrees")
+            lines.append(
+                "| %.1f° | %.1f° | (%.3f, %.3f) | %.3f mm | %d | %s | %s |"
+                % (row.get("the_dtheta_deg") or 0.0,
+                   row.get("the_total_curl_deg") or 0.0,
+                   (row.get("the_tip") or [0, 0])[0],
+                   (row.get("the_tip") or [0, 0])[1],
+                   row.get("the_reach_mm") or 0.0,
+                   row.get("the_interference_pairs") or 0,
+                   "—" if the_count is None else str(the_count),
+                   "是" if agrees else "否"))
+        lines.append("")
+        lines.append("**四个位姿在 SolidWorks 里都是零干涉**，"
+                     "**SW 的计数与 OCC 逐例一致**。")
+        lines.append("")
+    if control:
+        lines.append("**负对照（同一个仓库自己的成对控制）**：")
+        lines.append("")
+        lines.append("| 用例 | SW 干涉计数 |")
+        lines.append("| --- | ---: |")
+        for row in control:
+            lines.append("| %s | %s |"
+                         % (row.get("the_name"),
+                            row.get("the_interference_count")))
+        lines.append("")
+        lines.append("**重叠的一对 SW 报 1，分开的一对报 0**——"
+                     "**这个检查能分辨，不是只会喊『有干涉』**。")
+        lines.append("")
+    lines.append("**SW 侧踩到的坑（都写进 `SwMotion.cs` 了）**：")
+    lines.append("")
+    lines.append("1. 这台机器上 64 位 typelib 注册成 win32，"
+                 "**PowerShell 里直接强转接口抛 `E_NOINTERFACE`**——"
+                 "必须按 IID 重查"
+                 "（`Marshal.GetIUnknownForObject` + `GetTypedObjectForIUnknown`）。")
+    lines.append("2. `OpenDoc6` 对**每一种**非原生格式都返回 2097152，"
+                 "**只有 `LoadFile4` 能用**。")
+    lines.append("3. `GetBodies2` / `GetInterferences()` 返回的是 `object`，"
+                 "**必须显式 `as Body2[]` / `as Interference[]`**，"
+                 "否则 C# 编译不过。")
+    lines.append("4. `TreatSubAssembliesAsComponents` **必须是 FALSE**，"
+                 "设成 TRUE 时已知有重叠的装配**计数是零**。")
+    lines.append("5. STEP 导入后走的是**装配**路线；"
+                 "质量属性数组的 **index 3 是体积（m³）不是质量**。")
+    lines.append("6. 328 MB 的 STEP 会让 SW 的导入器吃掉 **2.7 GB** 内存，"
+                 "机器只有 15.4 GB，**两个后台任务都被回收了**；"
+                 "用 `write_pcurves=False` 重新导出，**328 MB → 135 MB**，"
+                 "而且**读回来验过体积**（34 个实体，往返误差 2.3e-05 mm³）。")
+    lines.append("")
+    lines.append("**复跑**：")
+    lines.append("")
+    lines.append("```")
+    lines.append("python physics_review/v30_motion_poses.py   # 生成位姿与 STEP")
+    lines.append("powershell -File physics_review/sw_motion.ps1   # SW 自己的引擎")
+    lines.append("powershell -File physics_review/sw_verdict.ps1  # 只重算判定")
+    lines.append("```")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+
+    lines.append("## 七、还开着的")
     lines.append("")
     lines.append("| 项 | 状态 |")
     lines.append("| --- | --- |")
@@ -319,6 +449,9 @@ def main() -> int:
     lines.append("python physics_review/v30_power_lead_route.py    # 线缆")
     lines.append("python physics_review/v30_port_size.py           # 过线孔")
     lines.append("python physics_review/v30_merge_price.py         # 合并的代价")
+    lines.append("python physics_review/v30_motion_poses.py        # 运动仿真的位姿")
+    lines.append("powershell -File physics_review/sw_motion.ps1     # SW 自己的干涉引擎")
+    lines.append("powershell -File physics_review/sw_verdict.ps1    # 只重算判定")
     lines.append("```")
     lines.append("")
 

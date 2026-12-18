@@ -84,6 +84,39 @@ THE_GLAND_PRESS_IN_MM = 0.3
 #: *** **EXTENT **IS **MEASURED, **NOT **ASSUMED** *** *** *** *** ***.
 THE_PORT_Z_SAMPLES = tuple(float(z) for z in range(-84, -68, 2))
 
+# *** AND (2026-12-18) *** **THE **MOTOR **HOLE's **RADIUS** *** *** *** *** *** -- *** **IT
+# *** **MUST **BE **BIGGER **THAN **THE **M3508's **OWN **CASING** *** (*** r 21.0
+# *** ***)***, *** **OR **THE **MOTOR **CANNOT **BE **DRAWN **THROUGH **IT** *** *** *** *** ***.
+# *** AND *** **R 21.5 **LEAVES **ZERO **RESIDUE**, *** **AND **R 21.0 **LEAVES
+# *** **1.1 mm³** *** *** *** *** ***. *** SEE
+# *** [[the-hull-floor-holes-cost-the-dry-cavity-unless-they-are-sealed]].
+THE_MOTOR_HOLE_R_MM = 21.5
+
+# *** AND (2026-12-18) *** **THE **PORT **SEAL's **BORE** *** *** *** *** *** -- *** **IT
+# *** **MUST **PRESS **ON **THE **MOTOR's **OWN **CASING** *** (*** r 21.0 ***)***,
+# *** **AND **A **BORE **OF **20.9 **OVERLAPS **IT **BY **0.1 mm**, *** **AND
+# *** **A **BORE **OF **21.4 **LEAVES **0.4 mm **OF **GAP** *** **-- **AND
+# *** **THE **GAP **IS **A **HOLE **TO **THE **SEA** *** *** *** *** ***.
+THE_MOTOR_PORT_SEAL_BORE_MM = 20.9
+
+
+def the_motor_axes(components):
+    """THE **MOTOR's **OWN **AXES**, *** **MEASURED **FROM **THE **MOTOR's **OWN
+    *** **BOUNDING **BOXES**, *** **AND **NOT **FROM **A **TYPED **LIST**
+    *** *** *** *** ***.
+    """
+    axes = []
+    for index in (1, 2, 3):
+        name = "removable_motor_%02d" % index
+        if name not in components:
+            continue
+        box = components[name].BoundingBox()
+        cx = (box.xmin + box.xmax) / 2.0
+        cy = (box.ymin + box.ymax) / 2.0
+        axes.append((math.degrees(math.atan2(cy, cx)) % 360.0,
+                     math.hypot(cx, cy)))
+    return axes
+
 
 def the_overlay(name):
     """THE **OVERLAY **FOR **A **CANDIDATE** *** *** *** *** ***.
@@ -568,17 +601,39 @@ def the_radial_gate_control(components):
 
 def the_free_space(solids):
     """THE **FREE **SPACE**: *** THE **SEA **MINUS **EVERY **SOLID** *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **A **COMPOUND **MUST **BE **CUT **PIECE **BY
+    *** **PIECE**, *** **AND **NOT **AS **ONE **BODY** *** *** *** *** ***.
+    *** AND *** **THE **NUT **BOSSES **ARE **A **COMPOUND **OF **24 **SOLIDS**,
+    *** **AND **CUTTING **THE **SEA **CYLINDER **WITH **IT **AS **ONE **BODY
+    *** **PRODUCED **AN **INVERTED **SOLID **OF **−66 083 660 mm³** *** **-- **AND
+    *** **THAT **INVERTED **SOLID **WAS **COUNTED **AS **AN **OPEN **POCKET**, ***
+    *** **AND **IT **MADE **THE **TRAPPED **VOLUME **READ **7.8214 L** *** **WHEN
+    *** **THE **REAL **FIGURE **IS **6.4478 L** *** *** *** *** ***.
+    *** AND *** **THE **TRAP **IS **THAT **THE **INVERSION **ONLY **APPEARS
+    *** **AFTER **THE **OTHER **CUTS**, *** **AND **SO **IT **IS **NOT **A
+    *** **PROPERTY **OF **THE **COMPOUND **ALONE** *** *** *** *** ***.
+    *** SEE [[a-failed-occt-boolean-is-not-zero]] *** *** *** *** ***.
     """
     space = cq.Solid.makeCylinder(
         THE_SEA_RADIUS_MM, THE_SEA_Z_MM[1] - THE_SEA_Z_MM[0],
         cq.Vector(0, 0, THE_SEA_Z_MM[0]))
     failures = []
     for solid in solids:
+        # *** AND **THE **COMPOUND **IS **SPLIT **INTO **ITS **OWN **SOLIDS**,
+        # *** **AND **EACH **ONE **IS **CUT **ON **ITS **OWN** *** *** *** *** ***.
         try:
-            space = space.cut(solid)
+            pieces = list(solid.Solids())
         except Exception:
-            failures.append("?")
-            continue
+            pieces = []
+        if not pieces:
+            pieces = [solid]
+        for piece in pieces:
+            try:
+                space = space.cut(piece)
+            except Exception:
+                failures.append("?")
+                continue
     try:
         space = space.clean()
     except Exception:
@@ -711,7 +766,79 @@ def the_swept_volume(solid, direction, travel):
     return solid.fuse(*faces).clean()
 
 
-def the_service_blockage(components, kit_solids, closures):
+def the_motor_casing_r(components):
+    """THE **MOTOR's **OWN **CASING **RADIUS**, *** **MEASURED **FROM **THE
+    *** **MOTOR's **OWN **SOLID **AT **THE **FLOOR's **OWN **BAND**
+    *** *** *** *** ***.
+
+    *** AND *** **IT **IS **MEASURED **AT **A **SLICE**, *** **AND **NOT
+    *** **FROM **THE **BOUNDING **BOX** *** *** *** *** *** -- *** **AN
+    *** **OFF-CENTRE **CYLINDER **CANNOT **BE **MEASURED **FROM **ITS
+    *** **VERTICES** *** *** *** *** ***. *** SEE
+    *** [[an-off-centre-cylinder-cannot-be-measured-from-its-vertices]].
+    """
+    name = "removable_motor_01"
+    if name not in components:
+        return 0.0
+    motor = components[name]
+    box = motor.BoundingBox()
+    axes = the_motor_axes(components)
+    if not axes:
+        return 0.0
+    az, r_axis = axes[0]
+    angle = math.radians(az)
+    cx = r_axis * math.cos(angle)
+    cy = r_axis * math.sin(angle)
+    best = 0.0
+    for z in (-114.0, -113.0, -112.0, -111.0, -110.0):
+        if not (box.zmin <= z <= box.zmax):
+            continue
+        slice_ = motor.intersect(
+            cq.Solid.makeCylinder(300.0, 1.0, cq.Vector(0.0, 0.0, z)))
+        if slice_ is None or not slice_.Solids():
+            continue
+        verts = list(slice_.Vertices())
+        if not verts:
+            continue
+        radii = [math.hypot(v.X - cx, v.Y - cy) for v in verts]
+        if radii:
+            best = max(best, max(radii))
+    return best
+
+
+def the_seal_press_mm3(seal, casing_r):
+    """THE **SEAL's **OWN **DESIGNED **PRESSING **CONTACT** **ON **THE **MOTOR's
+    *** **OWN **CASING**, *** **MEASURED **FROM **THE **SEAL **ITSELF**
+    *** *** *** *** ***.
+
+    *** AND *** **THE **PRESS **IS **THE **RING **BETWEEN **THE **CASING
+    *** **AND **THE **SEAL's **BORE**, *** **OVER **THE **SEAL's **OWN
+    *** **HEIGHT** *** *** *** *** *** -- *** **IT **IS **NOT **THE **RING's
+    *** **WHOLE **CROSS-SECTION** *** *** *** *** ***.
+
+    *** AND *** **THE **AXIS **IS **THE **SEAL's **OWN **BOUNDING **BOX's
+    *** **CENTRE**, *** **AND **NOT **THE **CENTROID **OF **ITS **VERTICES**
+    *** *** *** *** *** -- *** **A **RING **HAS **ONLY **FOUR **VERTICES**
+    *** *** *** *** *** (*** THE **TWO **SEAM **CIRCLES' **ENDS ***)***, *** **AND
+    *** **THEIR **CENTROID **IS **ON **THE **SEAM**, *** **NOT **ON **THE
+    *** **AXIS** *** *** *** *** ***.
+    """
+    box = seal.BoundingBox()
+    height = box.zmax - box.zmin
+    cx = (box.xmin + box.xmax) / 2.0
+    cy = (box.ymin + box.ymax) / 2.0
+    verts = list(seal.Vertices())
+    if not verts:
+        return 0.0
+    radii = [math.hypot(v.X - cx, v.Y - cy) for v in verts]
+    bore_r = min(radii)
+    casing_r = float(casing_r)
+    if casing_r <= bore_r:
+        return 0.0
+    return math.pi * (casing_r ** 2 - bore_r ** 2) * height
+
+
+def the_service_blockage(components, kit_solids, closures, casing_r=0.0):
     """THE **CLOSURES **THAT **BLOCK **THE **SERVICE **SWEEPS** *** *** *** *** ***.
 
     *** AND *** **THE **SWEEPS **ARE **THE **MACHINE's **OWN** *** *** *** *** *** -- *** **THE
@@ -750,6 +877,28 @@ def the_service_blockage(components, kit_solids, closures):
                 if closures[index] == "G6 the hull floor":
                     # *** AND *** **THE **HATCH **IS **REMOVED **BEFORE **THE **DRIVE**
                     # *** *** *** *** *** -- *** **AND **THAT **IS **PROVED **BELOW** *** *** *** *** ***.
+                    continue
+                if closures[index] == "G8 the motor-port seals":
+                    # *** AND (2026-12-18) *** **THE **SEAL **PRESSES **ON **THE
+                    # *** **MOTOR's **OWN **CASING**, *** **AND **THE **PRESSING
+                    # *** **CONTACT **IS **EXACTLY **THE **DESIGNED **ONE** *** *** *** *** ***.
+                    # *** AND *** **THE **AMOUNT **IS **MEASURED**, *** **AND **A
+                    # *** **SEAL **THAT **BLOCKS **BY **MORE **THAN **ITS **OWN
+                    # *** **DESIGNED **PRESS** *** **IS **A **REAL **BLOCKAGE**
+                    # *** *** *** *** ***. *** SEE
+                    # *** [[the-hull-floor-holes-cost-the-dry-cavity-unless-they-are-sealed]].
+                    _press = the_seal_press_mm3(piece, casing_r)
+                    _hit = the_overlap(piece, swept)
+                    if _hit is None:
+                        continue
+                    if _hit > _press + 1.0:
+                        out.append({"the_sweep": tag, "the_part": name,
+                                    "the_closure_index": index,
+                                    "the_overlap_mm3": round(_hit, 3),
+                                    "the_designed_press_mm3":
+                                        round(_press, 3),
+                                    "the_note": "the seal blocks by MORE "
+                                                "than its own designed press"})
                     continue
                 volume = the_overlap(piece, swept)
                 if volume is None:
@@ -791,6 +940,19 @@ def evaluate(base, kit):
     pockets, failures = the_free_space(base + kit)
     if failures:
         raise RuntimeError("booleans failed")
+    # *** AND (2026-12-18) *** **AN **INVERTED **POCKET **MUST **NOT **BE
+    # *** **COUNTED** *** **-- **AND **IT **MUST **NOT **BE **SILENT**
+    # *** *** *** *** ***.
+    # *** AND *** **THE **NEGATIVE **VOLUME **IS **THE **SIGN **OF **AN
+    # *** **INVERSION**, *** **AND **THE **WHOLE **FREE **SPACE **CANNOT
+    # *** **BE **RIGHT **IF **ANY **POCKET **IS **INVERTED** *** *** *** *** ***.
+    inverted = [p.Volume() for p in pockets if p.Volume() < 0.0]
+    if inverted:
+        raise RuntimeError(
+            "the free space has %d inverted pockets (the volumes %s), so the "
+            "trapped volume cannot be measured"
+            % (len(inverted),
+               ", ".join("%.1f" % v for v in inverted)))
     open_set = the_open_pockets(pockets)
     bay = the_pocket_of(pockets, THE_BAY_PROBE)
     chamber = the_pocket_of(pockets, THE_CHAMBER_PROBE)
@@ -943,6 +1105,38 @@ def the_kit(components):
     if m28_bore is None:
         m28_bore = 13.9
 
+    # *** AND (2026-12-18) *** **G6 **CARRIES **THREE **MOTOR **HOLES** *** *** *** *** *** --
+    # *** **WITHOUT **THEM **THE **MOTOR **CANNOT **BE **DRAWN **THROUGH **THE
+    # *** **FLOOR**, *** **AND **THE **HATCH **CANNOT **COME **OFF **EITHER**
+    # *** *** *** *** ***. *** AND *** **THE **AXES **ARE **MEASURED **FROM
+    # *** **THE **MOTOR's **OWN **BOUNDING **BOXES**, *** **AND **NOT **FROM
+    # *** **A **TYPED **LIST** *** *** *** *** ***.
+    # *** SEE [[the-hull-floor-holes-cost-the-dry-cavity-unless-they-are-sealed]].
+    _motor_axes = the_motor_axes(components)
+    _hole_r = THE_MOTOR_HOLE_R_MM
+    _g6 = annulus(cavity_inner, chamber_outer, -114.0, -110.0)
+    for _az, _r_axis in _motor_axes:
+        _angle = math.radians(_az)
+        _cx = _r_axis * math.cos(_angle)
+        _cy = _r_axis * math.sin(_angle)
+        _g6 = _g6.cut(cq.Solid.makeCylinder(
+            _hole_r, 6.0, cq.Vector(_cx, _cy, -115.0)))
+
+    # *** AND (2026-12-18) *** **THE **MOTOR **PORT **SEALS** *** *** *** *** *** -- *** **ONE
+    # *** **PER **MOTOR**, *** **AND **EACH **ONE **IS **A **RING **THAT
+    # *** **PRESSES **ON **THE **MOTOR's **OWN **CASING** *** *** *** *** ***.
+    _port_seals = []
+    for _az, _r_axis in _motor_axes:
+        _angle = math.radians(_az)
+        _cx = _r_axis * math.cos(_angle)
+        _cy = _r_axis * math.sin(_angle)
+        _port_seals.append(
+            cq.Solid.makeCylinder(
+                _hole_r, 4.0, cq.Vector(_cx, _cy, -114.0))
+            .cut(cq.Solid.makeCylinder(
+                THE_MOTOR_PORT_SEAL_BORE_MM, 6.0,
+                cq.Vector(_cx, _cy, -115.0))))
+
     kit = {
         "G1 the motor-port glands": port_parts,
         "G2 the M28's blank": cyl(m28_bore, -250.0, -206.0),
@@ -955,10 +1149,17 @@ def the_kit(components):
                                           plate_z[0], plate_z[1]),
         "G5 the outer slot wall": annulus(chamber_outer, cover_inner,
                                           plate_z[0], 64.0),
-        "G6 the hull floor": annulus(cavity_inner, chamber_outer,
-                                     -114.0, -110.0),
+        "G6 the hull floor": _g6,
         "G7 the chamber's ceiling": annulus(receiver_bore, chamber_inner,
                                             plate_z[0], plate_z[0] + 2.0),
+        # *** AND (2026-12-18) *** **G8 **IS **THE **MOTOR **PORT's **SEAL**,
+        # *** **ONE **PER **MOTOR**, *** **AND **IT **PRESSES **ON **THE
+        # *** **MOTOR's **OWN **CASING** *** (*** r 21.0 ***)***, *** **AND
+        # *** **WITHOUT **IT **THE **HOLE **IN **G6 **IS **A **HOLE **TO
+        # *** **THE **SEA** *** *** *** *** ***. *** AND *** **THE **BORE **IS
+        # *** **20.9**, *** **AND **A **BORE **OF **21.4 **LEAVES **0.4 mm
+        # *** **OF **GAP **AND **THEN **THE **CAVITY **IS **LOST** *** *** *** *** ***.
+        "G8 the motor-port seals": _port_seals,
     }
     geometry = {
         "the_chamber_wall_inner_r_mm": chamber_wall_inner,
@@ -977,6 +1178,33 @@ def the_kit(components):
         "the_ports": ports,
     }
     return kit, geometry
+
+
+def the_necessary_closures(components):
+    """THE **CLOSURES **WHOSE **REMOVAL **BRINGS **THE **LEAK **BACK**,
+    *** **AND **THEY **ARE **THE **LIST **THE **DOCUMENT **MUST **NAME**
+    *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **THE **LIST **CANNOT **BE **A **FIXED
+    *** **LIST** *** **-- **AND **ON **THE **v30_m3508 **THE **MERGE
+    *** **REMOVED **THE **CANISTER's **WALL **PORTS**, *** **AND **SO
+    *** **G1 **IS **NOT **A **CLOSURE **ON **THAT **MACHINE **AT **ALL**
+    *** *** *** *** ***.
+    """
+    kit, _geometry = the_kit(components)
+    base = [components[key] for key in sorted(components)]
+    everything = []
+    for value in kit.values():
+        everything.extend(value if isinstance(value, list) else [value])
+    necessary = []
+    for tag, value in kit.items():
+        parts = value if isinstance(value, list) else [value]
+        reduced = [s for s in everything if not any(s is p for p in parts)]
+        outcome = evaluate(base, reduced)
+        if (outcome["the_bay_reaches_the_sea"]
+                or outcome["the_chamber_reaches_the_sea"]):
+            necessary.append(tag)
+    return necessary
 
 
 def main() -> int:
@@ -1065,7 +1293,13 @@ def main() -> int:
     for tag, value in kit.items():
         parts = value if isinstance(value, list) else [value]
         closure_names.extend([tag] * len(parts))
-    blockage = the_service_blockage(result.components, everything, closure_names)
+    # *** AND (2026-12-18) *** **THE **MOTOR's **OWN **CASING **RADIUS **IS
+    # *** **MEASURED **FROM **THE **MOTOR's **OWN **SOLID**, *** **AND **IT
+    # *** **IS **WHAT **THE **SEAL's **DESIGNED **PRESS **IS **MEASURED
+    # *** **AGAINST** *** *** *** *** ***.
+    casing_r = the_motor_casing_r(result.components)
+    blockage = the_service_blockage(result.components, everything,
+                                      closure_names, casing_r)
     panels = [name for name in result.components
               if name.startswith("fixed_cover_lower_panel_")]
     hatch_findings = the_hatch_removal(
