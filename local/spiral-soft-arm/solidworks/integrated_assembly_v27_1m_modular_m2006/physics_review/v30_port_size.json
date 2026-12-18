@@ -10,45 +10,25 @@
   ],
   "the_cells_outer_r_mm": 52.6,
   "the_inward_room_mm": 9.399999999999999,
+  "the_built_ports": 0,
+  "the_lead_path_blocked_mm3": 0.0,
+  "the_relief_exists_on_the_built_machine": false,
+  "the_lead_whole_run_blocked_mm3": 0.0,
+  "the_lead_crosses_any_boundary": false,
+  "the_lead_needs_a_seal": false,
   "the_rows": [
     {
-      "the_question": "does the lead fit the port's own hole?",
-      "the_premise": "the port's own relief against the lead's own diameter",
-      "the_measured": 11.0,
-      "the_unit": "mm",
+      "the_question": "does the lead cross the dry/wet boundary at all?",
+      "the_premise": "the lead's own cylinder from the ESC's backing out to the motor, at every motor azimuth and every height the lead could run at, against the built solids",
+      "the_measured": 0.0,
+      "the_unit": "mm3",
       "the_ok": true,
-      "the_note": "the port's own hole is 15.0 mm and the lead is 4.0 mm, so the lead DOES go through the hole -- it is the SEAL that is too small, not the hole"
-    },
-    {
-      "the_question": "can the port grow to take the lead?",
-      "the_premise": "the bore the lead needs against the wall's room",
-      "the_measured": 6.0,
-      "the_unit": "mm",
-      "the_ok": true,
-      "the_note": "the bore must grow to 6.0 mm, and it may grow to r 27.4 before it reaches the cells"
-    },
-    {
-      "the_question": "does the gland seal around the LEAD?",
-      "the_premise": "the gland's own groove against the lead's own diameter",
-      "the_measured": -2.4,
-      "the_unit": "mm",
-      "the_ok": false,
-      "the_note": "the gland is a CORD's gland: its groove is 1.600 mm and it seals a 1.6 mm cord, and the lead is 4.0 mm, so the gland does NOT seal the lead -- the gland needs a lead-sized cord and its own groove, or the lead needs its own seal"
-    },
-    {
-      "the_question": "does the port still seal around the CORD?",
-      "the_premise": "the gland's own groove against the cord's width",
-      "the_measured": 1.6,
-      "the_unit": "mm",
-      "the_ok": true,
-      "the_note": "the gland seals the 1.6 mm cord in its 1.6 mm groove, and the cord's own section is not specified anywhere -- so that is a second open item"
+      "the_note": "the merge cut away the canister's wall AND the chamber's inner shell over z -110..-26, and the ESC (z -103..-49.6) and the motor (z -135.6..-37.2) both sit inside that band -- so the lead runs inside ONE dry cavity and crosses NO boundary, and it needs NO seal. This is the same way the merge solved the motor's body (F14)"
     }
   ],
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
-  "the_problems": [
-    "does the gland seal around the LEAD?"
-  ],
-  "the_verdict_ok": false,
-  "the_ok": false
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
 }

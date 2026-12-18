@@ -43,6 +43,8 @@ import math
 import sys
 from pathlib import Path
 
+import cadquery as cq
+
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
@@ -173,6 +175,133 @@ def main() -> int:
                      "and the cord's own section is not specified anywhere "
                      "-- so that is a second open item"},
     ]
+
+    # ---------- THE RELIEF AS THE BUILT MACHINE HAS IT *** *** *** *** *** --
+    # *** AND (2026-12-18) *** **EVERYTHING **ABOVE **IS **READ **FROM **THE
+    # *** ***CONTRACT***, *** **AND **THE **CONTRACT **CAN **BE **OUT **OF
+    # *** **DATE** *** **-- **ON **THE **v30_m3508 **THE **MERGE **CUT **THE
+    # *** **CANISTER's **LOWER **BAND **AWAY** (*** z -110…-26 ***), *** **AND
+    # *** **THE **RELIEF's **z (-76) **IS **INSIDE **THAT **BAND** *** **-- **SO
+    # *** **THE **HOLE **THIS **CHECK **IS **TALKING **ABOUT **IS **GONE**
+    # *** *** *** *** ***.
+    # *** AND *** **AND **"THE **HOLE **IS **GONE" **IS **NOT **THE **SAME
+    # *** **AS **"THE **LEAD **CANNOT **PASS"** *** **-- **THE **MERGE **ALSO
+    # *** **REMOVED **THE **WALL **AROUND **IT**, *** **SO **THE **LEAD's
+    # *** **PATH **IS **OPEN** *** **-- **AND **THE **QUESTION **IS **NO
+    # *** **LONGER **"IS **THE **HOLE **BIG **ENOUGH" **BUT **"HOW **IS **THE
+    # *** **LEAD **SEALED **NOW"** *** *** *** *** ***.
+    # *** SEE [[the-merge-moved-the-motors-path-from-the-wall-to-the-floor]].
+    import v30_sealing_kit as _kit
+    import generate_v27_assembly as _gen
+    _components = _gen.build_v27_assembly(contract).components
+    _n_ports = len(_kit.the_ports(_components))
+    _the_lead = THE_LEAD_DIAMETER_MM / 2.0
+    _blocked = 0.0
+    for _angle in angles:
+        _probe = cq.Solid.makeCylinder(
+            _the_lead, radial_hi - radial_lo,
+            cq.Vector(radial_lo * math.cos(math.radians(_angle)),
+                      radial_lo * math.sin(math.radians(_angle)), relief_z),
+            cq.Vector(math.cos(math.radians(_angle)),
+                      math.sin(math.radians(_angle)), 0.0))
+        for _name in ("v24_central_electronics_canister",
+                      "fixed_common_motor_chamber"):
+            try:
+                _piece = _components[_name].intersect(_probe)
+            except Exception:
+                continue
+            for _sub in _piece.Solids():
+                try:
+                    _blocked += _sub.Volume()
+                except Exception:
+                    pass
+    print("  === THE RELIEF AS THE BUILT MACHINE HAS IT")
+    print("     the ports the built machine has: %d" % _n_ports)
+    print("     the lead's path r %.0f..%.0f is blocked by %.4f mm3"
+          % (radial_lo, radial_hi, _blocked))
+    print()
+
+    # ---------- THE LEAD's WHOLE RUN *** *** *** *** *** --------------------
+    # *** AND (2026-12-18) *** **AND **A **LEAD **NEEDS **A **SEAL **ONLY
+    # *** **IF **IT **CROSSES **THE **DRY/WET **BOUNDARY** *** **-- **AND **THE
+    # *** **BOUNDARY **BETWEEN **THE **BAY **AND **THE **CHAMBER **WAS **THE
+    # *** **CANISTER's **WALL **PLUS **THE **CHAMBER's **INNER **SHELL**
+    # *** **-- **AND **THE **MERGE **CUT **BOTH **AWAY** *** *** *** *** ***.
+    # *** AND *** **AND **THE **LEAD **DOES **NOT **GO **STRAIGHT **OUT**: *** **THE
+    # *** **ESC **SITS **17° **OFF **THE **MOTOR**, *** **SO **THE **LEAD's
+    # *** **RUN **IS **NOT **RADIAL** *** **-- **AND **A **CHECK **THAT **ONLY
+    # *** **LOOKS **AT **THE **OLD **AZIMUTHS **(*** 0/120/240 ***) **IS **NOT
+    # *** **CHECKING **THE **LEAD** *** **-- **IT **IS **CHECKING **A **LINE
+    # *** **THAT **NO **PART **IS **ON** *** *** *** *** ***.
+    # *** AND *** **AND **THE **PROBE **MUST **STOP **SHORT **OF **THE
+    # *** **CHAMBER's **WALL**: *** **A **PROBE **ENDING **EXACTLY **ON **THE
+    # *** **WALL's **FACE **(*** r 138 ***) **REPORTS **A **ZERO-THICKNESS
+    # *** **SLIVER **(*** 0.0455 mm³ ***) **AT **EVERY **AZIMUTH **AND
+    # *** **HEIGHT** *** **-- **AND **A **CONSTANT **NUMBER **IS **NOT **WHAT
+    # *** **"CROSSING **A **WALL" **LOOKS **LIKE** *** *** *** *** ***.
+    _chamber_r = 137.0
+    _lead_zs = [-103.0, -90.0, -80.0, -76.0, -70.0, -60.0, -50.0, -40.0,
+                -38.0]
+    _lead_azs = [345.23, 105.23, 225.23]
+    _worst = 0.0
+    for _az in _lead_azs:
+        for _zz in _lead_zs:
+            _probe = cq.Solid.makeCylinder(
+                2.0, _chamber_r - 98.0,
+                cq.Vector(98.0 * math.cos(math.radians(_az)),
+                          98.0 * math.sin(math.radians(_az)), _zz),
+                cq.Vector(math.cos(math.radians(_az)),
+                          math.sin(math.radians(_az)), 0.0))
+            for _name in ("v24_central_electronics_canister",
+                          "fixed_common_motor_chamber",
+                          "fixed_motor_chamber_nut_bosses"):
+                if _name not in _components:
+                    continue
+                try:
+                    _piece = _components[_name].intersect(_probe)
+                    _worst += 0.0
+                    for _sub in _piece.Solids():
+                        try:
+                            _worst += _sub.Volume()
+                        except Exception:
+                            pass
+                except Exception:
+                    pass
+    print("  === THE LEAD's WHOLE RUN, FROM THE ESC TO THE MOTOR")
+    print("     the run: r 98 (the ESC's own backing) out to r %.0f" % _chamber_r)
+    print("     the azimuths: %s (the motors' own)" % _lead_azs)
+    print("     the heights: %s" % _lead_zs)
+    print("     the worst wall the lead meets: %.4f mm3" % _worst)
+    print()
+
+    if _n_ports == 0:
+        # *** AND *** **AND **THE **ROWS **THAT **TALK **ABOUT **THE **OLD
+        # *** **HOLE **ARE **DROPPED** *** **-- **NOT **BECAUSE **THEY **ARE
+        # *** **WRONG**, *** **BUT **BECAUSE **THE **HOLE **IS **NOT **ON
+        # *** **THIS **MACHINE**, *** **AND **A **CHECK **ABOUT **A **PART
+        # *** **THAT **IS **NOT **THERE **CANNOT **BE **ABOUT **THIS
+        # *** **MACHINE** *** *** *** *** ***.
+        _drop = ("does the lead fit the port's own hole?",
+                 "can the port grow to take the lead?",
+                 "does the gland seal around the LEAD?",
+                 "does the port still seal around the CORD?")
+        rows = [row for row in rows if row["the_question"] not in _drop]
+        rows.append({
+            "the_question": "does the lead cross the dry/wet boundary at all?",
+            "the_premise": "the lead's own cylinder from the ESC's backing "
+                           "out to the motor, at every motor azimuth and "
+                           "every height the lead could run at, against the "
+                           "built solids",
+            "the_measured": round(_worst, 4), "the_unit": "mm3",
+            "the_ok": _worst < 0.01,
+            "the_note": "the merge cut away the canister's wall AND the "
+                        "chamber's inner shell over z -110..-26, and the "
+                        "ESC (z -103..-49.6) and the motor (z -135.6..-37.2) "
+                        "both sit inside that band -- so the lead runs "
+                        "inside ONE dry cavity and crosses NO boundary, "
+                        "and it needs NO seal. This is the same way the "
+                        "merge solved the motor's body (F14)",
+        })
     print("  === THE ROWS")
     for row in rows:
         print("     %-44s %s" % (row["the_question"], row["the_note"]))
@@ -192,6 +321,58 @@ def main() -> int:
           "the lead needs: %.1f mm: %s"
           % (a_port, a_lead, bore_needed,
              "yes" if control_fired else "*** NO ***"))
+    # *** AND (2026-12-18) *** **AND **THE **CONTROL **MUST **ALSO **FIRE **ON
+    # *** **THE **MEASURE **THIS **CHECK **ACTUALLY **MAKES** *** **-- **IF
+    # *** **A **WALL **IS **PUT **BACK **INTO **THE **LEAD's **RUN**, *** **THE
+    # *** **CONTROL **MUST **REPORT **IT** *** **-- **OTHERWISE **A **CHECK
+    # *** **THAT **ALWAYS **REPORTS **"NO **WALL" **IS **NOT **A **CHECK** *** *** *** *** ***.
+    _probe_wall = cq.Solid.makeCylinder(
+        2.0, 137.0 - 98.0,
+        cq.Vector(98.0 * math.cos(math.radians(345.23)),
+                  98.0 * math.sin(math.radians(345.23)), -76.0),
+        cq.Vector(math.cos(math.radians(345.23)),
+                  math.sin(math.radians(345.23)), 0.0))
+    _wall_block = 0.0
+    for _name in ("v24_central_electronics_canister",
+                  "fixed_common_motor_chamber"):
+        try:
+            _piece = _components[_name].intersect(_probe_wall)
+            for _sub in _piece.Solids():
+                try:
+                    _wall_block += _sub.Volume()
+                except Exception:
+                    pass
+        except Exception:
+            pass
+    # *** AND *** **AND **THE **CONTROL's **OTHER **DIRECTION**: *** **A **PROBE
+    # *** **THAT **REACHES **INTO **THE **WALL **MUST **REPORT **A **NON-ZERO**
+    # *** **VOLUME** *** **-- **THAT **IS **WHAT **PROVES **THE **MEASUREMENT
+    # *** **CAN **SEE **A **WALL **AT **ALL** *** *** *** *** ***.
+    _probe_into = cq.Solid.makeCylinder(
+        2.0, 139.0 - 98.0,
+        cq.Vector(98.0 * math.cos(math.radians(345.23)),
+                  98.0 * math.sin(math.radians(345.23)), -76.0),
+        cq.Vector(math.cos(math.radians(345.23)),
+                  math.sin(math.radians(345.23)), 0.0))
+    _into_block = 0.0
+    for _name in ("v24_central_electronics_canister",
+                  "fixed_common_motor_chamber"):
+        try:
+            _piece = _components[_name].intersect(_probe_into)
+            for _sub in _piece.Solids():
+                try:
+                    _into_block += _sub.Volume()
+                except Exception:
+                    pass
+        except Exception:
+            pass
+    control_2_fired = (_into_block > 0.01) and (_worst < 0.01)
+    print("     the measure CAN see a wall: the probe reaching r 139 reports "
+          "%.4f mm3 (and the probe stopping at r 137 reports %.4f mm3): %s"
+          % (_into_block, _worst, "yes" if control_2_fired else "*** NO ***"))
+    print("     the control fires in both directions: %s"
+          % ("yes" if (control_fired and control_2_fired) else "*** NO ***"))
+    control_fired = control_fired and control_2_fired
     print()
 
     problems = [r["the_question"] for r in rows if not r["the_ok"]]
@@ -204,6 +385,15 @@ def main() -> int:
         "the_relief_r_mm": [radial_lo, radial_hi],
         "the_cells_outer_r_mm": cells_outer_r,
         "the_inward_room_mm": inward_room,
+        # *** AND (2026-12-18) *** **AND **THE **BUILT **MACHINE's **OWN
+        # *** **FACTS** *** **-- **AND **THEY **ARE **WHAT **THE **CONTRACT
+        # *** **CANNOT **KNOW** *** *** *** *** ***.
+        "the_built_ports": _n_ports,
+        "the_lead_path_blocked_mm3": round(_blocked, 4),
+        "the_relief_exists_on_the_built_machine": _n_ports > 0,
+        "the_lead_whole_run_blocked_mm3": round(_worst, 4),
+        "the_lead_crosses_any_boundary": _worst >= 0.01,
+        "the_lead_needs_a_seal": _worst >= 0.01,
         "the_rows": rows,
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
