@@ -348,6 +348,12 @@ def the_job_sheet(name: str) -> str:
         "G5": "外槽壁（舱壁外面到包覆件内面）",
         "G6": "舱底（电机舱的开口底）",
         "G7": "舱顶（接收座下方的间隙）",
+        # *** AND (2026-12-18) *** **AND **G8 **IS **THE **MOTOR **PORT's
+        # *** **SEAL**, *** **ONE **PER **MOTOR** *** **-- **AND **ON **THE
+        # *** **v30_m3508 **THE **MERGE **MOVED **THE **MOTOR's **PATH **TO
+        # *** **THE **FLOOR**, *** **SO **THAT **IS **WHAT **G8 **SEALS**
+        # *** *** *** *** ***.
+        "G8": "电机口密封件（穿舱底的三个孔，每个一件）",
     }
     for tag in sorted(kit_notes):
         names = [f for f in kit_steps if f.split("_")[0] == tag]
