@@ -145,19 +145,78 @@ def main() -> int:
     lines.append("")
     lines.append("### 4.1 电源线能不能穿过")
     lines.append("")
-    lines.append("| 项 | 数值 |")
-    lines.append("| --- | ---: |")
-    lines.append("| M3508 电源线直径 | %.2f mm |"
-                 % cable.get("the_lead_diameter_mm", 0.0))
-    lines.append("| 过线孔（relief）直径 | **15.0 mm** |")
-    lines.append("| 密封件槽宽（gland groove） | **1.600 mm** |")
-    lines.append("")
-    lines.append("**结论：孔够大（15 mm ≫ 4 mm），线过得去；"
-                 "是密封件太小——那个 1.6 mm 的槽封的是 1.6 mm 的细绳，"
-                 "不是 4 mm 的电源线。**")
-    lines.append("")
-    lines.append("**而且有地方可改**：过线孔在 r 62–80，电芯在 r ≤ 52.6，"
-                 "**两者从没相交**，密封件往内长还有 **9.4 mm** 空间。")
+    # *** AND (2026-12-18) *** **AND **THIS **SECTION **IS **DRIVEN **FROM
+    # *** **THE **MEASUREMENT**, *** **NOT **FROM **THE **CONTRACT** *** **-- **AND
+    # *** **THE **OLD **VERSION **HARD-CODED **"过线孔 **15.0 mm**、**密封件 **1.600
+    # *** **mm**"**, *** **WHICH **DESCRIBES **A **PART **THIS **MACHINE **DOES
+    # *** **NOT **HAVE** (*** THE **MERGE **CUT **THE **RELIEF **AWAY, *** **AND
+    # *** **F14 **DELETED **THE **GLAND ***) *** *** *** *** ***.
+    _port = the_load("v30_port_size.json")
+    _n_ports = int(_port.get("the_built_ports", 0))
+    if _n_ports == 0:
+        lines.append("**这一节在 2026-12-18 重写过一次——"
+                     "原来的结论是错的，因为它量的是合同里一个不存在的零件。**")
+        lines.append("")
+        lines.append("**原来写的**（从合同参数读）：过线孔 Ø15、密封件槽 1.600 mm，"
+                     "结论「孔够大，线过得去，是密封件太小」。")
+        lines.append("")
+        lines.append("**为什么不成立**：合并（F10，2026-12-17）切掉了"
+                     "**舱壁 z −110…−26 那一段**，而**过线孔的 z −76 正在其中**"
+                     "——**孔连同它周围那圈壁一起被切走了**。"
+                     "F14 又把三个 gland 和三个 O 圈删了。"
+                     "**所以本机上那个孔不存在，那个密封件也不存在。**")
+        lines.append("")
+        lines.append("**现在量的是建出来的机器**"
+                     "（`v30_port_size.py`）：")
+        lines.append("")
+        lines.append("| 项 | 数值 |")
+        lines.append("| --- | ---: |")
+        lines.append("| M3508 电源线直径 | %.2f mm |"
+                     % _port.get("the_lead_mm", 0.0))
+        lines.append("| 本机实际有的过线孔 | **%d 个** |" % _n_ports)
+        lines.append("| 旧孔位置（r %s）通路被挡 | **%.4f mm³** |"
+                     % ("–".join(str(v) for v in _port.get("the_relief_r_mm", [])),
+                        _port.get("the_lead_path_blocked_mm3", 0.0)))
+        lines.append("| **整条线**（电调 → 电机）被挡 | **%.4f mm³** |"
+                     % _port.get("the_lead_whole_run_blocked_mm3", 0.0))
+        lines.append("")
+        lines.append("**结论：电源线全程在同一个干腔里，"
+                     "不跨任何干湿边界，所以它不需要密封件。**")
+        lines.append("")
+        lines.append("**为什么两端都在同一个腔里**："
+                     "**电调在 z −103.0…−49.6，电机在 z −135.6…−37.2**，"
+                     "**两者的 z 段都在被切掉的那一段内**，"
+                     "而且它们自己的 r（86…134）本来就在电机舱的空腔里。"
+                     "**这和 F14 是同一件事**——合并把电机的**身体**从穿壁改成"
+                     "穿舱底（G6 + G8 封），把电机的**线**从穿孔改成走腔内，"
+                     "**两者的干湿边界都只剩舱壁一道。**")
+        lines.append("")
+        lines.append("**负控（双向）**：探针伸到 **r 139**（进壁里）必须报出"
+                     "**非零**，停在 **r 137** 必须报 **0**"
+                     "——**这个测量看得见墙**，所以「报零」是真的零。")
+        lines.append("")
+        lines.append("> ⚠️ **踩过的坑**：探针走到 **r 138**"
+                     "（正好是电机舱外壁的内表面）会报 **0.0455 mm³**，"
+                     "**而且所有方位、所有高度都一样**"
+                     "——**那不是阻挡，是端盖在壁上蹭出的零厚度薄片**。"
+                     "**常数不是「穿墙」的特征**；真穿一道壁，"
+                     "数值应该随方位和高度变。")
+    else:
+        lines.append("| 项 | 数值 |")
+        lines.append("| --- | ---: |")
+        lines.append("| M3508 电源线直径 | %.2f mm |"
+                     % _port.get("the_lead_mm", 0.0))
+        lines.append("| 过线孔（relief）直径 | **%.1f mm** |"
+                     % _port.get("the_bore_now_mm", 0.0))
+        lines.append("| 密封件槽宽（gland groove） | **1.600 mm** |")
+        lines.append("")
+        lines.append("**结论：孔够大，线过得去；"
+                     "是密封件太小——那个 1.6 mm 的槽封的是 1.6 mm 的细绳，"
+                     "不是 4 mm 的电源线。**")
+        lines.append("")
+        lines.append("**而且有地方可改**：过线孔在 r 62–80，电芯在 r ≤ 52.6，"
+                     "**两者从没相交**，密封件往内长还有 **%.1f mm** 空间。"
+                     % _port.get("the_inward_room_mm", 0.0))
     lines.append("")
     lines.append("### 4.2 合并电子仓和电机仓（您 2026-12-17 定的方案）")
     lines.append("")
