@@ -40,6 +40,11 @@
         "the_wall_r_mm": 63.0,
         "the_outer_r_mm": 76.322
       }
+    ],
+    "the_motor_goes_through_the_floor": false,
+    "the_floor_band_mm": [
+      -114.0,
+      -110.0
     ]
   },
   "the_necessary_closures": [
@@ -143,6 +148,14 @@
       "the_chamber_is_trapped": false,
       "the_trapped_L": 2.0621,
       "the_pockets": 14
+    },
+    "without G8 the motor-port seals": {
+      "the_bay_reaches_the_sea": false,
+      "the_bay_is_trapped": true,
+      "the_chamber_reaches_the_sea": false,
+      "the_chamber_is_trapped": true,
+      "the_trapped_L": 5.2574,
+      "the_pockets": 26
     }
   }
 }

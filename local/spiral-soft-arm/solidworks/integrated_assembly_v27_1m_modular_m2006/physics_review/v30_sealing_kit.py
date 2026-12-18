@@ -99,6 +99,52 @@ THE_MOTOR_HOLE_R_MM = 21.5
 # *** **THE **GAP **IS **A **HOLE **TO **THE **SEA** *** *** *** *** ***.
 THE_MOTOR_PORT_SEAL_BORE_MM = 20.9
 
+#: *** (2026-12-19) *** **THE **HULL **FLOOR's **OWN **z **BAND** *** **-- **AND
+#: *** **IT **IS **WHERE **G6 **SITS** *** **-- **AND **IT **IS **THE **BAND
+#: *** **THAT **A **MOTOR **MUST **REACH **INTO **FOR **IT **TO **GO **THROUGH
+#: *** **THE **FLOOR** *** *** *** *** ***.
+#: *** AND *** **AND **THE **PROBE **SHOWS **THE **FLOOR **AND **THE **MOTOR's
+#: *** **OWN **z **BANDS **ON **THE **v27: **THE **MOTOR **IS **AT
+#: *** **−102.0…−37.2** *** **AND **THE **FLOOR **IS **AT **−114…−110** *** **--
+#: *** **AND **THE **MOTOR **IS **ENTIRELY **ABOVE **IT** *** *** *** *** ***.
+THE_FLOOR_BAND_MM = (-114.0, -110.0)
+
+
+def the_motor_goes_through_the_floor(components):
+    """THE **MOTOR **GOES **THROUGH **THE **FLOOR** *** **OR **IT **DOES **NOT**
+    *** **-- **AND **THE **ANSWER **COMES **FROM **THE **MOTOR's **OWN **z
+    **BAND** *** *** *** *** ***.
+
+    *** AND (2026-12-19) *** **THE **WHY** *** *** *** *** ***.
+    *** AND *** **G6's **THREE **MOTOR **HOLES **AND **THEIR **SEALS **G8**
+    *** **EXIST **ONLY **FOR **A **MACHINE **WHERE **THE **MOTOR **GOES
+    *** **THROUGH **THE **FLOOR** *** **-- **AND **ON **THE **v27 **AND **THE
+    *** **SHORT **ARM **THOSE **THREE **HOLES **ARE **THREE **OPEN **HOLES
+    *** **TO **THE **SEA**, *** **AND **G8's **RING **CANNOT **SEAL **THEM**
+    *** *** *** *** ***.
+    # *** AND *** **AND **THE **LAW**: *** **A **MOTOR **GOES **THROUGH **THE
+    # *** **FLOOR** *** **IF **AND **ONLY **IF **THE **MOTOR's **OWN **z
+    # *** **BAND **REACHES **INTO **THE **FLOOR's **OWN **BAND** *** **-- **AND
+    # *** **BOTH **BANDS **ARE **MEASURED**, *** **NOT **TYPED** *** *** *** *** ***.
+    # *** AND *** **AND **THE **MEASUREMENT**: *** **THE **v27's **MOTOR **IS
+    # *** **AT **z −102.0…−37.2** *** **AND **THE **FLOOR **IS **AT
+    # *** **z −114…−110** *** **-- **SO **THE **MOTOR **IS **ENTIRELY
+    # *** **ABOVE **THE **FLOOR** *** **AND **IT **GOES **THROUGH **THE
+    # *** **WALL** *** **INSTEAD** *** **-- **AND **THE **M3508's **MOTOR **IS
+    # *** **AT **z −135.6…−37.2**, *** **WHICH **DOES **REACH **INTO **THE
+    # *** **FLOOR's **BAND** *** *** *** *** ***.
+    # *** SEE [[the-hull-floor-holes-cost-the-dry-cavity-unless-they-are-sealed]].
+    """
+    for index in (1, 2, 3):
+        name = "removable_motor_%02d" % index
+        if name not in components:
+            continue
+        box = components[name].BoundingBox()
+        if (box.zmin <= THE_FLOOR_BAND_MM[1]
+                and box.zmax >= THE_FLOOR_BAND_MM[0]):
+            return True
+    return False
+
 
 def the_motor_axes(components):
     """THE **MOTOR's **OWN **AXES**, *** **MEASURED **FROM **THE **MOTOR's **OWN
@@ -1115,27 +1161,48 @@ def the_kit(components):
     _motor_axes = the_motor_axes(components)
     _hole_r = THE_MOTOR_HOLE_R_MM
     _g6 = annulus(cavity_inner, chamber_outer, -114.0, -110.0)
-    for _az, _r_axis in _motor_axes:
-        _angle = math.radians(_az)
-        _cx = _r_axis * math.cos(_angle)
-        _cy = _r_axis * math.sin(_angle)
-        _g6 = _g6.cut(cq.Solid.makeCylinder(
-            _hole_r, 6.0, cq.Vector(_cx, _cy, -115.0)))
+    # *** AND (2026-12-19) *** **AND **THE **THREE **MOTOR **HOLES **BELONG
+    # *** **ONLY **TO **A **MACHINE **WHERE **THE **MOTOR **GOES **THROUGH
+    # *** **THE **FLOOR** *** *** *** *** ***.
+    # *** AND *** **THE **DEFECT **THIS **FIXES**: *** **THE **HOLES **WERE
+    # *** **CUT **FOR **EVERY **CANDIDATE**, *** **AND **ON **THE **v27 **AND
+    # *** **THE **SHORT **ARM **THE **MOTOR **GOES **THROUGH **THE **WALL**
+    # *** **(*** z −83.5…−68.5 ***) *** **AND **SITS **AT **z −102…−37.2**
+    # *** **-- **ABOVE **THE **FLOOR's **BAND** (*** −114…−110 ***) *** **-- **SO
+    # *** **THOSE **THREE **HOLES **WERE **THREE **OPEN **HOLES **TO **THE
+    # *** **SEA**, *** **AND **G8's **RING **HAD **NOTHING **TO **PRESS
+    # *** **ON** *** *** *** *** ***.
+    # *** AND *** **AND **THE **PROOF**: *** **PLUGGING **THE **THREE **HOLES
+    # *** **AND **CHANGING **NOTHING **ELSE **TAKES **THE **v27's **CHAMBER
+    # *** **FROM **SEA **TO **TRAPPED** (*** 2.0938 L **→ **5.2574 L ***) *** **--
+    # *** **AND **5.2574 L **IS **EXACTLY **WHAT **THE **v27's **OWN **KIT
+    # *** **REPORTED **ON **2026-12-09**, *** **BEFORE **THE **HOLES **WERE
+    # *** **ADDED** *** *** *** *** ***.
+    # *** SEE [[the-hull-floor-holes-cost-the-dry-cavity-unless-they-are-sealed]].
+    _motor_through_floor = the_motor_goes_through_the_floor(components)
+    if _motor_through_floor:
+        for _az, _r_axis in _motor_axes:
+            _angle = math.radians(_az)
+            _cx = _r_axis * math.cos(_angle)
+            _cy = _r_axis * math.sin(_angle)
+            _g6 = _g6.cut(cq.Solid.makeCylinder(
+                _hole_r, 6.0, cq.Vector(_cx, _cy, -115.0)))
 
     # *** AND (2026-12-18) *** **THE **MOTOR **PORT **SEALS** *** *** *** *** *** -- *** **ONE
     # *** **PER **MOTOR**, *** **AND **EACH **ONE **IS **A **RING **THAT
     # *** **PRESSES **ON **THE **MOTOR's **OWN **CASING** *** *** *** *** ***.
     _port_seals = []
-    for _az, _r_axis in _motor_axes:
-        _angle = math.radians(_az)
-        _cx = _r_axis * math.cos(_angle)
-        _cy = _r_axis * math.sin(_angle)
-        _port_seals.append(
-            cq.Solid.makeCylinder(
-                _hole_r, 4.0, cq.Vector(_cx, _cy, -114.0))
-            .cut(cq.Solid.makeCylinder(
-                THE_MOTOR_PORT_SEAL_BORE_MM, 6.0,
-                cq.Vector(_cx, _cy, -115.0))))
+    if _motor_through_floor:
+        for _az, _r_axis in _motor_axes:
+            _angle = math.radians(_az)
+            _cx = _r_axis * math.cos(_angle)
+            _cy = _r_axis * math.sin(_angle)
+            _port_seals.append(
+                cq.Solid.makeCylinder(
+                    _hole_r, 4.0, cq.Vector(_cx, _cy, -114.0))
+                .cut(cq.Solid.makeCylinder(
+                    THE_MOTOR_PORT_SEAL_BORE_MM, 6.0,
+                    cq.Vector(_cx, _cy, -115.0))))
 
     kit = {
         "G1 the motor-port glands": port_parts,
@@ -1176,6 +1243,12 @@ def the_kit(components):
         "the_m28_bore_r_mm": m28_bore,
         "the_canister_r_min_mm": canister_extent["the_r_min_mm"],
         "the_ports": ports,
+        # *** AND (2026-12-19) *** **AND **THE **JUDGEMENT **IS **RECORDED**,
+        # *** **NOT **LEFT **IMPLICIT** *** **-- **BECAUSE **A **DOCUMENT
+        # *** **THAT **NAMES **G8 **ON **A **MACHINE **THAT **HAS **NO
+        # *** **MOTOR **PORT **IS **WRONG** *** *** *** *** ***.
+        "the_motor_goes_through_the_floor": _motor_through_floor,
+        "the_floor_band_mm": list(THE_FLOOR_BAND_MM),
     }
     return kit, geometry
 

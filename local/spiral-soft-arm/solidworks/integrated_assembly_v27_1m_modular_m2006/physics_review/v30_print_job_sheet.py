@@ -365,7 +365,19 @@ def the_job_sheet(name: str) -> str:
         _n_ports = len(_payload.get("the_geometry", {}).get("the_ports", []))
         _has_g1 = any(e.get("the_name", "").startswith("G1")
                       for e in _payload.get("the_parts", []))
-        if _has_g1:
+        # *** AND (2026-12-19) *** **AND **THE **G8's **EXISTENCE **IS **A
+        # *** **MEASUREMENT**, *** **NOT **A **GUESS** *** **-- **AND **THE
+        # *** **MANIFEST **SAYS **WHETHER **THE **MOTOR **GOES **THROUGH
+        # *** **THE **FLOOR** *** **-- **AND **IF **IT **DOES **NOT**, *** **THE
+        # *** **KIT **HAS **NO **G8 **AT **ALL** *** **-- **AND **THE **PRINT
+        # *** **JOB **SHEET **MUST **NOT **NAME **A **PART **THE **MACHINE
+        # *** **DOES **NOT **HAVE** *** *** *** *** ***.
+        _through_floor = bool(
+            _payload.get("the_geometry", {}).get(
+                "the_motor_goes_through_the_floor", False))
+        if not _through_floor:
+            kit_notes.pop("G8", None)
+        elif _has_g1:
             kit_notes["G8"] = "电机口密封件（每个电机一件，装在舱底三个电机孔上）"
         else:
             kit_notes["G8"] = ("电机口密封件（每个电机一件，"

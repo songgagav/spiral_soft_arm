@@ -354,22 +354,43 @@ def _the_sealing_section(contract) -> str:
     add("| G7 舱顶盖 | 顶板下方的开口（**从根部孔起算，不是从它的外径**） | "
         "r %.2f..%.2f |"
         % (geometry["the_receiver_bore_r_mm"], geometry["the_chamber_inner_r_mm"]))
-    add("| **G8 电机口密封件** | **三个电机穿舱底的孔（每个一件）** | "
-        "外 R21.5 / 内 R20.9，z −114..−110 |")
+    # *** AND (2026-12-19) *** **AND **G8 **AND **THE **THREE **MOTOR **HOLES
+    # *** **EXIST **ONLY **ON **A **MACHINE **WHERE **THE **MOTOR **GOES
+    # *** **THROUGH **THE **FLOOR** *** **-- **AND **THE **v27 **AND **THE
+    # *** **SHORT **ARM **TAKE **THEIR **MOTOR **IN **THROUGH **THE **WALL**,
+    # *** **AND **ON **THOSE **TWO **G8 **HAS **NOTHING **TO **SEAL** *** **-- **AND
+    # *** **PRINTING **IT **ON **THOSE **TWO **WOULD **TELL **THE **TECHNICIAN
+    # *** **TO **FIT **A **PART **THAT **DOES **NOTHING** *** *** *** *** ***.
+    # *** AND *** **AND **THE **JUDGEMENT **IS **THE **MEASUREMENT**: *** **THE
+    # *** **MOTOR's **OWN **z **BAND **AGAINST **THE **FLOOR's **OWN **BAND**
+    # *** **-- **AND **THE **MOTOR **IS **AT **z −102.0…−37.2** *** **ON **THE
+    # *** **v27**, *** **AND **THE **FLOOR **IS **AT **z −114…−110** *** **-- **SO
+    # *** **THE **MOTOR **IS **ENTIRELY **ABOVE **IT** *** *** *** *** ***.
+    _through_floor = bool(geometry.get("the_motor_goes_through_the_floor",
+                                       False))
+    if _through_floor:
+        add("| **G8 电机口密封件** | **三个电机穿舱底的孔（每个一件）** | "
+            "外 R21.5 / 内 R20.9，z −114..−110 |")
+    else:
+        add("| ~~G8 电机口密封件~~ | **本机没有这一件** | "
+            "**本机的电机穿壁，不穿舱底**（电机 z %.1f…%.1f，舱底 z −114…−110）"
+            "——**G6 上那三个电机孔只属于穿舱底的机器** |"
+            % (_the_motor_z(contract)[0], _the_motor_z(contract)[1]))
     add("")
-    add("**G8 为什么必需（2026-12-18 实测）**：G6 开了三个电机孔之后，"
-        "**板下（z < −114）什么都没有**——"
-        "**开了孔就是直接通海**（干腔从 7.8138 L 掉到 1.4714 L）。"
-        "**G8 的内径 20.9 压在电机外壳 r 21.0 上**，"
-        "压紧量 π(21.0²−20.9²)×4 = **52.7 mm³**。"
-        "**电机在 z −118..−105 是恒定 r 21.0 的光筒，没有台阶可以压**，"
-        "所以密封件只能设计成压紧式。")
-    add("")
-    add("**G8 是独立件，先拆**：它是压在电机外壳上的，"
-        "**必须在电机抽出之前取下来**——"
-        "**它挡住电机的量正好是它自己的压紧量**，"
-        "不是额外阻挡。")
-    add("")
+    if _through_floor:
+        add("**G8 为什么必需（2026-12-18 实测）**：G6 开了三个电机孔之后，"
+            "**板下（z < −114）什么都没有**——"
+            "**开了孔就是直接通海**（干腔从 7.8138 L 掉到 1.4714 L）。"
+            "**G8 的内径 20.9 压在电机外壳 r 21.0 上**，"
+            "压紧量 π(21.0²−20.9²)×4 = **52.7 mm³**。"
+            "**电机在 z −118..−105 是恒定 r 21.0 的光筒，没有台阶可以压**，"
+            "所以密封件只能设计成压紧式。")
+        add("")
+        add("**G8 是独立件，先拆**：它是压在电机外壳上的，"
+            "**必须在电机抽出之前取下来**——"
+            "**它挡住电机的量正好是它自己的压紧量**，"
+            "不是额外阻挡。")
+        add("")
     add("**G7 的陷阱**：舱顶盖必须**从根部接收座的孔（r %.1f）起算**，"
         "不是从它的外径（r %.1f）——"
         "接收座的孔是一根 40 mm 的孔直通机器正中，"
@@ -403,21 +424,31 @@ def _the_sealing_section(contract) -> str:
     if ports:
         add("7. **G1 电机端口压盖最后装**——它压在电机穿壁的窗口上，"
             "**必须在电机到位之后**。")
-    add("8. **G8 电机口密封件在电机到位之后装**——"
-        "它压在电机穿舱底的外壳上（G6 的三个孔上）。")
+    # *** AND (2026-12-19) *** **AND **G8 **ONLY **EXISTS **ON **A **MACHINE
+    # *** **WHERE **THE **MOTOR **GOES **THROUGH **THE **FLOOR** *** **-- **AND
+    # *** **THE **v27 **AND **THE **SHORT **ARM **DO **NOT **HAVE **IT** *** *** *** *** ***.
+    if _through_floor:
+        add("8. **G8 电机口密封件在电机到位之后装**——"
+            "它压在电机穿舱底的外壳上（G6 的三个孔上）。")
     add("9. **装回六片下服务板**（24 个 M3）。")
     add("")
     if ports:
         add("**拆机顺序是它的逆序**："
             "服务板 → G1 → G8 → 横销 → 驱动模块 → "
             "**（此时 G6 盖板可以拆了）** → G6 → 臂体模块 → G3/G4/G5/G7。")
-    else:
+    elif _through_floor:
         add("**拆机顺序是它的逆序**："
             "服务板 → G8 → 横销 → 驱动模块 → "
             "**（此时 G6 盖板可以拆了）** → G6 → 臂体模块 → G3/G4/G5/G7。")
+    else:
+        add("**拆机顺序是它的逆序**："
+            "服务板 → G1 → 横销 → 驱动模块 → "
+            "**（此时 G6 盖板可以拆了）** → G6 → 臂体模块 → G3/G4/G5/G7。")
     add("")
     add("**检修**：打开下服务板（24 个 M3）就能到电机舱内部，"
-        "G3/G6/G7/G8 全部可更换，"
+        "G3/G6/G7 全部可更换"
+        + ("，以及 G8（**本机的电机穿舱底**）" if _through_floor else "")
+        + "，"
         "**每个都是独立件，不是一次性封死的**。"
         "**G6 盖板下移 5 mm 即脱离舱底**（已用扫掠体量过），"
         "**取下盖板之后驱动模块的 −Z 抽出行程全程无阻挡**。")
@@ -506,6 +537,30 @@ def _the_components(contract):
         import generate_v27_assembly as gen
         _THE_ASSEMBLIES[key] = gen.build_v27_assembly(contract).components
     return _THE_ASSEMBLIES[key]
+
+
+def _the_motor_z(contract):
+    """THE **MOTOR's **OWN **z **BAND**, *** **MEASURED **ON **THIS
+    *** **CANDIDATE** *** *** *** *** ***.
+
+    *** AND (2026-12-19) *** **WHY **THIS **IS **A **FUNCTION** *** *** *** *** ***.
+    *** AND *** **WHETHER **THE **MOTOR **GOES **THROUGH **THE **FLOOR **IS
+    *** **DECIDED **BY **THE **MOTOR's **OWN **z **BAND** *** **-- **AND **A
+    *** **DOCUMENT **THAT **SAYS **"THE **MOTOR **IS **AT **z …" **MUST **SAY
+    *** **THE **MEASURED **BAND**, *** **NOT **A **TYPED **ONE** *** *** *** *** ***.
+    """
+    _components = _the_components(contract)
+    _lo = None
+    _hi = None
+    for _index in (1, 2, 3):
+        _name = "removable_motor_%02d" % _index
+        if _name not in _components:
+            continue
+        _box = _components[_name].BoundingBox()
+        _lo = _box.zmin if _lo is None else min(_lo, _box.zmin)
+        _hi = _box.zmax if _hi is None else max(_hi, _box.zmax)
+    return (_lo if _lo is not None else 0.0,
+            _hi if _hi is not None else 0.0)
 
 
 def _the_g2_block_mm3(contract) -> float:
