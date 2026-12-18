@@ -704,22 +704,58 @@ def the_v30_machine_contract(base=None):
         "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
         "the_measured_by": "physics_review/v30_merge_v2.py and "
                            "physics_review/v30_esc_placement.py",
-        # *** AND (2026-12-17) *** **THE **HULL **FLOOR **G6 **IS **A **SOLID
+        # *** AND (2026-12-18) *** **THE **HULL **FLOOR **G6 **IS **A **SOLID
         # *** **ANNULUS **WITH **NO **HOLES**, *** **AND **THREE **M3508's
         # *** **PASS **THROUGH **IT** *** **-- **AND **IF **THE **ESC **IS
         # *** **TO **LEAVE **WITH **THE **MOTOR**, *** **THE **FLOOR **MUST
         # *** **CARRY **THEIR **HOLES** *** *** *** *** ***.
         "the_hull_floor_holes": {
-            "the_motor_azimuths_deg": [345.2, 105.2, 225.2],
-            "the_motor_hole_r_mm": 21.0,
+            # *** AND (2026-12-18) *** **THE **AXES **ARE **MEASURED **FROM
+            # *** **THE **MOTOR's **OWN **BOUNDING **BOXES**, *** **AND **THE
+            # *** **MEASURED **r **IS **113.76** *** **-- **AND **A **HOLE **AT
+            # *** **THE **ROUNDED **113.8 **LEAVES **A **RESIDUE** *** *** *** *** ***.
+            "the_motor_azimuths_deg": [345.23, 105.23, 225.23],
+            "the_motor_azimuths_source": "measured from the motors' own "
+                                         "bounding boxes",
+            "the_motor_axis_radius_mm": 113.76,
+            # *** AND (2026-12-18) *** **THE **HOLE **MUST **BE **BIGGER
+            # *** **THAN **THE **MOTOR's **OWN **CASING** *** **(*** r 21.0
+            # *** ***)***, *** **OR **THE **MOTOR **CANNOT **BE **DRAWN
+            # *** **THROUGH **IT** *** **-- **AND **R **21.0 **LEAVES **A
+            # *** **RESIDUE **OF **1.1 mm³** *** **AND **R **21.5 **LEAVES
+            # *** **ZERO** *** *** *** *** ***.
+            "the_motor_hole_r_mm": 21.5,
             "the_motor_hole_r_source": "the M3508's own casing radius, "
-                                       "21.0 mm",
-            "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
-            "the_esc_hole_r_mm": 14.0,
-            "the_measured_cost_mm3": 23182.9,
-            "the_measured_cost_g": 28.1,
+                                       "21.0 mm, plus 0.5 mm of clearance",
+            # *** AND (2026-12-18) *** **THE **ESC's **HOLE **IS **REJECTED**
+            # *** *** *** *** ***. *** AND *** **THE **ESC **SITS **AT **z
+            # *** **−103…−53.6**, *** **AND **THE **FLOOR's **BAND **IS **z
+            # *** **−114…−110**, *** **SO **THE **ESC **DOES **NOT **PASS
+            # *** **THROUGH **THE **FLOOR** *** **-- **AND **AN **ESC **HOLE
+            # *** **IS **A **HOLE **WITH **NOTHING **IN **IT** *** **-- **AND
+            # *** **THAT **IS **A **HOLE **TO **THE **SEA** *** *** *** *** ***.
+            "the_esc_hole_is_rejected": True,
+            "the_esc_hole_r_mm": None,
+            "the_esc_does_not_pass_through_the_floor": True,
+            # *** AND (2026-12-18) *** **THE **MOTOR **HOLES **MUST **BE
+            # *** **SEALED**, *** **OR **THE **DRY **CAVITY **IS **LOST**
+            # *** *** *** *** ***. *** AND *** **THE **SEAL **MUST **PRESS
+            # *** **ON **THE **MOTOR's **OWN **CASING** *** **-- **AND **A
+            # *** **BORE **OF **20.9 **HOLDS **THE **CAVITY **AT **7.8136
+            # *** **L**, *** **AND **A **BORE **OF **21.4 **LOSTS **IT**
+            # *** *** *** *** ***.
+            "the_motor_port_seal_bore_mm": 20.9,
+            "the_motor_port_seal_bore_source": "the motor's own casing "
+                                               "radius, 21.0 mm, less "
+                                               "0.1 mm of pressing",
+            "the_seal_is_a_new_part": True,
+            "the_measured_cost_mm3": 17426.4,
+            "the_measured_cost_g": 21.1,
             "the_material_is": "printed TPU 95A at 1.21 g/cm3",
-            "the_measured_by": "physics_review/v30_esc_placement.py",
+            "the_dry_cavity_with_the_holes_and_the_seals_L": 7.8136,
+            "the_dry_cavity_without_the_seals_L": 1.4714,
+            "the_dry_cavity_with_the_solid_floor_L": 7.8138,
+            "the_measured_by": "physics_review/v30_hull_floor_holes.py",
         },
         # *** AND (2026-12-17) *** **THE **ESC **MOVES **OUT **OF **THE **BAY
         # *** **INTO **THE **CHANNEL**, *** **AND **SO **ITS **BACKING **IS **A
@@ -727,10 +763,24 @@ def the_v30_machine_contract(base=None):
         # *** **BAY** *** *** *** *** ***.
         "the_esc_mount": {
             "the_esc_envelope_mm": [11.5, 25.8, 49.4],
-            # *** AND (2026-12-17) *** **THE **PLACE **IS **MEASURED**, *** **AND
-            # *** **IT **IS **r 81** *** **AND **IT **IS **THE **FIRST **OF **92
-            # *** **CLEAN **PLACES **THAT **CAN **BE **WITHDRAWN** *** *** *** *** ***.
-            "the_esc_centre_radius_mm": 81.0,
+            # *** AND (2026-12-18) *** **THE **PLACE **IS **MEASURED**, *** **AND
+            # *** **IT **IS **r 91** *** **-- **AND **THE **FIRST **MEASUREMENT
+            # *** **PUT **IT **AT **r 81**, *** **AND **THAT **PLACE **CANNOT
+            # *** **LEAVE**: *** **THE **ESC **HITS **THE **DRIVE **PLATE's
+            # *** **OWN **REGISTER **SEAT** *** **(*** r 82.5…84.5 ***)*** **AFTER
+            # *** **27 mm **OF **TRAVEL** *** **-- **AND **THIS **WAS **VERIFIED
+            # *** **A **SECOND **WAY**, *** **BY **STEPPING **THE **BODY
+            # *** **DOWN **1 mm **AT **A **TIME** *** *** *** *** ***.
+            # *** AND *** **THE **CLEAN **PLACES **ARE **r 91…110** *** *** *** *** ***.
+            "the_esc_centre_radius_mm": 91.0,
+            "the_esc_centre_radius_is_blocked": True,
+            "the_esc_centre_radius_blocked_by": "fixed_drive_plate_register_"
+                                                 "seat",
+            "the_esc_centre_radius_blocked_mm3": 207.2,
+            "the_esc_centre_radius_blocked_at_mm": 81.0,
+            "the_esc_centre_radius_blocked_at_travel_mm": 27,
+            "the_esc_clean_radius_min_mm": 91.0,
+            "the_esc_clean_radius_max_mm": 110.0,
             "the_esc_z_mm": -103.0,
             "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
             "the_clean_places_found": 92,
@@ -741,7 +791,8 @@ def the_v30_machine_contract(base=None):
             "the_new_backing_is_not_in_the_cad_yet": True,
             "the_withdrawal_direction": "-Z, with the motor module",
             "the_withdrawal_travel_mm": 280.0,
-            "the_measured_by": "physics_review/v30_esc_placement.py",
+            "the_measured_by": "physics_review/v30_esc_placement.py and "
+                               "physics_review/v30_hull_floor_holes.py",
         },
     }
     return c

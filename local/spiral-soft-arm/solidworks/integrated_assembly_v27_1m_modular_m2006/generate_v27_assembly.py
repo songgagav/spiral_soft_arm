@@ -283,6 +283,48 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
         for group in (arm_components, drive_components, fixed_components, electronics_components)
     ):
         raise ValueError("component names must be globally unique")
+
+    # *** (2026-12-17) *** **THE **MERGE**: *** **THE **BAY **AND **THE
+    # *** **CHAMBER **BECOME **ONE **DRY **CAVITY** *** **-- **AND **THE
+    # *** **CUT **IS **A **BAND, *** **AND **THE **BAND **IS **IN **THE
+    # *** **CONTRACT** *** **-- **AND **AND **NOT **A **LITERAL **HERE** *** *** *** *** ***.
+    # *** AND *** **THE **FLOOR **RING **IS **A **NEW **PART**, *** **AND **IT
+    # *** **IS **WHAT **CLOSES **THE **SLOT **AT **r 68..72** *** **-- **AND
+    # *** **WITHOUT **IT **THE **MERGE **LEAKS** *** *** *** *** ***. *** SEE
+    # *** [[the-merge-leaks-until-a-floor-ring-is-added]].
+    _merge = contract.integration.get("the_merge")
+    if _merge:
+        _band_lo, _band_hi = (float(v) for v in _merge["the_band_z_mm"])
+        _band_height = _band_hi - _band_lo
+        # *** AND **THE **CHAMBER's **INNER **SHELL **GOES **OVER **THE
+        # *** **WHOLE **BAND** *** **-- **AND **THE **CANISTER's **WALL **GOES
+        # *** **OVER **THE **BAND **TOO**, *** **AND **SO **THE **BAY **AND
+        # *** **THE **ANNULUS **COMMUNICATE** *** *** *** *** ***.
+        _chamber = components.get("fixed_common_motor_chamber")
+        if _chamber is not None:
+            components["fixed_common_motor_chamber"] = _chamber.cut(
+                cq.Solid.makeCylinder(
+                    float(_merge["the_inner_shell_outer_r_mm"]), _band_height,
+                    cq.Vector(0.0, 0.0, _band_lo))
+            ).clean()
+        _canister = components.get("v24_central_electronics_canister")
+        if _canister is not None:
+            components["v24_central_electronics_canister"] = _canister.cut(
+                cq.Solid.makeCylinder(
+                    float(_merge["the_floor_ring_outer_r_mm"]) + 128.0,
+                    _band_height, cq.Vector(0.0, 0.0, _band_lo))
+            ).clean()
+        # *** AND **THE **FLOOR **RING **IS **A **PART **OF **THE **MACHINE**,
+        # *** **AND **NOT **A **NOTE **ABOUT **IT** *** *** *** *** ***.
+        _ring_lo, _ring_hi = (float(v) for v in _merge["the_floor_ring_z_mm"])
+        components["v30_merge_floor_ring"] = (
+            cq.Solid.makeCylinder(
+                float(_merge["the_floor_ring_outer_r_mm"]),
+                _ring_hi - _ring_lo, cq.Vector(0.0, 0.0, _ring_lo))
+            .cut(cq.Solid.makeCylinder(
+                float(_merge["the_floor_ring_inner_r_mm"]),
+                _ring_hi - _ring_lo, cq.Vector(0.0, 0.0, _ring_lo)))
+        )
     intentional = [
         ("arm_root_flange", "fixed_root_receiver"),
         ("arm_capture_sleeve", "arm_module_arm_segment_01"),

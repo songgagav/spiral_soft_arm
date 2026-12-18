@@ -1,0 +1,127 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_g6_z_mm": [
+    -114.0,
+    -110.0
+  ],
+  "the_motor_hole_r_mm": 21.5,
+  "the_esc_hole_r_mm": 14.0,
+  "the_motor_axes_measured": [
+    {
+      "the_azimuth_deg": 345.23080146970835,
+      "the_radius_mm": 113.7585
+    },
+    {
+      "the_azimuth_deg": 105.23080146970835,
+      "the_radius_mm": 113.7585
+    },
+    {
+      "the_azimuth_deg": 225.23080146970833,
+      "the_radius_mm": 113.7585
+    }
+  ],
+  "the_removed_mm3": 17426.4,
+  "the_removed_g": 21.1,
+  "the_solid": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 7.8138,
+    "the_pockets": 114
+  },
+  "the_holed": {
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_L": 1.4714,
+    "the_pockets": 113
+  },
+  "the_sealed": {
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_L": 7.8136,
+    "the_pockets": 114
+  },
+  "the_seal_bore_mm": 20.9,
+  "the_seal_contact_mm3": 236.9,
+  "the_esc_clean_places": 3,
+  "the_esc_clean_radius_min_mm": 91,
+  "the_esc_hits_at_the_contract_radius": [
+    [
+      "fixed_drive_plate_register_seat",
+      207.2
+    ]
+  ],
+  "the_hatch_hits": [],
+  "the_motor_residual_mm3": 0.0,
+  "the_rows": [
+    {
+      "the_question": "does the solid G6 keep the bay dry?",
+      "the_premise": "the repository's own pocket method on the merged machine",
+      "the_measured": false,
+      "the_unit": "bool",
+      "the_ok": true,
+      "the_note": "the bay is TRAPPED with 7.8138 L trapped"
+    },
+    {
+      "the_question": "does the holed G6 keep the bay dry?",
+      "the_premise": "the same measurement, with the motor holes cut in the floor",
+      "the_measured": true,
+      "the_unit": "bool",
+      "the_ok": false,
+      "the_note": "the bay is SEA with 1.4714 L trapped -- the holes cost 6.3424 L"
+    },
+    {
+      "the_question": "does the holed G6 with the motor port seals stay dry?",
+      "the_premise": "the same measurement, with the seals in the motor holes -- and a seal that presses on the motor's own casing",
+      "the_measured": false,
+      "the_unit": "bool",
+      "the_ok": true,
+      "the_note": "the bay is TRAPPED with 7.8136 L trapped -- the seals cost 0.0002 L of the dry cavity"
+    },
+    {
+      "the_question": "does the ESC need a hole in the floor?",
+      "the_premise": "the ESC's own height in the CAD against the floor's own band -- and a hole with nothing in it is a hole to the sea",
+      "the_measured": true,
+      "the_unit": "bool",
+      "the_ok": false,
+      "the_note": "the ESC sits at z -103.0..-53.6 and the floor's band is z -114.0..-110.0, so the ESC hole is REJECTED: with it the bay is SEA"
+    },
+    {
+      "the_question": "can the motors be withdrawn through the holes?",
+      "the_premise": "the three motors' own −Z sweeps against the holed G6",
+      "the_measured": 0.0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the holes are R 21.5 and the motor's own section is π×21², so the clearance is 0.5 mm -- and the seals' pressing contact is 236.9 mm3, which is the lip, not a blockage"
+    },
+    {
+      "the_question": "can the hatch still come out before the motors?",
+      "the_premise": "the holed G6's own 5 mm drop against the machine",
+      "the_measured": 0,
+      "the_unit": "hits",
+      "the_ok": true,
+      "the_note": "the holed hatch's drop hits nothing"
+    },
+    {
+      "the_question": "can the ESC be withdrawn with the motors?",
+      "the_premise": "the ESC's own −Z sweep, with the hatch and the motor module gone -- and the ESC at a radius that is measured, not typed",
+      "the_measured": 3,
+      "the_unit": "clean places",
+      "the_ok": true,
+      "the_note": "there are 3 clean places between r 91 and r 91, and the smallest clean radius is r 91 -- at the contract's own r 81.0 the ESC's path hits [('fixed_drive_plate_register_seat', 207.2)]"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "does the holed G6 keep the bay dry?",
+    "does the ESC need a hole in the floor?"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}

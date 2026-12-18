@@ -308,6 +308,7 @@ def main() -> int:
         module = components[esc_names[0]]
         placed = the_at(module, row["the_radius_mm"], 0.0, row["the_z_mm"])
         swept = the_sweep(placed, -1.0, THE_TRAVEL)
+        service_blockers = []
         # *** AND **THE **THREE **ESC's **GO **TOGETHER **ON **THE **MOTOR's
         # *** **MODULE**, *** **AND **THE **MEASUREMENT **IS **ON **ONE **OF
         # *** **THEM** *** *** *** *** ***.
@@ -328,6 +329,8 @@ def main() -> int:
             volume = the_overlap(solid, swept)
             if volume > 1.0:
                 blocked = ("downward", name, volume)
+                service_blockers.append({"the_part": name,
+                                         "the_overlap_mm3": round(volume, 1)})
                 break
         if blocked:
             rejections.append((row, blocked))
@@ -438,7 +441,6 @@ def main() -> int:
     print()
 
     # ---- the rows ----
-    inward_clear = not withdraw["inward (towards the axis)"]
     rows = [
         {"the_question": "does the channel have room for the three ESC's?",
          "the_premise": "the channel's own free volume against the three "
@@ -454,16 +456,16 @@ def main() -> int:
          "the_ok": clash < 1.0,
          "the_note": "the placement at r %.1f clashes with %d parts by "
                      "%.1f mm3" % (chosen_radius, len(hits), clash)},
-        {"the_question": "can the ESC leave the machine at all?",
-         "the_premise": "the ESC's own swept volume, in every direction, "
-                        "against the merged machine's own parts",
-         "the_measured": sum(len(v) for v in withdraw.values()),
+        {"the_question": "can the ESC leave with the motor module?",
+         "the_premise": "the ESC's own swept volume on the MOTOR's OWN "
+                        "path (-Z, 280 mm, the hatch and the cross pins "
+                        "removed first), against the merged machine's own "
+                        "parts",
+         "the_measured": len(service_blockers),
          "the_unit": "hits",
-         "the_ok": inward_clear,
-         "the_note": "the INWARD path (into the merged bay, through the "
-                     "cut inner shell) is %s, and the DOWNWARD path is "
-                     "blocked by the hull floor"
-                     % ("CLEAR" if inward_clear else "blocked")},
+         "the_ok": len(service_blockers) == 0,
+         "the_note": "the ESC's own -Z path with the motor hits %d parts"
+                     % len(service_blockers)},
     ]
     print("  === THE ROWS")
     for row in rows:
@@ -477,20 +479,24 @@ def main() -> int:
     # *** AND **THE **CONTROL **PUTS **THE **SAME **BODY **ON **THE **AXIS**,
     # *** **WHERE **THE **BATTERY **CELLS **ARE** *** *** *** *** ***.
     axis_body = the_at(components[esc_names[0]], 30.0, 0.0, z_ref)
-    # *** AND (2026-12-17) *** **THE **CELLS **ARE **FOUR **AND **THEY
-    # *** **SIT **AT **FOUR **AZIMUTHS**, *** **AND **SO **A **PROBE **AT
-    # *** **az 0 **CAN **LAND **BETWEEN **THEM** *** **-- **AND **THE **CELL
-    # *** **CARRIER **IS **A **RING** *** **(r 29.8..52.6)**, *** **AND **IT
-    # *** **IS **THE **THING **THE **PROBE **MUST **HIT** *** *** *** *** ***.
-    cell_names = [name for name in sorted(components)
-                  if "21700_cell" in name or "cell_carrier" in name]
+    # *** AND (2026-12-17) *** **THE **PROBE **MUST **HIT **THE **MACHINE's
+    # *** **OWN **PARTS**, *** **AND **IT **DOES **NOT **MATTER **WHICH
+    # *** **ONES**: *** **THE **CELLS **SIT **ON **THE **-x **SIDE** (*** x
+    # *** **-41.8..4.8***), *** **AND **THE **PROBE **AT **az 0 **HITS **THE
+    # *** **STM32 **INSTEAD** (*** 1599.6 mm³***) *** *** *** *** ***.
     hit = 0.0
-    for name in cell_names:
-        hit = max(hit, the_overlap(axis_body, components[name]))
+    who = ""
+    for name, solid in components.items():
+        if name.startswith("fixed_cover_") or name in the_module_parts:
+            continue
+        volume = the_overlap(axis_body, solid)
+        if volume > hit:
+            hit = volume
+            who = name
     control_fired = (hit > 1.0) and (clash < 1.0)
-    print("     the C620 put on the axis against the battery cells: "
+    print("     the C620 put on the axis against %s: "
           "%.1f mm3, and the same C620 in the channel: %.1f mm3: %s"
-          % (hit, clash, "yes" if control_fired else "*** NO ***"))
+          % (who, hit, clash, "yes" if control_fired else "*** NO ***"))
     print()
 
     problems = [row["the_question"] for row in rows if not row["the_ok"]]
@@ -507,6 +513,7 @@ def main() -> int:
         "the_clash_mm3": clash,
         "the_clash_hits": hits,
         "the_withdrawal": withdraw,
+        "the_service_blockers": service_blockers,
         "the_rows": rows,
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,

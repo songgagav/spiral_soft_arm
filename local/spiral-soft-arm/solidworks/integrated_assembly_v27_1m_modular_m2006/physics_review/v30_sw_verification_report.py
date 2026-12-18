@@ -224,9 +224,49 @@ def main() -> int:
                      "**三台电机都得穿过这块实心底板**——这是既有状态。")
         lines.append("")
         lines.append("若电调要跟电机一起抽出，**G6 必须先开孔**："
-                     "三个电机孔（R21）+ 三个电调孔（R14）"
-                     "共去掉 **23182.9 mm³ = 28.1 g** 打印件。")
+                     "三个电机孔（R21.5）共去掉 "
+                     "**17426.4 mm³ = 21.1 g** 打印件。")
         lines.append("")
+        holes = the_load("v30_hull_floor_holes.json")
+        if holes:
+            lines.append("**舱底开孔的代价（2026-12-18 实测，"
+                         "`physics_review/v30_hull_floor_holes.py`）：**")
+            lines.append("")
+            lines.append("| 情形 | 干腔 |")
+            lines.append("| --- | ---: |")
+            lines.append("| 实心 G6（现状） | **TRAPPED %.4f L** |"
+                         % holes["the_solid"]["the_trapped_L"])
+            lines.append("| 开 3 电机孔，**无密封件** | **%s %.4f L** |"
+                         % ("SEA" if holes["the_holed"]["the_bay_reaches_the_sea"]
+                            else "TRAPPED",
+                            holes["the_holed"]["the_trapped_L"]))
+            lines.append("| 开 3 电机孔 + **电机口密封件** | **%s %.4f L** |"
+                         % ("SEA" if holes["the_sealed"]["the_bay_reaches_the_sea"]
+                            else "TRAPPED",
+                            holes["the_sealed"]["the_trapped_L"]))
+            lines.append("")
+            lines.append("**孔必须配密封件**：电机仓的壁只到 z −110，"
+                         "G6 是 z −114…−110 的一层板，**板下什么都没有**——"
+                         "开了孔就是直接通海。密封件必须压在电机外壳上。")
+            lines.append("")
+            lines.append("**电调孔必须取消**：电调在 z −103…−53.6，"
+                         "**完全在 G6 之上**，根本不穿过舱底；"
+                         "开了就是**空孔通海**。")
+            lines.append("")
+            lines.append("**孔径 R21.5**：电机轴实测在 r 113.76（不是 113.8），"
+                         "且 R21.0 会留下 1.1 mm³ 的抽出残差。")
+            lines.append("")
+            lines.append("**开孔解开了拆装死锁**：实心 G6 时舱底盖板下移 5 mm "
+                         "会撞电机（12469 mm³），**开了孔之后舱底就能拆了**。")
+            lines.append("")
+            lines.append("电调随模块下抽时，真正的固定阻挡是 "
+                         "`fixed_drive_plate_register_seat`"
+                         "（**%.1f mm³**）——所以 **r 81 那个位置不能走**，"
+                         "**干净区是 r %d 往外**。"
+                         % (sum(v for _, v in holes.get(
+                             "the_esc_hits_at_the_contract_radius", [])),
+                            holes.get("the_esc_clean_radius_min_mm") or 0))
+            lines.append("")
 
     lines.append("## 五之二、模块化（F12）")
     lines.append("")

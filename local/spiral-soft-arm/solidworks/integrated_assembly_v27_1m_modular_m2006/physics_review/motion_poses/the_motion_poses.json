@@ -1,0 +1,92 @@
+{
+ "the_candidate": "V27-1M-M3508",
+ "the_units": 34,
+ "the_length_mm": 726.1541601740124,
+ "the_dtheta_deg": 14.0,
+ "the_rows": [
+  {
+   "the_motion": "the curl",
+   "the_fraction": 0.25,
+   "the_dtheta_deg": 3.5,
+   "the_units": 34,
+   "the_total_curl_deg": 115.5,
+   "the_tip": [
+    92.32884142173403,
+    598.2407729325726
+   ],
+   "the_reach_mm": 605.3235807047678,
+   "the_tip_heading_deg": 115.49999999999997,
+   "the_bore_root_mm": 1.840627807514213,
+   "the_bore_tip_mm": 13.995296548314663,
+   "the_interference_pairs": 0,
+   "the_interference_mm3": 0,
+   "the_step": "curl_025.step",
+   "the_ok": true
+  },
+  {
+   "the_motion": "the curl",
+   "the_fraction": 0.5,
+   "the_dtheta_deg": 7.0,
+   "the_units": 34,
+   "the_total_curl_deg": 231.0,
+   "the_tip": [
+    -398.2383637266381,
+    67.42251848168371
+   ],
+   "the_reach_mm": 403.90542252126687,
+   "the_tip_heading_deg": 230.99999999999994,
+   "the_bore_root_mm": 1.9252235282964576,
+   "the_bore_tip_mm": 13.995296548314663,
+   "the_interference_pairs": 0,
+   "the_interference_mm3": 0,
+   "the_step": "curl_050.step",
+   "the_ok": true
+  },
+  {
+   "the_motion": "the curl",
+   "the_fraction": 0.75,
+   "the_dtheta_deg": 10.5,
+   "the_units": 34,
+   "the_total_curl_deg": 346.5,
+   "the_tip": [
+    52.18341614363955,
+    -246.33720836344452
+   ],
+   "the_reach_mm": 251.80375125227056,
+   "the_tip_heading_deg": 346.50000000000017,
+   "the_bore_root_mm": 2.0101144236274253,
+   "the_bore_tip_mm": 13.995296548314663,
+   "the_interference_pairs": 0,
+   "the_interference_mm3": 0,
+   "the_step": "curl_075.step",
+   "the_ok": true
+  },
+  {
+   "the_motion": "the curl",
+   "the_fraction": 1.0,
+   "the_dtheta_deg": 14.0,
+   "the_units": 34,
+   "the_total_curl_deg": 462.0,
+   "the_tip": [
+    173.46994881076645,
+    141.12854044086066
+   ],
+   "the_reach_mm": 223.62711836308577,
+   "the_tip_heading_deg": 461.9999999999999,
+   "the_bore_root_mm": 2.0954509243508337,
+   "the_bore_tip_mm": 13.995296548314663,
+   "the_interference_pairs": 0,
+   "the_interference_mm3": 0,
+   "the_step": "curl_100.step",
+   "the_ok": true
+  }
+ ],
+ "the_control": {
+  "the_step": "control_overlap.step",
+  "the_clear_step": "control_clear.step",
+  "the_interference_pairs": 1,
+  "the_clear_pairs": 0,
+  "the_fired": true
+ },
+ "the_verdict_ok": true
+}
