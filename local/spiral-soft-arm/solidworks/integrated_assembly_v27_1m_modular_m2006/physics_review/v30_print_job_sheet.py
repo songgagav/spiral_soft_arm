@@ -349,12 +349,28 @@ def the_job_sheet(name: str) -> str:
         "G6": "舱底（电机舱的开口底）",
         "G7": "舱顶（接收座下方的间隙）",
         # *** AND (2026-12-18) *** **AND **G8 **IS **THE **MOTOR **PORT's
-        # *** **SEAL**, *** **ONE **PER **MOTOR** *** **-- **AND **ON **THE
-        # *** **v30_m3508 **THE **MERGE **MOVED **THE **MOTOR's **PATH **TO
-        # *** **THE **FLOOR**, *** **SO **THAT **IS **WHAT **G8 **SEALS**
-        # *** *** *** *** ***.
-        "G8": "电机口密封件（穿舱底的三个孔，每个一件）",
+        # *** **SEAL**, *** **ONE **PER **MOTOR** *** **-- **AND **WHERE
+        # *** **THE **MOTOR **PASSES **THROUGH **DEPENDS **ON **THE
+        # *** **CANDIDATE** *** *** *** *** ***.
+        "G8": "电机口密封件（每个电机一件）",
     }
+    # *** AND (2026-12-18) *** **AND **THE **G8's **NOTE **MUST **SAY **WHERE
+    # *** **THE **MOTOR **ACTUALLY **PASSES **THROUGH** *** **-- **AND **THAT
+    # *** **IS **DIFFERENT **ON **THE **v30_m3508** (*** THE **MERGE **MOVED
+    # *** **IT **TO **THE **FLOOR ***), *** **SO **A **FIXED **PHRASE **WOULD
+    # *** **BE **WRONG **ON **ONE **OF **THEM** *** *** *** *** ***.
+    _manifest = kit_dir / "the_manifest.json"
+    if _manifest.is_file():
+        _payload = json.loads(_manifest.read_text(encoding="utf-8"))
+        _n_ports = len(_payload.get("the_geometry", {}).get("the_ports", []))
+        _has_g1 = any(e.get("the_name", "").startswith("G1")
+                      for e in _payload.get("the_parts", []))
+        if _has_g1:
+            kit_notes["G8"] = "电机口密封件（每个电机一件，装在舱底三个电机孔上）"
+        else:
+            kit_notes["G8"] = ("电机口密封件（每个电机一件，"
+                               "**装在舱底三个电机孔上**——"
+                               "本机电机穿舱底，不穿壁）")
     for tag in sorted(kit_notes):
         names = [f for f in kit_steps if f.split("_")[0] == tag]
         if not names:
