@@ -1,0 +1,84 @@
+{
+  "record_date": "2026-12-21",
+  "purpose": "diagnostic only, not a SolidWorks Motion pass",
+  "nominal_total_bend_deg": 30.918498,
+  "bend_axis": "Y, positive rotation bends the tip toward +X",
+  "models": [
+    {
+      "model": "M2006",
+      "section_count": 4,
+      "joint_centers_z_mm": [
+        142.15238045564,
+        282.57975140876545,
+        403.80627441097
+      ],
+      "per_joint_bend_deg": 10.306166,
+      "adjacent_section_intersections": [
+        {
+          "sections": [
+            1,
+            2
+          ],
+          "intersection_volume_mm3": 5157.806421136675
+        },
+        {
+          "sections": [
+            2,
+            3
+          ],
+          "intersection_volume_mm3": 106.55094310965784
+        },
+        {
+          "sections": [
+            3,
+            4
+          ],
+          "intersection_volume_mm3": 32.29794133399186
+        }
+      ],
+      "result": "reject rigid-section articulation as a bend model; use a flexible/deformable arm representation"
+    },
+    {
+      "model": "M3508",
+      "section_count": 5,
+      "joint_centers_z_mm": [
+        186.9336433449996,
+        368.0676617850397,
+        578.5515761628599,
+        790.3885342896315
+      ],
+      "per_joint_bend_deg": 7.7296245,
+      "adjacent_section_intersections": [
+        {
+          "sections": [
+            1,
+            2
+          ],
+          "intersection_volume_mm3": 5959.228771800263
+        },
+        {
+          "sections": [
+            2,
+            3
+          ],
+          "intersection_volume_mm3": 2966.2577633131223
+        },
+        {
+          "sections": [
+            3,
+            4
+          ],
+          "intersection_volume_mm3": 836.9396081680945
+        },
+        {
+          "sections": [
+            4,
+            5
+          ],
+          "intersection_volume_mm3": 14.6507202860579
+        }
+      ],
+      "result": "reject rigid-section articulation as a bend model; use a flexible/deformable arm representation"
+    }
+  ]
+}

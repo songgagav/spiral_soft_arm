@@ -1,0 +1,171 @@
+{
+  "record_date": "2026-12-21",
+  "units": "mm, s, mm3",
+  "cable_geometry": {
+    "diameter_mm": 0.5,
+    "arm_channel_radius_mm": 0.4,
+    "tip_anchor_bore_radius_mm": 0.3,
+    "root_entry_radius_mm": 55.0,
+    "root_entry_z_mm": 2.5,
+    "root_join_z_mm": 60.0,
+    "root_transition_handles_mm": [
+      20.0,
+      30.0
+    ],
+    "tip_transition_handles_mm": [
+      3.4,
+      6.0
+    ],
+    "models": {
+      "M2006": {
+        "arm_length_mm": 543.85624,
+        "channel_axis_fit": "r(z)=33 - 0.058149558*z"
+      },
+      "M3508": {
+        "arm_length_mm": 1000.0,
+        "channel_axis_fit": "r(z)=33 - 0.031625*z"
+      }
+    },
+    "geometry_clearance_validation": {
+      "M2006": {
+        "max_anchor_center_offset_mm": 0.04360048263523053,
+        "max_channel_center_offset_mm": 0.13066036886363652,
+        "minimum_centerline_bend_radius_mm": 7.713995470053802,
+        "all_solid_builds_valid": true
+      },
+      "M3508": {
+        "max_anchor_center_offset_mm": 0.023586045679367285,
+        "max_channel_center_offset_mm": 0.07108311038219717,
+        "minimum_centerline_bend_radius_mm": 10.238232309961568,
+        "all_solid_builds_valid": true
+      }
+    }
+  },
+  "states": [
+    {
+      "model": "M3508",
+      "time_s": 0,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": 0,
+      "tip_anchors_moved": 0,
+      "baseline_interferences": 178,
+      "cable_interferences": 0,
+      "max_cable_overlap_mm3": 0,
+      "worst_pair": "",
+      "assembly_saved": true
+    },
+    {
+      "model": "M3508",
+      "time_s": 0.25,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": 0,
+      "tip_anchors_moved": 0,
+      "baseline_interferences": 190,
+      "cable_interferences": 1,
+      "max_cable_overlap_mm3": 0.0008878636073586802,
+      "worst_pair": "fixed_wet_spool_01_1-1 <> M3508_t0250ms_tendon_01-1",
+      "assembly_saved": true
+    },
+    {
+      "model": "M3508",
+      "time_s": 0.5,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": 0,
+      "tip_anchors_moved": 0,
+      "baseline_interferences": 187,
+      "cable_interferences": 0,
+      "max_cable_overlap_mm3": 0,
+      "worst_pair": "",
+      "assembly_saved": true
+    },
+    {
+      "model": "M3508",
+      "time_s": 0.75,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": 0,
+      "tip_anchors_moved": 0,
+      "baseline_interferences": 193,
+      "cable_interferences": 0,
+      "max_cable_overlap_mm3": 0,
+      "worst_pair": "",
+      "assembly_saved": true
+    },
+    {
+      "model": "M3508",
+      "time_s": 1,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": 0,
+      "tip_anchors_moved": 0,
+      "baseline_interferences": 199,
+      "cable_interferences": 4,
+      "max_cable_overlap_mm3": 7.249435891295354e-08,
+      "worst_pair": "fixed_wet_spool_02_1-1 <> M3508_t1000ms_tendon_02-1",
+      "assembly_saved": true
+    },
+    {
+      "model": "M2006",
+      "time_s": 0,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": -456.14376,
+      "tip_anchors_moved": 3,
+      "baseline_interferences": 73,
+      "cable_interferences": 0,
+      "max_cable_overlap_mm3": 0,
+      "worst_pair": "",
+      "assembly_saved": true
+    },
+    {
+      "model": "M2006",
+      "time_s": 0.25,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": -456.14376,
+      "tip_anchors_moved": 3,
+      "baseline_interferences": 88,
+      "cable_interferences": 1,
+      "max_cable_overlap_mm3": 0.0008878628498248787,
+      "worst_pair": "fixed_wet_spool_01_2-1 <> M2006_t0250ms_tendon_01-1",
+      "assembly_saved": true
+    },
+    {
+      "model": "M2006",
+      "time_s": 0.5,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": -456.14376,
+      "tip_anchors_moved": 3,
+      "baseline_interferences": 94,
+      "cable_interferences": 2,
+      "max_cable_overlap_mm3": 5.8150381514347384e-08,
+      "worst_pair": "fixed_wet_spool_02_2-1 <> M2006_t0500ms_tendon_02-1",
+      "assembly_saved": true
+    },
+    {
+      "model": "M2006",
+      "time_s": 0.75,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": -456.14376,
+      "tip_anchors_moved": 3,
+      "baseline_interferences": 85,
+      "cable_interferences": 0,
+      "max_cable_overlap_mm3": 0,
+      "worst_pair": "",
+      "assembly_saved": true
+    },
+    {
+      "model": "M2006",
+      "time_s": 1,
+      "motion_poses_applied": 15,
+      "tip_anchor_offset_mm": -456.14376,
+      "tip_anchors_moved": 3,
+      "baseline_interferences": 85,
+      "cable_interferences": 6,
+      "max_cable_overlap_mm3": 6.329949153253542e-08,
+      "worst_pair": "fixed_wet_spool_03_2-1 <> M2006_t1000ms_tendon_03-1",
+      "assembly_saved": true
+    }
+  ],
+  "limits": [
+    "Cable solids are rigid snapshots at five times per model.",
+    "Cable elasticity, tension, slack and continuously deforming arm contact were not solved.",
+    "Existing assembly baseline intersections remain unclassified."
+  ]
+}
