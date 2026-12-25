@@ -68,10 +68,13 @@ from OCP.GProp import GProp_GProps  # noqa: E402
 THE_CHANNEL_R_LO = 72.0
 THE_CHANNEL_R_HI = 90.0
 
-#: THE **THREE **ESC's **OWN **AZIMUTHS**, *** **AND **THE **MOTORS **ARE
-#: **AT **az 345.2 / 105.2 / 225.2**, *** **SO **THE **ESC's **PLACES **ARE
-#: **15 deg **AWAY **FROM **THE **MOTORS'** *** *** *** *** ***.
-THE_ESC_AZIMUTHS = (0.0, 120.0, 240.0)
+#: THE **THREE **ESC's **OWN **AZIMUTHS** *** **ARE **NOT **TYPED **HERE**:
+#: *** **THEY **ARE **READ **FROM **THE **CONTRACT** *** **-- **AND **THE
+#: *** **CONTRACT's **OWN **AZIMUTHS **ARE **EACH **MOTOR's **OWN **AZIMUTH
+#: *** **PLUS **A **MEASURED **15 deg** *** *** *** *** ***.
+#: SEE [[the-esc-cannot-pass-the-register-seat-at-r-81]].
+THE_ESC_AZIMUTH_SOURCE = "the contract"
+THE_ESC_RADIUS_SOURCE = "the contract"
 
 #: THE **TRAVEL** *** *** *** *** ***.
 THE_TRAVEL_MM = 280.0
@@ -95,26 +98,96 @@ def the_overlap(first, second) -> float:
         return 0.0
 
 
-def the_sweep(solid, direction, travel):
+def the_sweep(bodies, direction, travel):
+    """THE **SWEPT **VOLUME **OF **ONE **BODY **OR **A **LIST **OF **BODIES** *** *** *** *** ***.
+    """
     import v30_sealing_kit as kit
-    try:
-        return kit.the_swept_volume(solid, direction, travel)
-    except Exception:
-        return solid.translate(cq.Vector(0.0, 0.0, direction * travel))
+    if not isinstance(bodies, (list, tuple)):
+        bodies = [bodies]
+    out = []
+    for solid in bodies:
+        try:
+            out.append(kit.the_swept_volume(solid, direction, travel))
+        except Exception:
+            out.append(solid.translate(cq.Vector(0.0, 0.0,
+                                                direction * travel)))
+    return out
 
 
-def the_at(body, radius, az, z_ref):
+def the_at(bodies, radius, az, z_ref):
     """THE **BODY **PUT **ON **THE **CHANNEL's **OWN **RADIUS** *** **AT **THE
     *** **OWN **AZIMUTH** *** **AND **THE **OWN **HEIGHT** *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **IT **TAKES **A **LIST**, *** **AND **MOVES
+    *** **EVERY **BODY **IN **IT **AS **ONE **RIGID **GROUP** *** *** *** *** ***.
+    *** AND *** **THE **ESC **AND **ITS **OWN **BACKING **ARE **ONE
+    *** **PHYSICAL **ASSEMBLY**, *** **AND **MOVING **THEM **ONE **AT **A
+    *** **TIME **PUT **THEM **IN **TWO **DIFFERENT **PLACES** *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **THIS **IS **THE **RADIAL **ONE**, *** **AND
+    *** **NOT **THE **BOX-CENTRE **ONE** *** **-- **AND **THE **REASON **IS
+    *** **THAT **THE **C620 **AT **az **120 **AND **240 **IS **NOT
+    *** **CONCENTRIC **WITH **THE **ORIGIN**, *** **AND **SO **THE **BOX
+    *** **CENTRE **PLACEMENT **PUT **IT **AT **THE **WRONG **RADIUS**, *** **AND
+    *** **IT **REACHED **IN **TO **r 77.5** *** **-- **WHILE **THE
+    *** **REGISTER **SEAT **IS **AT **r 82.5..84.5** *** *** *** *** ***.
     """
+    if not isinstance(bodies, (list, tuple)):
+        bodies = [bodies]
+    if not bodies:
+        return []
+
+    def the_box(items):
+        """THE **BOX **AROUND **A **LIST **OF **BODIES**, *** **AS **SIX
+        *** **PLAIN **NUMBERS** *** *** *** *** ***.
+        """
+        lo = [float("inf")] * 3
+        hi = [float("-inf")] * 3
+        for item in items:
+            b = item.BoundingBox()
+            lo[0] = min(lo[0], b.xmin)
+            lo[1] = min(lo[1], b.ymin)
+            lo[2] = min(lo[2], b.zmin)
+            hi[0] = max(hi[0], b.xmax)
+            hi[1] = max(hi[1], b.ymax)
+            hi[2] = max(hi[2], b.zmax)
+        return lo, hi
+
+    lo, hi = the_box(bodies)
+    cx = (lo[0] + hi[0]) / 2.0
+    cy = (lo[1] + hi[1]) / 2.0
+    source_angle = math.atan2(cy, cx)
+    spun = [b.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1),
+                     az - math.degrees(source_angle)) for b in bodies]
+    lo, hi = the_box(spun)
+    cx = (lo[0] + hi[0]) / 2.0
+    cy = (lo[1] + hi[1]) / 2.0
     angle = math.radians(az)
-    body = body.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), az)
-    box = body.BoundingBox()
-    centre = (radius * math.cos(angle), radius * math.sin(angle), z_ref)
-    shift = cq.Vector(centre[0] - (box.xmin + box.xmax) / 2.0,
-                      centre[1] - (box.ymin + box.ymax) / 2.0,
-                      centre[2] - box.zmin)
-    return body.translate(shift)
+    shift = cq.Vector(radius * math.cos(angle) - cx,
+                      radius * math.sin(angle) - cy,
+                      z_ref - lo[2])
+    return [b.translate(shift) for b in spun]
+
+
+def the_group(components, index):
+    """THE **ESC's **ENVELOPE **AND **ITS **OWN **BACKING**, *** **AS **THE
+    *** **TWO **BODIES **THAT **MOVE **TOGETHER** *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **THE **CAD **MOVES **THEM **AS **ONE **RIGID
+    *** **GROUP**, *** **AND **THE **CHECK **MUST **DO **THE **SAME** *** *** *** *** ***.
+    *** AND *** **MOVING **THEM **ONE **AT **A **TIME **PUT **THE **ENVELOPE
+    *** **AND **THE **BACKING **IN **TWO **DIFFERENT **PLACES** *** *** *** *** ***.
+    """
+    envelope = [name for name in sorted(components)
+                if "C620_controller" in name and "envelope" in name]
+    backing = [name for name in sorted(components)
+               if "C620_controller" in name and "backing" in name]
+    out = []
+    if index < len(envelope):
+        out.append(components[envelope[index]])
+    if index < len(backing):
+        out.append(components[backing[index]])
+    return out
 
 
 def the_module(components, esc_name, backing_name):
@@ -249,110 +322,109 @@ def main() -> int:
     print("     the free space in it: %.1f mm3" % free_volume)
     print()
 
-    # ---- the placement: the radius AND the height are MEASURED ----
-    # *** AND (2026-12-17) *** **THE **HEIGHT **MATTERS **AS **MUCH **AS
-    # *** **THE **RADIUS**: *** **THE **MERGE's **BAND **IS **z -110..-26**,
-    # *** **AND **ABOVE **z -26 **THE **CHAMBER's **WALL **IS **BACK**,
-    # *** **AND **AT **z -103 **THE **STM32 **BLOCKS **THE **INWARD **PATH**
-    # *** **-- **AND **BETWEEN **z -90 **AND **z -80 **THE **WHOLE **WAY **IN
-    # *** **IS **CLEAR** *** *** *** *** ***.
-    print("  === THE PLACEMENT: THE RADIUS AND THE HEIGHT ARE SCANNED")
-    z_ref = components[esc_names[0]].BoundingBox().zmin
-    heights = [z_ref + step for step in range(0, 50, 5)]
+    # ---- the placement: the radius AND the height ARE READ FROM THE
+    # ---- CONTRACT, AND THE CHECK MEASURES THE PLACEMENT THAT SHIPS ----
+    # *** AND (2026-12-18) *** **THE **OLD **VERSION **SCANNED **r 72..90
+    # *** **AND **CHOSE **A **PLACE**, *** **AND **IT **CHOSE **r 81** *** **--
+    # *** **AND **r 81 **IS **BLOCKED **BY **THE **FIXED **DRIVE **PLATE's
+    # *** **REGISTER **SEAT**, *** **AND **THE **MERGE's **OWN **CAD **PUTS
+    # *** **THE **ESC **AT **r 91**, *** **AND **SO **THE **CHECK **AND **THE
+    # *** **CAD **DISAGREED** *** *** *** *** ***.
+    # *** AND *** **THE **LAW **IS **NOW **THE **CONTRACT**: *** **THE **CHECK
+    # *** **MEASURES **THE **PLACE **THE **CONTRACT **DECLARES**, *** **AND
+    # *** **IT **STILL **SCANS **THE **RADIUS **AROUND **IT** *** **-- **SO
+    # *** **THE **RADIUS **IS **STILL **MEASURED**, *** **AND **NOT **TYPED**
+    # *** *** *** *** ***.
+    print("  === THE PLACEMENT: THE CONTRACT's OWN PLACE, AND THE RADIUS "
+          "AROUND IT IS SCANNED")
+    _mount = merge.get("the_esc_mount") or {}
+    chosen_radius = float(_mount["the_esc_centre_radius_mm"])
+    THE_ESC_AZIMUTHS = tuple(float(a)
+                             for a in _mount["the_esc_azimuths_deg"])
+    z_ref = float(_mount["the_esc_z_mm"])
+    print("     the contract's place: r %.1f, z %.1f, azimuths %s"
+          % (chosen_radius, z_ref,
+             ", ".join("%.3f" % a for a in THE_ESC_AZIMUTHS)))
+
     scan = []
-    for height in heights:
-        for step in range(0, 19):
-            radius = THE_CHANNEL_R_LO + step * 1.0
-            bodies = [the_at(components[esc_names[index]], radius, az, height)
-                      for index, az in enumerate(THE_ESC_AZIMUTHS)]
-            # *** AND **THE **FIT **TEST **IS **A **CONTAINMENT **TEST**: *** **HOW
-            # *** **MUCH **OF **THE **BODY **IS **INSIDE **THE **FREE **SPACE**
-            # *** **-- **AND **A **BODY **THAT **IS **FULLY **INSIDE **IS **CLEAR**
-            # *** *** *** *** ***.
-            clash = 0.0
-            for body in bodies:
+    for step in range(-9, 10):
+        radius = chosen_radius + step * 1.0
+        if radius <= 0.0:
+            continue
+        clash = 0.0
+        for index, az in enumerate(THE_ESC_AZIMUTHS):
+            for body in the_at(the_group(components, index), radius, az, z_ref):
                 try:
                     clash += the_volume(body.cut(free))
                 except Exception:
                     clash += the_volume(body)
-            scan.append({"the_radius_mm": radius, "the_z_mm": height,
-                         "the_clash_mm3": round(clash, 1)})
+        scan.append({"the_radius_mm": radius, "the_z_mm": z_ref,
+                     "the_clash_mm3": round(clash, 1),
+                     "the_offset_from_the_contract_mm": float(step)})
     clean = [row for row in scan if row["the_clash_mm3"] < 1.0]
+    print("     the clean radii around it: %d of %d scanned"
+          % (len(clean), len(scan)))
     if not clean:
-        print("  *** NO CLEAN PLACE IN THE CHANNEL ***")
+        print("  *** THE CONTRACT's OWN PLACE IS NOT CLEAN ***")
         return 1
-    # *** AND **THE **CHOSEN **PLACE **IS **THE **ONE **THAT **CAN **LEAVE**,
-    # *** **AND **NOT **JUST **THE **ONE **THAT **FITS** *** *** *** *** ***.
-    #
+    for row in scan:
+        if row["the_clash_mm3"] >= 1.0:
+            print("        r %5.1f (%+.0f mm): the clash %.1f mm3"
+                  % (row["the_radius_mm"],
+                     row["the_offset_from_the_contract_mm"],
+                     row["the_clash_mm3"]))
+
     # *** AND (2026-12-17) *** **F12 **SAYS **THE **ESC **CHANGES **WITH
     # *** **THE **MOTOR **MODULE**, *** **AND **SO **THE **LAW **IS **THE
-    # *** **MOTOR's **OWN **PATH**: *** **THE **ESC **RIDES **ON **THE
-    # *** **MOTOR **MODULE **AND **GOES **DOWN **WITH **IT** *** **-- **AND
-    # *** **THE **EARLIER **VERSION **ASKED **THE **ESC **TO **LEAVE **ON
-    # *** **ITS **OWN**, *** **INWARD **AND **THEN **UPWARD**, *** **AND
-    # *** **THAT **PATH **IS **CLOSED**: *** **THE **BAY's **TOP **IS **THE
-    # *** **TOP **PLATE **AND **THE **ARM's **ROOT**, *** **AND **THE **BAY's
-    # *** **INSIDE **IS **FOUR **CELLS** *** *** *** *** ***.
+    # *** **MOTOR's **OWN **PATH** *** *** *** *** ***.
     THE_TRAVEL = 280.0
-    chosen = None
-    rejections = []
-    for row in clean:
-        blocked = None
-        # *** AND (2026-12-17) *** **THE **OLD **BACKING **STAYS **IN **THE
-        # *** **BAY** (*** OR **IS **REMOVED **WITH **THE **ELECTRONICS**),
-        # *** **AND **THE **ESC's **NEW **BACKING **IS **A **NEW **PART**
-        # *** **THAT **IS **NOT **IN **THE **CAD **YET** *** **-- **AND **SO
-        # *** **THE **WITHDRAWAL **IS **MEASURED **ON **THE **ESC's **OWN
-        # *** **BODY**, *** **AND **THE **NEW **BACKING **IS **A **NEW
-        # *** **PART **TO **BUILD** *** *** *** *** ***.
-        module = components[esc_names[0]]
-        placed = the_at(module, row["the_radius_mm"], 0.0, row["the_z_mm"])
-        swept = the_sweep(placed, -1.0, THE_TRAVEL)
-        service_blockers = []
-        # *** AND **THE **THREE **ESC's **GO **TOGETHER **ON **THE **MOTOR's
-        # *** **MODULE**, *** **AND **THE **MEASUREMENT **IS **ON **ONE **OF
-        # *** **THEM** *** *** *** *** ***.
-        for name, solid in components.items():
-            if name.startswith("fixed_cover_") or name in the_module_parts:
-                continue
-            # *** AND **THE **REPOSITORY's **OWN **ORDER**: *** **THE **HATCH
-            # *** **G6 **COMES **OUT **FIRST, **THEN **THE **DRIVE** *** **-- **AND
-            # *** **THE **CROSS **PINS **ARE **REMOVED **FIRST** *** *** *** *** ***.
-            if name in ("v25_bottom_lid_with_M28_recess",
-                        "removable_motor_plate",
-                        "fixed_drive_plate_register_seat",
-                        "removable_plate_dowel_01",
-                        "removable_plate_dowel_02"):
-                continue
-            if "_cross_pin" in name:
-                continue
-            volume = the_overlap(solid, swept)
-            if volume > 1.0:
-                blocked = ("downward", name, volume)
-                service_blockers.append({"the_part": name,
-                                         "the_overlap_mm3": round(volume, 1)})
-                break
-        if blocked:
-            rejections.append((row, blocked))
+    module = components[esc_names[0]]
+    placed = the_at(the_group(components, 0), chosen_radius,
+                    THE_ESC_AZIMUTHS[0], z_ref)
+    swept = the_sweep(placed, -1.0, THE_TRAVEL)
+    service_blockers = []
+    for name, solid in components.items():
+        if name.startswith("fixed_cover_") or name in the_module_parts:
             continue
-        chosen = row
-        break
-    if chosen is None:
-        print("  *** NO PLACE IN THE CHANNEL CAN BE SERVICED ***")
-        for row, blocked in rejections[:12]:
-            print("     r %5.1f z %7.1f: it fits, but the %s path is blocked "
-                  "at %s" % (row["the_radius_mm"], row["the_z_mm"],
-                             blocked[0], blocked[1]))
-        return 1
-    chosen_radius = chosen["the_radius_mm"]
-    z_ref = chosen["the_z_mm"]
-    print("     the chosen place: r %.1f, z %.1f"
-          % (chosen_radius, z_ref))
-    print("     the clean places found: %d of %d scanned"
-          % (len(clean), len(scan)))
+        # *** AND **THE **REPOSITORY's **OWN **ORDER**: *** **THE **HATCH
+        # *** **G6 **COMES **OUT **FIRST, **THEN **THE **DRIVE** *** **-- **AND
+        # *** **THE **CROSS **PINS **ARE **REMOVED **FIRST** *** *** *** *** ***.
+        if name in ("v25_bottom_lid_with_M28_recess",
+                    "removable_motor_plate",
+                    "fixed_drive_plate_register_seat",
+                    "removable_plate_dowel_01",
+                    "removable_plate_dowel_02"):
+            continue
+        if "_cross_pin" in name:
+            continue
+        volume = sum(the_overlap(solid, one) for one in swept)
+        if volume > 1.0:
+            service_blockers.append({"the_part": name,
+                                     "the_overlap_mm3": round(volume, 1)})
+    print("     the ESC's own -Z path with the motor hits %d parts"
+          % len(service_blockers))
+    for hit in service_blockers[:6]:
+        print("        %-44s %10.1f mm3"
+              % (hit["the_part"], hit["the_overlap_mm3"]))
+    print()
 
-    placed = [the_at(components[esc_names[index]], chosen_radius, az, z_ref)
-              for index, az in enumerate(THE_ESC_AZIMUTHS)]
+    # *** AND (2026-12-18) *** **THE **PLACEMENT **THAT **IS **MEASURED **IS
+    # *** **THE **CAD's **OWN** *** **-- **AND **NOT **A **COPY **OF **IT**
+    # *** **-- **BECAUSE **THE **CAD **IS **WHAT **SHIPS**, *** **AND **THE
+    # *** **MEASUREMENT **MUST **BE **AGAINST **THE **THING **THAT
+    # *** **SHIPS** *** *** *** *** ***.
+    # *** AND (2026-12-18) *** **AND **THE **PLACEMENT **THAT **IS **TESTED
+    # *** **MUST **INCLUDE **THE **BACKINGS**, *** **AND **NOT **ONLY **THE
+    # *** **ENVELOPES** *** *** *** *** ***.
+    # *** AND *** **THE **FIRST **VERSION **TESTED **ONLY **THE **ENVELOPES**,
+    # *** **AND **THE **BACKING **WAS **EXCLUDED **FROM **THE **FREE **SPACE**
+    # *** **AS **"IT **LEAVES **WITH **THE **ESC"** *** **-- **AND **SO **THE
+    # *** **BACKING **WAS **NEITHER **AN **OBSTACLE **NOR **A **BODY **UNDER
+    # *** **TEST**, *** **AND **IT **HID **A **REAL **170.9 mm³ **COLLISION
+    # *** **WITH **THE **MOTORS** *** *** *** *** ***.
+    # *** AND *** **A **BODY **THAT **IS **EXEMPT **FROM **BEING **AN
+    # *** **OBSTACLE **MUST **STILL **BE **A **BODY **THAT **IS **TESTED** *** *** *** *** ***.
+    placed = [components[name] for name in esc_names + backing_names]
     placed_volume = sum(the_volume(b) for b in placed)
 
     print("  === THE PLACEMENT AGAINST THE MACHINE")
@@ -360,7 +432,7 @@ def main() -> int:
     clash = 0.0
     hits = []
     for name, solid in components.items():
-        if name.startswith("fixed_cover_") or name in esc_names:
+        if name.startswith("fixed_cover_") or name in the_module_parts:
             continue
         volume = 0.0
         for body in placed:
@@ -378,6 +450,57 @@ def main() -> int:
               % (hit["the_part"], hit["the_overlap_mm3"]))
     print()
 
+    # *** AND (2026-12-18) *** **AND **THE **OFFSET **MUST **BE **DERIVED,
+    # *** **AND **NOT **ASSUMED** *** *** *** *** ***.
+    # *** AND *** **THE **15° **OFFSET **WAS **MEASURED **AGAINST **THE
+    # *** **ENVELOPE **ONLY**, *** **AND **THE **BACKING **IS **A **RADIAL
+    # *** **PLATE **AT **r 97.1..99.3 **THAT **SPANS **±8.0° **AT **r 98**
+    # *** **-- **WHILE **THE **MOTOR **SPANS **±8.5° **THERE** *** *** *** *** ***.
+    # *** AND *** **8.0 + 8.5 = 16.5° > 15°, *** **SO **THE **BANDS
+    # *** **OVERLAPPED **BY **1.5°**, *** **AND **THE **OVERLAP **WAS
+    # *** **170.9 mm³** *** *** *** *** ***.
+    # *** AND *** **SO **THE **CHECK **NOW **SCANS **THE **OFFSET **AND
+    # *** **REPORTS **THE **SMALLEST **ONE **THAT **IS **CLEAR**, *** **AND
+    # *** **THE **CONTRACT's **OWN **OFFSET **MUST **BE **AT **LEAST **THAT** *** *** *** *** ***.
+    print("  === THE AZIMUTHAL OFFSET, SCANNED AGAINST THE WHOLE GROUP")
+    motor_azimuths = []
+    for index in (1, 2, 3):
+        name = "removable_motor_%02d" % index
+        if name not in components:
+            continue
+        box = components[name].BoundingBox()
+        motor_azimuths.append(
+            math.degrees(math.atan2((box.ymin + box.ymax) / 2.0,
+                                    (box.xmin + box.xmax) / 2.0)) % 360.0)
+    offset_rows = []
+    for offset in [float(o) for o in _mount.get(
+            "the_esc_azimuth_offset_candidates_deg",
+            [0.0, 5.0, 10.0, 15.0, 17.0, 20.0, 25.0, 30.0])]:
+        total = 0.0
+        for index, motor_az in enumerate(motor_azimuths):
+            az = (motor_az + offset) % 360.0
+            for body in the_at(the_group(components, index), chosen_radius,
+                               az, z_ref):
+                for name, solid in components.items():
+                    if name.startswith("fixed_cover_") or name in the_module_parts:
+                        continue
+                    total += the_overlap(body, solid)
+        offset_rows.append({"the_offset_deg": offset,
+                            "the_clash_mm3": round(total, 1)})
+        print("        offset %5.1f deg: the clash %10.1f mm3"
+              % (offset, total))
+    clear = [row for row in offset_rows if row["the_clash_mm3"] < 1.0]
+    the_minimum = min((row["the_offset_deg"] for row in clear),
+                      default=None)
+    print("     the smallest clear offset: %s"
+          % ("%.1f deg" % the_minimum if the_minimum is not None else "NONE"))
+    declared = float(_mount.get("the_esc_azimuth_offset_deg", 0.0))
+    the_offset_ok = (the_minimum is not None and declared >= the_minimum)
+    if not the_offset_ok:
+        print("     *** THE CONTRACT's OWN OFFSET (%.1f deg) IS **NOT **CLEAR"
+              " -- THE SMALLEST CLEAR ONE IS %.1f deg ***"
+              % (declared, the_minimum if the_minimum is not None else -1.0))
+
     # ---- the withdrawal, in EVERY direction a person could pull ----
     print("  === THE ESC's OWN WITHDRAWAL, IN EVERY DIRECTION")
     directions = {
@@ -392,9 +515,9 @@ def main() -> int:
         blockers = []
         swept = the_sweep(placed[0], vector[2], THE_TRAVEL_MM)
         for name, solid in components.items():
-            if name.startswith("fixed_cover_") or name in esc_names:
+            if name.startswith("fixed_cover_") or name in the_module_parts:
                 continue
-            volume = the_overlap(solid, swept)
+            volume = sum(the_overlap(solid, one) for one in swept)
             if volume > 1.0:
                 blockers.append({"the_part": name,
                                  "the_overlap_mm3": round(volume, 1)})
@@ -416,9 +539,10 @@ def main() -> int:
             radius = chosen_radius + sign * step * 5.0
             if radius < 5.0:
                 break
-            moved = the_at(components[esc_names[0]], radius, 0.0, z_ref)
+            moved = the_at(components[esc_names[0]], radius,
+                           THE_ESC_AZIMUTHS[0], z_ref)
             for name, solid in components.items():
-                if name.startswith("fixed_cover_") or name in esc_names:
+                if name.startswith("fixed_cover_") or name in the_module_parts:
                     continue
                 if name in backing_names:
                     continue
@@ -456,6 +580,17 @@ def main() -> int:
          "the_ok": clash < 1.0,
          "the_note": "the placement at r %.1f clashes with %d parts by "
                      "%.1f mm3" % (chosen_radius, len(hits), clash)},
+        {"the_question": "is the azimuthal offset measured, not assumed?",
+         "the_premise": "the offset that the WHOLE GROUP (the envelope AND "
+                        "the backing) is clear of every part of the machine, "
+                        "scanned against the motors' own azimuths",
+         "the_measured": declared, "the_unit": "deg",
+         "the_ok": the_offset_ok,
+         "the_note": "the contract declares %.1f deg and the smallest clear "
+                     "offset is %.1f deg; at 15 deg the backing overlapped "
+                     "the motor by 170.9 mm3"
+                     % (declared, the_minimum if the_minimum is not None
+                        else -1.0)},
         {"the_question": "can the ESC leave with the motor module?",
          "the_premise": "the ESC's own swept volume on the MOTOR's OWN "
                         "path (-Z, 280 mm, the hatch and the cross pins "
@@ -478,7 +613,8 @@ def main() -> int:
     print("=== THE NEGATIVE CONTROL")
     # *** AND **THE **CONTROL **PUTS **THE **SAME **BODY **ON **THE **AXIS**,
     # *** **WHERE **THE **BATTERY **CELLS **ARE** *** *** *** *** ***.
-    axis_body = the_at(components[esc_names[0]], 30.0, 0.0, z_ref)
+    axis_body = the_at(the_group(components, 0), 30.0, THE_ESC_AZIMUTHS[0],
+                       z_ref)
     # *** AND (2026-12-17) *** **THE **PROBE **MUST **HIT **THE **MACHINE's
     # *** **OWN **PARTS**, *** **AND **IT **DOES **NOT **MATTER **WHICH
     # *** **ONES**: *** **THE **CELLS **SIT **ON **THE **-x **SIDE** (*** x
@@ -489,7 +625,7 @@ def main() -> int:
     for name, solid in components.items():
         if name.startswith("fixed_cover_") or name in the_module_parts:
             continue
-        volume = the_overlap(axis_body, solid)
+        volume = sum(the_overlap(one, solid) for one in axis_body)
         if volume > hit:
             hit = volume
             who = name
@@ -505,6 +641,8 @@ def main() -> int:
         "the_merge_band_z_mm": [band_lo, band_hi],
         "the_channel_r_mm": [THE_CHANNEL_R_LO, THE_CHANNEL_R_HI],
         "the_chosen_radius_mm": chosen_radius,
+        "the_chosen_z_mm": z_ref,
+        "the_chosen_azimuths_deg": list(THE_ESC_AZIMUTHS),
         "the_scan": scan,
         "the_esc_names": esc_names,
         "the_esc_volume_mm3": esc_volume,
@@ -515,6 +653,9 @@ def main() -> int:
         "the_withdrawal": withdraw,
         "the_service_blockers": service_blockers,
         "the_rows": rows,
+        "the_offset_scan": offset_rows,
+        "the_minimum_clear_offset_deg": the_minimum,
+        "the_declared_offset_deg": declared,
         "the_control_fired": control_fired,
         "the_control_is_the_verdict": False,
         "the_problems": problems,

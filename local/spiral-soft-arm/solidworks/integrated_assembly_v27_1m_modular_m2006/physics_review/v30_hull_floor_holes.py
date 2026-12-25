@@ -203,11 +203,33 @@ def main() -> int:
     g6 = g6[0] if isinstance(g6, list) else g6
     base = [components[name] for name in sorted(components)]
 
-    def the_kit_with(new_g6):
+    # *** AND (2026-12-18) *** **THE **KIT's **OWN **G6 **NOW **CARRIES **THE
+    # *** **MOTOR **HOLES** *** **-- **AND **THAT **IS **CORRECT**, *** **BECAUSE
+    # *** **THE **G6 **THAT **SHIPS **MUST **HAVE **THEM** *** **-- **AND **SO
+    # *** **THE **"SOLID" **BASELINE **CANNOT **BE **READ **FROM **THE
+    # *** **KIT** **ANY **MORE**, *** **AND **IT **MUST **BE **BUILT **HERE**
+    # *** *** *** *** ***.
+    # *** AND *** **THE **BASELINE **IS **THE **SAME **ANNULUS **WITHOUT **THE
+    # *** **HOLES**, *** **AND **IT **IS **BUILT **BY **PLUGGING **THE
+    # *** **MOTOR's **OWN **HOLES **BACK **UP** *** **-- **AND **NOT **BY
+    # *** **TYPING **A **SECOND **ANNULUS**, *** **AND **NOT **BY **PULLING
+    # *** **THE **KIT's **G6** *** **-- **BECAUSE **THAT **ONE **IS **ALREADY
+    # *** **HOLES**, *** **AND **SO **IT **CANNOT **BE **THE **CONTRAST**
+    # *** *** *** *** ***.
+    def the_solid_g6(motor_axes_):
+        out = g6
+        for az_, r_centre in motor_axes_:
+            out = out.fuse(the_hole(THE_MOTOR_HOLE_R_MM, r_centre, az_,
+                                    THE_G6_Z_LO - 1.0, THE_G6_Z_HI + 1.0))
+        return out
+
+    def the_kit_with(new_g6, drop=()):
         new_closures = dict(closures)
         new_closures["G6 the hull floor"] = [new_g6]
         solids = []
-        for value in new_closures.values():
+        for key, value in new_closures.items():
+            if key in drop:
+                continue
             solids.extend(value if isinstance(value, list) else [value])
         return solids
 
@@ -220,7 +242,11 @@ def main() -> int:
     print()
 
     # ---- the boundary as it stands ----
-    solid_solids = the_kit_with(g6)
+    # *** AND *** **THE **SOLID **BASELINE **IS **THE **KIT's **G6 **WITH **ITS
+    # *** **HOLES **PLUGGED **BACK **UP**, *** **AND **THE **"HOLED" **CASE
+    # *** **IS **THE **KIT's **G6 **AS **IT **SHIPS** *** *** *** *** ***.
+    solid_g6 = the_solid_g6(motor_axes)
+    solid_solids = the_kit_with(solid_g6)
     the_solid_boundary = kit.evaluate(base, solid_solids)
     print("  === THE BOUNDARY WITH THE SOLID G6")
     print("     the bay:     %s" % ("SEA" if the_solid_boundary["the_bay_reaches_the_sea"]
@@ -231,10 +257,16 @@ def main() -> int:
     print()
 
     # ---- the holed G6 ----
-    holed = the_holed_g6(g6, motor_axes, THE_MOTOR_HOLE_R_MM,
-                          THE_G6_Z_LO, THE_G6_Z_HI)
-    removed = the_volume(g6) - the_volume(holed)
-    holed_solids = the_kit_with(holed)
+    # *** AND *** **THE **HOLED **G6 **IS **THE **KIT's **OWN **G6** *** **-- **AND
+    # *** **NOT **A **COPY **OF **IT **BUILT **HERE**, *** **BECAUSE **THE
+    # *** **KIT's **G6 **IS **THE **ONE **THAT **SHIPS** *** *** *** *** ***.
+    holed = g6
+    removed = the_volume(solid_g6) - the_volume(holed)
+    # *** AND (2026-12-18) *** **THE **KIT **NOW **SHIPS **G8** *** **-- **AND
+    # *** **THE **"HOLED **BUT **UNSEALED" **CASE **MUST **DROP **IT**, *** **OR
+    # *** **THE **CASE **IS **THE **SAME **AS **THE **SEALED **ONE** *** **AND
+    # *** **THE **WHOLE **POINT **OF **THE **ROW **IS **LOST** *** *** *** *** ***.
+    holed_solids = the_kit_with(holed, drop=("G8 the motor-port seals",))
     after = kit.evaluate(base, holed_solids)
     print("  === THE BOUNDARY WITH THE HOLED G6")
     print("     the holes: 3 motors at R %.1f" % THE_MOTOR_HOLE_R_MM)
@@ -258,7 +290,10 @@ def main() -> int:
                             r_centre, az)
         for az, r_centre in motor_axes
     ]
-    sealed = kit.evaluate(base, holed_solids + seals)
+    # *** AND *** **THE **SEALED **CASE **USES **THE **KIT's **OWN **G8**, *** **AND
+    # *** **NOT **A **COPY **OF **IT **BUILT **HERE**, *** **BECAUSE **THE
+    # *** **KIT's **G8 **IS **THE **ONE **THAT **SHIPS** *** *** *** *** ***.
+    sealed = kit.evaluate(base, the_kit_with(holed))
     print("  === THE BOUNDARY WITH THE HOLED G6 AND THE MOTOR PORT SEALS")
     print("     the seals: 3 rings, bore R %.1f against the motor's own casing"
           " R 21.0" % THE_MOTOR_SEAL_BORE_MM)
@@ -267,8 +302,15 @@ def main() -> int:
     print("     the chamber: %s" % ("SEA" if sealed["the_chamber_reaches_the_sea"]
                                     else "TRAPPED"))
     print("     the trapped air: %.4f L" % sealed["the_trapped_L"])
+    # *** AND *** **THE **CONTACT **IS **MEASURED **ON **THE **KIT's **OWN
+    # *** **G8**, *** **AND **NOT **ON **A **COPY **OF **IT** *** **-- **AND
+    # *** **THE **COPY **WAS **BUILT **FROM **THE **SAME **PARAMETERS**, *** **AND
+    # *** **IT **IS **BETTER **TO **MEASURE **THE **THING **THAT **SHIPS**
+    # *** *** *** *** ***.
+    _g8 = closures.get("G8 the motor-port seals") or []
+    _g8 = _g8 if isinstance(_g8, list) else [_g8]
     seal_contact = sum(the_overlap(seal, components["removable_motor_%02d" % index])
-                       for index, seal in enumerate(seals, start=1))
+                       for index, seal in enumerate(_g8, start=1))
     print("     the seals' own pressing contact on the motor casings: %.1f mm3"
           % seal_contact)
     print()
@@ -282,7 +324,7 @@ def main() -> int:
     # *** **TO **THE **SEA** *** *** *** *** ***.
     esc_holed = the_g6_with_esc_holes(holed, esc_azimuths, THE_ESC_HOLE_R_MM,
                                       THE_G6_Z_LO, THE_G6_Z_HI, contract)
-    with_esc_holes = kit.evaluate(base, the_kit_with(esc_holed) + seals)
+    with_esc_holes = kit.evaluate(base, the_kit_with(esc_holed))
     esc_box = components["v30_C620_controller_01_envelope"].BoundingBox()
     print("  === THE REJECTED ALTERNATIVE: THE ESC's OWN HOLES")
     print("     the ESC's own height in the CAD: z %.1f..%.1f, and the "
@@ -502,6 +544,7 @@ def main() -> int:
         "the_solid": the_solid_boundary,
         "the_holed": after,
         "the_sealed": sealed,
+        "the_with_esc_holes": with_esc_holes,
         "the_seal_bore_mm": THE_MOTOR_SEAL_BORE_MM,
         "the_seal_contact_mm3": round(seal_contact, 1),
         "the_esc_clean_places": len(clean_places),

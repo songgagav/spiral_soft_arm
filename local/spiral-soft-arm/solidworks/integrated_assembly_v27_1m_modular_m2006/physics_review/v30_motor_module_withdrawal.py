@@ -119,6 +119,25 @@ def main() -> int:
     components = {name: the_solid(body)
                   for name, body in result.components.items()}
 
+    # *** AND (2026-12-18) *** **THE **CAD **NOW **APPLIES **THE **MERGE**, ***
+    # *** **AND **SO **THE **"BEFORE" **CASE **MUST **BE **BUILT **FROM **A
+    # *** **MACHINE **THAT **DOES **NOT **HAVE **IT** *** **-- **OTHERWISE
+    # *** **"BEFORE" **AND **"AFTER" **ARE **THE **SAME **MACHINE**, *** **AND
+    # *** **THE **DIFFERENCE **THE **CHECK **REPORTS **IS **ZERO **BY
+    # *** **CONSTRUCTION** *** *** *** *** ***.
+    # *** AND *** **THE **"AFTER" **CASE **IS **THE **REAL **MERGED **CAD**,
+    # *** **AND **NOT **THE **"BEFORE" **CASE **WITH **A **CUT **APPLIED **TO
+    # *** **IT** *** **-- **BECAUSE **THE **MERGE **ALSO **MOVES **THE
+    # *** **ESC's **OWN **PLACE**, *** **AND **A **CUT **CANNOT **DO **THAT**
+    # *** *** *** *** ***.
+    _unmerged_overlay = dict(vmc.the_v30_machine_contract())
+    _unmerged_overlay["integration"] = dict(_unmerged_overlay["integration"])
+    _unmerged_overlay["integration"].pop("the_merge", None)
+    _unmerged_contract = mct.load_contract(overlay=_unmerged_overlay)
+    _unmerged_result = gen.build_v27_assembly(_unmerged_contract)
+    before_components = {name: the_solid(body)
+                         for name, body in _unmerged_result.components.items()}
+
     print()
     print("=" * 78)
     print("THE MOTOR MODULE's OWN WITHDRAWAL, BEFORE AND AFTER THE MERGE")
@@ -139,19 +158,6 @@ def main() -> int:
     print("     the drive module: %d parts" % len(drive_parts))
     print("     the ESC's own parts: %s" % ", ".join(esc_parts))
     print()
-
-    def the_merged(parts):
-        out = dict(parts)
-        height = THE_MERGE_Z_HI - THE_MERGE_Z_LO
-        out["fixed_common_motor_chamber"] = parts[
-            "fixed_common_motor_chamber"].cut(
-            cq.Solid.makeCylinder(THE_INNER_SHELL_R, height,
-                                  cq.Vector(0, 0, THE_MERGE_Z_LO)))
-        out["v24_central_electronics_canister"] = parts[
-            "v24_central_electronics_canister"].cut(
-            cq.Solid.makeCylinder(200.0, height,
-                                  cq.Vector(0, 0, THE_MERGE_Z_LO)))
-        return out
 
     def the_sweep_of(names, parts):
         """THE **MODULE's **OWN **SWEPT **VOLUME**, *** **AS **ONE **SOLID**
@@ -192,10 +198,20 @@ def main() -> int:
         return sorted(rows, key=lambda r: -r["the_overlap_mm3"])
 
     results = {}
-    for tag, parts in (("before", components), ("after", the_merged(components))):
+    for tag, parts in (("before", before_components), ("after", components)):
         print("  === THE WITHDRAWAL %s THE MERGE" % tag.upper())
         for label, names in (("the drive module alone", drive_parts),
-                             ("the ESC alone", esc_parts)):
+                             ("the ESC alone", esc_parts),
+                             # *** AND (2026-12-18) *** **F12 **SAYS **THE
+                             # *** **ESC **CHANGES **WITH **THE **MOTOR
+                             # *** **MODULE**, *** **AND **SO **THE **QUESTION
+                             # *** **IS **WHETHER **THE **TWO **LEAVE **AS
+                             # *** **ONE **BODY** *** *** *** *** ***.
+                             # *** AND *** **THE **PLATE **TRAVELS **WITH
+                             # *** **THE **MODULE**, *** **AND **SO **IT **IS
+                             # *** **NOT **A **BLOCKER** *** *** *** *** ***.
+                             ("the ESC with the module",
+                              sorted(set(drive_parts) | set(esc_parts)))):
             swept = the_sweep_of(names, parts)
             if swept is None:
                 continue
@@ -213,6 +229,8 @@ def main() -> int:
     drive_after = results.get("after / the drive module alone", [])
     esc_before = results.get("before / the ESC alone", [])
     esc_after = results.get("after / the ESC alone", [])
+    both_before = results.get("before / the ESC with the module", [])
+    both_after = results.get("after / the ESC with the module", [])
 
     rows = [
         {"the_question": "can the drive module still be withdrawn after the "
@@ -225,22 +243,19 @@ def main() -> int:
                      "merge (it hit %d before)"
                      % (len(drive_after), len(drive_before))},
         {"the_question": "can the ESC be withdrawn with it?",
-         "the_premise": "the ESC's own swept volume against the merged "
-                        "machine's own parts -- and the ESC is at r 39..59 "
-                        "while the motor is at r 100..134, so their paths "
-                        "are not the same path",
-         "the_measured": len(esc_after), "the_unit": "hits",
-         "the_ok": len(esc_after) == 0,
-         "the_note": "*** THE FINDING *** the ESC's own withdrawal down -Z "
-                     "hits %d parts (it hit %d before the merge, so the "
-                     "merge does NOT make it worse) -- and the ESC is at "
-                     "r 39..59, INSIDE the canister, while the motor is at "
-                     "r 100..134, OUTSIDE it. so the ESC changing with the "
-                     "motor (F12) CANNOT BE A -Z PULL: the ESC must be "
-                     "MOUNTED IN THE MERGED CHAMBER for it to travel with "
-                     "the motor, and that mounting is a DESIGN CHANGE that "
-                     "is not in the CAD yet"
-                     % (len(esc_after), len(esc_before))},
+         "the_premise": "the ESC AND THE DRIVE MODULE's OWN PARTS AS ONE "
+                        "BODY, against the merged machine's own parts -- and "
+                        "F12 says the ESC changes with the motor module, so "
+                        "the body that leaves is the two together",
+         "the_measured": len(both_after), "the_unit": "hits",
+         "the_ok": len(both_after) == 0,
+         "the_note": "the ESC and the module leave as ONE body, and the "
+                     "withdrawal hits %d parts (it hit %d before the merge). "
+                     "*** THE ESC ALONE *** hits %d parts, because the "
+                     "ESC's own place and the motor's own place are "
+                     "different places -- and the motor's plate travels "
+                     "WITH the module, so it is not a blocker"
+                     % (len(both_after), len(both_before), len(esc_after))},
     ]
     print("  === THE ROWS")
     for row in rows:

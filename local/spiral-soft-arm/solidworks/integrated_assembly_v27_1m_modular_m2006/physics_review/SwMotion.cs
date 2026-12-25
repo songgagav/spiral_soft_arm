@@ -144,11 +144,10 @@ public static class SwMotion
                     // *** **CAST **EXPLICITLY** *** **-- **A **`foreach`
                     // *** **OVER **AN **`object`** *** **DOES **NOT
                     // *** **COMPILE** *** *** *** *** ***.
-                    var list = mgr.GetInterferences()
-                        as SolidWorks.Interop.sldworks.Interference[];
+                    var list = mgr.GetInterferences() as object[];
                     if (list != null)
                     {
-                        foreach (SolidWorks.Interop.sldworks.Interference itf0 in list)
+                        foreach (object itf0 in list)
                         {
                             double v = 0.0;
                             try
@@ -160,15 +159,20 @@ public static class SwMotion
                                 var itf = (SolidWorks.Interop.sldworks.IInterference)
                                     Marshal.GetTypedObjectForIUnknown(
                                         ui, typeof(SolidWorks.Interop.sldworks.IInterference));
-                                v = itf.Volume;
-                                var comps = itf.Components
-                                    as SolidWorks.Interop.sldworks.Component2[];
+                                v = itf.Volume * 1e9; // SolidWorks returns m^3.
+                                var comps = itf.Components as object[];
                                 if (comps != null)
                                 {
                                     var names = new List<string>();
-                                    foreach (SolidWorks.Interop.sldworks.Component2 c in comps)
+                                    foreach (object c in comps)
                                     {
-                                        try { names.Add(c.Name2); } catch { }
+                                        try {
+                                            var ci = (SolidWorks.Interop.sldworks.IComponent2)
+                                                Marshal.GetTypedObjectForIUnknown(
+                                                    Marshal.GetIUnknownForObject(c),
+                                                    typeof(SolidWorks.Interop.sldworks.IComponent2));
+                                            names.Add(ci.Name2);
+                                        } catch { }
                                     }
                                     pairs.Add((names.Count > 0
                                         ? string.Join(" x ", names.ToArray())

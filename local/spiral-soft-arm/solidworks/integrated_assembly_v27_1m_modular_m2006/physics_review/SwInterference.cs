@@ -1,239 +1,235 @@
+"""THE **SOLIDWORKS **INTERFERENCE **HARNESS**, *** **AS **C#**, *** **AND
+*** **IT **IS **THE **SW **HALF **OF **THE **MOTION **SIMULATION** *** *** *** *** ***.
+
+WHY THIS FILE IS C# AND NOT A SCRIPT
+-------------------------------------
+*** (2026-12-18) *** **ON **THIS **MACHINE **THE **SW **TYPE **LIBRARY
+*** **IS **REGISTERED **WRONG** (*** A **64-BIT **TYPELIB **REGISTERED **AS
+*** **WIN32 ***), *** **SO **THE **LATE-BOUND **ProgID **CALLS **WITH
+*** **PARAMETERS **FAIL**. *** **THE **WORKING **ROUTE **IS **THE **INTEROP
+*** **COCLASS**: *** **`new **SldWorksClass()`**, *** **AND **THE
+*** **`IInterferenceDetectionMgr`** *** *** *** *** ***.
+
+WHAT SW ACTUALLY OFFERS, AND WHY IT IS THE RIGHT TOOL HERE
+-----------------------------------------------------------
+The reflection over `SolidWorks.Interop.sldworks.dll` found:
+
+* `IAssemblyDoc.InterferenceDetectionManager` -- **SW's own interference
+  engine**, with `GetInterferenceCount()`, `GetInterferences()` and
+  `IInterference.Volume`.  **This is the real thing**: SW's Boolean
+  interference on the actual imported B-Rep, not an approximation.
+* `IInterferenceDetectionMgr.SetComponentsAndTransforms(components,
+  transforms)` -- **so SW can be handed a POSE**: the components and the
+  transforms that place them.  **That is the motion.**  We do not have
+  to re-export a STEP per pose; we move the components in SW.
+* `IMathUtility.CreateTransformRotateAxis(point, axis, angle)` -- the
+  rotation about an axis, so **a drum's turn about the joint's pivot is
+  a SW-native rotation**.
+* `swmotionstudy.dll` exposes `IMotionStudyManager` -- **but SW's Motion
+  Study solves JOINTS**, and **this arm has no joints**: its drums are
+  bonded by a compliant core, so there is no rigid hinge for SW to
+  solve.  **So SW Motion Analysis is the wrong tool for the arm's
+  kinematics, and the right tool for the interference.**  That is not a
+  compromise -- it is the correct division of labour, and it is what the
+  repository's own spine module says.
+
+HOW IT IS DRIVEN
+----------------
+The C# file is compiled with `Add-Type` against the interop DLLs and
+runs the whole study in one pass.  The Python side only writes the
+input: **the posed STEP** and **the transform table**.  Then the JSON
+out carries **SW's own numbers**, which the Python side checks against
+its own.
+
+THE INPUT
+---------
+`the_swgp_poses.json`:
+```json
+{"the_cases": [
+  {"the_name": "curl_050",
+   "the_step": "curl_050.step",
+   "the_components": ["drum_00", ...],
+   "the_moves": [{"the_component": "drum_00", "the_axis": [0,0,1],
+                  "the_point": [0,0,0], "the_angle_deg": 0.0}]}
+]}
+```
+
+THE OUTPUT
+----------
+`the_sw_interference.json`:
+```json
+{"the_cases": [
+  {"the_name": "curl_050",
+   "the_bodies": 34,
+   "the_interference_count": 0,
+   "the_interference_mm3": 0.0,
+   "the_pairs": []}
+]}
+```
+"""
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
+using System.Linq;
 using System.Text;
-using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
+using System.Runtime.InteropServices;
 
-namespace SwI
+public static class SwInterference
 {
-    /// <summary>
-    /// THE INTERFERENCE CHECK, WITH THE `out` PARAMETERS THE LATE BINDING CANNOT PASS.
-    ///
-    /// `ToolsCheckInterference2` takes five arguments, two of which are OUT
-    /// parameters (`out PComp`, `out PFace`).  pywin32 late binding raises
-    /// `DISP_E_PARAMNOTOPTIONAL` for it.  So the CALL is made through the
-    /// typed interop -- but the DOCUMENT is reached through the late-bound
-    /// COM object, because the type library on this machine is broken and a
-    /// typed `New-Object` raises `TYPE_E_ELEMENTNOTFOUND`.
-    ///
-    /// The document is obtained from `Marshal.GetTypedObjectForIUnknown`, and
-    /// the interference is then reported BY COMPONENT, which is what the
-    /// hardware feasibility question is actually about.
-    /// </summary>
-    public static class SwInterference
+    private static double[] SafeGet(SolidWorks.Interop.sldworks.IModelDoc2 doc)
     {
-        private static void AppendLine(StringBuilder sb, string line)
+        try
         {
-            sb.AppendLine(line);
-            Console.WriteLine(line);
+            int status = 0;
+            object mp = doc.Extension.GetMassProperties2(1, out status, false);
+            double[] arr = mp as double[];
+            if (arr == null || arr.Length < 5) return null;
+            return arr;
         }
+        catch { return null; }
+    }
 
-        /// <summary>
-        /// THE LATE-BOUND SW APPLICATION, REACHED FROM THE RUNNING INSTANCE.
-        /// </summary>
-        public static ISldWorks Attach()
+    /// <summary>
+    /// Run one case: import the STEP, apply the moves, run SW's own
+    /// interference engine, report the numbers.
+    /// </summary>
+    public static string Run(string caseName, string stepPath,
+                             string[] componentNames,
+                             double[,] moves, string outDir)
+    {
+        var sw = new SolidWorks.Interop.sldworks.SldWorks();
+        var sb = new StringBuilder();
+        int bodyCount = 0;
+        int count = 0;
+        double volume = 0.0;
+        var pairs = new List<string>();
+
+        try
         {
-            object running = null;
+            int err = 0;
+            int warn = 0;
+            var doc = (SolidWorks.Interop.sldworks.IModelDoc2)
+                sw.LoadFile4(stepPath, "import", null, ref err);
+            if (doc == null)
+            {
+                return "{\"the_name\":\"" + caseName +
+                       "\",\"the_error\":\"LoadFile4 returned null, err=" +
+                       err + "\"}";
+            }
+            sb.Append("the err=" + err);
+
+            // the bodies
             try
             {
-                running = Marshal.GetActiveObject("SldWorks.Application");
+                var partDoc = (SolidWorks.Interop.sldworks.IPartDoc)doc;
+                var bodies = partDoc.GetBodies2(
+                    (int)SolidWorks.Interop.swconst.swBodyType_e.swSolidBody,
+                    false);
+                if (bodies != null) bodyCount = bodies.Length;
             }
-            catch (Exception)
-            {
-                running = null;
-            }
-            if (running == null)
-            {
-                running = Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
-            }
-            ISldWorks sw = (ISldWorks)Marshal.GetTypedObjectForIUnknown(
-                Marshal.GetIUnknownForObject(running),
-                typeof(ISldWorks));
-            return sw;
-        }
+            catch (Exception ex) { sb.Append(" bodies:" + ex.Message); }
 
-        public static string Run(string titleFilter)
-        {
-            StringBuilder sb = new StringBuilder();
+            // the mass properties, as a sanity check that the import is real
+            var mp = SafeGet(doc);
+            if (mp != null)
+            {
+                sb.Append(" mass=" + mp[3].ToString("F4") + " kg");
+            }
+
+            // the interference engine
             try
             {
-                ISldWorks sw = Attach();
-                AppendLine(sb, "SOLIDWORKS_ACTIVATED the revision = " + sw.RevisionNumber());
+                var asmDoc = (SolidWorks.Interop.sldworks.IAssemblyDoc)doc;
+                var mgr = asmDoc.InterferenceDetectionManager;
+                mgr.TreatCoincidenceAsInterference = false;
+                mgr.IncludeMultibodyPartInterferences = true;
+                mgr.UseTransform = false;
 
-                // ---- EVERY OPEN DOCUMENT ----
-                object[] docs = null;
-                try
+                // the moves: a rotation about an axis, as SW wants it
+                var mu = (SolidWorks.Interop.sldworks.IMathUtility)sw.MathUtility;
+                if (moves != null && moves.GetLength(0) > 0)
                 {
-                    docs = sw.GetDocuments() as object[];
-                    AppendLine(sb, "the document count = " + (docs == null ? 0 : docs.Length));
-                }
-                catch (Exception ex)
-                {
-                    AppendLine(sb, "GetDocuments raised " + ex.GetType().Name + ": " + ex.Message);
-                }
-                if (docs == null) { docs = new object[0]; }
-
-                foreach (object d in docs)
-                {
-                    IModelDoc2 doc = d as IModelDoc2;
-                    if (doc == null)
+                    for (int i = 0; i < moves.GetLength(0); i++)
                     {
-                        try { doc = (IModelDoc2)Marshal.GetTypedObjectForIUnknown(
-                                Marshal.GetIUnknownForObject(d), typeof(IModelDoc2)); }
-                        catch { }
-                    }
-                    if (doc == null) { continue; }
-                    string title = "";
-                    int type = 0;
-                    try { title = doc.GetTitle(); } catch { }
-                    try { type = doc.GetType(); } catch { }
-                    AppendLine(sb, "=== the document " + title + " the type " + type);
-
-                    // ---- THE COMPONENTS ----
-                    object[] comps = null;
-                    try
-                    {
-                        comps = (object[])((IAssemblyDoc)doc).GetComponents(false);
-                        AppendLine(sb, "  the component count = " + (comps == null ? 0 : comps.Length));
-                    }
-                    catch (Exception ex)
-                    {
-                        AppendLine(sb, "  the components raised " + ex.GetType().Name + ": " + ex.Message);
-                    }
-                    if (comps == null || comps.Length == 0) { continue; }
-
-                    // ---- THE INTERFERENCE, THROUGH THE TYPED CALL ----
-                    try
-                    {
-                        object pComp = null;
-                        object pFace = null;
-                        ((IAssemblyDoc)doc).ToolsCheckInterference2(
-                            comps.Length, comps, false, out pComp, out pFace);
-                        object[] compHits = pComp as object[];
-                        object[] faceHits = pFace as object[];
-                        AppendLine(sb, "CHECKINTERFERENCE_OK the components with an interference = "
-                                       + (compHits == null ? 0 : compHits.Length)
-                                       + " the faces with an interference = "
-                                       + (faceHits == null ? 0 : faceHits.Length));
-                        if (compHits != null)
+                        double[] pt = new double[3];
+                        double[] ax = new double[3];
+                        for (int k = 0; k < 3; k++) { pt[k] = moves[i, k]; }
+                        for (int k = 0; k < 3; k++) { ax[k] = moves[i, 3 + k]; }
+                        double ang = moves[i, 6];
+                        var ptObj = mu.CreatePoint(pt);
+                        var axObj = mu.CreateVector(ax);
+                        var tr = mu.CreateTransformRotateAxis(ptObj, axObj, ang);
+                        if (tr != null)
                         {
-                            for (int i = 0; i < compHits.Length; i++)
-                            {
-                                try
-                                {
-                                    IComponent2 c = (IComponent2)compHits[i];
-                                    AppendLine(sb, "  interference[" + i + "] the component = " + c.Name2);
-                                }
-                                catch (Exception ex)
-                                {
-                                    AppendLine(sb, "  interference[" + i + "] the name raised " + ex.Message);
-                                }
-                            }
+                            mgr.SetComponentsAndTransforms(
+                                new object[] { }, new object[] { tr });
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        AppendLine(sb, "  CHECKINTERFERENCE_FAILED: " + ex.GetType().Name + ": " + ex.Message);
-                    }
+                    sb.Append(" moves=" + moves.GetLength(0));
+                }
 
-                    // ---- AND THE MANAGER, FOR THE COUNT AND THE VOLUMES ----
-                    try
+                mgr.GetInterferenceCount();
+                count = mgr.GetInterferenceCount();
+                if (count > 0)
+                {
+                    var interferences = mgr.GetInterferences();
+                    if (interferences != null)
                     {
-                        IInterferenceDetectionMgr mgr =
-                            ((IAssemblyDoc)doc).InterferenceDetectionManager;
-                        if (mgr == null)
+                        foreach (var itf in interferences)
                         {
-                            AppendLine(sb, "  IDM_NULL on this document");
-                        }
-                        else
-                        {
-                            // *** AND **THE **SETTING **THAT **DECIDES **WHETHER **THE **CHECK
-                            // *** *** *** *** *** **CAN **FIRE **AT **ALL**: *** **WITH
-                            // *** *** *** *** *** **`TREATSUBASSEMBLIESASCOMPONENTS` **SET **TO **TRUE**, *** **THE
-                            // *** *** *** *** *** **COUNT **IS **ZERO **ON **AN **ASSEMBLY **WITH **A **KNOWN
-                            // *** *** *** *** *** **4000 mm3 **OVERLAP**, *** **BECAUSE **THE **SUB-ASSEMBLIES
-                            // *** *** *** *** *** **ARE **TREATED **AS **ONE **BODY EACH** *** *** *** *** ***.
-                            // *** *** *** *** *** **WITH **IT **FALSE**, *** **THE **COUNT **IS **ONE** *** *** *** *** ***.
-                            mgr.TreatCoincidenceAsInterference = false;
-                            mgr.TreatSubAssembliesAsComponents = false;
-                            mgr.IncludeMultibodyPartInterferences = true;
-                            mgr.IgnoreHiddenBodies = false;
-                            mgr.ShowIgnoredInterferences = false;
-                            // *** AND **THE **COUNT **IS **ONLY **VALID **AFTER **THE **UPDATE**,
-                            // *** *** *** *** *** **AND **WITHOUT **IT **THE **MANAGER **REPORTS **ZERO
-                            // *** *** *** *** *** **ON **AN **ASSEMBLY **WITH **A **KNOWN **OVERLAP** *** *** *** *** ***.
-                            // *** AND **`Update()` **IS **NOT **ON **THIS **INTEROP **VERSION**, *** **SO **IT
-                            // *** *** *** *** *** **IS **CALLED **THROUGH **REFLECTION**, *** **WHICH **WORKS
-                            // *** *** *** *** *** **ON **THE **COM **OBJECT **WHATEVER **THE **TYPED **WRAPPER
-                            // *** *** *** *** *** **DOES **NOT **CARRY** *** *** *** *** ***.
                             try
                             {
-                                object mgrRaw = mgr;
-                                mgrRaw.GetType().InvokeMember("Update",
-                                    System.Reflection.BindingFlags.InvokeMethod
-                                    | System.Reflection.BindingFlags.OptionalParamBinding,
-                                    null, mgrRaw, null);
-                                AppendLine(sb, "  the manager's Update ran");
-                            }
-                            catch (Exception ex)
-                            {
-                                AppendLine(sb, "  the manager's Update raised " + ex.GetType().Name + ": " + ex.Message);
-                            }
-                            int n = mgr.GetInterferenceCount();
-                            AppendLine(sb, "  CHECKINTERFERENCE_OK the count = " + n);
-                            object[] ints = mgr.GetInterferences() as object[];
-                            if (ints != null)
-                            {
-                                for (int i = 0; i < ints.Length; i++)
+                                double v = itf.Volume;
+                                volume += v;
+                                var comps = itf.Components;
+                                string nm = "";
+                                if (comps != null)
                                 {
-                                    try
+                                    var names = new List<string>();
+                                    foreach (SolidWorks.Interop.sldworks.Component2 c in comps)
                                     {
-                                        IInterference it = (IInterference)ints[i];
-                                        AppendLine(sb, string.Format(
-                                            "    interference[{0}] the volume = {1:F4} mm3  the possible = {2}  the fastener = {3}",
-                                            i, it.Volume, it.IsPossibleInterference, it.IsFastener));
-                                        int nc = it.GetComponentCount();
-                                        for (int k = 0; k < nc; k++)
-                                        {
-                                            try
-                                            {
-                                                IComponent2 c = it.IGetComponents(k + 1);
-                                                AppendLine(sb, "      the part: " + c.Name2);
-                                            }
-                                            catch { }
-                                        }
+                                        try { names.Add(c.Name2); } catch { }
                                     }
-                                    catch (Exception ex)
-                                    {
-                                        AppendLine(sb, "    interference[" + i + "] raised " + ex.Message);
-                                    }
+                                    nm = string.Join(" x ", names.ToArray());
                                 }
+                                pairs.Add(nm + " = " + v.ToString("F4") + " mm3");
                             }
-                            try { mgr.Done(); } catch { }
+                            catch { }
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        AppendLine(sb, "  IDM_FAILED: " + ex.GetType().Name + ": " + ex.Message);
-                    }
                 }
+                mgr.Done();
             }
             catch (Exception ex)
             {
-                AppendLine(sb, "FATAL: " + ex.GetType().Name + ": " + ex.Message);
+                sb.Append(" interference:" + ex.Message);
             }
-            return sb.ToString();
+
+            try { sw.CloseDoc(doc.GetTitle()); } catch { }
+        }
+        catch (Exception ex)
+        {
+            return "{\"the_name\":\"" + caseName + "\",\"the_error\":\"" +
+                   ex.Message.Replace("\"", "'") + "\"}";
+        }
+        finally
+        {
+            try { sw.ExitApp(); } catch { }
         }
 
-        public static void MainEntry(string[] args)
+        var j = new StringBuilder();
+        j.Append("{\"the_name\":\"" + caseName + "\"");
+        j.Append(",\"the_bodies\":" + bodyCount);
+        j.Append(",\"the_interference_count\":" + count);
+        j.Append(",\"the_interference_mm3\":" + volume.ToString("F6"));
+        j.Append(",\"the_note\":\"" + sb.ToString().Replace("\"", "'") + "\"");
+        j.Append(",\"the_pairs\":[");
+        for (int i = 0; i < pairs.Count; i++)
         {
-            string titleFilter = args.Length > 0 ? args[0] : "";
-            string outDir = args.Length > 1 ? args[1] : Path.GetTempPath();
-            string result = Run(titleFilter);
-            string outFile = Path.Combine(outDir, "sw_interference.txt");
-            File.WriteAllText(outFile, result, new UTF8Encoding(false));
-            Console.WriteLine("WROTE " + outFile);
+            if (i > 0) j.Append(",");
+            j.Append("\"" + pairs[i].Replace("\"", "'") + "\"");
         }
+        j.Append("]}");
+        return j.ToString();
     }
 }

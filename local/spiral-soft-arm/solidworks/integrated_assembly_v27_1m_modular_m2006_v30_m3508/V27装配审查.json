@@ -39,7 +39,7 @@
   ],
   "candidate_id": "V27-1M-M3508",
   "collisions": {
-    "checked_pair_count": 11175,
+    "checked_pair_count": 11476,
     "checked_same_group_pairs": [
       [
         "arm_module_arm_segment_01",
@@ -1327,6 +1327,10 @@
       ],
       [
         "fixed_top_plate",
+        "fixed_motor_chamber_nut_bosses"
+      ],
+      [
+        "fixed_top_plate",
         "fixed_drive_plate_register_seat"
       ],
       [
@@ -1648,6 +1652,10 @@
       [
         "fixed_top_plate",
         "fixed_root_dowel_02"
+      ],
+      [
+        "fixed_top_plate",
+        "v30_merge_floor_ring"
       ],
       [
         "fixed_root_receiver",
@@ -1655,6 +1663,10 @@
       ],
       [
         "fixed_root_receiver",
+        "fixed_motor_chamber_nut_bosses"
+      ],
+      [
+        "fixed_root_receiver",
         "fixed_drive_plate_register_seat"
       ],
       [
@@ -1978,6 +1990,14 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_root_receiver",
+        "v30_merge_floor_ring"
+      ],
+      [
+        "fixed_common_motor_chamber",
+        "fixed_motor_chamber_nut_bosses"
+      ],
+      [
         "fixed_common_motor_chamber",
         "fixed_drive_plate_register_seat"
       ],
@@ -2302,6 +2322,338 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_common_motor_chamber",
+        "v30_merge_floor_ring"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_drive_plate_register_seat"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_drive_plate_dowel_socket_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_drive_plate_dowel_socket_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bearing_inner_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bearing_outer_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_oil_seal_drive_side_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_labyrinth_drive_side_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_oil_seal_outboard_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_labyrinth_outboard_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_spool_retainer_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_spool_drive_pin_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_bearing_1_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_bearing_2_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_support_post_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_pod_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_land_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_screw_01_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_screw_01_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_input_envelope_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_output_envelope_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_wet_spool_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_shaft_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_shaft_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bearing_inner_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bearing_outer_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_oil_seal_drive_side_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_labyrinth_drive_side_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_oil_seal_outboard_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_labyrinth_outboard_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_spool_retainer_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_spool_drive_pin_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_bearing_1_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_bearing_2_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_support_post_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_pod_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_land_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_screw_02_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_screw_02_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_input_envelope_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_output_envelope_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_wet_spool_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_shaft_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_shaft_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bearing_inner_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bearing_outer_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_oil_seal_drive_side_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_labyrinth_drive_side_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_oil_seal_outboard_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_labyrinth_outboard_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_spool_retainer_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_spool_drive_pin_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_bearing_1_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_bearing_2_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_input_support_post_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_pod_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_land_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_screw_03_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_support_cartridge_screw_03_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_input_envelope_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_bevel_output_envelope_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_wet_spool_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_shaft_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_output_shaft_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_lower_panel_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_upper_panel_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_lower_panel_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_upper_panel_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_lower_panel_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_upper_panel_03"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_lower_panel_04"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_upper_panel_04"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_lower_panel_05"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_upper_panel_05"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_lower_panel_06"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_cover_upper_panel_06"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_root_guard_hex"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_root_dowel_01"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "fixed_root_dowel_02"
+      ],
+      [
+        "fixed_motor_chamber_nut_bosses",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_drive_plate_register_seat",
         "fixed_drive_plate_dowel_socket_01"
       ],
@@ -2622,6 +2974,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_drive_plate_register_seat",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_drive_plate_dowel_socket_01",
         "fixed_drive_plate_dowel_socket_02"
       ],
@@ -2938,6 +3294,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_drive_plate_dowel_socket_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_drive_plate_dowel_socket_02",
         "fixed_bearing_inner_01"
       ],
@@ -3250,6 +3610,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_drive_plate_dowel_socket_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bearing_inner_01",
         "fixed_bearing_outer_01"
       ],
@@ -3558,6 +3922,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bearing_inner_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bearing_outer_01",
         "fixed_oil_seal_drive_side_01"
       ],
@@ -3862,6 +4230,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bearing_outer_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_oil_seal_drive_side_01",
         "fixed_labyrinth_drive_side_01"
       ],
@@ -4162,6 +4534,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_oil_seal_drive_side_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_labyrinth_drive_side_01",
         "fixed_oil_seal_outboard_01"
       ],
@@ -4458,6 +4834,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_labyrinth_drive_side_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_oil_seal_outboard_01",
         "fixed_labyrinth_outboard_01"
       ],
@@ -4750,6 +5130,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_oil_seal_outboard_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_labyrinth_outboard_01",
         "fixed_spool_retainer_01"
       ],
@@ -5038,6 +5422,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_labyrinth_outboard_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_spool_retainer_01",
         "fixed_spool_drive_pin_01"
       ],
@@ -5322,6 +5710,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_spool_retainer_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_spool_drive_pin_01",
         "fixed_input_bearing_1_01"
       ],
@@ -5602,6 +5994,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_spool_drive_pin_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_bearing_1_01",
         "fixed_input_bearing_2_01"
       ],
@@ -5878,6 +6274,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_bearing_1_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_bearing_2_01",
         "fixed_input_support_post_01"
       ],
@@ -6150,6 +6550,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_bearing_2_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_support_post_01",
         "fixed_bevel_pod_01"
       ],
@@ -6418,6 +6822,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_support_post_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_pod_01",
         "fixed_output_support_land_01"
       ],
@@ -6682,6 +7090,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_pod_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_land_01",
         "fixed_output_support_cartridge_01"
       ],
@@ -6942,6 +7354,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_land_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_01",
         "fixed_output_support_cartridge_screw_01_01"
       ],
@@ -7198,6 +7614,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_screw_01_01",
         "fixed_output_support_cartridge_screw_01_02"
       ],
@@ -7450,6 +7870,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_screw_01_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_screw_01_02",
         "fixed_bevel_input_envelope_01"
       ],
@@ -7698,6 +8122,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_screw_01_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_input_envelope_01",
         "fixed_bevel_output_envelope_01"
       ],
@@ -7942,6 +8370,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_input_envelope_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_output_envelope_01",
         "fixed_wet_spool_01"
       ],
@@ -8182,6 +8614,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_output_envelope_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_wet_spool_01",
         "fixed_shaft_01"
       ],
@@ -8418,6 +8854,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_wet_spool_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_shaft_01",
         "fixed_output_shaft_01"
       ],
@@ -8650,6 +9090,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_shaft_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_shaft_01",
         "fixed_bearing_inner_02"
       ],
@@ -8878,6 +9322,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_shaft_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bearing_inner_02",
         "fixed_bearing_outer_02"
       ],
@@ -9102,6 +9550,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bearing_inner_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bearing_outer_02",
         "fixed_oil_seal_drive_side_02"
       ],
@@ -9322,6 +9774,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bearing_outer_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_oil_seal_drive_side_02",
         "fixed_labyrinth_drive_side_02"
       ],
@@ -9538,6 +9994,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_oil_seal_drive_side_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_labyrinth_drive_side_02",
         "fixed_oil_seal_outboard_02"
       ],
@@ -9750,6 +10210,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_labyrinth_drive_side_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_oil_seal_outboard_02",
         "fixed_labyrinth_outboard_02"
       ],
@@ -9958,6 +10422,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_oil_seal_outboard_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_labyrinth_outboard_02",
         "fixed_spool_retainer_02"
       ],
@@ -10162,6 +10630,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_labyrinth_outboard_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_spool_retainer_02",
         "fixed_spool_drive_pin_02"
       ],
@@ -10362,6 +10834,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_spool_retainer_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_spool_drive_pin_02",
         "fixed_input_bearing_1_02"
       ],
@@ -10558,6 +11034,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_spool_drive_pin_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_bearing_1_02",
         "fixed_input_bearing_2_02"
       ],
@@ -10750,6 +11230,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_bearing_1_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_bearing_2_02",
         "fixed_input_support_post_02"
       ],
@@ -10938,6 +11422,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_bearing_2_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_support_post_02",
         "fixed_bevel_pod_02"
       ],
@@ -11122,6 +11610,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_support_post_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_pod_02",
         "fixed_output_support_land_02"
       ],
@@ -11302,6 +11794,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_pod_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_land_02",
         "fixed_output_support_cartridge_02"
       ],
@@ -11478,6 +11974,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_land_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_02",
         "fixed_output_support_cartridge_screw_02_01"
       ],
@@ -11650,6 +12150,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_screw_02_01",
         "fixed_output_support_cartridge_screw_02_02"
       ],
@@ -11818,6 +12322,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_screw_02_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_screw_02_02",
         "fixed_bevel_input_envelope_02"
       ],
@@ -11982,6 +12490,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_screw_02_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_input_envelope_02",
         "fixed_bevel_output_envelope_02"
       ],
@@ -12142,6 +12654,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_input_envelope_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_output_envelope_02",
         "fixed_wet_spool_02"
       ],
@@ -12298,6 +12814,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_output_envelope_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_wet_spool_02",
         "fixed_shaft_02"
       ],
@@ -12450,6 +12970,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_wet_spool_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_shaft_02",
         "fixed_output_shaft_02"
       ],
@@ -12598,6 +13122,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_shaft_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_shaft_02",
         "fixed_bearing_inner_03"
       ],
@@ -12742,6 +13270,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_shaft_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bearing_inner_03",
         "fixed_bearing_outer_03"
       ],
@@ -12882,6 +13414,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bearing_inner_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bearing_outer_03",
         "fixed_oil_seal_drive_side_03"
       ],
@@ -13018,6 +13554,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bearing_outer_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_oil_seal_drive_side_03",
         "fixed_labyrinth_drive_side_03"
       ],
@@ -13150,6 +13690,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_oil_seal_drive_side_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_labyrinth_drive_side_03",
         "fixed_oil_seal_outboard_03"
       ],
@@ -13278,6 +13822,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_labyrinth_drive_side_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_oil_seal_outboard_03",
         "fixed_labyrinth_outboard_03"
       ],
@@ -13402,6 +13950,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_oil_seal_outboard_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_labyrinth_outboard_03",
         "fixed_spool_retainer_03"
       ],
@@ -13522,6 +14074,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_labyrinth_outboard_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_spool_retainer_03",
         "fixed_spool_drive_pin_03"
       ],
@@ -13638,6 +14194,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_spool_retainer_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_spool_drive_pin_03",
         "fixed_input_bearing_1_03"
       ],
@@ -13750,6 +14310,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_spool_drive_pin_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_bearing_1_03",
         "fixed_input_bearing_2_03"
       ],
@@ -13858,6 +14422,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_bearing_1_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_bearing_2_03",
         "fixed_input_support_post_03"
       ],
@@ -13962,6 +14530,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_bearing_2_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_input_support_post_03",
         "fixed_bevel_pod_03"
       ],
@@ -14062,6 +14634,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_input_support_post_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_pod_03",
         "fixed_output_support_land_03"
       ],
@@ -14158,6 +14734,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_pod_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_land_03",
         "fixed_output_support_cartridge_03"
       ],
@@ -14250,6 +14830,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_land_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_03",
         "fixed_output_support_cartridge_screw_03_01"
       ],
@@ -14338,6 +14922,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_screw_03_01",
         "fixed_output_support_cartridge_screw_03_02"
       ],
@@ -14422,6 +15010,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_screw_03_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_support_cartridge_screw_03_02",
         "fixed_bevel_input_envelope_03"
       ],
@@ -14502,6 +15094,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_support_cartridge_screw_03_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_input_envelope_03",
         "fixed_bevel_output_envelope_03"
       ],
@@ -14578,6 +15174,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_input_envelope_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_bevel_output_envelope_03",
         "fixed_wet_spool_03"
       ],
@@ -14650,6 +15250,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_bevel_output_envelope_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_wet_spool_03",
         "fixed_shaft_03"
       ],
@@ -14718,6 +15322,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_wet_spool_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_shaft_03",
         "fixed_output_shaft_03"
       ],
@@ -14782,6 +15390,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_shaft_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_output_shaft_03",
         "fixed_cover_lower_panel_01"
       ],
@@ -14842,6 +15454,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_output_shaft_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_lower_panel_01",
         "fixed_cover_upper_panel_01"
       ],
@@ -14898,6 +15514,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_lower_panel_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_upper_panel_01",
         "fixed_cover_lower_panel_02"
       ],
@@ -14950,6 +15570,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_upper_panel_01",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_lower_panel_02",
         "fixed_cover_upper_panel_02"
       ],
@@ -14998,6 +15622,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_lower_panel_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_upper_panel_02",
         "fixed_cover_lower_panel_03"
       ],
@@ -15042,6 +15670,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_upper_panel_02",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_lower_panel_03",
         "fixed_cover_upper_panel_03"
       ],
@@ -15082,6 +15714,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_lower_panel_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_upper_panel_03",
         "fixed_cover_lower_panel_04"
       ],
@@ -15118,6 +15754,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_upper_panel_03",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_lower_panel_04",
         "fixed_cover_upper_panel_04"
       ],
@@ -15150,6 +15790,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_lower_panel_04",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_upper_panel_04",
         "fixed_cover_lower_panel_05"
       ],
@@ -15178,6 +15822,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_upper_panel_04",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_lower_panel_05",
         "fixed_cover_upper_panel_05"
       ],
@@ -15202,6 +15850,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_lower_panel_05",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_upper_panel_05",
         "fixed_cover_lower_panel_06"
       ],
@@ -15222,6 +15874,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_upper_panel_05",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_lower_panel_06",
         "fixed_cover_upper_panel_06"
       ],
@@ -15238,6 +15894,10 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_lower_panel_06",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_cover_upper_panel_06",
         "fixed_root_guard_hex"
       ],
@@ -15250,16 +15910,32 @@
         "fixed_root_dowel_02"
       ],
       [
+        "fixed_cover_upper_panel_06",
+        "v30_merge_floor_ring"
+      ],
+      [
         "fixed_root_guard_hex",
         "fixed_root_dowel_01"
       ],
       [
         "fixed_root_guard_hex",
         "fixed_root_dowel_02"
+      ],
+      [
+        "fixed_root_guard_hex",
+        "v30_merge_floor_ring"
       ],
       [
         "fixed_root_dowel_01",
         "fixed_root_dowel_02"
+      ],
+      [
+        "fixed_root_dowel_01",
+        "v30_merge_floor_ring"
+      ],
+      [
+        "fixed_root_dowel_02",
+        "v30_merge_floor_ring"
       ],
       [
         "v24_central_electronics_canister",
@@ -17157,6 +17833,10 @@
         "arm_tendon_terminals"
       ],
       [
+        "fixed_common_motor_chamber",
+        "fixed_motor_chamber_nut_bosses"
+      ],
+      [
         "arm_module_arm_segment_05",
         "arm_tip_tendon_anchor_01"
       ],
@@ -17439,7 +18119,7 @@
       {
         "name": "fixed_cover_lower_panel_02",
         "x_mm": 177.547,
-        "y_mm": 9.864,
+        "y_mm": 12.364,
         "z_max_mm": -80.0,
         "z_min_mm": -236.0,
         "z_mm": 156.0
@@ -17463,7 +18143,7 @@
       {
         "name": "fixed_cover_lower_panel_05",
         "x_mm": 177.547,
-        "y_mm": 9.864,
+        "y_mm": 12.364,
         "z_max_mm": -80.0,
         "z_min_mm": -236.0,
         "z_mm": 156.0
@@ -17487,7 +18167,7 @@
       {
         "name": "fixed_cover_upper_panel_02",
         "x_mm": 169.547,
-        "y_mm": 40.407,
+        "y_mm": 42.178,
         "z_max_mm": 64.0,
         "z_min_mm": -80.0,
         "z_mm": 144.0
@@ -17535,8 +18215,8 @@
       "receiver_hardware": "not modeled; M3 nut or insert method remains to be selected",
       "relieved_tool_access_count": 2,
       "tangent_offsets_mm": [
-        -35.0,
-        35.0
+        -25.0,
+        25.0
       ],
       "thread": "M3",
       "tool_access_relief_depth_mm": 2.5,
@@ -17592,10 +18272,10 @@
         "the_flat_on_bed_envelope_mm": [
           177.547,
           156.0,
-          9.864
+          12.364
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 12.364,
         "the_tangential_mm": 177.547
       },
       "fixed_cover_lower_panel_02": {
@@ -17604,10 +18284,10 @@
         "the_flat_on_bed_envelope_mm": [
           177.547,
           156.0,
-          9.864
+          12.364
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 12.364,
         "the_tangential_mm": 177.547
       },
       "fixed_cover_lower_panel_03": {
@@ -17616,10 +18296,10 @@
         "the_flat_on_bed_envelope_mm": [
           177.547,
           156.0,
-          9.864
+          12.364
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 12.364,
         "the_tangential_mm": 177.547
       },
       "fixed_cover_lower_panel_04": {
@@ -17628,10 +18308,10 @@
         "the_flat_on_bed_envelope_mm": [
           177.547,
           156.0,
-          9.864
+          12.364
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 12.364,
         "the_tangential_mm": 177.547
       },
       "fixed_cover_lower_panel_05": {
@@ -17640,10 +18320,10 @@
         "the_flat_on_bed_envelope_mm": [
           177.547,
           156.0,
-          9.864
+          12.364
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 12.364,
         "the_tangential_mm": 177.547
       },
       "fixed_cover_lower_panel_06": {
@@ -17652,10 +18332,10 @@
         "the_flat_on_bed_envelope_mm": [
           177.547,
           156.0,
-          9.864
+          12.364
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 9.864,
+        "the_radial_mm": 12.364,
         "the_tangential_mm": 177.547
       },
       "fixed_cover_upper_panel_01": {
@@ -17676,10 +18356,10 @@
         "the_flat_on_bed_envelope_mm": [
           169.547,
           144.0,
-          40.407
+          42.178
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 40.407,
+        "the_radial_mm": 42.178,
         "the_tangential_mm": 169.547
       },
       "fixed_cover_upper_panel_03": {
@@ -17700,10 +18380,10 @@
         "the_flat_on_bed_envelope_mm": [
           169.547,
           144.0,
-          40.407
+          42.178
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 40.407,
+        "the_radial_mm": 42.178,
         "the_tangential_mm": 169.547
       },
       "fixed_cover_upper_panel_05": {
@@ -17724,10 +18404,10 @@
         "the_flat_on_bed_envelope_mm": [
           169.547,
           144.0,
-          40.407
+          42.178
         ],
         "the_flat_on_bed_fits": true,
-        "the_radial_mm": 40.407,
+        "the_radial_mm": 42.178,
         "the_tangential_mm": 169.547
       }
     },
@@ -18034,11 +18714,12 @@
       "collisions": [],
       "direction": "positive_z",
       "final_clearance_mm": 0.5,
-      "fixed_obstacle_count": 126,
+      "fixed_obstacle_count": 128,
       "fixed_obstacle_names": [
         "fixed_top_plate",
         "fixed_root_receiver",
         "fixed_common_motor_chamber",
+        "fixed_motor_chamber_nut_bosses",
         "fixed_drive_plate_register_seat",
         "fixed_drive_plate_dowel_socket_01",
         "fixed_drive_plate_dowel_socket_02",
@@ -18119,6 +18800,7 @@
         "fixed_cover_upper_panel_06",
         "fixed_root_dowel_01",
         "fixed_root_dowel_02",
+        "v30_merge_floor_ring",
         "removable_motor_plate",
         "removable_motor_01",
         "removable_motor_cross_pin_01",
@@ -18225,11 +18907,12 @@
     "drive_removal_sweep": {
       "collisions": [],
       "direction": "negative_z",
-      "fixed_obstacle_count": 109,
+      "fixed_obstacle_count": 111,
       "fixed_obstacle_names": [
         "fixed_top_plate",
         "fixed_root_receiver",
         "fixed_common_motor_chamber",
+        "fixed_motor_chamber_nut_bosses",
         "fixed_drive_plate_register_seat",
         "fixed_drive_plate_dowel_socket_01",
         "fixed_drive_plate_dowel_socket_02",
@@ -18305,6 +18988,7 @@
         "fixed_root_guard_hex",
         "fixed_root_dowel_01",
         "fixed_root_dowel_02",
+        "v30_merge_floor_ring",
         "v24_central_electronics_canister",
         "v24_21700_cell_1",
         "v24_21700_cell_2",
@@ -18369,7 +19053,7 @@
       "travel_mm": 280.0
     },
     "drive_sweep_collisions": [],
-    "drive_sweep_fixed_obstacle_count": 109,
+    "drive_sweep_fixed_obstacle_count": 111,
     "drive_sweep_initial_release_gap_mm": 0.5,
     "drive_sweep_min_clearance_mm": 0.09999996060321804,
     "drive_sweep_moving_component_count": 9,
@@ -18384,7 +19068,7 @@
       "independent_fastener_removal_required": 24,
       "panel_removals": [
         {
-          "candidate_obstacle_count": 6,
+          "candidate_obstacle_count": 9,
           "collisions": [],
           "component": "fixed_cover_lower_panel_01",
           "direction": "radial_outward",
@@ -18394,25 +19078,7 @@
           "moving_components": [
             "fixed_cover_lower_panel_01"
           ],
-          "obstacle_count": 114,
-          "passes": true,
-          "path_type": "translated-position CAD intersection samples",
-          "removed_before": [],
-          "sample_step_mm": 1.0,
-          "travel_mm": 120.0
-        },
-        {
-          "candidate_obstacle_count": 5,
-          "collisions": [],
-          "component": "fixed_cover_lower_panel_02",
-          "direction": "radial_outward",
-          "face_normal_deg": 90.0,
-          "initial_release_gap_mm": 0.5,
-          "minimum_sampled_aabb_clearance_lower_bound_mm": 0.0,
-          "moving_components": [
-            "fixed_cover_lower_panel_02"
-          ],
-          "obstacle_count": 114,
+          "obstacle_count": 116,
           "passes": true,
           "path_type": "translated-position CAD intersection samples",
           "removed_before": [],
@@ -18422,6 +19088,24 @@
         {
           "candidate_obstacle_count": 6,
           "collisions": [],
+          "component": "fixed_cover_lower_panel_02",
+          "direction": "radial_outward",
+          "face_normal_deg": 90.0,
+          "initial_release_gap_mm": 0.5,
+          "minimum_sampled_aabb_clearance_lower_bound_mm": 0.0,
+          "moving_components": [
+            "fixed_cover_lower_panel_02"
+          ],
+          "obstacle_count": 116,
+          "passes": true,
+          "path_type": "translated-position CAD intersection samples",
+          "removed_before": [],
+          "sample_step_mm": 1.0,
+          "travel_mm": 120.0
+        },
+        {
+          "candidate_obstacle_count": 7,
+          "collisions": [],
           "component": "fixed_cover_lower_panel_03",
           "direction": "radial_outward",
           "face_normal_deg": 150.0,
@@ -18430,7 +19114,7 @@
           "moving_components": [
             "fixed_cover_lower_panel_03"
           ],
-          "obstacle_count": 114,
+          "obstacle_count": 116,
           "passes": true,
           "path_type": "translated-position CAD intersection samples",
           "removed_before": [],
@@ -18438,7 +19122,7 @@
           "travel_mm": 120.0
         },
         {
-          "candidate_obstacle_count": 5,
+          "candidate_obstacle_count": 6,
           "collisions": [],
           "component": "fixed_cover_lower_panel_04",
           "direction": "radial_outward",
@@ -18448,7 +19132,7 @@
           "moving_components": [
             "fixed_cover_lower_panel_04"
           ],
-          "obstacle_count": 114,
+          "obstacle_count": 116,
           "passes": true,
           "path_type": "translated-position CAD intersection samples",
           "removed_before": [],
@@ -18456,7 +19140,7 @@
           "travel_mm": 120.0
         },
         {
-          "candidate_obstacle_count": 5,
+          "candidate_obstacle_count": 6,
           "collisions": [],
           "component": "fixed_cover_lower_panel_05",
           "direction": "radial_outward",
@@ -18466,7 +19150,7 @@
           "moving_components": [
             "fixed_cover_lower_panel_05"
           ],
-          "obstacle_count": 114,
+          "obstacle_count": 116,
           "passes": true,
           "path_type": "translated-position CAD intersection samples",
           "removed_before": [],
@@ -18474,7 +19158,7 @@
           "travel_mm": 120.0
         },
         {
-          "candidate_obstacle_count": 5,
+          "candidate_obstacle_count": 8,
           "collisions": [],
           "component": "fixed_cover_lower_panel_06",
           "direction": "radial_outward",
@@ -18484,7 +19168,7 @@
           "moving_components": [
             "fixed_cover_lower_panel_06"
           ],
-          "obstacle_count": 114,
+          "obstacle_count": 116,
           "passes": true,
           "path_type": "translated-position CAD intersection samples",
           "removed_before": [],
@@ -18519,7 +19203,7 @@
     },
     "motor_port_harness": {
       "checked_backing_count": 3,
-      "checked_nonendpoint_component_count": 150,
+      "checked_nonendpoint_component_count": 152,
       "clearance_passes": true,
       "collisions": [],
       "hits": [],
@@ -18639,6 +19323,7 @@
           "fixed_top_plate",
           "fixed_root_receiver",
           "fixed_common_motor_chamber",
+          "fixed_motor_chamber_nut_bosses",
           "fixed_drive_plate_register_seat",
           "fixed_drive_plate_dowel_socket_01",
           "fixed_drive_plate_dowel_socket_02",
@@ -18743,7 +19428,8 @@
           "v30_C620_controller_02_envelope",
           "v30_C620_controller_02_backing",
           "v30_C620_controller_03_envelope",
-          "v30_C620_controller_03_backing"
+          "v30_C620_controller_03_backing",
+          "v30_merge_floor_ring"
         ],
         "initial_face_contact_expected": true,
         "initial_radial_clearance_mm": 0.2,
@@ -18813,6 +19499,7 @@
           "fixed_top_plate",
           "fixed_root_receiver",
           "fixed_common_motor_chamber",
+          "fixed_motor_chamber_nut_bosses",
           "fixed_drive_plate_register_seat",
           "fixed_drive_plate_dowel_socket_01",
           "fixed_drive_plate_dowel_socket_02",
@@ -18917,7 +19604,8 @@
           "v30_C620_controller_02_envelope",
           "v30_C620_controller_02_backing",
           "v30_C620_controller_03_envelope",
-          "v30_C620_controller_03_backing"
+          "v30_C620_controller_03_backing",
+          "v30_merge_floor_ring"
         ],
         "initial_face_contact_expected": true,
         "initial_radial_clearance_mm": 0.2,
@@ -18987,6 +19675,7 @@
           "fixed_top_plate",
           "fixed_root_receiver",
           "fixed_common_motor_chamber",
+          "fixed_motor_chamber_nut_bosses",
           "fixed_drive_plate_register_seat",
           "fixed_drive_plate_dowel_socket_01",
           "fixed_drive_plate_dowel_socket_02",
@@ -19091,7 +19780,8 @@
           "v30_C620_controller_02_envelope",
           "v30_C620_controller_02_backing",
           "v30_C620_controller_03_envelope",
-          "v30_C620_controller_03_backing"
+          "v30_C620_controller_03_backing",
+          "v30_merge_floor_ring"
         ],
         "initial_face_contact_expected": true,
         "initial_radial_clearance_mm": 0.2,
@@ -19166,6 +19856,7 @@
           "fixed_top_plate",
           "fixed_root_receiver",
           "fixed_common_motor_chamber",
+          "fixed_motor_chamber_nut_bosses",
           "fixed_drive_plate_register_seat",
           "fixed_drive_plate_dowel_socket_01",
           "fixed_drive_plate_dowel_socket_02",
@@ -19268,7 +19959,8 @@
           "v30_C620_controller_02_envelope",
           "v30_C620_controller_02_backing",
           "v30_C620_controller_03_envelope",
-          "v30_C620_controller_03_backing"
+          "v30_C620_controller_03_backing",
+          "v30_merge_floor_ring"
         ],
         "minimum_clearance_mm": 0.049999971919945374,
         "passes": true,
@@ -19330,6 +20022,7 @@
           "fixed_top_plate",
           "fixed_root_receiver",
           "fixed_common_motor_chamber",
+          "fixed_motor_chamber_nut_bosses",
           "fixed_drive_plate_register_seat",
           "fixed_drive_plate_dowel_socket_01",
           "fixed_drive_plate_dowel_socket_02",
@@ -19432,7 +20125,8 @@
           "v30_C620_controller_02_envelope",
           "v30_C620_controller_02_backing",
           "v30_C620_controller_03_envelope",
-          "v30_C620_controller_03_backing"
+          "v30_C620_controller_03_backing",
+          "v30_merge_floor_ring"
         ],
         "minimum_clearance_mm": 0.04999998731539822,
         "passes": true,
@@ -19494,6 +20188,7 @@
           "fixed_top_plate",
           "fixed_root_receiver",
           "fixed_common_motor_chamber",
+          "fixed_motor_chamber_nut_bosses",
           "fixed_drive_plate_register_seat",
           "fixed_drive_plate_dowel_socket_01",
           "fixed_drive_plate_dowel_socket_02",
@@ -19596,7 +20291,8 @@
           "v30_C620_controller_02_envelope",
           "v30_C620_controller_02_backing",
           "v30_C620_controller_03_envelope",
-          "v30_C620_controller_03_backing"
+          "v30_C620_controller_03_backing",
+          "v30_merge_floor_ring"
         ],
         "minimum_clearance_mm": 0.04999998731540084,
         "passes": true,
@@ -19668,7 +20364,7 @@
             50.0
           ],
           "radial_removal": {
-            "candidate_obstacle_count": 22,
+            "candidate_obstacle_count": 25,
             "collisions": [],
             "direction": "radial_outward",
             "initial_release_gap_mm": 0.5,
@@ -19676,7 +20372,7 @@
             "moving_components": [
               "fixed_cover_upper_panel_01"
             ],
-            "obstacle_count": 114,
+            "obstacle_count": 116,
             "passes": true,
             "path_type": "translated-position CAD intersection samples",
             "released_fasteners": {
@@ -19751,7 +20447,7 @@
             50.0
           ],
           "radial_removal": {
-            "candidate_obstacle_count": 19,
+            "candidate_obstacle_count": 20,
             "collisions": [],
             "direction": "radial_outward",
             "initial_release_gap_mm": 0.5,
@@ -19759,7 +20455,7 @@
             "moving_components": [
               "fixed_cover_upper_panel_03"
             ],
-            "obstacle_count": 114,
+            "obstacle_count": 116,
             "passes": true,
             "path_type": "translated-position CAD intersection samples",
             "released_fasteners": {
@@ -19834,7 +20530,7 @@
             -100.0
           ],
           "radial_removal": {
-            "candidate_obstacle_count": 22,
+            "candidate_obstacle_count": 24,
             "collisions": [],
             "direction": "radial_outward",
             "initial_release_gap_mm": 0.5,
@@ -19842,7 +20538,7 @@
             "moving_components": [
               "fixed_cover_upper_panel_05"
             ],
-            "obstacle_count": 114,
+            "obstacle_count": 116,
             "passes": true,
             "path_type": "translated-position CAD intersection samples",
             "released_fasteners": {
@@ -19943,7 +20639,7 @@
       },
       "motor_harness": {
         "checked_backing_count": 3,
-        "checked_nonendpoint_component_count": 150,
+        "checked_nonendpoint_component_count": 152,
         "clearance_passes": true,
         "collisions": [],
         "hits": [],

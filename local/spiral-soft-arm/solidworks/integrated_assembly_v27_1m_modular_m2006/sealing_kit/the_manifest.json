@@ -43,6 +43,11 @@
         "the_wall_r_mm": 63.0,
         "the_outer_r_mm": 76.322
       }
+    ],
+    "the_motor_goes_through_the_floor": false,
+    "the_floor_band_mm": [
+      -114.0,
+      -110.0
     ]
   },
   "the_parts": [
@@ -51,7 +56,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 39306,
       "the_volume_mm3": 60665.065137843354,
-      "the_sha256": "270f7bd1e7a492ea9a6ee57bf06f15ff300b360c2ba43cc76085bf6628bc329d",
+      "the_sha256": "5505379b7b797670ba7fd97b92b3ad912dba25bb4e221116e9140a161ebc7d49",
       "the_status": "exported"
     },
     {
@@ -59,7 +64,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 38194,
       "the_volume_mm3": 60696.69508407406,
-      "the_sha256": "7c91424548d7cb547992d63dcefe6a66f540d4082b7c0371b82c1d51cc4e826d",
+      "the_sha256": "3dc8cf668ebe628dabe0492d7d8456c151f27c4a0e6f54392651738cfa08135e",
       "the_status": "exported"
     },
     {
@@ -67,7 +72,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 38153,
       "the_volume_mm3": 60696.69508407413,
-      "the_sha256": "6102353a9e8210fe82fc8729a9891c76192a9cf8f44cdc7d0d1a798db237e3e6",
+      "the_sha256": "4f42498a6f15c1b9763ab149eacc66878e787ae2aebda47784daaf1c44b19bc6",
       "the_status": "exported"
     },
     {
@@ -75,7 +80,7 @@
       "the_tag": "G2 the M28's blank",
       "the_bytes": 5690,
       "the_volume_mm3": 26707.433130403697,
-      "the_sha256": "8020cfd205aaff181ad8e1ed5268d2453747dc6bb66776145eb8d01d2382d0bd",
+      "the_sha256": "b9879385b385485255b08145c6cd78f812aba4c3c986b5fbcc64a658b8db168f",
       "the_status": "exported"
     },
     {
@@ -83,7 +88,7 @@
       "the_tag": "G3 the core chimney cap",
       "the_bytes": 5684,
       "the_volume_mm3": 10179.152896712629,
-      "the_sha256": "ea71bddbcb84823a9dd4eb952198823ac554645487ddb1ce0456a182abd33ea8",
+      "the_sha256": "e0a4ba3b7cf294dc69538653fbcc59b19fbb91e18df563fb0a5c047c04a6bf49",
       "the_status": "exported"
     },
     {
@@ -91,7 +96,7 @@
       "the_tag": "G4 the inner slot ring",
       "the_bytes": 9336,
       "the_volume_mm3": 19075.75059259715,
-      "the_sha256": "c2390f8250d9fd10a46cfc21649686c32d52a90cafeaa114b8c156ab8a46795f",
+      "the_sha256": "6c0c75692332b2be8eed69b62e9122e3b8d0f5a686a0be24c3f6f428d2f18efc",
       "the_status": "exported"
     },
     {
@@ -99,15 +104,15 @@
       "the_tag": "G5 the outer slot wall",
       "the_bytes": 9428,
       "the_volume_mm3": 359952.3215784873,
-      "the_sha256": "d4a8739af1f05ba3cc4e7aadf2196ed470604d11ab268b1410c50290f25ff8aa",
+      "the_sha256": "2baa252d17f1c63c5f4961a226e68f8269a15a2dd15d6e11a05969599cad4c38",
       "the_status": "exported"
     },
     {
       "the_name": "G6_08.step",
       "the_tag": "G6 the hull floor",
-      "the_bytes": 40080,
-      "the_volume_mm3": 137038.7789063821,
-      "the_sha256": "de258594ff2a9dbd67ad8c5aaac5c19ddf66fb31e7cb8f1497c7918619b813eb",
+      "the_bytes": 9361,
+      "the_volume_mm3": 153812.37631975632,
+      "the_sha256": "ea5faa6cde555a98374e40ea9190787ab271fd2aaf2ca2976a028fd7bb3d019f",
       "the_status": "exported"
     },
     {
@@ -115,36 +120,12 @@
       "the_tag": "G7 the chamber's ceiling",
       "the_bytes": 9333,
       "the_volume_mm3": 92890.61158134301,
-      "the_sha256": "9474c2aa087b456a439ad506c38b0402c1857c31d44b1dc0202d0fb7f744bc81",
-      "the_status": "exported"
-    },
-    {
-      "the_name": "G8_10.step",
-      "the_tag": "G8 the motor-port seals",
-      "the_bytes": 9319,
-      "the_volume_mm3": 319.6884684292995,
-      "the_sha256": "1727bb9a5af57f559fefcb81b3aa8c807dd85ea08e0dd2ff95b169080dfdd75a",
-      "the_status": "exported"
-    },
-    {
-      "the_name": "G8_11.step",
-      "the_tag": "G8 the motor-port seals",
-      "the_bytes": 9621,
-      "the_volume_mm3": 319.6884684292986,
-      "the_sha256": "26bd094c204e9d97382038e193bab5d8eb2e46c17ddd26c33c05caf866de1fe8",
-      "the_status": "exported"
-    },
-    {
-      "the_name": "G8_12.step",
-      "the_tag": "G8 the motor-port seals",
-      "the_bytes": 9621,
-      "the_volume_mm3": 319.68846842929906,
-      "the_sha256": "374cdbe5cd3cf72bf2d3f99d810a6f9a8fb672fb50a2567e0a898223e88804df",
+      "the_sha256": "0f9ae96646e95eada56d1a9adf81fcdb160c87c7a0c9b62422afd623128100a0",
       "the_status": "exported"
     }
   ],
-  "the_n_parts": 12,
+  "the_n_parts": 9,
   "the_n_empty": 0,
-  "the_total_volume_mm3": 828861.5693972053,
+  "the_total_volume_mm3": 844676.1014052916,
   "the_removed_files": []
 }

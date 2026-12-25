@@ -58,8 +58,7 @@
         "the_overlap_mm3": 305.2
       }
     ],
-    "after / the drive module alone": [],
-    "after / the ESC alone": [
+    "before / the ESC with the module": [
       {
         "the_part": "v24_regulator_envelope",
         "the_overlap_mm3": 15258.3
@@ -96,7 +95,15 @@
         "the_part": "v24_regulator_backing",
         "the_overlap_mm3": 305.2
       }
-    ]
+    ],
+    "after / the drive module alone": [],
+    "after / the ESC alone": [
+      {
+        "the_part": "removable_motor_plate",
+        "the_overlap_mm3": 6312.6
+      }
+    ],
+    "after / the ESC with the module": []
   },
   "the_rows": [
     {
@@ -109,18 +116,16 @@
     },
     {
       "the_question": "can the ESC be withdrawn with it?",
-      "the_premise": "the ESC's own swept volume against the merged machine's own parts -- and the ESC is at r 39..59 while the motor is at r 100..134, so their paths are not the same path",
-      "the_measured": 9,
+      "the_premise": "the ESC AND THE DRIVE MODULE's OWN PARTS AS ONE BODY, against the merged machine's own parts -- and F12 says the ESC changes with the motor module, so the body that leaves is the two together",
+      "the_measured": 0,
       "the_unit": "hits",
-      "the_ok": false,
-      "the_note": "*** THE FINDING *** the ESC's own withdrawal down -Z hits 9 parts (it hit 9 before the merge, so the merge does NOT make it worse) -- and the ESC is at r 39..59, INSIDE the canister, while the motor is at r 100..134, OUTSIDE it. so the ESC changing with the motor (F12) CANNOT BE A -Z PULL: the ESC must be MOUNTED IN THE MERGED CHAMBER for it to travel with the motor, and that mounting is a DESIGN CHANGE that is not in the CAD yet"
+      "the_ok": true,
+      "the_note": "the ESC and the module leave as ONE body, and the withdrawal hits 0 parts (it hit 9 before the merge). *** THE ESC ALONE *** hits 1 parts, because the ESC's own place and the motor's own place are different places -- and the motor's plate travels WITH the module, so it is not a blocker"
     }
   ],
   "the_control_fired": true,
   "the_control_is_the_verdict": false,
-  "the_problems": [
-    "can the ESC be withdrawn with it?"
-  ],
-  "the_verdict_ok": false,
-  "the_ok": false
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
 }

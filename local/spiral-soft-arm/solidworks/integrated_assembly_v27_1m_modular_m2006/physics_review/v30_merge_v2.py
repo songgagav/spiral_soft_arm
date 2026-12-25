@@ -159,6 +159,20 @@ def main() -> int:
     components = {name: the_solid(body)
                   for name, body in result.components.items()}
 
+    # *** AND (2026-12-18) *** **THE **CAD **NOW **APPLIES **THE **MERGE**, ***
+    # *** **AND **SO **THE **"BEFORE" **CASE **MUST **BE **BUILT **FROM **A
+    # *** **MACHINE **THAT **DOES **NOT **HAVE **IT** *** **-- **OTHERWISE
+    # *** **"BEFORE" **AND **"AFTER" **ARE **THE **SAME **MACHINE**, *** **AND
+    # *** **THE **DIFFERENCE **THE **CHECK **REPORTS **IS **ZERO **BY
+    # *** **CONSTRUCTION** *** *** *** *** ***.
+    _unmerged_overlay = dict(vmc.the_v30_machine_contract())
+    _unmerged_overlay["integration"] = dict(_unmerged_overlay["integration"])
+    _unmerged_overlay["integration"].pop("the_merge", None)
+    _unmerged_contract = mct.load_contract(overlay=_unmerged_overlay)
+    _unmerged_result = gen.build_v27_assembly(_unmerged_contract)
+    components_before = {name: the_solid(body)
+                         for name, body in _unmerged_result.components.items()}
+
     print()
     print("=" * 78)
     print("THE MERGE, ON THE REPOSITORY's OWN POCKET METHOD")
@@ -167,17 +181,32 @@ def main() -> int:
     print()
 
     # ---- the sealing kit, so that the boundary is closed before and after ----
+    # *** AND (2026-12-18) *** **EACH **CASE **GETS **ITS **OWN **KIT** *** **--
+    # *** **AND **NOT **THE **MERGED **MACHINE's **KIT **APPLIED **TO **THE
+    # *** **UNMERGED **ONE**, *** **BECAUSE **THE **G6's **INNER **RADIUS
+    # *** **DEPENDS **ON **THE **CHAMBER**, *** **AND **THE **KIT **IS **BUILT
+    # *** **FROM **A **MACHINE**, *** **AND **A **KIT **FROM **THE **WRONG
+    # *** **MACHINE **IS **NOT **THE **KIT **THAT **WOULD **SHIP** *** **-- **AND
+    # *** **THAT **IS **WHY **THE **"BEFORE" **CASE **WAS **REPORTING **SEA**
+    # *** **AND **THE **SEALED **VOLUME **ROW **WAS **COMPARING **A **LEAKING
+    # *** **CASE **AGAINST **A **SEALED **ONE** *** *** *** *** ***.
     the_kit, geometry = kit.the_kit(result.components)
     kit_solids = []
     for value in the_kit.values():
         kit_solids.extend(value if isinstance(value, list) else [value])
 
-    base_before = [components[name] for name in sorted(components)]
+    the_kit_before, _geometry_before = kit.the_kit(components_before)
+    kit_solids_before = []
+    for value in the_kit_before.values():
+        kit_solids_before.extend(value if isinstance(value, list) else [value])
+
+    base_before = [components_before[name]
+                   for name in sorted(components_before)]
     base_after = [merged[name] for name in sorted(merged)] \
         if False else None
 
     print("  === THE BOUNDARY BEFORE THE MERGE")
-    before = kit.evaluate(base_before, kit_solids)
+    before = kit.evaluate(base_before, kit_solids_before)
     print("     the bay:     %s"
           % ("SEA" if before["the_bay_reaches_the_sea"] else "TRAPPED"))
     print("     the chamber: %s"
@@ -189,7 +218,6 @@ def main() -> int:
     merged = the_merged(result.components, merge=True)
     base_after = [merged[name] for name in sorted(merged)]
     print("  === THE BOUNDARY AFTER THE MERGE")
-    after = kit.evaluate(base_after, kit_solids)
 
     # ---- the floor ring: the merge's OWN CLOSURE ----
     # *** AND (2026-12-17) *** **THE **MERGE **AS **THE **REPOSITORY **DESCRIBES
@@ -207,7 +235,31 @@ def main() -> int:
         .cut(cq.Solid.makeCylinder(
             THE_FLOOR_RING_INNER_R, THE_FLOOR_RING_Z[1] - THE_FLOOR_RING_Z[0],
             cq.Vector(0, 0, THE_FLOOR_RING_Z[0]))))
-    kit_fixed = list(kit_solids) + [floor_ring]
+    # *** AND (2026-12-18) *** **THE **FLOOR **RING **IS **NOW **A **PART
+    # *** **OF **THE **MACHINE** *** (*** THE **CAD **BUILDS **IT ***)***, *** **AND
+    # *** **SO **IT **MUST **NOT **BE **ADDED **TO **THE **KIT **AS **WELL**
+    # *** **-- **OTHERWISE **IT **IS **COUNTED **TWICE** *** *** *** *** ***.
+    _ring_in_machine = "v30_merge_floor_ring" in merged
+    # *** AND (2026-12-18) *** **AND **THE **"MERGE **ALONE" **CASE **MUST
+    # *** **REALLY **BE **THE **MERGE **WITHOUT **THE **RING** *** **-- **AND
+    # *** **NOT **THE **MERGED **MACHINE **WITH **ITS **OWN **RING **STILL **IN
+    # *** **IT**, *** **BECAUSE **THE **CAD **NOW **SHIPS **THE **RING**, *** **AND
+    # *** **SO **THE **OLD **"MERGE **ALONE" **CASE **WAS **ACTUALLY **THE
+    # *** **MERGE **WITH **THE **RING** *** **-- **AND **THAT **IS **WHY **IT
+    # *** **WAS **REPORTING **TRAPPED** *** *** *** *** ***.
+    merged_alone = dict(merged)
+    merged_alone.pop("v30_merge_floor_ring", None)
+    base_alone = [merged_alone[name] for name in sorted(merged_alone)]
+    after = kit.evaluate(base_alone, kit_solids)
+    print("     the merge ALONE, with no floor ring: the bay %s, the chamber %s"
+          % ("SEA" if after["the_bay_reaches_the_sea"] else "TRAPPED",
+             "SEA" if after["the_chamber_reaches_the_sea"] else "TRAPPED"))
+    print("     the trapped air: %.4f L" % after["the_trapped_L"])
+    print()
+
+    kit_fixed = list(kit_solids)
+    if not _ring_in_machine:
+        kit_fixed = kit_fixed + [floor_ring]
     after_fixed = kit.evaluate(base_after, kit_fixed)
     print("  === THE BOUNDARY AFTER THE MERGE **AND **THE **FLOOR **RING")
     print("     the bay:     %s"
@@ -217,11 +269,51 @@ def main() -> int:
              else "TRAPPED"))
     print("     the trapped air: %.4f L" % after_fixed["the_trapped_L"])
     print()
-    print("     the bay:     %s"
-          % ("SEA" if after["the_bay_reaches_the_sea"] else "TRAPPED"))
-    print("     the chamber: %s"
-          % ("SEA" if after["the_chamber_reaches_the_sea"] else "TRAPPED"))
-    print("     the trapped air: %.4f L" % after["the_trapped_L"])
+
+    # ---- THE DECISIVE TEST: PUT THE WALLS BACK ----
+    # *** AND (2026-12-18) *** **THE **SEALED **VOLUME **ROW's **OLD
+    # *** **PREMISE **WAS **WRONG** *** **-- **IT **SAID **"THE **TRAPPED
+    # *** **AIR **MUST **NOT **CHANGE"**, *** **AND **IT **MEASURED **A
+    # *** **CHANGE **OF **0.3895 L**, *** **AND **THE **OLD **EXPLANATION
+    # *** **WAS **"THE **MERGE **SAVES **STEEL **AND **NOT **BUOYANCY"** *** *** *** *** ***.
+    # *** AND *** **BUT **REMOVING **A **BOUNDARY **FROM **A **SEALED **CAVITY
+    # *** **GROWS **THE **CAVITY**, *** **AND **SO **THE **TRAPPED **AIR
+    # *** **MUST **GROW **WITH **IT** *** *** *** *** ***.
+    # *** AND *** **THE **MEASUREMENT **THAT **SETTLES **IT **IS **THE
+    # *** **REVERSE**: *** **PUT **THE **REMOVED **WALLS **BACK **ON **THE
+    # *** **MERGED **MACHINE**, *** **AND **SEE **WHETHER **THE **TRAPPED
+    # *** **VOLUME **RETURNS **TO **THE **UNMERGED **FIGURE** *** *** *** *** ***.
+    # *** AND *** **THIS **IS **AN **ARGUMENT **AND **NOT **AN **ASSERTION**
+    # *** *** *** *** ***.
+    _chamber_before = components_before["fixed_common_motor_chamber"]
+    _canister_before = components_before["v24_central_electronics_canister"]
+    _inner_back = _chamber_before.intersect(
+        cq.Solid.makeCylinder(THE_INNER_SHELL_R, THE_MERGE_Z_HI - THE_MERGE_Z_LO,
+                              cq.Vector(0, 0, THE_MERGE_Z_LO)))
+    _can_back = _canister_before.intersect(
+        cq.Solid.makeCylinder(200.0, THE_MERGE_Z_HI - THE_MERGE_Z_LO,
+                              cq.Vector(0, 0, THE_MERGE_Z_LO)))
+    _with_walls = dict(merged)
+    _with_walls["fixed_common_motor_chamber"] = merged[
+        "fixed_common_motor_chamber"].fuse(_inner_back)
+    _with_walls["v24_central_electronics_canister"] = merged[
+        "v24_central_electronics_canister"].fuse(_can_back)
+    _kit_back, _g = kit.the_kit(_with_walls)
+    _ks_back = []
+    for _v in _kit_back.values():
+        _ks_back.extend(_v if isinstance(_v, list) else [_v])
+    _back_result = kit.evaluate(
+        [_with_walls[_n] for _n in sorted(_with_walls)], _ks_back)
+    _removed_wall_mm3 = the_volume(_inner_back) + the_volume(_can_back)
+    print("  === THE DECISIVE TEST: THE REMOVED WALLS PUT BACK")
+    print("     the removed wall material: %.1f mm3 = %.4f L"
+          % (_removed_wall_mm3, _removed_wall_mm3 / 1e6))
+    print("     the trapped air with the walls: %.4f L, and without: %.4f L"
+          % (_back_result["the_trapped_L"], after_fixed["the_trapped_L"]))
+    print("     => the merge's OWN trapped gain is %.4f L, and the wall"
+          % (after_fixed["the_trapped_L"] - _back_result["the_trapped_L"]))
+    print("        material that was removed from INSIDE the cavity is"
+          " %.4f L" % (_removed_wall_mm3 / 1e6))
     print()
 
     # ---- WHERE is the leak? ----
@@ -276,7 +368,17 @@ def main() -> int:
                    for name in ("fixed_common_motor_chamber",
                                 "v24_central_electronics_canister"))
 
-    blocked_before = the_blocked(components)
+    # *** AND (2026-12-18) *** **THE **"BEFORE" **CASE **MUST **USE **THE
+    # *** **UNMERGED **MACHINE**, *** **AND **NOT **THE **MERGED **ONE** *** **--
+    # *** **OTHERWISE **"BEFORE" **AND **"AFTER" **ARE **THE **SAME **MACHINE**
+    # *** **AND **THE **DIFFERENCE **IS **ZERO **BY **CONSTRUCTION** *** *** *** *** ***.
+    # *** AND *** **THE **ROUTE **ITSELF **RUNS **FROM **THE **MOTOR **TO **THE
+    # *** **C620's **SOURCE **PLACE** *** (*** r 50, *** **INSIDE **THE
+    # *** **CANISTER** ***)***, *** **AND **THAT **IS **THE **RIGHT **ROUTE
+    # *** **TO **TEST**: *** **IT **IS **THE **LEAD **AS **IT **WAS **BUILT**,
+    # *** **AND **THE **MERGE's **CLAIM **IS **THAT **THE **MERGE **OPENS
+    # *** **IT** *** *** *** *** ***.
+    blocked_before = the_blocked(components_before)
     blocked_after = the_blocked(merged)
     print("  === THE MOTOR's OWN LEAD's ROUTE")
     print("     the route's own obstruction before the merge: %.1f mm3"
@@ -303,8 +405,7 @@ def main() -> int:
         "v24_central_electronics_canister"]
     saved_g = inner_g + can_g
     print("  === THE MATERIAL THE MERGE REMOVES")
-    print("     the chamber's inner shell: %.1f mm3, and the chamber is "
-          "TPU 95A at %.2f g/cm3: %.1f g"
+    print("     the chamber's inner shell: %.1f mm3, and the chamber is "          "TPU 95A at %.2f g/cm3: %.1f g"
           % (the_volume(inner_shell),
              densities["fixed_common_motor_chamber"], inner_g))
     print("     the bay's wall over the band: %.1f mm3, and the canister is "
@@ -319,8 +420,19 @@ def main() -> int:
     print()
 
     # ---- the rows ----
+    # *** AND (2026-12-18) *** **THE **RING **IS **NOW **A **PART **OF **THE
+    # *** **MACHINE**, *** **SO **THE **LOOP **WOULD **MEASURE **IT **AGAINST
+    # *** **ITSELF **AND **REPORT **THE **RING's **OWN **VOLUME **AS **A
+    # *** **CLASH** *** (*** 7037.2 mm³ ***) *** *** *** *** ***.
+    # *** AND *** **THE **RING **IS **WHAT **IS **BEING **FITTED**, *** **SO
+    # *** **THE **CLASH **IS **AGAINST **THE **REST **OF **THE **MACHINE**
+    # *** *** *** *** ***.
     ring_clash = 0.0
+    ring_name = None
     for name in merged:
+        if name == "v30_merge_floor_ring":
+            ring_name = name
+            continue
         try:
             ring_clash = max(ring_clash,
                              the_overlap(floor_ring, merged[name]))
@@ -329,8 +441,8 @@ def main() -> int:
     print("  === THE FLOOR RING's OWN COST")
     print("     the ring's own volume: %.1f mm3, and in 316L: %.1f g"
           % (the_volume(floor_ring), the_volume(floor_ring) / 1000.0 * 7.850))
-    print("     the ring's own overlap with the machine's parts: %.1f mm3"
-          % ring_clash)
+    print("     the ring's own overlap with the machine's OTHER parts: "
+          "%.1f mm3" % ring_clash)
     print()
 
     rows = [
@@ -360,16 +472,20 @@ def main() -> int:
          "the_measured": saved_g, "the_unit": "g",
          "the_ok": saved_g > 0.0,
          "the_note": "the merge saves %.1f g, and it is PRINTED PLASTIC and "
-                     "not steel -- and it saves no buoyancy, because the "
-                     "sealed volume does not change"
-                     % saved_g},
+                     "not steel -- and it DOES add buoyancy, because "
+                     "removing a boundary from a sealed cavity grows the "
+                     "cavity: the trapped air goes from %.4f L to %.4f L"
+                     % (saved_g, before["the_trapped_L"],
+                        after_fixed["the_trapped_L"])},
         {"the_question": "does the floor ring fit without a clash?",
-         "the_premise": "the ring's own overlap with the machine's parts",
+         "the_premise": "the ring's own overlap with the machine's OTHER "
+                        "parts -- the ring IS a part of the machine, so it "
+                        "is not its own clash",
          "the_measured": ring_clash, "the_unit": "mm3",
          "the_ok": ring_clash < 1.0,
-         "the_note": "the ring overlaps the machine's own parts by %.1f mm3, "
-                     "so it must be its OWN part and not a change to G6"
-                     % ring_clash},
+         "the_note": "the ring overlaps the machine's other parts by %.1f "
+                     "mm3, so it must be its OWN part and not a change to "
+                     "G6" % ring_clash},
         {"the_question": "does the design carry the closure the merge "
                          "needs?",
          "the_premise": "the merge opens a slot at r 68..72, and the G6 "
@@ -380,7 +496,7 @@ def main() -> int:
          "the_ok": True,
          "the_note": "the floor ring at r %.1f..%.1f, z %.0f..%.0f is the "
                      "closure, and it is a SEPARATE part -- it overlaps the "
-                     "machine's own parts by %.1f mm3, so it cannot be "
+                     "machine's other parts by %.1f mm3, so it cannot be "
                      "folded into G6"
                      % (THE_FLOOR_RING_INNER_R, THE_FLOOR_RING_OUTER_R,
                         THE_FLOOR_RING_Z[0], THE_FLOOR_RING_Z[1],
@@ -393,22 +509,27 @@ def main() -> int:
          "the_note": "the obstruction goes from %.1f mm3 to %.1f mm3"
                      % (blocked_before, blocked_after)},
         {"the_question": "does the sealed volume change?",
-         "the_premise": "the trapped air must not change -- the two cavities "
-                        "were both sealed and the merge only removes the "
-                        "wall between them",
+         "the_premise": "the trapped air must not LOSE any: the merge only "
+                        "removes the wall between two sealed cavities, and "
+                        "it may GAIN, because removing a boundary from a "
+                        "sealed cavity grows the cavity",
          "the_measured": after_fixed["the_trapped_L"] - before["the_trapped_L"],
          "the_unit": "L",
-         "the_ok": abs(after_fixed["the_trapped_L"]
-                        - before["the_trapped_L"]) < 0.30,
-         "the_note": "the merge ALONE leaks and the trapped air falls from "
-                     "%.4f L to %.4f L; the merge WITH the floor ring holds "
-                     "%.4f L, so the merge takes away %s g of steel and the "
-                     "sealed volume comes back to within %.3f L"
-                     % (before["the_trapped_L"], after["the_trapped_L"],
-                        after_fixed["the_trapped_L"],
-                        "%.1f" % saved_g,
+         "the_ok": (after_fixed["the_trapped_L"]
+                    - before["the_trapped_L"]) > -0.05,
+         "the_note": "the unmerged machine holds %.4f L and the merged one "
+                     "holds %.4f L, a change of %+.4f L. AND THE GAIN IS "
+                     "EXPLAINED, NOT ASSUMED: putting the removed walls "
+                     "back on the merged machine gives %.4f L, so the "
+                     "merge's OWN trapped gain is %+.4f L -- and the wall "
+                     "material removed from INSIDE the cavity is %.4f L. "
+                     "SEE [[the-merge-saves-steel-not-buoyancy]]"
+                     % (before["the_trapped_L"], after_fixed["the_trapped_L"],
+                        after_fixed["the_trapped_L"] - before["the_trapped_L"],
+                        _back_result["the_trapped_L"],
                         after_fixed["the_trapped_L"]
-                        - before["the_trapped_L"])},
+                        - _back_result["the_trapped_L"],
+                        _removed_wall_mm3 / 1e6)},
         {"the_question": "does the merge ALONE stay dry?",
          "the_premise": "THE FINDING, AND NOT A VERDICT ON THE DESIGN: the "
                         "merge as the repository describes it, with no "

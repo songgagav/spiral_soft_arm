@@ -18,83 +18,89 @@
     "the_cover_inner_r_mm": 147.89611541307906,
     "the_m28_bore_r_mm": 13.9,
     "the_canister_r_min_mm": 44.7102,
-    "the_ports": []
+    "the_ports": [],
+    "the_motor_goes_through_the_floor": true,
+    "the_floor_band_mm": [
+      -114.0,
+      -110.0
+    ]
   },
   "the_parts": [
     {
       "the_name": "G2_01.step",
       "the_tag": "G2 the M28's blank",
-      "the_bytes": 5690,
+      "the_bytes": 5692,
       "the_volume_mm3": 26707.433130403697,
-      "the_sha256": "1a46af6dd8140e729b5765103c73b37c7a8c2eddf7b796e7fb6bc645e172d14e",
+      "the_sha256": "c12dc6657a236afd63edc8b31684ffbe02893b3812a3410f335910bf1b50a2f4",
       "the_status": "exported"
     },
     {
       "the_name": "G3_02.step",
       "the_tag": "G3 the core chimney cap",
-      "the_bytes": 5684,
+      "the_bytes": 5686,
       "the_volume_mm3": 10179.152896712629,
-      "the_sha256": "afa3109ac361e1e0a9acc363898dad10c985af4c82f92ca823c8b271017cc726",
+      "the_sha256": "af296b6f977e38bf4ab5a4a429a8dc47c37fd7ef696a75a2653b3db29b2b84d5",
       "the_status": "exported"
     },
     {
       "the_name": "G4_03.step",
       "the_tag": "G4 the inner slot ring",
-      "the_bytes": 9336,
+      "the_bytes": 9338,
       "the_volume_mm3": 85928.84226098802,
-      "the_sha256": "0a49460e615ff99fe815a558673ef2fdffaf50972a3df5195da0fb2bcce43831",
+      "the_sha256": "b81cde67dea97f9d8c4ddea81383f42747d2d54043b2beb81415df3bd92ef1f0",
       "the_status": "exported"
     },
     {
       "the_name": "G5_04.step",
       "the_tag": "G5 the outer slot wall",
-      "the_bytes": 9431,
+      "the_bytes": 9433,
       "the_volume_mm3": 386625.7193061719,
-      "the_sha256": "1f3d257b978b530539d1cf585fb2445613ffd785985982019109a8f82d8722b1",
+      "the_sha256": "cc7657f0ca30385fbfc5fb8589bb3a0ba71f9487294d883990e67daddb387142",
       "the_status": "exported"
     },
     {
       "the_name": "G6_05.step",
       "the_tag": "G6 the hull floor",
-      "the_bytes": 20672,
+      "the_bytes": 20674,
       "the_volume_mm3": 170817.8173536379,
-      "the_sha256": "c29a4274df3c20d3959ca4f7918b2fb0899c7183d21f445c5680adffcf273139",
+      "the_sha256": "5c84096cd18ef918290ebd10aae4b50a8b1827e4491e1ac1d61effa3a74a69aa",
       "the_status": "exported"
     },
     {
       "the_name": "G7_06.step",
       "the_tag": "G7 the chamber's ceiling",
-      "the_bytes": 9333,
+      "the_bytes": 9335,
       "the_volume_mm3": 109603.8844984407,
-      "the_sha256": "3888cf08c42410ee060bed71d7b079caa2da3da7516b4594e4c59ce593cabaea",
+      "the_sha256": "b0a11aa42e5e7fef117bfa07ec5edd973eca85cf752f2a4512e7dbe450ad3ec6",
       "the_status": "exported"
     },
     {
       "the_name": "G8_07.step",
       "the_tag": "G8 the motor-port seals",
-      "the_bytes": 9317,
+      "the_bytes": 9319,
       "the_volume_mm3": 319.6884684292995,
-      "the_sha256": "172ab94d3c6e2310eb67026e1a9b11292abb6427b186ad80e4e2a5dec5a857fc",
+      "the_sha256": "fb334a1f04ee747303f0523c43ab3c60d58b9691b9d601535dc62d4c80f6506a",
       "the_status": "exported"
     },
     {
       "the_name": "G8_08.step",
       "the_tag": "G8 the motor-port seals",
-      "the_bytes": 9619,
+      "the_bytes": 9621,
       "the_volume_mm3": 319.6884684292986,
-      "the_sha256": "d85b55308e2483adcaf55eedfd6585ecb27a66c7d8d8af4c9261ffc175c63643",
+      "the_sha256": "09fc16b996a4aa8ff784b05e707d3f165814c3d5b3cce42b2c82b0f97d259241",
       "the_status": "exported"
     },
     {
       "the_name": "G8_09.step",
       "the_tag": "G8 the motor-port seals",
-      "the_bytes": 9619,
+      "the_bytes": 9621,
       "the_volume_mm3": 319.68846842929906,
-      "the_sha256": "bf2087ffe20c877215781709d4f1d18306388ffe59a14293cb0893d43d7736b1",
+      "the_sha256": "ebae26e2d66a458afb4380b2b5a911cc086a82e5480ac933b4b32c04c41e796c",
       "the_status": "exported"
     }
   ],
   "the_n_parts": 9,
   "the_n_empty": 0,
-  "the_total_volume_mm3": 790821.9148516427
+  "the_total_volume_mm3": 790821.9148516427,
+  "the_removed_files": []
 }

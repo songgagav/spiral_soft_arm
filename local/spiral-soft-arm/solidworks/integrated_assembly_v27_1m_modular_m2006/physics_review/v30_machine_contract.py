@@ -741,7 +741,7 @@ def the_v30_machine_contract(base=None):
             # *** **SEALED**, *** **OR **THE **DRY **CAVITY **IS **LOST**
             # *** *** *** *** ***. *** AND *** **THE **SEAL **MUST **PRESS
             # *** **ON **THE **MOTOR's **OWN **CASING** *** **-- **AND **A
-            # *** **BORE **OF **20.9 **HOLDS **THE **CAVITY **AT **7.8136
+            # *** **BORE **OF **20.9 **HOLDS **THE **CAVITY **AT **7.8214
             # *** **L**, *** **AND **A **BORE **OF **21.4 **LOSTS **IT**
             # *** *** *** *** ***.
             "the_motor_port_seal_bore_mm": 20.9,
@@ -749,12 +749,12 @@ def the_v30_machine_contract(base=None):
                                                "radius, 21.0 mm, less "
                                                "0.1 mm of pressing",
             "the_seal_is_a_new_part": True,
-            "the_measured_cost_mm3": 17426.4,
-            "the_measured_cost_g": 21.1,
+            "the_measured_cost_mm3": 26139.6,
+            "the_measured_cost_g": 31.6,
             "the_material_is": "printed TPU 95A at 1.21 g/cm3",
-            "the_dry_cavity_with_the_holes_and_the_seals_L": 7.8136,
+            "the_dry_cavity_with_the_holes_and_the_seals_L": 7.8214,
             "the_dry_cavity_without_the_seals_L": 1.4714,
-            "the_dry_cavity_with_the_solid_floor_L": 7.8138,
+            "the_dry_cavity_with_the_solid_floor_L": 7.8212,
             "the_measured_by": "physics_review/v30_hull_floor_holes.py",
         },
         # *** AND (2026-12-17) *** **THE **ESC **MOVES **OUT **OF **THE **BAY
@@ -772,17 +772,89 @@ def the_v30_machine_contract(base=None):
             # *** **A **SECOND **WAY**, *** **BY **STEPPING **THE **BODY
             # *** **DOWN **1 mm **AT **A **TIME** *** *** *** *** ***.
             # *** AND *** **THE **CLEAN **PLACES **ARE **r 91…110** *** *** *** *** ***.
-            "the_esc_centre_radius_mm": 91.0,
+            "the_esc_centre_radius_mm": 93.0,
             "the_esc_centre_radius_is_blocked": True,
             "the_esc_centre_radius_blocked_by": "fixed_drive_plate_register_"
                                                  "seat",
             "the_esc_centre_radius_blocked_mm3": 207.2,
             "the_esc_centre_radius_blocked_at_mm": 81.0,
             "the_esc_centre_radius_blocked_at_travel_mm": 27,
-            "the_esc_clean_radius_min_mm": 91.0,
+            "the_esc_clean_radius_min_mm": 92.0,
             "the_esc_clean_radius_max_mm": 110.0,
+            # *** AND (2026-12-18) *** **AND **THERE **IS **A **SECOND
+            # *** **BLOCKER **AT **r 91 **THAT **THE **FIRST **SCAN **COULD
+            # *** **NOT **SEE**: *** **THE **MOTOR's **OWN **−Z **SWEEP**
+            # *** **GRAZES **THE **ESC **BY **8.6 mm³** *** **-- **AND **THAT
+            # *** **IS **WHY **THE **AZIMUTH **IS **NOT **A **ROUND
+            # *** **SERIES** *** *** *** *** ***.
+            "the_esc_sweep_graze_mm3": 8.6,
+            "the_esc_sweep_graze_at_azimuths_deg": [238.3, 248.1],
+            "the_esc_sweep_graze_at_r_mm": [99.51, 100.30],
+            "the_esc_azimuth_offset_from_the_motor_deg": 17.0,
+            "the_esc_azimuth_offset_is_measured": True,
+            "the_esc_motor_sweep_half_angle_deg": 10.6,
+            "the_esc_azimuth_margin_deg": 4.4,
+            # *** AND (2026-12-18) *** **AND **THE **15° **OFFSET **WAS
+            # *** **WRONG**, *** **AND **IT **WAS **WRONG **BECAUSE **THE
+            # *** **MEASUREMENT **ONLY **LOOKED **AT **THE **ENVELOPE** *** *** *** *** ***.
+            # *** AND *** **THE **BACKING **IS **A **RADIAL **PLATE **AT
+            # *** **r 97.1..99.3**, *** **AND **IT **IS **WIDER **IN **ANGLE
+            # *** **THAN **THE **ENVELOPE**: *** **IT **SPANS **±8.0° **AT
+            # *** **r 98**, *** **AND **THE **MOTOR **SPANS **±8.5° **THERE**
+            # *** **-- **AND **8.0 + 8.5 = 16.5° > 15°, *** **SO **THE **TWO
+            # *** **BANDS **OVERLAP **BY **1.5°** *** *** *** *** ***.
+            # *** AND *** **THE **MEASURED **OVERLAP **WAS **170.9 mm³**
+            # *** **AGAINST **THE **MOTORS** *** *** *** *** ***.
+            # *** AND *** **AT **17° **AND **ABOVE **THE **CLASH **IS
+            # *** **ZERO** *** *** *** *** ***.
+            "the_esc_backing_angular_half_width_deg": 8.0,
+            "the_esc_motor_angular_half_width_deg": 8.5,
+            "the_esc_offset_15_deg_clash_mm3": 170.9,
+            "the_esc_minimum_clear_offset_deg": 17.0,
+            "the_esc_azimuth_offset_candidates_deg": [
+                0.0, 5.0, 10.0, 12.5, 15.0, 16.0, 17.0, 18.0, 20.0, 25.0,
+                30.0],
+            # *** AND (2026-12-18) *** **AND **THE **PLACEMENT **MUST **BE
+            # *** **RADIAL**, *** **AND **NOT **"THE **BOX's **CENTRE **IS **ON
+            # *** **THE **RADIUS"** *** **-- **BECAUSE **THE **C620's **AT
+            # *** **az **120 **AND **240 **ARE **NOT **CONCENTRIC **WITH **THE
+            # *** **ORIGIN**, *** **AND **THE **BOX **METHOD **PUT **THEM **AT
+            # *** **r 77.5**, *** **AND **THE **DRIVE **PLATE's **REGISTER
+            # *** **SEAT **IS **AT **r 82.5..84.5** *** *** *** *** ***.
+            "the_esc_placement_is_radial": True,
+            "the_esc_radial_span_mm": [85.25, 96.75],
+            "the_esc_register_seat_overlap_mm3": 0.0,
+            "the_esc_box_method_would_put_it_at_mm": 77.5,
             "the_esc_z_mm": -103.0,
-            "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
+            # *** AND (2026-12-18) *** **AND **THE **RADIUS **MOVED **FROM
+            # *** **91 **TO **93**, *** **AND **THE **REASON **IS **THE
+            # *** **WITHDRAWAL **PATH**, *** **NOT **THE **FIT** *** *** *** *** ***.
+            # *** AND *** **THE **GROUP's **INNER **CORNER **AT **r 91 **PASSES
+            # *** **r 84.5 **-- **THE **REGISTER **SEAT's **OWN **CORNER **--
+            # *** **ON **THE **WAY **DOWN**, *** **AND **IT **HIT **IT **BY
+            # *** **187 mm³** *** *** *** *** ***.
+            # *** AND *** **AT **r 90 **THE **HIT **IS **8.7 mm³**, *** **AND
+            # *** **AT **r 92 **AND **ABOVE **IT **IS **ZERO** *** *** *** *** ***.
+            # *** AND *** **AND **r 93 **IS **THE **CHOSEN **ONE**, *** **BECAUSE
+            # *** **IT **IS **ONE **MILLIMETRE **INSIDE **THE **CLEAR **BAND** *** *** *** *** ***.
+            "the_esc_minimum_clear_radius_mm": 92.0,
+            "the_esc_radius_at_91_mm3_seat_hit": 187.0,
+            # *** AND (2026-12-18) *** **THE **AZIMUTHS **ARE **THE **MOTOR's
+            # *** **OWN **AZIMUTHS **PLUS **A **MEASURED **OFFSET** *** **-- **AND
+            # *** **THE **OFFSET **IS **15°**, *** **AND **AT **THE **OLD
+            # *** **ROUNDED **AZIMUTHS **OF **0/120/240** *** **THE **MOTOR's
+            # *** **OWN **−Z **SWEEP **GRAZES **THE **ESC **BY **8.6 mm³**
+            # *** *** *** *** ***.
+            # *** AND *** **AT **THE **MEASURED **OFFSET **EVERYTHING **IS
+            # *** **CLEAR**: *** **ZERO **CLASH **WITH **ALL **THREE **MOTOR
+            # *** **SWEEPS**, *** **AND **THE **ESC's **OWN **−Z **PATH **IS
+            # *** **CLEAR** *** *** *** *** ***.
+            "the_esc_azimuths_deg": [2.231, 122.231, 242.231],
+            "the_esc_azimuths_source": "each motor's own azimuth plus a "
+                                       "measured 17 deg offset",
+            "the_esc_azimuth_offset_deg": 17.0,
+            "the_esc_offset_is_measured": True,
+            "the_esc_at_the_old_azimuths_grazed_mm3": 8.6,
             "the_clean_places_found": 92,
             "the_places_scanned": 190,
             "the_clash_mm3": 0.0,

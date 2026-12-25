@@ -343,8 +343,23 @@ def build_the_drum_cached(lay, j, r_face, r_bore, use_cache=True):
                     and len(shape.solids().vals()) > 0):
                 bb = shape.val().BoundingBox()
                 u = lay.unit(j)
+                # *** (2026-12-18) *** **THE **CHECK'S **REFERENCE **WAS
+                # *** **WRONG**, *** **AND **IT **MADE **THE **CACHE **DEAD**
+                # *** *** *** *** ***.
+                # *** AND *** **THE **DRUM **IS **BUILT **IN **ITS **OWN
+                # *** **FRAME** (*** "THE **TIP-WARD **FACE **AT **THE
+                # *** **LOCAL **ORIGIN, *** **THE **AXIS **ALONG **+X**" ***),
+                # *** **SO **ITS **BOX **RUNS **FROM **0 **TO **`u.length`**.
+                # *** AND *** **THE **OLD **CHECK **COMPARED **`bb.xmax`**
+                # *** **AGAINST **`u.x_start + u.length`** *** **-- **THE
+                # *** **LAYOUT's **GLOBAL **X** *** **-- **SO **IT **FAILED
+                # *** **FOR **EVERY **DRUM **AFTER **THE **FIRST**, *** **AND
+                # *** **THE **CACHE **REBUILT **THEM **ALL**, *** **EVERY
+                # *** **RUN** *** *** *** *** ***.
+                # *** AND *** **AND **THE **FIRST **DRUM **PASSED **ONLY
+                # *** **BECAUSE **ITS **`x_start` **IS **ZERO** *** *** *** *** ***.
                 if (abs((bb.xmax - bb.xmin) - u.length) < 0.05
-                        and abs(bb.xmax - (u.x_start + u.length)) < 0.05):
+                        and abs(bb.xmax - u.length) < 0.05):
                     return shape.val()
         except Exception:
             pass
