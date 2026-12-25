@@ -1,0 +1,17 @@
+[
+  {
+    "route": "01",
+    "valid": true,
+    "new_overlap_flags": []
+  },
+  {
+    "route": "02",
+    "valid": true,
+    "new_overlap_flags": []
+  },
+  {
+    "route": "03",
+    "valid": true,
+    "new_overlap_flags": []
+  }
+]
