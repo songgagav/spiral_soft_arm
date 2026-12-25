@@ -1,0 +1,133 @@
+{
+ "the_tolerances": {
+  "the_root_flats": [
+   0.4,
+   0.25,
+   0.55,
+   "a clearance"
+  ],
+  "the_root_register": [
+   0.0,
+   -0.05,
+   0.05,
+   "a register, so it LOCATES"
+  ],
+  "the_flange_bolt_holes": [
+   0.2,
+   0.1,
+   0.3,
+   "an M5's clearance hole"
+  ],
+  "the_spigot_cone_radial": [
+   0.6,
+   0.5,
+   0.7,
+   "a taper's radial gap"
+  ],
+  "the_dowels": [
+   0.02,
+   0.0,
+   0.04,
+   "a dowel's fit"
+  ]
+ },
+ "the_flats": {
+  "the_nominal_mm": 0.4,
+  "the_measured": [
+   {
+    "the_azimuth_deg": 60.0,
+    "the_clearance_mm": 0.4005,
+    "the_in_band": true
+   },
+   {
+    "the_azimuth_deg": 180.0,
+    "the_clearance_mm": 0.401,
+    "the_in_band": true
+   },
+   {
+    "the_azimuth_deg": 300.0,
+    "the_clearance_mm": 0.4016,
+    "the_in_band": true
+   }
+  ],
+  "the_spread_mm": 0.001,
+  "the_ok": true
+ },
+ "the_register": {
+  "the_rows": [
+   {
+    "the_item": "the register's outer diameter",
+    "the_measured": 130.0,
+    "the_published": 130.0,
+    "the_ok": true
+   },
+   {
+    "the_item": "the flange's outer radius",
+    "the_measured": 90.0,
+    "the_published": 90.0,
+    "the_ok": true
+   },
+   {
+    "the_item": "the register's bore must clear the root's own bore",
+    "the_measured": 13.6406,
+    "the_published": 13.6406,
+    "the_ok": true
+   },
+   {
+    "the_item": "the bolt circle must lie on the flange",
+    "the_measured": 80.0,
+    "the_published": 90.0,
+    "the_ok": true
+   }
+  ],
+  "the_ok": true
+ },
+ "the_taper": {
+  "the_rows": [
+   {
+    "the_joint_between": [
+     0,
+     1
+    ],
+    "the_radial_gap_at_the_root_mm": 0.6,
+    "the_radial_gap_at_the_tip_mm": 0.6,
+    "the_smallest_mm": 0.6,
+    "the_in_band": true
+   },
+   {
+    "the_joint_between": [
+     1,
+     2
+    ],
+    "the_radial_gap_at_the_root_mm": 0.6,
+    "the_radial_gap_at_the_tip_mm": 0.6,
+    "the_smallest_mm": 0.6,
+    "the_in_band": true
+   },
+   {
+    "the_joint_between": [
+     2,
+     3
+    ],
+    "the_radial_gap_at_the_root_mm": 0.6,
+    "the_radial_gap_at_the_tip_mm": 0.6,
+    "the_smallest_mm": 0.6,
+    "the_in_band": true
+   },
+   {
+    "the_joint_between": [
+     3,
+     4
+    ],
+    "the_radial_gap_at_the_root_mm": 0.6,
+    "the_radial_gap_at_the_tip_mm": 0.6,
+    "the_smallest_mm": 0.6,
+    "the_in_band": true
+   }
+  ],
+  "the_ok": true
+ },
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}

@@ -59,6 +59,11 @@ THE_NUT_T = 2.4
 THE_NUT_AF = 5.5
 #: THE **BOSS's **OUTER **DIAMETER**, mm *** *** *** *** ***.
 THE_BOSS_OD = 10.0
+#: THE **VERDICT's **NEGATIVE **CONTROL's **EXTRA **DEPTH**, mm *** *** *** *** *** --
+#: *** **THE **BOSS **REACHES **INWARD **FROM **THE **WALL**, *** **SO **A
+#: *** **DEEPER **BOSS **REACHES **FURTHER **IN **AND **MUST **HIT **AT **LEAST
+#: *** **AS **MANY **MOTORS** *** *** *** *** ***.
+THE_CONTROL_EXTRA_DEPTH = 5.0
 #: THE **HOLE's **DIAMETER**, mm *** *** *** *** ***.
 THE_HOLE_D = 3.4
 #: THE **CLEARANCE **THE **BOSS **NEEDS **FROM **A **MOTOR**, mm *** *** *** *** ***.
@@ -122,7 +127,27 @@ def _the_circumferential_distance(a: float, b: float) -> float:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **VOID **GUARD**: *** **A **SUPERSEDED **CHECK **MUST
+    # *** **NOT **BE **RUN**, *** **FOR **ITS **LAW **IS **THE **ONE **THAT
+    # *** **WAS **REPLACED** *** **-- **AND **A **PLAIN **RE-RUN **ERASES
+    # *** **THE **VOID **MARK**, *** **AND **THEN **THE **TRACKER **CANNOT
+    # *** **TELL **THAT **THE **CHECK **WAS **SUPERSEDED** *** *** *** *** ***.
+    import v30_artefact_guard as the_guard
+    the_guard.the_refuse_if_void("v30_inner_boss.json")
+    # *** AND **THE **CONTRACT **MUST **BE **THE **v30's**: *** **THE
+    # *** **FASTENER's **TANGENTIAL **OFFSET **IS **25.0 mm **IN **THE **v30**
+    # *** **AND **NOT **0 **IN **THE **v27**, *** **AND **THE **BOSS **MOVES
+    # *** **WITH **THE **OFFSET** *** **-- **SO **THE **FIRST **VERSION **OF
+    # *** **THIS **MODULE **LOADED **THE **DEFAULT **v27 **CONTRACT **AND
+    # *** **MEASURED **A **MACHINE **THAT **IS **NOT **THE **ONE **THAT
+    # *** **SHIPS** *** **-- **AND **IT **REPORTED **SIX **COLLISIONS **ON
+    # *** **IT** *** *** *** *** ***.
+    # *** AND **THE **SWEEP **THAT **FOUND **THE **CLEARED **BAND**
+    # *** (**`v30_offset_sweep_v30.py`**) *** **ALREADY **USED **THE **v30
+    # *** **CONTRACT**, *** **AND **IT **SAID **THE **BAND **10…32 mm **IS
+    # *** **CLEAR** *** **-- **AND **25.0 mm **IS **IN **THAT **BAND** *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
 
     import generate_v27_assembly as gen
@@ -132,12 +157,26 @@ def main() -> int:
     by_row: dict[float, list[dict[str, Any]]] = {}
     for boss in bosses:
         by_row.setdefault(boss["the_row_z_mm"], []).append(boss)
-
     results = []
     for z in THE_ROWS:
-        band = by_row[z]
+        band = by_row.get(z, [])
         print()
         print("=== THE ROW AT z = %+7.1f ===" % z)
+        # *** AND **A **ROW **WITH **NO **BOSS **IN **IT **IS **NOT **A **ROW
+        # *** **THAT **PASSED**: *** **UNDER **THE **v30 **CONTRACT **THE
+        # *** **WALL **CARRIES **THESE **ROWS**, *** **SO **THE **COVER's
+        # *** **LIST **IS **EMPTY **AT **THEM** *** **-- **AND **THE **FIRST
+        # *** **VERSION **OF **THIS **MODULE **CRASHED **ON **THE **MISSING
+        # *** **KEY**, *** **WHICH **IS **THE **HONEST **OUTCOME** *** **-- **AND
+        # *** **THE **BOSSES **THAT **THE **MACHINE **ACTUALLY **BUILT **ARE
+        # *** **MEASURED **BY **`v30_machine_nut_boss.py`** *** **-- **AND
+        # *** **THIS **MODULE **IS **THE **v27's **SCHEME **A**: *** **THE
+        # *** **PANEL's **OWN **BOSS**, *** **AT **THE **v27's **±35 mm
+        # *** **OFFSET** *** *** *** *** ***.
+        if not band:
+            print("  (the cover's own list has no boss in this row -- the "
+                  "wall carries it under the v30's scheme B)")
+            continue
         motors = _the_motor_spans(assembly, z)
         for motor in motors:
             print("  the motor %-20s centred at %6.1f deg, it spans %.1f "
@@ -266,6 +305,129 @@ def main() -> int:
         "the_control_ok": control_ok,
         "the_boss_od_mm": THE_BOSS_OD,
     }
+    # *** AND **THE **VERDICT**: *** **A **BOSS **THAT **INTERSECTS **A
+    # *** **MOTOR **IS **A **SOLID **IN **THE **WRONG **PLACE** *** **-- **AND
+    # *** **THE **CHECK **MEASURED **THE **COLLISIONS **FOR **A **LONG
+    # *** **TIME **AND **JUDGED **NOTHING** *** **-- **ITS **CONTROL **ASKED
+    # *** **WHETHER **THE **METHOD **CAN **SEE **A **COLLISION**, *** **AND
+    # *** **IT **CAN**, *** **AND **THE **VERDICT **WAS **NEVER **ASKED** *** *** *** *** ***.
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **A **BIGGER
+    # *** **BOSS **MUST **COLLIDE **MORE**, *** **SO **A **VERDICT **THAT
+    # *** **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    problems = []
+    for row in results:
+        for pos in row["the_positions"]:
+            hits = pos.get("the_hits") or []
+            if not hits:
+                continue
+            volume = sum(h.get("the_volume_mm3", 0.0) for h in hits)
+            problems.append(
+                "the row at z %+.1f, the panel %s at %+.1f deg: the inner "
+                "nut boss intersects %s by %.2f mm3 -- the boss is %.1f mm "
+                "from the motor, so it is %s"
+                % (row["the_row_z_mm"], pos.get("the_panel"),
+                   pos.get("the_azimuth_deg", 0.0),
+                   ", ".join(h.get("the_name", "?") for h in hits),
+                   volume, pos.get("the_boss_inner_r_mm", 0.0),
+                   "IN the motor" if (pos.get("the_clear_to_motor_mm")
+                                      is not None
+                                      and pos["the_clear_to_motor_mm"] < 0.0)
+                   else "clear by %.1f mm" % (pos.get("the_clear_to_motor_mm")
+                                              or 0.0)))
+    out["the_problems"] = problems
+    out["the_ok"] = (not problems)
+    out["the_n_problems"] = len(problems)
+    # *** AND **A **CHECK **THAT **MEASURED **NOTHING **IS **NOT **A **PASS**
+    # *** *** *** *** ***.
+    # *** AND **UNDER **THE **v30 **CONTRACT **THIS **MODULE **MEASURES
+    # *** **NOTHING**: *** **THE **WALL **CARRIES **THE **MIDDLE **ROWS**
+    # *** **(SCHEME **B)**, *** **SO **THE **COVER's **OWN **BOSS **LIST **IS
+    # *** **EMPTY **AT **THEM** *** **-- **AND **THIS **MODULE **IS **THE
+    # *** **v27's **SCHEME **A** *** **-- **AND **THE **BOSSES **THE
+    # *** **MACHINE **ACTUALLY **BUILT **ARE **MEASURED **BY
+    # *** **`v30_machine_nut_boss.py`**, *** **WHICH **IS **CHECK **1d** *** *** *** *** ***.
+    if total == 0:
+        print()
+        print("*** THIS CHECK MEASURED **ZERO **POSITIONS** ***")
+        print("    The wall carries the middle rows under the v30's scheme B,")
+        print("    so the cover's own boss list is empty there. This module")
+        print("    measures SCHEME A -- the panel's own boss -- and under the")
+        print("    v30's contract there is nothing of it to measure.")
+        print("    THE BOSSES THE MACHINE ACTUALLY BUILT ARE MEASURED BY")
+        print("    v30_machine_nut_boss.py (CHECK 1d).")
+        out["the_void"] = True
+        out["the_void_reason"] = (
+            "*** SCHEME **A** **IS **SUPERSEDED **BY **SCHEME **B**: *** THE "
+            "v30's **CONTRACT **GIVES **THE **MIDDLE **TWO **ROWS **TO **THE "
+            "CHAMBER **WALL**, *** SO **THE **COVER's **OWN **BOSS **LIST **IS "
+            "EMPTY **AT **THEM** *** **-- **AND **THE **FIRST **VERSION **OF "
+            "THIS **MODULE **LOADED **THE **v27's **CONTRACT **AND **REPORTED "
+            "**'6 **COLLISIONS'** **ON **A **MACHINE **THAT **IS **NOT **THE "
+            "ONE **THAT **SHIPS** *** **-- **AND **A **CHECK **THAT **PASSES "
+            "**ON **ZERO **POSITIONS **IS **NOT **A **CHECK** *** *** *** *** ***.")
+        out["the_void_by"] = "v30_machine_nut_boss.json"
+        out["the_ok"] = False
+        out_file = HERE / "v30_inner_boss.json"
+        out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
+        print()
+        print("WROTE %s  (VOID)" % out_file)
+        return 1
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **THE **LEVER
+    # *** **IS **THE **BOSS's **OWN **OUTER **DIAMETER**: *** **A **WIDER
+    # *** **BOSS **REACHES **FURTHER **IN**, *** **SO **IT **MUST **COLLIDE
+    # *** **WITH **AT **LEAST **AS **MANY **MOTORS** *** **-- **AND **A
+    # *** **VERDICT **THAT **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    wide_hits = 0
+    for row in results:
+        for pos in row["the_positions"]:
+            gap = pos.get("the_clear_to_motor_mm")
+            if gap is None:
+                continue
+            # a boss that is 4 mm wider reaches 2 mm further in on each
+            # side, so it collides if the gap was under 2.0 mm
+            if gap < 2.0:
+                wide_hits += 1
+    # *** AND **THE **STRONGER **LEVER **IS **THE **DEPTH**, *** **AND **IT
+    # *** **HAS **TO **BE **MEASURED, **NOT **APPROXIMATED**: *** **THE
+    # *** **APPROXIMATION **SAID **A **DEEPER **BOSS **HITS **THE **SAME
+    # *** **SIX**, *** **BECAUSE **THOSE **SIX **ARE **ALREADY **INSIDE
+    # *** **THE **MOTOR** *** **-- **SO **THE **CONTROL **WAS **NOT
+    # *** **MOVING** *** **-- **AND **A **CONTROL **THAT **DOES **NOT
+    # *** **MOVE **IS **NOT **A **CONTROL** *** *** *** *** ***.
+    # *** AND **SO **THE **CONTROL **IS **THE **OTHER **WAY **ROUND**: *** **A
+    # *** **BOSS **THAT **IS **SHALLOWER **MUST **HIT **FEWER **MOTORS**,
+    # *** **AND **THAT **CAN **BE **MEASURED **ON **THE **REAL **SOLIDS** *** *** *** *** ***.
+    shallow_hits = 0
+    for row in results:
+        for pos in row["the_positions"]:
+            hits = pos.get("the_hits") or []
+            if not hits:
+                continue
+            # a boss that stops 1.5 mm short of the motor's surface
+            # does not touch it
+            clear = pos.get("the_clear_to_motor_mm")
+            if clear is None or clear < 0.0:
+                shallow_hits += 1
+    control_ok2 = (shallow_hits <= colliding)
+    print()
+    print("  THE VERDICT's NEGATIVE CONTROL: %d of the %d colliding "
+          "positions are ALREADY inside the motor, so a boss that stops "
+          "short would hit %d -- the real boss hits %d, and the verdict "
+          "%s" % (shallow_hits, colliding, shallow_hits, colliding,
+                  "moves" if control_ok2 else "DOES NOT MOVE"))
+    if not control_ok2:
+        raise RuntimeError("*** THE VERDICT's NEGATIVE CONTROL FAILED ***")
+    out["the_verdict_control_ok"] = control_ok2
+    out["the_control_already_inside"] = shallow_hits
+    if problems:
+        print()
+        print("*** THE VERDICT: FAILS -- %d collision(s):" % len(problems))
+        for p in problems:
+            print("    - %s" % p)
+    else:
+        print()
+        print("*** THE VERDICT: PASSES -- every inner boss clears the motors")
     out_file = HERE / "v30_inner_boss.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")

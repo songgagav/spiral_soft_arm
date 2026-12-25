@@ -1,0 +1,226 @@
+{
+  "the_results": {
+    "v27": {
+      "the_total_g": 11615.3,
+      "the_cog": [
+        -0.69,
+        0.05,
+        -34.52
+      ],
+      "the_groups": {
+        "the_arm": {
+          "the_mass_g": 3191.5,
+          "the_cog": [
+            0.0,
+            -0.0,
+            269.75
+          ]
+        },
+        "the_cover": {
+          "the_mass_g": 922.0,
+          "the_cog": [
+            -0.16,
+            1.05,
+            -77.0
+          ]
+        },
+        "the_steel": {
+          "the_mass_g": 491.5,
+          "the_cog": [
+            -0.0,
+            -0.0,
+            3.2
+          ]
+        },
+        "the_misc_print": {
+          "the_mass_g": 745.3,
+          "the_cog": [
+            -0.03,
+            -0.02,
+            -23.8
+          ]
+        },
+        "the_struct_print": {
+          "the_mass_g": 976.0,
+          "the_cog": [
+            0.02,
+            -0.05,
+            -38.97
+          ]
+        },
+        "the_electronics_print": {
+          "the_mass_g": 862.9,
+          "the_cog": [
+            -7.95,
+            -0.08,
+            -161.19
+          ]
+        },
+        "the_canister": {
+          "the_mass_g": 677.9,
+          "the_cog": [
+            0.0,
+            -0.02,
+            -114.65
+          ]
+        },
+        "the_bottom_lid": {
+          "the_mass_g": 252.1,
+          "the_cog": [
+            0.0,
+            -0.0,
+            -233.96
+          ]
+        }
+      },
+      "the_arm_from_the_cad_g": 3191.5,
+      "the_arm_from_the_budget_g": 1197.8148051613389,
+      "the_extra_masses_g": 910.0,
+      "the_sealing_kit_g": 4796.5,
+      "the_sealing_kit_cog": [
+        -0.0,
+        0.0,
+        -33.0
+      ]
+    },
+    "v30_m3508": {
+      "the_total_g": 7952.9,
+      "the_cog": [
+        -1.02,
+        0.08,
+        -38.62
+      ],
+      "the_groups": {
+        "the_arm": {
+          "the_mass_g": 3190.6,
+          "the_cog": [
+            0.0,
+            -0.0,
+            269.74
+          ]
+        },
+        "the_cover": {
+          "the_mass_g": 986.0,
+          "the_cog": [
+            -0.15,
+            1.0,
+            -77.16
+          ]
+        },
+        "the_steel": {
+          "the_mass_g": 484.6,
+          "the_cog": [
+            -0.0,
+            -0.0,
+            3.82
+          ]
+        },
+        "the_misc_print": {
+          "the_mass_g": 745.3,
+          "the_cog": [
+            -0.03,
+            -0.02,
+            -31.74
+          ]
+        },
+        "the_struct_print": {
+          "the_mass_g": 1023.8,
+          "the_cog": [
+            0.02,
+            -0.05,
+            -40.22
+          ]
+        },
+        "the_electronics_print": {
+          "the_mass_g": 828.9,
+          "the_cog": [
+            -8.28,
+            -0.09,
+            -165.57
+          ]
+        },
+        "the_canister": {
+          "the_mass_g": 677.9,
+          "the_cog": [
+            0.0,
+            -0.02,
+            -114.65
+          ]
+        },
+        "the_bottom_lid": {
+          "the_mass_g": 252.1,
+          "the_cog": [
+            0.0,
+            -0.0,
+            -233.96
+          ]
+        }
+      },
+      "the_arm_from_the_cad_g": 3190.6,
+      "the_arm_from_the_budget_g": 1197.8148051613389,
+      "the_extra_masses_g": 1390.0,
+      "the_sealing_kit_g": 887.9,
+      "the_sealing_kit_cog": [
+        -0.0,
+        -0.0,
+        -31.47
+      ]
+    }
+  },
+  "the_panels": [
+    {
+      "the_panel": "fixed_cover_lower_panel_01",
+      "the_azimuth_deg": 30.3,
+      "the_volume_mm3": 51767.0,
+      "the_observation_window": true,
+      "the_m12_service_window": false
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_02",
+      "the_azimuth_deg": 90.0,
+      "the_volume_mm3": 64532.0,
+      "the_observation_window": false,
+      "the_m12_service_window": false
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_03",
+      "the_azimuth_deg": 149.7,
+      "the_volume_mm3": 64532.0,
+      "the_observation_window": false,
+      "the_m12_service_window": false
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_04",
+      "the_azimuth_deg": 210.3,
+      "the_volume_mm3": 51767.0,
+      "the_observation_window": true,
+      "the_m12_service_window": false
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_05",
+      "the_azimuth_deg": 270.0,
+      "the_volume_mm3": 62055.0,
+      "the_observation_window": false,
+      "the_m12_service_window": true
+    },
+    {
+      "the_panel": "fixed_cover_lower_panel_06",
+      "the_azimuth_deg": 329.7,
+      "the_volume_mm3": 64532.0,
+      "the_observation_window": false,
+      "the_m12_service_window": false
+    }
+  ],
+  "the_pocket": {
+    "the_band_z_mm": [
+      -232.0,
+      -84.0
+    ],
+    "the_bank_z_mm": -224.0,
+    "the_bank_capacity_g": 1724.4,
+    "the_bank_volume_cm3": 204.7,
+    "the_cog_z_before": -34.52,
+    "the_cog_z_after": -59.01
+  },
+  "the_control_ok": true
+}

@@ -1,0 +1,287 @@
+{
+  "the_results": {
+    "v27": [
+      {
+        "the_azimuth_deg": 0.0,
+        "the_z_mid_mm": -76.0,
+        "the_wall_spans": [],
+        "the_gland_spans": [
+          [
+            62.7,
+            71.0
+          ],
+          [
+            72.6,
+            79.315
+          ]
+        ],
+        "the_gaps": [
+          [
+            58.0,
+            62.7
+          ],
+          [
+            71.0,
+            72.6
+          ],
+          [
+            79.315,
+            80.0
+          ]
+        ],
+        "the_cord_bands_mm": [
+          [
+            71.0,
+            72.6
+          ]
+        ],
+        "the_cord_widths_mm": [
+          1.6
+        ],
+        "the_path_with_the_cord": [
+          [
+            62.7,
+            79.315
+          ]
+        ],
+        "the_path_is_closed": true
+      },
+      {
+        "the_azimuth_deg": 120.0,
+        "the_z_mid_mm": -76.0,
+        "the_wall_spans": [],
+        "the_gland_spans": [
+          [
+            62.7,
+            71.0
+          ],
+          [
+            72.6,
+            79.322
+          ]
+        ],
+        "the_gaps": [
+          [
+            58.0,
+            62.7
+          ],
+          [
+            71.0,
+            72.6
+          ],
+          [
+            79.322,
+            80.0
+          ]
+        ],
+        "the_cord_bands_mm": [
+          [
+            71.0,
+            72.6
+          ]
+        ],
+        "the_cord_widths_mm": [
+          1.6
+        ],
+        "the_path_with_the_cord": [
+          [
+            62.7,
+            79.322
+          ]
+        ],
+        "the_path_is_closed": true
+      },
+      {
+        "the_azimuth_deg": 240.0,
+        "the_z_mid_mm": -76.0,
+        "the_wall_spans": [],
+        "the_gland_spans": [
+          [
+            62.7,
+            71.0
+          ],
+          [
+            72.6,
+            79.322
+          ]
+        ],
+        "the_gaps": [
+          [
+            58.0,
+            62.7
+          ],
+          [
+            71.0,
+            72.6
+          ],
+          [
+            79.322,
+            80.0
+          ]
+        ],
+        "the_cord_bands_mm": [
+          [
+            71.0,
+            72.6
+          ]
+        ],
+        "the_cord_widths_mm": [
+          1.6
+        ],
+        "the_path_with_the_cord": [
+          [
+            62.7,
+            79.322
+          ]
+        ],
+        "the_path_is_closed": true
+      }
+    ],
+    "v30_m3508": [
+      {
+        "the_azimuth_deg": 0.0,
+        "the_z_mid_mm": -76.0,
+        "the_wall_spans": [],
+        "the_gland_spans": [
+          [
+            62.7,
+            71.0
+          ],
+          [
+            72.6,
+            79.315
+          ]
+        ],
+        "the_gaps": [
+          [
+            58.0,
+            62.7
+          ],
+          [
+            71.0,
+            72.6
+          ],
+          [
+            79.315,
+            80.0
+          ]
+        ],
+        "the_cord_bands_mm": [
+          [
+            71.0,
+            72.6
+          ]
+        ],
+        "the_cord_widths_mm": [
+          1.6
+        ],
+        "the_path_with_the_cord": [
+          [
+            62.7,
+            79.315
+          ]
+        ],
+        "the_path_is_closed": true
+      },
+      {
+        "the_azimuth_deg": 120.0,
+        "the_z_mid_mm": -76.0,
+        "the_wall_spans": [],
+        "the_gland_spans": [
+          [
+            62.7,
+            71.0
+          ],
+          [
+            72.6,
+            79.322
+          ]
+        ],
+        "the_gaps": [
+          [
+            58.0,
+            62.7
+          ],
+          [
+            71.0,
+            72.6
+          ],
+          [
+            79.322,
+            80.0
+          ]
+        ],
+        "the_cord_bands_mm": [
+          [
+            71.0,
+            72.6
+          ]
+        ],
+        "the_cord_widths_mm": [
+          1.6
+        ],
+        "the_path_with_the_cord": [
+          [
+            62.7,
+            79.322
+          ]
+        ],
+        "the_path_is_closed": true
+      },
+      {
+        "the_azimuth_deg": 240.0,
+        "the_z_mid_mm": -76.0,
+        "the_wall_spans": [],
+        "the_gland_spans": [
+          [
+            62.7,
+            71.0
+          ],
+          [
+            72.6,
+            79.322
+          ]
+        ],
+        "the_gaps": [
+          [
+            58.0,
+            62.7
+          ],
+          [
+            71.0,
+            72.6
+          ],
+          [
+            79.322,
+            80.0
+          ]
+        ],
+        "the_cord_bands_mm": [
+          [
+            71.0,
+            72.6
+          ]
+        ],
+        "the_cord_widths_mm": [
+          1.6
+        ],
+        "the_path_with_the_cord": [
+          [
+            62.7,
+            79.322
+          ]
+        ],
+        "the_path_is_closed": true
+      }
+    ]
+  },
+  "the_control_ok": true,
+  "the_band_mm": [
+    62.7,
+    79.315
+  ],
+  "the_cord_widths_mm": [
+    1.6
+  ],
+  "the_problems": []
+}

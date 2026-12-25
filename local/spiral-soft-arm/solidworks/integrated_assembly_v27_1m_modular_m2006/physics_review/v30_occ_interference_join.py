@@ -24,8 +24,15 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+#: *** AND **THE **STEP **IS **THE **ONE **OF **THE **MACHINE **THAT
+#: *** **SHIPS**, *** **AND **IT **IS **NAMED **AFTER **THE **CONTRACT's
+#: *** **OWN **SUFFIX** *** **-- **AND **THE **OLD **`SpiRobs_1000mm模块化总装.step`**
+#: *** **IS **A **DIFFERENT **MACHINE**, *** **EXPORTED **ON **12-08**, *** **AND
+#: *** **ITS **TWELVE **COVER **PANELS **ARE **NOT **THE **v30's** *** *** *** *** ***.
+from v30_step_matching import the_live_step  # noqa: E402
 
 import cadquery as cq  # noqa: E402
+
 
 
 def _the_signature(shape):
@@ -54,8 +61,12 @@ def _the_step_solids(path: Path):
 def _the_named_parts():
     """The parts the generator builds, with their signatures."""
     import model_contract as mct
+    import v30_machine_contract as vmc
     import generate_v27_assembly as gen
-    contract = mct.load_contract()
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+#: *** AND **THIS **CHECK **BUILDS **THE **WHOLE **ASSEMBLY**, *** **SO
+#: *** **IT **MUST **BUILD **THE **MACHINE **THAT **SHIPS** *** **-- **AND
+#: *** **THE **v27's **IS **NOT **IT** *** *** *** *** ***.
     components = gen.build_v27_assembly(contract).components
     out = []
     for name in sorted(components):
@@ -63,8 +74,34 @@ def _the_named_parts():
     return out
 
 
+def _the_named_solids():
+    """EVERY **SOLID **OF **EVERY **PART**, *** **WITH **ITS **OWN
+    *** **SIGNATURE** *** *** *** *** ***.
+
+    *** AND **A **PART **MAY **BE **A **COMPOUND **OF **SEVERAL **SOLIDS**, ***
+    *** **AND **THE **SIGNATURE **OF **THE **WHOLE **PART **THEN **DESCRIBES
+    *** **NONE **OF **THE **SOLIDS **IN **THE **STEP** *** **-- **SO **THE
+    *** **PER-SOLID **SIGNATURES **ARE **WHAT **A **MATCH **NEEDS** *** *** *** *** ***.
+    """
+    import model_contract as mct
+    import v30_machine_contract as vmc
+    import generate_v27_assembly as gen
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
+    components = gen.build_v27_assembly(contract).components
+    out = []
+    for name in sorted(components):
+        body = components[name]
+        body = body.val() if hasattr(body, "val") else body
+        solids = body.Solids() if hasattr(body, "Solids") else [body]
+        for index, one in enumerate(solids):
+            out.append((name if len(solids) == 1
+                        else "%s_%02d" % (name, index + 1),
+                        _the_signature(one)))
+    return out
+
+
 def main() -> int:
-    step = (HERE.parent / "SpiRobs_1000mm模块化总装.step").resolve()
+    step = the_live_step().resolve()
     if not step.exists():
         print("THE STEP FILE DOES NOT EXIST: %s" % step)
         return 1

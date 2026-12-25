@@ -1,0 +1,34 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_bore_now_mm": 15.0,
+  "the_bore_needed_mm": 6.0,
+  "the_lead_mm": 4.0,
+  "the_relief_z_mm": -76.0,
+  "the_relief_r_mm": [
+    62.0,
+    80.0
+  ],
+  "the_cells_outer_r_mm": 52.6,
+  "the_inward_room_mm": 9.399999999999999,
+  "the_built_ports": 0,
+  "the_lead_path_blocked_mm3": 0.0,
+  "the_relief_exists_on_the_built_machine": false,
+  "the_lead_whole_run_blocked_mm3": 0.0,
+  "the_lead_crosses_any_boundary": false,
+  "the_lead_needs_a_seal": false,
+  "the_rows": [
+    {
+      "the_question": "does the lead cross the dry/wet boundary at all?",
+      "the_premise": "the lead's own cylinder from the ESC's backing out to the motor, at every motor azimuth and every height the lead could run at, against the built solids",
+      "the_measured": 0.0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the merge cut away the canister's wall AND the chamber's inner shell over z -110..-26, and the ESC (z -103..-49.6) and the motor (z -135.6..-37.2) both sit inside that band -- so the lead runs inside ONE dry cavity and crosses NO boundary, and it needs NO seal. This is the same way the merge solved the motor's body (F14)"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

@@ -1,0 +1,108 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_kinds": 49,
+  "the_kinds_after_merging": 40,
+  "the_shopping_kinds": [
+    "fixed_output_shaft",
+    "fixed_output_support_cartridge",
+    "fixed_shaft",
+    "removable_motor",
+    "the_bearing",
+    "the_oil_seal",
+    "v24_21700_cell"
+  ],
+  "the_shopping_pieces": 34,
+  "the_print_kinds": [
+    "arm_capture_sleeve",
+    "arm_dovetail_lock",
+    "arm_module_arm_segment",
+    "arm_register",
+    "arm_root_flange",
+    "arm_tendon_terminals",
+    "arm_terminal_adjustment",
+    "arm_terminal_secondary_retention",
+    "arm_tip_tendon_anchor",
+    "fixed_bevel_pod",
+    "fixed_common_motor_chamber",
+    "fixed_cover_lower_panel",
+    "fixed_cover_upper_panel",
+    "fixed_drive_plate_register_seat",
+    "fixed_input_support_post",
+    "fixed_motor_chamber_nut_bosses",
+    "fixed_output_support_land",
+    "fixed_root_guard_hex",
+    "fixed_root_receiver",
+    "fixed_top_plate",
+    "fixed_wet_spool",
+    "removable_motor_cradle",
+    "removable_motor_plate",
+    "the_cartridge_screw",
+    "the_cross_pin",
+    "the_dowel",
+    "the_drive_pin",
+    "the_labyrinth",
+    "the_spool_retainer",
+    "v24_4S_cell_carrier",
+    "v24_central_electronics_canister",
+    "v25_M28_panel_socket_assembly",
+    "v25_bottom_lid_with_M28_recess"
+  ],
+  "the_print_pieces": 87,
+  "the_too_big": [
+    "fixed_common_motor_chamber",
+    "fixed_motor_chamber_nut_bosses",
+    "fixed_top_plate",
+    "removable_motor_plate"
+  ],
+  "the_beside_the_cad": {
+    "the_bevel_gear": {
+      "the_count": 6,
+      "the_what": "KHK SM1.25-25H, a 1:1 miter pair per drive",
+      "the_why": "the CAD carries an ENVELOPE PROXY for the gears, and a proxy is not a part -- so the gear itself was missing from the shopping list, and the machine cannot be built without it"
+    }
+  },
+  "the_bought_fasteners": [
+    {
+      "the_item": "M5 x ? socket head cap screw",
+      "the_count": 6,
+      "the_where": "the root flange, the arm module's quick release",
+      "the_tool": "4.0 mm hex"
+    },
+    {
+      "the_item": "M3 x ? socket head cap screw",
+      "the_count": 72,
+      "the_where": "the six lower service panels (24) and the twelve cover panels (48)",
+      "the_tool": "2.5 mm hex"
+    },
+    {
+      "the_item": "M2.5 x ? socket head cap screw",
+      "the_count": 6,
+      "the_where": "the output support cartridges",
+      "the_tool": "2.0 mm hex"
+    },
+    {
+      "the_item": "M3 nylon lock nut",
+      "the_count": 48,
+      "the_where": "the seat boss in each of the 48 cover panel holes",
+      "the_tool": "none -- it is pressed in"
+    },
+    {
+      "the_item": "O-ring, the motor port gland (r 71.000...72.600, 1.600 wide)",
+      "the_count": 3,
+      "the_where": "the three motor port glands, G1",
+      "the_tool": "a pick"
+    },
+    {
+      "the_item": "O-ring, the printed kit's own seams",
+      "the_count": 0,
+      "the_where": "the sealing kit's arc seams -- the count follows the seam's length",
+      "the_tool": "none"
+    }
+  ],
+  "the_note": "采购清单.md",
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

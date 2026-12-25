@@ -1,0 +1,59 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_n_units": 42,
+  "the_n_joints": 4,
+  "the_n_segments": 5,
+  "the_boundaries_mm": [
+    0.0,
+    180.9336,
+    362.0677,
+    572.5516,
+    784.3307,
+    1000.0
+  ],
+  "the_covered_mm": 1000.0,
+  "the_arm_length_mm": 1000.0,
+  "the_rows": [
+    {
+      "the_joint": 1,
+      "the_z_mm": 180.9336,
+      "the_engagement_mm": 12.0,
+      "the_clearance_mm": 0.3,
+      "the_pin_length_mm": 97.6301,
+      "the_outer_radius_mm": 47.8151,
+      "the_tendon_clearance_mm": 19.9412
+    },
+    {
+      "the_joint": 2,
+      "the_z_mm": 362.0677,
+      "the_engagement_mm": 12.0,
+      "the_clearance_mm": 0.3,
+      "the_pin_length_mm": 78.2093,
+      "the_outer_radius_mm": 38.1047,
+      "the_tendon_clearance_mm": 14.2339
+    },
+    {
+      "the_joint": 3,
+      "the_z_mm": 572.5516,
+      "the_engagement_mm": 12.0,
+      "the_clearance_mm": 0.3,
+      "the_pin_length_mm": 54.2032,
+      "the_outer_radius_mm": 26.1016,
+      "the_tendon_clearance_mm": 7.6395
+    },
+    {
+      "the_joint": 4,
+      "the_z_mm": 784.3307,
+      "the_engagement_mm": 12.0,
+      "the_clearance_mm": 0.3,
+      "the_pin_length_mm": 30.4971,
+      "the_outer_radius_mm": 4.0317,
+      "the_tendon_clearance_mm": 1.2519
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

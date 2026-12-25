@@ -1,0 +1,271 @@
+{
+ "the_covered": [
+  "1  the assembly's completeness and convenience",
+  "2  the cross pin's anti-pullout",
+  "3  the CNC fit tolerances",
+  "4  the shaft seals and the pressure rating",
+  "5  the dynamic root load",
+  "6  the bolts' capacity",
+  "7  the current at the design point",
+  "8  the drive's efficiency",
+  "9  the shaft seal's drag",
+  "10 the cable's friction at each hole",
+  "11 the spool's usable turns",
+  "12 the wiring of every part",
+  "13 the board, the motor circuit, the battery and the ESC",
+  "14 the modular parts' installability",
+  "15 the cable's bend at the root and its load path",
+  "16 the bay's and the chamber's sealing",
+  "21 the delivered files are not a stale export",
+  "22 every hollow drum is hollow to the full span its bore allows",
+  "23 the delivered core is the current law's core",
+  "24 the current over the whole travel, at low speed",
+  "25 the cable's friction, measured end to end",
+  "29 the panels are held by their bearers",
+  "32 the machine's buoyancy budget",
+  "34 the motor port's own radial sealing path",
+  "35 the core's stress, with the gravity on it",
+  "37 the eighth leak is settled",
+  "38 the core's strength on the delivered step",
+  "39 the drive's efficiency, end to end",
+  "40 the delivered drums against the rebuilt ones",
+  "41 the printed wall's thread",
+  "43 the electronics bay's service path",
+  "44 the port's cord section",
+  "46 which drive module the first product ships",
+  "the cover's rail carries the panels",
+  "the cover's rail's geometry",
+  "the seam plan",
+  "the top plate's seam",
+  "the top plate's holes",
+  "the printed sealing kit's big rings are printable as arcs",
+  "the printed base is printable as pieces",
+  "the parts that need the user's decision are on the list",
+  "the machine's dry mass is measured on the CAD",
+  "the step files' names are readable",
+  "the solid arm does not sink the machine",
+  "the screw's path",
+  "the screw's reach",
+  "the offset sweep",
+  "the ray reconcile",
+  "the radial intervals",
+  "the wet/dry boundary",
+  "the O-ring's form",
+  "the sealing kit's trim",
+  "the motor chamber's redesign",
+  "the OCC interference",
+  "the OCC interference, named",
+  "the arm's withdrawal",
+  "the arm's withdrawal, short",
+  "the arm's withdrawal, on the v30",
+  "the arm's displacement basis",
+  "the first product's hollowness",
+  "the ballast's pocket",
+  "the ballast's sweep"
+ ],
+ "the_gaps": [
+  {
+   "the_check": "1c every hole can hold an M3 receiver",
+   "the_artefact": "v30_fastener_receiver_v30_m3508.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "1d the inner nut boss clears the motors",
+   "the_artefact": "v30_machine_nut_boss.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "26 the cover survives every attitude",
+   "the_artefact": "v30_cover_attitude.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "27 the cover panels fit the print bed",
+   "the_artefact": "v30_cover_bed_check.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "28 the cover's depth and its pressure",
+   "the_artefact": "v30_cover_load_check.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "30 the panels meet each other",
+   "the_artefact": "v30_panel_joint.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "33 the machine's own geometry against the budget",
+   "the_artefact": "v30_roll_stability.json",
+   "the_why": "its own control says FAIL"
+  },
+  {
+   "the_check": "42 the arm's withdrawal prerequisites",
+   "the_artefact": "v30_arm_withdrawal_v30_m3508.json",
+   "the_why": "the script reads generate_v27_assembly.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "45 the seal's drag, dry and wet",
+   "the_artefact": "v30_seal_drag_wet.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "47 the friction's sensitivity",
+   "the_artefact": "v30_mu_sensitivity.json",
+   "the_why": "the control fired, but the check found 4 problem(s): MU IS NOT MEASURED, SO THE DIAGNOSTIC's mu 0.20 IS USED FOR THE JUDGEMENT, AND AT IT THE TIP's GRASP IS 0.6985 N, 17.95 % OF THE DESIGN -- the payload's hold is 5.6x weaker than the design assumes; MU IS NOT MEASURED -- the contract says it must be ('μ = 0.12 必须实测', 风险 6), and the repo's own diagnostic says 0.20; THE COUPON THAT MEASURES IT IS READY: v30_friction_coupon.json -- IT IS A TPU 95A CAPSTAN, 70.0 x 40.0 x 26.4 mm AND 11.36 cm3, AND AT A 360 DEG WRAP THE SCALE MUST READ 1.0422 N AT mu 0.12 AND 1.7228 N AT mu 0.20, WHICH IS A 65 PERCENT GAP -- SO PRINT IT, RUN IT DRY AND IN SEAWATER, AND READ mu OFF IT; AND THE COUPON IS A PRINTABLE FILE: SpiRobs_V27-1M-M3508_摩擦Coupon_TPU95A.3mf, IN THE DELIVERY DIRECTORY -- AND THE READINGS GO INTO v30_mu_measurement.json, WHICH IS ON DISK WITH A TEMPLATE IN IT, FOUR READINGS, DRY AND WET AT 180 AND 360 DEG"
+  },
+  {
+   "the_check": "the cover's dovetail locks",
+   "the_artefact": "v30_rail_dovetail.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the cover's rail's section",
+   "the_artefact": "v30_rail_section.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the split joint",
+   "the_artefact": "v30_split_joint.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the delivered step is the machine that ships",
+   "the_artefact": "v30_delivered_step.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the step is exported from the machine that ships",
+   "the_artefact": "v30_export_step.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the candidate's own core carries the arm that ships",
+   "the_artefact": "v30_core_strength.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the slicer's files are the candidate's own arm",
+   "the_artefact": "v30_print_3mf.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the friction coupon",
+   "the_artefact": "v30_friction_coupon.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "every printed part of the machine fits the bed",
+   "the_artefact": "v30_machine_bed.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the machine's printed parts are on disk as slicer's files",
+   "the_artefact": "v30_machine_parts.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the base's material is bounded by the trim",
+   "the_artefact": "v30_ballast_capacity.json",
+   "the_why": "the control fired, but the check found 1 problem(s): at least one candidate material cannot be trimmed into the target band"
+  },
+  {
+   "the_check": "the candidate's own joints assemble",
+   "the_artefact": "v30_product_joints.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the first product is the candidate that ships",
+   "the_artefact": "v30_product_delivery.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the measured friction is a measurement",
+   "the_artefact": "v30_mu_measured.json",
+   "the_why": "the control fired, but the check found 4 problem(s): the dry reading at 180 deg gives mu nan, which is not a friction coefficient; the dry reading at 360 deg gives mu nan, which is not a friction coefficient; the wet reading at 180 deg gives mu nan, which is not a friction coefficient; the wet reading at 360 deg gives mu nan, which is not a friction coefficient"
+  },
+  {
+   "the_check": "the boss's depth",
+   "the_artefact": "v30_boss_depth.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the boss against the wall",
+   "the_artefact": "v30_boss_wall_overlap.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the blind tap",
+   "the_artefact": "v30_blind_tap.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the printed wall's nut",
+   "the_artefact": "v30_printed_wall_nut.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the offset sweep on the v30",
+   "the_artefact": "v30_offset_sweep_v30.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the ring's tension",
+   "the_artefact": "v30_ring_tension.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the M2006's mount",
+   "the_artefact": "v30_m2006_mount.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the motor's phase",
+   "the_artefact": "v30_motor_phase.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the printable base",
+   "the_artefact": "v30_printable_base.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  },
+  {
+   "the_check": "the contract audit",
+   "the_artefact": "v30_contract_audit.json",
+   "the_why": "the script reads v30_machine_contract.py (STALE), which is older than the script that wrote it, so the conclusion is about a snapshot"
+  }
+ ],
+ "the_voided": [
+  {
+   "the_check": "1b every fastener position has something to screw into",
+   "the_why": "the check asks whether MACHINE STRUCTURE is behind each fastener, and the answer is no -- and that is BY DESIGN. The 48 holes are SELF-CLOSING: the nut sits in the panel's own seat boss (the M02 scheme), the screw goes through the panel and the shoulder into the nut's mouth, and NOTHING in the machine has to carry a mating thread. 装配与检修工艺.md records this explicitly: '这 48 个孔后面其实没有配对的螺纹件 ... 这套紧固件是自闭合的 ... 这 48 个孔是检修口，不是承力连接 -- 盖板是靠凸筋和内侧支撑垫定位的'.  THE MEASUREMENT STAYS (the distance and the gap are in the artefact); THE LAW IS WRONG, because it asks for a screw to reach the machine in a design where it is not supposed to. THE RECEIVER IS WHAT MATTERS, AND THAT IS CHECK 1c."
+  },
+  {
+   "the_check": "17 every drum is hollow",
+   "the_why": "the law cannot hold for all 42 drums: the tip's drum 0 has an outer radius of 2.500 mm and a bore of 0.835, so it can hold a wall of 1.665 mm at most -- a 3 mm shell is thicker than the drum's own radius. SUPERSEDED BY CHECK 20, WHICH ASKS THE SAME QUESTION WITH THE REPO's OWN THREE CAVITY GATES."
+  },
+  {
+   "the_check": "18 the wall is 3 mm",
+   "the_why": "the same reason: the wall is 3 mm where the drum can hold it, and the drum's own size where it cannot. SUPERSEDED BY CHECK 20."
+  },
+  {
+   "the_check": "19 the arm's own weight does not break the core",
+   "the_why": "the check reads the DELIVERED 3MF's, and the delivered arm is the STRAIGHT BARREL's (1513.7 g), and the candidate that ships has the LOGARITHMIC SPIRAL's arm (3215.8 g), and the root's moment goes from 3902 to 8976 N*mm, and the core is a different part too -- so its 1.18x margin is about another machine. SUPERSEDED BY v30_core_strength"
+  },
+  {
+   "the_check": "20 every drum that CAN hold the web and the 3 mm shell is hollow",
+   "the_why": "the law's PREMISE DOES NOT HOLD FOR THE CANDIDATE: it asks whether a drum that could hold a 3 mm shell IS hollow, and it counts 9 of 42 -- but those nine are the STRAIGHT BARREL's drums, and the candidate that ships has the LOGARITHMIC SPIRAL's arm, whose drums are ALL SOLID, because that architecture has NO CAVITY AT ALL. So a count of nine is a count of the wrong arm. SUPERSEDED BY v30_product_solidity"
+  },
+  {
+   "the_check": "31 the panels are located against the frame",
+   "the_why": "the ribs and the inner support pads are FUSED INTO THE PANEL, so they cannot locate it against anything, and the engagement formula added the frame thickness to the panel thickness when the frame IS the panel. ITS OWN NEGATIVE CONTROL CAUGHT IT: the engagement did not change when the frame thickness was set to zero. SUPERSEDED BY CHECK 29, WHICH MEASURES THE BEARER."
+  },
+  {
+   "the_check": "36 the trapped air the budget had missed",
+   "the_why": "the check compares the kit's trapped air against a HARD-CODED 0.5215 L -- the M-01 budget's number from BEFORE the reweigh corrected it. The reweigh now carries the kit's correction as -1217.7 g and its own budget passes with 0 failures, so the number this check calls a shortfall has ALREADY BEEN COUNTED. THE CHECK MEASURED A SUPERSEDED BASELINE."
+  }
+ ],
+ "the_control_ok": true,
+ "the_cross_check_disagreements": [],
+ "the_cross_check_control_fired": true
+}

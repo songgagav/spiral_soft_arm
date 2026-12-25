@@ -1,0 +1,47 @@
+{
+  "the_measured_mu": null,
+  "the_rows": [
+    {
+      "the_medium": "dry",
+      "the_weight_g": 50.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 180.0,
+      "the_t_in_n": 0.490333,
+      "the_mu": NaN
+    },
+    {
+      "the_medium": "dry",
+      "the_weight_g": 200.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 360.0,
+      "the_t_in_n": 1.96133,
+      "the_mu": NaN
+    },
+    {
+      "the_medium": "wet",
+      "the_weight_g": 50.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 180.0,
+      "the_t_in_n": 0.490333,
+      "the_mu": NaN
+    },
+    {
+      "the_medium": "wet",
+      "the_weight_g": 200.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 360.0,
+      "the_t_in_n": 1.96133,
+      "the_mu": NaN
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "the dry reading at 180 deg gives mu nan, which is not a friction coefficient",
+    "the dry reading at 360 deg gives mu nan, which is not a friction coefficient",
+    "the wet reading at 180 deg gives mu nan, which is not a friction coefficient",
+    "the wet reading at 360 deg gives mu nan, which is not a friction coefficient"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}

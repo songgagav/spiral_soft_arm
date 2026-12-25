@@ -1,0 +1,86 @@
+[
+    {
+        "the_name":  "curl_025.step",
+        "the_kind":  "pose",
+        "the_agrees":  true,
+        "the_interference_mm3":  0.000000,
+        "the_occ_interference_pairs":  0,
+        "the_interference_count":  0,
+        "the_note":  "err=0 components=35 massStatus=0 count=0",
+        "the_pairs":  [
+
+                      ],
+        "the_bodies":  0,
+        "the_mass_kg":  "0=0.1380323749,1=0.4248546242,2=-2.675815421E-05,3=0.0003290553716,4=0.2435543043,5=0.3290553716,6=0.008610662404,7=0.0004860032862,8=0.00893227224,9=-0.0007459208451,10=-1.363991395E-07,11=-3.028346455E-07,12=1"
+    },
+    {
+        "the_name":  "curl_050.step",
+        "the_kind":  "pose",
+        "the_agrees":  true,
+        "the_interference_mm3":  0.000000,
+        "the_occ_interference_pairs":  0,
+        "the_interference_count":  0,
+        "the_note":  "err=0 components=35 massStatus=0 count=0",
+        "the_pairs":  [
+
+                      ],
+        "the_bodies":  0,
+        "the_mass_kg":  "0=-0.2552879543,1=0.1471729804,2=-2.752641867E-05,3=0.0003189349275,4=0.2435139957,5=0.3189349275,6=0.001201889755,7=0.006561685462,8=0.007600216464,9=0.001357747607,10=3.037198027E-07,11=-1.309789058E-07,12=1"
+    },
+    {
+        "the_name":  "curl_075.step",
+        "the_kind":  "pose",
+        "the_agrees":  true,
+        "the_interference_mm3":  0.000000,
+        "the_occ_interference_pairs":  0,
+        "the_interference_count":  0,
+        "the_note":  "err=0 components=35 massStatus=0 count=0",
+        "the_pairs":  [
+
+                      ],
+        "the_bodies":  0,
+        "the_mass_kg":  "0=-0.05443748024,1=-0.143528366,2=-2.84657858E-05,3=0.0003084835986,4=0.2432950934,5=0.3084835986,6=0.004309336887,7=0.001912199232,8=0.006059447052,9=-0.001573959001,10=1.060342464E-07,11=2.90970052E-07,12=1"
+    },
+    {
+        "the_name":  "curl_100.step",
+        "the_kind":  "pose",
+        "the_agrees":  true,
+        "the_interference_mm3":  0.000000,
+        "the_occ_interference_pairs":  0,
+        "the_interference_count":  0,
+        "the_note":  "err=0 components=35 massStatus=0 count=0",
+        "the_pairs":  [
+
+                      ],
+        "the_bodies":  0,
+        "the_mass_kg":  "0=0.1160617704,1=0.02145734337,2=-2.964205448E-05,3=0.000297989535,4=0.2427975858,5=0.297989535,6=0.002365921318,7=0.002490266516,8=0.004695565263,9=0.00128470863,10=-2.741902303E-07,11=6.625657396E-08,12=1"
+    },
+    {
+        "the_name":  "control_overlap.step",
+        "the_kind":  "control",
+        "the_agrees":  true,
+        "the_interference_mm3":  0.000000,
+        "the_occ_interference_pairs":  1,
+        "the_interference_count":  1,
+        "the_note":  "err=0 components=3 massStatus=0 count=1",
+        "the_pairs":  [
+
+                      ],
+        "the_bodies":  0,
+        "the_mass_kg":  "0=0.01,1=0.01,2=0,3=0.000128,4=0.0192,5=0.128,6=4.693333333E-05,7=4.693333333E-05,8=5.973333333E-05,9=1.28E-05,10=1.129377263E-21,11=1.129377263E-21,12=1"
+    },
+    {
+        "the_name":  "control_clear.step",
+        "the_kind":  "control_clear",
+        "the_agrees":  true,
+        "the_interference_mm3":  0.000000,
+        "the_occ_interference_pairs":  0,
+        "the_interference_count":  0,
+        "the_note":  "err=0 components=3 massStatus=0 count=0",
+        "the_pairs":  [
+
+                      ],
+        "the_bodies":  0,
+        "the_mass_kg":  "0=0.05,1=0.05,2=0,3=0.000128,4=0.0192,5=0.128,6=0.0003541333333,7=0.0003541333333,8=0.0006741333333,9=0.00032,10=5.646886315E-22,11=5.646886315E-22,12=1"
+    }
+]

@@ -39,7 +39,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
-import model_contract as mct  # noqa: E402
+import model_contract as mct
+import v30_cover_positions  # noqa: E402  # noqa: E402
 import root_cover  # noqa: E402
 
 
@@ -76,14 +77,23 @@ def _the_walk(shape: cq.Shape, axis_point, inward, span_mm: float,
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **CHAMBER
+    # *** **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132**, *** **THE
+    # *** **FASTENER's **TANGENT **OFFSET **IS **±25 mm **INSTEAD **OF
+    # *** **±35 mm**, *** **AND **THE **MIDDLE **TWO **FASTENER **ROWS **ARE
+    # *** **CARRIED **BY **THE **WALL** *** **-- **AND **A **CHECK **THAT
+    # *** **BUILDS **ITS **GEOMETRY **FROM **THE **DEFAULT **CONTRACT **IS
+    # *** **MEASURING **A **MACHINE **THAT **DOES **NOT **SHIP** *** **-- **SEE
+    # *** [[a-check-that-measures-zero-positions-is-not-a-check]] *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
 
     import generate_v27_assembly as gen
     assembly = gen.build_v27_assembly(contract).components
     names = {index: name for index, name in enumerate(assembly)}
 
-    bosses = cover.nut_bosses
+    bosses = v30_cover_positions.the_positions(cover)
     by_row: dict[float, list[dict[str, Any]]] = {}
     for boss in bosses:
         by_row.setdefault(boss["the_row_z_mm"], []).append(boss)

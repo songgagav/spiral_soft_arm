@@ -269,6 +269,17 @@ def main() -> int:
         the_negative_control_compound_mm=[round(value, 3) for value in compound],
         the_negative_control_compound_fits=bool(compound_fits),
         the_negative_control_tiny_bed_panels_that_fit=len(tiny_fits),
+        # *** AND **THE **CONTROL's **OWN **FLAG, *** **AND **IT **IS **NOT
+        # *** **THE **SAME **AS **THE **Two **FLAGS **ABOVE** *** *** *** *** ***.
+        # *** AND **THE **TWO **FLAGS **ABOVE **ARE **BOTH **FALSE **ON
+        # *** **PURPOSE**: *** **THE **COMPOUND **ENVELOPE **IS **332 × 287.52 ×
+        # *** **300 mm**, *** **SO **IT **MUST **NOT **FIT**, *** **AND **A **64
+        # *** **mm **BED **MUST **REJECT **EVERY **PANEL** *** **-- **SO **THEIR
+        # *** **BEING **FALSE **IS **THE **CONTROL **FIRING** *** *** *** *** ***.
+        # *** AND **THE **TRACKER **READS **A **FALSE **NEGATIVE **CONTROL **AS
+        # *** **"THE **CONTROL **DID **NOT **FIRE"**, *** **WHICH **IS **THE
+        # *** **OPPOSITE **OF **THE **TRUTH** *** *** *** *** ***.
+        the_control_fired=(not compound_fits) and (len(tiny_fits) == 0),
         the_candidates=candidates,
     )
     path = HERE / "v30_cover_bed_check.json"

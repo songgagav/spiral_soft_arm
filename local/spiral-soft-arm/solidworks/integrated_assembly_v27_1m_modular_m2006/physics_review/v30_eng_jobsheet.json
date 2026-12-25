@@ -1,0 +1,99 @@
+{
+ "the_rows": [
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+   "the_drums": 1,
+   "the_hollow": 0,
+   "the_wall_ok": 0
+  }
+ ],
+ "the_drums": [
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段01_arm_module_arm_segment_01.3mf",
+   "the_drum": 0,
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 69.886,
+   "the_components": 1,
+   "the_mesh_volume_mm3": 1085074.453
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段02_arm_module_arm_segment_02.3mf",
+   "the_drum": 0,
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 17.301,
+   "the_components": 1,
+   "the_mesh_volume_mm3": 800356.986
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段03_arm_module_arm_segment_03.3mf",
+   "the_drum": 0,
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 31.249,
+   "the_components": 1,
+   "the_mesh_volume_mm3": 513527.286
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段04_arm_module_arm_segment_04.3mf",
+   "the_drum": 0,
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 23.923,
+   "the_components": 1,
+   "the_mesh_volume_mm3": 217617.225
+  },
+  {
+   "the_segment": "SpiRobs_V27-1M-M3508_打印段05_arm_module_arm_segment_05.3mf",
+   "the_drum": 0,
+   "the_hollow": false,
+   "the_pockets": 0,
+   "the_wall_mm": 76.621,
+   "the_components": 1,
+   "the_mesh_volume_mm3": 42259.347
+  }
+ ],
+ "the_control_fired": true,
+ "the_problems": [
+  "only 0 of 5 drums are hollow",
+  "only 0 of 5 drums have a wall in the band"
+ ],
+ "the_total_drums": 5,
+ "the_total_hollow": 0,
+ "the_total_walls": 0,
+ "the_arm_mass_g": 3190.6,
+ "the_budget_arm_g": 1197.8,
+ "the_arm_gap_g": 1992.8,
+ "the_void": true,
+ "the_void_reason": "THE **HOLLOWNESS **AND **THE **WALL **ITEMS **ARE **VOID **ON THE **DELIVERED **v30 **ARM**: *** THE **JOB **SHEET's **LAW **IS **\"ONE **3MF **OBJECT **PER **DRUM**\", *** AND **THE **DELIVERED **v30's **FIVE **ARM **SEGMENTS **HAVE **TWO **OBJECTS **EACH** (*** 1452326 / 131716 / 206242 / 305630 / 829800 **TRIANGLES**), *** AND **SO **THE **\"42 **DRUMS\"** ARE **FIVE **WHOLE **SEGMENTS** *** **-- **AND **A **SEGMENT **IS **NOT **A **DRUM**, *** **AND **THE **WALL's **LAW **ASKS **WHETHER **A **DRUM **CAN **HOLD **A **3 **mm **SHELL**, **AND **A **WHOLE **SEGMENT **CANNOT **ANSWER **THAT** ***. *** AND **THE **FIRST **VERSION **OF **THIS **FILE **POINTED **AT **THE **v29's **OWN **STRAIGHT **BARREL** (*** \"..._v29_hollow\"***), **WHOSE **3MF **DOES **HAVE **ONE **OBJECT **PER **DRUM**, *** AND **SO **ITS **COUNT **OF **NINE **HOLLOW **DRUMS **OUT **OF **FORTY-TWO **WAS **A **COUNT **OF **THE **WRONG **ARM** ***. *** SEE **[[the-voids-premise-does-not-hold-for-the-arm-that-ships]]** *** AND *** [[the-repo-has-two-layouts-and-the-bare-one-is-not-the-product]]** ***. *** AND **THE **REPLACEMENT **IS **`v30_product_solidity`**, **WHICH **ASKS **THE **QUESTION **THAT **ACTUALLY **MATTERS **FOR **A **SOLID **ARM**: **DOES **A **SOLID **ARM **SINK **THE **MACHINE?** *** AND **THE **ARM's **OWN **MASS **AND **THE **BUDGET's **GAP **STILL **STAND** (*** 3190.6 g **AGAINST **1197.8 g**), *** AND **THOSE **ARE **MEASURED **IN **THIS **SAME **RUN**.",
+ "the_void_by": "the delivered v30's own arm segments, measured on 2026-12-17",
+ "the_verdict_ok": false,
+ "the_ok": false,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
+}

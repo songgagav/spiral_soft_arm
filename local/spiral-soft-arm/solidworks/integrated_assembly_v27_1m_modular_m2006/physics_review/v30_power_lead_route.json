@@ -1,0 +1,51 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_lead_diameter_mm": 4.0,
+  "the_gland_bore_mm": 1.6,
+  "the_tail_mm": [
+    110.0,
+    -29.0,
+    -135.60000000000002
+  ],
+  "the_inlet_mm": [
+    50.0,
+    0.0,
+    -53.6
+  ],
+  "the_blocked_now_mm3": 178.48096462943099,
+  "the_blocked_after_the_merge_mm3": 0,
+  "the_rows": [
+    {
+      "the_question": "can the lead reach the ESC as the machine is?",
+      "the_premise": "the route's swept volume against the walls it must cross",
+      "the_measured": 178.48096462943099,
+      "the_unit": "mm3",
+      "the_ok": false,
+      "the_note": "the lead is blocked by 178.5 mm3 of wall"
+    },
+    {
+      "the_question": "does the merge open the route?",
+      "the_premise": "the same route against the same walls with the merge applied",
+      "the_measured": 0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "after the merge the lead is blocked by 0.0 mm3"
+    },
+    {
+      "the_question": "does the lead fit the gland's bore?",
+      "the_premise": "the gland's own bore against the lead's own diameter",
+      "the_measured": -2.4,
+      "the_unit": "mm",
+      "the_ok": false,
+      "the_note": "the lead does NOT fit the gland, and it does not need to if the merge is done"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "can the lead reach the ESC as the machine is?",
+    "does the lead fit the gland's bore?"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}

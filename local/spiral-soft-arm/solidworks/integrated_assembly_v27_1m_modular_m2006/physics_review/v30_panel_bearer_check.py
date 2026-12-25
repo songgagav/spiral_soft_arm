@@ -145,18 +145,49 @@ def main() -> int:
           % ("PASSES -- the search measures the panel"
              if control_ok else "FAILS"))
 
+    # *** AND **THE **VERDICT **IS **SEPARATE **FROM **THE **CONTROL** *** **--
+    # *** **AND **THIS **CHECK **HAD **NO **VERDICT **KEY **AT **ALL**, *** **AND
+    # *** **A **CHECK **WITH **NO **VERDICT **KEY **IS **A **PASS **BY
+    # *** **DEFAULT**, *** **AND **THE **TRACKER **CANNOT **TELL **THAT **FROM
+    # *** **A **REAL **PASS** *** *** *** *** ***.
+    # *** AND **THE **VERDICT **IS **THAT **EVERY **PANEL **HAS **AT **LEAST
+    # *** **ONE **PARTNER **WITHIN **THE **NEAR **GAP** *** **-- **AND **A
+    # *** **PANEL **WITH **NO **PARTNER **IS **NOT **LOCATED **BY **ANYTHING**
+    # *** *** *** *** ***.
+    problems = []
+    for row in rows:
+        if not row["the_near_parts"]:
+            problems.append("the panel %s has no partner within %.1f mm, so "
+                            "nothing locates it"
+                            % (row["the_panel"], THE_NEAR_MM))
+    if not rows:
+        problems.append("no panels were measured at all")
+
     out = {
         "the_step": str(step),
         "the_near_mm": THE_NEAR_MM,
         "the_panels": rows,
+        "the_n_panels": len(rows),
         "the_control_ok": control_ok,
+        "the_control_is_the_verdict": False,
+        "the_problems": problems,
+        "the_verdict_ok": (not problems),
+        "the_ok": (not problems) and control_ok,
     }
     out_file = HERE / "v30_panel_bearer_check.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")
     print()
+    print("=== THE VERDICT")
+    if problems:
+        for problem in problems:
+            print("  *** %s" % problem)
+        print("  *** THE VERDICT: FAILS ***")
+    else:
+        print("  EVERY PANEL HAS SOMETHING THAT LOCATES IT.")
+    print()
     print("WROTE %s" % out_file)
-    return 0 if control_ok else 1
+    return 0 if (not problems) and control_ok else 1
 
 
 if __name__ == "__main__":

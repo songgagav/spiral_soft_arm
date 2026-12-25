@@ -15,7 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('SpiRobs_v27_æå°æ®µ03_åå10-18',
+#7 = PRODUCT('SpiRobs_v27_打印段03_单元10-18',
   'SpiRobs_v27_æå°æ®µ03_åå10-18','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
@@ -42,7 +42,7 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#23)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #26 = PRODUCT_DEFINITION_SHAPE('','',#27);
 #27 = PRODUCT_DEFINITION('design','',#28,#31);
 #28 = PRODUCT_DEFINITION_FORMATION('','',#29);
-#29 = PRODUCT('SpiRobs_v27_æå°æ®µ03_åå10-18_solid'
+#29 = PRODUCT('SpiRobs_v27_打印段03_单元10-18_solid'
   ,'SpiRobs_v27_æå°æ®µ03_åå10-18_solid','',(#30));
 #30 = PRODUCT_CONTEXT('',#2,'mechanical');
 #31 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');

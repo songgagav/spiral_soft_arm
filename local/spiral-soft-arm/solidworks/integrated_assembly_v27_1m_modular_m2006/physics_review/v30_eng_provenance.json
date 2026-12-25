@@ -1,0 +1,302 @@
+{
+ "the_rows": [
+  {
+   "the_unit": 0,
+   "the_artefact_bore_mm": 0.83526,
+   "the_loaded_bore_mm": 0.83526,
+   "the_bare_bore_mm": 0.22
+  },
+  {
+   "the_unit": 1,
+   "the_artefact_bore_mm": 0.88305,
+   "the_loaded_bore_mm": 0.88305,
+   "the_bare_bore_mm": 0.23642
+  },
+  {
+   "the_unit": 2,
+   "the_artefact_bore_mm": 0.93356,
+   "the_loaded_bore_mm": 0.93356,
+   "the_bare_bore_mm": 0.25863
+  },
+  {
+   "the_unit": 3,
+   "the_artefact_bore_mm": 0.98695,
+   "the_loaded_bore_mm": 0.98695,
+   "the_bare_bore_mm": 0.28272
+  },
+  {
+   "the_unit": 4,
+   "the_artefact_bore_mm": 1.04339,
+   "the_loaded_bore_mm": 1.04339,
+   "the_bare_bore_mm": 0.30883
+  },
+  {
+   "the_unit": 5,
+   "the_artefact_bore_mm": 1.10307,
+   "the_loaded_bore_mm": 1.10307,
+   "the_bare_bore_mm": 0.33714
+  },
+  {
+   "the_unit": 6,
+   "the_artefact_bore_mm": 1.16618,
+   "the_loaded_bore_mm": 1.16618,
+   "the_bare_bore_mm": 0.36782
+  },
+  {
+   "the_unit": 7,
+   "the_artefact_bore_mm": 1.23292,
+   "the_loaded_bore_mm": 1.23292,
+   "the_bare_bore_mm": 0.40105
+  },
+  {
+   "the_unit": 8,
+   "the_artefact_bore_mm": 1.30351,
+   "the_loaded_bore_mm": 1.30351,
+   "the_bare_bore_mm": 0.43705
+  },
+  {
+   "the_unit": 9,
+   "the_artefact_bore_mm": 1.37819,
+   "the_loaded_bore_mm": 1.37819,
+   "the_bare_bore_mm": 0.47603
+  },
+  {
+   "the_unit": 10,
+   "the_artefact_bore_mm": 1.4572,
+   "the_loaded_bore_mm": 1.4572,
+   "the_bare_bore_mm": 0.51825
+  },
+  {
+   "the_unit": 11,
+   "the_artefact_bore_mm": 1.54081,
+   "the_loaded_bore_mm": 1.54081,
+   "the_bare_bore_mm": 0.56395
+  },
+  {
+   "the_unit": 12,
+   "the_artefact_bore_mm": 1.6293,
+   "the_loaded_bore_mm": 1.6293,
+   "the_bare_bore_mm": 0.61343
+  },
+  {
+   "the_unit": 13,
+   "the_artefact_bore_mm": 1.72297,
+   "the_loaded_bore_mm": 1.72297,
+   "the_bare_bore_mm": 0.66698
+  },
+  {
+   "the_unit": 14,
+   "the_artefact_bore_mm": 1.82214,
+   "the_loaded_bore_mm": 1.82214,
+   "the_bare_bore_mm": 0.72493
+  },
+  {
+   "the_unit": 15,
+   "the_artefact_bore_mm": 1.92715,
+   "the_loaded_bore_mm": 1.92715,
+   "the_bare_bore_mm": 0.78764
+  },
+  {
+   "the_unit": 16,
+   "the_artefact_bore_mm": 2.03837,
+   "the_loaded_bore_mm": 2.03837,
+   "the_bare_bore_mm": 0.8555
+  },
+  {
+   "the_unit": 17,
+   "the_artefact_bore_mm": 2.1562,
+   "the_loaded_bore_mm": 2.1562,
+   "the_bare_bore_mm": 0.92891
+  },
+  {
+   "the_unit": 18,
+   "the_artefact_bore_mm": 2.28104,
+   "the_loaded_bore_mm": 2.28104,
+   "the_bare_bore_mm": 1.00833
+  },
+  {
+   "the_unit": 19,
+   "the_artefact_bore_mm": 2.41335,
+   "the_loaded_bore_mm": 2.41335,
+   "the_bare_bore_mm": 1.09424
+  },
+  {
+   "the_unit": 20,
+   "the_artefact_bore_mm": 2.55362,
+   "the_loaded_bore_mm": 2.55362,
+   "the_bare_bore_mm": 1.18716
+  },
+  {
+   "the_unit": 21,
+   "the_artefact_bore_mm": 2.70234,
+   "the_loaded_bore_mm": 2.70234,
+   "the_bare_bore_mm": 1.28766
+  },
+  {
+   "the_unit": 22,
+   "the_artefact_bore_mm": 2.86009,
+   "the_loaded_bore_mm": 2.86009,
+   "the_bare_bore_mm": 1.39636
+  },
+  {
+   "the_unit": 23,
+   "the_artefact_bore_mm": 3.02745,
+   "the_loaded_bore_mm": 3.02745,
+   "the_bare_bore_mm": 1.5139
+  },
+  {
+   "the_unit": 24,
+   "the_artefact_bore_mm": 3.20507,
+   "the_loaded_bore_mm": 3.20507,
+   "the_bare_bore_mm": 1.641
+  },
+  {
+   "the_unit": 25,
+   "the_artefact_bore_mm": 3.39362,
+   "the_loaded_bore_mm": 3.39362,
+   "the_bare_bore_mm": 1.77845
+  },
+  {
+   "the_unit": 26,
+   "the_artefact_bore_mm": 3.59384,
+   "the_loaded_bore_mm": 3.59384,
+   "the_bare_bore_mm": 1.92706
+  },
+  {
+   "the_unit": 27,
+   "the_artefact_bore_mm": 3.80654,
+   "the_loaded_bore_mm": 3.80654,
+   "the_bare_bore_mm": 2.08774
+  },
+  {
+   "the_unit": 28,
+   "the_artefact_bore_mm": 4.03257,
+   "the_loaded_bore_mm": 4.03257,
+   "the_bare_bore_mm": 2.26146
+  },
+  {
+   "the_unit": 29,
+   "the_artefact_bore_mm": 4.27284,
+   "the_loaded_bore_mm": 4.27284,
+   "the_bare_bore_mm": 2.44928
+  },
+  {
+   "the_unit": 30,
+   "the_artefact_bore_mm": 4.52836,
+   "the_loaded_bore_mm": 4.52836,
+   "the_bare_bore_mm": 2.65233
+  },
+  {
+   "the_unit": 31,
+   "the_artefact_bore_mm": 4.8002,
+   "the_loaded_bore_mm": 4.8002,
+   "the_bare_bore_mm": 2.87183
+  },
+  {
+   "the_unit": 32,
+   "the_artefact_bore_mm": 5.08951,
+   "the_loaded_bore_mm": 5.08951,
+   "the_bare_bore_mm": 3.10912
+  },
+  {
+   "the_unit": 33,
+   "the_artefact_bore_mm": 5.39755,
+   "the_loaded_bore_mm": 5.39755,
+   "the_bare_bore_mm": 3.36564
+  },
+  {
+   "the_unit": 34,
+   "the_artefact_bore_mm": 5.72566,
+   "the_loaded_bore_mm": 5.72566,
+   "the_bare_bore_mm": 3.64292
+  },
+  {
+   "the_unit": 35,
+   "the_artefact_bore_mm": 6.07531,
+   "the_loaded_bore_mm": 6.07531,
+   "the_bare_bore_mm": 3.94264
+  },
+  {
+   "the_unit": 36,
+   "the_artefact_bore_mm": 6.44807,
+   "the_loaded_bore_mm": 6.44807,
+   "the_bare_bore_mm": 4.26662
+  },
+  {
+   "the_unit": 37,
+   "the_artefact_bore_mm": 6.84563,
+   "the_loaded_bore_mm": 6.84563,
+   "the_bare_bore_mm": 4.61681
+  },
+  {
+   "the_unit": 38,
+   "the_artefact_bore_mm": 7.26985,
+   "the_loaded_bore_mm": 7.26985,
+   "the_bare_bore_mm": 4.99531
+  },
+  {
+   "the_unit": 39,
+   "the_artefact_bore_mm": 7.72271,
+   "the_loaded_bore_mm": 7.72271,
+   "the_bare_bore_mm": 5.40442
+  },
+  {
+   "the_unit": 40,
+   "the_artefact_bore_mm": 8.20636,
+   "the_loaded_bore_mm": 8.20636,
+   "the_bare_bore_mm": 5.8466
+  },
+  {
+   "the_unit": 41,
+   "the_artefact_bore_mm": 8.7231,
+   "the_loaded_bore_mm": 8.7231,
+   "the_bare_bore_mm": 6.32452
+  }
+ ],
+ "the_loaded_match": 42,
+ "the_bare_match": 0,
+ "the_file_hollow": [
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "the_loaded_admits": [
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "the_bare_admits": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "the_matches_loaded": true,
+ "the_matches_bare": false,
+ "the_delivered_on": "2026-11-25",
+ "the_problems": [],
+ "the_control_fired": true,
+ "the_control_is_the_verdict": false,
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true
+}

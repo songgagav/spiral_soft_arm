@@ -1,0 +1,59 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_room_cm3": 359.2,
+  "the_ballast_now_g": 1606.9,
+  "the_max_base_g": 1343.3,
+  "the_max_base_density_g_per_cm3": 6.423,
+  "the_rows": [
+    {
+      "the_material": "printed plastic (what the budget priced it at)",
+      "the_density": 1.21,
+      "the_base_g": 253.1,
+      "the_delta_g": -0.0,
+      "the_net_without_ballast_g": -886.3,
+      "the_ballast_needed_g": 1243.2,
+      "the_target_mid_g": 356.9,
+      "the_ballast_needed_cm3": 158.4,
+      "the_room_cm3": 359.2,
+      "the_band_g": 306.0,
+      "the_net_after_g": 356.9,
+      "the_fits": true,
+      "the_in_band": true
+    },
+    {
+      "the_material": "aluminium 6061",
+      "the_density": 2.7,
+      "the_base_g": 564.7,
+      "the_delta_g": 311.6,
+      "the_net_without_ballast_g": -574.7,
+      "the_ballast_needed_g": 931.6,
+      "the_target_mid_g": 356.9,
+      "the_ballast_needed_cm3": 118.7,
+      "the_room_cm3": 359.2,
+      "the_band_g": 306.0,
+      "the_net_after_g": 356.9,
+      "the_fits": true,
+      "the_in_band": true
+    },
+    {
+      "the_material": "316L stainless steel",
+      "the_density": 7.85,
+      "the_base_g": 1641.8,
+      "the_delta_g": 1388.7,
+      "the_net_without_ballast_g": 502.4,
+      "the_ballast_needed_g": 0.0,
+      "the_target_mid_g": 356.9,
+      "the_ballast_needed_cm3": 0.0,
+      "the_room_cm3": 359.2,
+      "the_band_g": 306.0,
+      "the_net_after_g": 502.4,
+      "the_fits": true,
+      "the_in_band": true
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

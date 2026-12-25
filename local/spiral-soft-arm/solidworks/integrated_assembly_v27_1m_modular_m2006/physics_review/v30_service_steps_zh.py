@@ -127,6 +127,16 @@ THE_COMPONENTS = {
     "fixed_root_receiver": "根部接收座",
     "fixed_common_motor_chamber": "共用电机舱",
     "fixed_root_guard_hex": "六边形根部护罩",
+    "removable_motor_plate": "电机模块安装板",
+    # *** AND (2026-12-18) *** **THE **ONES **THAT **ARE **NOT **INDEXED
+    # *** **FAMILIES** *** *** *** *** ***.
+    "fixed_top_plate": "顶板",
+    "fixed_motor_chamber_nut_bosses": "电机舱螺母凸台",
+    "fixed_drive_plate_register_seat": "驱动板定位座",
+    "v30_merge_floor_ring": "合并底环",
+    "v24_M12_USB_C_outside_flange_proxy": "M12 USB-C 外侧法兰",
+    "v25_buck_5v_envelope": "5V 降压模块",
+    "v25_buck_5v_shelf": "5V 降压模块搁板",
     # *** AND *** **THE **SEALING **KIT's **PARTS **ARE **NAMED **TOO** *** *** *** *** *** --
     # *** **THE **DOCUMENT **TALKS **ABOUT **THEM **BY **NAME** *** *** *** *** ***.
     "G1 the motor-port glands": "电机端口压盖（G1）",
@@ -148,6 +158,41 @@ THE_FAMILIES = (
     ("arm_terminal_adjustment_", "拉索端头调张件"),
     ("arm_terminal_secondary_retention_", "拉索端头二次保持件"),
     ("arm_tip_tendon_anchor_", "梢部拉索锚点"),
+    # *** AND (2026-12-18) *** **THE **DRIVE **MODULE **AND **THE
+    # *** **SPOOL's **OUTBOARD **PARTS** *** **ARE **INDEXED
+    # *** **FAMILIES**, *** **AND **THEY **NEED **NAMES **TOO** *** *** *** *** ***.
+    # *** AND *** **THEY **SHOWED **UP **IN **THE **DOCUMENT **WHEN **THE
+    # *** **DRIVE **MODULE **WAS **ADDED **TO **THE **BAY's **WITHDRAWAL
+    # *** **CHECK** *** **-- **AND **THE **CHECK **REFUSED **TO **PRINT
+    # *** **A **RAW **PART **IDENTIFIER** *** *** *** *** ***.
+    ("removable_motor_cradle_", "电机托架"),
+    ("removable_motor_", "M3508 电机"),
+    ("removable_motor_cross_pin_", "电机横销"),
+    ("removable_plate_dowel_", "电机模块定位销"),
+    ("fixed_bearing_outer_", "输出轴承外圈"),
+    ("fixed_bearing_inner_", "输出轴承内圈"),
+    ("fixed_input_bearing_1_", "输入轴承座 1"),
+    ("fixed_input_bearing_2_", "输入轴承座 2"),
+    ("fixed_oil_seal_outboard_", "输出端油封"),
+    ("fixed_oil_seal_drive_side_", "输入端油封"),
+    ("fixed_labyrinth_outboard_", "输出端迷宫密封"),
+    ("fixed_labyrinth_drive_side_", "输入端迷宫密封"),
+    ("fixed_spool_retainer_", "卷盘压环"),
+    ("fixed_spool_drive_pin_", "卷盘驱动销"),
+    ("fixed_output_support_cartridge_screw_", "输出轴承座螺钉"),
+    ("fixed_output_support_cartridge_", "输出轴承座"),
+    ("fixed_output_support_land_", "输出轴承座台肩"),
+    ("fixed_output_shaft_", "输出轴"),
+    ("fixed_shaft_", "电机轴"),
+    ("fixed_input_support_post_", "输入轴承立柱"),
+    ("fixed_wet_spool_", "湿卷盘"),
+    ("fixed_root_dowel_", "根部定位销"),
+    ("fixed_drive_plate_dowel_socket_", "驱动板销孔"),
+    ("fixed_cover_upper_panel_", "上盖板"),
+    ("fixed_cover_lower_panel_", "下盖板"),
+    ("fixed_bevel_pod_", "倒角凸台"),
+    ("fixed_bevel_input_envelope_", "输入端倒角包络"),
+    ("fixed_bevel_output_envelope_", "输出端倒角包络"),
 )
 
 
@@ -161,6 +206,11 @@ def the_component(name):
     for prefix, label in THE_FAMILIES:
         if name.startswith(prefix) and name[len(prefix):].isdigit():
             return "%s %s" % (label, name[len(prefix):])
+    # *** AND (2026-12-18) *** **A **SCREW's **NAME **CARRIES **TWO
+    # *** **INDICES** (*** THE **AXIS **AND **THE **SCREW ***), *** **SO
+    # *** **IT **IS **NOT **A **PLAIN **DIGIT **SUFFIX** *** *** *** *** ***.
+    if name.startswith("fixed_output_support_cartridge_screw_"):
+        return "输出轴承座螺钉 %s" % name[len("fixed_output_support_cartridge_screw_"):]
     if name == "arm_tendon_terminals":
         return "拉索端头座"
     # *** AND *** **A **BOARD-CARRIER **PLATE **IS **NAMED **BY **THE
@@ -171,6 +221,9 @@ def the_component(name):
             # *** **_backing**, *** **AND **NOT **AN **OFFSET **INTO **THE
             # *** **PREFIX** *** *** *** *** ***.
             return "电调载板 %s" % name[:-len("_backing")].rsplit("_", 1)[-1]
+        if name.startswith(prefix) and name.endswith("_envelope"):
+            # *** AND (2026-12-18) *** **AND **THE **ENVELOPE **TOO** *** *** *** *** ***.
+            return "电调模块 %s" % name[:-len("_envelope")].rsplit("_", 1)[-1]
     raise KeyError(
         "the component %r has no Chinese name -- the document must not "
         "print a raw part identifier where a technician has to read it"

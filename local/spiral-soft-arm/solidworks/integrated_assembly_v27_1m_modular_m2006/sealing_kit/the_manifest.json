@@ -1,7 +1,9 @@
 {
   "the_candidate_id": "V27-1M-M2006",
   "the_note": "EVERY RING IS BUILT FROM THIS CANDIDATE's OWN SOLIDS. NOTHING IS COPIED FROM ANOTHER MACHINE.",
-  "the_material": "316L stainless steel",
+  "the_material": "TPU 95A, 3D printed",
+  "the_density_g_per_cm3": 1.21,
+  "the_material_decision": "THE USER DECIDED ON 2026-12-14 THAT THE SEALING KIT IS A 3D PRINTED PART. IT WAS 316L STAINLESS STEEL BEFORE THAT, AND THAT WAS A CONSTANT NOBODY AUTHORISED, AND IT PUT 5760.2 g OF STEEL INTO THE BUDGET.",
   "the_geometry": {
     "the_chamber_wall_inner_r_mm": 68.5,
     "the_chamber_wall_outer_r_mm": 132.0,
@@ -41,6 +43,11 @@
         "the_wall_r_mm": 63.0,
         "the_outer_r_mm": 76.322
       }
+    ],
+    "the_motor_goes_through_the_floor": false,
+    "the_floor_band_mm": [
+      -114.0,
+      -110.0
     ]
   },
   "the_parts": [
@@ -49,7 +56,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 39306,
       "the_volume_mm3": 60665.065137843354,
-      "the_sha256": "337c818febdcd4ebb23f2f046e3d17926af45f8b8b088c7986be76f8b29a3325",
+      "the_sha256": "5505379b7b797670ba7fd97b92b3ad912dba25bb4e221116e9140a161ebc7d49",
       "the_status": "exported"
     },
     {
@@ -57,7 +64,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 38194,
       "the_volume_mm3": 60696.69508407406,
-      "the_sha256": "fd96c46f416db432437bb82f28c97d3392bcdb63e2ed3741403875070eb85ef3",
+      "the_sha256": "3dc8cf668ebe628dabe0492d7d8456c151f27c4a0e6f54392651738cfa08135e",
       "the_status": "exported"
     },
     {
@@ -65,7 +72,7 @@
       "the_tag": "G1 the motor-port glands",
       "the_bytes": 38153,
       "the_volume_mm3": 60696.69508407413,
-      "the_sha256": "3fa0f5a08d9d71b6b7271a085ce6047d1115872cf61b645479a67d2c6a455d10",
+      "the_sha256": "4f42498a6f15c1b9763ab149eacc66878e787ae2aebda47784daaf1c44b19bc6",
       "the_status": "exported"
     },
     {
@@ -73,7 +80,7 @@
       "the_tag": "G2 the M28's blank",
       "the_bytes": 5690,
       "the_volume_mm3": 26707.433130403697,
-      "the_sha256": "a792ec53b18a66d35fbd473e7e7411905478f92f51f9e9a48f05fe71075070e3",
+      "the_sha256": "b9879385b385485255b08145c6cd78f812aba4c3c986b5fbcc64a658b8db168f",
       "the_status": "exported"
     },
     {
@@ -81,7 +88,7 @@
       "the_tag": "G3 the core chimney cap",
       "the_bytes": 5684,
       "the_volume_mm3": 10179.152896712629,
-      "the_sha256": "79f2a52653d70f864170d91d806d658a6081fa1942e724bf857f1380e4e08a09",
+      "the_sha256": "e0a4ba3b7cf294dc69538653fbcc59b19fbb91e18df563fb0a5c047c04a6bf49",
       "the_status": "exported"
     },
     {
@@ -89,7 +96,7 @@
       "the_tag": "G4 the inner slot ring",
       "the_bytes": 9336,
       "the_volume_mm3": 19075.75059259715,
-      "the_sha256": "6ec8638b1233f6e8c3fba12638471b1bb9a25e013a308750f79f2ebf5171bf4a",
+      "the_sha256": "6c0c75692332b2be8eed69b62e9122e3b8d0f5a686a0be24c3f6f428d2f18efc",
       "the_status": "exported"
     },
     {
@@ -97,7 +104,7 @@
       "the_tag": "G5 the outer slot wall",
       "the_bytes": 9428,
       "the_volume_mm3": 359952.3215784873,
-      "the_sha256": "5c478dbe45a7409c752f1fcc31ec08823e68f6944b68454af733b0d0e12bb79f",
+      "the_sha256": "2baa252d17f1c63c5f4961a226e68f8269a15a2dd15d6e11a05969599cad4c38",
       "the_status": "exported"
     },
     {
@@ -105,7 +112,7 @@
       "the_tag": "G6 the hull floor",
       "the_bytes": 9361,
       "the_volume_mm3": 153812.37631975632,
-      "the_sha256": "869b32f6e5f39bf2503122b7bc0821d442ca9653735e21e4cbbd9d12c80be673",
+      "the_sha256": "ea5faa6cde555a98374e40ea9190787ab271fd2aaf2ca2976a028fd7bb3d019f",
       "the_status": "exported"
     },
     {
@@ -113,11 +120,12 @@
       "the_tag": "G7 the chamber's ceiling",
       "the_bytes": 9333,
       "the_volume_mm3": 92890.61158134301,
-      "the_sha256": "3c352127b58b9a76777ab9ae9969ae141f9745cc7055f8dcfdbfb55541fbefb4",
+      "the_sha256": "0f9ae96646e95eada56d1a9adf81fcdb160c87c7a0c9b62422afd623128100a0",
       "the_status": "exported"
     }
   ],
   "the_n_parts": 9,
   "the_n_empty": 0,
-  "the_total_volume_mm3": 844676.1014052916
+  "the_total_volume_mm3": 844676.1014052916,
+  "the_removed_files": []
 }

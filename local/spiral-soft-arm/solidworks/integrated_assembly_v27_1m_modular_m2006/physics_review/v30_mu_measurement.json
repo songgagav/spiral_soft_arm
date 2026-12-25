@@ -1,0 +1,30 @@
+{
+  "the_mu": null,
+  "the_note": "FILL IN the_mu AND the_readings. the_mu is the number the two readings agree on. Every reading must invert to it.",
+  "the_readings": [
+    {
+      "the_medium": "dry",
+      "the_weight_g": 50.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 180.0
+    },
+    {
+      "the_medium": "dry",
+      "the_weight_g": 200.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 360.0
+    },
+    {
+      "the_medium": "wet",
+      "the_weight_g": 50.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 180.0
+    },
+    {
+      "the_medium": "wet",
+      "the_weight_g": 200.0,
+      "the_scale_n": 0.0,
+      "the_wrap_deg": 360.0
+    }
+  ]
+}

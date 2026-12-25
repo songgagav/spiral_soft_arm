@@ -1,0 +1,81 @@
+{
+  "the_baseline": {
+    "the_kinds": 49,
+    "the_kinds_after_merging": 41,
+    "the_real_solids": 121,
+    "the_screws_M5": 6,
+    "the_screws_M3": 72,
+    "the_screws_M25": 2,
+    "the_pins": 10,
+    "the_o_rings": 3,
+    "the_tool_sizes": [
+      "2.0",
+      "2.5",
+      "4.0"
+    ],
+    "the_pin_sizes": [
+      "2.5",
+      "3.0",
+      "6.0"
+    ]
+  },
+  "the_candidates": [
+    {
+      "the_name": "the cartridge screws: three kinds, one purpose",
+      "the_saves": {
+        "the_kinds": 2,
+        "the_pieces": 0,
+        "the_tools": 0
+      },
+      "the_costs": "the three M2.5 screws have different lengths (7.5 / 6.35 / 6.35 mm) but they hold the same joint; one length of M2.5 does all three",
+      "the_keeps_the_cover": true
+    },
+    {
+      "the_name": "the dowels: two kinds are the same pin",
+      "the_saves": {
+        "the_kinds": 1,
+        "the_pieces": 0,
+        "the_tools": 0
+      },
+      "the_costs": "the root dowel and the plate dowel are both Ø6 x 8 and they register the same kind of joint; the third one is a Ø7.5 socket, which is the mating half",
+      "the_keeps_the_cover": true
+    },
+    {
+      "the_name": "the labyrinth rings: printed, not bought",
+      "the_saves": {
+        "the_kinds": 0,
+        "the_pieces": 0,
+        "the_tools": 0
+      },
+      "the_costs": "a labyrinth is a thin flat ring; a printed one in PETG or TPU holds the seal's lip just as well as steel, and there is nothing to buy",
+      "the_keeps_the_cover": true
+    },
+    {
+      "the_name": "the retaining rings: printed, not bought",
+      "the_saves": {
+        "the_kinds": 0,
+        "the_pieces": 0,
+        "the_tools": 0
+      },
+      "the_costs": "a printed retaining ring in PETG is enough for a spool on a 10 mm shaft at these speeds",
+      "the_keeps_the_cover": true
+    },
+    {
+      "the_name": "the drive pins and the cross pins: one pin size",
+      "the_saves": {
+        "the_kinds": 0,
+        "the_pieces": 0,
+        "the_tools": 1
+      },
+      "the_costs": "the spool's drive pin is Ø2.5 and the motor's cross pin is Ø2.3; they go into different bores, so they cannot be the same pin -- but the SPOOL's pin can be Ø3 and made to fit the Ø3 hole, which drops one extractor tool",
+      "the_keeps_the_cover": true
+    }
+  ],
+  "the_kinds_after": 38,
+  "the_tools_after": 5,
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

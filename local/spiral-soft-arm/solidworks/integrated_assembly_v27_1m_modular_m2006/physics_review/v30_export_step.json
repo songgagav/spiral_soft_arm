@@ -1,0 +1,14 @@
+{
+  "the_step": "E:\\Spiral_Robots\\.worktrees\\spiral-soft-arm-v27\\local\\spiral-soft-arm\\solidworks\\integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v30_m3508模块化总装.step",
+  "the_candidate": "V27-1M-M3508",
+  "the_n_parts": 210,
+  "the_n_step_solids": 210,
+  "the_n_matched": 210,
+  "the_n_missing": 0,
+  "the_missing": [],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

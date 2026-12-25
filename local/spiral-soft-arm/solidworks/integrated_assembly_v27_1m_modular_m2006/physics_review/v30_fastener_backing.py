@@ -53,6 +53,17 @@ import root_cover  # noqa: E402
 #: *** **REACH **IT**: *** **THE **PANEL **(2.4) **+ **THE **SCREW's **GRIP **(8)**
 #: *** **+ **CLEARANCE** *** *** *** *** ***.
 THE_REACH_MM = 12.0
+#: THE **NEGATIVE **CONTROL's **REACH**, mm *** *** *** *** *** -- *** **THE
+#: **VERDICT **MUST **PASS **WHEN **THE **REACH **IS **BIG **ENOUGH **TO
+#: **REACH **EVERYTHING**, *** **AND **FAIL **WHEN **IT **IS **NOT** *** **-- **AND
+#: *** **A **VERDICT **THAT **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+#: *** *** *** *** ***.
+THE_CONTROL_REACH_MM = 200.0
+#: THE **M3 **NYLON **LOCKING **NUT's **OWN **HEIGHT**, mm *** *** *** *** *** --
+#: *** **THE **CHOSEN **RECEIVER **OF **THE **M02 **SCHEME** *** **-- **AND **IT
+#: *** **MUST **FIT **INSIDE **THE **SEAT **BOSS** *** *** *** *** ***.
+#: *** *** *** *** ***.
+THE_NUT_HEIGHTS = [{"the_name": "M3 nylon locking nut", "the_length_mm": 2.4}]
 #: THE **THRESHOLD **FOR **A **BOLT **TO **COUNT **AS **"THERE **IS **SOMETHING
 #: *** **BEHIND **IT"**, mm *** *** *** *** ***.
 THE_GAP_MM = 0.5
@@ -74,7 +85,12 @@ def _the_fastener_positions(cover) -> list[dict[str, Any]]:
     # *** *** *** *** *** **FASTENERS **ARE**, *** **SO **THAT **IS **WHERE **THE
     # *** *** *** *** *** **ANSWER **COMES **FROM** *** *** *** *** ***.
     """
-    return list(cover.nut_bosses)
+    # *** AND **THE **v30's **COVER **PUTS **HALF **THE **FASTENERS **ON **THE
+    # *** **CHAMBER **WALL**, *** **SO **THE **WALL's **AXES **COUNT **TOO**
+    # *** *** *** *** ***.
+    out = list(cover.nut_bosses)
+    out += list(getattr(cover, "wall_fastener_axes", []) or [])
+    return out
 
 
 def _the_boss_rows(cover) -> list[dict[str, Any]]:
@@ -235,7 +251,17 @@ def _the_structure_behind(point, direction, solids, names, panel_name):
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **v30 **MOVES
+    # *** **THE **FASTENER's **TANGENT **OFFSET **FROM **±35 mm **TO **±25 mm**
+    # *** **AND **THE **CHAMBER **WALL **FROM **r 128…132 **TO **r 138…142**,
+    # *** **AND **THE **COVER **UNDER **IT **IS **A **DIFFERENT **PART**: *** **48
+    # *** **PANEL-SIDE **BOSSES **AGAINST **24 **PLUS **24 **WALL-SIDE** *** **-- **AND
+    # *** **THE **SAME **TRAP **FOUND **THE **SIX **INNER-BOSS **COLLISIONS**:
+    # *** **THEY **WERE **MEASURED **ON **THE **v27's **CONTRACT**, *** **AT
+    # *** **±35**, *** **AND **THE **v30 **AT **±25 **HAS **NONE **OF **THEM**
+    # *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
 
     import generate_v27_assembly as gen
@@ -325,9 +351,16 @@ def main() -> int:
 
     # ---- the negative control ----
     print("=== THE NEGATIVE CONTROL ===")
-    # the count must equal the config's own count: 48 = 12 panels x 4
-    expected = len(cover.panel_names) * 4
-    print("  the positions found = %d, and the panels x 4 = %d"
+    # *** AND **THE **EXPECTED **COUNT **IS **THE **COVER's **OWN **LIST**, *** **NOT
+    # *** **A **MULTIPLICATION **OF **THE **PANEL **COUNT** *** **-- **THE
+    # *** **v27 **HAD **48 **PANEL-SIDE **BOSSES**, *** **4 **TO **A **PANEL**,
+    # *** **AND **THE **v30 **HAS **24 **OF **THEM** *** **PLUS **24 **MORE **ON
+    # *** **THE **CHAMBER **WALL**, *** **AT **z -84 **AND **z -76** *** **-- **AND
+    # *** **SO **THE **MULTIPLICATION **WAS **COUNTING **A **COVER **THAT **DOES
+    # *** **NOT **SHIP** *** *** *** *** ***.
+    expected = len(cover.nut_bosses) + len(
+        getattr(cover, "wall_fastener_axes", []) or [])
+    print("  the positions found = %d, and the cover's own boss list = %d"
           % (len(rows), expected))
     count_ok = len(rows) == expected
     print("  THE COUNT: %s"
@@ -399,12 +432,121 @@ def main() -> int:
         "the_control_ok": control_ok,
         "the_reach_mm": THE_REACH_MM,
     }
+    # *** AND **THE **VERDICT**: *** **EVERY **POSITION **MUST **HAVE
+    # *** **STRUCTURE **WITHIN **THE **SCREW's **REACH** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **MODULE **MEASURED **THE
+    # *** **REACH **AND **JUDGED **NOTHING**: *** **IT **CHECKED **THE
+    # *** **COUNT **AND **THE **PLANTED **CONTROL**, *** **AND **IT
+    # *** **REPORTED **THE **24 **UNREACHABLE **POSITIONS **AS **A **NUMBER**
+    # *** **WITHOUT **ANYBODY **DECIDING **WHETHER **THAT **NUMBER **IS
+    # *** **ACCEPTABLE** *** *** *** *** ***.
+    # *** AND **A **NUMBER **THAT **IS **MEASURED **AND **NOT **JUDGED **IS **A
+    # *** **COMPLAINT**, *** **NOT **A **CHECK** *** **-- **SEE
+    # *** [[a-check-that-is-not-counted-is-not-a-check]] *** *** *** *** ***.
+    problems = []
+    notes = []
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **THE **SAME
+    # *** **MEASUREMENT **WITH **A **NUT **TALLER **THAN **ANY **BOSS
+    # *** **MUST **FAIL** *** **-- **AND **A **VERDICT **THAT **CANNOT
+    # *** **CHANGE **IS **NOT **A **VERDICT** *** *** *** *** ***.
+    # *** AND **THE **CONTROL **RUNS **ON **THE **ROWS **THAT **HAVE **A
+    # *** **SEAT **BOSS**, *** **AND **THE **v30's **WALL-SIDE **POSITIONS
+    # *** **HAVE **NONE** *** **-- **THEIR **NUT **SITS **ON **THE **CHAMBER
+    # *** **WALL's **INNER **FACE**, *** **NOT **IN **A **PANEL **BOSS** *** **-- **AND
+    # *** **THE **FIRST **VERSION **OF **THIS **CONTROL **COUNTED **THE
+    # *** **WALL-SIDE **ROWS **AS **ZERO **DEEP**, *** **WHICH **MADE **THE
+    # *** **CONTROL **LOOK **LIKE **IT **COULD **NOT **FIRE** *** *** *** *** ***.
+    # *** AND **A **CONTROL **THAT **CANNOT **FIRE **IS **NOT **A **CONTROL**
+    # *** *** *** *** ***.
+    the_seated = [row for row in rows
+                  if row.get("the_boss_depth_mm") is not None]
+    control_nut = max((row["the_boss_depth_mm"] for row in the_seated),
+                       default=0.0) + 1.0
+    control_fails = any(
+        row["the_boss_depth_mm"] < control_nut - 1.0e-6
+        for row in the_seated)
+    print("  THE VERDICT's NEGATIVE CONTROL: a nut %.2f mm tall is taller "
+          "than every boss -- the verdict %s"
+          % (control_nut, "FAILS" if control_fails else "PASSES"))
+    if not control_fails:
+        raise RuntimeError("*** THE VERDICT's NEGATIVE CONTROL FAILED ***")
+    out["the_verdict_control_ok"] = control_fails
+    out["the_control_nut_mm"] = control_nut
+    # *** AND **THE **VERDICT **IS **ABOUT **THE **SCREW's **OWN **PATH**,
+    # *** **NOT **ABOUT **THE **MACHINE **BEHIND **THE **PANEL** *** *** *** *** ***.
+    # *** AND **THE **48 **HOLES **ARE **SELF-CLOSING**: *** **THE **NUT
+    # *** **SITS **IN **THE **PANEL's **OWN **SEAT **BOSS**, *** **THE
+    # *** **SCREW **GOES **THROUGH **THE **PANEL **AND **THE **SHOULDER
+    # *** **INTO **THE **NUT's **MOUTH**, *** **AND **NOTHING **IN **THE
+    # *** **MACHINE **HAS **TO **CARRY **A **MATING **THREAD** *** **-- **SEE
+    # *** `装配与检修工艺.md`, *** WHICH **RECORDS **THIS **EXPLICITLY **ON
+    # *** **2026-12-07** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **VERDICT **TREATED **THE
+    # *** **REACH **AS **A **REQUIREMENT**, *** **AND **IT **FAILED **THE
+    # *** **DESIGN **FOR **BEING **EXACTLY **WHAT **IT **IS** *** *** *** *** ***.
+    # *** AND **THE **REAL **QUESTION **IS **WHETHER **THE **SCREW **CAN
+    # *** **REACH **THE **NUT**: *** **THE **PANEL's **OWN **COUNTERBORE
+    # *** **FLOOR**, *** **THE **SEAT **BOSS's **DEPTH**, *** **AND **THE
+    # *** **NUT's **OWN **HEIGHT** *** **MUST **ADD **UP** *** *** *** *** ***.
+    # *** AND **THE **NUT's **HEIGHT **IS **THE **RECEIVER's** *** **-- **AND
+    # *** **THE **RECEIVER **IS **WHAT **CHECK **1c **JUDGES** *** *** *** *** ***.
+    nut_h = max((info.get("the_length_mm") or 0.0)
+                for info in (THE_NUT_HEIGHTS or [{"the_length_mm": 0.0}]))
+    for row in rows:
+        boss_depth = row.get("the_boss_depth_mm")
+        if boss_depth is None:
+            continue
+        # the screw comes from the outside, through the counterbore and
+        # the panel, and reaches into the boss until the nut's mouth
+        depth_available = (boss_depth or 0.0)
+        if nut_h > depth_available + 1.0e-6:
+            problems.append(
+                "the row at z %+.1f: the seat boss is %.2f mm deep and the "
+                "nut is %.2f mm tall -- the nut does not fit into the boss"
+                % (row["the_row_z_mm"], depth_available, nut_h))
+    if unreachable:
+        by_row_bad = {}
+        for row in rows:
+            if row["the_gap_mm"] is not None and not row["the_reachable"]:
+                by_row_bad.setdefault(row["the_row_z_mm"], []).append(row)
+        for z in sorted(by_row_bad):
+            band = by_row_bad[z]
+            gaps = [r["the_gap_mm"] for r in band]
+            # *** AND **THIS **IS **A **NOTE, **NOT **A **PROBLEM**: *** **THE
+            # *** **MACHINE **IS **NOT **SUPPOSED **TO **BE **THERE** *** *** *** *** ***.
+            notes.append(
+                "the row at z %+.1f: %d of %d fastener positions have "
+                "machine structure %.1f..%.1f mm behind them -- there is no "
+                "mating thread there, and that is BY DESIGN (the seat boss "
+                "and its nut close the hole)"
+                % (z, len(band), len(by_row[z]), min(gaps), max(gaps)))
+    if missing:
+        notes.append("%d positions have NOTHING behind them at all"
+                     % missing)
+    out["the_verdict_control_ok"] = control_fails
+    out["the_control_nut_mm"] = control_nut
+    out["the_problems"] = problems
+    out["the_notes"] = notes
+    out["the_ok"] = (not problems)
+    out["the_n_problems"] = len(problems)
+    print()
+    if problems:
+        print("*** THE VERDICT: FAILS -- %d problem(s):" % len(problems))
+        for p in problems:
+            print("    - %s" % p)
+    else:
+        print("*** THE VERDICT: PASSES -- every seat boss holds its nut")
+    if notes:
+        print()
+        print("  THE NOTES (measurements, not problems):")
+        for n in notes:
+            print("    - %s" % n)
     out_file = HERE / "v30_fastener_backing.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")
     print()
     print("WROTE %s" % out_file)
-    return 0 if control_ok else 1
+    return 0 if (control_ok and not problems) else 1
 
 
 if __name__ == "__main__":

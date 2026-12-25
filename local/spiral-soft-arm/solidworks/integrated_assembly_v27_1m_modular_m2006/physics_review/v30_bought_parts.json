@@ -1,0 +1,499 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_rows": [
+    {
+      "the_part": "the input shaft (the motor socket, the collar and the two 6900 journals)",
+      "the_cad_name": "fixed_shaft_01",
+      "the_quantity": 3,
+      "the_bought": "NO -- this is a made part, and it is the one that must be CNC'd",
+      "the_reason": "the D-flat's socket holds the motor's own Ø10 D-shaft, the collar carries a press-fit 6900, and the two journals carry the other 6900: a printed shaft would be soft, would not hold the flat, and would not be round enough for a bearing seat",
+      "the_diameters_mm": [
+        2.7,
+        8.0,
+        10.0,
+        10.2,
+        15.0
+      ],
+      "the_measured_cylinders": [
+        {
+          "the_diameter_mm": 2.7,
+          "the_axis_mm": [
+            102.0,
+            -29.0,
+            -47.2
+          ],
+          "the_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            -48.55,
+            -45.85
+          ]
+        },
+        {
+          "the_diameter_mm": 8.0,
+          "the_axis_mm": [
+            110.0,
+            -29.0,
+            -12.12
+          ],
+          "the_direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "the_z_extent_mm": [
+            -12.12,
+            2.07
+          ]
+        },
+        {
+          "the_diameter_mm": 10.0,
+          "the_axis_mm": [
+            110.0,
+            -29.0,
+            -37.2
+          ],
+          "the_direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "the_z_extent_mm": [
+            -35.2,
+            -12.12
+          ]
+        },
+        {
+          "the_diameter_mm": 10.2,
+          "the_axis_mm": [
+            110.0,
+            -29.0,
+            -51.2
+          ],
+          "the_direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "the_z_extent_mm": [
+            -51.2,
+            -37.2
+          ]
+        },
+        {
+          "the_diameter_mm": 15.0,
+          "the_axis_mm": [
+            110.0,
+            -29.0,
+            -51.2
+          ],
+          "the_direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "the_z_extent_mm": [
+            -51.2,
+            -35.2
+          ]
+        }
+      ],
+      "the_length_mm": 53.27,
+      "the_volume_mm3": 4408.0,
+      "the_spec": {
+        "the_material": "316L stainless steel, or 40Cr if the machine shop prefers a shaft stock",
+        "the_motor_socket_diameter_mm": 10.2,
+        "the_motor_socket_flat_from_axis_mm": 2.2,
+        "the_motor_socket_depth_mm": 14.0,
+        "the_collar_diameter_mm": 15.0,
+        "the_bearing_journal_diameter_mm": 10.0,
+        "the_bearing_z_ranges_mm": [
+          [
+            -35.0,
+            -29.0
+          ],
+          [
+            -27.0,
+            -21.0
+          ]
+        ],
+        "the_cross_pin_hole_diameter_mm": 2.7,
+        "the_cross_pin_hole_z_mm": 10.0
+      }
+    },
+    {
+      "the_part": "the output support cartridge (the 6900 seat and the seal seat)",
+      "the_cad_name": "fixed_output_support_cartridge_01",
+      "the_quantity": 3,
+      "the_bought": "NO as one part -- BUY the bearings and the seal and CNC the sleeve from Ø30 bar stock",
+      "the_reason": "the seal's bore is 22.0 H8 and the bearing's outer seat is 22.02 with 0.05 radial clearance; a printed bore cannot be held to H8 and would crush the bearing's outer race",
+      "the_diameters_mm": [
+        2.7,
+        4.2,
+        20.5,
+        22.02,
+        26.4
+      ],
+      "the_measured_cylinders": [
+        {
+          "the_diameter_mm": 2.7,
+          "the_axis_mm": [
+            110.0,
+            27.4,
+            27.25
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            25.9,
+            28.6
+          ]
+        },
+        {
+          "the_diameter_mm": 2.7,
+          "the_axis_mm": [
+            110.0,
+            27.4,
+            -1.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            -3.1,
+            -0.4
+          ]
+        },
+        {
+          "the_diameter_mm": 4.2,
+          "the_axis_mm": [
+            110.0,
+            28.8,
+            27.25
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            25.15,
+            29.35
+          ]
+        },
+        {
+          "the_diameter_mm": 4.2,
+          "the_axis_mm": [
+            110.0,
+            28.8,
+            -1.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            -3.85,
+            0.35
+          ]
+        },
+        {
+          "the_diameter_mm": 20.5,
+          "the_axis_mm": [
+            110.0,
+            11.9,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            2.5,
+            23.0
+          ]
+        },
+        {
+          "the_diameter_mm": 22.02,
+          "the_axis_mm": [
+            110.0,
+            4.6,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            1.74,
+            23.76
+          ]
+        },
+        {
+          "the_diameter_mm": 26.4,
+          "the_axis_mm": [
+            110.0,
+            4.7,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            -0.45,
+            25.95
+          ]
+        }
+      ],
+      "the_length_mm": 26.4,
+      "the_volume_mm3": 3975.7,
+      "the_spec": {
+        "the_material": "316L stainless steel or 6061 aluminium",
+        "the_stock": "Ø30 mm bar, 40 mm long -- the outer diameter is 26.4 and there is a Ø27 dowel hole",
+        "the_bearing_seat_diameter_mm": 22.02,
+        "the_bearing_seat_tolerance": "H7 (0.021 mm over the 22.02 seat)",
+        "the_bearing_radial_clearance_mm": 0.05,
+        "the_seal_housing_bore_mm": 22.0,
+        "the_seal_housing_bore_tolerance": "H8",
+        "the_seal_shoulder_opening_mm": 20.5,
+        "the_fastener_tap_drill_mm": 2.1
+      }
+    },
+    {
+      "the_part": "the fixed shaft (the wet spool's shaft)",
+      "the_cad_name": "fixed_output_shaft_01",
+      "the_quantity": 3,
+      "the_bought": "YES as a shaft -- BUY a Ø10 polished shaft and CNC the end features",
+      "the_reason": "the seal's journal is Ø10.0 h11 and it runs against an NBR lip under pressure; a printed journal would leak and would wear",
+      "the_diameters_mm": [
+        2.7,
+        8.0,
+        9.6,
+        10.0,
+        10.8
+      ],
+      "the_measured_cylinders": [
+        {
+          "the_diameter_mm": 2.7,
+          "the_axis_mm": [
+            104.9,
+            0.0,
+            12.75
+          ],
+          "the_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            11.4,
+            14.1
+          ]
+        },
+        {
+          "the_diameter_mm": 8.0,
+          "the_axis_mm": [
+            110.0,
+            -53.88,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            8.75,
+            16.75
+          ]
+        },
+        {
+          "the_diameter_mm": 9.6,
+          "the_axis_mm": [
+            110.0,
+            3.6,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            7.95,
+            17.55
+          ]
+        },
+        {
+          "the_diameter_mm": 10.0,
+          "the_axis_mm": [
+            110.0,
+            -61.0,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            7.75,
+            17.75
+          ]
+        },
+        {
+          "the_diameter_mm": 10.8,
+          "the_axis_mm": [
+            110.0,
+            -4.5,
+            12.75
+          ],
+          "the_direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            7.35,
+            18.15
+          ]
+        }
+      ],
+      "the_length_mm": 83.5,
+      "the_volume_mm3": 6078.7,
+      "the_spec": {
+        "the_material": "316L stainless steel, polished",
+        "the_stock": "Ø10 mm h11 polished bar, 90 mm long",
+        "the_journal_diameter_mm": 10.0,
+        "the_journal_tolerance": "h11",
+        "the_retainer_groove_diameter_mm": 9.6,
+        "the_retainer_groove_width_mm": 1.0,
+        "the_bearing_ranges_mm": [
+          [
+            -61.0,
+            -55.0
+          ],
+          [
+            13.5,
+            19.5
+          ]
+        ],
+        "the_seal_ranges_mm": [
+          [
+            -12.0,
+            -5.0
+          ],
+          [
+            5.0,
+            12.0
+          ]
+        ]
+      }
+    },
+    {
+      "the_part": "the bevel gears (the pair per drive)",
+      "the_cad_name": "fixed_bevel_input_envelope_01",
+      "the_quantity": 6,
+      "the_bought": "YES -- this is already a catalogue item",
+      "the_reason": "a 90 degree bevel gear's pitch cone must be accurate and its teeth must not chip; a printed gear at this size is a candidate for the first experiment but not for the machine",
+      "the_diameters_mm": [
+        4.2,
+        8.0,
+        25.0
+      ],
+      "the_measured_cylinders": [
+        {
+          "the_diameter_mm": 4.2,
+          "the_axis_mm": [
+            113.0,
+            -29.0,
+            -7.5
+          ],
+          "the_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "the_z_extent_mm": [
+            -9.6,
+            -5.4
+          ]
+        },
+        {
+          "the_diameter_mm": 8.0,
+          "the_axis_mm": [
+            110.0,
+            -29.0,
+            2.17
+          ],
+          "the_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "the_z_extent_mm": [
+            -12.13,
+            2.07
+          ]
+        },
+        {
+          "the_diameter_mm": 25.0,
+          "the_axis_mm": [
+            110.0,
+            -29.0,
+            -2.88
+          ],
+          "the_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "the_z_extent_mm": [
+            -12.13,
+            -2.87
+          ]
+        }
+      ],
+      "the_length_mm": 14.2,
+      "the_volume_mm3": 6624.8,
+      "the_spec": {
+        "the_part_number": "KHK SM1.25-25H x 2 per drive",
+        "the_material": "KHK S45C steel, Hardened Plus H series",
+        "the_ratio": 1.0,
+        "the_module_mm": 1.25,
+        "the_teeth": 25,
+        "the_outside_diameter_mm": 33.02,
+        "the_pitch_diameter_mm": 31.25,
+        "the_face_width_mm": 7.0,
+        "the_hub_diameter_mm": 25.0,
+        "the_hub_width_mm": 9.25,
+        "the_bore_diameter_mm": 8.0,
+        "the_overall_length_mm": 17.88,
+        "the_set_screw": "M4 radial set screw onto the 8 mm stepped D-flat journal",
+        "the_grease": true,
+        "the_catalogue_bending_torque_Nm": 2.75,
+        "the_design_input_torque_Nm": 1.0,
+        "the_shaft_angle_deg": 90.0
+      }
+    }
+  ],
+  "the_note": "采购件与机加工件规格书.md",
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

@@ -1,0 +1,131 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_travel_mm": 280.0,
+  "the_drive_parts": [
+    "removable_motor_plate",
+    "removable_motor_01",
+    "removable_motor_cradle_01",
+    "removable_motor_02",
+    "removable_motor_cradle_02",
+    "removable_motor_03",
+    "removable_motor_cradle_03"
+  ],
+  "the_esc_parts": [
+    "v30_C620_controller_01_backing",
+    "v30_C620_controller_01_envelope",
+    "v30_C620_controller_02_backing",
+    "v30_C620_controller_02_envelope",
+    "v30_C620_controller_03_backing",
+    "v30_C620_controller_03_envelope"
+  ],
+  "the_hits": {
+    "before / the drive module alone": [],
+    "before / the ESC alone": [
+      {
+        "the_part": "v24_regulator_envelope",
+        "the_overlap_mm3": 15258.3
+      },
+      {
+        "the_part": "v25_bottom_lid_with_M28_recess",
+        "the_overlap_mm3": 13677.3
+      },
+      {
+        "the_part": "v25_buck_5v_envelope",
+        "the_overlap_mm3": 4788.0
+      },
+      {
+        "the_part": "v25_buck_5v_shelf",
+        "the_overlap_mm3": 2373.6
+      },
+      {
+        "the_part": "v24_bms_envelope",
+        "the_overlap_mm3": 1916.8
+      },
+      {
+        "the_part": "v24_pd1002_envelope",
+        "the_overlap_mm3": 718.8
+      },
+      {
+        "the_part": "v24_BMS_shelf",
+        "the_overlap_mm3": 495.7
+      },
+      {
+        "the_part": "v24_PD1002_shelf",
+        "the_overlap_mm3": 318.7
+      },
+      {
+        "the_part": "v24_regulator_backing",
+        "the_overlap_mm3": 305.2
+      }
+    ],
+    "before / the ESC with the module": [
+      {
+        "the_part": "v24_regulator_envelope",
+        "the_overlap_mm3": 15258.3
+      },
+      {
+        "the_part": "v25_bottom_lid_with_M28_recess",
+        "the_overlap_mm3": 13677.3
+      },
+      {
+        "the_part": "v25_buck_5v_envelope",
+        "the_overlap_mm3": 4788.0
+      },
+      {
+        "the_part": "v25_buck_5v_shelf",
+        "the_overlap_mm3": 2373.6
+      },
+      {
+        "the_part": "v24_bms_envelope",
+        "the_overlap_mm3": 1916.8
+      },
+      {
+        "the_part": "v24_pd1002_envelope",
+        "the_overlap_mm3": 718.8
+      },
+      {
+        "the_part": "v24_BMS_shelf",
+        "the_overlap_mm3": 495.7
+      },
+      {
+        "the_part": "v24_PD1002_shelf",
+        "the_overlap_mm3": 318.7
+      },
+      {
+        "the_part": "v24_regulator_backing",
+        "the_overlap_mm3": 305.2
+      }
+    ],
+    "after / the drive module alone": [],
+    "after / the ESC alone": [
+      {
+        "the_part": "removable_motor_plate",
+        "the_overlap_mm3": 6312.6
+      }
+    ],
+    "after / the ESC with the module": []
+  },
+  "the_rows": [
+    {
+      "the_question": "can the drive module still be withdrawn after the merge?",
+      "the_premise": "the module's own swept volume against the merged machine's own parts",
+      "the_measured": 0,
+      "the_unit": "hits",
+      "the_ok": true,
+      "the_note": "the drive module's withdrawal hits 0 parts after the merge (it hit 0 before)"
+    },
+    {
+      "the_question": "can the ESC be withdrawn with it?",
+      "the_premise": "the ESC AND THE DRIVE MODULE's OWN PARTS AS ONE BODY, against the merged machine's own parts -- and F12 says the ESC changes with the motor module, so the body that leaves is the two together",
+      "the_measured": 0,
+      "the_unit": "hits",
+      "the_ok": true,
+      "the_note": "the ESC and the module leave as ONE body, and the withdrawal hits 0 parts (it hit 9 before the merge). *** THE ESC ALONE *** hits 1 parts, because the ESC's own place and the motor's own place are different places -- and the motor's plate travels WITH the module, so it is not a blocker"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

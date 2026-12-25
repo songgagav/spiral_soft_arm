@@ -1,0 +1,19 @@
+{
+  "the_groove_band_mm": [
+    71.0,
+    72.6
+  ],
+  "the_groove_width_mm": 1.6,
+  "the_cord_section_mm": 2.0,
+  "the_squeeze": 0.2,
+  "the_squeeze_band": [
+    0.15,
+    0.3
+  ],
+  "the_stock_cord_section_mm": 1.5,
+  "the_stock_squeeze": -0.0667,
+  "the_control_fired": true,
+  "the_problems": [],
+  "the_ok": true,
+  "the_n_problems": 0
+}

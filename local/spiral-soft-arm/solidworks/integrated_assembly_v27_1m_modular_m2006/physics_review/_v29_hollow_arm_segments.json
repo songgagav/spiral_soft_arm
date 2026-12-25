@@ -1,0 +1,32 @@
+{
+ "the_segments": [
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb50_arm_segment_01.3mf",
+   "the_volume_mm3": 29559.876984604405,
+   "the_mass_g": 35.47185238152528
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb51_arm_segment_02.3mf",
+   "the_volume_mm3": 168727.41401068572,
+   "the_mass_g": 202.47289681282285
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb52_arm_segment_03.3mf",
+   "the_volume_mm3": 269374.24558500014,
+   "the_mass_g": 323.24909470200015
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb53_arm_segment_04.3mf",
+   "the_volume_mm3": 335492.53500216774,
+   "the_mass_g": 402.5910420026013
+  },
+  {
+   "the_file": "SpiRobs_v29_\u6253\u5370\u6bb54_arm_segment_05.3mf",
+   "the_volume_mm3": 345136.63114587514,
+   "the_mass_g": 414.16395737505013
+  }
+ ],
+ "the_total_mass_g": 1377.9488432739997,
+ "the_total_volume_mm3": 1148290.7027283332,
+ "the_control_ok": true
+}

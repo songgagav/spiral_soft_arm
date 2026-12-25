@@ -57,7 +57,11 @@ import model_contract as mct  # noqa: E402
 
 
 #: THE **SUFFIXES **THE **DELIVERY **HOLDS** *** *** *** *** ***.
-INCLUDED_SUFFIXES = {".py", ".json", ".step", ".stl", ".png", ".md",
+#: *** AND **.3mf **IS **IN **IT**, *** **AND **IT **WAS **NOT** *** *** *** *** ***.
+#: *** THE **SLICER's **FILE **IS **THE **ONE **THING **THE **USER **PUTS **INTO
+#: *** **THE **PRINTER**, *** **AND **A **MANIFEST **THAT **DOES **NOT **LIST
+#: *** **IT **CANNOT **SAY **WHAT **IS **TO **BE **PRINTED** *** *** *** *** ***.
+INCLUDED_SUFFIXES = {".py", ".json", ".step", ".stl", ".3mf", ".png", ".md",
                      ".docx", ".pdf", ".csv"}
 
 #: THE **SIDECAR's **NAME** *** *** *** *** ***.
@@ -296,6 +300,25 @@ def the_finalize(name: str):
 
     # ---------- 5. THE BUILD's **OWN **ARTEFACTS** ---------- *** *** *** *** ***
     produced.extend(_the_build_outputs(directory))
+
+    # ---------- 5b. THE **SLICER's **FILES** ---------- *** *** *** *** ***
+    # *** AND **THEY **ARE **THE **ONE **THING **THE **USER **PUTS **INTO **THE
+    # *** **PRINTER**, *** **AND **THEY **ARE **NOT **THE **BUILD's **OUTPUT**,
+    # *** **SO **THEY **ARE **NOT **IN **THE **BUILD's **OWN **MANIFEST**,
+    # *** **AND **THE **SWEEPER **WOULD **VOID **THEM** *** *** *** *** ***.
+    # *** AND **THEY **ARE **FOUND **BY **THEIR **OWN **NAME**, *** **AND **NOT
+    # *** **BY **THE **BUILD's **MANIFEST**, *** **AND **THE **NAME **CARRIES
+    # *** **THE **CANDIDATE's **OWN **ID** *** *** *** *** ***.
+    import model_contract as _mct
+    import v30_machine_contract as _vmc
+    _contract = _mct.load_contract(overlay=_vmc.the_v30_machine_contract())
+    _tag = _contract.candidate_id.replace("/", "_")
+    # *** AND **IT **IS **EVERY **3MF **OF **THE **CANDIDATE**, *** **AND **NOT
+    # *** **ONLY **THE **PRINT **SEGMENTS**: *** **THE **FRICTION **COUPON **IS
+    # *** **A **3MF **TOO**, *** **AND **IT **IS **THE **ONE **PRINT **THAT
+    # *** **SETS **mu** *** *** *** *** ***.
+    for _path in sorted(directory.glob("SpiRobs_%s_*.3mf" % _tag)):
+        produced.append(_path)
 
     superseded = _the_sweep(directory, produced)
     sidecar = _the_sidecar(directory, produced, superseded, contract)

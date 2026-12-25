@@ -405,6 +405,52 @@ def the_v30_machine_contract(base=None):
         -76.0,
     )
     integration["root_cover"] = _cover
+
+    # ---- THE MATERIALS (2026-12-14): **THE USER's **DECISION** ----
+    # *** AND **THIS **IS **A **DECISION **AND **NOT **A **DEFAULT**, *** **AND
+    # *** **IT **LIVES **IN **THE **CONTRACT **BECAUSE **A **MATERIAL
+    # *** **THAT **IS **A **STRING **IN **A **SCRIPT **IS **A **MATERIAL
+    # *** **THAT **NOBODY **AUTHORISED** *** **-- **SEE
+    # *** *** *** [[the-sealing-kit-was-steel-because-i-typed-it]] *** *** *** *** ***.
+    #
+    # *** THE **USER's **WORDS**: *** "基座也是3D打印材料，只能使用3D打印材料
+    # *** **和部分无法购买的部件使用CNC加工，如果有部件需要用其他材料，向我提出"
+    # *** *** *** *** ***.
+    #
+    # *** AND **SO **THE **DIAGNOSTIC **REPORT's **"THE **FIXED **BASE **IS
+    # *** **CNC **AT **1.20 kg" **IS **THE **THING **THAT **WAS **WRONG** *** **-- **AND
+    # *** **THE **BUDGET's **5295.5 g **WAS **ALREADY **PRICING **THE **BASE
+    # *** **AS **PRINTED **PLASTIC** *** **AND **WAS **RIGHT** *** *** *** *** ***.
+    integration["the_materials"] = {
+        "the_fixed_base": "printed, TPU 95A or PA",
+        "the_fixed_base_density_g_per_cm3": 1.21,
+        # *** AND (2026-12-15) *** **THE **MOTOR **CHAMBER's **WALL **IS
+        # *** **THE **WET/DRY **BOUNDARY**, *** **AND **THE **USER **CHOSE
+        # *** **PETG **FOR **IT** *** **-- **AND **THE **REASON **IS **THAT
+        # *** **TPU **95A **ABSORBS **WATER **AND **GOES **SOFT**, *** **AND
+        # *** **THE **WALL **IS **THE **PART **THAT **FAILS **FIRST**, *** **AND
+        # *** **ITS **FAILURE **IS **SILENT** *** *** *** *** ***.
+        "the_motor_chamber_wall": "printed, PETG",
+        "the_motor_chamber_wall_density_g_per_cm3": 1.27,
+        "the_motor_chamber_wall_why": (
+            "it is the wet/dry boundary, it is the part that fails first, "
+            "and its failure is silent -- the machine floods and the arm "
+            "stops; TPU 95A absorbs water and goes soft"
+        ),
+        "the_machined_parts": (
+            "only the parts that cannot be bought and cannot be printed: "
+            "the shafts, the bearings' seats, the spools, the bevel gears, "
+            "the cross pins and the screws"
+        ),
+        "the_decided_on": "2026-12-14",
+        "the_decided_by": "the user",
+        "the_rule": (
+            "3D printing for everything that can be printed; CNC only for "
+            "the parts that cannot be bought and cannot be printed; anything "
+            "else comes back to the user"
+        ),
+    }
+
     c["integration"] = integration
 
     # ---- THE C620's SNAPSHOT: **THE ELECTRONICS **BEFORE **THE C610's** ----
@@ -623,6 +669,203 @@ def the_v30_machine_contract(base=None):
         "the_v27s_four_segments_overflow_mm":
             _seg["the_v27s_own_split"]["the_total_overflow_mm"],
         "the_decided_on": "2026-12-06",
+    }
+
+    # ---- THE MERGE: THE BAY AND THE CHAMBER BECOME ONE DRY CAVITY ----
+    # *** (2026-12-17) *** **THE **AUTHOR's **DECISION **F10–F16**, *** **AND
+    # *** **THESE **ARE **NUMBERS **AND **THE **CAD **MUST **READ **THEM
+    # *** **FROM **HERE**, *** **AND **NOT **FROM **A **SCRIPT** *** *** *** *** ***.
+    #
+    # *** AND **THE **MERGE **IS **THE **CHAMBER's **INNER **SHELL **AND **THE
+    # *** **CANISTER's **WALL **GOING **AWAY **OVER **A **BAND**, *** **AND
+    # *** **THOSE **TWO **CUTS **OPEN **A **SLOT **AT **r 68..72** *** **-- **AND
+    # *** **THE **G6 **FLOOR **ONLY **COVERS **r 72..142** *** **-- **AND **SO
+    # *** **THE **SLOT **IS **A **ROAD **TO **THE **SEA** *** **UNLESS **A
+    # *** **FLOOR **RING **CLOSES **IT** *** *** *** *** ***.
+    integration["the_merge"] = {
+        "the_decided_on": "2026-12-17",
+        "the_author_decisions": ["F10", "F11", "F12", "F13", "F14", "F15",
+                                  "F16"],
+        "the_band_z_mm": [-110.0, -26.0],
+        # *** AND **THE **BAND **COMES **FROM **THE **REPOSITORY's **OWN
+        # *** **v30_motor_chamber_redesign.py**, *** **AND **NOT **FROM **A
+        # *** **NUMBER **TYPED **HERE** *** *** *** *** ***.
+        "the_inner_shell_outer_r_mm": 72.0,
+        "the_floor_ring_inner_r_mm": 68.0,
+        "the_floor_ring_outer_r_mm": 72.0,
+        "the_floor_ring_z_mm": [-114.0, -110.0],
+        # *** AND **THE **INNER **RADIUS **MUST **BE **68 **OR **LESS**,
+        # *** **BECAUSE **THE **CANISTER's **OWN **WALL **HAS **A **STEP **AT
+        # *** **r 68..73** *** **-- **AND **69.5 **WAS **MEASURED **AND **IT
+        # *** **DOES **NOT **SEAL** *** *** *** *** ***.
+        "the_floor_ring_inner_r_max_mm": 68.0,
+        "the_three_ports_are_deleted": True,
+        "the_esc_channel_r_mm": [72.0, 90.0],
+        "the_esc_azimuths_deg": [0.0, 120.0, 240.0],
+        "the_measured_by": "physics_review/v30_merge_v2.py and "
+                           "physics_review/v30_esc_placement.py",
+        # *** AND (2026-12-18) *** **THE **HULL **FLOOR **G6 **IS **A **SOLID
+        # *** **ANNULUS **WITH **NO **HOLES**, *** **AND **THREE **M3508's
+        # *** **PASS **THROUGH **IT** *** **-- **AND **IF **THE **ESC **IS
+        # *** **TO **LEAVE **WITH **THE **MOTOR**, *** **THE **FLOOR **MUST
+        # *** **CARRY **THEIR **HOLES** *** *** *** *** ***.
+        "the_hull_floor_holes": {
+            # *** AND (2026-12-18) *** **THE **AXES **ARE **MEASURED **FROM
+            # *** **THE **MOTOR's **OWN **BOUNDING **BOXES**, *** **AND **THE
+            # *** **MEASURED **r **IS **113.76** *** **-- **AND **A **HOLE **AT
+            # *** **THE **ROUNDED **113.8 **LEAVES **A **RESIDUE** *** *** *** *** ***.
+            "the_motor_azimuths_deg": [345.23, 105.23, 225.23],
+            "the_motor_azimuths_source": "measured from the motors' own "
+                                         "bounding boxes",
+            "the_motor_axis_radius_mm": 113.76,
+            # *** AND (2026-12-18) *** **THE **HOLE **MUST **BE **BIGGER
+            # *** **THAN **THE **MOTOR's **OWN **CASING** *** **(*** r 21.0
+            # *** ***)***, *** **OR **THE **MOTOR **CANNOT **BE **DRAWN
+            # *** **THROUGH **IT** *** **-- **AND **R **21.0 **LEAVES **A
+            # *** **RESIDUE **OF **1.1 mm³** *** **AND **R **21.5 **LEAVES
+            # *** **ZERO** *** *** *** *** ***.
+            "the_motor_hole_r_mm": 21.5,
+            "the_motor_hole_r_source": "the M3508's own casing radius, "
+                                       "21.0 mm, plus 0.5 mm of clearance",
+            # *** AND (2026-12-18) *** **THE **ESC's **HOLE **IS **REJECTED**
+            # *** *** *** *** ***. *** AND *** **THE **ESC **SITS **AT **z
+            # *** **−103…−53.6**, *** **AND **THE **FLOOR's **BAND **IS **z
+            # *** **−114…−110**, *** **SO **THE **ESC **DOES **NOT **PASS
+            # *** **THROUGH **THE **FLOOR** *** **-- **AND **AN **ESC **HOLE
+            # *** **IS **A **HOLE **WITH **NOTHING **IN **IT** *** **-- **AND
+            # *** **THAT **IS **A **HOLE **TO **THE **SEA** *** *** *** *** ***.
+            "the_esc_hole_is_rejected": True,
+            "the_esc_hole_r_mm": None,
+            "the_esc_does_not_pass_through_the_floor": True,
+            # *** AND (2026-12-18) *** **THE **MOTOR **HOLES **MUST **BE
+            # *** **SEALED**, *** **OR **THE **DRY **CAVITY **IS **LOST**
+            # *** *** *** *** ***. *** AND *** **THE **SEAL **MUST **PRESS
+            # *** **ON **THE **MOTOR's **OWN **CASING** *** **-- **AND **A
+            # *** **BORE **OF **20.9 **HOLDS **THE **CAVITY **AT **7.8214
+            # *** **L**, *** **AND **A **BORE **OF **21.4 **LOSTS **IT**
+            # *** *** *** *** ***.
+            "the_motor_port_seal_bore_mm": 20.9,
+            "the_motor_port_seal_bore_source": "the motor's own casing "
+                                               "radius, 21.0 mm, less "
+                                               "0.1 mm of pressing",
+            "the_seal_is_a_new_part": True,
+            "the_measured_cost_mm3": 26139.6,
+            "the_measured_cost_g": 31.6,
+            "the_material_is": "printed TPU 95A at 1.21 g/cm3",
+            "the_dry_cavity_with_the_holes_and_the_seals_L": 7.8214,
+            "the_dry_cavity_without_the_seals_L": 1.4714,
+            "the_dry_cavity_with_the_solid_floor_L": 7.8212,
+            "the_measured_by": "physics_review/v30_hull_floor_holes.py",
+        },
+        # *** AND (2026-12-17) *** **THE **ESC **MOVES **OUT **OF **THE **BAY
+        # *** **INTO **THE **CHANNEL**, *** **AND **SO **ITS **BACKING **IS **A
+        # *** **NEW **PART**, *** **AND **THE **OLD **ONE **STAYS **IN **THE
+        # *** **BAY** *** *** *** *** ***.
+        "the_esc_mount": {
+            "the_esc_envelope_mm": [11.5, 25.8, 49.4],
+            # *** AND (2026-12-18) *** **THE **PLACE **IS **MEASURED**, *** **AND
+            # *** **IT **IS **r 91** *** **-- **AND **THE **FIRST **MEASUREMENT
+            # *** **PUT **IT **AT **r 81**, *** **AND **THAT **PLACE **CANNOT
+            # *** **LEAVE**: *** **THE **ESC **HITS **THE **DRIVE **PLATE's
+            # *** **OWN **REGISTER **SEAT** *** **(*** r 82.5…84.5 ***)*** **AFTER
+            # *** **27 mm **OF **TRAVEL** *** **-- **AND **THIS **WAS **VERIFIED
+            # *** **A **SECOND **WAY**, *** **BY **STEPPING **THE **BODY
+            # *** **DOWN **1 mm **AT **A **TIME** *** *** *** *** ***.
+            # *** AND *** **THE **CLEAN **PLACES **ARE **r 91…110** *** *** *** *** ***.
+            "the_esc_centre_radius_mm": 93.0,
+            "the_esc_centre_radius_is_blocked": True,
+            "the_esc_centre_radius_blocked_by": "fixed_drive_plate_register_"
+                                                 "seat",
+            "the_esc_centre_radius_blocked_mm3": 207.2,
+            "the_esc_centre_radius_blocked_at_mm": 81.0,
+            "the_esc_centre_radius_blocked_at_travel_mm": 27,
+            "the_esc_clean_radius_min_mm": 92.0,
+            "the_esc_clean_radius_max_mm": 110.0,
+            # *** AND (2026-12-18) *** **AND **THERE **IS **A **SECOND
+            # *** **BLOCKER **AT **r 91 **THAT **THE **FIRST **SCAN **COULD
+            # *** **NOT **SEE**: *** **THE **MOTOR's **OWN **−Z **SWEEP**
+            # *** **GRAZES **THE **ESC **BY **8.6 mm³** *** **-- **AND **THAT
+            # *** **IS **WHY **THE **AZIMUTH **IS **NOT **A **ROUND
+            # *** **SERIES** *** *** *** *** ***.
+            "the_esc_sweep_graze_mm3": 8.6,
+            "the_esc_sweep_graze_at_azimuths_deg": [238.3, 248.1],
+            "the_esc_sweep_graze_at_r_mm": [99.51, 100.30],
+            "the_esc_azimuth_offset_from_the_motor_deg": 17.0,
+            "the_esc_azimuth_offset_is_measured": True,
+            "the_esc_motor_sweep_half_angle_deg": 10.6,
+            "the_esc_azimuth_margin_deg": 4.4,
+            # *** AND (2026-12-18) *** **AND **THE **15° **OFFSET **WAS
+            # *** **WRONG**, *** **AND **IT **WAS **WRONG **BECAUSE **THE
+            # *** **MEASUREMENT **ONLY **LOOKED **AT **THE **ENVELOPE** *** *** *** *** ***.
+            # *** AND *** **THE **BACKING **IS **A **RADIAL **PLATE **AT
+            # *** **r 97.1..99.3**, *** **AND **IT **IS **WIDER **IN **ANGLE
+            # *** **THAN **THE **ENVELOPE**: *** **IT **SPANS **±8.0° **AT
+            # *** **r 98**, *** **AND **THE **MOTOR **SPANS **±8.5° **THERE**
+            # *** **-- **AND **8.0 + 8.5 = 16.5° > 15°, *** **SO **THE **TWO
+            # *** **BANDS **OVERLAP **BY **1.5°** *** *** *** *** ***.
+            # *** AND *** **THE **MEASURED **OVERLAP **WAS **170.9 mm³**
+            # *** **AGAINST **THE **MOTORS** *** *** *** *** ***.
+            # *** AND *** **AT **17° **AND **ABOVE **THE **CLASH **IS
+            # *** **ZERO** *** *** *** *** ***.
+            "the_esc_backing_angular_half_width_deg": 8.0,
+            "the_esc_motor_angular_half_width_deg": 8.5,
+            "the_esc_offset_15_deg_clash_mm3": 170.9,
+            "the_esc_minimum_clear_offset_deg": 17.0,
+            "the_esc_azimuth_offset_candidates_deg": [
+                0.0, 5.0, 10.0, 12.5, 15.0, 16.0, 17.0, 18.0, 20.0, 25.0,
+                30.0],
+            # *** AND (2026-12-18) *** **AND **THE **PLACEMENT **MUST **BE
+            # *** **RADIAL**, *** **AND **NOT **"THE **BOX's **CENTRE **IS **ON
+            # *** **THE **RADIUS"** *** **-- **BECAUSE **THE **C620's **AT
+            # *** **az **120 **AND **240 **ARE **NOT **CONCENTRIC **WITH **THE
+            # *** **ORIGIN**, *** **AND **THE **BOX **METHOD **PUT **THEM **AT
+            # *** **r 77.5**, *** **AND **THE **DRIVE **PLATE's **REGISTER
+            # *** **SEAT **IS **AT **r 82.5..84.5** *** *** *** *** ***.
+            "the_esc_placement_is_radial": True,
+            "the_esc_radial_span_mm": [85.25, 96.75],
+            "the_esc_register_seat_overlap_mm3": 0.0,
+            "the_esc_box_method_would_put_it_at_mm": 77.5,
+            "the_esc_z_mm": -103.0,
+            # *** AND (2026-12-18) *** **AND **THE **RADIUS **MOVED **FROM
+            # *** **91 **TO **93**, *** **AND **THE **REASON **IS **THE
+            # *** **WITHDRAWAL **PATH**, *** **NOT **THE **FIT** *** *** *** *** ***.
+            # *** AND *** **THE **GROUP's **INNER **CORNER **AT **r 91 **PASSES
+            # *** **r 84.5 **-- **THE **REGISTER **SEAT's **OWN **CORNER **--
+            # *** **ON **THE **WAY **DOWN**, *** **AND **IT **HIT **IT **BY
+            # *** **187 mm³** *** *** *** *** ***.
+            # *** AND *** **AT **r 90 **THE **HIT **IS **8.7 mm³**, *** **AND
+            # *** **AT **r 92 **AND **ABOVE **IT **IS **ZERO** *** *** *** *** ***.
+            # *** AND *** **AND **r 93 **IS **THE **CHOSEN **ONE**, *** **BECAUSE
+            # *** **IT **IS **ONE **MILLIMETRE **INSIDE **THE **CLEAR **BAND** *** *** *** *** ***.
+            "the_esc_minimum_clear_radius_mm": 92.0,
+            "the_esc_radius_at_91_mm3_seat_hit": 187.0,
+            # *** AND (2026-12-18) *** **THE **AZIMUTHS **ARE **THE **MOTOR's
+            # *** **OWN **AZIMUTHS **PLUS **A **MEASURED **OFFSET** *** **-- **AND
+            # *** **THE **OFFSET **IS **15°**, *** **AND **AT **THE **OLD
+            # *** **ROUNDED **AZIMUTHS **OF **0/120/240** *** **THE **MOTOR's
+            # *** **OWN **−Z **SWEEP **GRAZES **THE **ESC **BY **8.6 mm³**
+            # *** *** *** *** ***.
+            # *** AND *** **AT **THE **MEASURED **OFFSET **EVERYTHING **IS
+            # *** **CLEAR**: *** **ZERO **CLASH **WITH **ALL **THREE **MOTOR
+            # *** **SWEEPS**, *** **AND **THE **ESC's **OWN **−Z **PATH **IS
+            # *** **CLEAR** *** *** *** *** ***.
+            "the_esc_azimuths_deg": [2.231, 122.231, 242.231],
+            "the_esc_azimuths_source": "each motor's own azimuth plus a "
+                                       "measured 17 deg offset",
+            "the_esc_azimuth_offset_deg": 17.0,
+            "the_esc_offset_is_measured": True,
+            "the_esc_at_the_old_azimuths_grazed_mm3": 8.6,
+            "the_clean_places_found": 92,
+            "the_places_scanned": 190,
+            "the_clash_mm3": 0.0,
+            "the_esc_is_a_new_part": True,
+            "the_old_backing_stays_in_the_bay": True,
+            "the_new_backing_is_not_in_the_cad_yet": True,
+            "the_withdrawal_direction": "-Z, with the motor module",
+            "the_withdrawal_travel_mm": 280.0,
+            "the_measured_by": "physics_review/v30_esc_placement.py and "
+                               "physics_review/v30_hull_floor_holes.py",
+        },
     }
     return c
 

@@ -1,0 +1,726 @@
+{
+  "the_plate_bounds_mm": [
+    250.0,
+    216.5,
+    8.0
+  ],
+  "the_plate_z_mm": [
+    -8.0,
+    0.0
+  ],
+  "the_features": [
+    {
+      "the_diameter_mm": 3.2,
+      "the_pcd_mm": 100.0,
+      "the_n": 6,
+      "the_azimuths_deg": [
+        30.0,
+        90.0,
+        150.0,
+        210.0,
+        270.0,
+        330.0
+      ]
+    },
+    {
+      "the_diameter_mm": 4.6,
+      "the_pcd_mm": 100.0,
+      "the_n": 3,
+      "the_azimuths_deg": [
+        60.0,
+        180.0,
+        300.0
+      ]
+    },
+    {
+      "the_diameter_mm": 26.6,
+      "the_pcd_mm": 113.76,
+      "the_n": 3,
+      "the_azimuths_deg": [
+        105.2,
+        225.2,
+        345.2
+      ]
+    },
+    {
+      "the_diameter_mm": 26.8,
+      "the_pcd_mm": 110.09,
+      "the_n": 3,
+      "the_azimuths_deg": [
+        2.3,
+        122.3,
+        242.3
+      ]
+    },
+    {
+      "the_diameter_mm": 26.912,
+      "the_pcd_mm": 113.76,
+      "the_n": 3,
+      "the_azimuths_deg": [
+        105.2,
+        225.2,
+        345.2
+      ]
+    },
+    {
+      "the_diameter_mm": 34.62,
+      "the_pcd_mm": 113.76,
+      "the_n": 3,
+      "the_azimuths_deg": [
+        105.2,
+        225.2,
+        345.2
+      ]
+    },
+    {
+      "the_diameter_mm": 34.62,
+      "the_pcd_mm": 118.71,
+      "the_n": 3,
+      "the_azimuths_deg": [
+        97.9,
+        217.9,
+        337.9
+      ]
+    },
+    {
+      "the_diameter_mm": 180.5,
+      "the_pcd_mm": 0.0,
+      "the_n": 1,
+      "the_azimuths_deg": [
+        0.0
+      ]
+    }
+  ],
+  "the_register_bore_mm": 180.5,
+  "the_radial_seams": [
+    {
+      "the_seams_deg": [
+        30.0,
+        150.0
+      ],
+      "the_n_pieces": 4,
+      "the_n_fitting": 4,
+      "the_seam_volumes_mm3": [
+        189.915,
+        189.915
+      ],
+      "the_holes_lost": [
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        },
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        }
+      ],
+      "the_pieces": [
+        {
+          "the_volume_mm3": 17072.4,
+          "the_bounds": [
+            46.6,
+            107.6,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36917.0,
+          "the_bounds": [
+            187.1,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            187.1,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 19446.4,
+          "the_bounds": [
+            46.6,
+            107.6,
+            8.0
+          ],
+          "the_fits": true
+        }
+      ]
+    },
+    {
+      "the_seams_deg": [
+        90.0,
+        210.0
+      ],
+      "the_n_pieces": 4,
+      "the_n_fitting": 4,
+      "the_seam_volumes_mm3": [
+        189.915,
+        189.915
+      ],
+      "the_holes_lost": [
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        },
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        }
+      ],
+      "the_pieces": [
+        {
+          "the_volume_mm3": 36917.0,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 19446.4,
+          "the_bounds": [
+            93.1,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 17072.4,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        }
+      ]
+    },
+    {
+      "the_seams_deg": [
+        150.0,
+        270.0
+      ],
+      "the_n_pieces": 4,
+      "the_n_fitting": 4,
+      "the_seam_volumes_mm3": [
+        189.915,
+        189.915
+      ],
+      "the_holes_lost": [
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        },
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        }
+      ],
+      "the_pieces": [
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 17072.4,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 19749.6,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        }
+      ]
+    },
+    {
+      "the_seams_deg": [
+        210.0,
+        330.0
+      ],
+      "the_n_pieces": 4,
+      "the_n_fitting": 4,
+      "the_seam_volumes_mm3": [
+        189.915,
+        189.915
+      ],
+      "the_holes_lost": [
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        },
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        }
+      ],
+      "the_pieces": [
+        {
+          "the_volume_mm3": 17072.4,
+          "the_bounds": [
+            46.6,
+            107.6,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36917.0,
+          "the_bounds": [
+            187.1,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            187.1,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 19446.4,
+          "the_bounds": [
+            46.6,
+            107.6,
+            8.0
+          ],
+          "the_fits": true
+        }
+      ]
+    },
+    {
+      "the_seams_deg": [
+        270.0,
+        30.0
+      ],
+      "the_n_pieces": 4,
+      "the_n_fitting": 4,
+      "the_seam_volumes_mm3": [
+        189.915,
+        189.915
+      ],
+      "the_holes_lost": [
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        },
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        }
+      ],
+      "the_pieces": [
+        {
+          "the_volume_mm3": 36917.0,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 19446.4,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 17072.4,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        }
+      ]
+    },
+    {
+      "the_seams_deg": [
+        330.0,
+        90.0
+      ],
+      "the_n_pieces": 4,
+      "the_n_fitting": 4,
+      "the_seam_volumes_mm3": [
+        189.915,
+        189.915
+      ],
+      "the_holes_lost": [
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        },
+        {
+          "the_pcd_mm": 100.0,
+          "the_radius_mm": 1.6,
+          "the_area_mm2": 25.9,
+          "the_faces": 6,
+          "the_left": 8
+        },
+        {
+          "the_pcd_mm": 0.0,
+          "the_radius_mm": 90.2,
+          "the_area_mm2": 12.8,
+          "the_faces": 1,
+          "the_left": 2
+        }
+      ],
+      "the_pieces": [
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 17072.4,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 19749.6,
+          "the_bounds": [
+            93.2,
+            62.8,
+            8.0
+          ],
+          "the_fits": true
+        },
+        {
+          "the_volume_mm3": 36613.8,
+          "the_bounds": [
+            124.6,
+            162.0,
+            8.0
+          ],
+          "the_fits": true
+        }
+      ]
+    }
+  ],
+  "the_arc_bands": [
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_crosses": [],
+      "the_crosses_the_bore": false
+    }
+  ],
+  "the_arc_pieces": [
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_seams_deg": [
+        30.0,
+        150.0
+      ],
+      "the_n_pieces": 1,
+      "the_n_fitting": 0,
+      "the_biggest_x_mm": 250.0,
+      "the_biggest_y_mm": 216.5,
+      "the_pieces": [
+        {
+          "the_volume_mm3": 110280.9,
+          "the_bounds": [
+            250.0,
+            216.5,
+            8.0
+          ],
+          "the_fits": false
+        }
+      ]
+    },
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_seams_deg": [
+        90.0,
+        210.0
+      ],
+      "the_n_pieces": 1,
+      "the_n_fitting": 0,
+      "the_biggest_x_mm": 250.0,
+      "the_biggest_y_mm": 216.5,
+      "the_pieces": [
+        {
+          "the_volume_mm3": 110280.9,
+          "the_bounds": [
+            250.0,
+            216.5,
+            8.0
+          ],
+          "the_fits": false
+        }
+      ]
+    },
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_seams_deg": [
+        150.0,
+        270.0
+      ],
+      "the_n_pieces": 1,
+      "the_n_fitting": 0,
+      "the_biggest_x_mm": 250.0,
+      "the_biggest_y_mm": 216.5,
+      "the_pieces": [
+        {
+          "the_volume_mm3": 110280.9,
+          "the_bounds": [
+            250.0,
+            216.5,
+            8.0
+          ],
+          "the_fits": false
+        }
+      ]
+    },
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_seams_deg": [
+        210.0,
+        330.0
+      ],
+      "the_n_pieces": 1,
+      "the_n_fitting": 0,
+      "the_biggest_x_mm": 250.0,
+      "the_biggest_y_mm": 216.5,
+      "the_pieces": [
+        {
+          "the_volume_mm3": 110280.9,
+          "the_bounds": [
+            250.0,
+            216.5,
+            8.0
+          ],
+          "the_fits": false
+        }
+      ]
+    },
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_seams_deg": [
+        270.0,
+        30.0
+      ],
+      "the_n_pieces": 1,
+      "the_n_fitting": 0,
+      "the_biggest_x_mm": 250.0,
+      "the_biggest_y_mm": 216.5,
+      "the_pieces": [
+        {
+          "the_volume_mm3": 110280.9,
+          "the_bounds": [
+            250.0,
+            216.5,
+            8.0
+          ],
+          "the_fits": false
+        }
+      ]
+    },
+    {
+      "the_r_inner_mm": 90.65,
+      "the_r_outer_mm": 96.45,
+      "the_seams_deg": [
+        330.0,
+        90.0
+      ],
+      "the_n_pieces": 1,
+      "the_n_fitting": 0,
+      "the_biggest_x_mm": 250.0,
+      "the_biggest_y_mm": 216.5,
+      "the_pieces": [
+        {
+          "the_volume_mm3": 110280.9,
+          "the_bounds": [
+            250.0,
+            216.5,
+            8.0
+          ],
+          "the_fits": false
+        }
+      ]
+    }
+  ],
+  "the_control_ok": true
+}

@@ -33,5 +33,9 @@
       "the_contacts": []
     }
   ],
-  "the_control_ok": true
+  "the_control_ok": true,
+  "the_n_interfering": 0,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
 }

@@ -1,0 +1,77 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_band_mm": [
+    -110.0,
+    -26.0
+  ],
+  "the_opening_area_mm2": 18145.839167134644,
+  "the_steel_removed_mm3": 303270.64410716045,
+  "the_steel_removed_g": 2426.1651528572834,
+  "the_electronics": [
+    {
+      "the_electronics": "the board",
+      "the_gap_to_the_water_mm": 115.0,
+      "the_is_in_the_band": false
+    },
+    {
+      "the_electronics": "the buck",
+      "the_gap_to_the_water_mm": 12.0,
+      "the_is_in_the_band": false
+    },
+    {
+      "the_electronics": "the four cells",
+      "the_gap_to_the_water_mm": 0.0,
+      "the_is_in_the_band": true
+    },
+    {
+      "the_electronics": "the regulator",
+      "the_gap_to_the_water_mm": 0.0,
+      "the_is_in_the_band": true
+    }
+  ],
+  "the_rows": [
+    {
+      "the_electronics": "the board",
+      "the_gap_to_the_water_mm": 115.0,
+      "the_is_in_the_band": false
+    },
+    {
+      "the_electronics": "the buck",
+      "the_gap_to_the_water_mm": 12.0,
+      "the_is_in_the_band": false
+    },
+    {
+      "the_electronics": "the four cells",
+      "the_gap_to_the_water_mm": 0.0,
+      "the_is_in_the_band": true
+    },
+    {
+      "the_electronics": "the regulator",
+      "the_gap_to_the_water_mm": 0.0,
+      "the_is_in_the_band": true
+    },
+    {
+      "the_question": "can the water reach the electronics?",
+      "the_premise": "the electronics' gap to the merged window must be more than zero",
+      "the_measured": 0.0,
+      "the_unit": "mm",
+      "the_ok": false,
+      "the_note": "the closest electronics is 0.00 mm from the merged window, and the merged window is 18146 mm2 of open area -- so the water REACHES IT"
+    },
+    {
+      "the_question": "does the merge open the cable's route?",
+      "the_premise": "the route's obstruction against the merged walls",
+      "the_measured": 0.0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the route's obstruction goes from 178.5 mm3 to 0.0 mm3"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "can the water reach the electronics?"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}

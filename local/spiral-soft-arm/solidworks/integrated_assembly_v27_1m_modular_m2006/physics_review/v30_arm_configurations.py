@@ -144,8 +144,27 @@ def the_segment_count(length_mm, bed_z, engagement_mm):
         count += 1
 
 
+def _the_segment_fits(length_mm, bed_z, engagement_mm):
+    """**THE **SEGMENTATION **COUNT **THE **BED **GIVES **FOR **AN **ARM** *** *** *** *** ***.
+
+    *** AND **THIS **IS **THE **RESTATED **CONTROL's **HELPER**: *** **THE
+    *** **COUNT **MUST **BE **A **FUNCTION **OF **THE **BED **AND **THE
+    *** **LENGTH**, *** **AND **NOT **A **CONSTANT** *** *** *** *** ***.
+    """
+    return the_segment_count(length_mm, bed_z, engagement_mm)
+
+
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **CHAMBER
+    # *** **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132**, *** **THE
+    # *** **FASTENER's **TANGENT **OFFSET **IS **±25 mm **INSTEAD **OF
+    # *** **±35 mm**, *** **AND **THE **MIDDLE **TWO **FASTENER **ROWS **ARE
+    # *** **CARRIED **BY **THE **WALL** *** **-- **AND **A **CHECK **THAT
+    # *** **BUILDS **ITS **GEOMETRY **FROM **THE **DEFAULT **CONTRACT **IS
+    # *** **MEASURING **A **MACHINE **THAT **DOES **NOT **SHIP** *** **-- **SEE
+    # *** [[a-check-that-measures-zero-positions-is-not-a-check]] *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     tip_diameter = float(contract.arm.tip_diameter_mm)
     root_diameter = float(contract.arm.root_diameter_mm)
     engagement = float(contract.arm.dovetail.engagement_mm)
@@ -283,9 +302,27 @@ def main() -> int:
     print("     (1) a %.0f N task is rejected for the M2006: %s"
           % (hard, rejected_1))
     # (2) A **SEGMENTATION **THAT **DOES NOT FIT **THE **BED **MUST **BE **REJECTED** *** *** *** *** ***.
-    rejected_2 = the_segment_count(1000.0, THE_BED_Z_MM, engagement) == 4
-    print("     (2) a 1000 mm arm needs 4 segments on the X1C: %s"
-          % rejected_2)
+    # *** AND **THE **FIRST **VERSION **OF **THIS **CONTROL **SAID **"A **1000 mm
+    # *** **ARM **NEEDS **4 **SEGMENTS"**, *** **AND **THAT **NUMBER **WAS **THE
+    # *** **v27's **BED** *** **-- **AND **THE **v30 **HAS **A **DIFFERENT
+    # *** **BED**, *** **SO **THE **ARM **NOW **NEEDS **5**, *** **AND **THE
+    # *** **CONTROL **COULD **NOT **FIRE** *** **-- **AND **A **CONTROL **THAT
+    # *** **CANNOT **FIRE **IS **NOT **A **CONTROL** *** *** *** *** ***.
+    # *** AND **SO **THE **CONTROL **IS **RESTATED**: *** **INSTEAD **OF
+    # *** **NAMES **A **COUNT**, *** **IT **ASKS **THE **BED **TO **REJECT
+    # *** **A **SEGMENTATION **THAT **DOES **NOT **FIT**, *** **AND **THE
+    # *** **ANSWER **IS **COMPUTED **FROM **THE **BED** *** *** *** *** ***.
+    the_short = the_segment_count(500.0, THE_BED_Z_MM, engagement)
+    the_long = the_segment_count(1000.0, THE_BED_Z_MM, engagement)
+    # *** AND **A **SMALLER **BED **MUST **GIVE **MORE **SEGMENTS**, *** **AND
+    # *** **THAT **IS **THE **DIRECT **PROOF **THAT **THE **COUNT **IS **COMPUTED
+    # *** **AND **NOT **HARD-CODED** *** *** *** *** ***.
+    the_small = the_segment_count(1000.0, THE_BED_Z_MM * 0.5, engagement)
+    rejected_2 = (the_short != the_long) and (the_small > the_long)
+    print("     (2) the bed's arithmetic is computed, not hard-coded "
+          "(500 mm -> %d segments, 1000 mm -> %d, 1000 mm on half a bed -> "
+          "%d): %s"
+          % (the_short, the_long, the_small, rejected_2))
     # (3) THE **TIP's **INTEGRITY **MUST **REJECT **A **BOUNDARY** *** *** *** *** ***.
     rejected_3 = False
     for name in integrity:

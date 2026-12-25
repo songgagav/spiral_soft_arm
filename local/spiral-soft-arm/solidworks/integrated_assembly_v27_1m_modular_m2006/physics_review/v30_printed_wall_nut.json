@@ -1,0 +1,10 @@
+{
+  "the_wall_thickness_mm": 4.0,
+  "the_hole_mm": 2.9499999999999997,
+  "the_counterbore_mm": 5.3,
+  "the_nut_bore_mm": 2.9,
+  "the_screw_diameter_mm": 3.0,
+  "the_screw_reach_mm": 6.4,
+  "the_nut_seat_r_mm": 138.0,
+  "the_control_ok": true
+}

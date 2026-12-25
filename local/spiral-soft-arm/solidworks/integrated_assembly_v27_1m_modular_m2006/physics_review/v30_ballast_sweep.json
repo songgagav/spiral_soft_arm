@@ -1,0 +1,109 @@
+{
+ "the_sweep": [
+  {
+   "the_bank_g": 0.0,
+   "the_net_g": 825.1,
+   "the_net_n": 8.09,
+   "the_cog_z": -34.51,
+   "the_bg_mm": -10.47,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 50.0,
+   "the_net_g": 881.7,
+   "the_net_n": 8.65,
+   "the_cog_z": -35.32,
+   "the_bg_mm": -9.66,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 100.0,
+   "the_net_g": 938.2,
+   "the_net_n": 9.2,
+   "the_cog_z": -36.13,
+   "the_bg_mm": -8.85,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 150.0,
+   "the_net_g": 994.7,
+   "the_net_n": 9.75,
+   "the_cog_z": -36.93,
+   "the_bg_mm": -8.05,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 200.0,
+   "the_net_g": 1051.2,
+   "the_net_n": 10.31,
+   "the_cog_z": -37.72,
+   "the_bg_mm": -7.26,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 300.0,
+   "the_net_g": 1164.3,
+   "the_net_n": 11.42,
+   "the_cog_z": -39.28,
+   "the_bg_mm": -5.7,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 400.0,
+   "the_net_g": 1277.4,
+   "the_net_n": 12.53,
+   "the_cog_z": -40.82,
+   "the_bg_mm": -4.16,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 600.0,
+   "the_net_g": 1503.5,
+   "the_net_n": 14.74,
+   "the_cog_z": -43.82,
+   "the_bg_mm": -1.16,
+   "the_upright": false
+  },
+  {
+   "the_bank_g": 800.0,
+   "the_net_g": 1729.6,
+   "the_net_n": 16.96,
+   "the_cog_z": -46.72,
+   "the_bg_mm": 1.74,
+   "the_upright": true
+  },
+  {
+   "the_bank_g": 1000.0,
+   "the_net_g": 1955.7,
+   "the_net_n": 19.18,
+   "the_cog_z": -49.53,
+   "the_bg_mm": 4.55,
+   "the_upright": true
+  },
+  {
+   "the_bank_g": 1200.0,
+   "the_net_g": 2181.8,
+   "the_net_n": 21.4,
+   "the_cog_z": -52.25,
+   "the_bg_mm": 7.27,
+   "the_upright": true
+  },
+  {
+   "the_bank_g": 1400.0,
+   "the_net_g": 2407.9,
+   "the_net_n": 23.61,
+   "the_cog_z": -54.89,
+   "the_bg_mm": 9.91,
+   "the_upright": true
+  },
+  {
+   "the_bank_g": 1600.0,
+   "the_net_g": 2634.0,
+   "the_net_n": 25.83,
+   "the_cog_z": -57.45,
+   "the_bg_mm": 12.47,
+   "the_upright": true
+  }
+ ],
+ "the_control_ok": true
+}

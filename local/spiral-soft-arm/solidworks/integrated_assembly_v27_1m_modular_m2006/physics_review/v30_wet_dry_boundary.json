@@ -12,15 +12,15 @@
         },
         "fixed_common_motor_chamber": {
           "the_t": [
-            2.41,
-            6.41
+            3.83,
+            7.83
           ],
           "the_volume_mm3": 0.0
         },
-        "fixed_cover_upper_panel_06": {
+        "fixed_cover_lower_panel_06": {
           "the_t": [
-            18.35,
-            20.86
+            20.93,
+            23.45
           ],
           "the_volume_mm3": 0.0
         }
@@ -31,22 +31,22 @@
       "the_crossings": {
         "removable_motor_02": {
           "the_t": [
-            0.0,
-            3.54
+            -0.0,
+            2.57
           ],
           "the_volume_mm3": 0.0
         },
         "fixed_common_motor_chamber": {
           "the_t": [
-            16.82,
-            20.82
+            27.88,
+            31.88
           ],
           "the_volume_mm3": 0.0
         },
-        "fixed_cover_upper_panel_02": {
+        "fixed_cover_lower_panel_02": {
           "the_t": [
-            28.49,
-            30.92
+            38.25,
+            40.66
           ],
           "the_volume_mm3": 0.0
         }
@@ -58,21 +58,21 @@
         "removable_motor_03": {
           "the_t": [
             -0.0,
-            15.76
+            24.87
           ],
-          "the_volume_mm3": 0.1
+          "the_volume_mm3": 0.2
         },
         "fixed_common_motor_chamber": {
           "the_t": [
-            22.48,
-            26.48
+            37.91,
+            41.91
           ],
           "the_volume_mm3": 0.0
         },
-        "fixed_cover_upper_panel_04": {
+        "fixed_cover_lower_panel_04": {
           "the_t": [
-            41.15,
-            43.7
+            61.53,
+            64.15
           ],
           "the_volume_mm3": 0.0
         }
@@ -84,5 +84,12 @@
     -8.0
   ],
   "the_rows_in_span": true,
-  "the_control_ok": true
+  "the_control_ok": true,
+  "the_wall_radii_mm": [
+    68.5,
+    142.0
+  ],
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
 }

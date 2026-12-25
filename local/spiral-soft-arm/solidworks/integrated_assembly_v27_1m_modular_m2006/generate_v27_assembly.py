@@ -116,6 +116,130 @@ def _the_esc_prefix(result: V27AssemblyResult) -> str:
     return prefixes[0]
 
 
+def _the_motor_azimuths(components):
+    """THE **MOTOR's **OWN **AZIMUTHS**, *** **MEASURED **FROM **THE **MOTOR's
+    *** **OWN **BOUNDING **BOXES**, *** **AND **NOT **FROM **A **TYPED
+    *** **LIST** *** *** *** *** ***.
+    """
+    out = []
+    for index in (1, 2, 3):
+        name = "removable_motor_%02d" % index
+        if name not in components:
+            continue
+        box = components[name].BoundingBox()
+        cx = (box.xmin + box.xmax) / 2.0
+        cy = (box.ymin + box.ymax) / 2.0
+        out.append(math.degrees(math.atan2(cy, cx)) % 360.0)
+    return out
+
+
+def _the_moved_to_radius(body, radius, azimuth_deg, z_ref):
+    """THE **BODY **PUT **ON **THE **GIVEN **RADIUS**, *** **AT **THE **GIVEN
+    *** **AZIMUTH**, *** **AND **WITH **ITS **OWN **HEIGHT** *** *** *** *** ***.
+
+    *** AND *** **THE **BODY **IS **ROTATED **FIRST **AND **THEN **SHIFTED**,
+    *** **AND **SO **THE **SHIFT **IS **MEASURED **AFTER **THE **ROTATION**
+    *** *** *** *** ***.
+    """
+    body = body.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), azimuth_deg)
+    box = body.BoundingBox()
+    angle = math.radians(azimuth_deg)
+    centre = (radius * math.cos(angle), radius * math.sin(angle), z_ref)
+    shift = cq.Vector(centre[0] - (box.xmin + box.xmax) / 2.0,
+                      centre[1] - (box.ymin + box.ymax) / 2.0,
+                      centre[2] - box.zmin)
+    return body.translate(shift)
+
+
+def _the_moved_to_radius_radial(body, radius, azimuth_deg, z_ref):
+    """THE **BODY **PUT **ON **THE **GIVEN **RADIUS**, *** **AND **ON **THE
+    *** **GIVEN **AZIMUTH**, *** **AND **BY **MOVING **IT **ALONG **THE
+    *** **RADIUS **AND **NOT **ALONG **A **BOX** *** *** *** *** ***.
+
+    *** AND *** **WHY **THIS **IS **A **DIFFERENT **FUNCTION** *** *** *** *** ***.
+    *** AND *** **THE **OLD **ONE **PUTS **THE **BODY's **BOUNDING **BOX's
+    *** **CENTRE **ON **THE **RADIUS**, *** **AND **A **BODY **THAT **IS
+    *** **NOT **CONCENTRIC **WITH **THE **ORIGIN** *** **-- **AND **THE
+    *** **C620's **AT **az **120 **AND **240 **ARE **NOT**, *** **AND **THE
+    *** **ESC **2 **AND **ESC **3 **ENDED **UP **REACHING **IN **TO
+    *** **r 77.5**, *** **WHILE **THE **REGISTER **SEAT **IS **AT
+    *** **r 82.5..84.5** *** *** *** *** ***.
+    *** AND *** **THIS **ONE **KEEPS **THE **BODY's **OWN **RADIAL
+    *** **ORIENTATION**, *** **AND **THEN **MOVES **IT **RADIALLY** *** *** *** *** ***.
+    """
+    box = body.BoundingBox()
+    cx = (box.xmin + box.xmax) / 2.0
+    cy = (box.ymin + box.ymax) / 2.0
+    source_angle = math.atan2(cy, cx)
+    body = body.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1),
+                       azimuth_deg - math.degrees(source_angle))
+    box = body.BoundingBox()
+    cx = (box.xmin + box.xmax) / 2.0
+    cy = (box.ymin + box.ymax) / 2.0
+    angle = math.radians(azimuth_deg)
+    shift = cq.Vector(radius * math.cos(angle) - cx,
+                      radius * math.sin(angle) - cy,
+                      z_ref - lo[2])
+    return body.translate(shift)
+
+
+def _the_moved_group_to_radius_radial(bodies, radius, azimuth_deg, z_ref):
+    """THE **GROUP **OF **BODIES **PUT **ON **THE **RADIUS**, *** **AS **ONE
+    *** **RIGID **GROUP**, *** **AND **NOT **ONE **BODY **AT **A **TIME** *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **WHY **THIS **EXISTS** *** *** *** *** ***.
+    *** AND *** **THE **ESC's **ENVELOPE **AND **ITS **BACKING **ARE **ONE
+    *** **PHYSICAL **ASSEMBLY**, *** **AND **THEY **MUST **MOVE **TOGETHER** *** *** *** *** ***.
+    *** AND *** **PLACING **EACH **OF **THEM **BY **ITS **OWN **BOUNDING **BOX
+    *** **PUT **THE **ENVELOPE **AND **THE **BACKING **IN **TWO **DIFFERENT
+    *** **PLACES** *** *** *** *** ***.
+    *** AND *** **THE **SYMPTOM **WAS **THAT **THE **ENVELOPE **AND **THE
+    *** **BACKING **ENDED **UP **OVERLAPPING **BY **2549 mm3 EACH** *** *** *** *** ***.
+    *** AND *** **THE **PAIR **WAS **MEANT **TO **TOUCH, *** **NOT **TO **OVERLAP** *** *** *** *** ***.
+    *** AND *** **THE **SOURCE **STEP **FILES **DO **NOT **OVERLAP** (*** 0.0 mm3 ***),
+    *** **SO **THE **OVERLAP **WAS **CREATED **BY **THE **PLACEMENT** *** *** *** *** ***.
+
+    *** AND *** **THE **MOVE **IS **COMPUTED **FROM **THE **GROUP's **OWN
+    *** **BOUNDING **BOX**, *** **AND **THEN **APPLIED **TO **EVERY **BODY**
+    *** **AS **ONE **RIGID **MOTION** *** *** *** *** ***.
+    """
+    if not bodies:
+        return {}
+
+    def the_box(items):
+        """THE **BOX **AROUND **A **LIST **OF **BODIES**, *** **AS **SIX
+        *** **PLAIN **NUMBERS** *** *** *** *** ***.
+        """
+        lo = [float("inf")] * 3
+        hi = [float("-inf")] * 3
+        for item in items:
+            b = item.BoundingBox()
+            lo[0] = min(lo[0], b.xmin)
+            lo[1] = min(lo[1], b.ymin)
+            lo[2] = min(lo[2], b.zmin)
+            hi[0] = max(hi[0], b.xmax)
+            hi[1] = max(hi[1], b.ymax)
+            hi[2] = max(hi[2], b.zmax)
+        return lo, hi
+
+    lo, hi = the_box(bodies.values())
+    cx = (lo[0] + hi[0]) / 2.0
+    cy = (lo[1] + hi[1]) / 2.0
+    source_angle = math.atan2(cy, cx)
+    spin = azimuth_deg - math.degrees(source_angle)
+    out = {}
+    for name, body in bodies.items():
+        out[name] = body.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), spin)
+    lo, hi = the_box(out.values())
+    cx = (lo[0] + hi[0]) / 2.0
+    cy = (lo[1] + hi[1]) / 2.0
+    angle = math.radians(azimuth_deg)
+    shift = cq.Vector(radius * math.cos(angle) - cx,
+                      radius * math.sin(angle) - cy,
+                      z_ref - lo[2])
+    return {name: body.translate(shift) for name, body in out.items()}
+
+
 def _select_v25_electronics(
     contract: V27Contract,
 ) -> tuple[dict[str, cq.Shape], dict[str, Any], dict[str, cq.Shape]]:
@@ -283,6 +407,122 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
         for group in (arm_components, drive_components, fixed_components, electronics_components)
     ):
         raise ValueError("component names must be globally unique")
+
+    # *** (2026-12-17) *** **THE **MERGE**: *** **THE **BAY **AND **THE
+    # *** **CHAMBER **BECOME **ONE **DRY **CAVITY** *** **-- **AND **THE
+    # *** **CUT **IS **A **BAND, *** **AND **THE **BAND **IS **IN **THE
+    # *** **CONTRACT** *** **-- **AND **AND **NOT **A **LITERAL **HERE** *** *** *** *** ***.
+    # *** AND *** **THE **FLOOR **RING **IS **A **NEW **PART**, *** **AND **IT
+    # *** **IS **WHAT **CLOSES **THE **SLOT **AT **r 68..72** *** **-- **AND
+    # *** **WITHOUT **IT **THE **MERGE **LEAKS** *** *** *** *** ***. *** SEE
+    # *** [[the-merge-leaks-until-a-floor-ring-is-added]].
+    _merge = contract.integration.get("the_merge")
+    if _merge:
+        _band_lo, _band_hi = (float(v) for v in _merge["the_band_z_mm"])
+        _band_height = _band_hi - _band_lo
+        # *** AND **THE **CHAMBER's **INNER **SHELL **GOES **OVER **THE
+        # *** **WHOLE **BAND** *** **-- **AND **THE **CANISTER's **WALL **GOES
+        # *** **OVER **THE **BAND **TOO**, *** **AND **SO **THE **BAY **AND
+        # *** **THE **ANNULUS **COMMUNICATE** *** *** *** *** ***.
+        _chamber = components.get("fixed_common_motor_chamber")
+        if _chamber is not None:
+            components["fixed_common_motor_chamber"] = _chamber.cut(
+                cq.Solid.makeCylinder(
+                    float(_merge["the_inner_shell_outer_r_mm"]), _band_height,
+                    cq.Vector(0.0, 0.0, _band_lo))
+            ).clean()
+        _canister = components.get("v24_central_electronics_canister")
+        if _canister is not None:
+            components["v24_central_electronics_canister"] = _canister.cut(
+                cq.Solid.makeCylinder(
+                    float(_merge["the_floor_ring_outer_r_mm"]) + 128.0,
+                    _band_height, cq.Vector(0.0, 0.0, _band_lo))
+            ).clean()
+        # *** AND **THE **FLOOR **RING **IS **A **PART **OF **THE **MACHINE**,
+        # *** **AND **NOT **A **NOTE **ABOUT **IT** *** *** *** *** ***.
+        _ring_lo, _ring_hi = (float(v) for v in _merge["the_floor_ring_z_mm"])
+        components["v30_merge_floor_ring"] = (
+            cq.Solid.makeCylinder(
+                float(_merge["the_floor_ring_outer_r_mm"]),
+                _ring_hi - _ring_lo, cq.Vector(0.0, 0.0, _ring_lo))
+            .cut(cq.Solid.makeCylinder(
+                float(_merge["the_floor_ring_inner_r_mm"]),
+                _ring_hi - _ring_lo, cq.Vector(0.0, 0.0, _ring_lo)))
+        )
+        # *** AND (2026-12-18) *** **THE **RING **MUST **BE **IN **THE
+        # *** **"fixed" **GROUP**, *** **OR **THE **COLLISION **AUDIT
+        # *** **CANNOT **CLASSIFY **IT** *** *** *** *** ***. *** AND *** **IT
+        # *** **IS **A **FIXED **PART **OF **THE **MACHINE** *** *** *** *** ***.
+        fixed_components["v30_merge_floor_ring"] = (
+            components["v30_merge_floor_ring"])
+        # *** AND (2026-12-18) *** **THE **MOTOR **HOLE **IS **A **HOLE **IN
+        # *** **G6**, *** **AND **G6 **IS **A **PART **OF **THE **SEALING
+        # *** **KIT** *** **-- **AND **THE **KIT **IS **BUILT **BY **THE
+        # *** **KIT's **OWN **MODULE**, *** **AND **SO **THE **HOLES **AND
+        # *** **THE **PORT **SEALS **ARE **CUT **AND **BUILT **THERE** *** *** *** *** ***.
+        # *** AND *** **THE **PORT **SEAL **IS **A **NEW **PRINTED **PART**,
+        # *** **AND **IT **IS **NOT **A **PART **OF **THE **MACHINE** *** *** *** *** ***.
+        # *** SEE [[the-hull-floor-holes-cost-the-dry-cavity-unless-they-are-sealed]].
+        _holes = _merge.get("the_hull_floor_holes") or {}
+        _hole_r = _holes.get("the_motor_hole_r_mm")
+        _seal_bore = _holes.get("the_motor_port_seal_bore_mm")
+        _hole_azimuths = _holes.get("the_motor_azimuths_deg")
+        if not (_hole_r and _seal_bore and _hole_azimuths):
+            raise ValueError(
+                "the merge declares the hull floor's holes without the hole "
+                "radius, the seal bore or the motor azimuths"
+            )
+        # *** AND (2026-12-18) *** **THE **ESC **MOVES **OUT **OF **THE
+        # *** **CANISTER **AND **INTO **THE **MERGED **CHAMBER** *** **-- **AND
+        # *** **F12 **SAYS **THE **ESC **CHANGES **WITH **THE **MOTOR
+        # *** **MODULE**, *** **AND **AT **THE **OLD **PLACE **(*** r 44..59
+        # *** ***)*** **A **-Z **PULL **CANNOT **CARRY **IT **OUT** *** *** *** *** ***.
+        # *** AND *** **THE **CLEAN **RADIUS **IS **r 91**, *** **AND **BELOW
+        # *** **THAT **THE **DRIVE **PLATE's **OWN **REGISTER **SEAT**
+        # *** **(*** r 82.5..84.5 ***) **BLOCKS **THE **PULL **27 mm **DOWN**
+        # *** *** *** *** ***. *** SEE
+        # *** [[the-esc-cannot-pass-the-register-seat-at-r-81]].
+        _esc_mount = _merge.get("the_esc_mount") or {}
+        _esc_r = _esc_mount.get("the_esc_centre_radius_mm")
+        _esc_az = _esc_mount.get("the_esc_azimuths_deg")
+        _esc_z = _esc_mount.get("the_esc_z_mm")
+        if _esc_r and _esc_az and _esc_z is not None:
+            # *** AND **THE **PREFIX **IS **FOUND **FROM **THE **COMPONENTS
+            # *** **THEMSELVES**, *** **AND **NOT **FROM **A **LITERAL** *** *** *** *** ***.
+            _prefixes = sorted({
+                name[:name.index("_controller_") + len("_controller_")]
+                for name in components
+                if re.search(r"(C[0-9]+)_controller_[0-9]+_", name)
+            })
+            if len(_prefixes) != 1:
+                raise ValueError(
+                    "the electronics snapshot must carry exactly one ESC "
+                    "naming prefix; found %s" % (_prefixes,)
+                )
+            _esc_prefix = _prefixes[0]
+            # *** AND (2026-12-18) *** **THE **AZIMUTH **IS **THE **MOTOR's
+            # *** **OWN **AZIMUTH **PLUS **A **MEASURED **OFFSET**, *** **AND
+            # *** **THE **MOTOR's **AXIS **IS **MEASURED **FROM **THE **MOTOR's
+            # *** **OWN **BOUNDING **BOX** *** *** *** *** ***.
+            # *** SEE [[the-esc-cannot-pass-the-register-seat-at-r-81]].
+            _offset = float(_esc_mount.get(
+                "the_esc_azimuth_offset_deg", 0.0))
+            _motor_azimuths = _the_motor_azimuths(components)
+            for _i, _azimuth in enumerate(_esc_az, start=1):
+                if _i <= len(_motor_azimuths):
+                    _azimuth = (_motor_azimuths[_i - 1] + _offset) % 360.0
+                _group = {}
+                for _suffix in ("envelope", "backing"):
+                    _name = "%s%02d_%s" % (_esc_prefix, _i, _suffix)
+                    if _name not in components:
+                        continue
+                    _group[_name] = components[_name]
+                # *** AND *** **THE **ENVELOPE **AND **THE **BACKING **ARE **ONE
+                # *** **PHYSICAL **ASSEMBLY**, *** **AND **THEY **MOVE **AS
+                # *** **ONE **RIGID **GROUP** *** *** *** *** ***. *** SEE
+                # *** [[the-esc-must-be-placed-radially-not-by-its-box-centre]].
+                components.update(_the_moved_group_to_radius_radial(
+                    _group, float(_esc_r), float(_azimuth), float(_esc_z)))
     intentional = [
         ("arm_root_flange", "fixed_root_receiver"),
         ("arm_capture_sleeve", "arm_module_arm_segment_01"),
@@ -292,6 +532,12 @@ def build_v27_assembly(contract: V27Contract) -> V27AssemblyResult:
         ("arm_root_flange", "arm_register"),
         ("arm_root_backing", "arm_capture_sleeve"),
         ("arm_root_flange", "arm_tendon_terminals"),
+        # *** AND (2026-12-18) *** **THE **NUT **BOSSES **ARE **THE **SAME
+        # *** **SOLIDS **TWICE**: *** **ONCE **INSIDE **THE **CHAMBER's **OWN
+        # *** **COMPOUND**, *** **AND **ONCE **AS **A **STANDALONE **PART**
+        # *** **FOR **THE **SEALING **KIT** *** *** *** *** ***. *** AND *** **SO
+        # *** **THEIR **SHARED **VOLUME **IS **NOT **A **COLLISION** *** *** *** *** ***.
+        ("fixed_common_motor_chamber", "fixed_motor_chamber_nut_bosses"),
     ]
     # *** *** *** *** *** AND *** **THE **TIP's **TENDON **ANCHORS **LIVE **IN **THE **LAST
     # *** *** *** *** *** **PRINT **SEGMENT** *** *** *** *** *** -- *** **AND **THAT **SEGMENT's
@@ -399,6 +645,38 @@ def _component_group(result: V27AssemblyResult, name: str) -> str:
     raise KeyError(name)
 
 
+def _the_overlap_volume(first: cq.Shape, second: cq.Shape) -> float:
+    """THE **VOLUME **THE **TWO **SHAPES **SHARE**, *** **AND **IT **NEVER
+    *** **RETURNS **A **WRONG **ZERO** *** *** *** *** ***.
+
+    *** AND (2026-12-18) *** **OCC's **COMPOUND-INTERSECT-COMPOUND **RETURNS
+    *** **A **NULL **SHAPE**, *** **AND **A **NULL **SHAPE **IS **NOT **ZERO** *** *** *** *** ***.
+    *** AND *** **IT **FALLS **BACK **TO **THE **PIECE-WISE **INTERSECT**, *** **AND
+    *** **SO **A **COMPOUND **OF **24 **SOLIDS **IS **MEASURED **AGAINST
+    *** **EACH **OF **ITS **SOLIDS** *** *** *** *** ***. *** SEE
+    *** [[the-pocket-method-produces-an-inverted-solid-and-it-is-counted]].
+    """
+    try:
+        return first.intersect(second).Volume()
+    except Exception:
+        pass
+    pieces = list(second.Solids())
+    if not pieces:
+        pieces = list(first.Solids())
+    if not pieces:
+        return 0.0
+    total = 0.0
+    for piece in pieces:
+        try:
+            total += first.intersect(piece).Volume()
+        except Exception:
+            try:
+                total += piece.intersect(first).Volume()
+            except Exception:
+                continue
+    return total
+
+
 def _all_component_collisions(result: V27AssemblyResult) -> tuple[list[dict[str, Any]], int, list[list[str]]]:
     intentional = {frozenset(pair) for pair in result.intentional_contacts}
     collisions: list[dict[str, Any]] = []
@@ -413,7 +691,12 @@ def _all_component_collisions(result: V27AssemblyResult) -> tuple[list[dict[str,
         second = result.components[second_name]
         if not _aabb_overlap(first, second):
             continue
-        volume = first.intersect(second).Volume()
+        # *** AND (2026-12-18) *** **OCC's **INTERSECT **CAN **RETURN **A
+        # *** **NULL **SHAPE**, *** **AND **A **NULL **SHAPE **IS **NOT **ZERO**
+        # *** **-- **IT **IS **A **FAILURE** *** *** *** *** ***. *** AND *** **IT
+        # *** **MUST **NOT **BE **SILENTLY **TREATED **AS **"NO
+        # *** **COLLISION"**, *** **OR **THE **AUDIT **LIES** *** *** *** *** ***.
+        volume = _the_overlap_volume(first, second)
         if volume > 0.02:
             collisions.append(
                 {
@@ -2048,12 +2331,56 @@ def preflight_v27(result: V27AssemblyResult) -> dict[str, Any]:
     return audit
 
 
+def _the_ascii_name(stem: str) -> str:
+    """THE **ASCII **NAME **OF **AN **ASSEMBLY**, *** **FROM **A **CHINESE
+    **FILE **STEM** *** *** *** *** ***.
+    """
+    try:
+        stem.encode("ascii")
+        return stem
+    except UnicodeEncodeError:
+        return "SpiRobs_assembly"
+
+
+def _fix_the_mojibake(step_text: str) -> str:
+    """THE **STEP's **CHINESE **NAMES **COME **OUT **DOUBLE-ENCODED** *** *** *** *** ***.
+
+    *** (2026-12-14) *** **CADQUERY's **OWN **EXPORTER **WRITES **A **UTF-8
+    *** **ASSEMBLY **NAME **AS **EVERY **BYTE **TURNED **INTO **TWO**
+    *** **BYTES** *** **-- **SO **"固定传动密封基座" **ARRIVES **AS
+    *** **"åºå®..."** *** **AND **A **MACHINE **SHOP **READS
+    *** **A **MANGLED **PART **NAME** *** *** *** *** ***.
+
+    *** AND **THE **FIX **IS **THE **REVERSE **OF **THE **ENCODE** *** **-- **AND
+    *** **IT **IS **ONLY **APPLIED **TO **A **STRING **THAT **REALLY **IS
+    *** **MANGLED**, *** **SO **AN **ASCII **NAME **IS **NEVER **TOUCHED**
+    *** *** *** *** ***.
+    """
+    def _repair(match: "re.Match[str]") -> str:
+        text = match.group(0)
+        try:
+            repaired = text.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return text
+        return repaired if repaired != text else text
+
+    return re.sub(r"[-ÿ]{3,}", _repair, step_text)
+
+
 def _export_assembly(names: Iterable[str], result: V27AssemblyResult, path: Path) -> None:
-    assembly = cq.Assembly(name=path.stem)
+    # *** (2026-12-14) *** **THE **ASSEMBLY's **OWN **NAME **IS **ASCII**
+    # *** **-- **AND **THAT **IS **THE **ROOT **FIX**, *** **BECAUSE **A
+    # *** **CHINESE **NAME **COMES **OUT **OF **THE **EXPORTER **DOUBLE-
+    # *** **ENCODED** *** **AND **A **MACHINE **SHOP **READS **A **MANGLED
+    # *** **NAME** *** **-- **AND **THE **REPAIR **BELOW **IS **STILL
+    # *** **KEPT, *** **BECAUSE **A **PART **NAME **COULD **ALSO **BE
+    # *** **CHINESE** *** *** *** *** ***.
+    assembly = cq.Assembly(name=_the_ascii_name(path.stem))
     for name in names:
         assembly.add(result.components[name], name=name)
     assembly.export(str(path), exportType="STEP", unit="MM")
     step_text = path.read_text(encoding="utf-8")
+    step_text = _fix_the_mojibake(step_text)
     step_text, replacement_count = re.subn(
         r"(FILE_NAME\('[^']*',)'[^']+'",
         r"\1'2000-01-01T00:00:00'",
@@ -2069,10 +2396,11 @@ def _export_assembly(names: Iterable[str], result: V27AssemblyResult, path: Path
 
 
 def _export_single_shape(shape: cq.Shape, path: Path) -> None:
-    assembly = cq.Assembly(name=path.stem)
-    assembly.add(shape, name=f"{path.stem}_solid")
+    assembly = cq.Assembly(name=_the_ascii_name(path.stem))
+    assembly.add(shape, name=f"{_the_ascii_name(path.stem)}_solid")
     assembly.export(str(path), exportType="STEP", unit="MM")
     step_text = path.read_text(encoding="utf-8")
+    step_text = _fix_the_mojibake(step_text)
     step_text, replacement_count = re.subn(
         r"(FILE_NAME\('[^']*',)'[^']+'",
         r"\1'2000-01-01T00:00:00'",

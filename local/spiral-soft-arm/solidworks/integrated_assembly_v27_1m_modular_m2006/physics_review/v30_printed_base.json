@@ -1,0 +1,114 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_rows": [
+    {
+      "the_part": "fixed_common_motor_chamber",
+      "the_solid": 0,
+      "the_volume_mm3": 358895.5,
+      "the_n_pieces": 3,
+      "the_bounds_mm": [
+        284.0,
+        284.0,
+        102.0
+      ],
+      "the_biggest_piece_mm": [
+        212.5,
+        245.3,
+        102.0
+      ],
+      "the_rebuilt_mm3": 357388.6,
+      "the_seam_loss_fraction": 0.0042,
+      "the_fits": true
+    },
+    {
+      "the_part": "removable_motor_plate",
+      "the_solid": 0,
+      "the_volume_mm3": 132707.1,
+      "the_n_pieces": 3,
+      "the_bounds_mm": [
+        254.0,
+        220.0,
+        10.0
+      ],
+      "the_biggest_piece_mm": [
+        189.5,
+        218.9,
+        10.0
+      ],
+      "the_rebuilt_mm3": 131929.5,
+      "the_seam_loss_fraction": 0.0059,
+      "the_fits": true
+    },
+    {
+      "the_part": "fixed_top_plate",
+      "the_solid": 0,
+      "the_volume_mm3": 110429.4,
+      "the_n_pieces": 3,
+      "the_bounds_mm": [
+        250.0,
+        216.5,
+        8.0
+      ],
+      "the_biggest_piece_mm": [
+        186.6,
+        215.4,
+        8.0
+      ],
+      "the_rebuilt_mm3": 109644.1,
+      "the_seam_loss_fraction": 0.0071,
+      "the_fits": true
+    }
+  ],
+  "the_files": [
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_fixed_common_motor_chamber_01.3mf",
+      "the_bytes": 125616,
+      "the_part": "fixed_common_motor_chamber"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_fixed_common_motor_chamber_02.3mf",
+      "the_bytes": 119215,
+      "the_part": "fixed_common_motor_chamber"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_fixed_common_motor_chamber_03.3mf",
+      "the_bytes": 128377,
+      "the_part": "fixed_common_motor_chamber"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_removable_motor_plate_01.3mf",
+      "the_bytes": 190609,
+      "the_part": "removable_motor_plate"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_removable_motor_plate_02.3mf",
+      "the_bytes": 181265,
+      "the_part": "removable_motor_plate"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_removable_motor_plate_03.3mf",
+      "the_bytes": 134344,
+      "the_part": "removable_motor_plate"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_fixed_top_plate_01.3mf",
+      "the_bytes": 335639,
+      "the_part": "fixed_top_plate"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_fixed_top_plate_02.3mf",
+      "the_bytes": 337975,
+      "the_part": "fixed_top_plate"
+    },
+    {
+      "the_file": "SpiRobs_V27-1M-M3508_基座_fixed_top_plate_03.3mf",
+      "the_bytes": 365232,
+      "the_part": "fixed_top_plate"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

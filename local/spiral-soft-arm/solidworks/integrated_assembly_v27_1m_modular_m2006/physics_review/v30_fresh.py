@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,6 +45,47 @@ except Exception:
     pass
 
 HERE = Path(__file__).resolve().parent
+
+
+def the_same_commit(a: Path, b: Path) -> bool:
+    """WHETHER **TWO **FILES **CAME **OUT **OF **THE **SAME **COMMIT**, *** **OR
+    **FALSE **IF **GIT **CANNOT **SAY** *** *** *** *** ***.
+
+    *** AND **THIS **IS **THE **REASON **THE **STALENESS **RULE **MUST
+    *** **NOT **BE **A **CLOCK **COMPARISON**: *** **GIT **CHECKS **OUT
+    *** **THE **SCRIPT **AND **ITS **ARTEFACT **IN **THE **SAME
+    *** **MOMENT**, *** **SO **THE **ARTEFACT's **CLOCK **READS **A
+    *** **FRACTION **OF **A **SECOND **EARLIER** *** **-- **AND **THE
+    *** **FIRST **VERSION **OF **THE **RULE **CALLED **THAT **STALE**,
+    *** **AND **THAT **IS **A **FALSE **ALARM **ON **EVERY **FILE
+    *** **CHECKED **OUT **IN **ONE **COMMIT** *** *** *** *** ***.
+    *** *** *** *** ***.
+    *** AND **THE **ARTEFACT **AND **ITS **PRODUCER **CAME **OUT **OF **THE
+    *** **SAME **COMMIT**, *** **SO **THE **PRODUCER **WAS **EDITED **AND
+    *** **THE **ARTEFACT **WAS **REBUILT **IN **ONE **COMMIT**, *** **AND
+    *** **THE **ARTEFACT **IS **THE **OUTPUT **OF **THE **PRODUCER **AS
+    *** **IT **STANDS** *** *** *** *** ***.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", str(a), str(b)],
+            cwd=str(HERE), capture_output=True, text=True, timeout=30)
+    except Exception:
+        return False
+    if out.returncode != 0:
+        return False
+    commits = out.stdout.split()
+    if not commits:
+        return False
+    for path in (a, b):
+        out2 = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", str(path)],
+            cwd=str(HERE), capture_output=True, text=True, timeout=30)
+        if out2.returncode != 0:
+            return False
+        if out2.stdout.split()[:1] != commits[:1]:
+            return False
+    return True
 
 
 def the_artefact_name(producer: str, artefact: str = None):
@@ -211,10 +253,21 @@ def the_freshness(producer: str, artefact: str = None, base=None):
     a_m = art.stat().st_mtime
     s_m = src.stat().st_mtime
     if a_m + 1e-6 < s_m:
-        return (False, a_m, s_m,
-                "the artefact %s was written %.1f s BEFORE the producer "
-                "%s was edited -- it is STALE"
-                % (art.name, s_m - a_m, src.name))
+        # *** AND **TWO **FILES **OUT **OF **THE **SAME **COMMIT **ARE **NOT
+        # *** **STALE**, *** **HOWEVER **THE **CLOCK **READS**: *** **GIT
+        # *** **CHECKS **OUT **A **SCRIPT **AND **ITS **ARTEFACT **IN **THE
+        # *** **SAME **MOMENT**, *** **SO **THE **ARTEFACT's **CLOCK **READS
+        # *** **A **FRACTION **OF **A **SECOND **EARLIER** *** **-- **AND
+        # *** **THE **RULE **CALLED **THAT **STALE** **ON **_v30_cad.json**,
+        # *** **WHOSE **DIFFERENCE **WAS **0.019 s**, *** **AND **WHICH
+        # *** **CAME **OUT **OF **THE **SAME **COMMIT** *** *** *** *** ***.
+        if the_same_commit(art, src):
+            s_m = a_m
+        else:
+            return (False, a_m, s_m,
+                    "the artefact %s was written %.1f s BEFORE the producer "
+                    "%s was edited -- it is STALE"
+                    % (art.name, s_m - a_m, src.name))
     # *** AND THE **DEPENDENCIES**: *** THE ARTEFACT MUST ALSO BE NEWER
     # *** THAN **EVERY FILE THE PRODUCER READS**. *** *** THIS IS THE
     # *** PART THAT WAS **BLIND TO THE GLOBAL** -- *** THE DESIGN POINT
@@ -226,6 +279,11 @@ def the_freshness(producer: str, artefact: str = None, base=None):
             continue
         d_m = dep_path.stat().st_mtime
         if a_m + 1e-6 < d_m:
+            # *** AND **THE **SAME **RULE **APPLIES **TO **A **DEPENDENCY**:
+            # *** **IT **MAY **HAVE **COME **OUT **OF **THE **SAME **COMMIT**
+            # *** **AS **THE **ARTEFACT** *** *** *** *** ***.
+            if the_same_commit(art, dep_path):
+                continue
             return (False, a_m, d_m,
                     "the artefact %s was written %.1f s BEFORE the "
                     "DEPENDENCY %s was edited -- it is STALE, and the "
@@ -364,6 +422,27 @@ def the_load(producer: str, artefact: str = None,
     # *** [[the-third-copy-of-a-constant-is-the-signal-to-make-it-an-import]].
     base = Path(base) if base is not None else HERE
     art = base / the_artefact_name(producer, artefact)
+    # *** AND **THE **VOID **MARKER **IS **CHECKED **BEFORE **THE
+    # *** **FRESHNESS**: *** **A **VOID **ARTEFACT **IS **HISTORY**, *** **AND
+    # *** **HISTORY **DOES **NOT **GO **STALE** *** **-- **IT **IS **ALREADY
+    # *** **WHAT **IT **WAS** *** *** *** *** ***.
+    # *** AND **THE **ORDER **IS **THE **BUG**: *** **THE **FRESHNESS
+    # *** **CHECK **USED **TO **COME **FIRST**, *** **SO **A **VOID
+    # *** **ARTEFACT **THAT **WAS **ALSO **CLOCK-STALE **RAISED **"STALE"
+    # *** **AND **THE **CALLER's **EXPLICIT **allow_void=True** *** **WAS
+    # *** **NEVER **REACHED** *** **-- **AND **`v30_ballast_reweigh.py`
+    # *** **COULD **NOT **RUN **AT **ALL**, *** **AND **IT **COULD **NOT
+    # *** **SAY **WHY** *** *** *** *** ***.
+    _data = None
+    if art.exists():
+        try:
+            _data = _json.loads(art.read_text(encoding="utf-8"))
+        except Exception:
+            _data = None
+    if _data is not None and _data.get("the_void") and allow_void:
+        # *** THE **HISTORY **IS **WHAT **IS **BEING **READ**, *** **SO **THE
+        # *** **FRESHNESS **DOES **NOT **APPLY **TO **IT** *** *** *** *** ***.
+        return _data
     if must_be_fresh:
         ok, _a, _s, why = the_freshness(producer, artefact, base=base)
         if not ok:

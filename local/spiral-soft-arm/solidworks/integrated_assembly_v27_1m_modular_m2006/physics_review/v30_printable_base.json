@@ -3,34 +3,34 @@
     "the_chamber_2": [
       {
         "the_index": 0,
-        "the_volume_mm3": 244489.6,
+        "the_volume_mm3": 259924.6,
         "the_bounds": [
-          264.0,
-          132.0,
+          284.0,
+          142.0,
           102.0
         ],
         "the_fits": false,
-        "the_reason": "264 x 132 x 102 does not fit"
+        "the_reason": "284 x 142 x 102 does not fit"
       },
       {
         "the_index": 1,
-        "the_volume_mm3": 244489.7,
+        "the_volume_mm3": 259924.7,
         "the_bounds": [
-          264.0,
-          132.0,
+          284.0,
+          142.0,
           102.0
         ],
         "the_fits": false,
-        "the_reason": "264 x 132 x 102 does not fit"
+        "the_reason": "284 x 142 x 102 does not fit"
       }
     ],
     "the_chamber_3": [
       {
         "the_index": 0,
-        "the_volume_mm3": 162993.2,
+        "the_volume_mm3": 173282.9,
         "the_bounds": [
-          198.0,
-          132.0,
+          213.0,
+          142.0,
           102.0
         ],
         "the_fits": true,
@@ -38,21 +38,21 @@
       },
       {
         "the_index": 1,
-        "the_volume_mm3": 162993.2,
+        "the_volume_mm3": 173283.0,
         "the_bounds": [
-          97.8,
-          228.6,
+          107.8,
+          246.0,
           102.0
         ],
-        "the_fits": true,
-        "the_reason": ""
+        "the_fits": false,
+        "the_reason": "108 x 246 x 102 does not fit"
       },
       {
         "the_index": 2,
-        "the_volume_mm3": 162993.2,
+        "the_volume_mm3": 173283.0,
         "the_bounds": [
-          198.0,
-          132.0,
+          213.0,
+          142.0,
           102.0
         ],
         "the_fits": true,
@@ -62,10 +62,10 @@
     "the_chamber_4": [
       {
         "the_index": 0,
-        "the_volume_mm3": 122399.7,
+        "the_volume_mm3": 130117.0,
         "the_bounds": [
-          132.0,
-          132.0,
+          142.0,
+          142.0,
           102.0
         ],
         "the_fits": true,
@@ -73,10 +73,10 @@
       },
       {
         "the_index": 1,
-        "the_volume_mm3": 122090.0,
+        "the_volume_mm3": 129807.4,
         "the_bounds": [
-          132.0,
-          132.0,
+          142.0,
+          142.0,
           102.0
         ],
         "the_fits": true,
@@ -84,10 +84,10 @@
       },
       {
         "the_index": 2,
-        "the_volume_mm3": 122090.0,
+        "the_volume_mm3": 129807.3,
         "the_bounds": [
-          132.0,
-          132.0,
+          142.0,
+          142.0,
           102.0
         ],
         "the_fits": true,
@@ -95,10 +95,10 @@
       },
       {
         "the_index": 3,
-        "the_volume_mm3": 122399.7,
+        "the_volume_mm3": 130117.1,
         "the_bounds": [
-          132.0,
-          132.0,
+          142.0,
+          142.0,
           102.0
         ],
         "the_fits": true,
@@ -108,10 +108,10 @@
     "the_chamber_6": [
       {
         "the_index": 0,
-        "the_volume_mm3": 81496.6,
+        "the_volume_mm3": 86641.5,
         "the_bounds": [
-          97.8,
-          114.3,
+          107.8,
+          123.0,
           102.0
         ],
         "the_fits": true,
@@ -119,10 +119,10 @@
       },
       {
         "the_index": 1,
-        "the_volume_mm3": 81496.6,
+        "the_volume_mm3": 86641.4,
         "the_bounds": [
-          132.0,
-          72.7,
+          142.0,
+          82.7,
           102.0
         ],
         "the_fits": true,
@@ -130,10 +130,10 @@
       },
       {
         "the_index": 2,
-        "the_volume_mm3": 81496.6,
+        "the_volume_mm3": 86641.5,
         "the_bounds": [
-          97.8,
-          114.3,
+          107.8,
+          123.0,
           102.0
         ],
         "the_fits": true,
@@ -141,10 +141,10 @@
       },
       {
         "the_index": 3,
-        "the_volume_mm3": 81496.6,
+        "the_volume_mm3": 86641.5,
         "the_bounds": [
-          97.8,
-          114.3,
+          107.8,
+          123.0,
           102.0
         ],
         "the_fits": true,
@@ -152,10 +152,10 @@
       },
       {
         "the_index": 4,
-        "the_volume_mm3": 81496.6,
+        "the_volume_mm3": 86641.4,
         "the_bounds": [
-          132.0,
-          72.7,
+          142.0,
+          82.7,
           102.0
         ],
         "the_fits": true,
@@ -163,10 +163,10 @@
       },
       {
         "the_index": 5,
-        "the_volume_mm3": 81496.6,
+        "the_volume_mm3": 86641.5,
         "the_bounds": [
-          97.8,
-          114.3,
+          107.8,
+          123.0,
           102.0
         ],
         "the_fits": true,

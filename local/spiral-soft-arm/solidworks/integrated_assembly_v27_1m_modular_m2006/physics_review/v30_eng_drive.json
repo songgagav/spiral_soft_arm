@@ -1,0 +1,65 @@
+{
+ "the_chains": {
+  "M2006 P36": {
+   "the_rated_nm": 1.0,
+   "the_after_seal_nm": 0.92,
+   "the_after_efficiency_nm": 0.7912,
+   "the_usable_nm": 0.7912,
+   "the_rotor_nm": 0.02167,
+   "the_current_a": 0.072,
+   "the_electrical_w": 1.73,
+   "the_percent_of_usable": 98.6,
+   "the_margin": 1.014,
+   "the_over_current": false
+  },
+  "M3508 P19": {
+   "the_rated_nm": 3.0,
+   "the_after_seal_nm": 2.92,
+   "the_after_efficiency_nm": 2.5112,
+   "the_usable_nm": 2.5112,
+   "the_rotor_nm": 0.04105,
+   "the_current_a": 0.137,
+   "the_electrical_w": 3.28,
+   "the_percent_of_usable": 31.1,
+   "the_margin": 3.219,
+   "the_over_current": false
+  }
+ },
+ "the_budget_current_a": 0.13684297439481583,
+ "the_chain_current_a": 0.137,
+ "the_spool": {
+  "the_wraps_that_fit": 9,
+  "the_wraps_needed": 3,
+  "the_margin": 3.0,
+  "the_travel_mm": 251.5,
+  "the_spool_core_radius_mm": 15.0,
+  "the_spool_effective_radius_mm": 15.25,
+  "the_groove_width_mm": 4.725,
+  "the_cable_length_on_the_spool_mm": 332.0,
+  "the_travel_needs_mm": 251.5,
+  "the_length_margin": 1.32,
+  "the_geometry_problems": [],
+  "the_geometry_ok": true
+ },
+ "the_seal_drag_law": {
+  "the_repo_law": "cont * eff - seal",
+  "the_repo_usable_nm": 0.78,
+  "the_right_law": "(cont - seal) * eff",
+  "the_right_usable_nm": 0.7912,
+  "the_difference_nm": 0.0112,
+  "the_repo_percent_of_design": 100.0,
+  "the_right_percent_of_design": 98.59,
+  "the_repo_margin": 1.0,
+  "the_right_margin": 1.0144
+ },
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_findings": [
+  "*** RETRACTED ON 2026-12-11: THE SEAL's DRAG IS NOT DISCOUNTED BY THE GEARBOX's EFFICIENCY, AND THE LAW's ORDER IS RIGHT -- THE EFFICIENCY TERM IS THE GEARBOX's, AND THE DIAGNOSTIC REPORT's OWN TABLE PUTS THE SEAL OUTSIDE IT ('单级伞齿轮 0.96 × 轴承/密封 0.90 ≈ 0.86, 接近，但 水下轴封另计') -- SO THE SEAL IS DISCOUNTED ONCE, AND `cont * eff - seal` IS THE RIGHT LAW -- AND THE FIGURE BELOW, 0.7912 Nm AGAINST 0.7800 Nm, IS THE WRONG ONE: IT ASSUMES THE SEAL IS UPSTREAM OF THE EFFICIENCY. SEE `v30_seal_drag_wet.py`, WHICH IS THE FINDING THAT SURVIVES",
+  "THE **REAL **ONE: **THE **REPO **USES **THE **DRY **SEAL's **DRAG (0.08 N*m) **ON **A **MACHINE **THAT **WORKS **UNDERWATER**, *** AND **THE **SAME **DIAGNOSTIC **REPORT **PUTS **THE **WET **DRAG AT **0.104 N*m** *** **-- **SO **THE **M2006 **HAS **0.7560 N*m**, NOT **0.7800**, *** **AND **THE **DESIGN **POINT **TAKES **103.18 % OF **IT** *** **-- **THE **ARM **CANNOT **CLOSE **UNDERWATER** **WITH **THE **M2006** *** **SEE **`v30_seal_drag_wet.py`**"
+ ],
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
+}

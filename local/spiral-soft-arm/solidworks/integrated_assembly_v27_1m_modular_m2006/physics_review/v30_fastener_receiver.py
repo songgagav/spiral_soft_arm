@@ -533,6 +533,14 @@ def _the_contract(name):
 
 
 def main() -> int:
+    # *** AND **THE **VOID **GUARD** *** *** *** *** *** -- **AND **IT **GOES
+    # *** **AT **THE **WRITE**, *** **BECAUSE **THIS **CHECK **WRITES **ONE
+    # *** **ARTEFACT **PER **CANDIDATE** *** **-- **AND **THE **v27's
+    # *** **ARTEFACT **IS **VOID**, *** **WHILE **THE **v30's **IS **THE
+    # *** **LIVE **ONE** *** *** *** *** ***.
+    # *** AND **A **GUARD **ON **THE **WRONG **NAME **REFUSES **THE **WHOLE
+    # *** **SCRIPT**, *** **AND **SO **THE **v30's **MEASUREMENT **COULD **NOT
+    # *** **BE **MADE **AT **ALL** *** *** *** *** ***.
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="v27",
@@ -651,7 +659,87 @@ def main() -> int:
         "the_negative_control_the_rows_differ": different,
         "the_negative_control_the_holes_agree": consistent,
     }
+    # *** AND **THE **VERDICT**: *** **EVERY **ROW **MUST **HAVE **AT
+    # *** **LEAST **ONE **M3 **RECEIVER **THAT **FITS** *** **-- **AND **A
+    # *** **ROW **WHERE **NONE **OF **THEM **FITS **IS **A **ROW **OF **HOLES
+    # *** **THAT **CANNOT **HOLD **A **SCREW** *** *** *** *** ***.
+    # *** AND **THE **FIRST **VERSION **OF **THIS **MODULE **MEASURED **THE
+    # *** **BUDGET **AND **JUDGED **NOTHING**: *** **ITS **CONTROL **ASKED
+    # *** **WHETHER **THE **MEASUREMENT **METHOD **WAS **SOUND** *** **-- **THE
+    # *** *** **BUDGET **MOVES **WITH **THE **SKIN**, *** **THE **FOUR **ROWS
+    # *** **DIFFER**, *** **AND **EVERY **HOLE **AGREES** *** **-- **AND **IT
+    # *** **NEVER **ASKED **WHETHER **THE **BUDGET **IS **BIG **ENOUGH** *** *** *** *** ***.
+    # *** AND **A **NUMBER **THAT **IS **MEASURED **AND **NOT **JUDGED **IS **A
+    # *** **COMPLAINT**, *** **NOT **A **CHECK** *** **-- **SEE
+    # *** [[a-number-that-is-measured-and-not-judged-is-a-complaint]] *** *** *** *** ***.
+    problems = []
+    for row_z in sorted(result["the_rows"], key=float):
+        row = result["the_rows"][row_z]
+        receivers = row.get("the_receivers") or {}
+        fitting = sorted(name for name, info in receivers.items()
+                         if info.get("the_fits"))
+        if not fitting:
+            best = None
+            for name, info in receivers.items():
+                margin = info.get("the_margin_mm")
+                if margin is None:
+                    continue
+                if best is None or margin > best[1]:
+                    best = (name, margin)
+            problems.append(
+                "the row at z %s: NO M3 receiver fits -- the material "
+                "behind the counterbore is %.1f mm and the shortest "
+                "receiver is %s, which is %.1f mm too long"
+                % (row_z, row.get("the_budget_by_radius", {}).get("2.75",
+                     row.get("the_budget_by_radius", {}).get("2.0", 0.0)),
+                   best[0] if best else "?",
+                   -(best[1]) if best else 0.0))
+    out["the_problems"] = problems
+    out["the_ok"] = (not problems)
+    out["the_n_problems"] = len(problems)
+    # *** AND **THE **VERDICT's **NEGATIVE **CONTROL**: *** **A **VERDICT
+    # *** **THAT **CANNOT **CHANGE **IS **NOT **A **VERDICT** *** **-- **AND
+    # *** **THE **LEVER **IS **THE **RULER**: *** **IF **THE **SHORTEST
+    # *** **RECEIVER **WERE **SHORT **ENOUGH **TO **FIT **THE **TIGHTEST
+    # *** **ROW**, *** **THE **VERDICT **MUST **PASS** *** *** *** *** ***.
+    tightest = min(
+        (row.get("the_budget_by_radius") or {}).get("2.75", 99.0)
+        for row in result["the_rows"].values())
+    control_fits = sum(
+        1 for row in result["the_rows"].values()
+        for name, info in (row.get("the_receivers") or {}).items()
+        if info.get("the_margin_mm") is not None
+        and info["the_margin_mm"] >= 0.0)
+    control_ok = (control_fits > 0)
+    print()
+    print("  THE VERDICT's NEGATIVE CONTROL: %d receiver(s) fit somewhere "
+          "with the tightest row's budget %.1f mm -- the verdict's lever "
+          "moves (%s)" % (control_fits, tightest,
+                          "the shortest receiver is short enough"
+                          if control_ok else
+                          "NOTHING FITS ANYWHERE"))
+    if not control_ok:
+        raise RuntimeError("*** THE VERDICT's NEGATIVE CONTROL FAILED: "
+                           "no receiver fits any row, so the verdict could "
+                           "not have passed ***")
+    out["the_verdict_control_ok"] = control_ok
+    out["the_tightest_budget_mm"] = tightest
+    if problems:
+        print()
+        print("*** THE VERDICT: FAILS -- %d row(s) cannot hold an M3:"
+              % len(problems))
+        for p in problems:
+            print("    - %s" % p)
+    else:
+        print()
+        print("*** THE VERDICT: PASSES -- every row has a receiver that fits")
     path = HERE / ("v30_fastener_receiver_%s.json" % args.candidate)
+    # *** AND **THE **VOID **GUARD, *** **ON **THE **ARTEFACT **THIS **RUN
+    # *** **ACTUALLY **WRITES** *** **-- **AND **IF **THAT **ONE **IS **VOID,
+    # *** **THEN **THIS **PARTICULAR **CANDIDATE's **MEASUREMENT **IS
+    # *** **SUPERSEDED**, *** **AND **IT **MUST **NOT **BE **MADE** *** *** *** *** ***.
+    import v30_artefact_guard as the_guard
+    the_guard.the_refuse_if_void(path.name)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8")
     print()

@@ -22,16 +22,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_01",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -63,7 +63,7 @@
         {
           "the_assembly_bbox_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
           "the_axial_mm": 156.0,
@@ -72,23 +72,23 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_02",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
         {
           "the_assembly_bbox_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
           "the_axial_mm": 144.0,
@@ -97,16 +97,16 @@
           "the_flat_on_bed_envelope_mm": [
             158.0,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_02",
           "the_own_extents_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 158.0
         },
@@ -122,16 +122,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_03",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -172,16 +172,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_04",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -197,23 +197,23 @@
           "the_flat_on_bed_envelope_mm": [
             158.0,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_04",
           "the_own_extents_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 158.0
         },
         {
           "the_assembly_bbox_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
           "the_axial_mm": 156.0,
@@ -222,16 +222,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_05",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -272,16 +272,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_06",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -297,16 +297,16 @@
           "the_flat_on_bed_envelope_mm": [
             158.0,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_06",
           "the_own_extents_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 158.0
         }
@@ -347,16 +347,16 @@
           "the_flat_on_bed_envelope_mm": [
             177.547,
             156.0,
-            9.864
+            12.364
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_01",
           "the_own_extents_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 12.364,
           "the_solids": 1,
           "the_tangential_mm": 177.547
         },
@@ -388,7 +388,7 @@
         {
           "the_assembly_bbox_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
           "the_axial_mm": 156.0,
@@ -397,23 +397,23 @@
           "the_flat_on_bed_envelope_mm": [
             177.547,
             156.0,
-            9.864
+            12.364
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_02",
           "the_own_extents_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 12.364,
           "the_solids": 1,
           "the_tangential_mm": 177.547
         },
         {
           "the_assembly_bbox_mm": [
             169.547,
-            40.407,
+            42.178,
             144.0
           ],
           "the_axial_mm": 144.0,
@@ -422,16 +422,16 @@
           "the_flat_on_bed_envelope_mm": [
             169.547,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_02",
           "the_own_extents_mm": [
             169.547,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 169.547
         },
@@ -447,16 +447,16 @@
           "the_flat_on_bed_envelope_mm": [
             177.547,
             156.0,
-            9.864
+            12.364
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_03",
           "the_own_extents_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 12.364,
           "the_solids": 1,
           "the_tangential_mm": 177.547
         },
@@ -497,16 +497,16 @@
           "the_flat_on_bed_envelope_mm": [
             177.547,
             156.0,
-            9.864
+            12.364
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_04",
           "the_own_extents_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 12.364,
           "the_solids": 1,
           "the_tangential_mm": 177.547
         },
@@ -522,23 +522,23 @@
           "the_flat_on_bed_envelope_mm": [
             169.547,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_04",
           "the_own_extents_mm": [
             169.547,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 169.547
         },
         {
           "the_assembly_bbox_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
           "the_axial_mm": 156.0,
@@ -547,16 +547,16 @@
           "the_flat_on_bed_envelope_mm": [
             177.547,
             156.0,
-            9.864
+            12.364
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_05",
           "the_own_extents_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 12.364,
           "the_solids": 1,
           "the_tangential_mm": 177.547
         },
@@ -597,16 +597,16 @@
           "the_flat_on_bed_envelope_mm": [
             177.547,
             156.0,
-            9.864
+            12.364
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_06",
           "the_own_extents_mm": [
             177.547,
-            9.864,
+            12.364,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 12.364,
           "the_solids": 1,
           "the_tangential_mm": 177.547
         },
@@ -622,16 +622,16 @@
           "the_flat_on_bed_envelope_mm": [
             169.547,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_06",
           "the_own_extents_mm": [
             169.547,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 169.547
         }
@@ -672,16 +672,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_01",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -713,7 +713,7 @@
         {
           "the_assembly_bbox_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
           "the_axial_mm": 156.0,
@@ -722,23 +722,23 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_02",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
         {
           "the_assembly_bbox_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
           "the_axial_mm": 144.0,
@@ -747,16 +747,16 @@
           "the_flat_on_bed_envelope_mm": [
             158.0,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_02",
           "the_own_extents_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 158.0
         },
@@ -772,16 +772,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_03",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -822,16 +822,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_04",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -847,23 +847,23 @@
           "the_flat_on_bed_envelope_mm": [
             158.0,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_04",
           "the_own_extents_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 158.0
         },
         {
           "the_assembly_bbox_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
           "the_axial_mm": 156.0,
@@ -872,16 +872,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_05",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -922,16 +922,16 @@
           "the_flat_on_bed_envelope_mm": [
             166.0,
             156.0,
-            9.864
+            14.864
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_lower_panel_06",
           "the_own_extents_mm": [
             166.0,
-            9.864,
+            14.864,
             156.0
           ],
-          "the_radial_mm": 9.864,
+          "the_radial_mm": 14.864,
           "the_solids": 1,
           "the_tangential_mm": 166.0
         },
@@ -947,16 +947,16 @@
           "the_flat_on_bed_envelope_mm": [
             158.0,
             144.0,
-            40.407
+            42.178
           ],
           "the_flat_on_bed_fits": true,
           "the_name": "fixed_cover_upper_panel_06",
           "the_own_extents_mm": [
             158.0,
-            40.407,
+            42.178,
             144.0
           ],
-          "the_radial_mm": 40.407,
+          "the_radial_mm": 42.178,
           "the_solids": 1,
           "the_tangential_mm": 158.0
         }
@@ -977,6 +977,7 @@
       ]
     }
   },
+  "the_control_fired": true,
   "the_n_checks": 44,
   "the_n_failures": 0,
   "the_negative_control_compound_fits": false,
@@ -998,7 +999,7 @@
     {
       "the_check": "the fixed_cover_lower_panel_01 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1012,21 +1013,21 @@
     {
       "the_check": "the fixed_cover_lower_panel_02 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_02 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "158.00 x 144.00 x 40.41 mm",
+      "the_got": "158.00 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_lower_panel_03 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1040,21 +1041,21 @@
     {
       "the_check": "the fixed_cover_lower_panel_04 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_04 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "158.00 x 144.00 x 40.41 mm",
+      "the_got": "158.00 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_lower_panel_05 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1068,14 +1069,14 @@
     {
       "the_check": "the fixed_cover_lower_panel_06 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_06 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "158.00 x 144.00 x 40.41 mm",
+      "the_got": "158.00 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1096,7 +1097,7 @@
     {
       "the_check": "the fixed_cover_lower_panel_01 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "177.55 x 156.00 x 9.86 mm",
+      "the_got": "177.55 x 156.00 x 12.36 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1110,21 +1111,21 @@
     {
       "the_check": "the fixed_cover_lower_panel_02 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "177.55 x 156.00 x 9.86 mm",
+      "the_got": "177.55 x 156.00 x 12.36 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_02 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "169.55 x 144.00 x 40.41 mm",
+      "the_got": "169.55 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_lower_panel_03 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "177.55 x 156.00 x 9.86 mm",
+      "the_got": "177.55 x 156.00 x 12.36 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1138,21 +1139,21 @@
     {
       "the_check": "the fixed_cover_lower_panel_04 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "177.55 x 156.00 x 9.86 mm",
+      "the_got": "177.55 x 156.00 x 12.36 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_04 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "169.55 x 144.00 x 40.41 mm",
+      "the_got": "169.55 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_lower_panel_05 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "177.55 x 156.00 x 9.86 mm",
+      "the_got": "177.55 x 156.00 x 12.36 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1166,14 +1167,14 @@
     {
       "the_check": "the fixed_cover_lower_panel_06 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "177.55 x 156.00 x 9.86 mm",
+      "the_got": "177.55 x 156.00 x 12.36 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_06 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "169.55 x 144.00 x 40.41 mm",
+      "the_got": "169.55 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1194,7 +1195,7 @@
     {
       "the_check": "the fixed_cover_lower_panel_01 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1208,21 +1209,21 @@
     {
       "the_check": "the fixed_cover_lower_panel_02 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_02 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "158.00 x 144.00 x 40.41 mm",
+      "the_got": "158.00 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_lower_panel_03 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1236,21 +1237,21 @@
     {
       "the_check": "the fixed_cover_lower_panel_04 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_04 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "158.00 x 144.00 x 40.41 mm",
+      "the_got": "158.00 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_lower_panel_05 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
@@ -1264,14 +1265,14 @@
     {
       "the_check": "the fixed_cover_lower_panel_06 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "166.00 x 156.00 x 9.86 mm",
+      "the_got": "166.00 x 156.00 x 14.86 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },
     {
       "the_check": "the fixed_cover_upper_panel_06 fits the bed, laid flat",
       "the_expect": "the flat-on-bed envelope is within the usable bed ['240.0', '240.0', '240.0']",
-      "the_got": "158.00 x 144.00 x 40.41 mm",
+      "the_got": "158.00 x 144.00 x 42.18 mm",
       "the_how": "the threshold 240",
       "the_pass": true
     },

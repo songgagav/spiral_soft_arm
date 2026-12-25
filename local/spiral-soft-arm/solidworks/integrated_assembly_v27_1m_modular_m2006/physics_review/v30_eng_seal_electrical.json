@@ -1,0 +1,268 @@
+{
+ "the_sealing": {
+  "the_flood_rows": [
+   {
+    "the_case": "as built, with the pitch envelopes",
+    "the_state": "as_built",
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_l": 0.0009,
+    "the_pockets": 5,
+    "the_sealed": false
+   },
+   {
+    "the_case": "as built, with the pitch envelopes",
+    "the_state": "with_the_kit",
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_l": 5.1313,
+    "the_pockets": 24,
+    "the_sealed": true
+   },
+   {
+    "the_case": "as built, without them",
+    "the_state": "as_built",
+    "the_bay_reaches_the_sea": true,
+    "the_bay_is_trapped": false,
+    "the_chamber_reaches_the_sea": true,
+    "the_chamber_is_trapped": false,
+    "the_trapped_l": 0.0009,
+    "the_pockets": 5,
+    "the_sealed": false
+   },
+   {
+    "the_case": "as built, without them",
+    "the_state": "with_the_kit",
+    "the_bay_reaches_the_sea": false,
+    "the_bay_is_trapped": true,
+    "the_chamber_reaches_the_sea": false,
+    "the_chamber_is_trapped": true,
+    "the_trapped_l": 5.1293,
+    "the_pockets": 21,
+    "the_sealed": true
+   }
+  ],
+  "the_fit_rows": [
+   {
+    "the_item": "the lip seal's bore must be inside the shaft's journal",
+    "the_measured": 4.98,
+    "the_expected": 5.0,
+    "the_ok": true,
+    "the_note": "the lip seals on the r 5.0 journal, downstream of the gear"
+   },
+   {
+    "the_item": "the lip seal must be held by the sleeve",
+    "the_measured": 8.05,
+    "the_expected": 8.02,
+    "the_ok": true,
+    "the_note": "the lip's OD is the sleeve's ID, so the sleeve presses on it"
+   },
+   {
+    "the_item": "the sleeve must be pressed into the support post",
+    "the_measured": 11.2,
+    "the_expected": 11.1,
+    "the_ok": true,
+    "the_note": "0.1 mm of interference on the post: the sleeve is the static half of the seal, and the cartridge closes over its top"
+   },
+   {
+    "the_item": "the cartridge must be pressed into the top plate",
+    "the_measured": 13.5,
+    "the_expected": null,
+    "the_ok": true,
+    "the_note": "the cartridge's OD 13.5 goes into the plate's r 13.3 bore with 0.2 mm of interference"
+   },
+   {
+    "the_item": "the cartridge must bear on the gear's cone as a contact seal",
+    "the_measured": 12.45,
+    "the_expected": 12.5,
+    "the_ok": true,
+    "the_note": "0.05 mm of interference on the cone: the only place a static part touches something that turns"
+   }
+  ],
+  "the_proof": {
+   "the_working_depth_m": 5.0,
+   "the_working_gauge_kpa": 49.5,
+   "the_working_mpa": 0.0495,
+   "the_trp000100_rating_mpa": 0.5,
+   "the_trp000100_margin": 10.1,
+   "the_s316l_yield_mpa": 170.0,
+   "the_cartridge_wall_mm": 1.05,
+   "the_cartridge_radial_pressure_mpa": 0.331,
+   "the_note": "the cartridge is 316L, so the steel is never the limit; the binding rating is the TRP000100's 0.5 MPa, and the working pressure at 5 m is 49.5 kPa, a margin of 10.1x"
+  },
+  "the_eighth_leak": "SUPERSEDED (2026-12-10). The electronics canister's OD (r 68) and the motor chamber's inner wall's ID (r 68.5) do leave a 0.5 mm annular gap down the whole height of the machine, but the gap reaches NEITHER dry volume: the bay is inside the canister's own wall (r 63..68) and the motor chamber is outside the inner shell (r 68.5..72), and the G1 motor-port gland block seals the three port windows through BOTH walls. Measured on the boolean free space with the kit on, the annulus is a trapped 0.184 L pocket from z -8 to -65.5, solid from -65.5 to -87, and open sea water below -87. The design needs NO eighth part; what remains is a wetted channel against the canister's outer face, which is a corrosion and condensation consideration, not a flood. See v30_eng_eighth_leak.py.",
+  "the_shaft_passage_finding": "there is no hole in the top plate: the free radius around each shaft is 15.5 mm at every height, so the sleeve+seal is the closure of the chamber's roof, and the ceiling's bore (r 12.5) is line to line with the gear's OD",
+  "the_ok": true
+ },
+ "the_electrical": {
+  "the_architecture_checks": 19,
+  "the_bay_checks": 12,
+  "the_failed": [],
+  "the_negative_controls": 14,
+  "the_negative_failed": [],
+  "the_modules": [
+   {
+    "the_module": "M3508 P19 (x3, with the C620)",
+    "the_voltage_v": 24.0,
+    "the_nominal": "3 N*m continuous, 24 V",
+    "the_current_a": 10.0,
+    "the_current_kind": "rated, per motor",
+    "the_total_a": 30.0,
+    "the_power_w": 720.0,
+    "the_fed_by": "the motor bus",
+    "the_source_of_the_motor_bus": "the shore",
+    "the_the_motor_bus_note": "*** THE HOLDING POINT OF THE ARM IS 1.31 A TOTAL, NOT 30 A. The rated point is a SHORE-POWER-ONLY capability. ***",
+    "the_source_can_carry_it": false,
+    "the_why_not": "the shore cable (5 m, 4 mm^2) drops 1.31 V at 30 A, so the cable -- not the supply -- is the binding constraint. The battery cannot carry it at all."
+   },
+   {
+    "the_module": "C620 ESC (x3)",
+    "the_voltage_v": 24.0,
+    "the_nominal": "24 V, CAN or PWM, 20 A continuous",
+    "the_current_a": 20.0,
+    "the_current_kind": "the ESC's own limit, per ESC",
+    "the_total_a": 60.0,
+    "the_power_w": 1440.0,
+    "the_fed_by": "the motor bus, through F1/F2/F3",
+    "the_source_of_the_motor_bus": "the shore",
+    "the_the_motor_bus_note": "the ESC's limit is above the motor's, so the MOTOR is the binding constraint (10 A), not the ESC (20 A)",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the ESC is fine; the arm's holding demand is 0.44 A per ESC."
+   },
+   {
+    "the_module": "the buck-boost (24 V, 15 A)",
+    "the_voltage_v": 24.0,
+    "the_input_v": [
+     9.0,
+     35.0
+    ],
+    "the_nominal": "9-35 V in, 24 V out, 15 A",
+    "the_current_a": 15.0,
+    "the_current_kind": "the module's own rating",
+    "the_power_w": 360.0,
+    "the_fed_by": "the OR node",
+    "the_source_of_the_motor_bus": "the OR node (shore or pack)",
+    "the_the_motor_bus_note": "*** THIS MODULE SERVES THE LOGIC BUS ONLY. *** The motor bus is a different bus.",
+    "the_source_can_carry_it": true,
+    "the_why_not": "*** THE 15 A RATING IS ON THE BOOST's INPUT, i.e. THE PACK's SIDE. *** The pack draws 2.68 A at the holding point (the bus's 34.95 W through the boost's 88% efficiency at 14.8 V), so the margin is 5.6x. *** The bus's own demand is 1.46 A, and that is a DIFFERENT number. ***"
+   },
+   {
+    "the_module": "the 24->5 V buck",
+    "the_voltage_v": 5.0,
+    "the_input_v": [
+     5.0,
+     35.0
+    ],
+    "the_nominal": "42x24x5 mm, input 5-35 V, 20 A rated",
+    "the_current_a": 20.0,
+    "the_current_kind": "the module's own rating",
+    "the_total_a": 0.5,
+    "the_power_w": 2.5,
+    "the_fed_by": "the logic bus (24 V)",
+    "the_source_of_the_motor_bus": "the buck-boost",
+    "the_the_motor_bus_note": "*** THE CONTROLLER'S 5 V RAIL IS THE ONLY 5 V LOAD IN THE MACHINE. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the RoboMaster C board's 5 V rail carries the MCU, the IMU, the magnetometer and the CAN transceivers: well under 0.5 A."
+   },
+   {
+    "the_module": "the RoboMaster C board",
+    "the_voltage_v": 24.0,
+    "the_input_range_v": [
+     8.0,
+     28.0
+    ],
+    "the_nominal": "STM32F407IGT6, 60x41x16 mm, 38 g",
+    "the_current_a": 0.01,
+    "the_current_kind": "the standby current at 24 V",
+    "the_total_a": 0.15,
+    "the_power_w": 3.5,
+    "the_fed_by": "the logic bus (24 V) DIRECTLY",
+    "the_source_of_the_motor_bus": "the logic bus",
+    "the_the_motor_bus_note": "*** IT ACCEPTS 8-28 V, SO IT DOES NOT NEED A 5 V RAIL AT ALL. The 24->5 V buck is for the SENSORS and any 5 V peripherals only. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "24 V is inside the board's 8-28 V range."
+   },
+   {
+    "the_module": "the PD1002 (the CHARGE-AND-DISCHARGE board)",
+    "the_voltage_v": 16.8,
+    "the_input_v": [
+     9.0,
+     35.0
+    ],
+    "the_nominal": "4S 16.8 V CC/CV, USB-C PD in",
+    "the_current_a": 4.0,
+    "the_current_kind": "the pack's charge current",
+    "the_total_a": 4.0,
+    "the_power_w": 67.2,
+    "the_fed_by": "the shore 24 V AND the M12 Type-C PD -- TWO INDEPENDENT INPUTS, and the Type-C is NOT fed from the 24 V rail",
+    "the_source_of_the_motor_bus": "the shore / PD",
+    "the_the_motor_bus_note": "*** IT IS A CHARGE-AND-DISCHARGE BOARD, SO IT CAN CHARGE THE PACK WHILE IT ALSO SUPPLIES THE LOAD -- THE USER's EXPLICIT REQUIREMENT. *** *** AND ITS OUTPUT FEEDS THE PACK ONLY; THE BUS IS NEVER FED FROM IT. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the charge path is entirely separate from the bus; there is no path from the bus back to the pack except through the BMS's charge port."
+   },
+   {
+    "the_module": "the 4S40A BMS",
+    "the_voltage_v": 16.8,
+    "the_nominal": "4S40A, 16.8 V-40 V",
+    "the_current_a": 40.0,
+    "the_current_kind": "the protection's rating",
+    "the_total_a": 2.7,
+    "the_power_w": 0.0,
+    "the_fed_by": "the pack (the cells)",
+    "the_source_of_the_motor_bus": "the cells",
+    "the_the_motor_bus_note": "it passes the pack's power to F_BAT and to D2",
+    "the_source_can_carry_it": true,
+    "the_why_not": "the pack's discharge is 2.68 A at the holding point; 40 A is a 14.9x margin."
+   },
+   {
+    "the_module": "the dual-channel ideal diode module",
+    "the_voltage_v": 24.0,
+    "the_nominal": "24.5x16x10 mm, 20 g, ONE module with TWO dies (the user's candidate, 2026-11-27)",
+    "the_current_a": 30.0,
+    "the_current_kind": "the required rating, PER CHANNEL",
+    "the_total_a": 30.0,
+    "the_power_w": 0.1,
+    "the_fed_by": "the shore (D1) and the pack (D2)",
+    "the_source_of_the_motor_bus": "n/a -- they ARE the sources",
+    "the_the_motor_bus_note": "*** THE DROP IS THE WHOLE POINT: < 5 mV at 15 A. A Schottky at 15 A drops 0.5 V = 7.5 W, which is a heat source in a SEALED bay. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "*** THE SELECTION IS MADE, AND THE TWO CHANNELS ARE NOT INTERCHANGEABLE: D1 carries up to 30 A (the motor bus) and D2 at most the pack's 2.68 A. *** THE REMAINING GAPS ARE THE DEVICE's DATA, NOT THE ARCHITECTURE: whether the 30 A is per channel or the module's total (if total, the part does not work), the Vf curve at 15 A and 30 A, the thermal resistance to the case, and the M3508's stall current for the 150 A @ 0.5 ms SOA. ***"
+   },
+   {
+    "the_module": "the switching capacitor",
+    "the_voltage_v": 35.0,
+    "the_nominal": "2200 uF / 35 V low-ESR, electrolytic",
+    "the_current_a": 0.0,
+    "the_current_kind": "n/a -- it is a reservoir",
+    "the_total_a": 0.0,
+    "the_power_w": 0.0,
+    "the_fed_by": "the OR node",
+    "the_source_of_the_motor_bus": "the OR node",
+    "the_the_motor_bus_note": "*** IT GIVES THE NODE A 9.89 ms TRANSITION, WHICH IS INSIDE THE 20 ms START-UP SPEC. ***",
+    "the_source_can_carry_it": true,
+    "the_why_not": "*** IT MUST BE 35 V, NEVER 16 V: the node reaches 24.0 V with the shore present. ***"
+   }
+  ],
+  "the_summary": {
+   "the_logic_bus_demand_w": 34.95,
+   "the_logic_bus_demand_i": 1.46,
+   "the_motor_bus_demand_at_holding_w": 9.9,
+   "the_motor_bus_demand_at_rated_w": 720.0,
+   "the_two_buses_are_separate": true,
+   "the_why_separate": "*** THE WHOLE POINT. *** If the motor bus and the logic bus were ONE bus, the battery's buck-boost would have to carry 30 A, and the 15 A module could not -- even with the shore present. Splitting them by VOLTAGE rather than by POWER makes the battery's job small and the shore's job big, and each source is used for what it is good at."
+  },
+  "the_nodes": 7,
+  "the_edges": 11,
+  "the_sources": 3,
+  "the_reached": 10,
+  "the_unreachable": [],
+  "the_ok": true
+ },
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}

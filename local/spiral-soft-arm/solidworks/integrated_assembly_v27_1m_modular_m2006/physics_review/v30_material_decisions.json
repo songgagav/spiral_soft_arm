@@ -1,0 +1,85 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_materials": {
+    "the_fixed_base": "printed, TPU 95A or PA",
+    "the_fixed_base_density_g_per_cm3": 1.21,
+    "the_motor_chamber_wall": "printed, PETG",
+    "the_motor_chamber_wall_density_g_per_cm3": 1.27,
+    "the_motor_chamber_wall_why": "it is the wet/dry boundary, it is the part that fails first, and its failure is silent -- the machine floods and the arm stops; TPU 95A absorbs water and goes soft",
+    "the_machined_parts": "only the parts that cannot be bought and cannot be printed: the shafts, the bearings' seats, the spools, the bevel gears, the cross pins and the screws",
+    "the_decided_on": "2026-12-14",
+    "the_decided_by": "the user",
+    "the_rule": "3D printing for everything that can be printed; CNC only for the parts that cannot be bought and cannot be printed; anything else comes back to the user"
+  },
+  "the_rows": [
+    {
+      "the_part": "the input shaft (the motor socket and the stepped shaft)",
+      "the_contract": "input_shaft_material_candidate",
+      "the_says": "CNC 316L stainless steel",
+      "the_why": "the D-flat's socket holds the M3508's 10 mm shaft, and the same shaft carries two 6900 bearings whose inner race is a press fit and whose outer race takes the radial clearance; a printed shaft would be soft, would not hold the flat, and would not be round enough for a bearing seat",
+      "the_alternative": "buy it: a 10 mm shaft with a D-flat is a stock item"
+    },
+    {
+      "the_part": "the output support cartridge (the 6900 seat and the seal seat)",
+      "the_contract": "output_support_cartridge_material_candidate",
+      "the_says": "CNC 316L or aluminum sleeve; bearing and seal seat fits require post-machining",
+      "the_why": "the seal's bore is 22.0 H8 and the bearing's outer seat is 22.02 with 0.05 radial clearance; a printed bore cannot be held to H8 and would crush the bearing's outer race",
+      "the_alternative": "buy the bearing and machine a sleeve from bar stock"
+    },
+    {
+      "the_part": "the fixed shaft (the wet spool's shaft)",
+      "the_contract": "fixed_shaft_material_candidate",
+      "the_says": "316L stainless steel; polished seal journal",
+      "the_why": "the seal's journal is 10.0 h11 and it runs against an NBR lip under pressure; a printed journal would leak and would wear",
+      "the_alternative": "buy it: a 10 mm polished shaft is a stock item"
+    },
+    {
+      "the_part": "the motor chamber's wall (the wet/dry boundary)",
+      "the_contract": "chamber_inner_radius_mm 138.0, chamber_outer_radius_mm 142.0",
+      "the_says": "the wall is 4 mm thick and it is the boundary between the sea and the dry bay",
+      "the_why": "this was the one place where a printed wall was a question, not a decision: a 4 mm printed wall holds water if it is printed well, but it is the part that fails first, and its failure is silent -- the machine floods and the arm stops",
+      "the_alternative": "print it in PA rather than TPU, or make it in two printed shells with an O-ring between them, or leave the wall alone",
+      "the_decided": "printed, PETG",
+      "the_decided_on": "2026-12-15",
+      "the_decided_by": "the user",
+      "the_needs_the_user": false
+    },
+    {
+      "the_part": "the pressure seal (Trelleborg Stefa TRP000100, NBR)",
+      "the_contract": "pressure_seal_candidate",
+      "the_says": "Trelleborg Stefa TRP000100, NBR, 0.5 MPa",
+      "the_why": "this one is bought, not made: a NBR lip against a 10.0 h11 journal is a moulded rubber part and printing it would be worse in every way",
+      "the_alternative": "buy it -- it is a catalogue part",
+      "the_needs_the_user": false
+    },
+    {
+      "the_part": "the bevel gears",
+      "the_contract": "bevel_gear_envelope_radius_mm 16.51",
+      "the_says": "the pod's envelope is 38 mm radial",
+      "the_why": "a 90 degree bevel gear's pitch cone must be accurate and its teeth must not chip; a printed gear at this size is a candidate for the first experiment but not for the machine",
+      "the_alternative": "buy a 1:1 or 1:1.5 miter gear pair in the 16.5 mm envelope -- they are catalogue items",
+      "the_decided": "BUY IT -- KHK SM1.25-25H x 2 per drive, 6 in all",
+      "the_decided_on": "2026-12-15",
+      "the_decided_by": "the user (buy it if it can be bought)",
+      "the_needs_the_user": false
+    },
+    {
+      "the_part": "the O-rings for the printed kit's seams",
+      "the_contract": "the sealing kit",
+      "the_says": "the kit's arcs are printed, and their seams carry a groove",
+      "the_why": "the kit is printed, and a printed part cannot seal on a metal face; the seam's own O-ring must be a real elastomer",
+      "the_alternative": "buy it -- an O-ring is a catalogue part",
+      "the_needs_the_user": false
+    }
+  ],
+  "the_needs_the_user": [],
+  "the_decided": {
+    "the motor chamber's wall (the wet/dry boundary)": "printed, PETG",
+    "the bevel gears": "BUY IT -- KHK SM1.25-25H x 2 per drive, 6 in all"
+  },
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

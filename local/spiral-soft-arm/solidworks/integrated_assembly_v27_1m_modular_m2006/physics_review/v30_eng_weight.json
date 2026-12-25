@@ -1,0 +1,779 @@
+{
+ "the_drum_mass_g": 1389.4,
+ "the_core_mass_g": 124.3,
+ "the_total_mass_g": 1513.7,
+ "the_buoyancy_fraction": 0.6152,
+ "the_allow_mpa": 17.5,
+ "the_in_air": {
+  "the_rows": [
+   {
+    "the_joint": 0,
+    "the_x_mm": 2.78,
+    "the_weight_moment_nmm": 0.0,
+    "the_cable_moment_nmm": 5.8,
+    "the_total_moment_nmm": 5.8,
+    "the_core_r_mm": 0.7937,
+    "the_stress_mpa": 14.782
+   },
+   {
+    "the_joint": 1,
+    "the_x_mm": 6.12,
+    "the_weight_moment_nmm": 0.0,
+    "the_cable_moment_nmm": 6.7,
+    "the_total_moment_nmm": 6.7,
+    "the_core_r_mm": 0.89937,
+    "the_stress_mpa": 11.767
+   },
+   {
+    "the_joint": 2,
+    "the_x_mm": 9.75,
+    "the_weight_moment_nmm": 0.1,
+    "the_cable_moment_nmm": 7.8,
+    "the_total_moment_nmm": 7.9,
+    "the_core_r_mm": 0.89937,
+    "the_stress_mpa": 13.754
+   },
+   {
+    "the_joint": 3,
+    "the_x_mm": 13.68,
+    "the_weight_moment_nmm": 0.1,
+    "the_cable_moment_nmm": 8.9,
+    "the_total_moment_nmm": 9.0,
+    "the_core_r_mm": 1.00014,
+    "the_stress_mpa": 11.474
+   },
+   {
+    "the_joint": 4,
+    "the_x_mm": 17.94,
+    "the_weight_moment_nmm": 0.2,
+    "the_cable_moment_nmm": 10.3,
+    "the_total_moment_nmm": 10.5,
+    "the_core_r_mm": 1.00014,
+    "the_stress_mpa": 13.363
+   },
+   {
+    "the_joint": 5,
+    "the_x_mm": 22.56,
+    "the_weight_moment_nmm": 0.3,
+    "the_cable_moment_nmm": 11.9,
+    "the_total_moment_nmm": 12.2,
+    "the_core_r_mm": 1.09669,
+    "the_stress_mpa": 11.794
+   },
+   {
+    "the_joint": 6,
+    "the_x_mm": 27.57,
+    "the_weight_moment_nmm": 0.5,
+    "the_cable_moment_nmm": 13.7,
+    "the_total_moment_nmm": 14.2,
+    "the_core_r_mm": 1.18962,
+    "the_stress_mpa": 10.723
+   },
+   {
+    "the_joint": 7,
+    "the_x_mm": 32.99,
+    "the_weight_moment_nmm": 0.7,
+    "the_cable_moment_nmm": 15.8,
+    "the_total_moment_nmm": 16.5,
+    "the_core_r_mm": 1.18962,
+    "the_stress_mpa": 12.473
+   },
+   {
+    "the_joint": 8,
+    "the_x_mm": 38.87,
+    "the_weight_moment_nmm": 1.0,
+    "the_cable_moment_nmm": 18.3,
+    "the_total_moment_nmm": 19.3,
+    "the_core_r_mm": 1.27976,
+    "the_stress_mpa": 11.708
+   },
+   {
+    "the_joint": 9,
+    "the_x_mm": 45.23,
+    "the_weight_moment_nmm": 1.3,
+    "the_cable_moment_nmm": 21.1,
+    "the_total_moment_nmm": 22.4,
+    "the_core_r_mm": 1.36715,
+    "the_stress_mpa": 11.178
+   },
+   {
+    "the_joint": 10,
+    "the_x_mm": 52.12,
+    "the_weight_moment_nmm": 1.8,
+    "the_cable_moment_nmm": 24.3,
+    "the_total_moment_nmm": 26.1,
+    "the_core_r_mm": 1.45231,
+    "the_stress_mpa": 10.848
+   },
+   {
+    "the_joint": 11,
+    "the_x_mm": 59.58,
+    "the_weight_moment_nmm": 2.4,
+    "the_cable_moment_nmm": 28.1,
+    "the_total_moment_nmm": 30.5,
+    "the_core_r_mm": 1.53555,
+    "the_stress_mpa": 10.722
+   },
+   {
+    "the_joint": 12,
+    "the_x_mm": 67.66,
+    "the_weight_moment_nmm": 3.1,
+    "the_cable_moment_nmm": 32.5,
+    "the_total_moment_nmm": 35.6,
+    "the_core_r_mm": 1.61709,
+    "the_stress_mpa": 10.731
+   },
+   {
+    "the_joint": 13,
+    "the_x_mm": 76.4,
+    "the_weight_moment_nmm": 4.1,
+    "the_cable_moment_nmm": 37.5,
+    "the_total_moment_nmm": 41.6,
+    "the_core_r_mm": 1.697,
+    "the_stress_mpa": 10.835
+   },
+   {
+    "the_joint": 14,
+    "the_x_mm": 85.86,
+    "the_weight_moment_nmm": 5.3,
+    "the_cable_moment_nmm": 43.3,
+    "the_total_moment_nmm": 48.6,
+    "the_core_r_mm": 1.77531,
+    "the_stress_mpa": 11.055
+   },
+   {
+    "the_joint": 15,
+    "the_x_mm": 96.1,
+    "the_weight_moment_nmm": 6.8,
+    "the_cable_moment_nmm": 50.1,
+    "the_total_moment_nmm": 56.9,
+    "the_core_r_mm": 1.92842,
+    "the_stress_mpa": 10.1
+   },
+   {
+    "the_joint": 16,
+    "the_x_mm": 107.17,
+    "the_weight_moment_nmm": 8.7,
+    "the_cable_moment_nmm": 57.9,
+    "the_total_moment_nmm": 66.6,
+    "the_core_r_mm": 2.00331,
+    "the_stress_mpa": 10.546
+   },
+   {
+    "the_joint": 17,
+    "the_x_mm": 119.16,
+    "the_weight_moment_nmm": 11.1,
+    "the_cable_moment_nmm": 67.0,
+    "the_total_moment_nmm": 78.1,
+    "the_core_r_mm": 2.14998,
+    "the_stress_mpa": 10.005
+   },
+   {
+    "the_joint": 18,
+    "the_x_mm": 132.12,
+    "the_weight_moment_nmm": 14.1,
+    "the_cable_moment_nmm": 77.6,
+    "the_total_moment_nmm": 91.7,
+    "the_core_r_mm": 2.29295,
+    "the_stress_mpa": 9.688
+   },
+   {
+    "the_joint": 19,
+    "the_x_mm": 146.14,
+    "the_weight_moment_nmm": 18.0,
+    "the_cable_moment_nmm": 89.9,
+    "the_total_moment_nmm": 107.9,
+    "the_core_r_mm": 2.36332,
+    "the_stress_mpa": 10.407
+   },
+   {
+    "the_joint": 20,
+    "the_x_mm": 161.31,
+    "the_weight_moment_nmm": 22.9,
+    "the_cable_moment_nmm": 104.1,
+    "the_total_moment_nmm": 127.0,
+    "the_core_r_mm": 2.50184,
+    "the_stress_mpa": 10.325
+   },
+   {
+    "the_joint": 21,
+    "the_x_mm": 177.72,
+    "the_weight_moment_nmm": 29.1,
+    "the_cable_moment_nmm": 120.7,
+    "the_total_moment_nmm": 149.8,
+    "the_core_r_mm": 2.70485,
+    "the_stress_mpa": 9.641
+   },
+   {
+    "the_joint": 22,
+    "the_x_mm": 195.46,
+    "the_weight_moment_nmm": 37.1,
+    "the_cable_moment_nmm": 139.9,
+    "the_total_moment_nmm": 177.0,
+    "the_core_r_mm": 2.83746,
+    "the_stress_mpa": 9.868
+   },
+   {
+    "the_joint": 23,
+    "the_x_mm": 214.65,
+    "the_weight_moment_nmm": 47.6,
+    "the_cable_moment_nmm": 162.4,
+    "the_total_moment_nmm": 210.0,
+    "the_core_r_mm": 3.03219,
+    "the_stress_mpa": 9.591
+   },
+   {
+    "the_joint": 24,
+    "the_x_mm": 235.4,
+    "the_weight_moment_nmm": 61.5,
+    "the_cable_moment_nmm": 188.5,
+    "the_total_moment_nmm": 250.0,
+    "the_core_r_mm": 3.15987,
+    "the_stress_mpa": 10.088
+   },
+   {
+    "the_joint": 25,
+    "the_x_mm": 257.84,
+    "the_weight_moment_nmm": 79.6,
+    "the_cable_moment_nmm": 219.1,
+    "the_total_moment_nmm": 298.7,
+    "the_core_r_mm": 3.34835,
+    "the_stress_mpa": 10.131
+   },
+   {
+    "the_joint": 26,
+    "the_x_mm": 282.1,
+    "the_weight_moment_nmm": 103.0,
+    "the_cable_moment_nmm": 254.7,
+    "the_total_moment_nmm": 357.7,
+    "the_core_r_mm": 3.59465,
+    "the_stress_mpa": 9.806
+   },
+   {
+    "the_joint": 27,
+    "the_x_mm": 308.33,
+    "the_weight_moment_nmm": 133.4,
+    "the_cable_moment_nmm": 296.3,
+    "the_total_moment_nmm": 429.7,
+    "the_core_r_mm": 3.77608,
+    "the_stress_mpa": 10.161
+   },
+   {
+    "the_joint": 28,
+    "the_x_mm": 336.7,
+    "the_weight_moment_nmm": 173.0,
+    "the_cable_moment_nmm": 345.1,
+    "the_total_moment_nmm": 518.1,
+    "the_core_r_mm": 4.014,
+    "the_stress_mpa": 10.2
+   },
+   {
+    "the_joint": 29,
+    "the_x_mm": 367.36,
+    "the_weight_moment_nmm": 224.9,
+    "the_cable_moment_nmm": 402.1,
+    "the_total_moment_nmm": 627.0,
+    "the_core_r_mm": 4.24778,
+    "the_stress_mpa": 10.416
+   },
+   {
+    "the_joint": 30,
+    "the_x_mm": 400.51,
+    "the_weight_moment_nmm": 293.3,
+    "the_cable_moment_nmm": 469.0,
+    "the_total_moment_nmm": 762.3,
+    "the_core_r_mm": 4.5349,
+    "the_stress_mpa": 10.407
+   },
+   {
+    "the_joint": 31,
+    "the_x_mm": 436.35,
+    "the_weight_moment_nmm": 385.0,
+    "the_cable_moment_nmm": 547.4,
+    "the_total_moment_nmm": 932.4,
+    "the_core_r_mm": 4.76121,
+    "the_stress_mpa": 10.999
+   },
+   {
+    "the_joint": 32,
+    "the_x_mm": 475.09,
+    "the_weight_moment_nmm": 511.5,
+    "the_cable_moment_nmm": 639.7,
+    "the_total_moment_nmm": 1151.2,
+    "the_core_r_mm": 5.09532,
+    "the_stress_mpa": 11.08
+   },
+   {
+    "the_joint": 33,
+    "the_x_mm": 516.98,
+    "the_weight_moment_nmm": 676.1,
+    "the_cable_moment_nmm": 748.1,
+    "the_total_moment_nmm": 1424.2,
+    "the_core_r_mm": 5.36963,
+    "the_stress_mpa": 11.713
+   },
+   {
+    "the_joint": 34,
+    "the_x_mm": 562.25,
+    "the_weight_moment_nmm": 877.4,
+    "the_cable_moment_nmm": 875.9,
+    "the_total_moment_nmm": 1753.3,
+    "the_core_r_mm": 5.69412,
+    "the_stress_mpa": 12.092
+   },
+   {
+    "the_joint": 35,
+    "the_x_mm": 611.19,
+    "the_weight_moment_nmm": 1124.8,
+    "the_cable_moment_nmm": 1026.6,
+    "the_total_moment_nmm": 2151.4,
+    "the_core_r_mm": 6.06719,
+    "the_stress_mpa": 12.265
+   },
+   {
+    "the_joint": 36,
+    "the_x_mm": 664.09,
+    "the_weight_moment_nmm": 1434.3,
+    "the_cable_moment_nmm": 1204.6,
+    "the_total_moment_nmm": 2638.9,
+    "the_core_r_mm": 6.43504,
+    "the_stress_mpa": 12.609
+   },
+   {
+    "the_joint": 37,
+    "the_x_mm": 721.27,
+    "the_weight_moment_nmm": 1843.1,
+    "the_cable_moment_nmm": 1415.0,
+    "the_total_moment_nmm": 3258.1,
+    "the_core_r_mm": 6.79812,
+    "the_stress_mpa": 13.204
+   },
+   {
+    "the_joint": 38,
+    "the_x_mm": 783.08,
+    "the_weight_moment_nmm": 2373.3,
+    "the_cable_moment_nmm": 1664.2,
+    "the_total_moment_nmm": 4037.5,
+    "the_core_r_mm": 7.25918,
+    "the_stress_mpa": 13.439
+   },
+   {
+    "the_joint": 39,
+    "the_x_mm": 849.88,
+    "the_weight_moment_nmm": 3029.7,
+    "the_cable_moment_nmm": 1959.8,
+    "the_total_moment_nmm": 4989.5,
+    "the_core_r_mm": 7.71419,
+    "the_stress_mpa": 13.839
+   },
+   {
+    "the_joint": 40,
+    "the_x_mm": 922.09,
+    "the_weight_moment_nmm": 3891.9,
+    "the_cable_moment_nmm": 2310.8,
+    "the_total_moment_nmm": 6202.7,
+    "the_core_r_mm": 8.16393,
+    "the_stress_mpa": 14.514
+   }
+  ],
+  "the_worst": {
+   "the_joint": 0,
+   "the_x_mm": 2.78,
+   "the_weight_moment_nmm": 0.0,
+   "the_cable_moment_nmm": 5.8,
+   "the_total_moment_nmm": 5.8,
+   "the_core_r_mm": 0.7937,
+   "the_stress_mpa": 14.782
+  },
+  "the_margin": 1.184
+ },
+ "the_underwater": {
+  "the_rows": [
+   {
+    "the_joint": 0,
+    "the_x_mm": 2.78,
+    "the_weight_moment_nmm": 0.0,
+    "the_cable_moment_nmm": 5.8,
+    "the_total_moment_nmm": 5.8,
+    "the_core_r_mm": 0.7937,
+    "the_stress_mpa": 14.775
+   },
+   {
+    "the_joint": 1,
+    "the_x_mm": 6.12,
+    "the_weight_moment_nmm": 0.0,
+    "the_cable_moment_nmm": 6.7,
+    "the_total_moment_nmm": 6.7,
+    "the_core_r_mm": 0.89937,
+    "the_stress_mpa": 11.742
+   },
+   {
+    "the_joint": 2,
+    "the_x_mm": 9.75,
+    "the_weight_moment_nmm": 0.0,
+    "the_cable_moment_nmm": 7.8,
+    "the_total_moment_nmm": 7.8,
+    "the_core_r_mm": 0.89937,
+    "the_stress_mpa": 13.691
+   },
+   {
+    "the_joint": 3,
+    "the_x_mm": 13.68,
+    "the_weight_moment_nmm": 0.0,
+    "the_cable_moment_nmm": 8.9,
+    "the_total_moment_nmm": 8.9,
+    "the_core_r_mm": 1.00014,
+    "the_stress_mpa": 11.384
+   },
+   {
+    "the_joint": 4,
+    "the_x_mm": 17.94,
+    "the_weight_moment_nmm": 0.1,
+    "the_cable_moment_nmm": 10.3,
+    "the_total_moment_nmm": 10.4,
+    "the_core_r_mm": 1.00014,
+    "the_stress_mpa": 13.207
+   },
+   {
+    "the_joint": 5,
+    "the_x_mm": 22.56,
+    "the_weight_moment_nmm": 0.1,
+    "the_cable_moment_nmm": 11.9,
+    "the_total_moment_nmm": 12.0,
+    "the_core_r_mm": 1.09669,
+    "the_stress_mpa": 11.605
+   },
+   {
+    "the_joint": 6,
+    "the_x_mm": 27.57,
+    "the_weight_moment_nmm": 0.2,
+    "the_cable_moment_nmm": 13.7,
+    "the_total_moment_nmm": 13.9,
+    "the_core_r_mm": 1.18962,
+    "the_stress_mpa": 10.501
+   },
+   {
+    "the_joint": 7,
+    "the_x_mm": 32.99,
+    "the_weight_moment_nmm": 0.3,
+    "the_cable_moment_nmm": 15.8,
+    "the_total_moment_nmm": 16.1,
+    "the_core_r_mm": 1.18962,
+    "the_stress_mpa": 12.151
+   },
+   {
+    "the_joint": 8,
+    "the_x_mm": 38.87,
+    "the_weight_moment_nmm": 0.4,
+    "the_cable_moment_nmm": 18.3,
+    "the_total_moment_nmm": 18.7,
+    "the_core_r_mm": 1.27976,
+    "the_stress_mpa": 11.344
+   },
+   {
+    "the_joint": 9,
+    "the_x_mm": 45.23,
+    "the_weight_moment_nmm": 0.5,
+    "the_cable_moment_nmm": 21.1,
+    "the_total_moment_nmm": 21.6,
+    "the_core_r_mm": 1.36715,
+    "the_stress_mpa": 10.769
+   },
+   {
+    "the_joint": 10,
+    "the_x_mm": 52.12,
+    "the_weight_moment_nmm": 0.7,
+    "the_cable_moment_nmm": 24.3,
+    "the_total_moment_nmm": 25.0,
+    "the_core_r_mm": 1.45231,
+    "the_stress_mpa": 10.388
+   },
+   {
+    "the_joint": 11,
+    "the_x_mm": 59.58,
+    "the_weight_moment_nmm": 0.9,
+    "the_cable_moment_nmm": 28.1,
+    "the_total_moment_nmm": 29.0,
+    "the_core_r_mm": 1.53555,
+    "the_stress_mpa": 10.205
+   },
+   {
+    "the_joint": 12,
+    "the_x_mm": 67.66,
+    "the_weight_moment_nmm": 1.2,
+    "the_cable_moment_nmm": 32.5,
+    "the_total_moment_nmm": 33.7,
+    "the_core_r_mm": 1.61709,
+    "the_stress_mpa": 10.149
+   },
+   {
+    "the_joint": 13,
+    "the_x_mm": 76.4,
+    "the_weight_moment_nmm": 1.6,
+    "the_cable_moment_nmm": 37.5,
+    "the_total_moment_nmm": 39.1,
+    "the_core_r_mm": 1.697,
+    "the_stress_mpa": 10.18
+   },
+   {
+    "the_joint": 14,
+    "the_x_mm": 85.86,
+    "the_weight_moment_nmm": 2.0,
+    "the_cable_moment_nmm": 43.3,
+    "the_total_moment_nmm": 45.3,
+    "the_core_r_mm": 1.77531,
+    "the_stress_mpa": 10.316
+   },
+   {
+    "the_joint": 15,
+    "the_x_mm": 96.1,
+    "the_weight_moment_nmm": 2.6,
+    "the_cable_moment_nmm": 50.1,
+    "the_total_moment_nmm": 52.7,
+    "the_core_r_mm": 1.92842,
+    "the_stress_mpa": 9.359
+   },
+   {
+    "the_joint": 16,
+    "the_x_mm": 107.17,
+    "the_weight_moment_nmm": 3.3,
+    "the_cable_moment_nmm": 57.9,
+    "the_total_moment_nmm": 61.2,
+    "the_core_r_mm": 2.00331,
+    "the_stress_mpa": 9.699
+   },
+   {
+    "the_joint": 17,
+    "the_x_mm": 119.16,
+    "the_weight_moment_nmm": 4.3,
+    "the_cable_moment_nmm": 67.0,
+    "the_total_moment_nmm": 71.3,
+    "the_core_r_mm": 2.14998,
+    "the_stress_mpa": 9.131
+   },
+   {
+    "the_joint": 18,
+    "the_x_mm": 132.12,
+    "the_weight_moment_nmm": 5.4,
+    "the_cable_moment_nmm": 77.6,
+    "the_total_moment_nmm": 83.0,
+    "the_core_r_mm": 2.29295,
+    "the_stress_mpa": 8.77
+   },
+   {
+    "the_joint": 19,
+    "the_x_mm": 146.14,
+    "the_weight_moment_nmm": 6.9,
+    "the_cable_moment_nmm": 89.9,
+    "the_total_moment_nmm": 96.8,
+    "the_core_r_mm": 2.36332,
+    "the_stress_mpa": 9.339
+   },
+   {
+    "the_joint": 20,
+    "the_x_mm": 161.31,
+    "the_weight_moment_nmm": 8.8,
+    "the_cable_moment_nmm": 104.1,
+    "the_total_moment_nmm": 112.9,
+    "the_core_r_mm": 2.50184,
+    "the_stress_mpa": 9.18
+   },
+   {
+    "the_joint": 21,
+    "the_x_mm": 177.72,
+    "the_weight_moment_nmm": 11.2,
+    "the_cable_moment_nmm": 120.7,
+    "the_total_moment_nmm": 131.9,
+    "the_core_r_mm": 2.70485,
+    "the_stress_mpa": 8.487
+   },
+   {
+    "the_joint": 22,
+    "the_x_mm": 195.46,
+    "the_weight_moment_nmm": 14.3,
+    "the_cable_moment_nmm": 139.9,
+    "the_total_moment_nmm": 154.2,
+    "the_core_r_mm": 2.83746,
+    "the_stress_mpa": 8.594
+   },
+   {
+    "the_joint": 23,
+    "the_x_mm": 214.65,
+    "the_weight_moment_nmm": 18.3,
+    "the_cable_moment_nmm": 162.4,
+    "the_total_moment_nmm": 180.7,
+    "the_core_r_mm": 3.03219,
+    "the_stress_mpa": 8.253
+   },
+   {
+    "the_joint": 24,
+    "the_x_mm": 235.4,
+    "the_weight_moment_nmm": 23.7,
+    "the_cable_moment_nmm": 188.5,
+    "the_total_moment_nmm": 212.2,
+    "the_core_r_mm": 3.15987,
+    "the_stress_mpa": 8.562
+   },
+   {
+    "the_joint": 25,
+    "the_x_mm": 257.84,
+    "the_weight_moment_nmm": 30.6,
+    "the_cable_moment_nmm": 219.1,
+    "the_total_moment_nmm": 249.7,
+    "the_core_r_mm": 3.34835,
+    "the_stress_mpa": 8.47
+   },
+   {
+    "the_joint": 26,
+    "the_x_mm": 282.1,
+    "the_weight_moment_nmm": 39.6,
+    "the_cable_moment_nmm": 254.7,
+    "the_total_moment_nmm": 294.3,
+    "the_core_r_mm": 3.59465,
+    "the_stress_mpa": 8.068
+   },
+   {
+    "the_joint": 27,
+    "the_x_mm": 308.33,
+    "the_weight_moment_nmm": 51.3,
+    "the_cable_moment_nmm": 296.3,
+    "the_total_moment_nmm": 347.6,
+    "the_core_r_mm": 3.77608,
+    "the_stress_mpa": 8.22
+   },
+   {
+    "the_joint": 28,
+    "the_x_mm": 336.7,
+    "the_weight_moment_nmm": 66.6,
+    "the_cable_moment_nmm": 345.1,
+    "the_total_moment_nmm": 411.7,
+    "the_core_r_mm": 4.014,
+    "the_stress_mpa": 8.104
+   },
+   {
+    "the_joint": 29,
+    "the_x_mm": 367.36,
+    "the_weight_moment_nmm": 86.5,
+    "the_cable_moment_nmm": 402.1,
+    "the_total_moment_nmm": 488.6,
+    "the_core_r_mm": 4.24778,
+    "the_stress_mpa": 8.117
+   },
+   {
+    "the_joint": 30,
+    "the_x_mm": 400.51,
+    "the_weight_moment_nmm": 112.8,
+    "the_cable_moment_nmm": 469.0,
+    "the_total_moment_nmm": 581.8,
+    "the_core_r_mm": 4.5349,
+    "the_stress_mpa": 7.944
+   },
+   {
+    "the_joint": 31,
+    "the_x_mm": 436.35,
+    "the_weight_moment_nmm": 148.1,
+    "the_cable_moment_nmm": 547.4,
+    "the_total_moment_nmm": 695.5,
+    "the_core_r_mm": 4.76121,
+    "the_stress_mpa": 8.205
+   },
+   {
+    "the_joint": 32,
+    "the_x_mm": 475.09,
+    "the_weight_moment_nmm": 196.8,
+    "the_cable_moment_nmm": 639.7,
+    "the_total_moment_nmm": 836.5,
+    "the_core_r_mm": 5.09532,
+    "the_stress_mpa": 8.051
+   },
+   {
+    "the_joint": 33,
+    "the_x_mm": 516.98,
+    "the_weight_moment_nmm": 260.2,
+    "the_cable_moment_nmm": 748.1,
+    "the_total_moment_nmm": 1008.3,
+    "the_core_r_mm": 5.36963,
+    "the_stress_mpa": 8.292
+   },
+   {
+    "the_joint": 34,
+    "the_x_mm": 562.25,
+    "the_weight_moment_nmm": 337.6,
+    "the_cable_moment_nmm": 875.9,
+    "the_total_moment_nmm": 1213.5,
+    "the_core_r_mm": 5.69412,
+    "the_stress_mpa": 8.369
+   },
+   {
+    "the_joint": 35,
+    "the_x_mm": 611.19,
+    "the_weight_moment_nmm": 432.8,
+    "the_cable_moment_nmm": 1026.6,
+    "the_total_moment_nmm": 1459.4,
+    "the_core_r_mm": 6.06719,
+    "the_stress_mpa": 8.32
+   },
+   {
+    "the_joint": 36,
+    "the_x_mm": 664.09,
+    "the_weight_moment_nmm": 551.9,
+    "the_cable_moment_nmm": 1204.6,
+    "the_total_moment_nmm": 1756.5,
+    "the_core_r_mm": 6.43504,
+    "the_stress_mpa": 8.393
+   },
+   {
+    "the_joint": 37,
+    "the_x_mm": 721.27,
+    "the_weight_moment_nmm": 709.2,
+    "the_cable_moment_nmm": 1415.0,
+    "the_total_moment_nmm": 2124.2,
+    "the_core_r_mm": 6.79812,
+    "the_stress_mpa": 8.609
+   },
+   {
+    "the_joint": 38,
+    "the_x_mm": 783.08,
+    "the_weight_moment_nmm": 913.2,
+    "the_cable_moment_nmm": 1664.2,
+    "the_total_moment_nmm": 2577.4,
+    "the_core_r_mm": 7.25918,
+    "the_stress_mpa": 8.579
+   },
+   {
+    "the_joint": 39,
+    "the_x_mm": 849.88,
+    "the_weight_moment_nmm": 1165.8,
+    "the_cable_moment_nmm": 1959.8,
+    "the_total_moment_nmm": 3125.6,
+    "the_core_r_mm": 7.71419,
+    "the_stress_mpa": 8.669
+   },
+   {
+    "the_joint": 40,
+    "the_x_mm": 922.09,
+    "the_weight_moment_nmm": 1497.5,
+    "the_cable_moment_nmm": 2310.8,
+    "the_total_moment_nmm": 3808.3,
+    "the_core_r_mm": 8.16393,
+    "the_stress_mpa": 8.911
+   }
+  ],
+  "the_worst": {
+   "the_joint": 0,
+   "the_x_mm": 2.78,
+   "the_weight_moment_nmm": 0.0,
+   "the_cable_moment_nmm": 5.8,
+   "the_total_moment_nmm": 5.8,
+   "the_core_r_mm": 0.7937,
+   "the_stress_mpa": 14.775
+  },
+  "the_margin": 1.184
+ },
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_verdict_ok": true,
+ "the_ok": true,
+ "the_control_ok": true,
+ "the_control_is_the_verdict": false
+}

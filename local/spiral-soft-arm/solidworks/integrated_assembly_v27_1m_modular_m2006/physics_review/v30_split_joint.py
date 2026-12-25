@@ -141,7 +141,16 @@ def _the_spans(shape: cq.Shape, z0: float, z1: float) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    contract = mct.load_contract()
+    # *** AND **THE **v30's **OWN **CONTRACT** *** **-- **THE **CHAMBER
+    # *** **WALL **IS **AT **r 138…142 **INSTEAD **OF **r 128…132**, *** **THE
+    # *** **FASTENER's **TANGENT **OFFSET **IS **±25 mm **INSTEAD **OF
+    # *** **±35 mm**, *** **AND **THE **MIDDLE **TWO **FASTENER **ROWS **ARE
+    # *** **CARRIED **BY **THE **WALL** *** **-- **AND **A **CHECK **THAT
+    # *** **BUILDS **ITS **GEOMETRY **FROM **THE **DEFAULT **CONTRACT **IS
+    # *** **MEASURING **A **MACHINE **THAT **DOES **NOT **SHIP** *** **-- **SEE
+    # *** [[a-check-that-measures-zero-positions-is-not-a-check]] *** *** *** *** ***.
+    import v30_machine_contract as vmc
+    contract = mct.load_contract(overlay=vmc.the_v30_machine_contract())
     cover = root_cover.build_root_cover(contract)
     cfg = contract.integration["root_cover"]
     rows = [float(value) for value in cfg["fastener_row_z_centers_mm"]]

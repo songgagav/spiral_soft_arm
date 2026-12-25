@@ -1,0 +1,102 @@
+{
+  "the_budget_case_B_net_g": 1419.2549909219233,
+  "the_results": {
+    "v27": {
+      "the_as_built_submerged_union_L": 6.3285,
+      "the_sealed_submerged_union_L": 6.9396,
+      "the_as_built_trapped_L": 0.0009,
+      "the_sealed_trapped_L": 5.2574,
+      "the_kit_union_L": 0.7983,
+      "the_kit_sum_of_parts_L": 0.8447,
+      "the_kit_manifest_L": 0.8447,
+      "the_kit_overlap_with_the_machine_L": 0.2074,
+      "the_kit_union_growth_L": 0.611,
+      "the_kit_true_intersection_L": 0.1873,
+      "the_kit_material_outside_the_machine_L": 0.611,
+      "the_kit_mass_g": 4796.5,
+      "the_kit_density_g_per_cm3": 7.85,
+      "the_kit_material": "316L stainless steel",
+      "the_kit_mass_from_the_union_g": 6266.6,
+      "the_kit_mass_from_the_sum_less_overlap_g": 5002.9,
+      "the_identity_gap_L": 0.020098
+    },
+    "v30_m3508": {
+      "the_as_built_submerged_union_L": 6.687,
+      "the_sealed_submerged_union_L": 7.4207,
+      "the_as_built_trapped_L": 0.0028,
+      "the_sealed_trapped_L": 6.0556,
+      "the_kit_union_L": 0.9332,
+      "the_kit_sum_of_parts_L": 0.998,
+      "the_kit_manifest_L": 0.998,
+      "the_kit_overlap_with_the_machine_L": 0.2203,
+      "the_kit_union_growth_L": 0.7338,
+      "the_kit_true_intersection_L": 0.1994,
+      "the_kit_material_outside_the_machine_L": 0.7338,
+      "the_kit_mass_g": 887.9,
+      "the_kit_density_g_per_cm3": 1.21,
+      "the_kit_material": "TPU 95A, 3D printed",
+      "the_kit_mass_from_the_union_g": 1129.1,
+      "the_kit_mass_from_the_sum_less_overlap_g": 941.0,
+      "the_identity_gap_L": 0.020932
+    },
+    "short": {
+      "the_as_built_submerged_union_L": 4.9011,
+      "the_sealed_submerged_union_L": 5.5121,
+      "the_as_built_trapped_L": 0.0009,
+      "the_sealed_trapped_L": 5.2574,
+      "the_kit_union_L": 0.7983,
+      "the_kit_sum_of_parts_L": 0.8447,
+      "the_kit_manifest_L": 0.8447,
+      "the_kit_overlap_with_the_machine_L": 0.2074,
+      "the_kit_union_growth_L": 0.611,
+      "the_kit_true_intersection_L": 0.1873,
+      "the_kit_material_outside_the_machine_L": 0.611,
+      "the_kit_mass_g": 4796.5,
+      "the_kit_density_g_per_cm3": 7.85,
+      "the_kit_material": "316L stainless steel",
+      "the_kit_mass_from_the_union_g": 6266.6,
+      "the_kit_mass_from_the_sum_less_overlap_g": 5002.9,
+      "the_identity_gap_L": 0.020098
+    }
+  },
+  "the_corrections": {
+    "v27": {
+      "the_kit_mass_g": 4796.5,
+      "the_material_delta_l": 0.6111,
+      "the_air_captured_l": 5.2565,
+      "the_displacement_delta_l": 5.8676,
+      "the_buoyancy_added_g": 6014.3,
+      "the_net_correction_g": -1217.8,
+      "the_dry_after_g": 12269.9,
+      "the_displaced_after_l": 11.7741,
+      "the_net_after_g": 201.5,
+      "the_net_after_n": 1.98
+    },
+    "v30_m3508": {
+      "the_kit_mass_g": 887.9,
+      "the_material_delta_l": 0.7337,
+      "the_air_captured_l": 6.0528,
+      "the_displacement_delta_l": 6.7865,
+      "the_buoyancy_added_g": 6956.2,
+      "the_net_correction_g": -6068.3,
+      "the_dry_after_g": 8361.3,
+      "the_displaced_after_l": 12.693,
+      "the_net_after_g": -4649.0,
+      "the_net_after_n": -45.59
+    },
+    "short": {
+      "the_kit_mass_g": 4796.5,
+      "the_material_delta_l": 0.611,
+      "the_air_captured_l": 5.2565,
+      "the_displacement_delta_l": 5.8675,
+      "the_buoyancy_added_g": 6014.2,
+      "the_net_correction_g": -1217.7,
+      "the_dry_after_g": 12269.9,
+      "the_displaced_after_l": 11.774,
+      "the_net_after_g": 201.6,
+      "the_net_after_n": 1.98
+    }
+  },
+  "the_ballast_band_g": 305.9,
+  "the_control_ok": true
+}

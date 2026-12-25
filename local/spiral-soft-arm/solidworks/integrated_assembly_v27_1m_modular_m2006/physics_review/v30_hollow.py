@@ -65,8 +65,6 @@ import json
 import math
 import sys
 from pathlib import Path
-import v30_fresh as vfresh  # *** A STALE ARTEFACT IS A WRONG ANSWER THAT LOOKS RIGHT ***
-
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
@@ -74,6 +72,16 @@ except Exception:
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
+
+# *** AND **THE **IMPORT **COMES **AFTER **THE **PATH**, *** **FOR **THE
+# *** **SAME **REASON **AS **EVERYWHERE **ELSE**: *** **AN **INTERPRETER
+# *** **LOADS **CODE **FROM **THE **SCRIPT's **DIRECTORY **AND **THE
+# *** **CURRENT **DIRECTORY**, *** **AND **UNDER **`-I`** **NEITHER **IS
+# *** **ON **THE **PATH**, *** **SO **AN **IMPORT **BEFORE **THE
+# *** **`sys.path`** **LINE **CANNOT **FIND **A **SIBLING** *** *** *** *** ***.
+import v30_fresh as vfresh  # *** A STALE ARTEFACT IS A WRONG ANSWER THAT LOOKS RIGHT ***
 
 OUT = HERE / "_v30_hollow.json"
 

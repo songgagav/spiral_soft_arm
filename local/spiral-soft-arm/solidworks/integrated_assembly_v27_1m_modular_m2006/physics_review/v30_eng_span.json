@@ -1,0 +1,473 @@
+{
+ "the_rows": [
+  {
+   "the_unit": 0,
+   "the_x_mm": 1.45,
+   "the_length_mm": 2.644,
+   "the_bore_mm": 0.8353,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 1,
+   "the_x_mm": 4.68,
+   "the_length_mm": 2.881,
+   "the_bore_mm": 0.883,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 2,
+   "the_x_mm": 8.18,
+   "the_length_mm": 3.138,
+   "the_bore_mm": 0.9336,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 3,
+   "the_x_mm": 11.97,
+   "the_length_mm": 3.416,
+   "the_bore_mm": 0.9869,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 4,
+   "the_x_mm": 16.08,
+   "the_length_mm": 3.718,
+   "the_bore_mm": 1.0434,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 5,
+   "the_x_mm": 20.54,
+   "the_length_mm": 4.044,
+   "the_bore_mm": 1.1031,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 6,
+   "the_x_mm": 25.37,
+   "the_length_mm": 4.397,
+   "the_bore_mm": 1.1662,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 7,
+   "the_x_mm": 30.6,
+   "the_length_mm": 4.78,
+   "the_bore_mm": 1.2329,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 8,
+   "the_x_mm": 36.27,
+   "the_length_mm": 5.195,
+   "the_bore_mm": 1.3035,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 9,
+   "the_x_mm": 42.41,
+   "the_length_mm": 5.643,
+   "the_bore_mm": 1.3782,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 10,
+   "the_x_mm": 49.06,
+   "the_length_mm": 6.129,
+   "the_bore_mm": 1.4572,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 11,
+   "the_x_mm": 56.26,
+   "the_length_mm": 6.655,
+   "the_bore_mm": 1.5408,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 12,
+   "the_x_mm": 64.05,
+   "the_length_mm": 7.225,
+   "the_bore_mm": 1.6293,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 13,
+   "the_x_mm": 72.48,
+   "the_length_mm": 7.841,
+   "the_bore_mm": 1.723,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 14,
+   "the_x_mm": 81.61,
+   "the_length_mm": 8.508,
+   "the_bore_mm": 1.8221,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 15,
+   "the_x_mm": 91.48,
+   "the_length_mm": 9.231,
+   "the_bore_mm": 1.9272,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 16,
+   "the_x_mm": 102.17,
+   "the_length_mm": 10.012,
+   "the_bore_mm": 2.0384,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 17,
+   "the_x_mm": 113.73,
+   "the_length_mm": 10.858,
+   "the_bore_mm": 2.1562,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 18,
+   "the_x_mm": 126.23,
+   "the_length_mm": 11.774,
+   "the_bore_mm": 2.281,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 19,
+   "the_x_mm": 139.76,
+   "the_length_mm": 12.764,
+   "the_bore_mm": 2.4134,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 20,
+   "the_x_mm": 154.39,
+   "the_length_mm": 13.836,
+   "the_bore_mm": 2.5536,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 21,
+   "the_x_mm": 170.22,
+   "the_length_mm": 14.996,
+   "the_bore_mm": 2.7023,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 22,
+   "the_x_mm": 187.34,
+   "the_length_mm": 16.252,
+   "the_bore_mm": 2.8601,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 23,
+   "the_x_mm": 205.85,
+   "the_length_mm": 17.61,
+   "the_bore_mm": 3.0275,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 24,
+   "the_x_mm": 225.86,
+   "the_length_mm": 19.079,
+   "the_bore_mm": 3.2051,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 25,
+   "the_x_mm": 247.5,
+   "the_length_mm": 20.669,
+   "the_bore_mm": 3.3936,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 26,
+   "the_x_mm": 270.91,
+   "the_length_mm": 22.388,
+   "the_bore_mm": 3.5938,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 27,
+   "the_x_mm": 296.21,
+   "the_length_mm": 24.249,
+   "the_bore_mm": 3.8065,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 28,
+   "the_x_mm": 323.56,
+   "the_length_mm": 26.261,
+   "the_bore_mm": 4.0326,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 29,
+   "the_x_mm": 353.14,
+   "the_length_mm": 28.438,
+   "the_bore_mm": 4.2728,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 30,
+   "the_x_mm": 385.11,
+   "the_length_mm": 30.792,
+   "the_bore_mm": 4.5284,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 31,
+   "the_x_mm": 419.68,
+   "the_length_mm": 33.339,
+   "the_bore_mm": 4.8002,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 32,
+   "the_x_mm": 457.05,
+   "the_length_mm": 36.093,
+   "the_bore_mm": 5.0895,
+   "the_span_mm": null,
+   "the_span_start_mm": null,
+   "the_span_end_mm": null,
+   "the_hollow": false
+  },
+  {
+   "the_unit": 33,
+   "the_x_mm": 497.44,
+   "the_length_mm": 39.072,
+   "the_bore_mm": 5.3976,
+   "the_span_mm": 24.556,
+   "the_span_start_mm": 481.079,
+   "the_span_end_mm": 505.635,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 34,
+   "the_x_mm": 541.1,
+   "the_length_mm": 42.293,
+   "the_bore_mm": 5.7257,
+   "the_span_mm": 26.535,
+   "the_span_start_mm": 523.404,
+   "the_span_end_mm": 549.938,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 35,
+   "the_x_mm": 588.3,
+   "the_length_mm": 45.777,
+   "the_bore_mm": 6.0753,
+   "the_span_mm": 28.673,
+   "the_span_start_mm": 569.153,
+   "the_span_end_mm": 597.827,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 36,
+   "the_x_mm": 639.32,
+   "the_length_mm": 49.544,
+   "the_bore_mm": 6.4481,
+   "the_span_mm": 30.984,
+   "the_span_start_mm": 618.604,
+   "the_span_end_mm": 649.589,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 37,
+   "the_x_mm": 694.46,
+   "the_length_mm": 53.618,
+   "the_bore_mm": 6.8456,
+   "the_span_mm": 33.482,
+   "the_span_start_mm": 672.056,
+   "the_span_end_mm": 705.537,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 38,
+   "the_x_mm": 754.07,
+   "the_length_mm": 58.024,
+   "the_bore_mm": 7.2699,
+   "the_span_mm": 36.18,
+   "the_span_start_mm": 729.829,
+   "the_span_end_mm": 766.01,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 39,
+   "the_x_mm": 818.49,
+   "the_length_mm": 62.787,
+   "the_bore_mm": 7.7227,
+   "the_span_mm": 41.684,
+   "the_span_start_mm": 789.686,
+   "the_span_end_mm": 831.37,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 40,
+   "the_x_mm": 888.12,
+   "the_length_mm": 67.938,
+   "the_bore_mm": 8.2064,
+   "the_span_mm": 55.092,
+   "the_span_start_mm": 856.96,
+   "the_span_end_mm": 912.052,
+   "the_hollow": true
+  },
+  {
+   "the_unit": 41,
+   "the_x_mm": 963.38,
+   "the_length_mm": 73.505,
+   "the_bore_mm": 8.7231,
+   "the_span_mm": 59.579,
+   "the_span_start_mm": 929.67,
+   "the_span_end_mm": 989.248,
+   "the_hollow": true
+  }
+ ],
+ "the_hollow": [
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "the_solid": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "the_control_fired": true,
+ "the_problems": [],
+ "the_control_ok": true
+}

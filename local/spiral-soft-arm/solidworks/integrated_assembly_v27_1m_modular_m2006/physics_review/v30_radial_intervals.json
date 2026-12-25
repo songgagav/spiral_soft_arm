@@ -3,7 +3,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_01",
-      "the_azimuth_deg": 16.0,
+      "the_azimuth_deg": 20.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister"
@@ -12,7 +12,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_01",
-      "the_azimuth_deg": 44.0,
+      "the_azimuth_deg": 39.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister"
@@ -21,7 +21,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_02",
-      "the_azimuth_deg": 76.0,
+      "the_azimuth_deg": 80.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -32,7 +32,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_02",
-      "the_azimuth_deg": 104.0,
+      "the_azimuth_deg": 99.4,
       "the_in_band": [
         "removable_motor_02",
         "fixed_common_motor_chamber",
@@ -44,10 +44,11 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_03",
-      "the_azimuth_deg": 136.0,
+      "the_azimuth_deg": 140.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
+        "v24_21700_cell_3",
         "v24_21700_cell_4",
         "v24_4S_cell_carrier"
       ]
@@ -55,7 +56,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_03",
-      "the_azimuth_deg": 164.0,
+      "the_azimuth_deg": 159.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -67,7 +68,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_04",
-      "the_azimuth_deg": -164.0,
+      "the_azimuth_deg": -159.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -79,11 +80,12 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_04",
-      "the_azimuth_deg": -136.0,
+      "the_azimuth_deg": -140.6,
       "the_in_band": [
         "removable_motor_03",
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
+        "v24_21700_cell_1",
         "v24_21700_cell_2",
         "v24_4S_cell_carrier"
       ]
@@ -91,7 +93,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_05",
-      "the_azimuth_deg": -104.0,
+      "the_azimuth_deg": -99.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -102,7 +104,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_05",
-      "the_azimuth_deg": -76.0,
+      "the_azimuth_deg": -80.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -113,7 +115,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_06",
-      "the_azimuth_deg": -44.0,
+      "the_azimuth_deg": -39.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister"
@@ -122,7 +124,7 @@
     {
       "the_row_z_mm": -84.0,
       "the_panel": "fixed_cover_lower_panel_06",
-      "the_azimuth_deg": -16.0,
+      "the_azimuth_deg": -20.6,
       "the_in_band": [
         "removable_motor_01",
         "fixed_common_motor_chamber",
@@ -132,7 +134,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_01",
-      "the_azimuth_deg": 16.0,
+      "the_azimuth_deg": 20.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister"
@@ -141,7 +143,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_01",
-      "the_azimuth_deg": 44.0,
+      "the_azimuth_deg": 39.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister"
@@ -150,7 +152,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_02",
-      "the_azimuth_deg": 76.0,
+      "the_azimuth_deg": 80.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -161,7 +163,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_02",
-      "the_azimuth_deg": 104.0,
+      "the_azimuth_deg": 99.4,
       "the_in_band": [
         "removable_motor_02",
         "fixed_common_motor_chamber",
@@ -173,10 +175,11 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_03",
-      "the_azimuth_deg": 136.0,
+      "the_azimuth_deg": 140.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
+        "v24_21700_cell_3",
         "v24_21700_cell_4",
         "v24_4S_cell_carrier"
       ]
@@ -184,7 +187,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_03",
-      "the_azimuth_deg": 164.0,
+      "the_azimuth_deg": 159.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -196,7 +199,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_04",
-      "the_azimuth_deg": -164.0,
+      "the_azimuth_deg": -159.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -208,11 +211,12 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_04",
-      "the_azimuth_deg": -136.0,
+      "the_azimuth_deg": -140.6,
       "the_in_band": [
         "removable_motor_03",
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
+        "v24_21700_cell_1",
         "v24_21700_cell_2",
         "v24_4S_cell_carrier"
       ]
@@ -220,7 +224,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_05",
-      "the_azimuth_deg": -104.0,
+      "the_azimuth_deg": -99.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -231,7 +235,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_05",
-      "the_azimuth_deg": -76.0,
+      "the_azimuth_deg": -80.6,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister",
@@ -242,7 +246,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_06",
-      "the_azimuth_deg": -44.0,
+      "the_azimuth_deg": -39.4,
       "the_in_band": [
         "fixed_common_motor_chamber",
         "v24_central_electronics_canister"
@@ -251,7 +255,7 @@
     {
       "the_row_z_mm": -76.0,
       "the_panel": "fixed_cover_upper_panel_06",
-      "the_azimuth_deg": -16.0,
+      "the_azimuth_deg": -20.6,
       "the_in_band": [
         "removable_motor_01",
         "fixed_common_motor_chamber",

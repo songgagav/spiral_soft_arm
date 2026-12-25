@@ -4,15 +4,15 @@
       "the_panel": "fixed_cover_lower_panel_01",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        142.087,
-        41.619,
+        145.747,
+        55.279,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -20,15 +20,15 @@
       "the_panel": "fixed_cover_lower_panel_01",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        107.087,
-        102.241,
+        120.747,
+        98.581,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -36,15 +36,15 @@
       "the_panel": "fixed_cover_lower_panel_02",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        35.0,
-        143.86,
+        25.0,
+        153.86,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -52,15 +52,15 @@
       "the_panel": "fixed_cover_lower_panel_02",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        -35.0,
-        143.86,
+        -25.0,
+        153.86,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -68,15 +68,15 @@
       "the_panel": "fixed_cover_lower_panel_03",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        -107.087,
-        102.241,
+        -120.747,
+        98.581,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -84,15 +84,15 @@
       "the_panel": "fixed_cover_lower_panel_03",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        -142.087,
-        41.619,
+        -145.747,
+        55.279,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -100,15 +100,15 @@
       "the_panel": "fixed_cover_lower_panel_04",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        -142.087,
-        -41.619,
+        -145.747,
+        -55.279,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -116,15 +116,15 @@
       "the_panel": "fixed_cover_lower_panel_04",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        -107.087,
-        -102.241,
+        -120.747,
+        -98.581,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -132,15 +132,15 @@
       "the_panel": "fixed_cover_lower_panel_05",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        -35.0,
-        -143.86,
+        -25.0,
+        -153.86,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -148,15 +148,15 @@
       "the_panel": "fixed_cover_lower_panel_05",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        35.0,
-        -143.86,
+        25.0,
+        -153.86,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -164,15 +164,15 @@
       "the_panel": "fixed_cover_lower_panel_06",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        107.087,
-        -102.241,
+        120.747,
+        -98.581,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -180,15 +180,207 @@
       "the_panel": "fixed_cover_lower_panel_06",
       "the_row_z_mm": -232.0,
       "the_axis_point": [
-        142.087,
-        -41.619,
+        145.747,
+        -55.279,
         -232.0
       ],
-      "the_axis_r_mm": 148.06,
-      "the_panel_inner_r_mm": 135.0,
+      "the_axis_r_mm": 155.88,
+      "the_panel_inner_r_mm": 142.95,
       "the_nearest_r": 75.0,
       "the_nearest_name": "v25_bottom_lid_with_M28_recess",
-      "the_gap_mm": 60.0,
+      "the_gap_mm": 67.95,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        117.617,
+        39.039,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_01",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        92.617,
+        82.34,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        25.0,
+        121.379,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_02",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        -25.0,
+        121.379,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        -92.617,
+        82.34,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_03",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        -117.617,
+        39.039,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        -117.617,
+        -39.039,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_04",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        -92.617,
+        -82.34,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        -25.0,
+        -121.379,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_05",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        25.0,
+        -121.379,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        92.617,
+        -82.34,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
+      "the_reachable": false,
+      "the_boss_depth_mm": 6.5
+    },
+    {
+      "the_panel": "fixed_cover_upper_panel_06",
+      "the_row_z_mm": 60.0,
+      "the_axis_point": [
+        117.617,
+        -39.039,
+        61.749
+      ],
+      "the_axis_r_mm": 123.93,
+      "the_panel_inner_r_mm": 114.45,
+      "the_nearest_r": 55.63,
+      "the_nearest_name": "arm_module_arm_segment_01",
+      "the_gap_mm": 58.83,
       "the_reachable": false,
       "the_boss_depth_mm": 6.5
     },
@@ -196,577 +388,385 @@
       "the_panel": "fixed_cover_lower_panel_01",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        139.087,
-        39.887,
+        142.747,
+        53.547,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_01",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        104.087,
-        100.509,
+        117.747,
+        96.849,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_02",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        35.0,
-        140.396,
+        25.0,
+        150.396,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_02",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        -35.0,
-        140.396,
+        -25.0,
+        150.396,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_03",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        -104.087,
-        100.509,
+        -117.747,
+        96.849,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_03",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        -139.087,
-        39.887,
+        -142.747,
+        53.547,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_04",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        -139.087,
-        -39.887,
+        -142.747,
+        -53.547,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_04",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        -104.087,
-        -100.509,
+        -117.747,
+        -96.849,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_05",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        -35.0,
-        -140.396,
+        -25.0,
+        -150.396,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_05",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        35.0,
-        -140.396,
+        25.0,
+        -150.396,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_06",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        104.087,
-        -100.509,
+        117.747,
+        -96.849,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_lower_panel_06",
       "the_row_z_mm": -84.0,
       "the_axis_point": [
-        139.087,
-        -39.887,
+        142.747,
+        -53.547,
         -84.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_01",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        139.087,
-        39.887,
+        142.747,
+        53.547,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_01",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        104.087,
-        100.509,
+        117.747,
+        96.849,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_02",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        35.0,
-        140.396,
+        25.0,
+        150.396,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_02",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        -35.0,
-        140.396,
+        -25.0,
+        150.396,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_03",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        -104.087,
-        100.509,
+        -117.747,
+        96.849,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_03",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        -139.087,
-        39.887,
+        -142.747,
+        53.547,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_04",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        -139.087,
-        -39.887,
+        -142.747,
+        -53.547,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_04",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        -104.087,
-        -100.509,
+        -117.747,
+        -96.849,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_05",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        -35.0,
-        -140.396,
+        -25.0,
+        -150.396,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_05",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        35.0,
-        -140.396,
+        25.0,
+        -150.396,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_06",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        104.087,
-        -100.509,
+        117.747,
+        -96.849,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
+      "the_boss_depth_mm": null
     },
     {
       "the_panel": "fixed_cover_upper_panel_06",
       "the_row_z_mm": -76.0,
       "the_axis_point": [
-        139.087,
-        -39.887,
+        142.747,
+        -53.547,
         -76.0
       ],
-      "the_axis_r_mm": 144.69,
-      "the_panel_inner_r_mm": 132.57,
-      "the_nearest_r": 132.0,
+      "the_axis_r_mm": 152.46,
+      "the_panel_inner_r_mm": 145.15,
+      "the_nearest_r": 142.0,
       "the_nearest_name": "fixed_common_motor_chamber",
-      "the_gap_mm": 0.57,
+      "the_gap_mm": 3.15,
       "the_reachable": true,
-      "the_boss_depth_mm": 5.0
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_01",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        113.957,
-        25.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_01",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        78.957,
-        86.0,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_02",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        35.0,
-        111.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_02",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        -35.0,
-        111.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_03",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        -78.957,
-        86.0,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_03",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        -113.957,
-        25.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_04",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        -113.957,
-        -25.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_04",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        -78.957,
-        -86.0,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_05",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        -35.0,
-        -111.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_05",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        35.0,
-        -111.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_06",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        78.957,
-        -86.0,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
-    },
-    {
-      "the_panel": "fixed_cover_upper_panel_06",
-      "the_row_z_mm": 60.0,
-      "the_axis_point": [
-        113.957,
-        -25.379,
-        61.749
-      ],
-      "the_axis_r_mm": 116.75,
-      "the_panel_inner_r_mm": 107.32,
-      "the_nearest_r": 55.63,
-      "the_nearest_name": "arm_module_arm_segment_01",
-      "the_gap_mm": 51.69,
-      "the_reachable": false,
-      "the_boss_depth_mm": 6.5
+      "the_boss_depth_mm": null
     }
   ],
   "the_n_positions": 48,
@@ -776,5 +776,14 @@
   "the_unreachable": 24,
   "the_count_ok": true,
   "the_control_ok": true,
-  "the_reach_mm": 12.0
+  "the_reach_mm": 12.0,
+  "the_verdict_control_ok": true,
+  "the_control_nut_mm": 7.5,
+  "the_problems": [],
+  "the_notes": [
+    "the row at z -232.0: 12 of 12 fastener positions have machine structure 68.0..68.0 mm behind them -- there is no mating thread there, and that is BY DESIGN (the seat boss and its nut close the hole)",
+    "the row at z +60.0: 12 of 12 fastener positions have machine structure 58.8..58.8 mm behind them -- there is no mating thread there, and that is BY DESIGN (the seat boss and its nut close the hole)"
+  ],
+  "the_ok": true,
+  "the_n_problems": 0
 }

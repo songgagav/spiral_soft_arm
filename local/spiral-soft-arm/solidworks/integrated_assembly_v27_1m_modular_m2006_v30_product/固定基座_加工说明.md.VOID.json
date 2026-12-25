@@ -1,0 +1,8 @@
+{
+  "the_artefact": "固定基座_加工说明.md",
+  "the_status": "VOID",
+  "the_voided_on": "2026-12-15",
+  "the_why": "THE USER DECIDED ON 2026-12-14 THAT THE FIXED BASE IS A 3D PRINTED PART, SO THERE IS NO MACHINE SHOP AND NO MACHINING NOTE. THE NOTE IS NOW 固定基座_打印说明.md. THIS FILE IS VOID AND NOT DELETED.",
+  "the_replaced_by": "固定基座_打印说明.md",
+  "the_rule": "a superseded artefact is VOID, not deleted"
+}

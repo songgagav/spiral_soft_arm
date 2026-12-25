@@ -163,6 +163,35 @@ def choose_four_segment_ranges(
     return choose_segment_ranges(unit_planes, max_height_mm, segment_count=4)
 
 
+#: THE **CORE's **RADIUS **AS **A **FRACTION **OF **THE **OUTER **RADIUS**
+#: *** **-- **AND **IT **IS **THE **ARM's **CORE **LAW** *** *** *** *** ***.
+#:
+#: *** (2026-12-14) *** **THIS **WAS **0.10**, *** **AND **IT **LEFT **THE
+#: *** **CORE **OVERLOADED**: *** **THE **CANDIDATE's **OWN **ARM **IS
+#: *** **3215.8 **g **OF **SOLID **TPU**, *** **AND **ITS **OWN **WEIGHT
+#: *** **PUTS **8976 **N*mm **INTO **THE **ROOT**, *** **AND **ON **A **CORE
+#: *** **OF **r **6.00 **mm **THAT **IS **26.45 **MPa **AGAINST **THE
+#: *** **REPO's **OWN **17.5 **MPa** *** **-- **A **MARGIN **OF **0.66x**
+#: *** **-- **AND **THE **REPO's **OWN **CHECK **SAID **1.18x**, *** **AND
+#: *** **THAT **CHECK **WAS **READING **THE **OTHER **ARM** *** *** *** *** ***.
+#:
+#: *** AND **THE **FIX **IS **ALMOST **FREE**: *** **THE **ARM **IS **SOLID**,
+#: *** **AND **THE **CORE **FILLS **THE **SPACE **THE **DRUMS **ALREADY
+#: *** **FILL**, *** **SO **A **FATTER **CORE **COSTS **0.8 % **OF **MASS
+#: *** **AND **BUYS **A **MARGIN **OF **1.33x** *** *** *** *** ***.
+#:
+#: *** AND **IT **TOUCHES **NOTHING **ELSE**: *** **THE **TENDON's **CHANNEL
+#: *** **IS **AT **0.55 **of **THE **OUTER **RADIUS**, *** **AND **THE
+#: *** **DOVETAIL **AND **THE **LOCK **PIN **ARE **SIZED **FROM **THE
+#: *** **OUTER **PROFILE**, *** **AND **THERE **IS **NO **BORE** *** **-- **THE
+#: *** **ARM **IS **SOLID** *** *** *** *** ***.
+THE_CORE_RADIUS_FRACTION = 0.125
+
+#: THE **CORE's **SMALLEST **RADIUS**, mm *** **-- **AND **IT **IS **THE
+#: **FLOOR **AT **THE **TIP** *** *** *** *** ***.
+THE_CORE_MIN_RADIUS_MM = 0.25
+
+
 def _outer_radius(contract: Any, z_mm: float) -> float:
     arm = contract.arm
     fraction = min(1.0, max(0.0, z_mm / float(arm.nominal_length_mm)))
@@ -479,8 +508,8 @@ def _continuous_arm_body(
     z_start = float(planes[0])
     z_end = float(planes[-1])
     core = cq.Solid.makeCone(
-        max(0.25, 0.10 * _outer_radius(contract, z_start)),
-        max(0.25, 0.10 * _outer_radius(contract, z_end)),
+        max(THE_CORE_MIN_RADIUS_MM, THE_CORE_RADIUS_FRACTION * _outer_radius(contract, z_start)),
+        max(THE_CORE_MIN_RADIUS_MM, THE_CORE_RADIUS_FRACTION * _outer_radius(contract, z_end)),
         z_end - z_start,
         cq.Vector(0.0, 0.0, z_start),
         cq.Vector(0.0, 0.0, 1.0),

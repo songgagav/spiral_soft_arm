@@ -1,0 +1,13 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_arm_mass_kg": 3.2172,
+  "the_machine_dry_g": 7952.9,
+  "the_machine_net_g": -5860.7,
+  "the_machine_sinks": false,
+  "the_arm_share_of_mass": 40.45,
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [],
+  "the_verdict_ok": true,
+  "the_ok": true
+}

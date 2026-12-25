@@ -1,0 +1,76 @@
+{
+  "the_candidate": "V27-1M-M3508",
+  "the_rows": [
+    {
+      "the_function": "the battery is in the machine",
+      "the_premise": "the four cells are inside the cell carrier's own volume",
+      "the_measured": 4.0,
+      "the_unit": "the number of cells inside the carrier",
+      "the_ok": true,
+      "the_note": "4 of the 4 cells are inside the carrier"
+    },
+    {
+      "the_function": "the cells are in series",
+      "the_premise": "each cell is joined to another by a part that touches it",
+      "the_measured": 0.0,
+      "the_unit": "the number of parts joining the cells",
+      "the_ok": false,
+      "the_note": "*** THE CAD CARRIES NO PART THAT JOINS THE CELLS *** -- the nickel strips are bought and are not in the CAD, so this premise CANNOT be confirmed from the geometry"
+    },
+    {
+      "the_function": "the board is in the machine",
+      "the_premise": "the PD1002's shelf is inside the canister's bore",
+      "the_measured": 0.0,
+      "the_unit": "the fraction",
+      "the_ok": true,
+      "the_note": "the board's shelf hits the canister's wall: 0.0000 mm3"
+    },
+    {
+      "the_function": "the ESC is in the machine",
+      "the_premise": "the C620's envelope is inside the canister's bore",
+      "the_measured": 0.0,
+      "the_unit": "the fraction",
+      "the_ok": true,
+      "the_note": "the three C620s hit the canister's wall: 0.0000 mm3 of 43970.9"
+    },
+    {
+      "the_function": "the ESC is clear of the battery",
+      "the_premise": "the C620's envelope is clear of the four cells",
+      "the_measured": 0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the C620s hit the cells: 0.0000 mm3"
+    },
+    {
+      "the_function": "the switch works",
+      "the_premise": "the ideal diode's shelf is clear of the four cells",
+      "the_measured": 0.0,
+      "the_unit": "the fraction",
+      "the_ok": true,
+      "the_note": "the switch's shelf hits the cells: 0.0000 mm3"
+    },
+    {
+      "the_function": "the regulator works",
+      "the_premise": "the buck's envelope is inside the canister's bore",
+      "the_measured": 0.0,
+      "the_unit": "the fraction",
+      "the_ok": true,
+      "the_note": "the buck hits the canister's wall: 0.0000 mm3"
+    },
+    {
+      "the_function": "the arm can turn",
+      "the_premise": "the root's flange is clear of the motor chamber's wall",
+      "the_measured": 0,
+      "the_unit": "mm3",
+      "the_ok": true,
+      "the_note": "the root's flange hits the chamber: 0.0000 mm3"
+    }
+  ],
+  "the_control_fired": true,
+  "the_control_is_the_verdict": false,
+  "the_problems": [
+    "the cells are in series"
+  ],
+  "the_verdict_ok": false,
+  "the_ok": false
+}

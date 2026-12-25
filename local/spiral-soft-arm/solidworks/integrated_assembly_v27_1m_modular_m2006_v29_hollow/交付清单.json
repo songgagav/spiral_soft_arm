@@ -1,0 +1,108 @@
+{
+ "the_parts": [
+  {
+   "the_file": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_what": "the arm's print segment 5: units 40 to 41, the root's drums -- PRINT THIS FIRST, it is the only segment with hollow drums",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_bytes": 906204,
+   "the_sha256": "8de02b013bb88002a4e4f3e2e77e1475bcca9511da6f7f31421348bb9062342d"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
+   "the_what": "the arm's print segment 1: the tip's 24 barrel drums",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段0_arm_segment_01.3mf",
+   "the_bytes": 4199253,
+   "the_sha256": "ed2d03f66ad700d81e2c1f32835c864eaed494a0f0edcb47213490bf16a0d67c"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
+   "the_what": "the arm's print segment 2: units 24 to 31",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段1_arm_segment_02.3mf",
+   "the_bytes": 1577341,
+   "the_sha256": "9c20eec9b4b56c21ab64fabf91014b6939dbb2053aa71ab32a56c889131dc044"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
+   "the_what": "the arm's print segment 3: units 32 to 36",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段2_arm_segment_03.3mf",
+   "the_bytes": 1208651,
+   "the_sha256": "365f53eb86926ba543a6472479c0f5b99d2648810b689a72cd2d955fe4bdbd53"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
+   "the_what": "the arm's print segment 4: units 37 to 39",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_打印段3_arm_segment_04.3mf",
+   "the_bytes": 908571,
+   "the_sha256": "020f2d77cc63570a0d0469f02f7f2c67695cd06d95752d6324e7b91838d9680c"
+  },
+  {
+   "the_file": "SpiRobs_v29_弹性芯轴.step",
+   "the_what": "the elastic core: the tendon carrier, printed as one part",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_弹性芯轴.step",
+   "the_bytes": 22119603,
+   "the_sha256": "da51e012129cd57556e7c6dfcd48b4810b536b2d39ec715ba4e9782be1293b54"
+  },
+  {
+   "the_file": "SpiRobs_v29_1m模块化总装.3mf",
+   "the_what": "the whole assembly, for the fit check",
+   "the_source": "integrated_assembly_v27_1m_modular_m2006\\SpiRobs_v29_1m模块化总装.3mf",
+   "the_bytes": 13222643,
+   "the_sha256": "eb5d7db56d0fd1df18e889fd558b8ea2a3ece564a90afe43a83579c2ac1b3265"
+  }
+ ],
+ "the_files": [
+  {
+   "the_file": "SpiRobs_v29_1m模块化总装.3mf",
+   "the_bytes": 13222643,
+   "the_sha256": "eb5d7db56d0fd1df18e889fd558b8ea2a3ece564a90afe43a83579c2ac1b3265"
+  },
+  {
+   "the_file": "SpiRobs_v29_弹性芯轴.step",
+   "the_bytes": 22119603,
+   "the_sha256": "da51e012129cd57556e7c6dfcd48b4810b536b2d39ec715ba4e9782be1293b54"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段0_arm_segment_01.3mf",
+   "the_bytes": 4199253,
+   "the_sha256": "ed2d03f66ad700d81e2c1f32835c864eaed494a0f0edcb47213490bf16a0d67c"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段1_arm_segment_02.3mf",
+   "the_bytes": 1577341,
+   "the_sha256": "9c20eec9b4b56c21ab64fabf91014b6939dbb2053aa71ab32a56c889131dc044"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段2_arm_segment_03.3mf",
+   "the_bytes": 1208651,
+   "the_sha256": "365f53eb86926ba543a6472479c0f5b99d2648810b689a72cd2d955fe4bdbd53"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段3_arm_segment_04.3mf",
+   "the_bytes": 908571,
+   "the_sha256": "020f2d77cc63570a0d0469f02f7f2c67695cd06d95752d6324e7b91838d9680c"
+  },
+  {
+   "the_file": "SpiRobs_v29_打印段4_arm_segment_05.3mf",
+   "the_bytes": 906204,
+   "the_sha256": "8de02b013bb88002a4e4f3e2e77e1475bcca9511da6f7f31421348bb9062342d"
+  },
+  {
+   "the_file": "交付清单.json",
+   "the_bytes": 4568,
+   "the_sha256": "998eb6d0e5a71c950e2a72744869dfff28c2c28f95f41bab6a702f54e4fe57bf"
+  },
+  {
+   "the_file": "打印作业单.md",
+   "the_bytes": 7996,
+   "the_sha256": "1d24fdc46d055da8dd66c3fbc146ed886bb8bbd03e51f7fef5e36e67f0f3d344"
+  }
+ ],
+ "the_status": {
+  "the_exported_on": "2026-11-25",
+  "the_bore_matches_the_current_cad": "42 of 42",
+  "the_hollow_set_matches_the_current_law": true,
+  "the_restated_law_passes": "42 of 42",
+  "the_state": "THE CURRENT CAD's OWN OUTPUT. THE BORE MATCHES ON 42 OF 42 UNITS AND THE HOLLOW SET MATCHES THE CURRENT LAW EXACTLY, SO THESE FILES ARE NOT STALE AND NOT DEFECTIVE: THEY ARE WHAT THE REPO BUILDS."
+ },
+ "the_control_ok": true
+}
