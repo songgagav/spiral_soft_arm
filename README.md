@@ -2,7 +2,13 @@
 
 本项目基于 [Open Spiral Robots](https://github.com/ZhanchiWang/Open-Spiral-Robots) 的对数螺旋设计工具，开展三腱驱动软体机械臂的参数化建模、模块化机械设计、运动仿真与样机制造工作。
 
-## 最新装配候选
+## 最新试配版 v55
+
+[进入制作目录](fabrication/SpiRobs_v55/) · [双机型 STEP 总装](fabrication/SpiRobs_v55/试配总装/) · [打印盘](fabrication/SpiRobs_v55/打印盘/)
+
+首件采用 M2006、C610 与 544 mm 臂，另保留 M3508、C620 与 1000 mm 臂。v55 采用轴用挡圈、标准圆柱销和一体定位上罩板。制作前请先看目录中的两份变更说明。当前用于断电试配。
+
+## 历史装配候选 v29
 
 [简化装配候选 v29](fabrication/SpiRobs_简化装配候选_v29/交付入口.md) 包含 M2006、M3508 和 544 mm、1000 mm 臂长的四种组合。电机模块与臂长模块分别选配。
 

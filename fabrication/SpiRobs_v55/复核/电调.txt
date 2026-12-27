@@ -1,0 +1,8 @@
+M2006_544mm v27_C610_controller_01_envelope [('电调电源1', -0.231), ('CAN2', -1.5)]
+M2006_544mm v27_C610_controller_02_envelope [('CAN2', -1.5), ('电芯至保护板', -2.383), ('电芯采样', -1.5)]
+M2006_544mm v27_C610_controller_03_envelope [('电调电源3', -2.5)]
+M3508_1000mm v30_C620_controller_01_envelope []
+M3508_1000mm v30_C620_controller_02_envelope []
+M3508_1000mm v30_C620_controller_03_envelope []
+E:\Spiral_Robots\复核_v54\M2006_544mm试配总装.step 207 12
+E:\Spiral_Robots\复核_v54\M3508_1000mm试配总装.step 206 12

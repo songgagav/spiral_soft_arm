@@ -1,0 +1,26 @@
+M2006_544mm fixed_output_shaft_01 去除体积 0.61575
+M2006_544mm output_cartridge_cage_01 去除体积 43.26562
+销轴重叠 0.0 线盘间隙 0.09999997058946473
+_01 挡圈至轴筒/线盘/外封 0.7 0.2 0.3
+M2006_544mm fixed_output_shaft_02 去除体积 0.61599
+M2006_544mm output_cartridge_cage_02 去除体积 43.26562
+销轴重叠 0.0 线盘间隙 0.09999999110633788
+_02 挡圈至轴筒/线盘/外封 0.7 0.2 0.3
+M2006_544mm fixed_output_shaft_03 去除体积 0.61599
+M2006_544mm output_cartridge_cage_03 去除体积 43.26562
+销轴重叠 0.0 线盘间隙 0.09999999108731755
+_03 挡圈至轴筒/线盘/外封 0.7 0.2 0.3
+E:\Spiral_Robots\_sw_motion_studies\run_20261220_130317\.venv\Lib\site-packages\cadquery\utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+M3508_1000mm fixed_output_shaft_01 去除体积 0.61575
+M3508_1000mm output_cartridge_cage_01 去除体积 43.26562
+销轴重叠 0.0 线盘间隙 0.09999997058946473
+_01 挡圈至轴筒/线盘/外封 0.7 0.2 0.3
+M3508_1000mm fixed_output_shaft_02 去除体积 0.61598
+M3508_1000mm output_cartridge_cage_02 去除体积 43.26562
+销轴重叠 0.0 线盘间隙 0.09999999110633788
+_02 挡圈至轴筒/线盘/外封 0.7 0.2 0.3
+M3508_1000mm fixed_output_shaft_03 去除体积 0.61599
+M3508_1000mm output_cartridge_cage_03 去除体积 43.26562
+销轴重叠 0.0 线盘间隙 0.09999999108731755
+_03 挡圈至轴筒/线盘/外封 0.7 0.2 0.3
