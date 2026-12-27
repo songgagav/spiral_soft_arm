@@ -4,6 +4,8 @@
 
 ## 最新试配版 v55
 
+[首件复查与后续任务](fabrication/SpiRobs_v55/项目复查与后续任务.md)
+
 [进入制作目录](fabrication/SpiRobs_v55/) · [双机型 STEP 总装](fabrication/SpiRobs_v55/试配总装/) · [打印盘](fabrication/SpiRobs_v55/打印盘/)
 
 首件采用 M2006、C610 与 544 mm 臂，另保留 M3508、C620 与 1000 mm 臂。v55 采用轴用挡圈、标准圆柱销和一体定位上罩板。制作前请先看目录中的两份变更说明。当前用于断电试配。
@@ -35,8 +37,8 @@
 | [design-tool](design-tool/) | OpenSpiRobs 参数化设计工具，支持 STEP、STL 和 MuJoCo XML 导出 |
 | [local/spiral-soft-arm/solidworks](local/spiral-soft-arm/solidworks/) | SolidWorks 集成设计、模块接口、生成脚本及工程审查资料 |
 | [local/spiral-soft-arm/hardware](local/spiral-soft-arm/hardware/) | 硬件连接与供电拓扑资料 |
-| [local/spiral-soft-arm/simulation](local/spiral-soft-arm/simulation/) | 本地仿真模型与研究资料 |
-| [rl](rl/) | MuJoCo 模型、参数生成、仿真与测试脚本 |
+| [运动复核](fabrication/SpiRobs_v55/复核/) | v54 分段刚体轨迹与受力估算 |
+| [rl](rl/) | 训练检查点与视频 |
 | [fabrication](fabrication/) | 制造资料与最新装配交付 |
 | [related-papers](related-papers/) | 相关研究论文 |
 
@@ -50,7 +52,7 @@ python -m pip install -r requirements.txt
 python DesignTool.py
 ```
 
-详细操作见 [设计工具说明](design-tool/README.md)。MuJoCo 仿真脚本及其依赖见 [rl 目录](rl/)。
+详细操作见 [设计工具说明](design-tool/README.md)。MuJoCo XML 导出代码见 [xml_generator.py](design-tool/xml_generator.py)。
 
 ## 来源与许可
 
