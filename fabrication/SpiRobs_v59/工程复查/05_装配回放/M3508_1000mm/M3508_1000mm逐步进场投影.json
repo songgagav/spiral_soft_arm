@@ -1,0 +1,1066 @@
+{
+ "A02": {
+  "frame_sector_1_upper": [],
+  "frame_sector_2_upper": [],
+  "frame_sector_3_upper": []
+ },
+ "A03": {
+  "frame_top_180_nuts": [],
+  "frame_top_300_nuts": [],
+  "frame_top_60_nuts": []
+ },
+ "A04": {
+  "frame_top_bridge_180": [],
+  "frame_top_bridge_300": [],
+  "frame_top_bridge_60": []
+ },
+ "A05": {
+  "frame_top_180_screws": [],
+  "frame_top_300_screws": [],
+  "frame_top_60_screws": []
+ },
+ "A06": {
+  "frame_side_180_nuts": [],
+  "frame_side_300_nuts": [],
+  "frame_side_60_nuts": []
+ },
+ "A07": {
+  "frame_side_bridge_180": [],
+  "frame_side_bridge_300": [],
+  "frame_side_bridge_60": []
+ },
+ "A08": {
+  "frame_side_180_screws": [],
+  "frame_side_300_screws": [],
+  "frame_side_60_screws": []
+ },
+ "A10": {
+  "root_M5_nut_envelope_01": [],
+  "root_M5_nut_envelope_02": [],
+  "root_M5_nut_envelope_03": [],
+  "root_M5_nut_envelope_04": [],
+  "root_M5_nut_envelope_05": [],
+  "root_M5_nut_envelope_06": []
+ },
+ "A11": {
+  "fixed_root_receiver_revised": [],
+  "root_M5_nut_envelope_01": [],
+  "root_M5_nut_envelope_02": [],
+  "root_M5_nut_envelope_03": [],
+  "root_M5_nut_envelope_04": [],
+  "root_M5_nut_envelope_05": [],
+  "root_M5_nut_envelope_06": []
+ },
+ "A12": {
+  "core_bridge_M3x10_screws": []
+ },
+ "B02": {
+  "fixed_oil_seal_drive_side_01": [
+   {
+    "obstacle": "drive_seal_carrier_01",
+    "d": 5.822,
+    "area": 0.082,
+    "here": [
+     102.769,
+     -12.0,
+     21.038
+    ],
+    "there": [
+     102.769,
+     -6.178,
+     21.038
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_oil_seal_drive_side_02": [
+   {
+    "obstacle": "drive_seal_carrier_02",
+    "d": 7.3,
+    "area": 0.144,
+    "here": [
+     -40.464,
+     94.085,
+     19.981
+    ],
+    "there": [
+     -46.786,
+     90.435,
+     19.981
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_oil_seal_drive_side_03": [
+   {
+    "obstacle": "drive_seal_carrier_03",
+    "d": 7.3,
+    "area": 0.144,
+    "here": [
+     -70.768,
+     -98.574,
+     10.461
+    ],
+    "there": [
+     -64.446,
+     -102.224,
+     10.461
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "B03": {
+  "drive_seal_carrier_01": [],
+  "drive_seal_carrier_02": [],
+  "drive_seal_carrier_03": [],
+  "fixed_oil_seal_drive_side_01": [],
+  "fixed_oil_seal_drive_side_02": [],
+  "fixed_oil_seal_drive_side_03": []
+ },
+ "B04": {
+  "drive_sleeve_m3_set_screws_01": [],
+  "drive_sleeve_m3_set_screws_02": [
+   {
+    "obstacle": "frame_sector_2_upper",
+    "d": 0.2,
+    "area": 0.003,
+    "here": [
+     -51.996,
+     102.993,
+     29.0
+    ],
+    "there": [
+     -51.996,
+     102.993,
+     29.2
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "drive_sleeve_m3_set_screws_03": [
+   {
+    "obstacle": "frame_sector_3_upper",
+    "d": 0.2,
+    "area": 0.003,
+    "here": [
+     -58.102,
+     -87.476,
+     29.0
+    ],
+    "there": [
+     -58.102,
+     -87.476,
+     29.2
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "B05": {
+  "fixed_input_bearing_1_01": [],
+  "fixed_input_bearing_1_02": [
+   {
+    "obstacle": "frame_sector_2_upper",
+    "d": 12.312,
+    "area": 0.122,
+    "here": [
+     -21.597,
+     116.994,
+     -35.0
+    ],
+    "there": [
+     -21.597,
+     116.994,
+     -22.688
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_input_bearing_1_03": [
+   {
+    "obstacle": "frame_sector_3_upper",
+    "d": 12.313,
+    "area": 0.132,
+    "here": [
+     -71.827,
+     -73.532,
+     -35.0
+    ],
+    "there": [
+     -71.827,
+     -73.532,
+     -22.687
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "B06": {
+  "fixed_input_bearing_2_01": [],
+  "fixed_input_bearing_2_02": [
+   {
+    "obstacle": "frame_sector_2_upper",
+    "d": 6.312,
+    "area": 0.122,
+    "here": [
+     -21.597,
+     116.994,
+     -29.0
+    ],
+    "there": [
+     -21.597,
+     116.994,
+     -22.688
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_input_bearing_2_03": [
+   {
+    "obstacle": "frame_sector_3_upper",
+    "d": 6.313,
+    "area": 0.132,
+    "here": [
+     -71.827,
+     -73.532,
+     -29.0
+    ],
+    "there": [
+     -71.827,
+     -73.532,
+     -22.687
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "B07": {
+  "fixed_bevel_input_envelope_01": [],
+  "fixed_bevel_input_envelope_02": [],
+  "fixed_bevel_input_envelope_03": []
+ },
+ "B08": {
+  "fixed_bevel_output_envelope_01": [],
+  "fixed_bevel_output_envelope_02": [],
+  "fixed_bevel_output_envelope_03": []
+ },
+ "B09": {
+  "fixed_shaft_01": [],
+  "fixed_shaft_02": [],
+  "fixed_shaft_03": []
+ },
+ "B10": {
+  "fixed_output_shaft_01": [],
+  "fixed_output_shaft_02": [],
+  "fixed_output_shaft_03": []
+ },
+ "B11": {
+  "output_shaft_inner_sleeve_01": [
+   {
+    "obstacle": "fixed_output_shaft_01",
+    "d": 7.0,
+    "area": 0.006,
+    "here": [
+     113.192,
+     -54.0,
+     15.159
+    ],
+    "there": [
+     113.192,
+     -61.0,
+     15.159
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "output_shaft_inner_sleeve_02": [
+   {
+    "obstacle": "fixed_output_shaft_02",
+    "d": 7.0,
+    "area": 0.006,
+    "here": [
+     -9.27,
+     124.057,
+     16.17
+    ],
+    "there": [
+     -3.208,
+     127.557,
+     16.17
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "output_shaft_inner_sleeve_03": [
+   {
+    "obstacle": "fixed_output_shaft_03",
+    "d": 7.0,
+    "area": 0.006,
+    "here": [
+     -102.801,
+     -70.057,
+     16.17
+    ],
+    "there": [
+     -108.863,
+     -66.557,
+     16.17
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "B12P": {
+  "fixed_bearing_inner_01": [],
+  "fixed_bearing_inner_02": [
+   {
+    "obstacle": "inner_bearing_cap_02",
+    "d": 6.0,
+    "area": 0.107,
+    "here": [
+     -7.465,
+     134.929,
+     15.725
+    ],
+    "there": [
+     -12.661,
+     131.929,
+     15.725
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_bearing_inner_03": [
+   {
+    "obstacle": "inner_bearing_cap_03",
+    "d": 6.0,
+    "area": 0.107,
+    "here": [
+     -113.288,
+     -74.22,
+     14.045
+    ],
+    "there": [
+     -108.091,
+     -77.22,
+     14.045
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "B13": {
+  "M3x8_stop_0_01": [],
+  "M3x8_stop_0_02": [
+   {
+    "obstacle": "fixed_bevel_input_envelope_02",
+    "d": 9.236,
+    "area": 0.003,
+    "here": [
+     -32.577,
+     111.904,
+     -9.862
+    ],
+    "there": [
+     -37.195,
+     119.903,
+     -9.862
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "M3x8_stop_0_03": [],
+  "M3x8_stop_1_01": [],
+  "M3x8_stop_1_02": [],
+  "M3x8_stop_1_03": []
+ },
+ "B14": {
+  "inner_bearing_cap_01": [],
+  "inner_bearing_cap_02": [],
+  "inner_bearing_cap_03": [],
+  "fixed_bearing_inner_01": [],
+  "fixed_bearing_inner_02": [],
+  "fixed_bearing_inner_03": []
+ },
+ "B15": {
+  "inner_cap_m3_screws_01": [],
+  "inner_cap_m3_screws_02": [],
+  "inner_cap_m3_screws_03": []
+ },
+ "B16": {
+  "input_gear_service_cap_01": [],
+  "input_gear_service_cap_02": [],
+  "input_gear_service_cap_03": []
+ },
+ "B17": {
+  "service_cap_m3_screws_01": [],
+  "service_cap_m3_screws_02": [],
+  "service_cap_m3_screws_03": []
+ },
+ "C01": {
+  "fixed_wet_spool_01": [],
+  "fixed_wet_spool_02": [],
+  "fixed_wet_spool_03": []
+ },
+ "C02": {
+  "fixed_spool_drive_pin_01": [],
+  "fixed_spool_drive_pin_02": [],
+  "fixed_spool_drive_pin_03": []
+ },
+ "C03": {
+  "DIN471_10_clearance_only_01": [
+   {
+    "obstacle": "fixed_output_shaft_01",
+    "d": 18.8,
+    "area": 6.131,
+    "here": [
+     109.309,
+     3.7,
+     7.808
+    ],
+    "there": [
+     109.309,
+     22.5,
+     7.808
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "DIN471_10_clearance_only_02": [
+   {
+    "obstacle": "fixed_output_shaft_02",
+    "d": 18.8,
+    "area": 6.112,
+    "here": [
+     -58.214,
+     93.429,
+     17.699
+    ],
+    "there": [
+     -74.495,
+     84.029,
+     17.699
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "DIN471_10_clearance_only_03": [
+   {
+    "obstacle": "fixed_output_shaft_03",
+    "d": 18.8,
+    "area": 6.112,
+    "here": [
+     -51.805,
+     -97.129,
+     17.699
+    ],
+    "there": [
+     -35.524,
+     -106.529,
+     17.699
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "C06": {
+  "fixed_oil_seal_outboard_01": [],
+  "fixed_oil_seal_outboard_02": [
+   {
+    "obstacle": "output_cartridge_cage_02",
+    "d": 14.507,
+    "area": 0.107,
+    "here": [
+     -55.186,
+     85.585,
+     19.981
+    ],
+    "there": [
+     -67.75,
+     78.332,
+     19.981
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_oil_seal_outboard_03": [
+   {
+    "obstacle": "output_cartridge_cage_03",
+    "d": 14.507,
+    "area": 0.107,
+    "here": [
+     -46.526,
+     -90.585,
+     19.981
+    ],
+    "there": [
+     -33.963,
+     -97.839,
+     19.981
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "C07": {
+  "fixed_labyrinth_outboard_01": [],
+  "fixed_labyrinth_outboard_02": [],
+  "fixed_labyrinth_outboard_03": []
+ },
+ "C08": {
+  "fixed_bearing_outer_01": [],
+  "fixed_bearing_outer_02": [
+   {
+    "obstacle": "output_cartridge_cage_02",
+    "d": 6.007,
+    "area": 0.107,
+    "here": [
+     -62.547,
+     81.335,
+     19.981
+    ],
+    "there": [
+     -67.75,
+     78.332,
+     19.981
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "fixed_bearing_outer_03": [
+   {
+    "obstacle": "output_cartridge_cage_03",
+    "d": 6.007,
+    "area": 0.107,
+    "here": [
+     -39.165,
+     -94.835,
+     19.981
+    ],
+    "there": [
+     -33.963,
+     -97.839,
+     19.981
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "C09": {
+  "output_cartridge_cage_01": [],
+  "output_cartridge_cage_02": [],
+  "output_cartridge_cage_03": [],
+  "fixed_oil_seal_outboard_01": [],
+  "fixed_oil_seal_outboard_02": [],
+  "fixed_oil_seal_outboard_03": [],
+  "fixed_labyrinth_outboard_01": [],
+  "fixed_labyrinth_outboard_02": [],
+  "fixed_labyrinth_outboard_03": [],
+  "fixed_bearing_outer_01": [],
+  "fixed_bearing_outer_02": [],
+  "fixed_bearing_outer_03": []
+ },
+ "C10": {
+  "fixed_output_support_cartridge_screw_01_01": [],
+  "fixed_output_support_cartridge_screw_01_02": [],
+  "fixed_output_support_cartridge_screw_02_01": [],
+  "fixed_output_support_cartridge_screw_02_02": [],
+  "fixed_output_support_cartridge_screw_03_01": [],
+  "fixed_output_support_cartridge_screw_03_02": []
+ },
+ "D02": {
+  "v30_C620_controller_01_envelope": [
+   {
+    "obstacle": "motor_plate_split_2",
+    "d": 51.733,
+    "area": 4.199,
+    "here": [
+     97.219,
+     2.137,
+     -101.0
+    ],
+    "there": [
+     97.219,
+     2.137,
+     -49.267
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "D03": {
+  "removable_motor_01": [],
+  "motor_wire_root_01": []
+ },
+ "D04": {
+  "motor_face_screws_01": []
+ },
+ "D06": {
+  "v30_C620_controller_02_envelope": [
+   {
+    "obstacle": "motor_plate_split_1",
+    "d": 51.733,
+    "area": 4.199,
+    "here": [
+     -52.047,
+     81.833,
+     -101.0
+    ],
+    "there": [
+     -52.047,
+     81.833,
+     -49.267
+    ],
+    "pitch": 0.056
+   }
+  ],
+  "v30_C620_controller_03_envelope": [
+   {
+    "obstacle": "motor_plate_split_1",
+    "d": 51.732,
+    "area": 4.196,
+    "here": [
+     -45.866,
+     -85.48,
+     -101.0
+    ],
+    "there": [
+     -45.866,
+     -85.48,
+     -49.268
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "D07": {
+  "removable_motor_02": [],
+  "removable_motor_03": [],
+  "motor_wire_root_02": [],
+  "motor_wire_root_03": []
+ },
+ "D08": {
+  "motor_face_screws_02": [],
+  "motor_face_screws_03": []
+ },
+ "D09": {
+  "motor_plate_split_2": [],
+  "v30_C620_controller_01_envelope": [],
+  "removable_motor_01": [],
+  "motor_wire_root_01": [],
+  "motor_face_screws_01": []
+ },
+ "D10": {
+  "motor_lap_nuts": []
+ },
+ "D11": {
+  "motor_lap_washers": [],
+  "motor_lap_screws": []
+ },
+ "D12": {
+  "motor_plate_split_1": [],
+  "v30_C620_controller_02_envelope": [],
+  "v30_C620_controller_03_envelope": [],
+  "removable_motor_02": [],
+  "removable_motor_03": [],
+  "motor_wire_root_02": [],
+  "motor_wire_root_03": [],
+  "motor_face_screws_02": [],
+  "motor_face_screws_03": [],
+  "motor_plate_split_2": [],
+  "v30_C620_controller_01_envelope": [],
+  "removable_motor_01": [],
+  "motor_wire_root_01": [],
+  "motor_face_screws_01": [],
+  "motor_lap_nuts": [],
+  "motor_lap_washers": [],
+  "motor_lap_screws": []
+ },
+ "D13": {
+  "motor_plate_M3x10_screws": []
+ },
+ "D14": {
+  "motor_D_flat_M3x6_stop_01": [],
+  "motor_D_flat_M3x6_stop_02": [],
+  "motor_D_flat_M3x6_stop_03": []
+ },
+ "E02": {
+  "v24_21700_cell_1": [],
+  "v24_21700_cell_2": [],
+  "v24_21700_cell_3": [],
+  "v24_21700_cell_4": []
+ },
+ "E04": {
+  "v24_4S_cell_carrier": [],
+  "v24_21700_cell_1": [],
+  "v24_21700_cell_2": [],
+  "v24_21700_cell_3": [],
+  "v24_21700_cell_4": []
+ },
+ "E05": {
+  "cabinet_tray_M3x10_screws": []
+ },
+ "E06": {
+  "v24_central_electronics_canister": [],
+  "v24_4S_cell_carrier": [],
+  "v24_21700_cell_1": [],
+  "v24_21700_cell_2": [],
+  "v24_21700_cell_3": [],
+  "v24_21700_cell_4": [],
+  "cabinet_tray_M3x10_screws": []
+ },
+ "E07": {
+  "cabinet_root_M3x10_screws": []
+ },
+ "F02": {
+  "v25_M28_panel_socket_assembly": [],
+  "m28_terminal_assumed": []
+ },
+ "F03": {
+  "m28_locknut_assumed": []
+ },
+ "F04": {
+  "v24_M12_USB_C_inside_stem_proxy": [],
+  "v24_M12_USB_C_outside_flange_proxy": []
+ },
+ "F05": {
+  "M12_inside_locknut_reference": []
+ },
+ "F06": {
+  "pad_8": [],
+  "v24_pd1002_envelope": []
+ },
+ "F07": {
+  "pad_1": [],
+  "v24_bms_envelope": []
+ },
+ "F08": {
+  "pad_2": [],
+  "v24_ideal_diode_envelope": []
+ },
+ "F09": {
+  "pad_6": [],
+  "v24_regulator_envelope": []
+ },
+ "F10": {
+  "pad_7": [],
+  "v24_ups_envelope": []
+ },
+ "F11": {
+  "pad_3": [],
+  "v25_buck_5v_envelope": []
+ },
+ "F12": {
+  "pad_4": [],
+  "pad_5": [],
+  "v27_STM32F407_controller_envelope": []
+ },
+ "F13": {
+  "v25_bottom_lid_with_M28_recess": [],
+  "v25_M28_panel_socket_assembly": [],
+  "m28_terminal_assumed": [],
+  "m28_locknut_assumed": [],
+  "v24_M12_USB_C_inside_stem_proxy": [],
+  "v24_M12_USB_C_outside_flange_proxy": [],
+  "M12_inside_locknut_reference": [],
+  "pad_8": [],
+  "v24_pd1002_envelope": [],
+  "pad_1": [],
+  "v24_bms_envelope": [],
+  "pad_2": [],
+  "v24_ideal_diode_envelope": [],
+  "pad_6": [],
+  "v24_regulator_envelope": [],
+  "pad_7": [],
+  "v24_ups_envelope": [],
+  "pad_3": [],
+  "v25_buck_5v_envelope": [],
+  "pad_4": [],
+  "pad_5": [],
+  "v27_STM32F407_controller_envelope": []
+ },
+ "F14": {
+  "cabinet_lid_M3x10_screws": []
+ },
+ "G01": {
+  "root_base_adapter": []
+ },
+ "G02": {
+  "fixed_tendon_guide_01": [],
+  "fixed_tendon_guide_02": [],
+  "fixed_tendon_guide_03": []
+ },
+ "G03": {
+  "arm_module_arm_segment_01": []
+ },
+ "G04": {
+  "root_crush_sleeve_01": [],
+  "root_crush_sleeve_02": [],
+  "root_crush_sleeve_03": [],
+  "root_crush_sleeve_04": [],
+  "root_crush_sleeve_05": [],
+  "root_crush_sleeve_06": []
+ },
+ "G05": {
+  "root_top_clamp": []
+ },
+ "G06": {
+  "root_M5_screw_envelope_01": [],
+  "root_M5_screw_envelope_02": [],
+  "root_M5_screw_envelope_03": [],
+  "root_M5_screw_envelope_04": [],
+  "root_M5_screw_envelope_05": [],
+  "root_M5_screw_envelope_06": []
+ },
+ "G07": {
+  "fixed_root_guard_hex": []
+ },
+ "G08": {
+  "guard_to_frame_M3x10": []
+ },
+ "H01": {
+  "arm_module_arm_segment_02": []
+ },
+ "H02": {
+  "arm_dovetail_lock_01": [
+   {
+    "obstacle": "arm_module_arm_segment_01",
+    "d": 51.202,
+    "area": 0.006,
+    "here": [
+     -42.672,
+     -26.09,
+     186.121
+    ],
+    "there": [
+     1.67,
+     -0.49,
+     186.121
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "H03": {
+  "arm_module_arm_segment_03": []
+ },
+ "H04": {
+  "arm_dovetail_lock_02": [
+   {
+    "obstacle": "arm_module_arm_segment_02",
+    "d": 40.306,
+    "area": 0.006,
+    "here": [
+     -33.236,
+     -20.643,
+     367.255
+    ],
+    "there": [
+     1.67,
+     -0.49,
+     367.255
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "H05": {
+  "arm_module_arm_segment_04": []
+ },
+ "H06": {
+  "arm_dovetail_lock_03": [
+   {
+    "obstacle": "arm_module_arm_segment_03",
+    "d": 28.702,
+    "area": 0.006,
+    "here": [
+     -23.186,
+     -14.84,
+     577.739
+    ],
+    "there": [
+     1.67,
+     -0.49,
+     577.739
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "H07": {
+  "arm_module_arm_segment_05": []
+ },
+ "H08": {
+  "arm_dovetail_lock_04": [
+   {
+    "obstacle": "arm_module_arm_segment_04",
+    "d": 16.45,
+    "area": 0.006,
+    "here": [
+     -12.576,
+     -8.715,
+     789.518
+    ],
+    "there": [
+     1.67,
+     -0.49,
+     789.518
+    ],
+    "pitch": 0.056
+   }
+  ]
+ },
+ "J01": {
+  "fixed_cover_lower_panel_01": [
+   {
+    "obstacle": "frame_sector_1_lower",
+    "d": 4.532,
+    "area": 4.765,
+    "here": [
+     135.701,
+     46.446,
+     -232.519
+    ],
+    "there": [
+     139.626,
+     48.712,
+     -232.519
+    ],
+    "pitch": 0.095
+   }
+  ],
+  "fixed_cover_lower_panel_02": [
+   {
+    "obstacle": "frame_sector_2_lower",
+    "d": 4.532,
+    "area": 4.756,
+    "here": [
+     23.067,
+     140.747,
+     -230.144
+    ],
+    "there": [
+     23.067,
+     145.279,
+     -230.144
+    ],
+    "pitch": 0.095
+   }
+  ],
+  "fixed_cover_lower_panel_03": [
+   {
+    "obstacle": "frame_sector_2_lower",
+    "d": 4.532,
+    "area": 4.765,
+    "here": [
+     -108.074,
+     94.298,
+     -232.519
+    ],
+    "there": [
+     -111.999,
+     96.564,
+     -232.519
+    ],
+    "pitch": 0.095
+   }
+  ],
+  "fixed_cover_lower_panel_04": [
+   {
+    "obstacle": "frame_sector_3_lower",
+    "d": 4.53,
+    "area": 4.774,
+    "here": [
+     -135.489,
+     -46.831,
+     -233.551
+    ],
+    "there": [
+     -139.412,
+     -49.096,
+     -233.551
+    ],
+    "pitch": 0.095
+   }
+  ],
+  "fixed_cover_lower_panel_05": [
+   {
+    "obstacle": "frame_sector_3_lower",
+    "d": 4.536,
+    "area": 4.774,
+    "here": [
+     -26.713,
+     -140.74,
+     -229.941
+    ],
+    "there": [
+     -26.713,
+     -145.277,
+     -229.941
+    ],
+    "pitch": 0.095
+   }
+  ],
+  "fixed_cover_lower_panel_06": [
+   {
+    "obstacle": "frame_sector_1_lower",
+    "d": 4.53,
+    "area": 4.774,
+    "here": [
+     108.301,
+     -93.921,
+     -233.551
+    ],
+    "there": [
+     112.224,
+     -96.187,
+     -233.551
+    ],
+    "pitch": 0.095
+   }
+  ]
+ },
+ "J02": {
+  "fixed_cover_upper_panel_01": []
+ },
+ "J03": {
+  "cover_mount_m3_screw_26": [],
+  "cover_mount_m3_screw_27": []
+ },
+ "J04": {
+  "fixed_cover_upper_panel_02": []
+ },
+ "J05": {
+  "cover_mount_m3_screw_29": [],
+  "cover_mount_m3_screw_30": []
+ },
+ "J06": {
+  "fixed_cover_upper_panel_03": []
+ },
+ "J07": {
+  "cover_mount_m3_screw_32": [],
+  "cover_mount_m3_screw_33": []
+ },
+ "J08": {
+  "fixed_cover_upper_panel_04": []
+ },
+ "J09": {
+  "cover_mount_m3_screw_35": [],
+  "cover_mount_m3_screw_36": []
+ },
+ "J10": {
+  "fixed_cover_upper_panel_05": []
+ },
+ "J11": {
+  "cover_mount_m3_screw_38": [],
+  "cover_mount_m3_screw_39": []
+ },
+ "J12": {
+  "fixed_cover_upper_panel_06": []
+ },
+ "J13": {
+  "cover_mount_m3_screw_41": [],
+  "cover_mount_m3_screw_42": []
+ }
+}

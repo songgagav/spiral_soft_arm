@@ -1,0 +1,1525 @@
+{
+ "top": 217,
+ "solids": 358,
+ "checks": {
+  "removable_motor_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 100963.198897,
+   "original": 100963.198897,
+   "ok": true
+  },
+  "removable_motor_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 100963.198897,
+   "original": 100963.198897,
+   "ok": true
+  },
+  "removable_motor_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 100963.198897,
+   "original": 100963.198897,
+   "ok": true
+  },
+  "fixed_bearing_inner_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_bearing_outer_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_oil_seal_drive_side_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2100.099711,
+   "original": 2100.099711,
+   "ok": true
+  },
+  "fixed_oil_seal_outboard_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2100.099711,
+   "original": 2100.099711,
+   "ok": true
+  },
+  "fixed_labyrinth_outboard_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 291.502099,
+   "original": 291.502099,
+   "ok": true
+  },
+  "fixed_spool_drive_pin_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 88.357293,
+   "original": 88.357293,
+   "ok": true
+  },
+  "fixed_input_bearing_1_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_input_bearing_2_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_output_support_cartridge_screw_01_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 116.513818,
+   "original": 116.513818,
+   "ok": true
+  },
+  "fixed_output_support_cartridge_screw_01_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 116.513818,
+   "original": 116.513818,
+   "ok": true
+  },
+  "fixed_wet_spool_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1844.127002,
+   "original": 1844.127002,
+   "ok": true
+  },
+  "fixed_shaft_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4131.153081,
+   "original": 4131.153081,
+   "ok": true
+  },
+  "fixed_output_shaft_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 5856.542907,
+   "original": 5856.542907,
+   "ok": true
+  },
+  "fixed_bearing_inner_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_bearing_outer_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_oil_seal_drive_side_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2100.099711,
+   "original": 2100.099711,
+   "ok": true
+  },
+  "fixed_oil_seal_outboard_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2100.099711,
+   "original": 2100.099711,
+   "ok": true
+  },
+  "fixed_labyrinth_outboard_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 291.502099,
+   "original": 291.502099,
+   "ok": true
+  },
+  "fixed_spool_drive_pin_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 88.357293,
+   "original": 88.357293,
+   "ok": true
+  },
+  "fixed_input_bearing_1_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_input_bearing_2_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_output_support_cartridge_screw_02_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 116.513818,
+   "original": 116.513818,
+   "ok": true
+  },
+  "fixed_output_support_cartridge_screw_02_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 116.513818,
+   "original": 116.513818,
+   "ok": true
+  },
+  "fixed_wet_spool_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1844.127002,
+   "original": 1844.127002,
+   "ok": true
+  },
+  "fixed_shaft_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4131.153081,
+   "original": 4131.153081,
+   "ok": true
+  },
+  "fixed_output_shaft_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 5856.542671,
+   "original": 5856.542671,
+   "ok": true
+  },
+  "fixed_bearing_inner_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_bearing_outer_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_oil_seal_drive_side_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2100.099711,
+   "original": 2100.099711,
+   "ok": true
+  },
+  "fixed_oil_seal_outboard_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2100.099711,
+   "original": 2100.099711,
+   "ok": true
+  },
+  "fixed_labyrinth_outboard_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 291.502099,
+   "original": 291.502099,
+   "ok": true
+  },
+  "fixed_spool_drive_pin_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 88.357293,
+   "original": 88.357293,
+   "ok": true
+  },
+  "fixed_input_bearing_1_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_input_bearing_2_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1800.085467,
+   "original": 1800.085467,
+   "ok": true
+  },
+  "fixed_output_support_cartridge_screw_03_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 116.513818,
+   "original": 116.513818,
+   "ok": true
+  },
+  "fixed_output_support_cartridge_screw_03_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 116.513818,
+   "original": 116.513818,
+   "ok": true
+  },
+  "fixed_wet_spool_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1844.127002,
+   "original": 1844.127002,
+   "ok": true
+  },
+  "fixed_shaft_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4131.153081,
+   "original": 4131.153081,
+   "ok": true
+  },
+  "fixed_output_shaft_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 5856.543164,
+   "original": 5856.543164,
+   "ok": true
+  },
+  "fixed_cover_lower_panel_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56822.597171,
+   "original": 56822.597171,
+   "ok": true
+  },
+  "fixed_cover_upper_panel_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 70270.945273,
+   "original": 70270.945263,
+   "ok": true
+  },
+  "fixed_cover_lower_panel_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 69587.597308,
+   "original": 69587.597308,
+   "ok": true
+  },
+  "fixed_cover_upper_panel_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 55274.887352,
+   "original": 55274.887343,
+   "ok": true
+  },
+  "fixed_cover_lower_panel_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 69587.59719,
+   "original": 69587.59719,
+   "ok": true
+  },
+  "fixed_cover_upper_panel_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 70270.92826,
+   "original": 70270.928249,
+   "ok": true
+  },
+  "fixed_cover_lower_panel_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56822.597231,
+   "original": 56822.597231,
+   "ok": true
+  },
+  "fixed_cover_upper_panel_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 55274.90513,
+   "original": 55274.905121,
+   "ok": true
+  },
+  "fixed_cover_lower_panel_05": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67176.29731,
+   "original": 67176.29731,
+   "ok": true
+  },
+  "fixed_cover_upper_panel_05": {
+   "valid": true,
+   "solids": 1,
+   "volume": 70270.930442,
+   "original": 70270.930432,
+   "ok": true
+  },
+  "fixed_cover_lower_panel_06": {
+   "valid": true,
+   "solids": 1,
+   "volume": 69587.597197,
+   "original": 69587.597197,
+   "ok": true
+  },
+  "fixed_cover_upper_panel_06": {
+   "valid": true,
+   "solids": 1,
+   "volume": 55274.896629,
+   "original": 55274.896621,
+   "ok": true
+  },
+  "fixed_root_guard_hex": {
+   "valid": true,
+   "solids": 1,
+   "volume": 64742.32442,
+   "original": 64742.32442,
+   "ok": true
+  },
+  "v24_central_electronics_canister": {
+   "valid": true,
+   "solids": 1,
+   "volume": 570901.818641,
+   "original": 570901.819033,
+   "ok": true
+  },
+  "v24_21700_cell_1": {
+   "valid": true,
+   "solids": 1,
+   "volume": 25608.456523,
+   "original": 25608.456523,
+   "ok": true
+  },
+  "v24_21700_cell_2": {
+   "valid": true,
+   "solids": 1,
+   "volume": 25608.456523,
+   "original": 25608.456523,
+   "ok": true
+  },
+  "v24_21700_cell_3": {
+   "valid": true,
+   "solids": 1,
+   "volume": 25608.456523,
+   "original": 25608.456523,
+   "ok": true
+  },
+  "v24_21700_cell_4": {
+   "valid": true,
+   "solids": 1,
+   "volume": 25608.456523,
+   "original": 25608.456523,
+   "ok": true
+  },
+  "v24_4S_cell_carrier": {
+   "valid": true,
+   "solids": 1,
+   "volume": 48255.261022,
+   "original": 48255.261022,
+   "ok": true
+  },
+  "v24_ups_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 75000.0,
+   "original": 75000.0,
+   "ok": true
+  },
+  "v24_regulator_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 312000.0,
+   "original": 312000.0,
+   "ok": true
+  },
+  "v24_pd1002_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 8160.0,
+   "original": 8160.0,
+   "ok": true
+  },
+  "v24_ideal_diode_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1440.0,
+   "original": 1440.0,
+   "ok": true
+  },
+  "v24_bms_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 18000.0,
+   "original": 18000.0,
+   "ok": true
+  },
+  "v24_M12_USB_C_inside_stem_proxy": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2931.482937,
+   "original": 2931.482937,
+   "ok": true
+  },
+  "v24_M12_USB_C_outside_flange_proxy": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2714.964371,
+   "original": 2714.964371,
+   "ok": true
+  },
+  "v25_bottom_lid_with_M28_recess": {
+   "valid": true,
+   "solids": 1,
+   "volume": 249768.91807,
+   "original": 249768.91807,
+   "ok": true
+  },
+  "v25_buck_5v_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 5040.0,
+   "original": 5040.0,
+   "ok": true
+  },
+  "v27_STM32F407_controller_envelope": {
+   "valid": true,
+   "solids": 1,
+   "volume": 43160.0,
+   "original": 43160.0,
+   "ok": true
+  },
+  "v25_M28_panel_socket_assembly": {
+   "valid": true,
+   "solids": 1,
+   "volume": 22158.068729,
+   "original": 22158.068729,
+   "ok": true
+  },
+  "v30_C620_controller_01_envelope": {
+   "valid": true,
+   "solids": 22,
+   "volume": 12060.123458,
+   "original": 12060.123458,
+   "ok": true
+  },
+  "v30_C620_controller_02_envelope": {
+   "valid": true,
+   "solids": 22,
+   "volume": 12060.123458,
+   "original": 12060.123458,
+   "ok": true
+  },
+  "v30_C620_controller_03_envelope": {
+   "valid": true,
+   "solids": 22,
+   "volume": 12060.123458,
+   "original": 12060.123458,
+   "ok": true
+  },
+  "arm_module_arm_segment_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 564373.623207,
+   "original": 564373.623207,
+   "ok": true
+  },
+  "arm_module_arm_segment_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 362451.232853,
+   "original": 362451.232853,
+   "ok": true
+  },
+  "arm_module_arm_segment_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 152851.278481,
+   "original": 152851.278481,
+   "ok": true
+  },
+  "arm_module_arm_segment_05": {
+   "valid": true,
+   "solids": 1,
+   "volume": 29319.409752,
+   "original": 29319.405101,
+   "ok": true
+  },
+  "arm_dovetail_lock_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 706.858347,
+   "original": 706.858347,
+   "ok": true
+  },
+  "arm_dovetail_lock_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 552.829262,
+   "original": 552.829262,
+   "ok": true
+  },
+  "arm_dovetail_lock_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 388.772091,
+   "original": 388.772091,
+   "ok": true
+  },
+  "arm_dovetail_lock_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 215.570974,
+   "original": 215.570974,
+   "ok": true
+  },
+  "fixed_root_receiver_revised": {
+   "valid": true,
+   "solids": 1,
+   "volume": 128434.932117,
+   "original": 128434.932117,
+   "ok": true
+  },
+  "root_base_adapter": {
+   "valid": true,
+   "solids": 1,
+   "volume": 41835.683944,
+   "original": 41835.683944,
+   "ok": true
+  },
+  "root_crush_sleeve_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 106.028752,
+   "original": 106.028752,
+   "ok": true
+  },
+  "root_crush_sleeve_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 106.028752,
+   "original": 106.028752,
+   "ok": true
+  },
+  "root_crush_sleeve_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 106.028752,
+   "original": 106.028752,
+   "ok": true
+  },
+  "root_crush_sleeve_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 106.028752,
+   "original": 106.028752,
+   "ok": true
+  },
+  "root_crush_sleeve_05": {
+   "valid": true,
+   "solids": 1,
+   "volume": 106.028752,
+   "original": 106.028752,
+   "ok": true
+  },
+  "root_crush_sleeve_06": {
+   "valid": true,
+   "solids": 1,
+   "volume": 106.028752,
+   "original": 106.028752,
+   "ok": true
+  },
+  "root_M5_nut_envelope_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 168.216157,
+   "original": 168.216157,
+   "ok": true
+  },
+  "root_M5_nut_envelope_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 168.216157,
+   "original": 168.216157,
+   "ok": true
+  },
+  "root_M5_nut_envelope_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 168.216157,
+   "original": 168.216157,
+   "ok": true
+  },
+  "root_M5_nut_envelope_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 168.216157,
+   "original": 168.216157,
+   "ok": true
+  },
+  "root_M5_nut_envelope_05": {
+   "valid": true,
+   "solids": 1,
+   "volume": 168.216157,
+   "original": 168.216157,
+   "ok": true
+  },
+  "root_M5_nut_envelope_06": {
+   "valid": true,
+   "solids": 1,
+   "volume": 168.216157,
+   "original": 168.216157,
+   "ok": true
+  },
+  "root_M5_screw_envelope_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 676.424168,
+   "original": 676.424168,
+   "ok": true
+  },
+  "root_M5_screw_envelope_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 676.424168,
+   "original": 676.424168,
+   "ok": true
+  },
+  "root_M5_screw_envelope_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 676.424168,
+   "original": 676.424168,
+   "ok": true
+  },
+  "root_M5_screw_envelope_04": {
+   "valid": true,
+   "solids": 1,
+   "volume": 676.424168,
+   "original": 676.424168,
+   "ok": true
+  },
+  "root_M5_screw_envelope_05": {
+   "valid": true,
+   "solids": 1,
+   "volume": 676.424168,
+   "original": 676.424168,
+   "ok": true
+  },
+  "root_M5_screw_envelope_06": {
+   "valid": true,
+   "solids": 1,
+   "volume": 676.424168,
+   "original": 676.424168,
+   "ok": true
+  },
+  "root_top_clamp": {
+   "valid": true,
+   "solids": 1,
+   "volume": 54793.76109,
+   "original": 54793.76109,
+   "ok": true
+  },
+  "arm_module_arm_segment_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 961917.305553,
+   "original": 961917.305553,
+   "ok": true
+  },
+  "core_bridge_M3x10_screws": {
+   "valid": true,
+   "solids": 3,
+   "volume": 349.541453,
+   "original": 349.541453,
+   "ok": true
+  },
+  "motor_plate_M3x10_screws": {
+   "valid": true,
+   "solids": 3,
+   "volume": 349.541453,
+   "original": 349.541453,
+   "ok": true
+  },
+  "drive_sleeve_m3_set_screws_01": {
+   "valid": true,
+   "solids": 2,
+   "volume": 54.286721,
+   "original": 54.286721,
+   "ok": true
+  },
+  "inner_bearing_cap_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 10283.137645,
+   "original": 10283.137645,
+   "ok": true
+  },
+  "drive_seal_carrier_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4537.774763,
+   "original": 4537.774763,
+   "ok": true
+  },
+  "input_gear_service_cap_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4876.757108,
+   "original": 4876.757108,
+   "ok": true
+  },
+  "output_cartridge_cage_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4654.751377,
+   "original": 4654.751377,
+   "ok": true
+  },
+  "inner_cap_m3_screws_01": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "service_cap_m3_screws_01": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "continuous_tendon_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 254.779,
+   "original": 254.779,
+   "ok": true
+  },
+  "drive_sleeve_m3_set_screws_02": {
+   "valid": true,
+   "solids": 2,
+   "volume": 54.286721,
+   "original": 54.286721,
+   "ok": true
+  },
+  "inner_bearing_cap_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 10283.137645,
+   "original": 10283.137645,
+   "ok": true
+  },
+  "drive_seal_carrier_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4537.774763,
+   "original": 4537.774763,
+   "ok": true
+  },
+  "input_gear_service_cap_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4876.757108,
+   "original": 4876.757108,
+   "ok": true
+  },
+  "output_cartridge_cage_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4654.751377,
+   "original": 4654.751377,
+   "ok": true
+  },
+  "inner_cap_m3_screws_02": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "service_cap_m3_screws_02": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "continuous_tendon_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 254.778988,
+   "original": 254.778988,
+   "ok": true
+  },
+  "drive_sleeve_m3_set_screws_03": {
+   "valid": true,
+   "solids": 2,
+   "volume": 54.286721,
+   "original": 54.286721,
+   "ok": true
+  },
+  "inner_bearing_cap_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 10283.137645,
+   "original": 10283.137645,
+   "ok": true
+  },
+  "drive_seal_carrier_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4537.774763,
+   "original": 4537.774763,
+   "ok": true
+  },
+  "input_gear_service_cap_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4876.757108,
+   "original": 4876.757108,
+   "ok": true
+  },
+  "output_cartridge_cage_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 4654.751377,
+   "original": 4654.751377,
+   "ok": true
+  },
+  "inner_cap_m3_screws_03": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "service_cap_m3_screws_03": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "continuous_tendon_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 254.77984,
+   "original": 254.77984,
+   "ok": true
+  },
+  "cover_mount_m3_screw_26": {
+   "valid": true,
+   "solids": 1,
+   "volume": 111.51515,
+   "original": 111.51515,
+   "ok": true
+  },
+  "cover_mount_m3_screw_27": {
+   "valid": true,
+   "solids": 1,
+   "volume": 119.580012,
+   "original": 119.580012,
+   "ok": true
+  },
+  "cover_mount_m3_screw_29": {
+   "valid": true,
+   "solids": 1,
+   "volume": 111.51515,
+   "original": 111.51515,
+   "ok": true
+  },
+  "cover_mount_m3_screw_30": {
+   "valid": true,
+   "solids": 1,
+   "volume": 119.580012,
+   "original": 119.580012,
+   "ok": true
+  },
+  "cover_mount_m3_screw_32": {
+   "valid": true,
+   "solids": 1,
+   "volume": 111.51515,
+   "original": 111.51515,
+   "ok": true
+  },
+  "cover_mount_m3_screw_33": {
+   "valid": true,
+   "solids": 1,
+   "volume": 119.580012,
+   "original": 119.580012,
+   "ok": true
+  },
+  "cover_mount_m3_screw_35": {
+   "valid": true,
+   "solids": 1,
+   "volume": 111.51515,
+   "original": 111.51515,
+   "ok": true
+  },
+  "cover_mount_m3_screw_36": {
+   "valid": true,
+   "solids": 1,
+   "volume": 119.580012,
+   "original": 119.580012,
+   "ok": true
+  },
+  "cover_mount_m3_screw_38": {
+   "valid": true,
+   "solids": 1,
+   "volume": 111.51515,
+   "original": 111.51515,
+   "ok": true
+  },
+  "cover_mount_m3_screw_39": {
+   "valid": true,
+   "solids": 1,
+   "volume": 119.580012,
+   "original": 119.580012,
+   "ok": true
+  },
+  "cover_mount_m3_screw_41": {
+   "valid": true,
+   "solids": 1,
+   "volume": 111.51515,
+   "original": 111.51515,
+   "ok": true
+  },
+  "cover_mount_m3_screw_42": {
+   "valid": true,
+   "solids": 1,
+   "volume": 119.580012,
+   "original": 119.580012,
+   "ok": true
+  },
+  "output_shaft_inner_sleeve_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 236.264456,
+   "original": 236.264456,
+   "ok": true
+  },
+  "output_shaft_inner_sleeve_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 236.264456,
+   "original": 236.264456,
+   "ok": true
+  },
+  "output_shaft_inner_sleeve_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 236.264456,
+   "original": 236.264456,
+   "ok": true
+  },
+  "m28_locknut_assumed": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2073.451151,
+   "original": 2073.451151,
+   "ok": true
+  },
+  "m28_terminal_assumed": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1152.0,
+   "original": 1152.0,
+   "ok": true
+  },
+  "frame_sector_1_upper": {
+   "valid": true,
+   "solids": 1,
+   "volume": 202697.808904,
+   "original": 202697.809581,
+   "ok": true
+  },
+  "frame_sector_1_lower": {
+   "valid": true,
+   "solids": 1,
+   "volume": 49604.547235,
+   "original": 49604.547234,
+   "ok": true
+  },
+  "frame_sector_2_upper": {
+   "valid": true,
+   "solids": 1,
+   "volume": 202695.043006,
+   "original": 202695.043044,
+   "ok": true
+  },
+  "frame_sector_2_lower": {
+   "valid": true,
+   "solids": 1,
+   "volume": 49604.529228,
+   "original": 49604.529228,
+   "ok": true
+  },
+  "frame_sector_3_upper": {
+   "valid": true,
+   "solids": 1,
+   "volume": 203001.537823,
+   "original": 203001.53786,
+   "ok": true
+  },
+  "frame_sector_3_lower": {
+   "valid": true,
+   "solids": 1,
+   "volume": 49604.512475,
+   "original": 49604.512475,
+   "ok": true
+  },
+  "frame_top_bridge_60": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1208.682084,
+   "original": 1208.682084,
+   "ok": true
+  },
+  "frame_top_bridge_180": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1208.682084,
+   "original": 1208.682084,
+   "ok": true
+  },
+  "frame_top_bridge_300": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1208.682084,
+   "original": 1208.682084,
+   "ok": true
+  },
+  "frame_side_bridge_60": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2921.4675,
+   "original": 2921.4675,
+   "ok": true
+  },
+  "frame_side_bridge_180": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2921.4675,
+   "original": 2921.4675,
+   "ok": true
+  },
+  "frame_side_bridge_300": {
+   "valid": true,
+   "solids": 1,
+   "volume": 2921.4675,
+   "original": 2921.4675,
+   "ok": true
+  },
+  "motor_plate_split_1": {
+   "valid": true,
+   "solids": 1,
+   "volume": 101430.219274,
+   "original": 101430.219274,
+   "ok": true
+  },
+  "motor_plate_split_2": {
+   "valid": true,
+   "solids": 1,
+   "volume": 81098.725218,
+   "original": 81098.725218,
+   "ok": true
+  },
+  "fixed_tendon_guide_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1959.593763,
+   "original": 1959.593763,
+   "ok": true
+  },
+  "fixed_tendon_guide_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1959.593763,
+   "original": 1959.593763,
+   "ok": true
+  },
+  "fixed_tendon_guide_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1959.593763,
+   "original": 1959.593763,
+   "ok": true
+  },
+  "fixed_bevel_input_envelope_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 6890.12778,
+   "original": 6890.12778,
+   "ok": true
+  },
+  "fixed_bevel_output_envelope_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 6498.907956,
+   "original": 6498.907956,
+   "ok": true
+  },
+  "fixed_bevel_input_envelope_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 6890.12778,
+   "original": 6890.12778,
+   "ok": true
+  },
+  "fixed_bevel_output_envelope_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 6498.907956,
+   "original": 6498.907956,
+   "ok": true
+  },
+  "fixed_bevel_input_envelope_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 6890.127779,
+   "original": 6890.127779,
+   "ok": true
+  },
+  "fixed_bevel_output_envelope_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 6498.907956,
+   "original": 6498.907956,
+   "ok": true
+  },
+  "M3x8_stop_0_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56.548668,
+   "original": 56.548668,
+   "ok": true
+  },
+  "M3x8_stop_1_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56.548668,
+   "original": 56.548668,
+   "ok": true
+  },
+  "M3x8_stop_0_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56.548668,
+   "original": 56.548668,
+   "ok": true
+  },
+  "M3x8_stop_1_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56.548668,
+   "original": 56.548668,
+   "ok": true
+  },
+  "M3x8_stop_0_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56.548668,
+   "original": 56.548668,
+   "ok": true
+  },
+  "M3x8_stop_1_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 56.548668,
+   "original": 56.548668,
+   "ok": true
+  },
+  "pad_1": {
+   "valid": true,
+   "solids": 1,
+   "volume": 400.0,
+   "original": 400.0,
+   "ok": true
+  },
+  "pad_2": {
+   "valid": true,
+   "solids": 1,
+   "volume": 200.0,
+   "original": 200.0,
+   "ok": true
+  },
+  "pad_3": {
+   "valid": true,
+   "solids": 1,
+   "volume": 300.0,
+   "original": 300.0,
+   "ok": true
+  },
+  "pad_4": {
+   "valid": true,
+   "solids": 1,
+   "volume": 360.0,
+   "original": 360.0,
+   "ok": true
+  },
+  "pad_5": {
+   "valid": true,
+   "solids": 1,
+   "volume": 360.0,
+   "original": 360.0,
+   "ok": true
+  },
+  "pad_6": {
+   "valid": true,
+   "solids": 1,
+   "volume": 700.0,
+   "original": 700.0,
+   "ok": true
+  },
+  "pad_7": {
+   "valid": true,
+   "solids": 1,
+   "volume": 700.0,
+   "original": 700.0,
+   "ok": true
+  },
+  "pad_8": {
+   "valid": true,
+   "solids": 1,
+   "volume": 300.0,
+   "original": 300.0,
+   "ok": true
+  },
+  "DIN471_10_clearance_only_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 133.737599,
+   "original": 133.737599,
+   "ok": true
+  },
+  "DIN471_10_clearance_only_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 133.737599,
+   "original": 133.737599,
+   "ok": true
+  },
+  "DIN471_10_clearance_only_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 133.737599,
+   "original": 133.737599,
+   "ok": true
+  },
+  "frame_side_180_nuts": {
+   "valid": true,
+   "solids": 4,
+   "volume": 183.635376,
+   "original": 183.635376,
+   "ok": true
+  },
+  "frame_side_180_screws": {
+   "valid": true,
+   "solids": 4,
+   "volume": 610.955576,
+   "original": 610.955576,
+   "ok": true
+  },
+  "frame_side_300_nuts": {
+   "valid": true,
+   "solids": 4,
+   "volume": 183.635376,
+   "original": 183.635376,
+   "ok": true
+  },
+  "frame_side_300_screws": {
+   "valid": true,
+   "solids": 4,
+   "volume": 610.955576,
+   "original": 610.955576,
+   "ok": true
+  },
+  "frame_side_60_nuts": {
+   "valid": true,
+   "solids": 4,
+   "volume": 183.635376,
+   "original": 183.635376,
+   "ok": true
+  },
+  "frame_side_60_screws": {
+   "valid": true,
+   "solids": 4,
+   "volume": 610.955576,
+   "original": 610.955576,
+   "ok": true
+  },
+  "frame_top_180_nuts": {
+   "valid": true,
+   "solids": 2,
+   "volume": 91.817688,
+   "original": 91.817688,
+   "ok": true
+  },
+  "frame_top_180_screws": {
+   "valid": true,
+   "solids": 2,
+   "volume": 305.477788,
+   "original": 305.477788,
+   "ok": true
+  },
+  "frame_top_300_nuts": {
+   "valid": true,
+   "solids": 2,
+   "volume": 91.817688,
+   "original": 91.817688,
+   "ok": true
+  },
+  "frame_top_300_screws": {
+   "valid": true,
+   "solids": 2,
+   "volume": 305.477788,
+   "original": 305.477788,
+   "ok": true
+  },
+  "frame_top_60_nuts": {
+   "valid": true,
+   "solids": 2,
+   "volume": 91.817688,
+   "original": 91.817688,
+   "ok": true
+  },
+  "frame_top_60_screws": {
+   "valid": true,
+   "solids": 2,
+   "volume": 305.477788,
+   "original": 305.477788,
+   "ok": true
+  },
+  "motor_lap_nuts": {
+   "valid": true,
+   "solids": 2,
+   "volume": 91.817688,
+   "original": 91.817688,
+   "ok": true
+  },
+  "motor_lap_screws": {
+   "valid": true,
+   "solids": 2,
+   "volume": 278.323118,
+   "original": 278.323118,
+   "ok": true
+  },
+  "motor_lap_washers": {
+   "valid": true,
+   "solids": 2,
+   "volume": 30.442033,
+   "original": 30.442033,
+   "ok": true
+  },
+  "motor_D_flat_M3x6_stop_01": {
+   "valid": true,
+   "solids": 1,
+   "volume": 26.8669,
+   "original": 26.8669,
+   "ok": true
+  },
+  "motor_D_flat_M3x6_stop_02": {
+   "valid": true,
+   "solids": 1,
+   "volume": 26.8669,
+   "original": 26.8669,
+   "ok": true
+  },
+  "motor_D_flat_M3x6_stop_03": {
+   "valid": true,
+   "solids": 1,
+   "volume": 26.8669,
+   "original": 26.8669,
+   "ok": true
+  },
+  "motor_face_screws_01": {
+   "valid": true,
+   "solids": 4,
+   "volume": 1001.791065,
+   "original": 1001.791065,
+   "ok": true
+  },
+  "motor_face_screws_02": {
+   "valid": true,
+   "solids": 4,
+   "volume": 1001.791065,
+   "original": 1001.791065,
+   "ok": true
+  },
+  "motor_face_screws_03": {
+   "valid": true,
+   "solids": 4,
+   "volume": 1001.791065,
+   "original": 1001.791065,
+   "ok": true
+  },
+  "motor_wire_root_01": {
+   "valid": true,
+   "solids": 4,
+   "volume": 264.117604,
+   "original": 264.117604,
+   "ok": true
+  },
+  "motor_wire_root_02": {
+   "valid": true,
+   "solids": 4,
+   "volume": 264.117604,
+   "original": 264.117604,
+   "ok": true
+  },
+  "motor_wire_root_03": {
+   "valid": true,
+   "solids": 4,
+   "volume": 264.117604,
+   "original": 264.117604,
+   "ok": true
+  },
+  "cabinet_lid_M3x10_screws": {
+   "valid": true,
+   "solids": 4,
+   "volume": 466.05527,
+   "original": 466.05527,
+   "ok": true
+  },
+  "cabinet_root_M3x10_screws": {
+   "valid": true,
+   "solids": 3,
+   "volume": 349.541453,
+   "original": 349.541453,
+   "ok": true
+  },
+  "cabinet_tray_M3x10_screws": {
+   "valid": true,
+   "solids": 2,
+   "volume": 233.027635,
+   "original": 233.027635,
+   "ok": true
+  },
+  "M12_inside_locknut_reference": {
+   "valid": true,
+   "solids": 1,
+   "volume": 603.327161,
+   "original": 603.327161,
+   "ok": true
+  },
+  "guard_to_frame_M3x10": {
+   "valid": true,
+   "solids": 3,
+   "volume": 349.541453,
+   "original": 349.541453,
+   "ok": true
+  }
+ }
+}

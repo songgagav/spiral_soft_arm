@@ -1,0 +1,104 @@
+{
+ "数据": {
+  "frame_sector_1_upper": {
+   "体积变化": 134.8665,
+   "重叠": {}
+  },
+  "fixed_input_bearing_2_01": {
+   "体积变化": 0.0,
+   "重叠": {}
+  },
+  "fixed_bevel_input_envelope_01": {
+   "体积变化": 382.8754,
+   "重叠": {}
+  },
+  "fixed_shaft_01": {
+   "体积变化": -59.0481,
+   "重叠": {}
+  },
+  "inner_bearing_cap_01": {
+   "体积变化": -328.8098,
+   "重叠": {}
+  },
+  "output_shaft_inner_sleeve_01": {
+   "体积变化": 40.1048,
+   "重叠": {}
+  },
+  "fixed_labyrinth_outboard_01": {
+   "体积变化": 28.3741,
+   "重叠": {}
+  },
+  "frame_sector_2_upper": {
+   "体积变化": 134.8665,
+   "重叠": {}
+  },
+  "fixed_input_bearing_2_02": {
+   "体积变化": 0.0,
+   "重叠": {}
+  },
+  "fixed_bevel_input_envelope_02": {
+   "体积变化": 382.8754,
+   "重叠": {}
+  },
+  "fixed_shaft_02": {
+   "体积变化": -59.0481,
+   "重叠": {}
+  },
+  "inner_bearing_cap_02": {
+   "体积变化": -328.8098,
+   "重叠": {}
+  },
+  "output_shaft_inner_sleeve_02": {
+   "体积变化": 40.1048,
+   "重叠": {}
+  },
+  "fixed_labyrinth_outboard_02": {
+   "体积变化": 28.3741,
+   "重叠": {}
+  },
+  "frame_sector_3_upper": {
+   "体积变化": 134.8665,
+   "重叠": {}
+  },
+  "fixed_input_bearing_2_03": {
+   "体积变化": 0.0,
+   "重叠": {}
+  },
+  "fixed_bevel_input_envelope_03": {
+   "体积变化": 382.8754,
+   "重叠": {}
+  },
+  "fixed_shaft_03": {
+   "体积变化": -59.0481,
+   "重叠": {}
+  },
+  "inner_bearing_cap_03": {
+   "体积变化": -328.8098,
+   "重叠": {}
+  },
+  "output_shaft_inner_sleeve_03": {
+   "体积变化": 40.1048,
+   "重叠": {}
+  },
+  "fixed_labyrinth_outboard_03": {
+   "体积变化": 28.3741,
+   "重叠": {}
+  },
+  "fixed_root_receiver_revised": {
+   "体积变化": 725.7959,
+   "重叠": {}
+  }
+ },
+ "定位柱": [
+  [
+   68.47607,
+   22.24922,
+   0.0
+  ],
+  [
+   -64.15247,
+   32.68732,
+   0.0
+  ]
+ ]
+}

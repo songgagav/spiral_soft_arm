@@ -1,0 +1,930 @@
+{
+ "子组": {
+  "A01": [
+   [
+    "frame_sector_1_lower"
+   ],
+   [
+    "frame_sector_2_lower"
+   ],
+   [
+    "frame_sector_3_lower"
+   ]
+  ],
+  "A02": [
+   [
+    "frame_sector_1_upper"
+   ],
+   [
+    "frame_sector_2_upper"
+   ],
+   [
+    "frame_sector_3_upper"
+   ]
+  ],
+  "A03": [
+   [
+    "frame_top_180_nuts"
+   ],
+   [
+    "frame_top_300_nuts"
+   ],
+   [
+    "frame_top_60_nuts"
+   ]
+  ],
+  "A04": [
+   [
+    "frame_top_bridge_180"
+   ],
+   [
+    "frame_top_bridge_300"
+   ],
+   [
+    "frame_top_bridge_60"
+   ]
+  ],
+  "A05": [
+   [
+    "frame_top_180_screws"
+   ],
+   [
+    "frame_top_300_screws"
+   ],
+   [
+    "frame_top_60_screws"
+   ]
+  ],
+  "A06": [
+   [
+    "frame_side_180_nuts"
+   ],
+   [
+    "frame_side_300_nuts"
+   ],
+   [
+    "frame_side_60_nuts"
+   ]
+  ],
+  "A07": [
+   [
+    "frame_side_bridge_180"
+   ],
+   [
+    "frame_side_bridge_300"
+   ],
+   [
+    "frame_side_bridge_60"
+   ]
+  ],
+  "A08": [
+   [
+    "frame_side_180_screws"
+   ],
+   [
+    "frame_side_300_screws"
+   ],
+   [
+    "frame_side_60_screws"
+   ]
+  ],
+  "A10": [
+   [
+    "root_M5_nut_envelope_01"
+   ],
+   [
+    "root_M5_nut_envelope_02"
+   ],
+   [
+    "root_M5_nut_envelope_03"
+   ],
+   [
+    "root_M5_nut_envelope_04"
+   ],
+   [
+    "root_M5_nut_envelope_05"
+   ],
+   [
+    "root_M5_nut_envelope_06"
+   ]
+  ],
+  "B01": [
+   [
+    "drive_seal_carrier_01"
+   ],
+   [
+    "drive_seal_carrier_02"
+   ],
+   [
+    "drive_seal_carrier_03"
+   ]
+  ],
+  "B02": [
+   [
+    "fixed_oil_seal_drive_side_01"
+   ],
+   [
+    "fixed_oil_seal_drive_side_02"
+   ],
+   [
+    "fixed_oil_seal_drive_side_03"
+   ]
+  ],
+  "B04": [
+   [
+    "drive_sleeve_m3_set_screws_01"
+   ],
+   [
+    "drive_sleeve_m3_set_screws_02"
+   ],
+   [
+    "drive_sleeve_m3_set_screws_03"
+   ]
+  ],
+  "B05": [
+   [
+    "fixed_input_bearing_1_01"
+   ],
+   [
+    "fixed_input_bearing_1_02"
+   ],
+   [
+    "fixed_input_bearing_1_03"
+   ]
+  ],
+  "B06": [
+   [
+    "fixed_input_bearing_2_01"
+   ],
+   [
+    "fixed_input_bearing_2_02"
+   ],
+   [
+    "fixed_input_bearing_2_03"
+   ]
+  ],
+  "B07": [
+   [
+    "fixed_bevel_input_envelope_01"
+   ],
+   [
+    "fixed_bevel_input_envelope_02"
+   ],
+   [
+    "fixed_bevel_input_envelope_03"
+   ]
+  ],
+  "B08": [
+   [
+    "fixed_bevel_output_envelope_01"
+   ],
+   [
+    "fixed_bevel_output_envelope_02"
+   ],
+   [
+    "fixed_bevel_output_envelope_03"
+   ]
+  ],
+  "B09": [
+   [
+    "fixed_shaft_01"
+   ],
+   [
+    "fixed_shaft_02"
+   ],
+   [
+    "fixed_shaft_03"
+   ]
+  ],
+  "B10": [
+   [
+    "fixed_output_shaft_01"
+   ],
+   [
+    "fixed_output_shaft_02"
+   ],
+   [
+    "fixed_output_shaft_03"
+   ]
+  ],
+  "B11": [
+   [
+    "output_shaft_inner_sleeve_01"
+   ],
+   [
+    "output_shaft_inner_sleeve_02"
+   ],
+   [
+    "output_shaft_inner_sleeve_03"
+   ]
+  ],
+  "B12": [
+   [
+    "inner_bearing_cap_01"
+   ],
+   [
+    "inner_bearing_cap_02"
+   ],
+   [
+    "inner_bearing_cap_03"
+   ]
+  ],
+  "B12P": [
+   [
+    "fixed_bearing_inner_01"
+   ],
+   [
+    "fixed_bearing_inner_02"
+   ],
+   [
+    "fixed_bearing_inner_03"
+   ]
+  ],
+  "B13": [
+   [
+    "M3x8_stop_0_01"
+   ],
+   [
+    "M3x8_stop_0_02"
+   ],
+   [
+    "M3x8_stop_0_03"
+   ],
+   [
+    "M3x8_stop_1_01"
+   ],
+   [
+    "M3x8_stop_1_02"
+   ],
+   [
+    "M3x8_stop_1_03"
+   ]
+  ],
+  "B15": [
+   [
+    "inner_cap_m3_screws_01"
+   ],
+   [
+    "inner_cap_m3_screws_02"
+   ],
+   [
+    "inner_cap_m3_screws_03"
+   ]
+  ],
+  "B16": [
+   [
+    "input_gear_service_cap_01"
+   ],
+   [
+    "input_gear_service_cap_02"
+   ],
+   [
+    "input_gear_service_cap_03"
+   ]
+  ],
+  "B17": [
+   [
+    "service_cap_m3_screws_01"
+   ],
+   [
+    "service_cap_m3_screws_02"
+   ],
+   [
+    "service_cap_m3_screws_03"
+   ]
+  ],
+  "C00": [
+   [
+    "fixed_wet_spool_01"
+   ],
+   [
+    "fixed_wet_spool_02"
+   ],
+   [
+    "fixed_wet_spool_03"
+   ]
+  ],
+  "C02": [
+   [
+    "fixed_spool_drive_pin_01"
+   ],
+   [
+    "fixed_spool_drive_pin_02"
+   ],
+   [
+    "fixed_spool_drive_pin_03"
+   ]
+  ],
+  "C03": [
+   [
+    "DIN471_10_clearance_only_01"
+   ],
+   [
+    "DIN471_10_clearance_only_02"
+   ],
+   [
+    "DIN471_10_clearance_only_03"
+   ]
+  ],
+  "C05": [
+   [
+    "output_cartridge_cage_01"
+   ],
+   [
+    "output_cartridge_cage_02"
+   ],
+   [
+    "output_cartridge_cage_03"
+   ]
+  ],
+  "C06": [
+   [
+    "fixed_oil_seal_outboard_01"
+   ],
+   [
+    "fixed_oil_seal_outboard_02"
+   ],
+   [
+    "fixed_oil_seal_outboard_03"
+   ]
+  ],
+  "C07": [
+   [
+    "fixed_labyrinth_outboard_01"
+   ],
+   [
+    "fixed_labyrinth_outboard_02"
+   ],
+   [
+    "fixed_labyrinth_outboard_03"
+   ]
+  ],
+  "C08": [
+   [
+    "fixed_bearing_outer_01"
+   ],
+   [
+    "fixed_bearing_outer_02"
+   ],
+   [
+    "fixed_bearing_outer_03"
+   ]
+  ],
+  "C10": [
+   [
+    "fixed_output_support_cartridge_screw_01_01"
+   ],
+   [
+    "fixed_output_support_cartridge_screw_01_02"
+   ],
+   [
+    "fixed_output_support_cartridge_screw_02_01"
+   ],
+   [
+    "fixed_output_support_cartridge_screw_02_02"
+   ],
+   [
+    "fixed_output_support_cartridge_screw_03_01"
+   ],
+   [
+    "fixed_output_support_cartridge_screw_03_02"
+   ]
+  ],
+  "D03": [
+   [
+    "removable_motor_01",
+    "motor_wire_root_01"
+   ]
+  ],
+  "D06": [
+   [
+    "v27_C610_controller_02_envelope"
+   ],
+   [
+    "v27_C610_controller_03_envelope"
+   ]
+  ],
+  "D07": [
+   [
+    "removable_motor_02",
+    "motor_wire_root_02"
+   ],
+   [
+    "removable_motor_03",
+    "motor_wire_root_03"
+   ]
+  ],
+  "D08": [
+   [
+    "motor_face_screws_02"
+   ],
+   [
+    "motor_face_screws_03"
+   ]
+  ],
+  "D11": [
+   [
+    "motor_lap_washers",
+    "motor_lap_screws"
+   ]
+  ],
+  "D14": [
+   [
+    "motor_D_flat_M3x6_stop_01"
+   ],
+   [
+    "motor_D_flat_M3x6_stop_02"
+   ],
+   [
+    "motor_D_flat_M3x6_stop_03"
+   ]
+  ],
+  "E02": [
+   [
+    "v24_21700_cell_1"
+   ],
+   [
+    "v24_21700_cell_2"
+   ],
+   [
+    "v24_21700_cell_3"
+   ],
+   [
+    "v24_21700_cell_4"
+   ]
+  ],
+  "F02": [
+   [
+    "v25_M28_panel_socket_assembly",
+    "m28_terminal_assumed"
+   ]
+  ],
+  "F04": [
+   [
+    "v24_M12_USB_C_inside_stem_proxy",
+    "v24_M12_USB_C_outside_flange_proxy"
+   ]
+  ],
+  "F06": [
+   [
+    "pad_8",
+    "v24_pd1002_envelope"
+   ]
+  ],
+  "F07": [
+   [
+    "pad_1",
+    "v24_bms_envelope"
+   ]
+  ],
+  "F08": [
+   [
+    "pad_2",
+    "v24_ideal_diode_envelope"
+   ]
+  ],
+  "F09": [
+   [
+    "pad_6",
+    "v24_regulator_envelope"
+   ]
+  ],
+  "F10": [
+   [
+    "pad_7",
+    "v24_ups_envelope"
+   ]
+  ],
+  "F11": [
+   [
+    "pad_3",
+    "v25_buck_5v_envelope"
+   ]
+  ],
+  "F12": [
+   [
+    "pad_4",
+    "pad_5",
+    "v27_STM32F407_controller_envelope"
+   ]
+  ],
+  "G02": [
+   [
+    "fixed_tendon_guide_01"
+   ],
+   [
+    "fixed_tendon_guide_02"
+   ],
+   [
+    "fixed_tendon_guide_03"
+   ]
+  ],
+  "G04": [
+   [
+    "root_crush_sleeve_01"
+   ],
+   [
+    "root_crush_sleeve_02"
+   ],
+   [
+    "root_crush_sleeve_03"
+   ],
+   [
+    "root_crush_sleeve_04"
+   ],
+   [
+    "root_crush_sleeve_05"
+   ],
+   [
+    "root_crush_sleeve_06"
+   ]
+  ],
+  "G06": [
+   [
+    "root_M5_screw_envelope_01"
+   ],
+   [
+    "root_M5_screw_envelope_02"
+   ],
+   [
+    "root_M5_screw_envelope_03"
+   ],
+   [
+    "root_M5_screw_envelope_04"
+   ],
+   [
+    "root_M5_screw_envelope_05"
+   ],
+   [
+    "root_M5_screw_envelope_06"
+   ]
+  ],
+  "J01": [
+   [
+    "fixed_cover_lower_panel_01"
+   ],
+   [
+    "fixed_cover_lower_panel_02"
+   ],
+   [
+    "fixed_cover_lower_panel_03"
+   ],
+   [
+    "fixed_cover_lower_panel_04"
+   ],
+   [
+    "fixed_cover_lower_panel_05"
+   ],
+   [
+    "fixed_cover_lower_panel_06"
+   ]
+  ],
+  "J03": [
+   [
+    "cover_mount_m3_screw_26"
+   ],
+   [
+    "cover_mount_m3_screw_27"
+   ]
+  ],
+  "J05": [
+   [
+    "cover_mount_m3_screw_29"
+   ],
+   [
+    "cover_mount_m3_screw_30"
+   ]
+  ],
+  "J07": [
+   [
+    "cover_mount_m3_screw_32"
+   ],
+   [
+    "cover_mount_m3_screw_33"
+   ]
+  ],
+  "J09": [
+   [
+    "cover_mount_m3_screw_35"
+   ],
+   [
+    "cover_mount_m3_screw_36"
+   ]
+  ],
+  "J11": [
+   [
+    "cover_mount_m3_screw_38"
+   ],
+   [
+    "cover_mount_m3_screw_39"
+   ]
+  ],
+  "J13": [
+   [
+    "cover_mount_m3_screw_41"
+   ],
+   [
+    "cover_mount_m3_screw_42"
+   ]
+  ]
+ },
+ "投影": {
+  "A01": {
+   "frame_sector_1_lower": [],
+   "frame_sector_2_lower": [],
+   "frame_sector_3_lower": []
+  },
+  "A02": {
+   "frame_sector_1_upper": [],
+   "frame_sector_2_upper": [],
+   "frame_sector_3_upper": []
+  },
+  "A03": {
+   "frame_top_180_nuts": [],
+   "frame_top_300_nuts": [],
+   "frame_top_60_nuts": []
+  },
+  "A04": {
+   "frame_top_bridge_180": [],
+   "frame_top_bridge_300": [],
+   "frame_top_bridge_60": []
+  },
+  "A05": {
+   "frame_top_180_screws": [],
+   "frame_top_300_screws": [],
+   "frame_top_60_screws": []
+  },
+  "A06": {
+   "frame_side_180_nuts": [],
+   "frame_side_300_nuts": [],
+   "frame_side_60_nuts": []
+  },
+  "A07": {
+   "frame_side_bridge_180": [],
+   "frame_side_bridge_300": [],
+   "frame_side_bridge_60": []
+  },
+  "A08": {
+   "frame_side_180_screws": [],
+   "frame_side_300_screws": [],
+   "frame_side_60_screws": []
+  },
+  "A10": {
+   "root_M5_nut_envelope_01": [],
+   "root_M5_nut_envelope_02": [],
+   "root_M5_nut_envelope_03": [],
+   "root_M5_nut_envelope_04": [],
+   "root_M5_nut_envelope_05": [],
+   "root_M5_nut_envelope_06": []
+  },
+  "B01": {
+   "drive_seal_carrier_01": [],
+   "drive_seal_carrier_02": [],
+   "drive_seal_carrier_03": []
+  },
+  "B02": {
+   "fixed_oil_seal_drive_side_01": [],
+   "fixed_oil_seal_drive_side_02": [],
+   "fixed_oil_seal_drive_side_03": []
+  },
+  "B04": {
+   "drive_sleeve_m3_set_screws_01": [],
+   "drive_sleeve_m3_set_screws_02": [],
+   "drive_sleeve_m3_set_screws_03": []
+  },
+  "B05": {
+   "fixed_input_bearing_1_01": [],
+   "fixed_input_bearing_1_02": [],
+   "fixed_input_bearing_1_03": []
+  },
+  "B06": {
+   "fixed_input_bearing_2_01": [],
+   "fixed_input_bearing_2_02": [],
+   "fixed_input_bearing_2_03": []
+  },
+  "B07": {
+   "fixed_bevel_input_envelope_01": [],
+   "fixed_bevel_input_envelope_02": [],
+   "fixed_bevel_input_envelope_03": []
+  },
+  "B08": {
+   "fixed_bevel_output_envelope_01": [],
+   "fixed_bevel_output_envelope_02": [],
+   "fixed_bevel_output_envelope_03": []
+  },
+  "B09": {
+   "fixed_shaft_01": [],
+   "fixed_shaft_02": [],
+   "fixed_shaft_03": []
+  },
+  "B10": {
+   "fixed_output_shaft_01": [],
+   "fixed_output_shaft_02": [],
+   "fixed_output_shaft_03": []
+  },
+  "B11": {
+   "output_shaft_inner_sleeve_01": [],
+   "output_shaft_inner_sleeve_02": [],
+   "output_shaft_inner_sleeve_03": []
+  },
+  "B12": {
+   "inner_bearing_cap_01": [],
+   "inner_bearing_cap_02": [],
+   "inner_bearing_cap_03": []
+  },
+  "B12P": {
+   "fixed_bearing_inner_01": [],
+   "fixed_bearing_inner_02": [],
+   "fixed_bearing_inner_03": []
+  },
+  "B13": {
+   "M3x8_stop_0_01": [],
+   "M3x8_stop_0_02": [],
+   "M3x8_stop_0_03": [],
+   "M3x8_stop_1_01": [],
+   "M3x8_stop_1_02": [],
+   "M3x8_stop_1_03": []
+  },
+  "B15": {
+   "inner_cap_m3_screws_01": [],
+   "inner_cap_m3_screws_02": [],
+   "inner_cap_m3_screws_03": []
+  },
+  "B16": {
+   "input_gear_service_cap_01": [],
+   "input_gear_service_cap_02": [],
+   "input_gear_service_cap_03": []
+  },
+  "B17": {
+   "service_cap_m3_screws_01": [],
+   "service_cap_m3_screws_02": [],
+   "service_cap_m3_screws_03": []
+  },
+  "C00": {
+   "fixed_wet_spool_01": [],
+   "fixed_wet_spool_02": [],
+   "fixed_wet_spool_03": []
+  },
+  "C02": {
+   "fixed_spool_drive_pin_01": [],
+   "fixed_spool_drive_pin_02": [],
+   "fixed_spool_drive_pin_03": []
+  },
+  "C03": {
+   "DIN471_10_clearance_only_01": [],
+   "DIN471_10_clearance_only_02": [],
+   "DIN471_10_clearance_only_03": []
+  },
+  "C05": {
+   "output_cartridge_cage_01": [],
+   "output_cartridge_cage_02": [],
+   "output_cartridge_cage_03": []
+  },
+  "C06": {
+   "fixed_oil_seal_outboard_01": [],
+   "fixed_oil_seal_outboard_02": [],
+   "fixed_oil_seal_outboard_03": []
+  },
+  "C07": {
+   "fixed_labyrinth_outboard_01": [],
+   "fixed_labyrinth_outboard_02": [],
+   "fixed_labyrinth_outboard_03": []
+  },
+  "C08": {
+   "fixed_bearing_outer_01": [],
+   "fixed_bearing_outer_02": [],
+   "fixed_bearing_outer_03": []
+  },
+  "C10": {
+   "fixed_output_support_cartridge_screw_01_01": [],
+   "fixed_output_support_cartridge_screw_01_02": [],
+   "fixed_output_support_cartridge_screw_02_01": [],
+   "fixed_output_support_cartridge_screw_02_02": [],
+   "fixed_output_support_cartridge_screw_03_01": [],
+   "fixed_output_support_cartridge_screw_03_02": []
+  },
+  "D03": {
+   "removable_motor_01": [],
+   "motor_wire_root_01": []
+  },
+  "D06": {
+   "v27_C610_controller_02_envelope": [],
+   "v27_C610_controller_03_envelope": []
+  },
+  "D07": {
+   "removable_motor_02": [],
+   "motor_wire_root_02": [],
+   "removable_motor_03": [],
+   "motor_wire_root_03": []
+  },
+  "D08": {
+   "motor_face_screws_02": [],
+   "motor_face_screws_03": []
+  },
+  "D11": {
+   "motor_lap_washers": [],
+   "motor_lap_screws": []
+  },
+  "D14": {
+   "motor_D_flat_M3x6_stop_01": [],
+   "motor_D_flat_M3x6_stop_02": [],
+   "motor_D_flat_M3x6_stop_03": []
+  },
+  "E02": {
+   "v24_21700_cell_1": [],
+   "v24_21700_cell_2": [],
+   "v24_21700_cell_3": [],
+   "v24_21700_cell_4": []
+  },
+  "F02": {
+   "v25_M28_panel_socket_assembly": [],
+   "m28_terminal_assumed": []
+  },
+  "F04": {
+   "v24_M12_USB_C_inside_stem_proxy": [],
+   "v24_M12_USB_C_outside_flange_proxy": []
+  },
+  "F06": {
+   "pad_8": [],
+   "v24_pd1002_envelope": []
+  },
+  "F07": {
+   "pad_1": [],
+   "v24_bms_envelope": []
+  },
+  "F08": {
+   "pad_2": [],
+   "v24_ideal_diode_envelope": []
+  },
+  "F09": {
+   "pad_6": [],
+   "v24_regulator_envelope": []
+  },
+  "F10": {
+   "pad_7": [],
+   "v24_ups_envelope": []
+  },
+  "F11": {
+   "pad_3": [],
+   "v25_buck_5v_envelope": []
+  },
+  "F12": {
+   "pad_4": [],
+   "pad_5": [],
+   "v27_STM32F407_controller_envelope": []
+  },
+  "G02": {
+   "fixed_tendon_guide_01": [],
+   "fixed_tendon_guide_02": [],
+   "fixed_tendon_guide_03": []
+  },
+  "G04": {
+   "root_crush_sleeve_01": [],
+   "root_crush_sleeve_02": [],
+   "root_crush_sleeve_03": [],
+   "root_crush_sleeve_04": [],
+   "root_crush_sleeve_05": [],
+   "root_crush_sleeve_06": []
+  },
+  "G06": {
+   "root_M5_screw_envelope_01": [],
+   "root_M5_screw_envelope_02": [],
+   "root_M5_screw_envelope_03": [],
+   "root_M5_screw_envelope_04": [],
+   "root_M5_screw_envelope_05": [],
+   "root_M5_screw_envelope_06": []
+  },
+  "J01": {
+   "fixed_cover_lower_panel_01": [],
+   "fixed_cover_lower_panel_02": [],
+   "fixed_cover_lower_panel_03": [],
+   "fixed_cover_lower_panel_04": [],
+   "fixed_cover_lower_panel_05": [],
+   "fixed_cover_lower_panel_06": []
+  },
+  "J03": {
+   "cover_mount_m3_screw_26": [],
+   "cover_mount_m3_screw_27": []
+  },
+  "J05": {
+   "cover_mount_m3_screw_29": [],
+   "cover_mount_m3_screw_30": []
+  },
+  "J07": {
+   "cover_mount_m3_screw_32": [],
+   "cover_mount_m3_screw_33": []
+  },
+  "J09": {
+   "cover_mount_m3_screw_35": [],
+   "cover_mount_m3_screw_36": []
+  },
+  "J11": {
+   "cover_mount_m3_screw_38": [],
+   "cover_mount_m3_screw_39": []
+  },
+  "J13": {
+   "cover_mount_m3_screw_41": [],
+   "cover_mount_m3_screw_42": []
+  }
+ }
+}

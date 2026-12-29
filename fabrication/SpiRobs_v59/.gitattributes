@@ -1,0 +1,14 @@
+# Original archive payloads must survive autocrlf and cross-platform checkouts.
+首件制作/** -text whitespace=cr-at-eol
+工程复查/** -text whitespace=cr-at-eol
+运动复查/** -text whitespace=cr-at-eol
+运动复查/算法/** -text whitespace=cr-at-eol,-blank-at-eof
+研发脚本/** text eol=lf
+*.SLDPRT binary
+*.SLDASM binary
+*.npz binary
+*.html -diff
+README.md text eol=lf
+.gitattributes text eol=lf
+交付索引.json text eol=lf
+复原交付包.py text eol=lf

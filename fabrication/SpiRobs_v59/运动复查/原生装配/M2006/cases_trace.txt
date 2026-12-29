@@ -1,0 +1,12 @@
+M2006 documents=172 suppressed=20 external=0 cases=9 open=0/0
+M2006 t=0 x_mm=0
+M2006 t=0.25 x_mm=0
+M2006 t=0.5 x_mm=0
+M2006 t=0.75 x_mm=0
+M2006 t=1 x_mm=0
+M2006 documents=172 suppressed=20 external=0 cases=9 open=0/0
+M2006 calculated t=0 x_mm=0
+M2006 calculated t=0.25 x_mm=36.751615862056994
+M2006 calculated t=0.5 x_mm=77.06413366979429
+M2006 calculated t=0.75 x_mm=117.04789429304999
+M2006 calculated t=1 x_mm=154.3888330165354

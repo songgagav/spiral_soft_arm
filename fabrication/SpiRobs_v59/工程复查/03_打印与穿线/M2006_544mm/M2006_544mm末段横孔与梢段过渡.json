@@ -1,0 +1,121 @@
+{
+ "横孔": {
+  "idx": 27,
+  "plate": "打印盘\\03_机械臂模块\\544mm\\TPU_02.3mf",
+  "code": 0,
+  "size": 46470228,
+  "sha": "ffda6c371cea535812f87341e9bbd989bdd6e00cc0d98f708a6f622a2dc162ae",
+  "settings": [
+   "--export-gcode",
+   "--dont-arrange",
+   "--bed-shape",
+   "0x0,256x0,256x256,0x256",
+   "--max-print-height",
+   "256",
+   "--nozzle-diameter",
+   "0.4",
+   "--layer-height",
+   "0.2",
+   "--first-layer-height",
+   "0.2",
+   "--filament-diameter",
+   "1.75",
+   "--skirts",
+   "0",
+   "--threads",
+   "3",
+   "--support-material",
+   "--no-dont-support-bridges",
+   "--no-thick-bridges",
+   "--brim-width",
+   "4",
+   "--perimeters",
+   "3",
+   "--support-material-interface-layers",
+   "3",
+   "--support-material-spacing",
+   "1.6",
+   "--support-material-threshold",
+   "55",
+   "--bridge-angle",
+   "90",
+   "--support-material-enforce-layers",
+   "17",
+   "--support-material-contact-distance",
+   "0.16",
+   "--support-material-style",
+   "snug",
+   "--support-material-xy-spacing",
+   "0.45",
+   "--fill-pattern",
+   "rectilinear",
+   "--fill-density",
+   "25%",
+   "--raft-layers",
+   "3",
+   "--raft-expansion",
+   "4",
+   "--raft-first-layer-expansion",
+   "3"
+  ],
+  "version": "10 => Processing triangulated mesh",
+  "seconds": 70.2
+ },
+ "梢段": [
+  {
+   "高度": 522.21,
+   "增量": 0.0250184319447726,
+   "腱线距离": [
+    1.6253136205111283,
+    1.6253136205117302,
+    1.6253136205124152
+   ]
+  },
+  {
+   "高度": 527.19,
+   "增量": 0.09574460237126914,
+   "腱线距离": [
+    1.336217180022769,
+    1.3362171800232538,
+    1.3362171800240066
+   ]
+  },
+  {
+   "高度": 531.675,
+   "增量": 0.14567685643123696,
+   "腱线距离": [
+    1.0758613490943016,
+    1.0758613490939193,
+    1.0758613490939193
+   ]
+  },
+  {
+   "高度": 535.7049999999999,
+   "增量": 0.21964165532335755,
+   "腱线距离": [
+    0.8419120559874985,
+    0.8419120559871378,
+    0.8419120559871378
+   ]
+  },
+  {
+   "高度": 539.3299999999999,
+   "增量": 0.23207096341138822,
+   "腱线距离": [
+    0.6314737960589247,
+    0.6314737960585832,
+    0.6314737960585832
+   ]
+  }
+ ],
+ "与邻件交叠体积": {
+  "arm_module_arm_segment_03": 0.0,
+  "arm_dovetail_lock_03": 0.0,
+  "continuous_tendon_01": 0.0,
+  "continuous_tendon_02": 0.0,
+  "continuous_tendon_03": 0.0
+ },
+ "半径": 0.615,
+ "原末端": 543.856239841904,
+ "新末端": 543.856240100003
+}

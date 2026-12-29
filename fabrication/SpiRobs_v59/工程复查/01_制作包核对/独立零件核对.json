@@ -1,0 +1,1240 @@
+{
+ "01_通用\\01_打印件\\臂根六边形防护件.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_root_guard_hex",
+  "id": null,
+  "valid": true,
+  "volume": 64742.32442,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\臂根接收座.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_root_receiver_revised",
+  "id": null,
+  "valid": true,
+  "volume": 128434.932117,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\臂根下适配环.step": {
+  "model": "M2006_544mm",
+  "key": "root_base_adapter",
+  "id": null,
+  "valid": true,
+  "volume": 41835.683944,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\底盖与电气载架一体件.step": {
+  "model": "M2006_544mm",
+  "key": "v25_bottom_lid_with_M28_recess",
+  "id": null,
+  "valid": true,
+  "volume": 249768.91807,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\臂根上压环.step": {
+  "model": "M2006_544mm",
+  "key": "root_top_clamp",
+  "id": null,
+  "valid": true,
+  "volume": 54793.76109,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\4S 电芯支架.step": {
+  "model": "M2006_544mm",
+  "key": "v24_4S_cell_carrier",
+  "id": null,
+  "valid": true,
+  "volume": 48255.261022,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\固定导向块 01.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_tendon_guide_01",
+  "id": null,
+  "valid": true,
+  "volume": 1959.593763,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\光筒线盘 01.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_wet_spool_01",
+  "id": null,
+  "valid": true,
+  "volume": 1844.127002,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\主动轮检修盖 01.step": {
+  "model": "M2006_544mm",
+  "key": "input_gear_service_cap_01",
+  "id": null,
+  "valid": true,
+  "volume": 4876.757108,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\主动伞齿轮_试配.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_bevel_input_envelope_01",
+  "id": null,
+  "valid": true,
+  "volume": 6890.12778,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\从动伞齿轮_试配.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_bevel_output_envelope_01",
+  "id": null,
+  "valid": true,
+  "volume": 6498.907956,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\输出轴.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_output_shaft_01",
+  "id": null,
+  "valid": true,
+  "volume": 5856.542907,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\轴内定位套.step": {
+  "model": "M2006_544mm",
+  "key": "output_shaft_inner_sleeve_01",
+  "id": null,
+  "valid": true,
+  "volume": 236.264456,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\外侧阶梯隔环.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_labyrinth_outboard_01",
+  "id": null,
+  "valid": true,
+  "volume": 291.502099,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\驱动侧轴封套 01.step": {
+  "model": "M2006_544mm",
+  "key": "drive_seal_carrier_01",
+  "id": null,
+  "valid": true,
+  "volume": 4537.774763,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\外轴筒.step": {
+  "model": "M2006_544mm",
+  "key": "output_cartridge_cage_01",
+  "id": null,
+  "valid": true,
+  "volume": 4654.751377,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\传动侧轴封.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_oil_seal_drive_side_01",
+  "id": null,
+  "valid": true,
+  "volume": 2100.099711,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\外侧轴封.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_oil_seal_outboard_01",
+  "id": null,
+  "valid": true,
+  "volume": 2100.099711,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\挡圈安装空间_不可加工.step": {
+  "model": "M2006_544mm",
+  "key": "DIN471_10_clearance_only_01",
+  "id": null,
+  "valid": true,
+  "volume": 133.737599,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\圆柱销_2.5x18.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_spool_drive_pin_01",
+  "id": null,
+  "valid": true,
+  "volume": 88.357293,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\内侧支承轴承.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_bearing_inner_01",
+  "id": null,
+  "valid": true,
+  "volume": 1800.085467,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\外侧支承轴承.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_bearing_outer_01",
+  "id": null,
+  "valid": true,
+  "volume": 1800.085467,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\输入轴轴承.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_input_bearing_1_01",
+  "id": null,
+  "valid": true,
+  "volume": 1800.085467,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\02_CNC加工件\\输入轴与D形联轴套.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_shaft_01",
+  "id": null,
+  "valid": true,
+  "volume": 4276.050405,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\03_外购件\\电机包络_原厂轴端.step": {
+  "model": "M2006_544mm",
+  "key": "removable_motor_01",
+  "id": null,
+  "valid": true,
+  "volume": 22907.986368,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\03_外购件\\电机自带线根_方向参考.step": {
+  "model": "M2006_544mm",
+  "key": "motor_wire_root_01",
+  "id": null,
+  "valid": true,
+  "volume": 643.512619,
+  "solids": 2
+ },
+ "02_电机模块\\M2006\\03_外购件\\端面螺钉_M3×6.step": {
+  "model": "M2006_544mm",
+  "key": "motor_face_screws_01",
+  "id": 0,
+  "valid": true,
+  "volume": 98.418244,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\03_外购件\\C610电调_原厂板体与线根.step": {
+  "model": "M2006_544mm",
+  "key": "v27_C610_controller_01_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 2268.377889,
+  "solids": 50
+ },
+ "03_机械臂模块\\544mm\\03_外购件\\腱线 01_穿线参考.step": {
+  "model": "M2006_544mm",
+  "key": "continuous_tendon_01",
+  "id": null,
+  "valid": true,
+  "volume": 165.363427,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 扇区1 上.step": {
+  "model": "M2006_544mm",
+  "key": "frame_sector_1_upper",
+  "id": null,
+  "valid": true,
+  "volume": 190537.381535,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 扇区1 下.step": {
+  "model": "M2006_544mm",
+  "key": "frame_sector_1_lower",
+  "id": null,
+  "valid": true,
+  "volume": 48356.114465,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\内侧轴承端盖 01.step": {
+  "model": "M2006_544mm",
+  "key": "inner_bearing_cap_01",
+  "id": null,
+  "valid": true,
+  "volume": 10424.86,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\固定导向块 02.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_tendon_guide_02",
+  "id": null,
+  "valid": true,
+  "volume": 1959.593763,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\光筒线盘 02.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_wet_spool_02",
+  "id": null,
+  "valid": true,
+  "volume": 1844.127002,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\主动轮检修盖 02.step": {
+  "model": "M2006_544mm",
+  "key": "input_gear_service_cap_02",
+  "id": null,
+  "valid": true,
+  "volume": 4876.757108,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\驱动侧轴封套 02.step": {
+  "model": "M2006_544mm",
+  "key": "drive_seal_carrier_02",
+  "id": null,
+  "valid": true,
+  "volume": 4537.774763,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\03_外购件\\腱线 02_穿线参考.step": {
+  "model": "M2006_544mm",
+  "key": "continuous_tendon_02",
+  "id": null,
+  "valid": true,
+  "volume": 165.363426,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 扇区2 上.step": {
+  "model": "M2006_544mm",
+  "key": "frame_sector_2_upper",
+  "id": null,
+  "valid": true,
+  "volume": 190537.229899,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 扇区2 下.step": {
+  "model": "M2006_544mm",
+  "key": "frame_sector_2_lower",
+  "id": null,
+  "valid": true,
+  "volume": 48356.040617,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\内侧轴承端盖 02.step": {
+  "model": "M2006_544mm",
+  "key": "inner_bearing_cap_02",
+  "id": null,
+  "valid": true,
+  "volume": 10424.86,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\固定导向块 03.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_tendon_guide_03",
+  "id": null,
+  "valid": true,
+  "volume": 1959.593763,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\光筒线盘 03.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_wet_spool_03",
+  "id": null,
+  "valid": true,
+  "volume": 1844.127002,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\主动轮检修盖 03.step": {
+  "model": "M2006_544mm",
+  "key": "input_gear_service_cap_03",
+  "id": null,
+  "valid": true,
+  "volume": 4876.757108,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\驱动侧轴封套 03.step": {
+  "model": "M2006_544mm",
+  "key": "drive_seal_carrier_03",
+  "id": null,
+  "valid": true,
+  "volume": 4537.774763,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\03_外购件\\腱线 03_穿线参考.step": {
+  "model": "M2006_544mm",
+  "key": "continuous_tendon_03",
+  "id": null,
+  "valid": true,
+  "volume": 165.363427,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 扇区3 上.step": {
+  "model": "M2006_544mm",
+  "key": "frame_sector_3_upper",
+  "id": null,
+  "valid": true,
+  "volume": 190841.958363,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 扇区3 下.step": {
+  "model": "M2006_544mm",
+  "key": "frame_sector_3_lower",
+  "id": null,
+  "valid": true,
+  "volume": 48355.984766,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\内侧轴承端盖 03.step": {
+  "model": "M2006_544mm",
+  "key": "inner_bearing_cap_03",
+  "id": null,
+  "valid": true,
+  "volume": 10424.86,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\下罩板 01.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_lower_panel_01",
+  "id": null,
+  "valid": true,
+  "volume": 51961.091394,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\上罩板 01.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_upper_panel_01",
+  "id": null,
+  "valid": true,
+  "volume": 64045.054887,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\下罩板 02.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_lower_panel_02",
+  "id": null,
+  "valid": true,
+  "volume": 64726.091624,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\上罩板 02.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_upper_panel_02",
+  "id": null,
+  "valid": true,
+  "volume": 50606.631749,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\下罩板 03.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_lower_panel_03",
+  "id": null,
+  "valid": true,
+  "volume": 64726.091398,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\上罩板 03.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_upper_panel_03",
+  "id": null,
+  "valid": true,
+  "volume": 64045.133455,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\下罩板 04.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_lower_panel_04",
+  "id": null,
+  "valid": true,
+  "volume": 51961.091487,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\上罩板 04.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_upper_panel_04",
+  "id": null,
+  "valid": true,
+  "volume": 50606.605036,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\下罩板 05.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_lower_panel_05",
+  "id": null,
+  "valid": true,
+  "volume": 62275.455204,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\上罩板 05.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_upper_panel_05",
+  "id": null,
+  "valid": true,
+  "volume": 64045.067949,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\下罩板 06.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_lower_panel_06",
+  "id": null,
+  "valid": true,
+  "volume": 64726.091398,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\上罩板 06.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_cover_upper_panel_06",
+  "id": null,
+  "valid": true,
+  "volume": 50606.588655,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 上桥片 60.step": {
+  "model": "M2006_544mm",
+  "key": "frame_top_bridge_60",
+  "id": null,
+  "valid": true,
+  "volume": 1208.682084,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 侧桥片 60.step": {
+  "model": "M2006_544mm",
+  "key": "frame_side_bridge_60",
+  "id": null,
+  "valid": true,
+  "volume": 2935.028004,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 上桥片 180.step": {
+  "model": "M2006_544mm",
+  "key": "frame_top_bridge_180",
+  "id": null,
+  "valid": true,
+  "volume": 1208.682084,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 侧桥片 180.step": {
+  "model": "M2006_544mm",
+  "key": "frame_side_bridge_180",
+  "id": null,
+  "valid": true,
+  "volume": 2935.028004,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 上桥片 300.step": {
+  "model": "M2006_544mm",
+  "key": "frame_top_bridge_300",
+  "id": null,
+  "valid": true,
+  "volume": 1208.682084,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 侧桥片 300.step": {
+  "model": "M2006_544mm",
+  "key": "frame_side_bridge_300",
+  "id": null,
+  "valid": true,
+  "volume": 2935.028004,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 端面电机左板.step": {
+  "model": "M2006_544mm",
+  "key": "motor_plate_split_1",
+  "id": null,
+  "valid": true,
+  "volume": 84261.052535,
+  "solids": 1
+ },
+ "02_电机模块\\M2006\\01_打印件\\M2006 端面电机右板.step": {
+  "model": "M2006_544mm",
+  "key": "motor_plate_split_2",
+  "id": null,
+  "valid": true,
+  "volume": 72549.02537,
+  "solids": 1
+ },
+ "01_通用\\01_打印件\\一体电气仓.step": {
+  "model": "M2006_544mm",
+  "key": "v24_central_electronics_canister",
+  "id": null,
+  "valid": true,
+  "volume": 570901.818641,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M12内锁母参考.step": {
+  "model": "M2006_544mm",
+  "key": "M12_inside_locknut_reference",
+  "id": null,
+  "valid": true,
+  "volume": 603.327161,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\01_打印件\\柔性臂段 01.step": {
+  "model": "M2006_544mm",
+  "key": "arm_module_arm_segment_01",
+  "id": null,
+  "valid": true,
+  "volume": 657259.520418,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\01_打印件\\臂段燕尾锁销_接口01.step": {
+  "model": "M2006_544mm",
+  "key": "arm_dovetail_lock_01",
+  "id": null,
+  "valid": true,
+  "volume": 636.172512,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\01_打印件\\柔性臂段 02.step": {
+  "model": "M2006_544mm",
+  "key": "arm_module_arm_segment_02",
+  "id": null,
+  "valid": true,
+  "volume": 294220.623333,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\02_CNC加工件\\臂段燕尾锁销_接口02_带头.step": {
+  "model": "M2006_544mm",
+  "key": "arm_dovetail_lock_02",
+  "id": null,
+  "valid": true,
+  "volume": 503.223201,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\01_打印件\\柔性臂段 03.step": {
+  "model": "M2006_544mm",
+  "key": "arm_module_arm_segment_03",
+  "id": null,
+  "valid": true,
+  "volume": 104403.124348,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\01_打印件\\臂段燕尾锁销_接口03.step": {
+  "model": "M2006_544mm",
+  "key": "arm_dovetail_lock_03",
+  "id": null,
+  "valid": true,
+  "volume": 254.469005,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\01_打印件\\柔性臂段 04.step": {
+  "model": "M2006_544mm",
+  "key": "arm_module_arm_segment_04",
+  "id": null,
+  "valid": true,
+  "volume": 24898.566855,
+  "solids": 1
+ },
+ "03_机械臂模块\\544mm\\03_外购件\\臂段锁销方螺母.step": {
+  "model": "M2006_544mm",
+  "key": "arm_dovetail_lock_02_square_nut",
+  "id": null,
+  "valid": true,
+  "volume": 25.716815,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\UPS模块包络.step": {
+  "model": "M2006_544mm",
+  "key": "v24_ups_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 75000.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\稳压模块包络.step": {
+  "model": "M2006_544mm",
+  "key": "v24_regulator_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 312000.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\PD1002模块包络.step": {
+  "model": "M2006_544mm",
+  "key": "v24_pd1002_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 8160.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\理想二极管模块包络.step": {
+  "model": "M2006_544mm",
+  "key": "v24_ideal_diode_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 1440.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\电池管理板包络.step": {
+  "model": "M2006_544mm",
+  "key": "v24_bms_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 18000.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M12 USB-C内端参考.step": {
+  "model": "M2006_544mm",
+  "key": "v24_M12_USB_C_inside_stem_proxy",
+  "id": null,
+  "valid": true,
+  "volume": 2931.482937,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M12 USB-C外法兰参考.step": {
+  "model": "M2006_544mm",
+  "key": "v24_M12_USB_C_outside_flange_proxy",
+  "id": null,
+  "valid": true,
+  "volume": 2714.964371,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\5V降压模块包络.step": {
+  "model": "M2006_544mm",
+  "key": "v25_buck_5v_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 5040.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\STM32F407主控包络.step": {
+  "model": "M2006_544mm",
+  "key": "v27_STM32F407_controller_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 43160.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M28前装面板母座包络.step": {
+  "model": "M2006_544mm",
+  "key": "v25_M28_panel_socket_assembly",
+  "id": null,
+  "valid": true,
+  "volume": 22158.068729,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M28锁母参考.step": {
+  "model": "M2006_544mm",
+  "key": "m28_locknut_assumed",
+  "id": null,
+  "valid": true,
+  "volume": 2073.451151,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M28接线端参考.step": {
+  "model": "M2006_544mm",
+  "key": "m28_terminal_assumed",
+  "id": null,
+  "valid": true,
+  "volume": 1152.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M3×10内六角圆柱头螺钉.step": {
+  "model": "M2006_544mm",
+  "key": "fixed_output_support_cartridge_screw_01_01",
+  "id": 0,
+  "valid": true,
+  "volume": 141.960718,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\21700电芯包络.step": {
+  "model": "M2006_544mm",
+  "key": "v24_21700_cell_1",
+  "id": null,
+  "valid": true,
+  "volume": 25608.456523,
+  "solids": 1
+ },
+ "01_通用\\02_CNC加工件\\臂根防压套.step": {
+  "model": "M2006_544mm",
+  "key": "root_crush_sleeve_01",
+  "id": null,
+  "valid": true,
+  "volume": 106.028752,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\臂根M5六角螺母.step": {
+  "model": "M2006_544mm",
+  "key": "root_M5_nut_envelope_01",
+  "id": null,
+  "valid": true,
+  "volume": 168.216157,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\臂根M5×20螺钉.step": {
+  "model": "M2006_544mm",
+  "key": "root_M5_screw_envelope_01",
+  "id": null,
+  "valid": true,
+  "volume": 676.424168,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M3×6平端紧定螺钉.step": {
+  "model": "M2006_544mm",
+  "key": "drive_sleeve_m3_set_screws_01",
+  "id": 0,
+  "valid": true,
+  "volume": 42.411501,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M3×8平端紧定螺钉.step": {
+  "model": "M2006_544mm",
+  "key": "M3x8_stop_0_01",
+  "id": 0,
+  "valid": true,
+  "volume": 56.548668,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 01.step": {
+  "model": "M2006_544mm",
+  "key": "pad_1",
+  "id": null,
+  "valid": true,
+  "volume": 400.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 02.step": {
+  "model": "M2006_544mm",
+  "key": "pad_2",
+  "id": null,
+  "valid": true,
+  "volume": 200.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 03.step": {
+  "model": "M2006_544mm",
+  "key": "pad_3",
+  "id": null,
+  "valid": true,
+  "volume": 300.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 04.step": {
+  "model": "M2006_544mm",
+  "key": "pad_4",
+  "id": null,
+  "valid": true,
+  "volume": 360.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 05.step": {
+  "model": "M2006_544mm",
+  "key": "pad_5",
+  "id": null,
+  "valid": true,
+  "volume": 360.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 06.step": {
+  "model": "M2006_544mm",
+  "key": "pad_6",
+  "id": null,
+  "valid": true,
+  "volume": 700.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 07.step": {
+  "model": "M2006_544mm",
+  "key": "pad_7",
+  "id": null,
+  "valid": true,
+  "volume": 700.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\绝缘垫 08.step": {
+  "model": "M2006_544mm",
+  "key": "pad_8",
+  "id": null,
+  "valid": true,
+  "volume": 300.0,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M3六角螺母.step": {
+  "model": "M2006_544mm",
+  "key": "frame_side_180_nuts",
+  "id": 0,
+  "valid": true,
+  "volume": 45.908844,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M3×12内六角圆柱头螺钉.step": {
+  "model": "M2006_544mm",
+  "key": "frame_side_180_screws",
+  "id": 0,
+  "valid": true,
+  "volume": 156.097885,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M3搭接垫片.step": {
+  "model": "M2006_544mm",
+  "key": "motor_lap_washers",
+  "id": 0,
+  "valid": true,
+  "volume": 15.221016,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\02_CNC加工件\\输入轴与D形联轴套.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_shaft_01",
+  "id": null,
+  "valid": true,
+  "volume": 4131.153081,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\03_外购件\\电机包络_原厂轴端.step": {
+  "model": "M3508_1000mm",
+  "key": "removable_motor_01",
+  "id": null,
+  "valid": true,
+  "volume": 100963.198897,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\03_外购件\\电机自带线根_方向参考.step": {
+  "model": "M3508_1000mm",
+  "key": "motor_wire_root_01",
+  "id": null,
+  "valid": true,
+  "volume": 264.117604,
+  "solids": 4
+ },
+ "02_电机模块\\M3508\\03_外购件\\端面螺钉_M4×12.step": {
+  "model": "M3508_1000mm",
+  "key": "motor_face_screws_01",
+  "id": 0,
+  "valid": true,
+  "volume": 250.447766,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\03_外购件\\C620电调_原厂壳体与线根.step": {
+  "model": "M3508_1000mm",
+  "key": "v30_C620_controller_01_envelope",
+  "id": null,
+  "valid": true,
+  "volume": 12060.123458,
+  "solids": 22
+ },
+ "03_机械臂模块\\1000mm\\03_外购件\\腱线 01_穿线参考.step": {
+  "model": "M3508_1000mm",
+  "key": "continuous_tendon_01",
+  "id": null,
+  "valid": true,
+  "volume": 254.779,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 扇区1 上.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_sector_1_upper",
+  "id": null,
+  "valid": true,
+  "volume": 202697.808904,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 扇区1 下.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_sector_1_lower",
+  "id": null,
+  "valid": true,
+  "volume": 49604.547235,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\内侧轴承端盖 01.step": {
+  "model": "M3508_1000mm",
+  "key": "inner_bearing_cap_01",
+  "id": null,
+  "valid": true,
+  "volume": 10283.137645,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\03_外购件\\腱线 02_穿线参考.step": {
+  "model": "M3508_1000mm",
+  "key": "continuous_tendon_02",
+  "id": null,
+  "valid": true,
+  "volume": 254.778988,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 扇区2 上.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_sector_2_upper",
+  "id": null,
+  "valid": true,
+  "volume": 202695.043006,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 扇区2 下.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_sector_2_lower",
+  "id": null,
+  "valid": true,
+  "volume": 49604.529228,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\内侧轴承端盖 02.step": {
+  "model": "M3508_1000mm",
+  "key": "inner_bearing_cap_02",
+  "id": null,
+  "valid": true,
+  "volume": 10283.137645,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\03_外购件\\腱线 03_穿线参考.step": {
+  "model": "M3508_1000mm",
+  "key": "continuous_tendon_03",
+  "id": null,
+  "valid": true,
+  "volume": 254.77984,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 扇区3 上.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_sector_3_upper",
+  "id": null,
+  "valid": true,
+  "volume": 203001.537823,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 扇区3 下.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_sector_3_lower",
+  "id": null,
+  "valid": true,
+  "volume": 49604.512475,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\内侧轴承端盖 03.step": {
+  "model": "M3508_1000mm",
+  "key": "inner_bearing_cap_03",
+  "id": null,
+  "valid": true,
+  "volume": 10283.137645,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\下罩板 01.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_lower_panel_01",
+  "id": null,
+  "valid": true,
+  "volume": 56822.597171,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\上罩板 01.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_upper_panel_01",
+  "id": null,
+  "valid": true,
+  "volume": 70270.945273,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\下罩板 02.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_lower_panel_02",
+  "id": null,
+  "valid": true,
+  "volume": 69587.597308,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\上罩板 02.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_upper_panel_02",
+  "id": null,
+  "valid": true,
+  "volume": 55274.887352,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\下罩板 03.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_lower_panel_03",
+  "id": null,
+  "valid": true,
+  "volume": 69587.59719,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\上罩板 03.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_upper_panel_03",
+  "id": null,
+  "valid": true,
+  "volume": 70270.92826,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\下罩板 04.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_lower_panel_04",
+  "id": null,
+  "valid": true,
+  "volume": 56822.597231,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\上罩板 04.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_upper_panel_04",
+  "id": null,
+  "valid": true,
+  "volume": 55274.90513,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\下罩板 05.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_lower_panel_05",
+  "id": null,
+  "valid": true,
+  "volume": 67176.29731,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\上罩板 05.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_upper_panel_05",
+  "id": null,
+  "valid": true,
+  "volume": 70270.930442,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\下罩板 06.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_lower_panel_06",
+  "id": null,
+  "valid": true,
+  "volume": 69587.597197,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\上罩板 06.step": {
+  "model": "M3508_1000mm",
+  "key": "fixed_cover_upper_panel_06",
+  "id": null,
+  "valid": true,
+  "volume": 55274.896629,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 上桥片 60.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_top_bridge_60",
+  "id": null,
+  "valid": true,
+  "volume": 1208.682084,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 侧桥片 60.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_side_bridge_60",
+  "id": null,
+  "valid": true,
+  "volume": 2921.4675,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 上桥片 180.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_top_bridge_180",
+  "id": null,
+  "valid": true,
+  "volume": 1208.682084,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 侧桥片 180.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_side_bridge_180",
+  "id": null,
+  "valid": true,
+  "volume": 2921.4675,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 上桥片 300.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_top_bridge_300",
+  "id": null,
+  "valid": true,
+  "volume": 1208.682084,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 侧桥片 300.step": {
+  "model": "M3508_1000mm",
+  "key": "frame_side_bridge_300",
+  "id": null,
+  "valid": true,
+  "volume": 2921.4675,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 端面电机左板.step": {
+  "model": "M3508_1000mm",
+  "key": "motor_plate_split_1",
+  "id": null,
+  "valid": true,
+  "volume": 101430.219274,
+  "solids": 1
+ },
+ "02_电机模块\\M3508\\01_打印件\\M3508 端面电机右板.step": {
+  "model": "M3508_1000mm",
+  "key": "motor_plate_split_2",
+  "id": null,
+  "valid": true,
+  "volume": 81098.725218,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\柔性臂段 01.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_module_arm_segment_01",
+  "id": null,
+  "valid": true,
+  "volume": 961918.796488,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\臂段燕尾锁销_接口01.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_dovetail_lock_01",
+  "id": null,
+  "valid": true,
+  "volume": 706.858347,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\柔性臂段 02.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_module_arm_segment_02",
+  "id": null,
+  "valid": true,
+  "volume": 564375.114142,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\02_CNC加工件\\臂段燕尾锁销_接口02.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_dovetail_lock_02",
+  "id": null,
+  "valid": true,
+  "volume": 552.829262,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\柔性臂段 03.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_module_arm_segment_03",
+  "id": null,
+  "valid": true,
+  "volume": 362452.723788,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\臂段燕尾锁销_接口03.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_dovetail_lock_03",
+  "id": null,
+  "valid": true,
+  "volume": 388.772091,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\柔性臂段 04.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_module_arm_segment_04",
+  "id": null,
+  "valid": true,
+  "volume": 152852.769417,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\02_CNC加工件\\臂段燕尾锁销_接口04.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_dovetail_lock_04",
+  "id": null,
+  "valid": true,
+  "volume": 215.570974,
+  "solids": 1
+ },
+ "03_机械臂模块\\1000mm\\01_打印件\\柔性臂段 05.step": {
+  "model": "M3508_1000mm",
+  "key": "arm_module_arm_segment_05",
+  "id": null,
+  "valid": true,
+  "volume": 29319.409752,
+  "solids": 1
+ },
+ "01_通用\\03_外购件\\M28-2芯公插头_外形参考.step": {
+  "key": "external_plug",
+  "valid": true,
+  "volume": 39403.963643,
+  "solids": 3
+ }
+}

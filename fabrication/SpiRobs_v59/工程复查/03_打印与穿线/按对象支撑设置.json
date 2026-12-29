@@ -1,0 +1,134 @@
+{
+ "通用_01_防护件与绕线件.3mf0": [
+  [
+   "光筒线盘",
+   {
+    "support_material_xy_spacing": 0.95,
+    "support_material_enforce_layers": 0,
+    "support_material_spacing": 1.0,
+    "support_material_threshold": 15,
+    "dont_support_bridges": 1
+   }
+  ],
+  [
+   "固定导向块",
+   {
+    "support_material": 0,
+    "support_material_enforce_layers": 0
+   }
+  ]
+ ],
+ "TPU_01.3mf23": [
+  [
+   "柔性臂段 01",
+   {
+    "support_material_xy_spacing": 0.45,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.1
+   }
+  ],
+  [
+   "柔性臂段 04",
+   {
+    "support_material_xy_spacing": 0.7,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.1,
+    "bridge_angle": 180
+   }
+  ]
+ ],
+ "TPU_02.3mf24": [
+  [
+   "柔性臂段 02",
+   {
+    "support_material_xy_spacing": 0.7,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.0
+   }
+  ],
+  [
+   "柔性臂段 03",
+   {
+    "support_material_xy_spacing": 0.7,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.0
+   }
+  ],
+  [
+   "柔性臂段 05",
+   {
+    "support_material_xy_spacing": 0.7,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.0
+   }
+  ]
+ ],
+ "TPU_01.3mf26": [
+  [
+   "",
+   {
+    "support_material_xy_spacing": 0.45
+   }
+  ]
+ ],
+ "TPU_02.3mf27": [
+  [
+   "柔性臂段 02",
+   {
+    "support_material_xy_spacing": 0.7,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.0
+   }
+  ],
+  [
+   "柔性臂段 03",
+   {
+    "support_material_xy_spacing": 0.45,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.0
+   }
+  ],
+  [
+   "柔性臂段 04",
+   {
+    "support_material_xy_spacing": 0.7,
+    "support_material_angle": 0,
+    "support_material_interface_spacing": 0.0
+   }
+  ]
+ ],
+ "TPU_两种梢端.3mf28": [
+  [
+   "",
+   {
+    "support_material_xy_spacing": 0.45
+   }
+  ],
+  [
+   "燕尾横孔",
+   {
+    "support_material": 0,
+    "support_material_enforce_layers": 0
+   }
+  ]
+ ],
+ "刚性_电调与罩板.3mf29": [
+  [
+   "光筒线盘",
+   {
+    "support_material_xy_spacing": 0.95,
+    "support_material_enforce_layers": 0,
+    "support_material_spacing": 1.0,
+    "support_material_threshold": 15,
+    "dont_support_bridges": 1
+   }
+  ],
+  [
+   "固定导向块",
+   {
+    "support_material": 0,
+    "support_material_enforce_layers": 0
+   }
+  ]
+ ]
+}

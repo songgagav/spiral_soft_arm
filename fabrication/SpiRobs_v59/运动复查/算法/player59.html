@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三腱传动与臂体运动 · V59</title>
+<style>
+*{box-sizing:border-box}body{background:#ecefea;color:#183844;font:15px/1.6 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1140px;margin:auto;padding:20px}small,label{font-size:13px;color:#50707a}header,nav,footer,.range{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:25px;margin:0}h2{font-size:16px;margin:8px 0 3px}article{display:grid;grid-template-columns:1.27fr 1fr;gap:14px;margin:16px 0}section,footer{border-radius:12px;background:white;padding:18px;overflow:hidden}button,select{font:inherit;border:1px solid #bccfcf;color:inherit;background:white;padding:6px 12px;border-radius:6px;cursor:pointer}button:hover,button.on,button.primary{background:#116b63;color:white;border-color:#116b63}#view{width:100%;height:461px;display:block;cursor:grab;touch-action:none}#legend{font-size:13px;min-height:42px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e1e8e6;text-align:right;padding:6px 3px}td:first-child,th:first-child{text-align:left}#xyz{display:flex;justify-content:space-between;gap:6px;font-size:20px;color:#075e58;font-variant-numeric:tabular-nums}#xyz span{display:block}#chart{width:100%;height:110px}#info{color:#855012;background:#fff4de;border-radius:5px;padding:8px 10px;font-size:13px;margin-top:8px}footer{justify-content:space-between}.range{flex:1;min-width:255px}input{accent-color:#116b63;flex:1;min-width:70px}output{font-size:18px;font-variant-numeric:tabular-nums}p{margin:8px 0 0}#hint{flex:1} @media(max-width:810px){article{grid-template-columns:1fr}main{padding:10px}#view{height:345px}section,footer{padding:12px}#xyz{font-size:17px}button,select{padding:5px 7px}}
+</style><main>
+<header><div><small>SPIRAL ROBOTS　/　V59　 ·　 MOTION ANALYSIS</small><h1>三腱传动与臂体运动</h1></div><nav><select id="model" aria-label="机型"></select><select id="motion" aria-label="算例"></select></nav></header>
+<article><section><nav><button id="rigid" class="on">SW 分段</button><button id="flex">连续重建</button><button id="zoom">放大传动</button><button id="reset">复位视角</button></nav>
+<canvas id="view" aria-label="三维臂体和传动模型"></canvas><div id="legend">正在解码模型…</div></section>
+<section><small>SW 梢端坐标　/　mm</small><div id="xyz"></div>
+<h2>传动读数</h2><table><thead><tr><th>轴线</th><th style="color:#b0551d">A</th><th style="color:#3867bc">B</th><th style="color:#8148a1">C</th></tr></thead><tbody id="values"></tbody></table>
+<h2>收线量随时间变化 <small>　mm · 正值收线</small></h2><canvas id="chart"></canvas>
+<div id="info"></div></section></article>
+<footer><div class="range"><button class="primary" id="play">播放</button><input type="range" id="cursor" min="0" max="100" value="100" aria-label="运动帧"><output id="clock"></output></div><nav id="marks"></nav></footer>
+<p><small>每一格对应重开复算的 0.01 秒。慢放为实际时长的 5 倍。拖动模型旋转视角，滚轮缩放。仅显示传动及臂段选件，线盘按记录角度旋转，缆线读数来自滑块。扭矩为等效算例输出，不用于设定电流。</small></p></main>
+<script>
+const data=__DATA__;
+const $=x=>document.getElementById(x),canvas=$('view'),gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true}),pi=Math.PI;
+let model,series,frame=100,zoom=false,smooth=false,az=-.3,el=.19,scale=1,start=0,playing=false,ticket=0,geo=[],fld;
+const colors=['#c86727','#3867bc','#8148a1'],names={DA:'A 收 · B C 放',DB:'B 收 · A C 放',DC:'C 收 · A B 放',A:'单拉 A',B:'单拉 B',C:'单拉 C',AB:'A B 同收',AminusB:'A 收 B 放',Zero:'零指令'};
+function fit(c){let d=Math.min(2,devicePixelRatio),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return [w,h,d]}
+const unpack=async b=>new Response(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+let pg,buf,loc;
+if(gl){
+ pg=gl.createProgram();
+ for(const [kind,source] of [[gl.VERTEX_SHADER,'layout(location=0) in vec3 p;uniform mat4 m;out vec3 v;void main(){gl_Position=m*vec4(p,1);v=gl_Position.xyz;}'],[gl.FRAGMENT_SHADER,'precision highp float;in vec3 v;uniform vec3 c;out vec4 o;void main(){vec3 n=normalize(cross(dFdx(v),dFdy(v)));float l=.6+.4*abs(dot(n,normalize(vec3(-.42,.57,1.))));o=vec4(c*l,1.);}']]){
+ let sh=gl.createShader(kind);gl.shaderSource(sh,'#version 300 es\n'+source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(pg,sh)}
+ gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg));gl.useProgram(pg);gl.enable(gl.DEPTH_TEST);gl.clearColor(.982,.989,.989,1);gl.enableVertexAttribArray(0);loc=gl.getUniformLocation(pg,'m')
+}
+async function select(){
+ stop();let t=++ticket;series=null;$('legend').textContent='正在读取重开算例…';let m=data[$('model').value],s=m.cases[$('motion').value];
+ if(model!==m&&gl){
+ let items=await Promise.all(m.geo.map(async([tag,i,col,n,b])=>{
+ let block=await unpack(b),x=new Float32Array(block,0,n*3),f=new Uint32Array(block,n*12),idx=gl.createBuffer(),v=gl.createBuffer();
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);
+ return {tag,i,col:col.match(/../g)?col.slice(1).match(/../g).map(g=>parseInt(g,16)/255):[],x,idx,v,size:f.length,y:new Float32Array(x.length)}
+ }));
+ if(t!==ticket)return;for(let a of geo){gl.deleteBuffer(a.idx);gl.deleteBuffer(a.v)}geo=items;model=m}
+ let f=new Float32Array(await unpack(s.flex));if(t!==ticket)return;fld=f;series=s;render()
+}
+function transform(a){
+ let {tag,i,x,y}=a;
+ if(tag==='base')return x;
+ if(tag==='arm'){
+ let r=series.poses[frame][i],z0=1000*series.poses[0][i][11],N=series.grid.length,inc=series.grid[1];
+ for(let j=0;j<x.length;j+=3){
+ let X=x[j],Y=x[j+1],Z=x[j+2];
+ if(!smooth){for(let k=0;k<3;k++)y[j+k]=r[k]*X+r[k+3]*Y+r[k+6]*(Z-z0)+1000*r[9+k]}
+ else{let n=Math.max(0,Math.min(N-2,Math.floor(Z/inc))),q=12*(frame*N+n),b=(Z-series.grid[n])/(series.grid[n+1]-series.grid[n]);
+ for(let k=0;k<3;k++,q++)y[j+k]=(1-b)*(fld[q]+X*fld[q+3]+Y*fld[q+6])+b*(fld[q+12]+X*fld[q+15]+Y*fld[q+18])}}
+ return y}
+ let angle=series.chains[frame][i][{in:0,gear:1,out:2,shaft:3,drum:4}[tag]],u=Math.cos(angle),v=Math.sin(angle),C=Math.cos(i*2*pi/3),S=Math.sin(i*2*pi/3);
+ for(let j=0;j<x.length;j+=3){let X=x[j]*C+x[j+1]*S-110,Y=-x[j]*S+x[j+1]*C+29,Z=x[j+2]-12.75;
+ if(tag==='in'||tag==='gear'){let d=u*X-v*Y;Y=v*X+u*Y;X=d}else{let d=u*X+v*Z;Z=-v*X+u*Z;X=d}
+ y[j]=(X+110)*C-(Y-29)*S;y[j+1]=(X+110)*S+(Y-29)*C;y[j+2]=Z+12.75}return y
+}
+function draw(){
+ let [W,H,d]=fit(canvas),L=series.xyz[0][2],size=zoom?115:L+155,fx=Math.min(H/size,W/(zoom?148:L*.97))*scale,C=Math.cos(az),S=Math.sin(az),U=Math.sin(el),V=Math.cos(el),X=zoom?110:0,Y=zoom?-23:0,Z=zoom?-16:(L-100)/2;
+ let axes=[[C,S,0],[-U*S,U*C,V],[-V*S,V*C,-U]],fac=[2*fx/W,2*fx/H,1/(L+400)],m=new Float32Array(16);m[15]=1;
+ for(let j=0;j<3;j++){let a=axes[j];for(let k=0;k<3;k++)m[4*k+j]=a[k]*fac[j];m[12+j]=-(a[0]*X+a[1]*Y+a[2]*Z)*fac[j]}
+ if(!gl){let ctx=canvas.getContext('2d');ctx.clearRect(0,0,W,H);ctx.beginPath();for(let p of series.joint[frame])ctx.lineTo(W*(1+m[12]+p[0]*m[0]+p[1]*m[4]+p[2]*m[8])/2,H*(1-m[13]-p[0]*m[1]-p[1]*m[5]-p[2]*m[9])/2);ctx.lineWidth=5*d;ctx.strokeStyle='#328a87';ctx.stroke();return}
+ gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(loc,false,m);
+ for(let a of geo){
+ if(zoom&&(a.i!==0||a.tag==='arm'))continue;
+ gl.bindBuffer(gl.ARRAY_BUFFER,a.v);gl.bufferData(gl.ARRAY_BUFFER,transform(a),gl.DYNAMIC_DRAW);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,a.idx);gl.uniform3fv(gl.getUniformLocation(pg,'c'),a.col);gl.drawElements(gl.TRIANGLES,a.size,gl.UNSIGNED_INT,0)}
+}
+function chart(){
+ let c=$('chart'),[w,h,d]=fit(c),q=c.getContext('2d');q.clearRect(0,0,w,h);let n=Math.max(1,Math.ceil(Math.max(...series.wind.flat().map(Math.abs)))),x=i=>31*d+(w-40*d)*i/100,y=v=>h/2-(h/2-11*d)*v/n;
+ q.fillStyle='#4d6569';q.font=12*d+'px sans-serif';for(let a of [n,0,-n]){q.fillText(a,0,y(a)+4*d);q.fillStyle='#d1dfe1';q.fillRect(x(0),y(a),w,1);q.fillStyle='#4d6569'}
+ colors.forEach((cc,j)=>{q.strokeStyle=cc;q.lineWidth=d*2;q.beginPath();series.wind.forEach((v,i)=>q.lineTo(x(i),y(v[j])));q.stroke()});
+ q.fillRect(x(frame),0,1.5*d,h);colors.forEach((cc,j)=>{q.fillStyle=cc;q.beginPath();q.arc(x(frame),y(series.wind[frame][j]),4*d,0,2*pi);q.fill()})
+}
+function render(){
+ if(!series)return;draw();chart();
+ $('clock').textContent=(frame/100).toFixed(2)+' s';$('cursor').value=frame;
+ $('xyz').innerHTML=series.xyz[frame].map((v,i)=>'<span><small>'+'XYZ'[i]+'</small> '+v.toFixed(2)+'</span>').join('');
+ let labels=['输入轴 °','主动齿 °','从动齿 °','输出轴 °','线盘 °','收线 mm','扭矩 N·m'];
+ $('values').innerHTML=labels.map((l,j)=>'<tr><td>'+l+'</td>'+[0,1,2].map(i=>'<td>'+(j===5?series.wind[frame][i]:j===6?series.torque[frame][i]:series.chains[frame][i][j]*180/pi).toFixed(j===6?4:2)+'</td>').join('')+'</tr>').join('');
+ $('legend').textContent=!gl?'当前环境只显示 SW 折线。启用 WebGL 2 可查看三维模型。':zoom?'A 路传动局部 · 暂隐支架和臂体。橙色为主动齿，蓝色为从动齿。':smooth?'锁销周围保持整体，弯曲分配到接口两侧。此视图是几何重建，坐标仍显示 SW 原值。':'重开后的各段刚体位姿 · 绿色为打印臂段，金色为锁销。';
+ $('info').textContent=$('motion').value==='Zero'?'零指令为静态对照。要看最大偏转，请选 DA。':'刚体算例在部分姿态存在段间穿透。连续重建仅用于比较弯曲形状，未求解 TPU 应力。';
+ $('flex').classList.toggle('on',smooth);$('rigid').classList.toggle('on',!smooth);$('zoom').textContent=zoom?'查看整臂':'放大传动';
+ for(let b of $('marks').children)b.classList.toggle('on',Number(b.value)===frame)
+}
+function stop(){playing=false;$('play').textContent='播放'}
+function tick(t){if(!playing)return;frame=Math.min(100,Math.floor((t-start)/50));render();if(frame>=100)stop();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();if(frame===100)frame=0;start=performance.now()-50*frame;playing=true;$('play').textContent='暂停';requestAnimationFrame(tick)};
+function go(t){stop();frame=Number(t);render()}
+$('cursor').oninput=e=>go(e.target.value);
+function reset(){az=zoom?-.68:-.3;el=zoom?.37:.19;scale=1;render()}
+$('reset').onclick=reset;$('zoom').onclick=()=>{zoom=!zoom;reset()};
+$('rigid').onclick=()=>{smooth=false;zoom=false;reset()};$('flex').onclick=()=>{smooth=true;zoom=false;reset()};
+for(let i of [0,25,50,75,100]){let b=document.createElement('button');b.textContent=(i/100).toFixed(2);b.value=i;b.onclick=()=>go(i);$('marks').append(b)}
+let prev;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);prev=[e.clientX,e.clientY]};canvas.onpointermove=e=>{if(!prev||!series)return;az-=(e.clientX-prev[0])/130;el=Math.max(-1.56,Math.min(1.56,el+(e.clientY-prev[1])/150));prev=[e.clientX,e.clientY];draw()};canvas.onlostpointercapture=()=>prev=null;canvas.onwheel=e=>{e.preventDefault();scale=Math.min(8,Math.max(.45,scale*Math.exp(-e.deltaY*.001)));if(series)draw()};
+for(let n in data)$('model').add(new Option(n.replace('_',' · ').replace('mm',' mm'),n));
+for(let k in names)$('motion').add(new Option(k+'　'+names[k],k));
+if(!gl)for(let k of ['zoom','flex'])$(k).disabled=true;
+$('model').onchange=$('motion').onchange=select;window.onresize=render;select().catch(e=>$('legend').textContent='读取失败 '+e.message);
+</script></html>

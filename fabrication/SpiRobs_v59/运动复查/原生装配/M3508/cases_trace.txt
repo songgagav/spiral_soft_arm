@@ -1,0 +1,12 @@
+M3508 documents=179 suppressed=22 external=0 cases=9 open=0/0
+M3508 t=0 x_mm=0
+M3508 t=0.25 x_mm=0
+M3508 t=0.5 x_mm=0
+M3508 t=0.75 x_mm=0
+M3508 t=1 x_mm=0
+M3508 documents=179 suppressed=22 external=0 cases=9 open=0/0
+M3508 calculated t=0 x_mm=0
+M3508 calculated t=0.25 x_mm=65.36041307353894
+M3508 calculated t=0.5 x_mm=148.3497044621082
+M3508 calculated t=0.75 x_mm=210.3663260826485
+M3508 calculated t=1 x_mm=290.85064878556653

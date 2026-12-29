@@ -1,0 +1,173 @@
+{
+ "C06_01": {
+  "外筒": "output_cartridge_cage_01",
+  "零件": "fixed_oil_seal_outboard_01",
+  "起始内端": 36.0,
+  "压入行程": 31.0,
+  "就位深度": 19.0,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_01": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_01": 0.0,
+   "fixed_oil_seal_outboard_01": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C07_01": {
+  "外筒": "output_cartridge_cage_01",
+  "零件": "fixed_labyrinth_outboard_01",
+  "起始内端": 36.0,
+  "压入行程": 24.0,
+  "就位深度": 17.5,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_01": 0.0,
+   "fixed_oil_seal_outboard_01": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_01": 0.0,
+   "fixed_oil_seal_outboard_01": 0.0,
+   "fixed_labyrinth_outboard_01": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C08_01": {
+  "外筒": "output_cartridge_cage_01",
+  "零件": "fixed_bearing_outer_01",
+  "起始内端": 36.0,
+  "压入行程": 22.5,
+  "就位深度": 11.5,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_01": 0.0,
+   "fixed_oil_seal_outboard_01": 0.0,
+   "fixed_labyrinth_outboard_01": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_01": 0.0,
+   "fixed_oil_seal_outboard_01": 0.0,
+   "fixed_labyrinth_outboard_01": 0.0,
+   "fixed_bearing_outer_01": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C06_02": {
+  "外筒": "output_cartridge_cage_02",
+  "零件": "fixed_oil_seal_outboard_02",
+  "起始内端": 36.0,
+  "压入行程": 31.0,
+  "就位深度": 19.0,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_02": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_02": 0.0,
+   "fixed_oil_seal_outboard_02": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C07_02": {
+  "外筒": "output_cartridge_cage_02",
+  "零件": "fixed_labyrinth_outboard_02",
+  "起始内端": 36.0,
+  "压入行程": 24.0,
+  "就位深度": 17.5,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_02": 0.0,
+   "fixed_oil_seal_outboard_02": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_02": 0.0,
+   "fixed_oil_seal_outboard_02": 0.0,
+   "fixed_labyrinth_outboard_02": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C08_02": {
+  "外筒": "output_cartridge_cage_02",
+  "零件": "fixed_bearing_outer_02",
+  "起始内端": 36.0,
+  "压入行程": 22.5,
+  "就位深度": 11.5,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_02": 0.0,
+   "fixed_oil_seal_outboard_02": 0.0,
+   "fixed_labyrinth_outboard_02": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_02": 0.0,
+   "fixed_oil_seal_outboard_02": 0.0,
+   "fixed_labyrinth_outboard_02": 0.0,
+   "fixed_bearing_outer_02": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C06_03": {
+  "外筒": "output_cartridge_cage_03",
+  "零件": "fixed_oil_seal_outboard_03",
+  "起始内端": 36.0,
+  "压入行程": 31.0,
+  "就位深度": 19.0,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_03": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_03": 0.0,
+   "fixed_oil_seal_outboard_03": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C07_03": {
+  "外筒": "output_cartridge_cage_03",
+  "零件": "fixed_labyrinth_outboard_03",
+  "起始内端": 36.0,
+  "压入行程": 24.0,
+  "就位深度": 17.5,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_03": 0.0,
+   "fixed_oil_seal_outboard_03": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_03": 0.0,
+   "fixed_oil_seal_outboard_03": 0.0,
+   "fixed_labyrinth_outboard_03": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ },
+ "C08_03": {
+  "外筒": "output_cartridge_cage_03",
+  "零件": "fixed_bearing_outer_03",
+  "起始内端": 36.0,
+  "压入行程": 22.5,
+  "就位深度": 11.5,
+  "包络外残余体积": 0.0,
+  "压入路径交叠体积": {
+   "output_cartridge_cage_03": 0.0,
+   "fixed_oil_seal_outboard_03": 0.0,
+   "fixed_labyrinth_outboard_03": 0.0
+  },
+  "压套路径交叠体积": {
+   "output_cartridge_cage_03": 0.0,
+   "fixed_oil_seal_outboard_03": 0.0,
+   "fixed_labyrinth_outboard_03": 0.0,
+   "fixed_bearing_outer_03": 0.0
+  },
+  "压套环区覆盖率": 1.0,
+  "止点环区覆盖率": 1.0
+ }
+}
